@@ -708,3 +708,14 @@ document.querySelectorAll('[data-calc]').forEach(function(c){
     var n=v.p*v.b,g=n*v.v;c.querySelector('[data-r=n]').textContent=n.toLocaleString('en-US');c.querySelector('[data-r=g]').textContent=f(g);c.querySelector('[data-r=m]').textContent=f(g*v.c/100);};
   c.querySelectorAll('input').forEach(function(i){i.addEventListener('input',run)});run();
 });
+
+/* about page: story chapter player (auto-advances, pauses on hover) */
+document.querySelectorAll('[data-story]').forEach(function(s){
+  var tabs=[].slice.call(s.querySelectorAll('.ab3-tabs button')),ps=[].slice.call(s.querySelectorAll('.ab3-p')),k=0,t=null,D=6000;
+  function go(i){k=(i+ps.length)%ps.length;tabs.forEach(function(b,j){b.classList.toggle('on',j===k);b.setAttribute('aria-selected',j===k)});ps.forEach(function(p,j){p.classList.toggle('on',j===k)});s.style.setProperty('--dur',D+'ms');restart();}
+  function restart(){clearTimeout(t);var b=tabs[k].querySelector('i');b.style.animation='none';void b.offsetWidth;b.style.animation='';if(!s.matches(':hover'))t=setTimeout(function(){go(k+1)},D);}
+  tabs.forEach(function(b,i){b.addEventListener('click',function(){go(i)})});
+  s.addEventListener('mouseenter',function(){clearTimeout(t);s.classList.add('paused')});
+  s.addEventListener('mouseleave',function(){s.classList.remove('paused');restart()});
+  go(0);
+});
