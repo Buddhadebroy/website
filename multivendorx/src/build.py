@@ -10,7 +10,7 @@ PAGES = [
   ("auction-marketplace.html", "auction", "Auction Marketplace Playbook | MultiVendorX", "Build an auction marketplace on MultiVendorX: four stages and checkpoints, from one kind of item for one group of collectors to bidders who come back every week.", "market"),
   ("booking-marketplace.html", "booking", "Booking Marketplace Playbook | MultiVendorX", "Go from idea to a live booking marketplace with full calendars: four stages and checkpoints, from one service in one city to repeat bookings.", "market"),
   ("rental-marketplace.html", "rental", "Rental Marketplace Playbook | MultiVendorX", "Build a rental marketplace on MultiVendorX: four stages and checkpoints, from one kind of item in one area to repeat renters.", "market"),
-  ("b2c-marketplace.html", "b2b", "B2B Marketplace Playbook | MultiVendorX", "Build a B2B marketplace businesses trust with big orders: a 90-day plan from niche to repeat business buyers.", "market"),
+  ("b2c-marketplace.html", "b2b", "B2B Marketplace Playbook | MultiVendorX", "Build a B2B marketplace on MultiVendorX: four stages and checkpoints, from one industry and one kind of business buyer to buyers who reorder every month.", "market"),
   ("why-multivendorx.html", "why", "Why MultiVendorX | Discover Why Thousands Choose MultiVendorX", "More than software: a complete solution with genuine community support.", "features"),
   ("community.html", "community", "Community | MultiVendorX", "Build smarter. Grow faster. Together.", "res"),
   ("support.html", "support", "Support | MultiVendorX", "Free community help for the plugin, or a direct line to our Pro support team.", "res"),
@@ -31,8 +31,7 @@ for fn, src, title, desc, on in PAGES:
         hdr = hdr.replace("{ON_%s}" % k, "on" if k == on else "")
     body = rd("pages/" + src + ".html").replace("{PLANS}", rd("parts/plans.html")).replace("{TESTI}", rd("parts/testi.html")).replace("{TESTI2}", rd("parts/testi2.html")).replace("{TRUST}", rd("parts/trust.html")).replace("{REVIEWS}", rd("parts/reviews.html"))
     EXTRA = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">\n<link rel="stylesheet" href="assets/css/home-ref.css?v=r82"><link rel="stylesheet" href="assets/css/home-nx.css?v=r82">\n') if src == 'home' else ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n<link rel="stylesheet" href="assets/css/pages-gen.css?v=r82"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r82">\n' if src != 'home' else '')
-    PB = ' pg-playbook' if src in ('b2b',) else (' pg-niche' if src in ('booking','rental','subscription','auction') else '')
-    if PB == ' pg-playbook': EXTRA += '<link rel="stylesheet" href="assets/css/mkt.css?v=r82">\n'
+    PB = ' pg-niche' if src in ('booking','rental','subscription','auction','b2b') else ''
     html = f'''<!doctype html>
 <html lang="en">
 <head>
