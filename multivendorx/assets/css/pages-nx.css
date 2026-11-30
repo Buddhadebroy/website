@@ -2001,6 +2001,23 @@ body:not(.pg-home) .cta-box{max-width:none!important;width:100%;box-sizing:borde
 .pg-contrib .ct-ways .art.c-lang .art-ic{color:var(--green)}
 .pg-contrib .ct-ways .art.c-code .art-ic{color:var(--brand)}
 
+/* idea: the bulb "lights up" — a glow ring pulses outward */
+.pg-contrib .ct-ways .art.c-idea .art-ic::after{content:"";position:absolute;inset:-7px;border-radius:17px;border:2px solid var(--amber);opacity:0;animation:ct-ring 2.4s ease-out infinite}
+/* report issues: a notification ping, like a new ticket landing */
+.pg-contrib .ct-ways .art.c-bug .art-ic::before{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--coral);z-index:1}
+.pg-contrib .ct-ways .art.c-bug .art-ic::after{content:"";position:absolute;top:-4px;right:-4px;width:9px;height:9px;border-radius:50%;background:var(--coral);animation:ct-ping 1.8s cubic-bezier(0,0,.2,1) infinite}
+/* translate: two language chips swap in and out, A becomes अ */
+.pg-contrib .ct-ways .lt{position:absolute;font:700 10px Figtree,sans-serif;color:var(--green);width:17px;height:17px;border-radius:5px;background:#fff;display:grid;place-items:center;box-shadow:0 4px 10px -4px rgba(18,12,52,.3)}
+.pg-contrib .ct-ways .lt.a{left:-6px;top:-6px;animation:ct-langswap 3.2s ease-in-out infinite}
+.pg-contrib .ct-ways .lt.b{right:-6px;bottom:-6px;animation:ct-langswap 3.2s ease-in-out infinite 1.6s}
+/* share code: a blinking cursor, like code mid-type */
+.pg-contrib .ct-ways .cur{position:absolute;right:-8px;bottom:3px;width:3px;height:13px;background:var(--brand);border-radius:2px;animation:ct-blink 1s steps(1) infinite}
+
+@keyframes ct-ring{0%{transform:scale(.85);opacity:.6}70%{transform:scale(1.4);opacity:0}100%{opacity:0}}
+@keyframes ct-ping{0%{transform:scale(1);opacity:.7}75%,100%{transform:scale(2.6);opacity:0}}
+@keyframes ct-langswap{0%,40%{opacity:0;transform:scale(.6)}50%,90%{opacity:1;transform:scale(1)}100%{opacity:0;transform:scale(.6)}}
+@keyframes ct-blink{0%,49%{opacity:1}50%,100%{opacity:0}}
+
 .pg-contrib .ct-ways .body{padding:16px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
 .pg-contrib .ct-ways b{font-size:15px;color:var(--ink)}
 .pg-contrib .ct-ways .sub{font-size:13px;color:var(--muted)}
