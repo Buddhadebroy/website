@@ -34,7 +34,7 @@ VuloPilot child theme, but nothing is shared with VuloPilot.
 | `assets/css/` | `vf-tailwind.css` (compiled), `vf-site.css` (tokens, header, widgets, graphics, blog), `vf-effects.css` (effects), `vf-kadence.css` (the class names the Kadence patterns use) |
 | `assets/js/` | `vf-effects.js` (reveal, scroll, marquee, pointer), `vf-site.js` (header, tabs, FAQ, copy, demos, TOC) |
 | `data/` | `compare.json` (all comparison facts and prices), `posts.json` (the 10 articles for the importer), `tokens.json` (the design tokens and their original values) |
-| `src/` | Tailwind input + `build.mjs` to rebuild `vf-tailwind.css` (runs `build-tokens.mjs`). The old `build-patterns.py` / `build-blog.py` Python scripts have been removed — `patterns/` and blog posts are now edited directly in Kadence |
+| `src/` | Tailwind input + `build.mjs` to rebuild `vf-tailwind.css`. Design tokens live in `assets/css/root-vars.css` (hand-maintained, no build step). The old `build-tokens.mjs` / `build-patterns.py` / `build-blog.py` scripts have been removed — tokens, patterns and blog posts are all edited directly now |
 
 ## Kadence block patterns (every page, every section)
 

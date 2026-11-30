@@ -43,7 +43,7 @@ assets/js/                       vm-effects.js (reveal, split words, parallax, t
                                  vm-site.js (menus, live log, scroll stories, demos, explorers), vendor/lenis
 data/                            site.json, compare.json, developers.json, blog.json + blog/*.md|html, icons.json,
                                  root-vars.json, pages.json, patterns.json, changelog.json
-src/                             build.mjs, build-tokens.mjs, validate-patterns.mjs, test-colors.cjs, test-server/
+src/                             build.mjs, build-tokens.mjs, validate-patterns.mjs, test-colors.cjs
                                  (the old build-patterns.py / build-blog.py / kb.py / pages_inner.py / editable.py
                                  Python scripts have been removed — patterns, changelog and blog posts are now
                                  edited directly in Kadence)
@@ -87,7 +87,6 @@ cd src && npm install
 npm run build                 # CSS (Tailwind 4.3.3, same as the original) + tokens pass + data/root-vars.json
 npm run validate              # must print "0 invalid · 0 core blocks · 0 with PHP · 0 bad links"
 node test-colors.cjs http://127.0.0.1:8090 / /p/features …   # before/after tokens: must print 0 differences
-php -S 127.0.0.1:8090 test-server/router.php   # local render with Kadence emulation, for measuring
 ```
 
 The old `build-patterns.py` step is gone — patterns are now maintained directly in Kadence, so there is nothing to
