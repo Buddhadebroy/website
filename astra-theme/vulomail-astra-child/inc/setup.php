@@ -36,8 +36,9 @@ function vm_enqueue_assets() {
 	if ( 'google' === vm_opt( 'font_loading' ) ) {
 		wp_enqueue_style( 'vm-fonts', vm_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 	}
+	wp_enqueue_style( 'vm-root-vars', VM_URI . 'assets/css/root-vars.css', array(), $v );
 	$parent = wp_style_is( 'astra-theme-css', 'registered' ) ? array( 'astra-theme-css' ) : array();
-	wp_enqueue_style( 'vm-tailwind', VM_URI . 'assets/css/vm-tailwind.css', $parent, $v );
+	wp_enqueue_style( 'vm-tailwind', VM_URI . 'assets/css/vm-tailwind.css', array_merge( array( 'vm-root-vars' ), $parent ), $v );
 	wp_enqueue_style( 'vm-site', VM_URI . 'assets/css/vm-site.css', array( 'vm-tailwind' ), $v );
 	wp_enqueue_style( 'vm-effects', VM_URI . 'assets/css/vm-effects.css', array( 'vm-site' ), $v );
 	wp_enqueue_style( 'vm-kadence', VM_URI . 'assets/css/vm-kadence.css', array( 'vm-effects' ), $v );
@@ -71,7 +72,8 @@ add_action(
 		if ( 'google' === vm_opt( 'font_loading' ) ) {
 			wp_enqueue_style( 'vm-fonts', vm_fonts_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		}
-		wp_enqueue_style( 'vm-tailwind', VM_URI . 'assets/css/vm-tailwind.css', array(), $v );
+		wp_enqueue_style( 'vm-root-vars', VM_URI . 'assets/css/root-vars.css', array(), $v );
+		wp_enqueue_style( 'vm-tailwind', VM_URI . 'assets/css/vm-tailwind.css', array( 'vm-root-vars' ), $v );
 		wp_enqueue_style( 'vm-site', VM_URI . 'assets/css/vm-site.css', array( 'vm-tailwind' ), $v );
 		wp_enqueue_style( 'vm-kadence', VM_URI . 'assets/css/vm-kadence.css', array( 'vm-site' ), $v );
 		wp_enqueue_style( 'vm-kadence-editor', VM_URI . 'assets/css/vm-kadence-editor.css', array( 'vm-kadence' ), $v );

@@ -9,7 +9,7 @@
  *   patterns/    originals of the synced patterns (every section, every page, header, footer) – now maintained directly (the original generator, src/build-patterns.py, has been removed)
  *   page-templates/   Notifima Canvas (Kadence): empty full-width page with the Notifima header and footer
  *   template-parts/   blog/ (single post + blog index)
- *   assets/           CSS (nf-site.css = the design, nf-kadence.css = Kadence wrappers), JS, fonts, images
+ *   assets/           CSS (root-vars.css = design tokens, loaded first; nf-site.css = the design, nf-kadence.css = Kadence wrappers), JS, fonts, images
  *   data/             pages.json (which sections make each page), tokens.json (design tokens), menu.json (default menu)
  *   style.css         theme header + your own custom CSS
  *

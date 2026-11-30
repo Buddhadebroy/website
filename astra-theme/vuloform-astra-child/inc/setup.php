@@ -175,7 +175,7 @@ add_action(
 	'enqueue_block_assets',
 	function () {
 		if ( is_admin() ) {
-			wp_enqueue_style( 'vf-kadence' ); // + vf-font, vf-tailwind, vf-site, vf-effects
+			wp_enqueue_style( 'vf-kadence' ); // + vf-root-vars, vf-font, vf-tailwind, vf-site, vf-effects
 		}
 	}
 );

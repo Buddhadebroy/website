@@ -43,10 +43,10 @@ assets/js/                       vm-effects.js (reveal, split words, parallax, t
                                  vm-site.js (menus, live log, scroll stories, demos, explorers), vendor/lenis
 data/                            site.json, compare.json, developers.json, blog.json + blog/*.md|html, icons.json,
                                  root-vars.json, pages.json, patterns.json, changelog.json
-src/                             build.mjs, build-tokens.mjs, validate-patterns.mjs, test-colors.cjs
+src/                             build.mjs, validate-patterns.mjs
                                  (the old build-patterns.py / build-blog.py / kb.py / pages_inner.py / editable.py
-                                 Python scripts have been removed — patterns, changelog and blog posts are now
-                                 edited directly in Kadence)
+                                 Python scripts, build-tokens.mjs and test-colors.cjs have all been removed —
+                                 patterns, changelog, blog posts and design tokens are edited directly now)
 ```
 
 ## How to edit
@@ -178,8 +178,8 @@ Appearance → VuloMail → *Build pages* with **Replace** ticked (a revision is
 - Synced patterns: originals moved to `patterns/` (no PHP in saved content); every section, the header, footer and
   each "Page · …" become editable synced patterns in the VuloMail category, with "Put the original design back".
   Pages are made of references to the section patterns.
-- Design tokens: `build-tokens.mjs` turns every colour into `var()` / `color-mix()` and fails on any raw colour;
-  `test-colors.cjs` shows 0 colour differences before and after on 16 page types.
+- Design tokens now live in `assets/css/root-vars.css` (hand-maintained, loaded before every other theme
+  stylesheet). The old `build-tokens.mjs` generator and `test-colors.cjs` before/after check have been removed.
 - Page templates removed.
 - Fixed: dashboard bars and other classes used only in JavaScript were missing from the CSS.
 - Test server now uses Kadence 3.8's real front-end CSS (loaded after the theme, as in WordPress), renders buttons

@@ -72,8 +72,9 @@ add_action(
 add_action(
 	'init',
 	function () {
+		wp_register_style( 'nf-root-vars', NF_URI . '/assets/css/root-vars.css', array(), nf_ver( 'assets/css/root-vars.css' ) );
 		wp_register_style( 'nf-fonts', NF_URI . '/assets/css/nf-fonts.css', array(), nf_ver( 'assets/css/nf-fonts.css' ) );
-		wp_register_style( 'nf-site', NF_URI . '/assets/css/nf-site.css', nf_opt( 'nf_load_font' ) ? array( 'nf-fonts' ) : array(), nf_ver( 'assets/css/nf-site.css' ) );
+		wp_register_style( 'nf-site', NF_URI . '/assets/css/nf-site.css', array_merge( array( 'nf-root-vars' ), nf_opt( 'nf_load_font' ) ? array( 'nf-fonts' ) : array() ), nf_ver( 'assets/css/nf-site.css' ) );
 		wp_register_style( 'nf-kadence', NF_URI . '/assets/css/nf-kadence.css', array( 'nf-site' ), nf_ver( 'assets/css/nf-kadence.css' ) );
 		wp_register_style( 'nf-blocks', NF_URI . '/assets/css/nf-blocks.css', array( 'nf-kadence' ), nf_ver( 'assets/css/nf-blocks.css' ) );
 		wp_register_style( 'nf-blog', NF_URI . '/assets/css/nf-blog.css', array( 'nf-blocks' ), nf_ver( 'assets/css/nf-blog.css' ) );
@@ -86,7 +87,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'nf-blocks' ); // + nf-fonts, nf-site, nf-kadence
+		wp_enqueue_style( 'nf-blocks' ); // + nf-root-vars, nf-fonts, nf-site, nf-kadence
 		wp_enqueue_style( 'nf-mega' );   // the mega menu pattern
 		if ( is_singular( 'post' ) ) {
 			wp_enqueue_style( 'nf-blog' ); // the single post design and its components

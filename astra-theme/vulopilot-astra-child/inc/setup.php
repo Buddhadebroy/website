@@ -79,7 +79,8 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'vp-tailwind', VP_URI . '/assets/css/vp-tailwind.css', array(), vp_ver( 'assets/css/vp-tailwind.css' ) );
+		wp_enqueue_style( 'vp-root-vars', VP_URI . '/assets/css/root-vars.css', array(), vp_ver( 'assets/css/root-vars.css' ) );
+		wp_enqueue_style( 'vp-tailwind', VP_URI . '/assets/css/vp-tailwind.css', array( 'vp-root-vars' ), vp_ver( 'assets/css/vp-tailwind.css' ) );
 		wp_enqueue_style( 'vp-site', VP_URI . '/assets/css/vp-site.css', array( 'vp-tailwind' ), vp_ver( 'assets/css/vp-site.css' ) );
 
 		$offset = (int) vp_opt( 'vp_content_offset' );
@@ -164,7 +165,8 @@ add_action(
 		if ( ! is_admin() ) {
 			return;
 		}
-		wp_enqueue_style( 'vp-tailwind', VP_URI . '/assets/css/vp-tailwind.css', array(), vp_ver( 'assets/css/vp-tailwind.css' ) );
+		wp_enqueue_style( 'vp-root-vars', VP_URI . '/assets/css/root-vars.css', array(), vp_ver( 'assets/css/root-vars.css' ) );
+		wp_enqueue_style( 'vp-tailwind', VP_URI . '/assets/css/vp-tailwind.css', array( 'vp-root-vars' ), vp_ver( 'assets/css/vp-tailwind.css' ) );
 		wp_enqueue_style( 'vp-site', VP_URI . '/assets/css/vp-site.css', array( 'vp-tailwind' ), vp_ver( 'assets/css/vp-site.css' ) );
 		wp_enqueue_style( 'vp-motion', VP_URI . '/assets/css/vp-motion.css', array( 'vp-site' ), vp_ver( 'assets/css/vp-motion.css' ) );
 	}
