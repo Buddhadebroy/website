@@ -2368,3 +2368,26 @@ body:not(.pg-home) .cta-box{max-width:none!important;width:100%;box-sizing:borde
 @media(max-width:900px){.pg-about .ab4-card{margin:28px auto 0}}
 @media(max-width:520px){.pg-about .ab4-card{padding:18px}.pg-about .ab4-h{flex-direction:column}.pg-about .ab4-m.m2{left:22%}.pg-about .ab4-m span{font-size:11.5px}.pg-about .ab4-stats b{font-size:18px}}
 @media(prefers-reduced-motion:reduce){.pg-about .ab4-card *{animation:none!important;opacity:1!important;stroke-dashoffset:0!important}}
+
+/* r90: About story, flat zig-zag timeline (no tabs) */
+.pg-about .ab5{position:relative;max-width:1040px;margin:0 auto;display:grid;gap:28px}
+.pg-about .ab5::before{content:"";position:absolute;left:50%;top:20px;bottom:20px;width:2px;margin-left:-1px;background:linear-gradient(#e3daf8,#cdb8f1,#e3daf8)}
+.pg-about .ab5-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:88px;align-items:center}
+.pg-about .ab5-row.flip .ab3-art{order:2}
+.pg-about .ab5-n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#fff;border:2px solid #5007aa;color:#5007aa;font-weight:600;font-size:16px;z-index:2;box-shadow:0 0 0 6px #f7f5fd}
+.pg-about .ab5-row.in .ab5-n{background:#5007aa;color:#fff;transition:background .4s .3s,color .4s .3s}
+.pg-about .ab5-row .ab3-art{min-height:220px;box-shadow:0 30px 60px -44px rgba(80,7,170,.55)}
+.pg-about .ab5-row .ab3-tx h3{font-size:28px}
+.pg-about .ab5-row .ab3-tx p{font-size:16.5px}
+.pg-about .ab5-row.in .ab3-art>*{animation:ab3in .6s both}
+.pg-about .ab5-row.in .ab3-art>*:nth-child(2){animation-delay:.15s}.pg-about .ab5-row.in .ab3-art>*:nth-child(3){animation-delay:.3s}.pg-about .ab5-row.in .ab3-art>*:nth-child(4){animation-delay:.45s}
+.pg-about .ab5-row.in .k2 span::after{animation:ab3strike .5s .6s forwards}.pg-about .ab5-row.in .k2 span:nth-child(2)::after{animation-delay:.9s}.pg-about .ab5-row.in .k2 span:nth-child(3)::after{animation-delay:1.2s}
+@media(max-width:860px){
+ .pg-about .ab5::before{left:21px}
+ .pg-about .ab5-row{grid-template-columns:1fr;gap:16px;padding-left:58px}
+ .pg-about .ab5-row.flip .ab3-art{order:0}
+ .pg-about .ab5-n{left:21px;top:0;transform:translateX(-50%);width:40px;height:40px}
+ .pg-about .ab5-row .ab3-art{min-height:0;padding:20px}
+ .pg-about .ab5-row .ab3-tx h3{font-size:22px}
+ .pg-about .k5 b{font-size:40px}
+}
