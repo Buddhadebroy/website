@@ -17,9 +17,9 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( is_account_page() ) {
-			wp_enqueue_style( 'mvxt-woocommerce', MVXT_URI . '/woocommerce/css/woocommerce.css', array(), mvxt_ver( 'woocommerce/css/woocommerce.css' ) );
+			wp_enqueue_style( 'mvx-woocommerce', MVX_THEME_URI . '/woocommerce/css/woocommerce.css', array(), mvx_ver( 'woocommerce/css/woocommerce.css' ) );
 		}
-		if ( mvxt_opt( 'use_header' ) ) {
+		if ( mvx_opt( 'use_header' ) ) {
 			wp_enqueue_script( 'wc-cart-fragments' );
 		}
 	},
@@ -40,9 +40,9 @@ add_action(
 	'woocommerce_before_account_navigation',
 	function () {
 		$user  = wp_get_current_user();
-		$email = mvxt_opt( 'support_email' );
+		$email = mvx_opt( 'support_email' );
 		?>
-		<div class="mvxt-account">
+		<div class="mvx-account">
 			<?php echo get_avatar( $user->ID, 64 ); ?>
 			<div>
 				<b><?php echo esc_html( sprintf( /* translators: %s: name */ __( 'Hello, %s', 'multivendorx-child' ), $user->display_name ) ); ?></b>
@@ -50,7 +50,7 @@ add_action(
 			</div>
 			<p>
 				<?php esc_html_e( 'Need help?', 'multivendorx-child' ); ?>
-				<a href="<?php echo esc_url( mvxt_opt( 'support_url' ) ); ?>"><?php esc_html_e( 'Contact support', 'multivendorx-child' ); ?></a>
+				<a href="<?php echo esc_url( mvx_opt( 'support_url' ) ); ?>"><?php esc_html_e( 'Contact support', 'multivendorx-child' ); ?></a>
 				<?php if ( $email ) : ?>
 					<a href="<?php echo esc_url( 'mailto:' . $email ); ?>"><?php echo esc_html( $email ); ?></a>
 				<?php endif; ?>

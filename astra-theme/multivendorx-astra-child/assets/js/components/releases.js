@@ -1,7 +1,7 @@
 /* Release notes: filter the changes by type. */
 jQuery(function ($) {
-  $('.mvxt-release-notes').on('click', '.cl-filter button', function () {
-    var type = $(this).data('t'), $box = $(this).closest('.mvxt-release-notes');
+  $('.mvx-release-notes').on('click', '.cl-filter button', function () {
+    var type = $(this).data('t'), $box = $(this).closest('.mvx-release-notes');
     $(this).addClass('on').siblings().removeClass('on');
     $box.find('.rel').each(function () {
       var $items = $(this).find('li[data-t]');

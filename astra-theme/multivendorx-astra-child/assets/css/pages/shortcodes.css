@@ -1,21 +1,18 @@
-/* Only for the sections named mvxt-s-shortcodes. */
-@layer mvxt {
-.pg-shortcodes .sc-nav{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:44px}
-.pg-shortcodes .sc-nav a{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:#fff;font-size:13.5px;font-weight:650;color:var(--ink-2);transition:.2s}
-.pg-shortcodes .sc-nav a:hover{border-color:#cbbdf3;color:var(--brand)}
-.pg-shortcodes .sc-nav a svg.i{color:var(--brand)}
-.pg-shortcodes .sc-card{display:block;padding:28px 0;border-top:1px solid var(--line)}
-.pg-shortcodes .sc-card:first-of-type{border-top:0;padding-top:0}
-.pg-shortcodes .sc-card h2{font-size:22px;margin:0 0 8px}
-.pg-shortcodes .sc-card>p{color:var(--muted);font-size:15px;margin:0 0 16px}
-.pg-shortcodes .sc-code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;font-size:13.5px;background:var(--ink);color:#e4defa;padding:16px 18px;border-radius:12px;overflow-x:auto;white-space:nowrap;margin-bottom:18px}
-.pg-shortcodes .sc-code b{color:#ffd47a;font-weight:600}
-.pg-shortcodes .sc-args{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px}
-.pg-shortcodes .sc-args li{display:grid;grid-template-columns:150px 1fr;gap:16px;align-items:baseline;font-size:13.5px}
-.pg-shortcodes .sc-args li code{font-family:monospace;font-weight:700;color:var(--brand);background:var(--brand-50);padding:3px 8px;border-radius:6px;font-size:12.5px;justify-self:start}
-.pg-shortcodes .sc-args li span{color:var(--muted);line-height:1.5}
-.pg-shortcodes .sc-args li span b{color:var(--ink);font-weight:650}
-@media (max-width:600px){
-.pg-shortcodes .sc-args li{grid-template-columns:1fr}
+/* Only for the sections named mvx-s-shortcodes. */
+@layer mvx {
+.pg-shortcodes .sc-nav :is(a,:where(.mvx-link)){display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.pg-shortcodes .sc-nav :is(a,:where(.mvx-link)):hover{border-color:#cbbdf3!important;color:var(--brand)!important}
+.pg-shortcodes .sc-nav :is(a,:where(.mvx-link)) :is(svg,:where(.mvx-svg)):is(.i,:where(.kb-svg-icon-wrap svg)){color:var(--brand)}
+.pg-shortcodes .sc-card{display:flex}
+.pg-shortcodes .sc-card > :where(.kt-inside-inner-col,.kadence-inner-column-inner){display:block}
+.pg-shortcodes .sc-code{font-family:"SFMono-Regular",Menlo,Consolas,monospace;overflow-x:auto;white-space:nowrap}
+.pg-shortcodes .sc-code :is(b,:where(.mvx-title)){color:#ffd47a;font-weight:600}
+.pg-shortcodes .sc-args{list-style:none}
+.pg-shortcodes .sc-args :is(li,:where(.mvx-item)){display:flex;font-size:13.5px}
+.pg-shortcodes .sc-args :is(li,:where(.mvx-item)) > :where(.kt-inside-inner-col,.kadence-inner-column-inner){display:grid;grid-template-columns:150px 1fr;align-items:baseline}
+.pg-shortcodes .sc-args :is(li,:where(.mvx-item)) :is(code,:where(.mvx-code)){font-family:monospace;justify-self:start}
+.pg-shortcodes .sc-args :is(li,:where(.mvx-item)) :is(span:where(:not([class^="k"])),:where(.mvx-part)) :is(b,:where(.mvx-title)){color:var(--ink);font-weight:650}
+@media (max-width:600px) {
+  .pg-shortcodes .sc-args :is(li,:where(.mvx-item)) > :where(.kt-inside-inner-col,.kadence-inner-column-inner){grid-template-columns:1fr}
 }
 }

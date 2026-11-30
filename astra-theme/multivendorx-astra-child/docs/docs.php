@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Is this a BetterDocs page we draw? */
-function mvxt_is_docs_page() {
+function mvx_is_docs_page() {
 	if ( ! post_type_exists( 'docs' ) ) {
 		return false;
 	}
@@ -17,7 +17,7 @@ function mvxt_is_docs_page() {
 }
 
 /** The docs home URL. */
-function mvxt_docs_url() {
+function mvx_docs_url() {
 	$url = get_post_type_archive_link( 'docs' );
 	return $url ? $url : home_url( '/docs/' );
 }
@@ -27,7 +27,7 @@ function mvxt_docs_url() {
  *
  * @return array[] Each: term (WP_Term), docs (WP_Post[]).
  */
-function mvxt_docs_tree() {
+function mvx_docs_tree() {
 	static $tree = null;
 	if ( null !== $tree ) {
 		return $tree;
@@ -67,13 +67,13 @@ function mvxt_docs_tree() {
 }
 
 /** The left docs menu (used on the single doc). */
-function mvxt_docs_nav( $current_id = 0, $current_term = 0 ) {
-	$tree = mvxt_docs_tree();
+function mvx_docs_nav( $current_id = 0, $current_term = 0 ) {
+	$tree = mvx_docs_tree();
 	if ( ! $tree ) {
 		return;
 	}
 	echo '<nav class="dc-nav" aria-label="' . esc_attr__( 'Documentation', 'multivendorx-child' ) . '">';
-	mvxt_docs_search( 'sm' );
+	mvx_docs_search( 'sm' );
 	foreach ( $tree as $node ) {
 		$open = (int) $node['term']->term_id === (int) $current_term;
 		if ( ! $open && $current_id ) {
@@ -83,7 +83,7 @@ function mvxt_docs_nav( $current_id = 0, $current_term = 0 ) {
 				}
 			}
 		}
-		echo '<details class="dc-cat"' . ( $open ? ' open' : '' ) . '><summary><span class="dc-ic">' . mvxt_icon( 'book' ) . '</span><b>' . esc_html( $node['term']->name ) . '</b><span class="dc-n">' . count( $node['docs'] ) . '</span>' . mvxt_icon( 'chev' ) . '</summary><ul>'; // phpcs:ignore
+		echo '<details class="dc-cat"' . ( $open ? ' open' : '' ) . '><summary><span class="dc-ic">' . mvx_icon( 'book' ) . '</span><b>' . esc_html( $node['term']->name ) . '</b><span class="dc-n">' . count( $node['docs'] ) . '</span>' . mvx_icon( 'chev' ) . '</summary><ul>'; // phpcs:ignore
 		foreach ( $node['docs'] as $d ) {
 			$on = (int) $d->ID === (int) $current_id;
 			echo '<li><a href="' . esc_url( get_permalink( $d ) ) . '"' . ( $on ? ' class="on" aria-current="page"' : '' ) . '>' . esc_html( get_the_title( $d ) ) . '</a></li>';
@@ -94,10 +94,10 @@ function mvxt_docs_nav( $current_id = 0, $current_term = 0 ) {
 }
 
 /** Search box that searches the docs only. */
-function mvxt_docs_search( $size = '' ) {
+function mvx_docs_search( $size = '' ) {
 	?>
 	<form class="dc-search<?php echo $size ? ' ' . esc_attr( $size ) : ''; ?>" role="search" method="get" action="<?php echo esc_url( home_url( '/' ) ); ?>">
-		<?php echo mvxt_icon( 'search' ); // phpcs:ignore ?>
+		<?php echo mvx_icon( 'search' ); // phpcs:ignore ?>
 		<input type="search" name="s" placeholder="<?php esc_attr_e( 'Search the docs…', 'multivendorx-child' ); ?>" value="<?php echo esc_attr( get_search_query() ); ?>" aria-label="<?php esc_attr_e( 'Search the docs', 'multivendorx-child' ); ?>">
 		<input type="hidden" name="post_type" value="docs">
 		<?php if ( 'lg' === $size ) : ?><button type="submit" class="btn btn-primary btn-sm"><?php esc_html_e( 'Search', 'multivendorx-child' ); ?></button><?php endif; ?>
@@ -110,7 +110,7 @@ function mvxt_docs_search( $size = '' ) {
  *
  * @return array [ content, toc[] ] with toc rows [ id, text, level ].
  */
-function mvxt_docs_prepare( $content ) {
+function mvx_docs_prepare( $content ) {
 	$toc     = array();
 	$content = preg_replace( '/<a[^>]*class="[^"]*b[ae]tterdocs-anchor[^"]*"[^>]*>.*?<\/a>/is', '', $content );
 	$content = preg_replace_callback(
@@ -138,7 +138,7 @@ function mvxt_docs_prepare( $content ) {
 add_filter(
 	'template_include',
 	function ( $template ) {
-		return mvxt_is_docs_page() ? MVXT_DIR . '/docs/templates/' . ( is_singular( 'docs' ) ? 'single' : 'archive' ) . '.php' : $template;
+		return mvx_is_docs_page() ? MVX_THEME_DIR . '/docs/templates/' . ( is_singular( 'docs' ) ? 'single' : 'archive' ) . '.php' : $template;
 	},
 	10000
 );
@@ -146,8 +146,8 @@ add_filter(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		if ( mvxt_is_docs_page() ) {
-			wp_enqueue_style( 'mvxt-docs', MVXT_URI . '/docs/css/docs.css', array(), mvxt_ver( 'docs/css/docs.css' ) );
+		if ( mvx_is_docs_page() ) {
+			wp_enqueue_style( 'mvx-docs', MVX_THEME_URI . '/docs/css/docs.css', array(), mvx_ver( 'docs/css/docs.css' ) );
 		}
 	},
 	30

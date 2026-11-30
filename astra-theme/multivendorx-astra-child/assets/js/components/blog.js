@@ -4,7 +4,7 @@ jQuery(function ($) {
 
   /* blog: category chips + search */
   $('[data-bl]').each(function () {
-    var $r = $(this), cat = 'All', $q = $('[data-bl-q]');
+    var $r = $(this), cat = 'All', $q = $('.mvx-search');
     function apply() {
       var q = ($q.val() || '').trim().toLowerCase(), n = 0;
       $r.find('.bl-card').each(function () {

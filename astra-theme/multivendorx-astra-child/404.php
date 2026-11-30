@@ -8,5 +8,5 @@
 defined( 'ABSPATH' ) || exit;
 
 get_header();
-echo '<main id="mvxt-main">' . mvxt_render_pattern( '404' ) . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput
+echo '<main id="mvx-main">' . mvx_render_pattern( '404' ) . '</main>'; // phpcs:ignore WordPress.Security.EscapeOutput
 get_footer();

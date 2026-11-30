@@ -8,7 +8,8 @@ jQuery(function ($) {
     function spy() {
       var y = $w.scrollTop() + 170, cur = $a.first();
       $a.each(function () { var $t = $($(this).attr('href')); if ($t.length && $t.offset().top <= y) cur = $(this); });
-      if (!cur.hasClass('on')) { $a.removeClass('on'); cur.addClass('on'); $in.stop().animate({ scrollLeft: cur[0].offsetLeft - 40 }, 250); }
+      var item = mvxItem(cur[0]);
+      if (!$(item).hasClass('on')) { $a.each(function () { $(mvxItem(this)).removeClass('on'); }); $(item).addClass('on'); $in.stop().animate({ scrollLeft: item.offsetLeft - 40 }, 250); }
     }
     $w.on('scroll', spy); spy();
   });

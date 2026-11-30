@@ -5,7 +5,7 @@ jQuery(function ($) {
   /* reveal on scroll + stagger */
   $('[data-stagger]').each(function () {
     var step = +$(this).data('stagger') || 80;
-    $(this).children().each(function (i) { $(this).addClass('rv').css('transition-delay', (i * step) + 'ms'); });
+    $(mvxBox(this)).children().each(function (i) { $(this).addClass('rv').css('transition-delay', (i * step) + 'ms'); });
   });
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { $(e.target).addClass('in'); io.unobserve(e.target); } });
@@ -14,14 +14,14 @@ jQuery(function ($) {
 
   /* count up */
   function countUp(el) {
-    var $e = $(el), to = parseFloat($e.data('to')), dec = ($e.data('to') + '').split('.')[1], d = dec ? dec.length : 0,
-        pre = $e.data('pre') || '', suf = $e.data('suf') || '';
-    $({ v: 0 }).animate({ v: to }, { duration: 1600, easing: 'swing',
-      step: function (v) { $e.text(pre + Number(v.toFixed(d)).toLocaleString('en-US', { minimumFractionDigits: d }) + suf); },
-      complete: function () { $e.text(pre + Number(to).toLocaleString('en-US', { minimumFractionDigits: d }) + suf); } });
+    var $e = $(el), m = /^([^\d]*)([\d,]*\.?\d+)(.*)$/.exec($e.text()); // text before the number, the number, text after it
+    if (!m) return;
+    var to = parseFloat(m[2].replace(/,/g, '')), d = (m[2].split('.')[1] || '').length;
+    function show(v) { $e.text(m[1] + Number(v).toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d }) + m[3]); }
+    $({ v: 0 }).animate({ v: to }, { duration: 1600, easing: 'swing', step: show, complete: function () { show(to); } });
   }
   var co = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) { if (e.isIntersecting) { countUp(e.target); co.unobserve(e.target); } });
   }, { threshold: .6 }) : null;
-  $('.count[data-to]').each(function () { co ? co.observe(this) : countUp(this); });
+  $('.count').each(function () { co ? co.observe(this) : countUp(this); });
 });

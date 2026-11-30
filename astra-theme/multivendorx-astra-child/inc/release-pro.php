@@ -2,12 +2,12 @@
 /**
  * Pro release notes: typed in the Kadence editor, shown like the free release notes.
  *
- * Each version is a Section with the class "rel", inside a Section with the class "mvxt-relpro":
+ * Each version is a Section with the class "rel", inside a Section with the class "mvx-relpro":
  *   text with class rel-ver (1.2.0), text with class rel-date (3 November 2026),
  *   and a list with one change per line ("Added - …", "Fixed - …", "Updated - …").
  * New version: insert the pattern "Pro release: one version" at the top of the list.
  *
- * Shortcode for other pages: [mvxt_release_notes_pro page="release-notes-pro"].
+ * Shortcode for other pages: [mvx_release_notes_pro page="release-notes-pro"].
  *
  * @package MultiVendorX_Child
  */
@@ -15,13 +15,13 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Text of the first element with this class inside $node. */
-function mvxt_relpro_text( DOMXPath $xp, DOMNode $node, $class ) {
+function mvx_relpro_text( DOMXPath $xp, DOMNode $node, $class ) {
 	$n = $xp->query( './/*[contains(concat(" ", normalize-space(@class), " "), " ' . $class . ' ")]', $node );
 	return $n->length ? trim( preg_replace( '/\s+/u', ' ', $n->item( 0 )->textContent ) ) : '';
 }
 
-/** Markup of the "mvxt-relpro" Section → releases in the same shape as mvxt_releases(). */
-function mvxt_relpro_parse( $html ) {
+/** Markup of the "mvx-relpro" Section → releases in the same shape as mvx_releases(). */
+function mvx_relpro_parse( $html ) {
 	if ( ! class_exists( 'DOMDocument' ) || '' === trim( (string) $html ) ) {
 		return array();
 	}
@@ -32,7 +32,7 @@ function mvxt_relpro_parse( $html ) {
 	$xp  = new DOMXPath( $doc );
 	$out = array();
 	foreach ( $xp->query( '//*[contains(concat(" ", normalize-space(@class), " "), " rel ")]' ) as $rel ) {
-		$ver = preg_replace( '/^\s*(version|v)\s*/i', '', mvxt_relpro_text( $xp, $rel, 'rel-ver' ) );
+		$ver = preg_replace( '/^\s*(version|v)\s*/i', '', mvx_relpro_text( $xp, $rel, 'rel-ver' ) );
 		if ( '' === $ver ) {
 			continue;
 		}
@@ -40,27 +40,27 @@ function mvxt_relpro_parse( $html ) {
 		foreach ( $xp->query( './/li', $rel ) as $li ) {
 			$line = trim( preg_replace( '/\s+/u', ' ', $li->textContent ) );
 			if ( '' !== $line ) {
-				$items[] = mvxt_rel_item( $line ); // same types and labels as the free page
+				$items[] = mvx_rel_item( $line ); // same types and labels as the free page
 			}
 		}
 		$out[] = array(
 			'version' => $ver,
-			'time'    => mvxt_rel_time( mvxt_relpro_text( $xp, $rel, 'rel-date' ) ),
+			'date'    => mvx_rel_date( mvx_relpro_text( $xp, $rel, 'rel-date' ) ),
 			'items'   => $items,
 		);
 	}
 	return $out;
 }
 
-/** The "mvxt-relpro" block of a page's content (searched through nested blocks), or null. */
-function mvxt_relpro_find_block( $blocks ) {
+/** The "mvx-relpro" block of a page's content (searched through nested blocks), or null. */
+function mvx_relpro_find_block( $blocks ) {
 	foreach ( (array) $blocks as $b ) {
 		$cls = isset( $b['attrs']['className'] ) ? ' ' . $b['attrs']['className'] . ' ' : '';
-		if ( false !== strpos( $cls, ' mvxt-relpro ' ) ) {
+		if ( false !== strpos( $cls, ' mvx-relpro ' ) ) {
 			return $b;
 		}
 		if ( ! empty( $b['innerBlocks'] ) ) {
-			$f = mvxt_relpro_find_block( $b['innerBlocks'] );
+			$f = mvx_relpro_find_block( $b['innerBlocks'] );
 			if ( $f ) {
 				return $f;
 			}
@@ -70,10 +70,10 @@ function mvxt_relpro_find_block( $blocks ) {
 }
 
 /** Releases typed on a page (newest first, as in the editor). */
-function mvxt_relpro_releases( $post_id = 0 ) {
+function mvx_relpro_releases( $post_id = 0 ) {
 	$content = (string) get_post_field( 'post_content', $post_id ? $post_id : get_queried_object_id() );
-	$b       = false !== strpos( $content, 'mvxt-relpro' ) ? mvxt_relpro_find_block( parse_blocks( $content ) ) : null;
-	return $b ? mvxt_relpro_parse( serialize_block( $b ) ) : array();
+	$b       = false !== strpos( $content, 'mvx-relpro' ) ? mvx_relpro_find_block( parse_blocks( $content ) ) : null;
+	return $b ? mvx_relpro_parse( serialize_block( $b ) ) : array();
 }
 
 /* On the site, the Section shows in the same design as the free release notes. */
@@ -84,25 +84,25 @@ add_filter(
 			return $html;
 		}
 		$cls = isset( $block['attrs']['className'] ) ? ' ' . $block['attrs']['className'] . ' ' : '';
-		if ( false === strpos( $cls, ' mvxt-relpro ' ) ) {
+		if ( false === strpos( $cls, ' mvx-relpro ' ) ) {
 			return $html;
 		}
-		$rel = mvxt_relpro_parse( $html );
-		return $rel ? '<div class="mvxt-release-notes">' . mvxt_release_notes_html( $rel, 'pro-v' ) . '</div>' : $html;
+		$rel = mvx_relpro_parse( $html );
+		return $rel ? '<div class="mvx-release-notes">' . mvx_release_notes_html( $rel, 'pro-v' ) . '</div>' : $html;
 	},
 	20,
 	2
 );
 
 add_shortcode(
-	'mvxt_release_notes_pro',
+	'mvx_release_notes_pro',
 	function ( $atts ) {
 		$atts = shortcode_atts( array( 'page' => 'release-notes-pro' ), $atts );
 		$page = get_page_by_path( $atts['page'] );
 		if ( ! $page || 'publish' !== $page->post_status ) {
 			return '';
 		}
-		mvxt_release_assets();
-		return '<div class="mvxt-release-notes">' . mvxt_release_notes_html( mvxt_relpro_releases( $page->ID ), 'pro-v' ) . '</div>';
+		mvx_release_assets();
+		return '<div class="mvx-release-notes">' . mvx_release_notes_html( mvx_relpro_releases( $page->ID ), 'pro-v' ) . '</div>';
 	}
 );

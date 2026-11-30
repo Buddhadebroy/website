@@ -14,7 +14,7 @@
     }
     var current = null;
     sections.forEach(function(s){ if (s.getBoundingClientRect().top < 140) current = s.id; });
-    links.forEach(function(a){ a.classList.toggle('on', current && a.getAttribute('href') === '#' + current); });
+    links.forEach(function(a){ mvxItem(a).classList.toggle('on', current && a.getAttribute('href') === '#' + current); });
   }
   document.addEventListener('scroll', onScroll, { passive: true });
   onScroll();

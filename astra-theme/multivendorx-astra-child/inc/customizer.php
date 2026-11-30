@@ -10,7 +10,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /** Every setting: key => [ label, type, default ]. */
-function mvxt_settings() {
+function mvx_settings() {
 	return array(
 		'use_header'     => array( __( 'Use the MultiVendorX header', 'multivendorx-child' ), 'checkbox', true ),
 		'use_footer'     => array( __( 'Use the MultiVendorX footer', 'multivendorx-child' ), 'checkbox', true ),
@@ -23,31 +23,31 @@ function mvxt_settings() {
 }
 
 /** Value of a setting. */
-function mvxt_opt( $key ) {
-	return get_theme_mod( 'mvxt_' . $key, mvxt_settings()[ $key ][2] );
+function mvx_opt( $key ) {
+	return get_theme_mod( 'mvx_' . $key, mvx_settings()[ $key ][2] );
 }
 
 add_action(
 	'customize_register',
 	function ( $customizer ) {
-		$customizer->add_panel( 'mvxt', array( 'title' => 'MultiVendorX', 'priority' => 25 ) );
-		$customizer->add_section( 'mvxt_settings', array( 'title' => __( 'Settings', 'multivendorx-child' ), 'panel' => 'mvxt' ) );
+		$customizer->add_panel( 'mvx', array( 'title' => 'MultiVendorX', 'priority' => 25 ) );
+		$customizer->add_section( 'mvx_settings', array( 'title' => __( 'Settings', 'multivendorx-child' ), 'panel' => 'mvx' ) );
 		$sanitize = array(
 			'checkbox' => 'wp_validate_boolean',
 			'url'      => 'esc_url_raw',
 			'email'    => 'sanitize_email',
 			'text'     => 'sanitize_text_field',
 		);
-		foreach ( mvxt_settings() as $key => $field ) {
-			$customizer->add_setting( 'mvxt_' . $key, array( 'default' => $field[2], 'sanitize_callback' => $sanitize[ $field[1] ] ) );
-			$customizer->add_control( 'mvxt_' . $key, array( 'label' => $field[0], 'type' => $field[1], 'section' => 'mvxt_settings' ) );
+		foreach ( mvx_settings() as $key => $field ) {
+			$customizer->add_setting( 'mvx_' . $key, array( 'default' => $field[2], 'sanitize_callback' => $sanitize[ $field[1] ] ) );
+			$customizer->add_control( 'mvx_' . $key, array( 'label' => $field[0], 'type' => $field[1], 'section' => 'mvx_settings' ) );
 		}
 
 		$customizer->add_section(
-			'mvxt_content',
+			'mvx_content',
 			array(
 				'title'       => __( 'Create content', 'multivendorx-child' ),
-				'panel'       => 'mvxt',
+				'panel'       => 'mvx',
 				'description' => __( 'Creates the patterns, the pages and the header menu. Pages, patterns and menus that already exist are not changed, unless you choose to replace the pages.', 'multivendorx-child' ),
 			)
 		);
@@ -59,14 +59,14 @@ add_action(
 		);
 		foreach ( $buttons as $key => $label ) {
 			$customizer->add_control(
-				'mvxt_do_' . $key,
+				'mvx_do_' . $key,
 				array(
 					'type'        => 'button',
-					'section'     => 'mvxt_content',
+					'section'     => 'mvx_content',
 					'settings'    => array(),
 					'input_attrs' => array(
 						'value'     => $label,
-						'class'     => 'button mvxt-do',
+						'class'     => 'button mvx-do',
 						'data-task' => $key,
 						'style'     => 'white-space:normal;height:auto;width:100%',
 					),
@@ -79,13 +79,13 @@ add_action(
 add_action(
 	'customize_controls_enqueue_scripts',
 	function () {
-		wp_enqueue_script( 'mvxt-customizer', MVXT_URI . '/assets/js/components/customizer.js', array( 'jquery', 'customize-controls' ), mvxt_ver( 'assets/js/components/customizer.js' ), true );
+		wp_enqueue_script( 'mvx-customizer', MVX_THEME_URI . '/assets/js/components/customizer.js', array( 'jquery', 'customize-controls' ), mvx_ver( 'assets/js/components/customizer.js' ), true );
 		wp_localize_script(
-			'mvxt-customizer',
-			'mvxtCustomizer',
+			'mvx-customizer',
+			'mvxCustomizer',
 			array(
 				'url'     => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'mvxt_task' ),
+				'nonce'   => wp_create_nonce( 'mvx_task' ),
 				'confirm' => __( 'This replaces your edits on every theme page. The old versions stay in each page\'s revisions. Continue?', 'multivendorx-child' ),
 				'working' => __( 'Working…', 'multivendorx-child' ),
 				'failed'  => __( 'That did not work. Reload this screen and try again.', 'multivendorx-child' ),
