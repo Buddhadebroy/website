@@ -1,6 +1,7 @@
 /**
- * Editor side of Site Logo (Notifima) and Site Menu (Notifima). Plain wp.* globals, no build step.
- * The preview is the real PHP output (ServerSideRender).
+ * Editor side of Site Menu (Notifima). Plain wp.* globals, no build step.
+ * The preview is the real PHP output (ServerSideRender). The logo is now a plain wordmark printed
+ * directly in patterns/site-header.php and site-footer.php — no block needed.
  */
 ( function ( wp ) {
 	var el = wp.element.createElement;
@@ -8,24 +9,6 @@
 	var c = wp.components;
 	var SSR = wp.serverSideRender;
 	var preview = function ( name, a ) { return el( 'div', { style: { pointerEvents: 'none' } }, el( SSR, { block: name, attributes: a } ) ); };
-
-	wp.blocks.registerBlockType( 'notifima/site-logo', {
-		edit: function ( props ) {
-			var a = props.attributes, set = props.setAttributes;
-			return el( 'div', be.useBlockProps(),
-				el( be.InspectorControls, null,
-					el( c.PanelBody, { title: 'Logo' },
-						el( 'p', null, 'The image is Customize → Site Identity → Logo. Without one, the Site Title is shown as the Notifima wordmark.' ),
-						el( c.RangeControl, { label: 'Logo image width (px)', value: a.width, min: 20, max: 400, onChange: function ( v ) { set( { width: v || 130 } ); } } ),
-						el( c.ToggleControl, { label: 'Purple ring after the wordmark', checked: a.dot, onChange: function ( v ) { set( { dot: v } ); } } ),
-						el( c.ToggleControl, { label: 'Link to the home page', checked: a.link, onChange: function ( v ) { set( { link: v } ); } } )
-					)
-				),
-				preview( 'notifima/site-logo', a )
-			);
-		},
-		save: function () { return null; }
-	} );
 
 	wp.blocks.registerBlockType( 'notifima/site-menu', {
 		edit: function ( props ) {

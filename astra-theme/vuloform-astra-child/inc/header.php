@@ -105,13 +105,8 @@ function vf_menu_links( $location = 'vf_header' ) {
 	return vf_nav_links();
 }
 
-/** Register the two blocks used by the header and footer. */
-add_action(
-	'init',
-	function () {
-		wp_register_script( 'vf-site-blocks-editor', VF_URI . '/blocks/site-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render' ), vf_ver( 'blocks/site-editor.js' ), true );
-		register_block_type( VF_DIR . '/blocks/site-logo' );
-		register_block_type( VF_DIR . '/blocks/site-menu' );
-	},
-	20
-);
+/**
+ * The logo (a plain image, same markup as the header) and the menu (plain links from Appearance → Menus,
+ * see vf_menu_links()) are printed directly in patterns/site-header.php and site-footer.php —
+ * no custom block needed for either.
+ */

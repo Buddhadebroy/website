@@ -29,7 +29,7 @@ VuloPilot child theme, but nothing is shared with VuloPilot.
 | `patterns/` | Originals of the 28 **synced patterns** (Inserter → Patterns → VuloForm): every section of every page + whole pages |
 | `template-parts/home/` | One file per Home section: hero, templates, builder, logic, features, compare, embed, privacy, faq, cta |
 | `template-parts/shared/`, `template-parts/blog/` | Sources fold-out; blog index + single post (TOC from the H2s) |
-| `blocks/` | The 4 section blocks (`block.json` + `render.php` each) and `editor.js` (their sidebar); `site-logo/`, `site-menu/` + `site-editor.js` (header and footer blocks) |
+| `blocks/` | The 4 section blocks (`block.json` + `render.php` each) and `editor.js` (their sidebar). The logo and menu are plain PHP in the header/footer patterns, not blocks |
 | `graphic/` | `graphic.php` (loader, `[vf_graphic]`, block **Animated Graphic (VuloForm)**), `parts/` one file per graphic, `block/` |
 | `assets/css/` | `vf-tailwind.css` (compiled), `vf-site.css` (tokens, header, widgets, graphics, blog), `vf-effects.css` (effects), `vf-kadence.css` (the class names the Kadence patterns use) |
 | `assets/js/` | `vf-effects.js` (reveal, scroll, marquee, pointer), `vf-site.js` (header, tabs, FAQ, copy, demos, TOC) |

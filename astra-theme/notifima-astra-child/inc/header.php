@@ -253,7 +253,6 @@ add_action(
 	'init',
 	function () {
 		wp_register_script( 'nf-site-blocks-editor', NF_URI . '/blocks/site-editor.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render' ), nf_ver( 'blocks/site-editor.js' ), true );
-		register_block_type( NF_DIR . '/blocks/site-logo' );
 		register_block_type( NF_DIR . '/blocks/site-menu' );
 	},
 	20

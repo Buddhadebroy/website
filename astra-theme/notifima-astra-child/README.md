@@ -28,7 +28,7 @@ style.css, functions.php     theme header, loads inc/
 inc/                         setup, customizer, design tokens, patterns, pages, header/footer, admin page, helpers
 page-content/                the six pages as Kadence blocks ({{ref:…}} = a shared synced pattern)
 patterns/               the 5 synced patterns: header, footer, and the 3 sections used on several pages
-blocks/site-logo, site-menu  theme blocks used by the header pattern
+blocks/site-menu             theme block used by the header pattern (the logo is a plain wordmark, no block)
 graphic/                     the Animated Graphic block and its 78 parts
 page-templates/              Notifima Canvas (Kadence), Notifima Release Notes (automatic)
 template-parts/blog/         blog index, single post and post card in the same design

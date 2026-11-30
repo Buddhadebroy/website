@@ -19,7 +19,9 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:kadence/column {"borderWidth":["","","",""],"uniqueID":"7_5402fe-ee","kbVersion":2,"className":"vf-ft-card"} -->
 <div class="wp-block-kadence-column kadence-column7_5402fe-ee vf-ft-card"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"borderWidth":["","","",""],"uniqueID":"7_21d004-dc","kbVersion":2,"className":"vf-ft-top"} -->
 <div class="wp-block-kadence-column kadence-column7_21d004-dc vf-ft-top"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"borderWidth":["","","",""],"uniqueID":"7_434a44-07","kbVersion":2,"className":"vf-ft-brand"} -->
-<div class="wp-block-kadence-column kadence-column7_434a44-07 vf-ft-brand"><div class="kt-inside-inner-col"><!-- wp:vuloform/site-logo {"link":false} /-->
+<div class="wp-block-kadence-column kadence-column7_434a44-07 vf-ft-brand"><div class="kt-inside-inner-col"><!-- wp:kadence/image {"id":50,"imgMaxWidth":130,"sizeSlug":"large","linkDestination":"none","uniqueID":"7_f3a1c2-b8"} -->
+<figure class="wp-block-kadence-image kb-image7_f3a1c2-b8 size-large"><img src="https://vuloform.com/wp-content/uploads/2026/11/brand-logo-1024x255.png" alt="" class="kb-img wp-image-50"/></figure>
+<!-- /wp:kadence/image -->
 
 <!-- wp:kadence/advancedheading {"uniqueID":"7_9ac154-10","markBorder":"","markBorderStyles":[{"top":[null,"",""],"right":[null,"",""],"bottom":[null,"",""],"left":[null,"",""],"unit":"px"}],"tabletMarkBorderStyles":[{"top":[null,"",""],"right":[null,"",""],"bottom":[null,"",""],"left":[null,"",""],"unit":"px"}],"mobileMarkBorderStyles":[{"top":[null,"",""],"right":[null,"",""],"bottom":[null,"",""],"left":[null,"",""],"unit":"px"}],"htmlTag":"p","className":"vf-ft-about"} -->
 <p class="kt-adv-heading7_9ac154-10 wp-block-kadence-advancedheading vf-ft-about" data-kb-block="kb-adv-heading7_9ac154-10">Build and review forms inside WordPress. Free, no account, no limits.</p>

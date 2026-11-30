@@ -7,9 +7,8 @@
  *   blocks/compare-tabs        Comparison Table with Tabs (VuloForm)    screenshot 3
  *   blocks/privacy-words       Privacy Scrolling Words (VuloForm)       screenshot 4
  *   graphic/block              Animated Graphic (VuloForm)              any graphic or Home section
- *   blocks/site-logo           Site Logo (VuloForm)                     Site Identity logo + title (header, footer)
- *   blocks/site-menu           Site Menu (VuloForm)                     header links, phone menu, burger
- *   (the last two are registered in inc/header.php)
+ *
+ * The logo and menu are plain PHP in patterns/site-header.php and site-footer.php (vf_menu_links()) — no block.
  *
  * Patterns: synced patterns made from patterns/*.php (inc/patterns.php), category "VuloForm", editable in Appearance → Design → Patterns.
  *

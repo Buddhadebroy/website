@@ -18,7 +18,7 @@ defined( 'ABSPATH' ) || exit;
 <!-- wp:kadence/rowlayout {"uniqueID":"7_e2c28b-5c","htmlTag":"header","columns":1,"colLayout":"equal","align":"full","inheritMaxWidth":true,"padding":[0,0,0,0],"kbVersion":2,"className":"nf-k hdr","anchor":"top"} -->
 <!-- wp:kadence/column {"borderWidth":["","","",""],"uniqueID":"7_c060ff-c9","kbVersion":2,"className":"wrap"} -->
 <div class="wp-block-kadence-column kadence-column7_c060ff-c9 wrap"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"borderWidth":["","","",""],"uniqueID":"7_d80953-3c","kbVersion":2,"className":"hdr-bar"} -->
-<div class="wp-block-kadence-column kadence-column7_d80953-3c hdr-bar"><div class="kt-inside-inner-col"><!-- wp:notifima/site-logo /-->
+<div class="wp-block-kadence-column kadence-column7_d80953-3c hdr-bar"><div class="kt-inside-inner-col"><a class="logo" href="<?php echo esc_url( home_url( '/' ) ); ?>" aria-label="<?php echo esc_attr( sprintf( __( '%s home', 'notifima' ), get_bloginfo( 'name' ) ) ); ?>" rel="home"><?php echo esc_html( get_bloginfo( 'name' ) ); ?><span class="logo-dot"></span></a>
 
 <!-- wp:notifima/site-menu /-->
 

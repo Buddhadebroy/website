@@ -44,7 +44,7 @@ if ( 'icons' === $part ) {
 $tree = nf_menu_tree();
 
 /** The mega panel of one top item: its synced pattern "Site · Mega menu · TITLE" (edit it in Kadence), else built from the menu. */
-$mega = function ( $item ) use ( $data ) {
+$mega = function ( $item ) {
 	$slug = 'mega-' . sanitize_title( $item['title'] );
 	if ( function_exists( 'nf_synced_post' ) && isset( nf_pattern_files()[ $slug ] ) ) {
 		$post = nf_synced_post( $slug );
@@ -54,23 +54,17 @@ $mega = function ( $item ) use ( $data ) {
 		}
 	}
 	$f     = nf_mega_feature();
-	$feat  = '<div class="mg-feat"><div class="mg-mini" aria-hidden="true"><div class="row">' . nf_icon( 'file' ) . ' ' . esc_html( $f['row1'] ?? '' ) . '</div><div class="row">' . nf_icon( 'clock' ) . ' ' . esc_html( $f['row2'] ?? '' ) . '</div></div>'
-		. '<b>' . esc_html( $f['title'] ?? '' ) . '</b><p>' . esc_html( $f['text'] ?? '' ) . '</p><a class="link" href="' . esc_url( $f['url'] ?? '#' ) . '">' . esc_html( $f['link_text'] ?? '' ) . ' ' . nf_icon( 'arrow' ) . '</a></div>';
+	$feat  = '<a class="mr-feat" href="' . esc_url( $f['url'] ?? '#' ) . '"><small>' . esc_html( $f['row1'] ?? '' ) . '</small><b>' . esc_html( $f['title'] ?? '' ) . '</b><em>' . esc_html( $f['link_text'] ?? '' ) . ' ' . nf_icon( 'arrow' ) . '</em></a>';
 	$cols  = '';
 	foreach ( $item['children'] as $group ) {
 		$links = '';
 		$list  = $group['children'] ? $group['children'] : array( $group );
 		foreach ( $list as $l ) {
-			$links .= '<a class="mm" href="' . esc_url( $l['url'] ) . '"><span class="mi">' . nf_icon( $l['icon'] ? $l['icon'] : 'arrow' ) . '</span><span><b>' . esc_html( $l['title'] ) . '</b>' . ( $l['desc'] ? '<small>' . esc_html( $l['desc'] ) . '</small>' : '' ) . '</span></a>';
+			$links .= '<a class="mr-i" href="' . esc_url( $l['url'] ) . '"><span class="ico">' . nf_icon( $l['icon'] ? $l['icon'] : 'arrow' ) . '</span><div><b>' . esc_html( $l['title'] ) . '</b>' . ( $l['desc'] ? '<span>' . esc_html( $l['desc'] ) . '</span>' : '' ) . '</div></a>';
 		}
-		$cols .= '<div class="mg-group">' . ( $group['children'] ? '<h6>' . esc_html( $group['title'] ) . '</h6>' : '' ) . $links . '</div>';
+		$cols .= '<div class="mr-col">' . ( $group['children'] ? '<h6>' . esc_html( $group['title'] ) . '</h6>' : '' ) . $links . '</div>';
 	}
-	$foot = '';
-	if ( ! empty( $data['foot'] ) ) {
-		$foot = '<div class="mg-foot"><span>' . wp_kses( $data['foot']['text'], array( 'b' => array() ) ) . '</span><a class="link" href="' . esc_url( nf_menu_url( $data['foot']['url'] ) ) . '">' . esc_html( $data['foot']['link_text'] ) . ' ' . nf_icon( 'arrow' ) . '</a></div>';
-	}
-	$three = count( $item['children'] ) >= 3 ? ' three' : '';
-	return '<div class="mega"><div class="mega-in">' . $feat . '<div class="mg-cols' . $three . '">' . $cols . $foot . '</div></div></div>';
+	return '<div class="mega"><div class="mega-in mm-res" data-spot>' . $cols . $feat . '</div></div>';
 };
 
 if ( 'drawer' === $part ) {
