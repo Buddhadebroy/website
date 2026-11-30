@@ -46,5 +46,5 @@ const reset = `/* VuloForm – Tailwind compiled for WordPress (utilities scoped
 fs.writeFileSync('assets/css/vf-tailwind.css', reset + root.toString().replace(/\/\*! tailwindcss[^*]*\*\/\n?/, ''));
 fs.unlinkSync(tmp);
 console.log('assets/css/vf-tailwind.css written');
-// Raw colours → design tokens (var(--…)), and data/tokens.json for Customize → VuloForm → Design tokens.
-execSync('node src/build-tokens.mjs', { stdio: 'inherit' });
+// Design tokens now live in assets/css/root-vars.css (hand-maintained, not generated). Write new colours
+// directly as var(--token) in the Tailwind source (e.g. bg-[var(--ink)]) instead of a raw hex value.

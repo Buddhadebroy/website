@@ -33,8 +33,8 @@ graphic/                     the Animated Graphic block and its 78 parts
 page-templates/              Notifima Canvas (Kadence), Notifima Release Notes (automatic)
 template-parts/blog/         blog index, single post and post card in the same design
 data/sample-post.php         the sample blog post (Kadence blocks)
-assets/css                   nf-site.css (header, menus, graphics), nf-blocks.css (only what Kadence has no setting for),
-                             nf-kadence.css (Kadence adjustments), nf-fonts.css
+assets/css                   root-vars.css (design tokens, loaded first), nf-site.css (header, menus, graphics),
+                             nf-blocks.css (only what Kadence has no setting for), nf-kadence.css (Kadence adjustments), nf-fonts.css
 assets/js/nf-site.js         menu, mega menu, phone menu, FAQ, tabs, filters, reveal on scroll
 data/                        pages, menu and design tokens (.php and .json)
 ```

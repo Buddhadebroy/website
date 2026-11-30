@@ -36,7 +36,7 @@ Sizes are now in `rem` (1rem = 16px). That matches your site as long as Astra's 
 | `page-templates/template-home.php` | The Home template (list of sections) |
 | `template-parts/home/`, `template-parts/shared/` | Home sections and shared pieces (plan cards, hero visual, how-it-works) |
 | `blocks/` | Plan Comparison, Checklist, Mega Menu, How It Works Stepper, Product Tour |
-| `assets/css/` | `vp-tailwind.css` (compiled Tailwind, scoped to `.vp-scope`), `vp-site.css` (tokens, header, popup, reveal, zoom), `vp-motion.css` |
+| `assets/css/` | `root-vars.css` (design tokens, loaded first), `vp-tailwind.css` (compiled Tailwind, scoped to `.vp-scope`), `vp-site.css` (header, popup, reveal, zoom), `vp-motion.css` |
 | `assets/js/` | `vp-site.js` (menu, popup, reveal, zoom, count-up, TOC, slider), `vp-motion.js` (animations), `vp-block-kit.js` (editor controls) |
 | `data/` | `registry.json` (all graphic names), `site.json` |
 

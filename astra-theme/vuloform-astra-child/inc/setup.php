@@ -64,7 +64,8 @@ add_action(
 		if ( vf_font_url() ) {
 			wp_register_style( 'vf-font', vf_font_url(), array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters.MissingVersion
 		}
-		wp_register_style( 'vf-tailwind', VF_URI . '/assets/css/vf-tailwind.css', vf_font_url() ? array( 'vf-font' ) : array(), vf_ver( 'assets/css/vf-tailwind.css' ) );
+		wp_register_style( 'vf-root-vars', VF_URI . '/assets/css/root-vars.css', array(), vf_ver( 'assets/css/root-vars.css' ) );
+		wp_register_style( 'vf-tailwind', VF_URI . '/assets/css/vf-tailwind.css', array_merge( array( 'vf-root-vars' ), vf_font_url() ? array( 'vf-font' ) : array() ), vf_ver( 'assets/css/vf-tailwind.css' ) );
 		wp_register_style( 'vf-site', VF_URI . '/assets/css/vf-site.css', array( 'vf-tailwind' ), vf_ver( 'assets/css/vf-site.css' ) );
 		wp_register_style( 'vf-effects', VF_URI . '/assets/css/vf-effects.css', array( 'vf-site' ), vf_ver( 'assets/css/vf-effects.css' ) );
 		wp_register_style( 'vf-kadence', VF_URI . '/assets/css/vf-kadence.css', array( 'vf-effects' ), vf_ver( 'assets/css/vf-kadence.css' ) );
@@ -77,7 +78,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	function () {
-		wp_enqueue_style( 'vf-kadence' ); // pulls in vf-font, vf-tailwind, vf-site, vf-effects
+		wp_enqueue_style( 'vf-kadence' ); // pulls in vf-root-vars, vf-font, vf-tailwind, vf-site, vf-effects
 		wp_enqueue_script( 'vf-site' );   // pulls in vf-effects
 
 		// 1rem = 16px like the original. Astra prints html{font-size:112.5%} for an 18px body font, which scales every rem size by 1.125.
@@ -174,7 +175,7 @@ add_action(
 	'enqueue_block_assets',
 	function () {
 		if ( is_admin() ) {
-			wp_enqueue_style( 'vf-kadence' ); // + vf-font, vf-tailwind, vf-site, vf-effects
+			wp_enqueue_style( 'vf-kadence' ); // + vf-root-vars, vf-font, vf-tailwind, vf-site, vf-effects
 		}
 	}
 );
