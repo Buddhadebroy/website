@@ -29,6 +29,18 @@ figure.wp-block-image.kit-img { display: contents !important; }
   .kit-button, .kit-label, .kit-span, .kit-b, .kit-strong, .kit-em, .kit-small, .kit-time, .kit-code, .kit-i { display: inline; }
 }
 
+/*
+ * Rows (a page's <section>): Kadence puts the row's padding on .kt-row-column-wrap, so the site CSS padding on the
+ * row itself would count twice. The row is full width; the site CSS of its column sets the content width.
+ */
+.wp-block-kadence-rowlayout.kit-row { padding: 0; }
+.wp-block-kadence-rowlayout.kit-row > .kt-row-column-wrap { max-width: none; }
+
+/* Icon lists made from the site's lists: the items act as children of the list block (which has the site's ul
+   classes), and the site CSS draws the bullets. */
+.wp-block-kadence-iconlist.kit-list ul.kt-svg-icon-list { margin: 0; padding: 0; display: contents; }
+.wp-block-kadence-iconlist.kit-list .kt-svg-icon-list-single:empty { display: none; }
+
 /* A Section's inner box fills the Section (equal-height cards, sticky footers …). */
 .wp-block-kadence-column > .kt-inside-inner-col { flex-grow: 1; }
 

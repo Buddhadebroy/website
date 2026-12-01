@@ -16,7 +16,7 @@ import { log } from "../lib/log.ts";
 import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
-import { editorRevealCss, jsClasses, rewriteCss } from "../kadence/css.ts";
+import { editorMainCss, editorRevealCss, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const SKELETON = join(KIT, "theme-skeleton");
 const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
@@ -211,14 +211,16 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const cssFiles = new Set(list.flatMap((p) => p.css).filter((c) => !isExternal(c)));
     const jsFiles = [...new Set(list.flatMap((p) => p.js).filter((j) => !isExternal(j)))];
     const toggled = jsClasses(jsFiles.map((j) => (existsSync(join(stage, j)) ? readFileSync(join(stage, j), "utf8") : "")));
+    // Classes the blocks carry that the JS never adds: kept in the editor reveal rules (see editorRevealCss).
+    const present = new Set(kadence.entries.flatMap((e) => e.classes).filter((c) => !toggled.has(c)));
     for (const css of cssFiles) {
       const file = join(stage, css);
       if (!existsSync(file)) continue;
       const source = readFileSync(file, "utf8");
       writeFileSync(file, rewriteCss(source, kadence.entries, { layer: "site" }));
       // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/assets.php).
-      const editorCss = rewriteCss(source, kadence.entries);
-      const reveal = editorRevealCss(editorCss, toggled);
+      const editorCss = editorMainCss(rewriteCss(source, kadence.entries));
+      const reveal = editorRevealCss(editorCss, toggled, present);
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
     const inline = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
@@ -242,6 +244,13 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       writeFileSync(join(stage, "assets", "kit", "header-site.css"), h.astra.css);
     }
     if (h.footer) writeFileSync(join(hdir, "footer.html"), h.footer);
+    // Sections shared by several pages: the theme makes each a synced pattern (inc/shared.php).
+    if (Object.keys(kadence.shared).length) {
+      const sdir = join(stage, "data", "shared");
+      mkdirSync(sdir, { recursive: true });
+      for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
+      writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
+    }
   }
 
   // 4. Graphics: one PHP file per graphic in graphic/parts/, rendered by the single "{{site_name}} Graphic" block

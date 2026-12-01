@@ -9,9 +9,11 @@
 export type Attrs = Record<string, unknown>;
 
 /** Same escaping WordPress uses for block comment attributes. */
-export function commentAttrs(attrs: Attrs): string {
+export function commentAttrs(attrs: Attrs, keepEmpty: string[] = []): string {
   const clean = Object.fromEntries(
-    Object.entries(attrs).filter(([, v]) => v !== undefined && v !== "" && !(typeof v === "object" && v && !Object.keys(v).length)),
+    Object.entries(attrs).filter(
+      ([k, v]) => v !== undefined && (v !== "" || keepEmpty.includes(k)) && !(typeof v === "object" && v && !Object.keys(v).length),
+    ),
   );
   if (!Object.keys(clean).length) return "";
   return (
@@ -98,5 +100,52 @@ export function image(attrs: Attrs & { url: string; alt: string; className?: str
     `<!-- wp:image${commentAttrs({ ...rest, className: c, anchor })} -->\n` +
     `<figure${idAttr(anchor)} class="${cls("wp-block-image", c)}"><img src="${escAttr(url)}" alt="${escAttr(alt)}"/></figure>\n` +
     `<!-- /wp:image -->`
+  );
+}
+
+export interface RowOptions {
+  tag: string;
+  className?: string;
+  anchor?: string;
+  attrs: Attrs;
+}
+
+/**
+ * Kadence Row Layout, one column, full width (the site CSS sets the content width). Kadence renders its HTML on
+ * the server, so only the comment is saved:
+ *   <tag class="kb-row-layout-wrap … {className}"><div class="kt-row-column-wrap">columns</div></tag>
+ */
+export function row(uid: string, o: RowOptions, columns: string[]) {
+  const attrs: Attrs = {
+    uniqueID: uid,
+    columns: 1,
+    colLayout: "equal",
+    align: "full",
+    maxWidth: 100,
+    maxWidthUnit: "%",
+    htmlTag: o.tag !== "div" ? o.tag : undefined,
+    kbVersion: 2,
+    ...o.attrs,
+    className: cls("kit-row", o.className),
+    anchor: o.anchor,
+  };
+  return `<!-- wp:kadence/rowlayout${commentAttrs(attrs)} -->\n${columns.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`;
+}
+
+/** Kadence Icon List. icon "" = no icon (the site CSS draws its own bullets). */
+export function iconList(uid: string, className: string | undefined, attrs: Attrs, items: string[]) {
+  const c = cls("kit-list", className);
+  return (
+    `<!-- wp:kadence/iconlist${commentAttrs({ uniqueID: uid, icon: "", ...attrs, className: c }, ["icon"])} -->\n` +
+    `<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items${uid} kt-svg-icon-list-columns-1 alignnone ${c}"><ul class="kt-svg-icon-list">${items.join("\n\n")}</ul></div>\n` +
+    `<!-- /wp:kadence/iconlist -->`
+  );
+}
+
+export function listItem(uid: string, content: string, attrs: Attrs = {}) {
+  return (
+    `<!-- wp:kadence/listitem${commentAttrs({ uniqueID: uid, ...attrs })} -->\n` +
+    `<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-${uid}"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">${content}</span></li>\n` +
+    `<!-- /wp:kadence/listitem -->`
   );
 }

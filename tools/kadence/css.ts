@@ -13,11 +13,15 @@
  *        selector also gets those steps, inside :where() so the specificity stays the same.
  *      - Tags Kadence cannot print (li saved as div …) get a class: li → :where(li, .kit-li).
  *      - Images: the block's classes are on the <figure> (display: contents), the rules go to its <img>.
+ *      - A Row Layout (a page's <section>): its padding also goes to .kt-row-column-wrap (where Kadence puts the
+ *        row's padding; bridge.css clears it on the row itself), its flex/grid layout to the plain column that
+ *        holds the section's elements.
+ *      - Icon List (ul of text items): ul > li steps through ul.kt-svg-icon-list, li > x through the text span.
  */
 import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
 
-export type BlockType = "column" | "heading" | "button" | "image" | "graphic";
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list";
 
 /** One converted element: what it became and how CSS can select it. */
 export interface Entry {
@@ -149,6 +153,12 @@ const INNER = /^(flex-direction|flex-wrap|flex-flow|justify-content|justify-item
 const BOTH = /^(display|transition.*|will-change)$/;
 
 const INNER_COL = ":where(.kt-inside-inner-col)";
+const ROW_WRAP = ":where(.kt-row-column-wrap)";
+const ROW_COL = `${ROW_WRAP} > :where(.kit-row-col) > ${INNER_COL}`;
+/** Block types that put wrappers between an element and its children. */
+const WRAPPED = new Set<string>(["column", "row", "list"]);
+const ROW_PAD = /^padding.*$/;
+const ROW_LAYOUT = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*)$/;
 const MAX_VARIANTS = 16;
 
 export interface RewriteOptions {
@@ -167,7 +177,7 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
   const added = new WeakSet<Rule>();
   root.walkRules((rule) => {
     if (isKeyframes(rule) || added.has(rule)) return;
-    let result: { outer: string[]; inner: string[] } | null = null;
+    let result: ReturnType<typeof rewriteSelector> = null;
     try {
       result = rewriteSelector(rule.selector, typesOf, changedTags);
     } catch {
@@ -184,6 +194,19 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
       for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
       added.add(inner);
       rule.after(inner);
+    }
+    // Row Layout: padding → the row's inner wrap, flex/grid → the column holding the section's elements.
+    for (const [sels, re] of [
+      [result.rowPad, ROW_PAD],
+      [result.rowLayout, ROW_LAYOUT],
+    ] as const) {
+      const moved = sels.length ? decls.filter((d) => d.parent && re.test(d.prop.toLowerCase())) : [];
+      if (!moved.length) continue;
+      const r = rule.clone({ selector: sels.join(", ") });
+      r.removeAll();
+      for (const d of moved) r.append(d.clone());
+      added.add(r);
+      rule.after(r);
     }
     rule.selector = result.outer.join(", ");
     if (!rule.nodes.length) rule.remove();
@@ -207,9 +230,11 @@ function rewriteSelector(
   selector: string,
   typesOf: (c: Compound) => Set<BlockType | "any">,
   changedTags: Set<string>,
-): { outer: string[]; inner: string[] } | null {
+): { outer: string[]; inner: string[]; rowPad: string[]; rowLayout: string[] } | null {
   const outer: string[] = [];
   const inner: string[] = [];
+  const rowPad: string[] = [];
+  const rowLayout: string[] = [];
   let changed = false;
   selectorParser((sels) => {
     sels.each((sel) => {
@@ -229,9 +254,11 @@ function rewriteSelector(
           const via: string[] = [];
           const anyL = L.has("any");
           if (L.has("column") || anyL) via.push(`${INNER_COL} > `);
+          if (L.has("row")) via.push(`${ROW_WRAP} > `, `${ROW_COL} > `);
+          if (L.has("list")) via.push(info[i].tag === "li" ? ":where(.kt-svg-icon-list-text) > " : ":where(ul.kt-svg-icon-list) > ");
           if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
-          const keepDirect = anyL || !L.has("column") || [...L].some((t) => t !== "column");
+          const keepDirect = anyL || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
           if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image) > `]))];
@@ -266,11 +293,18 @@ function rewriteSelector(
         }
         changed = true;
       }
+      if (subject.has("row") && !hasPseudoElement) {
+        for (const v of variants) {
+          rowPad.push(`${v} > ${ROW_WRAP}`);
+          rowLayout.push(`${v} > ${ROW_COL}`);
+        }
+        changed = true;
+      }
       outer.push(...variants);
     });
   }).processSync(selector);
   if (!changed) return null;
-  return { outer: [...new Set(outer)], inner: [...new Set(inner)] };
+  return { outer: [...new Set(outer)], inner: [...new Set(inner)], rowPad: [...new Set(rowPad)], rowLayout: [...new Set(rowLayout)] };
 }
 
 /** One compound as text, with tags Kadence cannot print widened to their kit-<tag> class. */
@@ -302,7 +336,10 @@ const REVEAL = /^(opacity|transform|translate|scale|rotate|visibility|filter|cli
  * would stay invisible. For every rule that only reveals (opacity, transform, visibility …) through a class the JS
  * adds, the same rule without that class: the editor shows the final state.
  */
-export function editorRevealCss(css: string, toggled: Set<string>): string {
+/**
+ * @param present classes the blocks always carry: never removed.
+ */
+export function editorRevealCss(css: string, toggled: Set<string>, present: Set<string> = new Set()): string {
   const out: string[] = [];
   let root: Root;
   try {
@@ -318,10 +355,24 @@ export function editorRevealCss(css: string, toggled: Set<string>): string {
     let selector = "";
     try {
       selector = selectorParser((sels) => {
-        sels.walkClasses((c) => {
-          if (toggled.has(c.value)) {
-            found = true;
-            c.remove();
+        // The first class of each compound stays (".rv.in" → ".rv", ".rv.l.in" → ".rv.l"): it names the element, and
+        // the JS may add it too. The other classes the JS adds are removed, unless the blocks carry them already.
+        sels.each((sel) => {
+          let first = true;
+          for (const n of [...sel.nodes]) {
+            if (n.type === "combinator") {
+              first = true;
+              continue;
+            }
+            if (n.type !== "class") continue;
+            if (first) {
+              first = false;
+              continue;
+            }
+            if (toggled.has(n.value) && !present.has(n.value)) {
+              found = true;
+              n.remove();
+            }
           }
         });
       }).processSync(rule.selector);
@@ -332,4 +383,31 @@ export function editorRevealCss(css: string, toggled: Set<string>): string {
     out.push(`${selector}{${decls.map((d) => `${d.prop}:${d.value}${d.important ? " !important" : ""}`).join(";")}}`);
   });
   return out.join("\n");
+}
+
+/**
+ * Editor copy of the site CSS: rules written for <main> also match the editor canvas (.is-root-container holds the
+ * page's blocks there; the editor has no <main>). :where() keeps the rule's specificity a little under the original.
+ */
+export function editorMainCss(css: string): string {
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return css;
+  }
+  const fix = selectorParser((sels) => {
+    sels.walkTags((t) => {
+      if (t.value.toLowerCase() === "main") t.replaceWith(selectorParser.string({ value: ":where(main, .is-root-container)" }));
+    });
+  });
+  root.walkRules((rule) => {
+    if (isKeyframes(rule) || !/\bmain\b/i.test(rule.selector)) return;
+    try {
+      rule.selector = fix.processSync(rule.selector);
+    } catch {
+      /* a selector postcss-selector-parser cannot read: left as it is */
+    }
+  });
+  return root.toString();
 }

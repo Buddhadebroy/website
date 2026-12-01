@@ -4,6 +4,8 @@
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
  *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
+ *   2a. a page's top-level <section>                    → Row Layout      (row.ts)
+ *   2b. <ul>/<ol> of text-only items                    → Icon List       (list.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
  *   4. links with only text                             → Buttons         (button.ts), grouped with their neighbours
  *   5. holds links and no loose text                    → Column
@@ -18,6 +20,8 @@ import { columnBlock } from "./column.ts";
 import { headingBlock, textRunBlock } from "./heading.ts";
 import { graphicBlock } from "./graphic.ts";
 import { imageBlock } from "./image.ts";
+import { ROW_TAG, rowBlock } from "./row.ts";
+import { isSimpleList, listBlock } from "./list.ts";
 
 const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
 const isInlineNode = (n: ChildNode) =>
@@ -32,6 +36,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
+  if (el.name === ROW_TAG && !ctx.inRow) return rowBlock(el, ctx);
+  if (isSimpleList(el)) return listBlock(el, ctx);
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
   if (inlineOnly(el)) return headingBlock(el, ctx);

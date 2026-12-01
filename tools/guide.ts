@@ -125,25 +125,96 @@ export function writeGuide(site: string): string {
   lines.push("");
   lines.push(`Built ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Everything is in this folder (\`delivery/${site}/\`):`);
   lines.push("");
+  // Menu and mega menus from the theme's data (the user adds them by hand).
+  const menuData = (() => {
+    try {
+      return JSON.parse(inZip("data/header/menu.json") || "{}") as {
+        menu?: { title: string; url: string; mega?: string; children?: { title: string; url: string }[] }[];
+        megas?: Record<string, { title: string }>;
+      };
+    } catch {
+      return {};
+    }
+  })();
+  const megas = Object.entries(menuData.megas ?? {});
+  const sharedData = (() => {
+    try {
+      return JSON.parse(inZip("data/shared.json") || "{}") as Record<string, { title: string; pages: string[] }>;
+    } catch {
+      return {};
+    }
+  })();
+  const titleOf = (key: string) => manifest.pages.find((p) => p.key === key)?.title ?? key;
+  const front = manifest.pages.find((p) => p.frontPage);
+  let step = 0;
+  const h2 = (t: string) => lines.push(`## ${++step}. ${t}`);
+
   lines.push(`| What | File |`);
   lines.push(`|---|---|`);
   lines.push(`| Theme zip | \`${zipName}\` |`);
-  lines.push(`| Kadence code, one file per page | \`kadence/<page>.html\` |`);
+  if (megas.length) lines.push(`| Mega menu code | \`kadence/mega-menus/<name>.html\` |`);
+  lines.push(`| Page code, one file per page | \`kadence/<page>.html\` |`);
   lines.push("");
-  lines.push("## 1. Install once");
-  lines.push("1. Plugins: install and activate **Kadence Blocks**. Themes: install **Astra** (parent theme).");
-  lines.push(`2. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Activate.`);
-  lines.push("3. Settings → Permalinks → **Post name** → Save.");
+  lines.push("Do the steps in this order.");
   lines.push("");
-  lines.push("On activation the theme sets up the header (Astra Header Builder), the menu (Appearance → Menus), the mega menus (Appearance → Mega Menus) and the footer. Nothing to paste for those.");
+
+  h2("Upload the theme");
+  lines.push("1. Plugins → Add New: install and activate **Kadence Blocks**.");
+  lines.push("2. Appearance → Themes → Add New: install **Astra** (the parent theme, do not activate it).");
+  lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate**.`);
   lines.push("");
-  lines.push("## 2. Pages");
-  lines.push("For each page: Pages → Add New → title and slug from the table → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → Publish.");
+  lines.push("Activating fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
+  const sharedList = Object.values(sharedData);
+  if (sharedList.length) {
+    lines.push("");
+    lines.push(`It also creates **${sharedList.length} shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these.`);
+    lines.push("");
+    lines.push("| Pattern | Used on |");
+    lines.push("|---|---|");
+    for (const x of sharedList) lines.push(`| **${manifest.site}: ${x.title}** | ${x.pages.map(titleOf).join(", ")} |`);
+  }
   lines.push("");
-  lines.push("**Graphics and animations are already inside the code.** Each graphic is a *" + manifest.site + " Graphic* block in its section, and the animations come from the theme's CSS and JS, so there is nothing to add by hand. The lists below only show where each one is.");
+
+  h2("Settings");
+  lines.push("1. Settings → Permalinks → **Post name** → Save Changes.");
   lines.push("");
-  const front = manifest.pages.find((p) => p.frontPage);
-  if (front) lines.push(`Then Settings → Reading → *A static page* → Homepage: **${front.title}**.`);
+
+  if (megas.length) {
+    h2("Mega menus");
+    lines.push("For each row: Appearance → **Mega Menus** → Add New → type the **title** exactly as shown (the title picks the panel's style) → ⋮ menu (top right) → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.");
+    lines.push("");
+    lines.push("| # | Title | File |");
+    lines.push("|---|---|---|");
+    megas.forEach(([k, m], i) => lines.push(`| ${i + 1} | **${m.title}** | \`kadence/mega-menus/${k}.html\` |`));
+    lines.push("");
+  }
+
+  if (menuData.menu?.length) {
+    h2("Menu");
+    lines.push(`1. Appearance → Menus → **create a new menu** → name: **${manifest.site} Menu** → Create Menu.`);
+    lines.push("2. Add the items below as **Custom Links** (URL + Link Text), in this order. Drag sub items under their parent (slightly to the right).");
+    if (megas.length) lines.push("3. Items with a mega menu: open the item (click its arrow) → **Mega menu** → choose it. Their URL is `#`.");
+    lines.push(`${megas.length ? 4 : 3}. Menu Settings → Display location: tick **Primary Menu** and **Mobile Menu** → **Save Menu**.`);
+    lines.push("");
+    lines.push("| # | Link Text | URL | Sub item of | Mega menu |");
+    lines.push("|---|---|---|---|---|");
+    let n = 0;
+    for (const item of menuData.menu) {
+      const mega = item.mega ? menuData.megas?.[item.mega]?.title ?? item.mega : "";
+      lines.push(`| ${++n} | **${item.title}** | \`${item.url}\` | – | ${mega || "–"} |`);
+      for (const c of item.children ?? []) lines.push(`| ${++n} | ${c.title} | \`${c.url}\` | ${item.title} | – |`);
+    }
+    lines.push("");
+    if (megas.length) lines.push("On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.");
+    lines.push("");
+  }
+
+  h2("Pages, one by one");
+  lines.push("For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.");
+  lines.push("");
+  lines.push("**Graphics and animations are already inside the code.** Each graphic is a *" + manifest.site + " Graphic* block in its section, and the animations come from the theme's CSS and JS, so there is nothing to add by hand. The section lists at the end only show where each one is.");
+  lines.push("");
+  if (front) lines.push(`When the pages are in: Settings → Reading → *Your homepage displays*: **A static page** → Homepage: **${front.title}** → Save.`);
   lines.push("");
   lines.push("| # | Page title | Slug | File | Sections | Graphics |");
   lines.push("|---|---|---|---|---|---|");
@@ -164,7 +235,7 @@ export function writeGuide(site: string): string {
     lines.push(`| ${i + 1} | ${p.title} | \`${p.slug}\`${p.frontPage ? " (home)" : ""} | \`${p.file}\` | ${secs.length} | ${p.graphics ?? 0} |`);
   });
   lines.push("");
-  lines.push("## 3. Sections of every page");
+  h2("Sections of every page (for reference)");
   lines.push("In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.");
   for (const { p, secs } of pageSections) {
     lines.push("");
@@ -175,7 +246,12 @@ export function writeGuide(site: string): string {
     lines.push("|---|---|---|---|---|");
     secs.forEach((s, i) => {
       const cls = /"className":"([^"]*)"/.exec(s.attrs)?.[1].replace(/\bkit-[\w-]+/g, "").trim() ?? "";
-      const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/.exec(s.code);
+      const sharedKey = /^<!-- wp:block \{"kitShared":"([\w-]+)"\}/.exec(s.code)?.[1];
+    if (sharedKey) {
+      lines.push(`| ${i + 1} | ↺ shared pattern: **${sharedData[sharedKey]?.title ?? sharedKey}** (edit in Appearance → Patterns) | – | – | – |`);
+      return;
+    }
+    const heading = /<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/.exec(s.code);
       const title = heading ? text(heading[1]) : text(s.code).slice(0, 60);
       const names = [...s.code.matchAll(/wp:[\w-]+\/graphic \{"name":"([\w-]+)"/g)].map((m) => m[1]);
       const gList = names.map((n) => `\`${n}\``).join(", ") || "–";

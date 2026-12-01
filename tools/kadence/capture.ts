@@ -31,10 +31,12 @@ export const PROPS = [
   "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
   "borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius",
   "fontSize", "lineHeight", "fontWeight", "fontStyle", "letterSpacing", "textTransform", "textAlign", "maxWidth",
+  "boxShadow", "textShadow",
 ] as const;
 export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar). */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth";
+/** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -53,6 +55,7 @@ export const DEFAULTS: Partial<Record<Prop, string>> = {
   borderTopStyle: "none", borderRightStyle: "none", borderBottomStyle: "none", borderLeftStyle: "none",
   borderTopLeftRadius: "0px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px", borderBottomLeftRadius: "0px",
   fontStyle: "normal", letterSpacing: "normal", textTransform: "none", textAlign: "start", maxWidth: "none",
+  boxShadow: "none", textShadow: "none",
 };
 
 /** Stored values → full values (missing ones read as DEFAULTS). */
@@ -135,9 +138,21 @@ export async function capture(html: string, dir: string, name: string): Promise<
   writeFileSync(file, html.replace(/<\/head>/i, `${still}</head>`));
   const page = await b.newPage();
   try {
-    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "no-preference" }]);
     await page.setViewport({ width: 1440, height: 900 });
     await page.goto(pathToFileURL(file).href, { waitUntil: "load", timeout: 60000 });
+    // Endless animations, read before reduced motion is on (the site CSS may stop them then).
+    const looping = new Set(
+      await page.evaluate(() =>
+        Array.from(document.querySelectorAll<HTMLElement>("[data-kid]"))
+          .filter((el) => [null, "::before", "::after"].some((p) => {
+            const cs = getComputedStyle(el, p);
+            return cs.animationName !== "none" && /infinite/.test(cs.animationIterationCount);
+          }))
+          .map((el) => el.dataset.kid!),
+      ),
+    );
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
     await page.evaluate(async () => {
       await document.fonts.ready;
       // Scroll through the page once, so elements that appear on scroll get their final state.
@@ -166,6 +181,7 @@ export async function capture(html: string, dir: string, name: string): Promise<
           (c[d] as Record<string, string>)[p] = runs.every((r) => r[p] === v) ? v : "";
         }
       }
+      if (looping.has(kid)) (c.desktop as Record<string, string>).looping = "1";
       result.set(kid, revive(c));
     }
   } catch (e) {

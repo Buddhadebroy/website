@@ -5,16 +5,18 @@
  *   Header      Astra's own header: Appearance → Customize → Header Builder. data/header/astra.json holds the
  *               Customizer values taken from the site: top bar (HTML 1), icon links (HTML 2), main button
  *               (Button 1), logo, heights, colours and menu font. They are written once, then they are yours.
- *   Menu        "{{site_name}} Menu" in Appearance → Menus, in Astra's Primary Menu and Mobile Menu locations.
- *   Mega menus  Appearance → Mega Menus: one post per mega menu, edited with Kadence. A top-level menu item shows
- *               one: Appearance → Menus → open the item → "Mega menu". Phones show the item's sub items instead.
+ *   Mega menus  Appearance → Mega Menus: one post per mega menu. You add them: paste kadence/mega-menus/<name>.html
+ *               (delivered next to the zip) in the Code editor. A top-level menu item shows one: Appearance → Menus
+ *               → open the item → "Mega menu". Phones show the item's sub items instead.
+ *   Menu        You add it in Appearance → Menus (GUIDE.md lists the items) and set it as Primary and Mobile Menu.
  *   Footer      "{{site_name}} Footer" synced pattern (inc/layout.php prints it).
  *
  * The look Astra has no setting for (rounded bar, shadow, sticky, the mega panels) is the site CSS:
  * assets/kit/header-site.css (the site's header rules on Astra's markup) and assets/kit/header.css.
  *
- * Created when the theme is activated, and from Appearance → Themes (notice) or the Customizer ({{site_name}}
- * section) when one is missing. Existing ones are never changed, so your edits are kept.
+ * On activation the theme sets up Astra's header settings, the logo and the footer (never changed after that, so your
+ * edits are kept). The menu and the mega menus are yours to add; only the local dev site creates them
+ * ({{prefix}}_setup_header( true ), tools/dev/setup.sh).
  *
  * @package {{package}}
  */
@@ -64,7 +66,16 @@ function {{prefix}}_mega_post( $key ) {
 
 /** A mega menu as HTML: its blocks inside the site's panel element. */
 function {{prefix}}_mega_html( $id ) {
-	$class   = (string) get_post_meta( $id, '_{{prefix}}_mega_class', true );
+	$class = (string) get_post_meta( $id, '_{{prefix}}_mega_class', true );
+	if ( '' === $class ) {
+		// A mega menu added by hand: the site's panel class from the menu data, by its title.
+		$title = strtolower( trim( (string) get_the_title( $id ) ) );
+		foreach ( (array) ( {{prefix}}_data( 'header/menu' )['megas'] ?? array() ) as $mega ) {
+			if ( strtolower( (string) $mega['title'] ) === $title ) {
+				$class = (string) ( $mega['className'] ?? '' );
+			}
+		}
+	}
 	$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
 	return '<div class="' . esc_attr( ( $class ? $class : 'mega' ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
 }
@@ -151,18 +162,9 @@ function {{prefix}}_menu_item_args( $title, $url ) {
 
 /** What is still missing: list of names. */
 function {{prefix}}_header_missing() {
-	$data    = {{prefix}}_data( 'header/menu' );
 	$theme   = {{prefix}}_data( 'theme' );
 	$missing = array();
-	foreach ( (array) ( $data['megas'] ?? array() ) as $key => $mega ) {
-		if ( ! {{prefix}}_mega_post( $key ) ) {
-			/* translators: %s: menu item title */
-			$missing[] = sprintf( __( '%s mega menu', '{{text_domain}}' ), $mega['title'] );
-		}
-	}
-	if ( ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( '{{site_name}} Menu' ) ) {
-		$missing[] = '{{site_name}} Menu';
-	}
+	// The menu and mega menus are added by hand (GUIDE.md), so only the footer is checked.
 	$footer = (string) ( $theme['footerPattern'] ?? '' );
 	if ( $footer && '' !== {{prefix}}_header_file( 'footer' ) && ! {{prefix}}_post_by_title( 'wp_block', $footer ) ) {
 		$missing[] = $footer;
@@ -242,14 +244,14 @@ function {{prefix}}_setup_astra() {
 }
 
 /** Create what is missing. Returns the names created. */
-function {{prefix}}_setup_header() {
+function {{prefix}}_setup_header( $with_menu = false ) {
 	$data    = {{prefix}}_data( 'header/menu' );
 	$theme   = {{prefix}}_data( 'theme' );
 	$created = array();
 
-	// 1. Mega menus (Appearance → Mega Menus).
+	// 1. Mega menus (Appearance → Mega Menus): only for the local dev site; you add them by hand.
 	$mega_ids = array();
-	foreach ( (array) ( $data['megas'] ?? array() ) as $key => $mega ) {
+	foreach ( $with_menu ? (array) ( $data['megas'] ?? array() ) : array() as $key => $mega ) {
 		$post = {{prefix}}_mega_post( $key );
 		if ( $post ) {
 			$mega_ids[ $key ] = $post->ID;
@@ -273,7 +275,7 @@ function {{prefix}}_setup_header() {
 	}
 
 	// 2. The menu (Appearance → Menus), in Astra's Primary Menu and Mobile Menu locations.
-	if ( ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( '{{site_name}} Menu' ) ) {
+	if ( $with_menu && ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( '{{site_name}} Menu' ) ) {
 		$menu_id = wp_create_nav_menu( '{{site_name}} Menu' );
 		if ( ! is_wp_error( $menu_id ) ) {
 			foreach ( (array) $data['menu'] as $item ) {
@@ -578,7 +580,7 @@ add_action(
 				esc_html__( '{{site_name}} theme: not created yet:', '{{text_domain}}' ),
 				esc_html( implode( ', ', $missing ) ),
 				esc_url( {{prefix}}_setup_header_url() ),
-				esc_html__( 'Create menu, mega menus and footer', '{{text_domain}}' )
+				esc_html__( 'Create the footer', '{{text_domain}}' )
 			);
 		}
 	}
@@ -596,7 +598,7 @@ add_action(
 				'title'       => '{{site_name}}',
 				'priority'    => 1,
 				'description' => $missing
-					? sprintf( '%s %s. <a class="button" href="%s">%s</a><br><br>%s', esc_html__( 'Not created yet:', '{{text_domain}}' ), esc_html( implode( ', ', $missing ) ), esc_url( {{prefix}}_setup_header_url() ), esc_html__( 'Create menu, mega menus and footer', '{{text_domain}}' ), $help )
+					? sprintf( '%s %s. <a class="button" href="%s">%s</a><br><br>%s', esc_html__( 'Not created yet:', '{{text_domain}}' ), esc_html( implode( ', ', $missing ) ), esc_url( {{prefix}}_setup_header_url() ), esc_html__( 'Create the footer', '{{text_domain}}' ), $help )
 					: $help,
 			)
 		);

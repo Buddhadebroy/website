@@ -37,12 +37,13 @@ $t = $t( "theme" );
 $site = json_decode( file_get_contents( "'$M'" ), true )["site"];
 // Also the header pattern and Kadence navigation of older builds.
 foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $post ) {
-  if ( "wp_block" !== $post->post_type || in_array( $post->post_title, array( $t["footerPattern"] ?? "", $site . " Header" ), true ) ) wp_delete_post( $post->ID, true );
+  if ( "wp_block" !== $post->post_type || get_post_meta( $post->ID, "_" . $p . "_shared_key", true ) || in_array( $post->post_title, array( $t["footerPattern"] ?? "", $site . " Header" ), true ) ) wp_delete_post( $post->ID, true );
 }
 $menu = wp_get_nav_menu_object( $site . " Menu" );
 if ( $menu ) wp_delete_nav_menu( $menu->term_id );
 delete_option( $p . "_astra_done" );
 update_option( $p . "_header_done", 1, false );
 $setup = $p . "_setup_header";
-echo "created: " . implode( ", ", $setup() ) . "\n";'
+$shared = $p . "_setup_shared";
+echo "created: " . implode( ", ", array_merge( $setup( true ), $shared() ) ) . "\n";'
 echo "pages: $(wp post list --post_type=page --format=count)"

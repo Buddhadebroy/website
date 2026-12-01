@@ -25,6 +25,8 @@ export interface ConvertContext {
   dynamic: DynamicRule[];
   /** Every converted element, for the CSS rewrite. */
   entries: Entry[];
+  /** Inside a Row Layout (rows are not nested). */
+  inRow?: boolean;
   /** kit-s-<hash> class → the inline style it replaces. */
   inlineCss: Map<string, string>;
 }

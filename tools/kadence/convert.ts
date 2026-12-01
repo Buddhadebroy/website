@@ -34,6 +34,7 @@ import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } fro
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
 import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
 import { astraHeader, type AstraHeader } from "./astra-header.ts";
+import { shareSections, type SharedSection } from "./shared.ts";
 
 export interface KadenceOptions {
   /** Live site address, e.g. https://multivendorx.com. Without it links are root-relative (/pricing/). */
@@ -57,6 +58,8 @@ export interface KadenceResult {
   inlineCss: Map<string, string>;
   /** Header and footer block code for the theme (data/header/). */
   header: HeaderParts;
+  /** Sections that are the same on several pages: synced patterns (data/shared/). */
+  shared: Record<string, SharedSection>;
 }
 
 export interface HeaderParts {
@@ -94,6 +97,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     svgs: s.svgs,
     scripts: [],
     where: scope.replace(/^\w+:/, ""),
+    inRow: !scope.startsWith("page:"), // header and footer: no rows
     stats: { blocks: 0, graphics: 0 },
     computed,
     dynamic: s.dynamic,
@@ -112,6 +116,43 @@ function mark(doc: Document) {
   let n = 0;
   const body = findOne((e) => e.name === "body", doc.children, true);
   for (const el of findAll(() => true, body ? body.children : doc.children)) el.attribs["data-kid"] = String(++n);
+}
+
+/** A section part with this many endless animations (outside graphics) becomes one graphic block. */
+const LOOPS_FOR_GRAPHIC = 3;
+
+/**
+ * Sections with a lot of motion: the smallest element that holds all of a section's endlessly animated elements
+ * becomes a graphic (data-graphic), so it looks and moves exactly like the site. Its text stays editable only
+ * when it is outside that element.
+ */
+function loopingGraphics(main: Element, computed: Map<string, Computed>, isGraphic: (el: Element) => boolean): number {
+  const inGraphic = (el: Element) => {
+    for (let p: Element | null = el; p && p !== main; p = p.parent as Element | null) if (isGraphic(p)) return true;
+    return false;
+  };
+  const sections = findAll((e) => e.name === "section", main.children).filter(
+    (e) => !hasAncestor(e, main, (a) => a.name === "section"),
+  );
+  let count = 0;
+  for (const sec of sections) {
+    const loops = findAll((e) => computed.get(e.attribs["data-kid"] ?? "")?.desktop.looping === "1", [sec]).filter((e) => !inGraphic(e));
+    if (loops.length < LOOPS_FOR_GRAPHIC) continue;
+    let lca: Element = loops[0];
+    const contains = (a: Element, b: Element) => {
+      for (let p: Element | null = b; p; p = p.parent as Element | null) if (p === a) return true;
+      return false;
+    };
+    while (lca !== sec && !loops.every((l) => contains(lca, l))) lca = lca.parent as Element;
+    lca.attribs["data-graphic"] = "";
+    count++;
+  }
+  return count;
+}
+
+function hasAncestor(el: Element, stop: Element, test: (a: Element) => boolean) {
+  for (let p = el.parent as Element | null; p && p !== stop; p = p.parent as Element | null) if (test(p)) return true;
+  return false;
 }
 
 export const themeUrl = (slug: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/${slug}`;
@@ -199,6 +240,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const navOf = new Map(config.pages(contextless(site)).map((p) => [p.file, p.nav]));
   const pages: Record<string, unknown>[] = [];
   let header: HeaderParts = { menu: [], megas: {} };
+  const codes = new Map<string, string>();
   const cssSources = [...cssFiles].map(read);
   for (const file of files) {
     const key = pageKey(file);
@@ -210,8 +252,10 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const titleEl = findOne((e) => e.name === "title", doc.children, true);
     const title = titleEl ? textContent(titleEl).trim() : key;
     const { main, before, after } = bodyParts(doc);
+    const looped = main ? loopingGraphics(main, computed, s.graphics.isGraphic) : 0;
+    if (looped) log.info(`${key}: ${looped} animated part${looped > 1 ? "s" : ""} → graphic blocks`);
     const page = convertNodes(main?.children ?? [], context(`page:${key}`, s, computed, key), rw);
-    writeFileSync(join(out, `${key}.html`), page.code);
+    codes.set(key, page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
     pages.push({
@@ -232,8 +276,19 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     }, rw, prefix, computed, cssSources);
   }
   await closeBrowser();
+  // Sections that are the same on several pages: one synced pattern each (shared.ts).
+  const { pages: finalCodes, shared } = shareSections(codes, prefix);
+  for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), code);
+  if (Object.keys(shared).length) {
+    log.ok(`${Object.keys(shared).length} sections shared by several pages → synced patterns: ${Object.values(shared).map((x) => `${x.title} (${x.pages.length} pages)`).join(", ")}`);
+  }
   log.ok(`${pages.length} pages → delivery/${site}/kadence/`);
   if (styled) log.info(`computed styles of ${styled} elements → Kadence settings`);
+  // Mega menus: pasted by the user into Appearance → Mega Menus (see GUIDE.md).
+  if (Object.keys(header.megas).length) {
+    mkdirSync(join(out, "mega-menus"), { recursive: true });
+    for (const [k, m] of Object.entries(header.megas)) writeFileSync(join(out, "mega-menus", `${k}.html`), m.code);
+  }
   if (header.astra) log.ok(`header: Astra header, menu of ${header.menu.length} items (${Object.keys(header.megas).length} mega menus), footer${header.footer ? "" : " (none)"} → theme data/header/`);
 
   writeFileSync(
@@ -243,7 +298,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphic/parts/)`);
-  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header };
+  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared };
 }
 
 /**
@@ -284,7 +339,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v2").update(html); // v2: header sizes (boxHeight/boxWidth)
+  const hash = createHash("md5").update("v3").update(html); // v3: shadows and animations
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

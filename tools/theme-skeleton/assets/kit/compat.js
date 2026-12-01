@@ -8,7 +8,7 @@
 		return;
 	}
 	var wrapper = function ( el ) {
-		return !! el && 1 === el.nodeType && ( el.classList.contains( 'kt-inside-inner-col' ) || el.classList.contains( 'kit-btns' ) || el.classList.contains( 'kt-btn-inner-text' ) );
+		return !! el && 1 === el.nodeType && ( el.classList.contains( 'kt-inside-inner-col' ) || el.classList.contains( 'kt-row-column-wrap' ) || el.classList.contains( 'kit-row-col' ) || el.classList.contains( 'kt-svg-icon-list' ) || el.classList.contains( 'kit-btns' ) || el.classList.contains( 'kt-btn-inner-text' ) );
 	};
 	$.fn.parent = function ( selector ) {
 		var out = [];

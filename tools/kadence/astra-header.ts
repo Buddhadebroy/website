@@ -98,6 +98,12 @@ function radius(c: Computed | undefined) {
   };
 }
 
+/** An element's height without its top and bottom border (Astra adds the border to its height settings). */
+function inner(v: Computed["desktop"]) {
+  const h = num((v as Record<string, string>).boxHeight);
+  return h === undefined ? undefined : h - (num(v.borderTopWidth) ?? 0) - (num(v.borderBottomWidth) ?? 0);
+}
+
 const fontSize = (c: Computed | undefined) => ({ ...perDevice(c, (v) => num(v.fontSize)), "desktop-unit": "px", "tablet-unit": "px", "mobile-unit": "px" });
 
 /**
@@ -209,7 +215,8 @@ export function astraHeader(
   if (topbar) {
     s["header-html-1"] = astraHtml(topbar.children, rw, prefix);
     const tc = c(topbar);
-    const h = perDevice(tc, (v) => num((v as Record<string, string>).boxHeight));
+    // Astra adds the row's border to this height, so it is the height without the border.
+    const h = perDevice(tc, (v) => inner(v));
     if (h.desktop !== "") s["hba-header-height"] = h;
     s["hba-header-bg-obj-responsive"] = background(color(tc?.desktop.backgroundColor) ?? "");
     const border = num(tc?.desktop.borderBottomWidth) ?? 0;
@@ -219,7 +226,7 @@ export function astraHeader(
 
   // Header row: height and background of the bar.
   const bc = c(bar);
-  const height = perDevice(bc, (v) => num((v as Record<string, string>).boxHeight));
+  const height = perDevice(bc, (v) => inner(v));
   if (height.desktop !== "") s["hb-header-height"] = height;
   s["hb-header-bg-obj-responsive"] = background(color(bc?.desktop.backgroundColor) ?? "");
   s["hb-header-main-sep"] = 0;
