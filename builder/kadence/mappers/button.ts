@@ -12,7 +12,7 @@ export function buttonGroup(links: Element[], ctx: ConvertContext, isTight = fal
     ctx.stats.blocks++;
     const { className, attrs } = splitAttrs(a, ["href", "target"]);
     return button(ctx.nextId(), {
-      text: richText(a, ctx.prefix),
+      text: richText(a, ctx.svgs),
       link: a.attribs.href != null ? decodeHTML(a.attribs.href) : undefined,
       target: a.attribs.target === "_blank" ? "_blank" : undefined,
       className,

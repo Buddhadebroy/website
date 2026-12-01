@@ -30,7 +30,7 @@ export function commentAttrs(attrs: Attrs): string {
 
 const cls = (...parts: (string | undefined)[]) => parts.filter(Boolean).join(" ");
 
-export const raw = (html: string) => `<!-- wp:html -->\n${html}\n<!-- /wp:html -->`;
+
 
 export function row(attrs: Attrs, inner: string[]) {
   return `<!-- wp:kadence/rowlayout${commentAttrs({ ...attrs, columns: 1, colLayout: "equal", align: "full", kbVersion: 2 })} -->\n${inner.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`;
@@ -67,4 +67,16 @@ export function buttons(uid: string, inner: string[], tight = false) {
 
 export function button(uid: string, attrs: Attrs) {
   return `<!-- wp:kadence/singlebtn${commentAttrs({ uniqueID: uid, ...attrs })} /-->`;
+}
+
+const escAttr = (v: string) => v.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+
+/** Core Image block (src and alt are read from the <img>; the theme prints the original tag). */
+export function image(attrs: Attrs & { url: string; alt: string; className?: string }) {
+  const { url, alt, className, ...rest } = attrs;
+  return (
+    `<!-- wp:image${commentAttrs({ ...rest, className })} -->\n` +
+    `<figure class="${cls("wp-block-image", className)}"><img src="${escAttr(url)}" alt="${escAttr(alt)}"/></figure>\n` +
+    `<!-- /wp:image -->`
+  );
 }

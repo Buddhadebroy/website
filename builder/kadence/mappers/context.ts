@@ -1,16 +1,21 @@
 import type { NextId } from "../ids.ts";
 import type { GraphicRegistry } from "../../graphics/registry.ts";
+import type { SvgStore } from "../svg-store.ts";
 
-/** Shared state while converting one page or pattern. */
+/** Shared state while converting one page or fragment. */
 export interface ConvertContext {
   prefix: string;
   nextId: NextId;
   /** Page key, written on the first block only. */
   page?: string;
-  stats: { blocks: number; html: number; graphics: number };
-  /** Graphics become their own blocks (builder/graphics). */
-  graphics?: GraphicRegistry;
-  /** Page or pattern name, used in graphic block titles. */
+  stats: { blocks: number; graphics: number };
+  /** Graphics become Graphic blocks (builder/graphics). */
+  graphics: GraphicRegistry;
+  /** Icons and inline drawings inside text. */
+  svgs: SvgStore;
+  /** Inline <script> elements found in the content: the theme prints them on that page. */
+  scripts: string[];
+  /** Page or fragment name, used for graphic names. */
   where: string;
 }
 
