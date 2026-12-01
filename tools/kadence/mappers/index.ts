@@ -2,7 +2,7 @@
  * Element → block rules, checked in this order (no Custom HTML blocks are made):
  *   0. <script>                                         → kept for the page, printed by the theme
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
- *                                                      → Graphic block   (graphic.ts, builder/graphics)
+ *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
  *   4. links with only text                             → Buttons         (button.ts), grouped with their neighbours

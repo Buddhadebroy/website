@@ -1,4 +1,4 @@
-import { defineSite, type Page } from "../../builder/lib/types.ts";
+import { defineSite, type Page } from "../../tools/lib/types.ts";
 
 const PAGES: Page[] = [
   { file: "index.html", src: "home", title: "MultiVendorX: Your Marketplace, Your Rules", desc: "Launch franchise, B2B, rental, booking and auction multi-vendor marketplaces on WooCommerce.", nav: "" },
@@ -80,9 +80,9 @@ ${ctx.read("footer.html")}
     slug: "multivendorx-astra-child",
     prefix: "mvx",
     name: "MultiVendorX Astra Child",
-    version: "2.0.9",
+    version: "2.0.10",
     textDomain: "multivendorx-child",
-    description: "The MultiVendorX website as an Astra child theme. Pages are Kadence blocks from child-themes/multivendorx/kadence.",
+    description: "The MultiVendorX website as an Astra child theme. Pages are Kadence blocks from delivery/multivendorx/kadence.",
     author: "MultiVendorX",
   },
 });

@@ -1,8 +1,8 @@
 /**
- * Builds the child theme zip: the skeleton (builder/theme/skeleton) + the site's assets + page settings.
- * No page content goes in the theme. That is in child-themes/<site>/kadence (builder/kadence/convert.ts).
+ * Builds the child theme zip: the shared skeleton (tools/theme-skeleton, the same for every site) + the site's
+ * assets + page settings. No page content goes in the theme: that is in delivery/<site>/kadence (kadence/convert.ts).
  *
- *   child-themes/<site>/theme/<slug>-<version>.zip
+ *   delivery/<site>/<slug>-<version>.zip
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
@@ -11,14 +11,14 @@ import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
 import type { Element } from "domhandler";
-import { DIST, KIT, ROOT, SITES, loadSite } from "../lib/paths.ts";
+import { DIST, KIT, ROOT, SITES, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
 import { editorRevealCss, jsClasses, rewriteCss } from "../kadence/css.ts";
 
-const SKELETON = join(KIT, "theme", "skeleton");
+const SKELETON = join(KIT, "theme-skeleton");
 const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
 const isExternal = (u: string) => /^(?:https?:)?\/\//.test(u);
 /** WordPress ships jQuery, so the site's own copy is not needed. */
@@ -169,10 +169,12 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   const { slug, version } = config.theme;
   log.step(`Theme · ${config.name}`);
 
-  const out = join(DIST, site, "theme");
-  const stage = join(out, slug);
-  rmSync(out, { recursive: true, force: true });
+  const out = join(DIST, site);
+  const stage = join(buildDir(site), "theme", slug);
+  rmSync(join(buildDir(site), "theme"), { recursive: true, force: true });
   mkdirSync(stage, { recursive: true });
+  // One zip in the delivery folder: the old ones go.
+  if (existsSync(out)) for (const f of readdirSync(out)) if (f.endsWith(".zip")) rmSync(join(out, f));
 
   // 1. Skeleton (your theme structure).
   const vars = tokens(config, site);

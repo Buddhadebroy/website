@@ -2,7 +2,7 @@
  * Compares every page of a site in the local WordPress (npm run env:dev <site>) with the HTML site:
  *   - screenshots of both at 1440px (no animations), the share of pixels that differ, and the page heights
  *   - the page in the block editor: blocks WordPress marks as invalid ("unexpected content")
- * Screenshots: child-themes/<site>/dev-check/<page>-html.png, -wp.png, -editor.png. Report: report.json.
+ * Screenshots: delivery/<site>/.build/dev-check/<page>-html.png, -wp.png, -editor.png. Report: report.json.
  *
  *   npm run env:check <site> [page …] [--width 1440] [--no-editor]
  */
@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Browser, Page } from "puppeteer-core";
-import { DIST, SITES } from "../lib/paths.ts";
+import { DIST, SITES, buildDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { chromePath } from "../kadence/capture.ts";
 import { DEV_URL } from "./dev.ts";
@@ -108,8 +108,8 @@ async function editor(b: Browser, slug: string, file: string) {
 }
 
 export async function devCheck(site: string, only: string[], width = 1440, withEditor = true) {
-  const manifest = JSON.parse(readFileSync(join(DIST, site, "kadence", "manifest.json"), "utf8"));
-  const out = join(DIST, site, "dev-check");
+  const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8"));
+  const out = join(buildDir(site), "dev-check");
   mkdirSync(out, { recursive: true });
   const { default: puppeteer } = await import("puppeteer-core");
   const b = await puppeteer.launch({ executablePath: chromePath(), headless: true });
@@ -149,7 +149,7 @@ export async function devCheck(site: string, only: string[], width = 1440, withE
     (ok ? log.ok : log.warn)(`${p.key.padEnd(28)} ${String(row.diff).padStart(5)}% differ · height ${html.height} → ${wp.height}${ed ? ` · editor ${ed.blocks} blocks, ${ed.invalid} invalid` : ""}${wp.errors.length ? ` · JS: ${wp.errors[0]}` : ""}`);
   }
   writeFileSync(join(out, "report.json"), JSON.stringify(report, null, 2) + "\n");
-  log.info(`screenshots and report.json → child-themes/${site}/dev-check/`);
+  log.info(`screenshots and report.json → delivery/${site}/.build/dev-check/`);
   } finally {
     await b.close();
   }

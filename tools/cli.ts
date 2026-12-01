@@ -1,15 +1,16 @@
 /**
- * kit: build the HTML sites, the child themes and the Kadence page code.
+ * The converter. Claude runs it when the user asks for a site's zip ("give me the zip", "convert theme <site>"); the
+ * user does not run it. Output: delivery/<site>/ (theme zip, kadence/<page>.html, GUIDE.md).
  *
- *   tsx builder/cli.ts site  <site|all> [page …]              HTML site (step 1)
- *   tsx builder/cli.ts theme <site|all> [--site-url URL]      theme zip + Kadence code (step 2); raises the theme
+ *   npx tsx tools/cli.ts site  <site|all> [page …]              HTML site (step 1)
+ *   npx tsx tools/cli.ts theme <site|all> [--site-url URL]  theme zip + Kadence code + GUIDE.md; raises the theme
  *                                                             version (2.2.0 → 2.2.1) unless --keep-version
- *   tsx builder/cli.ts all   [--site-url URL]                 both, for every site
- *   tsx builder/cli.ts watch <site>                           rebuild the HTML site when src/ changes
- *   tsx builder/cli.ts serve [port]                           preview the sites on http://localhost:8080
- *   tsx builder/cli.ts dev   <site>                           build, then run it in a local WordPress (localhost:8088)
- *   tsx builder/cli.ts dev   stop                             stop that WordPress
- *   tsx builder/cli.ts list                                   sites in this repo
+ *   npx tsx tools/cli.ts all   [--site-url URL]                 both, for every site
+ *   npx tsx tools/cli.ts watch <site>                           rebuild the HTML site when src/ changes
+ *   npx tsx tools/cli.ts serve [port]                           preview the sites on http://localhost:8080
+ *   npx tsx tools/cli.ts dev   <site>                           build, then run it in a local WordPress (localhost:8088)
+ *   npx tsx tools/cli.ts dev   stop                             stop that WordPress
+ *   npx tsx tools/cli.ts list                                   sites in this repo
  *
  * In Docker: docker compose run --rm kit <command> …
  */
@@ -18,6 +19,7 @@ import { join } from "node:path";
 import { buildSite } from "./site/build-site.ts";
 import { buildTheme } from "./theme/build-theme.ts";
 import { buildKadence } from "./kadence/convert.ts";
+import { writeGuide } from "./guide.ts";
 import { ROOT, SITES, listSites, loadSite } from "./lib/paths.ts";
 import { bold, dim, log } from "./lib/log.ts";
 import { serve } from "./lib/serve.ts";
@@ -43,7 +45,8 @@ async function theme(site: string) {
   await buildSite(site);
   const kadence = await buildKadence(site, { siteUrl });
   await buildTheme(site, kadence, { bump: !keepVersion });
-  log.info(`→ child-themes/${site}/theme/ and child-themes/${site}/kadence/`);
+  writeGuide(site);
+  log.ok(`delivery/${site}/: theme zip, kadence/<page>.html, GUIDE.md`);
 }
 
 async function main() {

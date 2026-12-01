@@ -1,15 +1,15 @@
 # {{name}} {{version}}
 
-Built by `kit/theme` from the `{{site}}/` HTML site. **Do not edit this theme by hand**: change the HTML site and run
-`docker compose run --rm kit theme {{site}}` again.
+Built by the converter (`tools/`) from the `websites/{{site}}/` HTML site. **Do not edit this theme by hand**: change
+the HTML site and ask Claude for a new zip. Every site's theme has this same structure.
 
 The theme holds only the design: CSS, JS, fonts, images and icons of the HTML site. The page content is Kadence block
-code in `dist/{{site}}/kadence/` (see the README there).
+code, delivered next to this zip in `kadence/<page>.html` (see `GUIDE.md` there).
 
 ## Install
 1. Install and activate **Astra** (parent) and **Kadence Blocks**.
 2. Appearance → Themes → Add New → Upload Theme → this zip → Activate.
-3. Follow `dist/{{site}}/kadence/README.md`: the pages. The header, menu, mega menus and footer are set up on activation.
+3. Follow `GUIDE.md` (next to this zip): paste each page's Kadence code. The header, menu, mega menus and footer are set up on activation.
 
 ## Files
 | File | What it does |

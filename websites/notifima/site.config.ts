@@ -1,4 +1,4 @@
-import { defineSite, type Page } from "../../builder/lib/types.ts";
+import { defineSite, type Page } from "../../tools/lib/types.ts";
 
 const PAGES: Page[] = [
   { file: "index.html", src: "home", title: "Notifima: WooCommerce Back in Stock Notifications and Waitlists", desc: "Automatically notify customers when WooCommerce products are back in stock, track demand before you restock, and recover lost sales.", nav: "home" },
@@ -53,7 +53,7 @@ ${ctx.read("footer.html")}
     name: "Notifima Astra Child",
     version: "3.0.0",
     textDomain: "notifima-child",
-    description: "The Notifima website as an Astra child theme. Pages are Kadence blocks from child-themes/notifima/kadence.",
+    description: "The Notifima website as an Astra child theme. Pages are Kadence blocks from delivery/notifima/kadence.",
     author: "Notifima",
   },
 });

@@ -5,5 +5,5 @@ FROM node:22-alpine
 WORKDIR /work
 COPY package.json package-lock.json ./
 RUN npm ci --no-audit --no-fund
-ENTRYPOINT ["/work/node_modules/.bin/tsx", "builder/cli.ts"]
+ENTRYPOINT ["/work/node_modules/.bin/tsx", "tools/cli.ts"]
 CMD ["help"]

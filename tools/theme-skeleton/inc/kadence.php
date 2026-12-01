@@ -1,6 +1,6 @@
 <?php
 /**
- * Kadence blocks made by the builder (child-themes/{{site}}/kadence).
+ * Kadence blocks made by the builder (delivery/{{site}}/kadence).
  *
  * Kadence prints every block itself, on the site and in the editor, so both look the same. Its look is in the
  * block's Kadence settings; what Kadence has no setting for (hover, animation, grid …) is in the site CSS under

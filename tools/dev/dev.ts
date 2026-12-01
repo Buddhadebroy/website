@@ -1,7 +1,7 @@
 /**
  * Local WordPress with a site's theme and pages (npm run env:dev <site>):
  *   1. builds the HTML site, the Kadence code and the theme (same version, no bump)
- *   2. starts WordPress + MariaDB in Docker (builder/dev/docker-compose.yml) on http://localhost:8088
+ *   2. starts WordPress + MariaDB in Docker (tools/dev/docker-compose.yml) on http://localhost:8088
  *   3. installs Astra, Kadence Blocks, the child theme, every page, and the header/menu/footer
  * Run it again after changes: pages are updated in place.
  */

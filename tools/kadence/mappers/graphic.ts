@@ -1,4 +1,4 @@
-/** Graphics (UI mockups, drawings, form controls, video …) → the theme's one Graphic block (builder/graphics). */
+/** Graphics (UI mockups, drawings, form controls, video …) → the theme's one Graphic block (tools/graphics). */
 import type { Element } from "domhandler";
 import { takePage, type ConvertContext } from "./context.ts";
 

@@ -1,4 +1,4 @@
-import { defineSite, type Page, type SiteContext } from "../../builder/lib/types.ts";
+import { defineSite, type Page, type SiteContext } from "../../tools/lib/types.ts";
 import { MODULES, type Module } from "./src/modules.ts";
 
 const MODS: Record<string, string> = { catalog: "Catalog", enquiry: "Enquiry", quotation: "Quotation", wholesale: "Wholesale", pricing: "Dynamic Pricing", builder: "Builder & Blocks" };
@@ -145,7 +145,7 @@ ${ctx.read("footer.html")}
     name: "CatalogX Astra Child",
     version: "1.0.0",
     textDomain: "catalogx-child",
-    description: "The CatalogX website as an Astra child theme. Pages are Kadence blocks from child-themes/catalogx/kadence.",
+    description: "The CatalogX website as an Astra child theme. Pages are Kadence blocks from delivery/catalogx/kadence.",
     author: "CatalogX",
   },
 });

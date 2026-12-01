@@ -2,8 +2,8 @@
 /**
  * {{name}}: loads the theme files.
  *
- * Built by kit/theme from the {{site_name}} HTML site. The theme holds only the design (CSS, JS, fonts,
- * images, icons). The page content is Kadence block code from dist/{{site}}/kadence/, pasted into each page.
+ * Built by tools/ (the converter) from the {{site_name}} HTML site. The theme holds only the design (CSS, JS, fonts,
+ * images, icons). The page content is Kadence block code from delivery/{{site}}/kadence/, pasted into each page.
  *
  * @package {{package}}
  */

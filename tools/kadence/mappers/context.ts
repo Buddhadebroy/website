@@ -11,7 +11,7 @@ export interface ConvertContext {
   /** Page key, written on the first block only. */
   page?: string;
   stats: { blocks: number; graphics: number };
-  /** Graphics become Graphic blocks (builder/graphics). */
+  /** Graphics become Graphic blocks (tools/graphics). */
   graphics: GraphicRegistry;
   /** Icons and inline drawings inside text. */
   svgs: SvgStore;

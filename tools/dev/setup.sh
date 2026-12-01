@@ -1,9 +1,10 @@
 #!/usr/bin/env bash
 # Runs in the wp-cli container: installs WordPress (once), Astra, Kadence Blocks, the site's child theme and
-# every page from /kit/<site>/kadence/manifest.json. Pages are updated in place (by slug), never duplicated.
+# every page from /kit/<site>/.build/manifest.json (/kit = delivery/). Pages are updated in place (by slug), never duplicated.
 set -euo pipefail
 SITE=$1 URL=$2
-K=/kit/$SITE/kadence
+K=/kit/$SITE
+M=$K/.build/manifest.json
 for i in $(seq 60); do wp db check >/dev/null 2>&1 && break; sleep 2; done
 if ! wp core is-installed 2>/dev/null; then
   wp core install --url="$URL" --title="$SITE (dev)" --admin_user=admin --admin_password=admin --admin_email=dev@example.com --skip-email
@@ -14,10 +15,10 @@ wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPAT
 wp theme is-installed astra || wp theme install astra
 wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
 wp plugin activate kadence-blocks >/dev/null
-ZIP=$(ls -t /kit/$SITE/theme/*.zip | head -1)
+ZIP=$(ls -t $K/*.zip | head -1)
 wp theme install "$ZIP" --force --activate
 # Pages from the manifest.
-php -r '$m=json_decode(file_get_contents("'$K'/manifest.json"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
+php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
 while IFS=$'\t' read -r slug title file front; do
   id=$(wp post list --post_type=page --name="$slug" --field=ID --post_status=any | head -1)
   if [ -n "$id" ]; then
@@ -28,12 +29,12 @@ while IFS=$'\t' read -r slug title file front; do
   if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
 done
 # Header (Astra settings), menu, mega menus and footer: made fresh from the theme on every run (throwaway dev site).
-PREFIX=$(php -r 'echo json_decode(file_get_contents("'$K'/manifest.json"),true)["prefix"];')
+PREFIX=$(php -r 'echo json_decode(file_get_contents("'$M'"),true)["prefix"];')
 wp eval '
 $p = "'"${PREFIX}"'";
 $t = $p . "_data";
 $t = $t( "theme" );
-$site = json_decode( file_get_contents( "'$K'/manifest.json" ), true )["site"];
+$site = json_decode( file_get_contents( "'$M'" ), true )["site"];
 // Also the header pattern and Kadence navigation of older builds.
 foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $post ) {
   if ( "wp_block" !== $post->post_type || in_array( $post->post_title, array( $t["footerPattern"] ?? "", $site . " Header" ), true ) ) wp_delete_post( $post->ID, true );

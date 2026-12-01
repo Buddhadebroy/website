@@ -2,8 +2,8 @@
  * Static HTML → Kadence block code (no Custom HTML blocks). Kadence prints the blocks, in the editor and on the
  * site, so the editor looks like the site.
  *
- *   child-themes/<site>/kadence/pages/<page>.html   paste into the page (Code editor)
- *   child-themes/<site>/kadence/manifest.json       pages, menu, header and footer
+ *   delivery/<site>/kadence/<page>.html        paste into the page (Code editor)
+ *   delivery/<site>/.build/manifest.json       pages and menu (internal)
  *
  * The header becomes Astra's own header: Customizer settings, a WordPress menu and "Mega Menu" posts
  * (astra-header.ts, navigation.ts). The footer is a synced pattern. All of it goes into the theme (data/header/),
@@ -20,7 +20,7 @@ import { parseDocument } from "htmlparser2";
 import { findAll, findOne, textContent } from "domutils";
 import render from "dom-serializer";
 import type { ChildNode, Document, Element } from "domhandler";
-import { DIST, SITES, loadSite } from "../lib/paths.ts";
+import { DIST, SITES, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { idMaker } from "./ids.ts";
 import { rewriter, rewriteTree, type Rewriter } from "./rewrite.ts";
@@ -158,7 +158,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const rw = rewriter(themeUrl(slug, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
   const out = join(DIST, site, "kadence");
   rmSync(out, { recursive: true, force: true });
-  mkdirSync(join(out, "pages"), { recursive: true });
+  mkdirSync(out, { recursive: true });
+  mkdirSync(buildDir(site), { recursive: true });
   log.step(`Kadence · ${config.name}`);
   if (!chromePath()) log.warn("Chrome not found (set CHROME_PATH): blocks get no Kadence style settings, the CSS does all the styling.");
 
@@ -204,13 +205,13 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const doc = parse(file);
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
-    const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(DIST, site, ".capture-cache"));
+    const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(buildDir(site), "capture-cache"));
     styled += computed.size;
     const titleEl = findOne((e) => e.name === "title", doc.children, true);
     const title = titleEl ? textContent(titleEl).trim() : key;
     const { main, before, after } = bodyParts(doc);
     const page = convertNodes(main?.children ?? [], context(`page:${key}`, s, computed, key), rw);
-    writeFileSync(join(out, "pages", `${key}.html`), page.code);
+    writeFileSync(join(out, `${key}.html`), page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
     pages.push({
@@ -218,7 +219,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       title: title.split(" | ")[0].split(": ")[0],
       slug: key,
       frontPage: key === "home" || undefined,
-      file: `pages/${key}.html`,
+      file: `kadence/${key}.html`,
       nav: navOf.get(file) || undefined,
       blocks: page.stats.blocks,
       graphics: page.stats.graphics,
@@ -231,15 +232,15 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     }, rw, prefix, computed, cssSources);
   }
   await closeBrowser();
-  log.ok(`${pages.length} pages → child-themes/${site}/kadence/pages/`);
+  log.ok(`${pages.length} pages → delivery/${site}/kadence/`);
   if (styled) log.info(`computed styles of ${styled} elements → Kadence settings`);
   if (header.astra) log.ok(`header: Astra header, menu of ${header.menu.length} items (${Object.keys(header.megas).length} mega menus), footer${header.footer ? "" : " (none)"} → theme data/header/`);
 
   writeFileSync(
-    join(out, "manifest.json"),
+    join(buildDir(site), "manifest.json"),
     JSON.stringify({ site: config.name, theme: slug, prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
   );
-  writeFileSync(join(out, "README.md"), readme(config.name, slug, pages, header));
+
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphic/parts/)`);
   return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header };
@@ -279,7 +280,7 @@ function headerParts(
 }
 
 /**
- * capture() is slow (Chrome, 8 widths): its result is kept in child-themes/<site>/.capture-cache/ and reused while
+ * capture() is slow (Chrome, 8 widths): its result is kept in delivery/<site>/.build/capture-cache/ and reused while
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
@@ -303,42 +304,3 @@ function contextless(site: string) {
   return { dir: join(SITES, site), read: fail, exists: () => true, list: () => [], ver: fail, header: fail };
 }
 
-function readme(name: string, slug: string, pages: Record<string, unknown>[], header: HeaderParts) {
-  const rows = pages.map((p) => `| ${p.title} | \`${p.slug}\`${p.frontPage ? " (front page)" : ""} | \`${p.file}\` |`).join("\n");
-  return `# ${name}: Kadence block code
-
-Made by \`docker compose run --rm builder theme ${slug.replace(/-astra-child$/, "")}\`. Do not edit these files: change the HTML
-site and build again. Every block is a Kadence block (no Custom HTML); its look is in the block's Kadence settings, and
-what Kadence has no setting for (hover, animation, grid …) is in the theme CSS under the block's class.
-
-## 1. Theme
-Install **Astra** and **Kadence Blocks**, then upload and activate \`../theme/${slug}-*.zip\`.
-Settings → Permalinks → **Post name**.
-
-## 2. Header, menu and footer
-Nothing to do: on activation the theme sets them up:
-- **Header**: Astra's own header. Appearance → Customize → **Header Builder** (top bar = HTML 1, icons and links =
-  HTML 2, the main button = Button 1; logo, colours, heights and menu font are set from the site).
-- **${name} Menu**: Appearance → Menus (locations Primary Menu and Mobile Menu).${Object.keys(header.megas).length ? `
-- **Mega menus** (${Object.values(header.megas).map((m) => m.title).join(", ")}): Appearance → **Mega Menus**, edited with
-  Kadence. A menu item shows one: Appearance → Menus → open the item → *Mega menu*.` : ""}
-- **${name} Footer** (synced pattern): Appearance → Patterns.
-
-Existing ones are never changed, so your edits are kept. To create a deleted one again use Appearance → Customize →
-**${name}** → *Create menu, mega menus and footer*.
-
-## 3. Pages
-For each row: Pages → Add new, set the title and slug, ⋮ menu → **Code editor** (Ctrl+Shift+Alt+M), paste the file, save.
-Then Settings → Reading → A static page → **${pages.find((p) => p.frontPage)?.title ?? "Home"}**.
-
-| Title | Slug | File |
-|---|---|---|
-${rows}
-
-Each page carries its own key, so the theme loads the right CSS and JS even with a different slug.
-
-## Graphics
-UI mockups, drawings and form fields are the **${name} Graphic** block. Select one to pick another graphic or limit
-its width. Its HTML is in the theme: \`graphic/parts/<name>.php\`.
-`;
-}

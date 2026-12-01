@@ -19,7 +19,7 @@ services:
       WORDPRESS_CONFIG_EXTRA: "define('WP_DEBUG_LOG', true); define('WP_DEBUG_DISPLAY', false);"
     volumes:
       - wp:/var/www/html
-      - ../../child-themes:/kit:ro
+      - ../../delivery:/kit:ro
   cli:
     image: wordpress:cli-php8.2
     user: "33:33"
@@ -27,7 +27,7 @@ services:
     environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
     volumes:
       - wp:/var/www/html
-      - ../../child-themes:/kit:ro
+      - ../../delivery:/kit:ro
       - ./setup.sh:/setup.sh:ro
     entrypoint: ["bash", "/setup.sh"]
     profiles: [tools]

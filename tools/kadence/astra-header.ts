@@ -367,7 +367,7 @@ function headerCss(sources: string[], targets: Target[], linkClasses: string[], 
   if (!out.length) return "";
   // A bar with its own width (a floating bar): Astra's container inside it takes the whole bar.
   if (floating) out.push("#page .ast-primary-header-bar>.site-primary-header-wrap{max-width:none;padding-left:0;padding-right:0}");
-  return `/* The site's header CSS on Astra's header markup (built by builder/kadence/astra-header.ts). */\n${out.join("\n")}\n`;
+  return `/* The site's header CSS on Astra's header markup (built by tools/kadence/astra-header.ts). */\n${out.join("\n")}\n`;
 }
 
 function isInside(el: Element, root: Element) {

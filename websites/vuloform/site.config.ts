@@ -1,4 +1,4 @@
-import { defineSite, type Page } from "../../builder/lib/types.ts";
+import { defineSite, type Page } from "../../tools/lib/types.ts";
 
 // Mirror of the live https://vuloform.com (Astra + Kadence Blocks + vuloform-astra-child 2.1.0).
 // Live URL → file: / → index.html, /compare/wpforms/ → compare-wpforms.html, /blog/<slug>/ → <slug>.html,
@@ -92,7 +92,7 @@ ${s.scripts ?? ""}
     name: "VuloForm Astra Child",
     version: "2.2.3",
     textDomain: "vuloform",
-    description: "The VuloForm website as an Astra child theme. Pages are Kadence blocks from child-themes/vuloform/kadence.",
+    description: "The VuloForm website as an Astra child theme. Pages are Kadence blocks from delivery/vuloform/kadence.",
     author: "VuloLabs",
   },
 });
