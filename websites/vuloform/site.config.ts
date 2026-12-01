@@ -3,7 +3,15 @@ import { defineSite, type Page } from "../../builder/lib/types.ts";
 const PAGES: Page[] = [
   { file: "index.html", src: "home", title: "VuloForm: Every Form Your WordPress Website Needs", desc: "VuloForm is a free, drag-and-drop form builder for WordPress. Conditional logic, multi-step forms, calculations, signed webhooks and embeds — no account, no subscription, no limits.", nav: "home" },
   { file: "compare.html", src: "compare", title: "Compare | VuloForm vs WPForms, Gravity Forms, Ninja Forms and more", desc: "VuloForm compared feature by feature and cost by cost with Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Formidable, Fluent Forms and Forminator.", nav: "compare" },
+  { file: "vuloform-vs-contact-form-7.html", src: "vuloform-vs-contact-form-7", title: "VuloForm vs Contact Form 7", desc: "Contact Form 7 is free and light but only emails submissions. See how VuloForm compares feature by feature.", nav: "compare" },
+  { file: "vuloform-vs-wpforms.html", src: "vuloform-vs-wpforms", title: "VuloForm vs WPForms", desc: "WPForms Lite is easy to use but holds logic, steps, calculations and webhooks behind paid plans. See how VuloForm compares.", nav: "compare" },
+  { file: "vuloform-vs-gravity-forms.html", src: "vuloform-vs-gravity-forms", title: "VuloForm vs Gravity Forms", desc: "Gravity Forms has no free version. See how it compares feature by feature and cost by cost with the free VuloForm plugin.", nav: "compare" },
+  { file: "vuloform-vs-ninja-forms.html", src: "vuloform-vs-ninja-forms", title: "VuloForm vs Ninja Forms", desc: "Ninja Forms Core is free but logic, steps and uploads are paid add-ons. See how VuloForm compares.", nav: "compare" },
+  { file: "vuloform-vs-formidable-forms.html", src: "vuloform-vs-formidable-forms", title: "VuloForm vs Formidable Forms", desc: "Formidable Lite is free but most advanced features are paid. See how VuloForm compares feature by feature.", nav: "compare" },
+  { file: "vuloform-vs-fluent-forms.html", src: "vuloform-vs-fluent-forms", title: "VuloForm vs Fluent Forms", desc: "Fluent Forms Free is generous but multi-step, calculations, uploads and webhooks need Pro. See how VuloForm compares.", nav: "compare" },
+  { file: "vuloform-vs-forminator.html", src: "vuloform-vs-forminator", title: "VuloForm vs Forminator", desc: "Forminator is VuloForm's closest free competitor. See the honest, feature-by-feature comparison.", nav: "compare" },
   { file: "blog.html", src: "blog", title: "Blog | VuloForm", desc: "How-to guides, honest plugin comparisons and deep dives on WordPress forms: conditional logic, spam, privacy and webhooks.", nav: "blog" },
+  { file: "best-free-wordpress-form-plugins.html", src: "best-free-wordpress-form-plugins", title: "The Best Free WordPress Form Plugins in 2026 | VuloForm", desc: "Compare the free versions of VuloForm, Contact Form 7, WPForms, Ninja Forms, Formidable, Fluent Forms and Forminator, and see which features sit behind a paywall.", nav: "blog" },
 ];
 
 export default defineSite({

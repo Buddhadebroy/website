@@ -8,6 +8,7 @@ Static sites published with GitHub Pages, plus a builder that turns each finishe
 | `websites/multivendorx/` | MultiVendorX | https://buddhadebroy.github.io/website/multivendorx/ | ✓ |
 | `websites/catalogx/` | CatalogX | https://buddhadebroy.github.io/website/catalogx/ | ✓ |
 | `websites/notifima/` | Notifima | https://buddhadebroy.github.io/website/notifima/ | ✓ |
+| `websites/vuloform/` | VuloForm | https://buddhadebroy.github.io/website/vuloform/ | ✓ |
 | `websites/purnendudash/` | Purnendu Dash (static Next.js build) | https://buddhadebroy.github.io/website/purnendudash/ | – |
 | `websites/vulolabs/` | VuloLabs (static Next.js build) | https://buddhadebroy.github.io/website/vulolabs/ | – |
 
