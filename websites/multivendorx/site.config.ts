@@ -17,6 +17,7 @@ const PAGES: Page[] = [
   { file: "features.html", src: "features", title: "All Features | MultiVendorX", desc: "Every MultiVendorX feature in one place: stores, products, orders, commissions and payouts. Start free, add Pro when you grow.", nav: "features" },
   { file: "blog.html", src: "blog", title: "Blog | MultiVendorX", desc: "Marketplace insights, strategies and guides from the MultiVendorX team.", nav: "res" },
   { file: "compare-features.html", src: "compare", title: "Compare Features | MultiVendorX vs WCFM, WC Vendors and Dokan", desc: "258 marketplace features compared side by side with Dokan, WCFM and WC Vendors.", nav: "res" },
+  { file: "multivendorx-vs-wcfm.html", src: "wcfm", title: "MultiVendorX vs WCFM | Honest Comparison", desc: "MultiVendorX vs WCFM: features, support and pricing compared, from each plugin's public pages.", nav: "res" },
   { file: "multivendorx-vs-dokan.html", src: "dokan", title: "MultiVendorX vs Dokan | Honest Comparison", desc: "MultiVendorX vs Dokan: features, support, pricing, reliability and credibility compared.", nav: "res" },
 ];
 
@@ -43,7 +44,7 @@ export default defineSite({
         : FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n' +
           '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98">\n';
-    const pb = src === "b2b" ? " pg-playbook" : ["booking", "rental", "subscription", "auction"].includes(src) ? " pg-niche" : "";
+    const pb = src === "wcfm" ? " pg-dokan" : src === "b2b" ? " pg-playbook" : ["booking", "rental", "subscription", "auction"].includes(src) ? " pg-niche" : "";
     if (pb === " pg-playbook") extra += '<link rel="stylesheet" href="assets/css/mkt.css?v=r98">\n';
 
     return `<!doctype html>
