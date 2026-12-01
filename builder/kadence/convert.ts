@@ -131,15 +131,23 @@ function pageFiles(doc: Document) {
   return { css: css.filter(Boolean) as string[], js: js.filter(Boolean) as string[] };
 }
 
-/** The body's parts: what comes before <main> (top bar, header) and after it (footer). */
+/**
+ * The body's parts: what comes before <main> (top bar, header) and after it (footer). <main> may be nested in
+ * wrappers (Astra: div#page > div#content > div#primary > main): the siblings at every level up to <body> count.
+ */
 function bodyParts(doc: Document) {
   const body = findOne((e) => e.name === "body", doc.children, true);
-  const kids = (body?.children ?? []).filter(isElement);
-  const main = kids.find((e) => e.name === "main");
-  const i = main ? kids.indexOf(main) : -1;
+  const main = body ? findOne((e) => e.name === "main", body.children, true) ?? undefined : undefined;
   const isSprite = (e: Element) => e.name === "svg" && !!findOne((x) => x.name === "symbol", e.children, true);
-  const before = (i >= 0 ? kids.slice(0, i) : []).filter((e) => !isSprite(e) && e.name !== "script");
-  const after = (i >= 0 ? kids.slice(i + 1) : []).filter((e) => e.name !== "script" && e.name !== "style");
+  const skip = (e: Element) => ["script", "style", "link"].includes(e.name) || e.attribs.id === "ast-scroll-top";
+  const before: Element[] = [];
+  const after: Element[] = [];
+  for (let node: Element | undefined = main; node && node !== body; node = node.parent as Element | undefined) {
+    const kids = ((node.parent as Element | null)?.children ?? []).filter(isElement);
+    const i = kids.indexOf(node);
+    before.unshift(...kids.slice(0, i).filter((e) => !isSprite(e) && !skip(e)));
+    after.push(...kids.slice(i + 1).filter((e) => !skip(e)));
+  }
   return { main, before, after };
 }
 

@@ -422,17 +422,90 @@ add_filter(
 	4
 );
 
+/*
+ * Order, all without a CSS layer so they win over the site CSS (whose resets would undo Astra's settings):
+ *   1. Astra's own CSS for the header (its Customizer settings), copied out of Astra's layer
+ *   2. header-site.css: the site's header rules on Astra's markup (without what the Customizer sets)
+ *   3. header.css: mega menu placement
+ */
 add_action(
 	'wp_enqueue_scripts',
 	function () {
+		wp_register_style( '{{prefix}}-kit-astra-header', false, array(), {{PREFIX}}_VERSION );
+		wp_enqueue_style( '{{prefix}}-kit-astra-header' );
+		$deps = array( '{{prefix}}-kit-astra-header' );
 		foreach ( array( 'header-site', 'header' ) as $name ) {
 			if ( file_exists( {{PREFIX}}_DIR . '/assets/kit/' . $name . '.css' ) ) {
-				wp_enqueue_style( '{{prefix}}-kit-' . $name, {{PREFIX}}_URI . '/assets/kit/' . $name . '.css', array(), {{prefix}}_ver( 'assets/kit/' . $name . '.css' ) );
+				wp_enqueue_style( '{{prefix}}-kit-' . $name, {{PREFIX}}_URI . '/assets/kit/' . $name . '.css', $deps, {{prefix}}_ver( 'assets/kit/' . $name . '.css' ) );
+				$deps = array( '{{prefix}}-kit-' . $name );
 			}
 		}
 		wp_enqueue_script( '{{prefix}}-kit-header', {{PREFIX}}_URI . '/assets/kit/header.js', array(), {{prefix}}_ver( 'assets/kit/header.js' ), true );
 	},
 	21
+);
+
+/** The rules of a CSS text that style Astra's header markup (each rule keeps only its header selectors). */
+function {{prefix}}_astra_header_rules( $css ) {
+	$header = '/#masthead|#ast-desktop-header|#ast-mobile-header|\.ast-builder-menu|\.ast-header-button-|\.ast-primary-header|\.ast-above-header|\.ast-below-header|\.site-(primary|above|below)-header-wrap|\.ast-header-html|\.site-logo-img|\.custom-logo-link|\.ast-mobile-popup|\.ast-mobile-header|\.main-header-bar|\.site-header-section|\.ast-builder-layout-element/';
+	$out    = '';
+	$len    = strlen( $css );
+	$i      = 0;
+	while ( $i < $len ) {
+		$open = strpos( $css, '{', $i );
+		if ( false === $open ) {
+			break;
+		}
+		$prelude = trim( substr( $css, $i, $open - $i ) );
+		$depth   = 1;
+		$j       = $open + 1;
+		while ( $j < $len && $depth ) {
+			if ( '{' === $css[ $j ] ) {
+				++$depth;
+			} elseif ( '}' === $css[ $j ] ) {
+				--$depth;
+			}
+			++$j;
+		}
+		$body = substr( $css, $open + 1, $j - $open - 2 );
+		if ( '@' === substr( $prelude, 0, 1 ) ) {
+			if ( preg_match( '/^@(media|supports)\b/i', $prelude ) ) {
+				$inner = {{prefix}}_astra_header_rules( $body );
+				if ( '' !== $inner ) {
+					$out .= $prelude . '{' . $inner . '}';
+				}
+			}
+		} else {
+			$keep = array();
+			foreach ( explode( ',', $prelude ) as $selector ) {
+				if ( preg_match( $header, $selector ) ) {
+					$keep[] = trim( $selector );
+				}
+			}
+			if ( $keep ) {
+				$out .= implode( ',', $keep ) . '{' . $body . '}';
+			}
+		}
+		$i = $j;
+	}
+	return $out;
+}
+
+/* Astra's header CSS (from its Customizer settings), before inc/assets.php puts Astra's CSS in its layer. */
+add_action(
+	'wp_print_styles',
+	function () {
+		$styles = wp_styles();
+		$astra  = $styles->registered['astra-theme-css'] ?? null;
+		if ( is_admin() || ! $astra || empty( $astra->extra['after'] ) || ! isset( $styles->registered['{{prefix}}-kit-astra-header'] ) ) {
+			return;
+		}
+		$css = {{prefix}}_astra_header_rules( implode( "\n", array_filter( (array) $astra->extra['after'], 'is_string' ) ) );
+		if ( '' !== $css ) {
+			wp_add_inline_style( '{{prefix}}-kit-astra-header', $css );
+		}
+	},
+	998
 );
 
 /* ---------- Appearance → Menus: "Mega menu" on top-level items ---------- */

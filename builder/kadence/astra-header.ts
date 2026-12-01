@@ -11,8 +11,8 @@
  *
  * What Astra has no setting for (the bar's radius, shadow, blur, sticky position, the mega menu panels …) stays in
  * the site CSS: headerCss() copies the site's rules for the header elements onto Astra's header markup
- * (assets/kit/header-site.css, "site" layer). Properties Astra has a Customizer setting for are left out of that
- * copy, because the site layer wins over Astra's CSS and the setting would do nothing.
+ * (assets/kit/header-site.css, no layer, under #page so it wins over Astra's header CSS). Properties Astra has a
+ * Customizer setting for are left out of that copy, so the setting keeps working.
  */
 import render from "dom-serializer";
 import type { ChildNode, Element } from "domhandler";
@@ -44,6 +44,8 @@ interface Target {
   to: string;
   /** Properties left out when the rule styles this element (Astra has a setting for them). */
   drop?: RegExp;
+  /** Properties that go to an element inside it instead: [properties, selector inside]. */
+  move?: [RegExp, string];
 }
 
 const classList = (el?: Element | null) => (el?.attribs.class ?? "").split(/\s+/).filter(Boolean);
@@ -201,6 +203,7 @@ export function astraHeader(
     below: { below_left: [], below_center: [], below_right: [] },
   };
   s["mobile-header-type"] = "off-canvas";
+  if (actionsHtml) s["header-html-2"] = actionsHtml;
 
   // Top bar → Above Header + HTML 1.
   if (topbar) {
@@ -242,7 +245,7 @@ export function astraHeader(
     s["header-button1-back-h-color"] = resp(hover.bg ?? brand ?? "");
     s["header-button1-font-size"] = fontSize(btn);
     s["header-button1-font-weight"] = btn?.desktop.fontWeight ?? "inherit";
-    s["header-button1-padding"] = responsiveSpacing(btn);
+    s["section-hb-button-1-padding"] = responsiveSpacing(btn);
     s["header-button1-border-radius-fields"] = radius(btn);
     const bw = num(btn?.desktop.borderTopWidth) ?? 0;
     s["header-button1-border-size"] = { top: String(bw), right: String(bw), bottom: String(bw), left: String(bw) };
@@ -264,16 +267,25 @@ export function astraHeader(
   const mine = (el?: Element | null) => classList(el).filter((x) => own.has(x));
   const layout = "display|flex(-.*)?|align-items|justify-content|gap|column-gap|row-gap|grid-template-columns";
   const targets: Target[] = [];
-  const add = (el: Element | null | undefined, to: string, drop?: RegExp) => {
-    if (el && mine(el).length) targets.push({ own: mine(el), all: classList(el), to, drop });
+  const add = (el: Element | null | undefined, to: string, drop?: RegExp, move?: [RegExp, string]) => {
+    if (el && mine(el).length) targets.push({ own: mine(el), all: classList(el), to, drop, move });
   };
-  add(hdr, "#masthead");
-  if (bar !== hdr) add(bar, ".ast-primary-header-bar", new RegExp(`^(${layout}|height|min-height|background-color)$`));
+  // The header's padding goes around its main row, so the top bar (Above Header, inside #masthead) stays full width.
+  add(hdr, "#masthead", undefined, [/^padding/, ".ast-main-header-wrap"]);
+  // The bar's gap goes between the logo, menu and buttons (Astra's header sections).
+  if (bar !== hdr) add(bar, ".ast-primary-header-bar", new RegExp(`^(${layout}|height|min-height|background-color)$`), [/^(gap|column-gap)$/, ".site-header-section"]);
   add(topbar, ".ast-above-header-bar", /^(height|min-height|background-color|border-bottom(-.*)?)$/);
   add(nav, "#ast-desktop-header .main-header-menu");
   add(logoLink, ".custom-logo-link");
   const linkDrop = /^(color|font-size|font-weight|font-family|padding(-.*)?)$/;
-  const css = headerCss(sources, targets, classList(navData.firstLink), linkDrop);
+  let css = headerCss(sources, targets, classList(navData.firstLink), linkDrop);
+  // A sticky header with a top bar above it: only the header row sticks, the top bar scrolls away.
+  if (topbar && css && /#page #masthead\{[^}]*position:sticky/.test(css)) {
+    const h = perDevice(c(topbar), (v) => num((v as Record<string, string>).boxHeight));
+    const rule = (v: unknown) => `#page #masthead{top:-${v}px}`;
+    const extra = [h.desktop !== "" ? rule(h.desktop) : "", h.tablet !== "" ? `@media (max-width:1024px){${rule(h.tablet)}}` : "", h.mobile !== "" ? `@media (max-width:767px){${rule(h.mobile)}}` : ""];
+    css += extra.filter(Boolean).join("\n") + "\n";
+  }
 
   return { settings: s, logo: logoImg ? { src: (logoImg.attribs.src ?? "").replace(/^\.\//, ""), alt: logoImg.attribs.alt ?? "" } : undefined, css };
 }
@@ -330,24 +342,32 @@ function headerCss(sources: string[], targets: Target[], linkClasses: string[], 
       }
       if (!selectors.length) return;
       const drop = subject === "link" ? linkDrop : subject?.drop;
+      const move = subject && subject !== "link" ? subject.move : undefined;
       const decls: string[] = [];
+      const moved: string[] = [];
       rule.each((n) => {
         if (n.type !== "decl") return;
+        if (move && move[0].test(n.prop)) {
+          moved.push(`${n.prop}:${n.value}${n.important ? "!important" : ""}`);
+          return;
+        }
         if (drop && drop.test(n.prop)) return;
         // A plain colour background is the Customizer's background setting; gradients and images stay.
         if (drop && n.prop === "background" && /background-color/.test(drop.source) && !/gradient|url\(/.test(n.value)) return;
         if (subject && subject !== "link" && subject.to === ".ast-primary-header-bar" && n.prop === "max-width") floating = true;
         decls.push(`${n.prop}:${n.value}${n.important ? "!important" : ""}`);
       });
-      if (!decls.length) return;
-      const body = `${selectors.join(",")}{${decls.join(";")}}`;
-      out.push(wrappers.reduceRight((inner, w) => `${w}{${inner}}`, body));
+      const scoped = selectors.map((x) => `#page ${x}`);
+      const bodies: string[] = [];
+      if (decls.length) bodies.push(`${scoped.join(",")}{${decls.join(";")}}`);
+      if (moved.length && move) bodies.push(`${scoped.map((x) => `${x} ${move[1]}`).join(",")}{${moved.join(";")}}`);
+      for (const body of bodies) out.push(wrappers.reduceRight((inner, w) => `${w}{${inner}}`, body));
     });
   }
   if (!out.length) return "";
   // A bar with its own width (a floating bar): Astra's container inside it takes the whole bar.
-  if (floating) out.push(".ast-primary-header-bar>.site-primary-header-wrap{max-width:none;padding-left:0;padding-right:0}");
-  return `/* The site's header CSS on Astra's header markup (built by builder/kadence/astra-header.ts). */\n@layer site{\n${out.join("\n")}\n}\n`;
+  if (floating) out.push("#page .ast-primary-header-bar>.site-primary-header-wrap{max-width:none;padding-left:0;padding-right:0}");
+  return `/* The site's header CSS on Astra's header markup (built by builder/kadence/astra-header.ts). */\n${out.join("\n")}\n`;
 }
 
 function isInside(el: Element, root: Element) {

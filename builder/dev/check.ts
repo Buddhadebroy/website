@@ -99,10 +99,10 @@ async function editor(b: Browser, slug: string, file: string) {
   const frame = page.frames().find((f) => f.name() === "editor-canvas");
   if (frame) {
     const h = await frame.evaluate(() => document.documentElement.scrollHeight);
-    await page.setViewport({ width: 1440, height: Math.min(h + 160, 16000) });
+    await page.setViewport({ width: 1440, height: Math.min(h + 160, 10000) });
     await new Promise((r) => setTimeout(r, 2500));
   }
-  await page.screenshot({ path: file as `${string}.png` });
+  await page.screenshot({ path: file as `${string}.png` }).catch(() => log.info(`  (no editor screenshot for ${slug})`));
   await page.close();
   return res;
 }
