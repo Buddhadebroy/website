@@ -10,6 +10,8 @@ export const KIT = join(ROOT, "builder");
 export const DIST = join(ROOT, "child-themes");
 /** The websites (GitHub Pages publishes this folder). */
 export const SITES = join(ROOT, "websites");
+/** Brand source files (logos, website images, design-token notes) — see builder/lib/brands.ts. */
+export const COMPANY_ASSETS = join(ROOT, "CompanyAssets");
 
 /** Folders in websites/ that have a site.config.ts. */
 export function listSites(): string[] {

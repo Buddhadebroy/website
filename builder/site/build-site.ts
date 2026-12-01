@@ -7,6 +7,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { SITES, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
+import { syncBrandAssets } from "./sync-assets.ts";
 import type { SiteContext } from "../lib/types.ts";
 
 /** {i:name} → inline SVG that uses the icon sprite. */
@@ -33,6 +34,7 @@ export function siteContext(site: string, navKeys: string[]): SiteContext {
 
 /** Build all pages of a site, or only the ones named in `only` (by src name). */
 export async function buildSite(site: string, only: string[] = []): Promise<string[]> {
+  syncBrandAssets(site);
   const config = await loadSite(site);
   const ctx = siteContext(site, config.navKeys);
   log.step(`HTML · ${config.name}`);

@@ -24,6 +24,7 @@ export default defineSite({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${page.title}</title>
 <meta name="description" content="${page.desc}">
+<link rel="icon" href="assets/img/logo/favicon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="assets/fonts/outfit-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/notifima.css?v=${ctx.ver("assets/css/notifima.css")}">

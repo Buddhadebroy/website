@@ -116,6 +116,7 @@ export default defineSite({
 <meta name="theme-color" content="#5e2ede">
 <title>${page.title}</title>
 <meta name="description" content="${page.desc}">
+<link rel="icon" href="assets/img/logo/favicon.png">
 <script>document.documentElement.className+=" js"</script>
 <link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/catalogx.css?v=${ctx.ver("assets/css/catalogx.css")}">

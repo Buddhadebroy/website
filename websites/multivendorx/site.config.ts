@@ -54,6 +54,7 @@ export default defineSite({
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${title}</title>
 <meta name="description" content="${desc}">
+<link rel="icon" href="assets/img/logo/favicon.png">
 <link rel="stylesheet" href="assets/css/mvx.css?v=r98">
 <link rel="stylesheet" href="assets/css/v2.css?v=r98">
 ${extra}</head>
