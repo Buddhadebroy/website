@@ -29,7 +29,7 @@ import type { ConvertContext } from "./mappers/context.ts";
 import { GraphicRegistry } from "../graphics/registry.ts";
 import { matcher } from "../graphics/selector.ts";
 import { SvgStore } from "./svg-store.ts";
-import { capture, closeBrowser, chromePath, type Computed } from "./capture.ts";
+import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
 import { navigation, type MenuItem } from "./navigation.ts";
 
@@ -149,13 +149,13 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   if (!chromePath()) log.warn("Chrome not found (set CHROME_PATH): blocks get no Kadence style settings, the CSS does all the styling.");
 
   const files = sitePages(site, config.theme.skipPages);
-  const docs = new Map(files.map((f) => [f, parseDocument(readFileSync(join(dir, f), "utf8"), { decodeEntities: false })]));
+  const parse = (f: string) => parseDocument(readFileSync(join(dir, f), "utf8"), { decodeEntities: false });
 
   // Hover/JS rules of every CSS file the site uses.
   const cssFiles = new Set<string>();
   const jsFiles = new Set<string>();
-  for (const doc of docs.values()) {
-    const f = pageFiles(doc);
+  for (const file of files) {
+    const f = pageFiles(parse(file));
     f.css.forEach((x) => cssFiles.add(x));
     f.js.forEach((x) => jsFiles.add(x));
   }
@@ -186,7 +186,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   let header: HeaderParts = { menu: [] };
   for (const file of files) {
     const key = pageKey(file);
-    const doc = docs.get(file)!;
+    const doc = parse(file);
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
     const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(DIST, site, ".capture-cache"));
@@ -278,12 +278,13 @@ async function cachedCapture(html: string, files: { css: string[]; js: string[] 
   const hash = createHash("md5").update(html);
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
-  if (existsSync(file)) return new Map<string, Computed>(JSON.parse(readFileSync(file, "utf8")));
+  if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));
   const computed = await capture(html, dir, key);
   if (computed.size) {
     mkdirSync(cacheDir, { recursive: true });
     for (const old of readdirSync(cacheDir)) if (old.startsWith(`${key}-`)) rmSync(join(cacheDir, old));
-    writeFileSync(file, JSON.stringify([...computed]));
+    // Own properties only: the DEFAULTS prototype is not stored.
+    writeFileSync(file, JSON.stringify([...computed].map(([k, c]) => [k, Object.fromEntries(DEVICES.map((d) => [d, { ...c[d] }]))])));
   }
   return computed;
 }

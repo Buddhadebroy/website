@@ -1,0 +1,38 @@
+#!/usr/bin/env bash
+# Runs in the wp-cli container: installs WordPress (once), Astra, Kadence Blocks, the site's child theme and
+# every page from /kit/<site>/kadence/manifest.json. Pages are updated in place (by slug), never duplicated.
+set -euo pipefail
+SITE=$1 URL=$2
+K=/kit/$SITE/kadence
+for i in $(seq 60); do wp db check >/dev/null 2>&1 && break; sleep 2; done
+if ! wp core is-installed 2>/dev/null; then
+  wp core install --url="$URL" --title="$SITE (dev)" --admin_user=admin --admin_password=admin --admin_email=dev@example.com --skip-email
+fi
+wp option update siteurl "$URL" >/dev/null; wp option update home "$URL" >/dev/null
+wp rewrite structure '/%postname%/' >/dev/null
+wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPATH . ".htaccess", "# BEGIN WordPress\nRewriteEngine On\nRewriteBase /\nRewriteRule ^index\\.php$ - [L]\nRewriteCond %{REQUEST_FILENAME} !-f\nRewriteCond %{REQUEST_FILENAME} !-d\nRewriteRule . /index.php [L]\n# END WordPress\n" );'
+wp theme is-installed astra || wp theme install astra
+wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
+wp plugin activate kadence-blocks >/dev/null
+ZIP=$(ls -t /kit/$SITE/theme/*.zip | head -1)
+wp theme install "$ZIP" --force --activate
+# Pages from the manifest.
+php -r '$m=json_decode(file_get_contents("'$K'/manifest.json"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
+while IFS=$'\t' read -r slug title file front; do
+  id=$(wp post list --post_type=page --name="$slug" --field=ID --post_status=any | head -1)
+  if [ -n "$id" ]; then
+    wp post update "$id" "$K/$file" --post_title="$title" --post_status=publish >/dev/null
+  else
+    id=$(wp post create "$K/$file" --post_type=page --post_status=publish --post_name="$slug" --post_title="$title" --porcelain)
+  fi
+  if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
+done
+# Header, menu and footer: made fresh from the theme on every run (this is a throwaway dev site).
+PREFIX=$(php -r 'echo json_decode(file_get_contents("'$K'/manifest.json"),true)["prefix"];')
+wp eval '
+$t = '"${PREFIX}"'_data("theme");
+foreach ( get_posts( array( "post_type" => array( "wp_block", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $p ) {
+  if ( in_array( $p->post_title, array( $t["headerPattern"] ?? "", $t["footerPattern"] ?? "" ), true ) || "kadence_navigation" === $p->post_type ) wp_delete_post( $p->ID, true );
+}
+echo "created: " . implode( ", ", '"${PREFIX}"'_setup_header() ) . "\n";'
+echo "pages: $(wp post list --post_type=page --format=count)"

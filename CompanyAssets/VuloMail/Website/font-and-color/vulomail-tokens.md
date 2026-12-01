@@ -14,8 +14,17 @@
 - Code block: bg `#14151c`, line `#2a2b36`, text `#e6e3dc`
 - Misc: star `#f5b301`, paid `#e0a92e`, traffic-light red/amber/green `#ff5f57`/`#febc2e`/`#28c840`
 
-## Font
-- **Nunito** (`--font-nunito`) + **Geist Mono** for code — matches the spec. Loaded via Google Fonts (see `inc/setup.php`'s font URL).
+## Typography
+- Body/heading font: **Nunito** (`--font-nunito`) + **Geist Mono** for code — matches the spec. Loaded via
+  Google Fonts (see `inc/setup.php`'s font URL).
+- Built with Tailwind utility classes (standard 16px-root scale): `text-xs 12px, text-sm 14px, text-base 16px,
+  text-lg 18px, text-xl 20px, text-2xl 24px, text-3xl 30px, text-4xl 36px, text-5xl 48px, text-6xl 60px`.
+- Hero H1 is `text-5xl` (48px) by default, stepping up to `text-6xl` (60px) at larger breakpoints.
+
+## No live website yet
+There's no `websites/vulomail/` in the builder pipeline — this theme hasn't been turned into a static HTML
+site in this project, so there's nothing to wire a logo into yet. Everything above comes from the original
+hand-made theme at `archive/astra-theme/vulomail-astra-child/`.
 
 ## Logo
 `Logo/brand-logo.png` (wordmark), `Logo/brand-icon.png` + `Logo/brand-icon.svg` (mark only). Source file: `Logo/source/brand-logo.psd`.

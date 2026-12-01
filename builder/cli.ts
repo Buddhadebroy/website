@@ -7,6 +7,8 @@
  *   tsx builder/cli.ts all   [--site-url URL]                 both, for every site
  *   tsx builder/cli.ts watch <site>                           rebuild the HTML site when src/ changes
  *   tsx builder/cli.ts serve [port]                           preview the sites on http://localhost:8080
+ *   tsx builder/cli.ts dev   <site>                           build, then run it in a local WordPress (localhost:8088)
+ *   tsx builder/cli.ts dev   stop                             stop that WordPress
  *   tsx builder/cli.ts list                                   sites in this repo
  *
  * In Docker: docker compose run --rm kit <command> …
@@ -19,6 +21,8 @@ import { buildKadence } from "./kadence/convert.ts";
 import { ROOT, SITES, listSites, loadSite } from "./lib/paths.ts";
 import { bold, dim, log } from "./lib/log.ts";
 import { serve } from "./lib/serve.ts";
+import { devDown, devUp } from "./dev/dev.ts";
+import { devCheck } from "./dev/check.ts";
 
 const args = process.argv.slice(2);
 const flag = (name: string) => {
@@ -65,6 +69,22 @@ async function main() {
       log.info(`Watching ${target}/src … (Ctrl+C to stop)`);
       return;
     }
+    case "dev":
+      if (!target) throw new Error("Which site? e.g. dev multivendorx (or: dev stop)");
+      if (target === "stop") {
+        devDown();
+        return;
+      }
+      await buildSite(target);
+      await buildTheme(target, await buildKadence(target, { siteUrl }), { bump: false });
+      devUp(target);
+      return;
+    case "check": {
+      if (!target) throw new Error("Which site? e.g. check multivendorx [page …]");
+      const noEditor = rest.includes("--no-editor");
+      await devCheck(target, rest.filter((r) => !r.startsWith("--")), 1440, !noEditor);
+      return;
+    }
     case "serve":
       serve(Number(target) || 8080);
       return;
@@ -81,6 +101,8 @@ async function main() {
   all   [--site-url URL]             everything
   watch <site>                       rebuild the HTML site on change
   serve [port]                       preview the sites (default 8080)
+  dev   <site> | stop                build and run in a local WordPress (http://localhost:8088)
+  check <site> [page …] [--no-editor] compare the WordPress pages with the HTML site (screenshots, editor)
   list                               list sites
 Sites: ${listSites().join(", ")}`);
       if (cmd && cmd !== "help") process.exitCode = 1;

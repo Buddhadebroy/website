@@ -36,8 +36,30 @@ export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element. */
 export type Extra = "markColor" | "markBackground";
 
-/** Values per breakpoint; a missing value differs inside the breakpoint (or was not read). */
+/** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
+
+/**
+ * Usual values, not stored (the capture of a big site is otherwise hundreds of MB). Reading a value that is not
+ * stored gives its usual value (the objects get DEFAULTS as prototype, see revive()).
+ */
+export const DEFAULTS: Partial<Record<Prop, string>> = {
+  display: "block", flexDirection: "row", flexWrap: "nowrap", justifyContent: "normal", alignItems: "normal",
+  columnGap: "normal", rowGap: "normal",
+  paddingTop: "0px", paddingRight: "0px", paddingBottom: "0px", paddingLeft: "0px",
+  marginTop: "0px", marginRight: "0px", marginBottom: "0px", marginLeft: "0px",
+  backgroundColor: "rgba(0, 0, 0, 0)", backgroundImage: "none",
+  borderTopWidth: "0px", borderRightWidth: "0px", borderBottomWidth: "0px", borderLeftWidth: "0px",
+  borderTopStyle: "none", borderRightStyle: "none", borderBottomStyle: "none", borderLeftStyle: "none",
+  borderTopLeftRadius: "0px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px", borderBottomLeftRadius: "0px",
+  fontStyle: "normal", letterSpacing: "normal", textTransform: "none", textAlign: "start", maxWidth: "none",
+};
+
+/** Stored values → full values (missing ones read as DEFAULTS). */
+export function revive(c: Computed): Computed {
+  for (const d of DEVICES) c[d] = Object.assign(Object.create(DEFAULTS), c[d]);
+  return c;
+}
 
 export function chromePath(): string | undefined {
   const list = [
@@ -71,12 +93,15 @@ export async function closeBrowser() {
 }
 
 /** Runs in the page: the values of every [data-kid] element. */
-function readAll(props: readonly string[]) {
+function readAll(props: readonly string[], defaults: Record<string, string>) {
   const out: Record<string, Record<string, string>> = {};
   for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-kid]"))) {
     const cs = getComputedStyle(el);
     const v: Record<string, string> = {};
-    for (const p of props) v[p] = (cs as unknown as Record<string, string>)[p];
+    for (const p of props) {
+      const x = (cs as unknown as Record<string, string>)[p];
+      if (x !== defaults[p]) v[p] = x;
+    }
     const mark = el.querySelector("mark");
     if (mark) {
       const ms = getComputedStyle(mark);
@@ -121,7 +146,7 @@ export async function capture(html: string, dir: string, name: string): Promise<
       for (const w of WIDTHS[d]) {
         await page.setViewport({ width: w, height: 900 });
         await new Promise((r) => setTimeout(r, 150));
-        seen[d].push(await page.evaluate(readAll, PROPS as unknown as string[]));
+        seen[d].push(await page.evaluate(readAll, PROPS as unknown as string[], DEFAULTS as Record<string, string>));
       }
     }
     for (const kid of Object.keys(seen.desktop[0])) {
@@ -129,12 +154,12 @@ export async function capture(html: string, dir: string, name: string): Promise<
       for (const d of DEVICES) {
         const runs = seen[d].map((r) => r[kid]).filter(Boolean);
         if (!runs.length) continue;
-        for (const p of Object.keys(runs[0])) {
+        for (const p of new Set(runs.flatMap((r) => Object.keys(r)))) {
           const v = runs[0][p];
-          if (runs.every((r) => r[p] === v)) (c[d] as Record<string, string>)[p] = v;
+          (c[d] as Record<string, string>)[p] = runs.every((r) => r[p] === v) ? v : "";
         }
       }
-      result.set(kid, c);
+      result.set(kid, revive(c));
     }
   } catch (e) {
     log.warn(`styles of ${name}: ${(e as Error).message}`);

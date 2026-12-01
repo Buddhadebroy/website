@@ -163,8 +163,9 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
   };
 
+  const added = new WeakSet<Rule>();
   root.walkRules((rule) => {
-    if (isKeyframes(rule)) return;
+    if (isKeyframes(rule) || added.has(rule)) return;
     let result: { outer: string[]; inner: string[] } | null = null;
     try {
       result = rewriteSelector(rule.selector, typesOf, changedTags);
@@ -179,6 +180,7 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
       inner.removeAll();
       for (const d of innerDecls) inner.append(d.clone());
       for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
+      added.add(inner);
       rule.after(inner);
     }
     rule.selector = result.outer.join(", ");
