@@ -144,8 +144,9 @@ const isKeyframes = (rule: Rule) => {
 // ---------------------------------------------------------------------------------------------------------------
 
 /** Properties that belong to the inner .kt-inside-inner-col of a Section. Everything else stays on the block. */
-const INNER = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|overflow.*|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
-const BOTH = /^(transition.*|will-change)$/;
+const INNER = /^(flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|overflow.*|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
+/* On both: display (hide/show a block, and its inner box lays out the children), transitions. */
+const BOTH = /^(display|transition.*|will-change)$/;
 
 const INNER_COL = ":where(.kt-inside-inner-col)";
 const MAX_VARIANTS = 16;
@@ -174,7 +175,8 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     }
     if (!result) return;
     const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
-    const innerDecls = result.inner.length ? decls.filter((d) => INNER.test(d.prop.toLowerCase()) || BOTH.test(d.prop.toLowerCase())) : [];
+    const toInner = (d: Declaration) => INNER.test(d.prop.toLowerCase()) || BOTH.test(d.prop.toLowerCase());
+    const innerDecls = result.inner.length ? decls.filter(toInner) : [];
     if (innerDecls.length) {
       const inner = rule.clone({ selector: result.inner.join(", ") });
       inner.removeAll();
@@ -287,4 +289,47 @@ function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () =
     })
     .join("")
     .trim();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 3. Editor: elements the site's JS reveals
+// ---------------------------------------------------------------------------------------------------------------
+
+const REVEAL = /^(opacity|transform|translate|scale|rotate|visibility|filter|clip-path|transition.*|animation.*)$/;
+
+/**
+ * In the editor the site's JS does not run, so elements it reveals on scroll (opacity 0 until it adds "is-in" …)
+ * would stay invisible. For every rule that only reveals (opacity, transform, visibility …) through a class the JS
+ * adds, the same rule without that class: the editor shows the final state.
+ */
+export function editorRevealCss(css: string, toggled: Set<string>): string {
+  const out: string[] = [];
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return "";
+  }
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
+    if (!decls.length || !decls.every((d) => REVEAL.test(d.prop.toLowerCase()))) return;
+    let found = false;
+    let selector = "";
+    try {
+      selector = selectorParser((sels) => {
+        sels.walkClasses((c) => {
+          if (toggled.has(c.value)) {
+            found = true;
+            c.remove();
+          }
+        });
+      }).processSync(rule.selector);
+    } catch {
+      return;
+    }
+    if (!found || !selector.trim()) return;
+    out.push(`${selector}{${decls.map((d) => `${d.prop}:${d.value}${d.important ? " !important" : ""}`).join(";")}}`);
+  });
+  return out.join("\n");
 }

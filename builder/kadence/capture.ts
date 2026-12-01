@@ -33,8 +33,8 @@ export const PROPS = [
   "fontSize", "lineHeight", "fontWeight", "fontStyle", "letterSpacing", "textTransform", "textAlign", "maxWidth",
 ] as const;
 export type Prop = (typeof PROPS)[number];
-/** Extra values: the first <mark> inside the element. */
-export type Extra = "markColor" | "markBackground";
+/** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar). */
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -95,6 +95,7 @@ export async function closeBrowser() {
 /** Runs in the page: the values of every [data-kid] element. */
 function readAll(props: readonly string[], defaults: Record<string, string>) {
   const out: Record<string, Record<string, string>> = {};
+  const main = document.querySelector("main");
   for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-kid]"))) {
     const cs = getComputedStyle(el);
     const v: Record<string, string> = {};
@@ -107,6 +108,12 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       const ms = getComputedStyle(mark);
       v.markColor = ms.color;
       v.markBackground = ms.backgroundColor;
+    }
+    // Header elements: their size (Astra's header height and logo width settings).
+    if (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) {
+      const r = el.getBoundingClientRect();
+      if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
+      if (r.width) v.boxWidth = `${Math.round(r.width)}px`;
     }
     out[el.dataset.kid!] = v;
   }

@@ -5,7 +5,7 @@
  * data/pages.json lists, for every page, the files its HTML page loaded, in the same order.
  * "_default" holds the files every page shares; it is used on normal WordPress pages (blog posts …).
  *
- * CSS layers, weakest first: astra (Astra), kadence (Kadence's default block CSS), site (the site CSS, made for the
+ * CSS layers, weakest first: wp (WordPress core and plugins), astra (Astra), kit (assets/kit/bridge.css resets), kadence (Kadence's default block CSS), site (the site CSS, made for the
  * Kadence markup when the theme was built). The CSS Kadence prints for a block's own settings has no layer, so a
  * setting changed in the Kadence sidebar always wins over the site CSS.
  *
@@ -38,6 +38,9 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		{{prefix}}_enqueue( {{prefix}}_page() );
+		// The site's scripts use jQuery as $ (WordPress loads jQuery in no-conflict mode).
+		wp_add_inline_script( 'jquery-core', 'window.$=window.$||window.jQuery;' );
+		wp_enqueue_script( '{{prefix}}-kit-compat', {{PREFIX}}_URI . '/assets/kit/compat.js', array( 'jquery' ), {{prefix}}_ver( 'assets/kit/compat.js' ), false );
 		wp_enqueue_style( '{{prefix}}-kit-inline', {{PREFIX}}_URI . '/assets/kit/inline.css', array(), {{prefix}}_ver( 'assets/kit/inline.css' ) );
 		wp_enqueue_style( '{{prefix}}-kit', {{PREFIX}}_URI . '/assets/kit/bridge.css', array(), {{prefix}}_ver( 'assets/kit/bridge.css' ) );
 		wp_enqueue_style( '{{prefix}}-style', get_stylesheet_uri(), array(), {{prefix}}_ver( 'style.css' ) );
@@ -50,7 +53,7 @@ add_action(
 	'wp_head',
 	function () {
 		$page = {{prefix}}_page();
-		echo '<style id="{{prefix}}-layers">@layer astra,kadence,site;</style>' . "\n";
+		echo '<style id="{{prefix}}-layers">@layer wp,astra,kadence,kit,site;</style>' . "\n";
 		foreach ( (array) ( $page['head'] ?? array() ) as $tag ) {
 			echo str_replace( '{theme}', esc_url( {{PREFIX}}_URI ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
 		}
@@ -58,35 +61,60 @@ add_action(
 	1
 );
 
-/* Astra's CSS and Kadence's default CSS go in weaker layers than the site CSS. */
+/**
+ * Layer of a stylesheet that is not the theme's own: wp (WordPress core and plugins), astra, kadence (Kadence's
+ * default block CSS), or '' for no layer (Kadence's CSS for each block's own settings, which must win).
+ */
+function {{prefix}}_layer_of( $handle, $href = '' ) {
+	// Kadence's navigation/header CSS: the site CSS has no rules for that markup, but its resets (* { padding:0 }
+	// …) would win over a layer, so it stays unlayered.
+	if ( 0 === strpos( $handle, '{{prefix}}-' ) || 'kadence_blocks_css' === $handle || 0 === strpos( $handle, 'kadence-blocks-global-variables' ) || preg_match( '/^kadence-blocks-(navigation|header)/', $handle ) ) {
+		return '';
+	}
+	if ( 0 === strpos( $handle, 'astra' ) ) {
+		return 'astra';
+	}
+	if ( false !== strpos( (string) $href, '/kadence-blocks/' ) || 0 === strpos( $handle, 'kadence' ) || 0 === strpos( $handle, 'kb-' ) ) {
+		return 'kadence';
+	}
+	return 'wp';
+}
+
+/* Stylesheet links of WordPress, Astra and Kadence: imported into their layer. */
 add_filter(
 	'style_loader_tag',
 	function ( $tag, $handle, $href ) {
-		if ( is_admin() ) {
+		if ( is_admin() || ! $href ) {
 			return $tag;
 		}
-		if ( false !== strpos( (string) $href, '/kadence-blocks/dist/style-' ) ) {
-			return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(kadence);</style>' . "\n";
+		$layer = {{prefix}}_layer_of( $handle, $href );
+		if ( '' === $layer ) {
+			return $tag;
 		}
-		if ( 'astra-theme-css' === $handle ) {
-			return '<style id="astra-theme-css-layer">@import url("' . esc_url_raw( $href ) . '") layer(astra);</style>' . "\n";
-		}
-		return $tag;
+		return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(' . $layer . ');</style>' . "\n";
 	},
 	10,
 	3
 );
-add_action(
-	'wp_print_styles',
-	function () {
-		$styles = wp_styles();
-		if ( ! is_admin() && ! empty( $styles->registered['astra-theme-css']->extra['after'] ) ) {
-			$after = implode( "\n", array_filter( (array) $styles->registered['astra-theme-css']->extra['after'], 'is_string' ) );
-			$styles->registered['astra-theme-css']->extra['after'] = array( '@layer astra{' . $after . '}' );
+
+/* Their inline CSS (global styles, block library, Astra's dynamic CSS …): wrapped in the same layer. */
+function {{prefix}}_layer_inline() {
+	if ( is_admin() ) {
+		return;
+	}
+	$styles = wp_styles();
+	foreach ( $styles->registered as $handle => $style ) {
+		$layer = {{prefix}}_layer_of( $handle, (string) $style->src );
+		if ( '' === $layer || empty( $style->extra['after'] ) || ! empty( $style->extra['{{prefix}}_layered'] ) ) {
+			continue;
 		}
-	},
-	999
-);
+		$css                            = implode( "\n", array_filter( (array) $style->extra['after'], 'is_string' ) );
+		$style->extra['after']          = array( '@layer ' . $layer . '{' . $css . '}' );
+		$style->extra['{{prefix}}_layered'] = true;
+	}
+}
+add_action( 'wp_print_styles', '{{prefix}}_layer_inline', 999 );
+add_action( 'wp_print_footer_scripts', '{{prefix}}_layer_inline', 1 );
 
 /* The icon sprite, right after <body>. */
 add_action(
@@ -128,8 +156,17 @@ add_action(
 		$pages = {{prefix}}_data( 'pages' );
 		$post  = get_post();
 		$key   = $post && preg_match( '/"kitPage":"([a-z0-9_-]+)"/', (string) $post->post_content, $m ) ? $m[1] : '';
-		{{prefix}}_enqueue( array( 'css' => (array) ( ( $pages[ $key ] ?? $pages['_default'] ?? array() )['css'] ?? array() ) ) );
-		wp_enqueue_style( '{{prefix}}-kit-inline', {{PREFIX}}_URI . '/assets/kit/inline.css', array(), {{prefix}}_ver( 'assets/kit/inline.css' ) );
+		// The editor copies (*.editor.css): same rules without the "site" layer, because the editor's own CSS
+		// (WordPress, Kadence) is not layered there.
+		$css = array_map(
+			function ( $file ) {
+				$copy = preg_replace( '/\.css$/', '.editor.css', $file );
+				return file_exists( {{PREFIX}}_DIR . '/' . $copy ) ? $copy : $file;
+			},
+			(array) ( ( $pages[ $key ] ?? $pages['_default'] ?? array() )['css'] ?? array() )
+		);
+		{{prefix}}_enqueue( array( 'css' => $css ) );
+		wp_enqueue_style( '{{prefix}}-kit-inline', {{PREFIX}}_URI . '/assets/kit/inline.editor.css', array(), {{prefix}}_ver( 'assets/kit/inline.editor.css' ) );
 		wp_enqueue_style( '{{prefix}}-kit', {{PREFIX}}_URI . '/assets/kit/bridge.css', array(), {{prefix}}_ver( 'assets/kit/bridge.css' ) );
 		wp_enqueue_style( '{{prefix}}-kit-editor', {{PREFIX}}_URI . '/assets/kit/editor.css', array(), {{prefix}}_ver( 'assets/kit/editor.css' ) );
 		// The icon sprite in the editor canvas, for graphics and icons (<use href="#name">).

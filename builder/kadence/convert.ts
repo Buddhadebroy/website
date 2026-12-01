@@ -62,6 +62,8 @@ export interface HeaderParts {
   header?: string;
   /** Navigation links (kadence/navigation-link), mega menus inside. */
   navigation?: string;
+  /** Kadence Navigation settings (post meta _kad_navigation_<key>). */
+  navigationMeta?: Record<string, unknown>;
   footer?: string;
   menu: MenuItem[];
 }
@@ -254,6 +256,7 @@ function headerParts(
     });
     out.menu = built.menu;
     out.navigation = built.code;
+    out.navigationMeta = built.meta;
     // The <nav> becomes a placeholder graphic-free marker, replaced by the theme with the navigation block.
     const marker = parseDocument('<div data-kit-navigation=""></div>', { decodeEntities: false }).children[0] as Element;
     const parent = nav.parent as Element;
@@ -275,7 +278,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update(html);
+  const hash = createHash("md5").update("v2").update(html); // v2: header sizes (boxHeight/boxWidth)
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

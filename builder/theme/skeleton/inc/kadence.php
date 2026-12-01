@@ -41,11 +41,61 @@ function {{prefix}}_swap_svgs( $html ) {
 	);
 }
 
+/**
+ * Kadence prints a few values for every block even when no setting asks for them, and that CSS beats the site
+ * CSS: position:relative on every Section (breaks fixed/absolute/sticky elements), and margin, padding and
+ * box-shadow resets on buttons. Removed for the builder's blocks (IDs {{prefix}}<6 hex>_<4 hex>); a value set in
+ * the Kadence sidebar is printed separately and stays.
+ */
+function {{prefix}}_clean_kadence_css( $css ) {
+	$id  = '{{prefix}}[0-9a-f]{6}_[0-9a-f]{4}';
+	$css = (string) preg_replace( '/\.kadence-column' . $id . '\{position:relative;\}/', '', $css );
+	// Headings: Kadence sets display:block on span/div headings; the site CSS has the real display.
+	$css = (string) preg_replace_callback(
+		'/([^{}]*\.kt-adv-heading' . $id . '[^{]*\{)([^}]*)\}/',
+		function ( $m ) {
+			return $m[1] . str_replace( 'display:block;', '', $m[2] ) . '}';
+		},
+		$css
+	);
+	// The site CSS has each element's own display (grid, flex, block …).
+	$css = (string) preg_replace( '/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)display:flex;\}/', '', $css );
+	return (string) preg_replace_callback(
+		'/(\.kb-btn' . $id . '\.kb-button\{)([^}]*)\}/',
+		function ( $m ) {
+			return $m[1] . str_replace( array( 'padding:var(--kb-btn-padding);', 'margin:var(--kb-btn-margin);', 'box-shadow:none;' ), '', $m[2] ) . '}';
+		},
+		$css
+	);
+}
+
+/* Kadence's CSS for the blocks of the page content, printed in <head>. */
+add_action(
+	'wp_print_styles',
+	function () {
+		$style = wp_styles()->registered['kadence_blocks_css'] ?? null;
+		if ( ! is_admin() && $style && ! empty( $style->extra['after'] ) ) {
+			$style->extra['after'] = array_map( '{{prefix}}_clean_kadence_css', array_filter( (array) $style->extra['after'], 'is_string' ) );
+		}
+	},
+	998
+);
+
 add_filter(
 	'render_block',
 	function ( $html, $block ) {
 		if ( is_admin() || '' === $html ) {
 			return $html;
+		}
+		// Kadence's CSS printed next to a block (header and footer patterns …).
+		if ( false !== strpos( $html, '<style' ) ) {
+			$html = (string) preg_replace_callback(
+				'#(<style[^>]*>)(.*?)(</style>)#s',
+				function ( $m ) {
+					return $m[1] . {{prefix}}_clean_kadence_css( $m[2] ) . $m[3];
+				},
+				$html
+			);
 		}
 		$attrs = (array) ( $block['attrs']['kitAttrs'] ?? array() );
 		if ( $attrs && class_exists( 'WP_HTML_Tag_Processor' ) ) {

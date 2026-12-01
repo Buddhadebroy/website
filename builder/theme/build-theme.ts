@@ -16,7 +16,7 @@ import { log } from "../lib/log.ts";
 import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
-import { rewriteCss } from "../kadence/css.ts";
+import { editorRevealCss, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const SKELETON = join(KIT, "theme", "skeleton");
 const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
@@ -207,13 +207,22 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   // 3b. Site CSS for the Kadence markup (css.ts), in the "site" layer so Kadence settings win over it.
   if (kadence) {
     const cssFiles = new Set(list.flatMap((p) => p.css).filter((c) => !isExternal(c)));
+    const jsFiles = [...new Set(list.flatMap((p) => p.js).filter((j) => !isExternal(j)))];
+    const toggled = jsClasses(jsFiles.map((j) => (existsSync(join(stage, j)) ? readFileSync(join(stage, j), "utf8") : "")));
     for (const css of cssFiles) {
       const file = join(stage, css);
-      if (existsSync(file)) writeFileSync(file, rewriteCss(readFileSync(file, "utf8"), kadence.entries, { layer: "site" }));
+      if (!existsSync(file)) continue;
+      const source = readFileSync(file, "utf8");
+      writeFileSync(file, rewriteCss(source, kadence.entries, { layer: "site" }));
+      // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/assets.php).
+      const editorCss = rewriteCss(source, kadence.entries);
+      const reveal = editorRevealCss(editorCss, toggled);
+      writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
     const inline = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
     writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inline + "\n", kadence.entries, { layer: "site" }));
+    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inline + "\n", kadence.entries));
     writeSvgs(stage, kadence, iconSprite(site, files[0]));
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
@@ -221,6 +230,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const h = kadence.header;
     if (h.header) writeFileSync(join(hdir, "header.html"), h.header);
     if (h.navigation) writeFileSync(join(hdir, "navigation.html"), h.navigation);
+    if (h.navigationMeta) writeFileSync(join(hdir, "navigation.json"), JSON.stringify(h.navigationMeta, null, 1) + "\n");
     if (h.footer) writeFileSync(join(hdir, "footer.html"), h.footer);
   }
 

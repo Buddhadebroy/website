@@ -76,6 +76,12 @@ function {{prefix}}_setup_header() {
 			);
 			if ( $nav_id ) {
 				update_post_meta( $nav_id, '_kad_navigation_orientation', 'horizontal' );
+				// The menu's look from the site (builder: link padding, colour, font).
+				$meta_file = {{PREFIX}}_DIR . '/data/header/navigation.json';
+				$meta      = file_exists( $meta_file ) ? (array) json_decode( (string) file_get_contents( $meta_file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				foreach ( $meta as $key => $value ) {
+					update_post_meta( $nav_id, '_kad_navigation_' . $key, $value );
+				}
 				$created[] = '{{site_name}} Menu';
 			}
 		}

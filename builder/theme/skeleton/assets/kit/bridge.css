@@ -9,12 +9,29 @@
 /* Images: the block's classes are on the <figure>; the site CSS styles the <img> inside it. */
 figure.wp-block-image.kit-img { display: contents !important; }
 
+/*
+ * Kadence's default look for the builder's buttons and text, under the site CSS (layer "kit", see inc/assets.php):
+ * a builder button is a plain link again, and the site CSS (its class) styles it like the original.
+ */
+@layer kit {
+  .kit-btns .kb-button {
+    display: inline; position: static; z-index: auto; overflow: visible; text-align: inherit;
+    align-items: normal; justify-content: normal; padding: 0; margin: 0; border: 0; border-radius: 0;
+    background: none; color: inherit; font: inherit; letter-spacing: inherit; text-transform: inherit;
+    box-shadow: none; transition: none; text-decoration: inherit; width: auto; height: auto;
+  }
+  .kit-btns .kb-button .kt-btn-inner-text { display: contents; }
+  .kit-btns .kb-button:hover, .kit-btns .kb-button:focus { background: none; color: inherit; box-shadow: none; }
+  .wp-block-kadence-advancedheading.kit-text, .wp-block-kadence-advancedheading { margin: 0; }
+  .wp-block-kadence-advancedheading mark { background: none; color: inherit; padding: 0; }
+  /* Tags Kadence cannot print (li saved as div …): their default look; the site CSS still wins. */
+  .kit-li { display: list-item; }
+  .kit-button, .kit-label, .kit-span, .kit-b, .kit-strong, .kit-em, .kit-small, .kit-time, .kit-code, .kit-i { display: inline; }
+}
+
 /* A Section's inner box fills the Section (equal-height cards, sticky footers …). */
 .wp-block-kadence-column > .kt-inside-inner-col { flex-grow: 1; }
 
-/* Tags Kadence cannot print: the original look. */
-.kit-li { display: list-item; }
-.kit-button, .kit-label, .kit-span, .kit-b, .kit-strong, .kit-em, .kit-small, .kit-time, .kit-code { display: inline; }
 
 /* Icons inside text are images in the editor; the site prints the real SVG. */
 img.kit-i { width: 1em; height: 1em; vertical-align: -0.125em; display: inline-block; }

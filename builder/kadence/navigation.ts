@@ -1,62 +1,105 @@
 /**
- * The site's <nav> → Kadence Navigation links (kadence/navigation-link). A nav item with a panel whose class
- * starts with "mega" becomes a mega menu: the panel's content is converted to Kadence blocks inside the link.
+ * The site's <nav> → a WordPress menu (Appearance → Menus) and its mega menus.
  *
- * The theme puts these links in a Kadence Navigation (post type kadence_navigation) when it creates the header.
+ * Every nav item becomes a menu item. An item with a panel whose class starts with "mega" gets a mega menu: the
+ * panel's content is converted to Kadence blocks and saved by the theme as a "Mega Menu" post (Appearance → Mega
+ * Menus), which the menu item points to. The panel's links (those with a bold title) also become the item's sub
+ * items, so the phone menu (Astra's) still lists them.
  */
 import type { ChildNode, Element } from "domhandler";
-import { findOne, textContent } from "domutils";
+import { findAll, findOne, textContent } from "domutils";
 import { decodeHTML } from "entities";
-import { commentAttrs } from "./blocks.ts";
 import { isElement } from "./mappers/classify.ts";
 import type { Rewriter } from "./rewrite.ts";
-import type { ConvertContext } from "./mappers/context.ts";
-import type { Computed } from "./capture.ts";
 
-export interface MenuItem {
+export interface MenuLink {
   title: string;
   url: string;
-  mega?: boolean;
 }
 
-const hasClass = (el: Element, re: RegExp) => (el.attribs.class ?? "").split(/\s+/).some((c) => re.test(c));
-const label = (el: Element) => textContent(el).replace(/\s+/g, " ").trim();
-
-interface Helpers {
-  convert: (scope: string, nodes: ChildNode[]) => string;
-  computed: Map<string, Computed>;
-  ctx: (scope: string) => ConvertContext;
+export interface MenuItem extends MenuLink {
+  /** CSS classes of the site's nav item (Appearance → Menus → CSS Classes). */
+  classes?: string;
+  /** Key of its mega menu (data/header/mega/<key>.html). */
+  mega?: string;
+  children?: MenuLink[];
 }
 
-/** The items of a <nav>: its element children, or the <li>s of its list. */
+export interface MegaMenu {
+  title: string;
+  /** Classes of the site's panel element, printed around the mega menu's blocks. */
+  className: string;
+  /** Kadence block code. */
+  code: string;
+}
+
+export interface Navigation {
+  menu: MenuItem[];
+  megas: Record<string, MegaMenu>;
+  /** Classes of the site's menu links, added to the WordPress menu links so the site CSS styles them. */
+  linkClass: string;
+  /** The site's first menu link (its computed style becomes the Astra menu settings). */
+  firstLink?: Element;
+}
+
+const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
+const hasClass = (el: Element, re: RegExp) => classList(el).some((c) => re.test(c));
+const label = (el: ChildNode) => textContent(el).replace(/\s+/g, " ").trim();
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "menu";
+
+/** The items of a <nav>: its element children, or the <li>s of its list. Decorations (aria-hidden) are skipped. */
 function items(nav: Element): Element[] {
   const list = findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false);
-  return (list ?? nav).children.filter(isElement);
+  return (list ?? nav).children.filter(isElement).filter((e) => e.attribs["aria-hidden"] !== "true");
 }
 
-export function navigation(nav: Element, rw: Rewriter, h: Helpers): { menu: MenuItem[]; code: string } {
-  const menu: MenuItem[] = [];
-  const ids = h.ctx("nav").nextId;
-  const code: string[] = [];
-  for (const item of items(nav)) {
-    const mega = findOne((e) => hasClass(e, /^mega/), item.children, true);
-    const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !(mega && isInside(e, mega)), item.children, true);
-    if (!link) continue;
-    const title = label(link);
-    const href = link.attribs.href && link.attribs.href !== "#" ? rw.url(decodeHTML(link.attribs.href)) : "#";
-    const classes = [...new Set([...(item.attribs.class ?? "").split(/\s+/), ...(link.attribs.class ?? "").split(/\s+/)])]
-      .filter((c) => c && !/^\{ON_/.test(c))
-      .join(" ");
-    const attrs = { uniqueID: ids(), label: title, url: href, kind: "custom", isTopLevelLink: true, className: classes || undefined };
-    menu.push({ title, url: href, mega: !!mega || undefined });
-    if (mega) {
-      const inner = h.convert(`mega:${title.toLowerCase().replace(/[^a-z0-9]+/g, "-")}`, [mega]);
-      code.push(`<!-- wp:kadence/navigation-link${commentAttrs({ ...attrs, isMegaMenu: true, megaMenuWidth: "container" })} -->\n${inner}<!-- /wp:kadence/navigation-link -->`);
-    } else {
-      code.push(`<!-- wp:kadence/navigation-link${commentAttrs(attrs)} /-->`);
-    }
+function href(el: Element, rw: Rewriter) {
+  const h = el.attribs.href;
+  return h && h !== "#" ? rw.url(decodeHTML(h)) : "#";
+}
+
+/** The panel's links that have a bold title: the item's sub items (one per URL). */
+function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
+  const out: MenuLink[] = [];
+  const seen = new Set<string>();
+  for (const a of findAll((e) => e.name === "a", panel.children)) {
+    const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true);
+    if (!b) continue;
+    const title = label(b);
+    const url = href(a, rw);
+    const key = url === "#" ? `#${title}` : url;
+    if (!title || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ title, url });
   }
-  return { menu, code: code.join("\n\n") + "\n" };
+  return out;
+}
+
+export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, nodes: ChildNode[]) => string): Navigation {
+  const out: Navigation = { menu: [], megas: {}, linkClass: "" };
+  for (const item of items(nav)) {
+    const panel = findOne((e) => hasClass(e, /^mega/), item.children, true);
+    const inPanel = (e: Element) => !!panel && isInside(e, panel);
+    const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
+    if (!link) continue;
+    if (!out.firstLink) {
+      out.firstLink = link;
+      out.linkClass = classList(link).join(" ");
+    }
+    const title = label(link);
+    const entry: MenuItem = { title, url: href(link, rw) };
+    if (item !== link && classList(item).length) entry.classes = classList(item).join(" ");
+    if (panel) {
+      let key = slug(title);
+      while (out.megas[key]) key += "-2";
+      out.megas[key] = { title, className: classList(panel).join(" ") || "mega", code: convert(`mega:${key}`, panel.children) };
+      entry.mega = key;
+      const children = panelLinks(panel, rw);
+      if (children.length) entry.children = children;
+    }
+    out.menu.push(entry);
+  }
+  return out;
 }
 
 function isInside(el: Element, root: Element) {
