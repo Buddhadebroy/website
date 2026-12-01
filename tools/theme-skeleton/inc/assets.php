@@ -175,6 +175,8 @@ add_action(
 		// The icon sprite in the editor canvas, for graphics and icons (<use href="#name">).
 		wp_enqueue_script( '{{prefix}}-kit-sprite', {{PREFIX}}_URI . '/assets/kit/sprite.js', array(), {{prefix}}_ver( 'assets/kit/sprite.js' ), true );
 		wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_SPRITE=' . wp_json_encode( (string) file_get_contents( {{PREFIX}}_DIR . '/assets/img/icons.svg' ) ) . ';', 'before' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		// Classes the site makes inline-level (data/inline-classes.json): assets/kit/sprite.js keeps them in place.
+		wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_INLINE=' . wp_json_encode( array_values( (array) {{prefix}}_data( 'inline-classes' ) ) ) . ';', 'before' );
 		// The page's body classes (pg-home …) on the canvas body: much of the site CSS is written for them.
 		$body = (array) ( ( $pages[ $key ] ?? array() )['body'] ?? array() );
 		if ( $body ) {

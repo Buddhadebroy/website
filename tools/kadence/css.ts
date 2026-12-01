@@ -386,8 +386,11 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
 }
 
 /**
- * Editor copy of the site CSS: rules written for <main> also match the editor canvas (.is-root-container holds the
- * page's blocks there; the editor has no <main>). :where() keeps the rule's specificity a little under the original.
+ * Editor copy of the site CSS, for Kadence's editor markup:
+ *   - rules written for <main> also match the editor canvas (.is-root-container holds the page's blocks there; the
+ *     editor has no <main>). :where() keeps the rule's specificity a little under the original.
+ *   - a Section's inner box is .kadence-inner-column-inner in the editor (.kt-inside-inner-col on the site), and the
+ *     Section has .kadence-column instead of .wp-block-kadence-column.
  */
 export function editorMainCss(css: string): string {
   let root: Root;
@@ -402,7 +405,14 @@ export function editorMainCss(css: string): string {
     });
   });
   root.walkRules((rule) => {
-    if (isKeyframes(rule) || !/\bmain\b/i.test(rule.selector)) return;
+    if (isKeyframes(rule)) return;
+    // Kadence's editor markup: a Section's inner box is .kadence-inner-column-inner (.kt-inside-inner-col on the
+    // site), and the Section itself has .kadence-column instead of .wp-block-kadence-column.
+    if (rule.selector.includes("kt-inside-inner-col")) rule.selector = rule.selector.replace(/\.kt-inside-inner-col\b/g, ":is(.kt-inside-inner-col, .kadence-inner-column-inner)");
+    // A Row Layout's inner wrapper: .innerblocks-wrap in the editor, .kt-row-column-wrap on the site.
+    if (rule.selector.includes("kt-row-column-wrap")) rule.selector = rule.selector.replace(/\.kt-row-column-wrap\b/g, ":is(.kt-row-column-wrap, .innerblocks-wrap)");
+    if (rule.selector.includes(":not(.wp-block-kadence-column)")) rule.selector = rule.selector.split(":not(.wp-block-kadence-column)").join(":not(.wp-block-kadence-column, .kadence-column)");
+    if (!/\bmain\b/i.test(rule.selector)) return;
     try {
       rule.selector = fix.processSync(rule.selector);
     } catch {
@@ -410,4 +420,32 @@ export function editorMainCss(css: string): string {
     }
   });
   return root.toString();
+}
+
+/**
+ * Classes the site CSS makes inline-level (display: inline, inline-flex, inline-block, inline-grid) on their own,
+ * e.g. ".eyebrow{display:inline-flex}". The editor needs them: Kadence's editor lays Sections out as flex columns,
+ * which turns every child into a block (assets/kit/sprite.js puts these back in place).
+ */
+export function inlineClasses(css: string): string[] {
+  const out = new Set<string>();
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return [];
+  }
+  root.walkRules((rule) => {
+    if (isKeyframes(rule) || rule.parent?.type === "atrule") return;
+    let inline = false;
+    rule.walkDecls("display", (d) => {
+      inline = /^inline/.test(d.value.trim());
+    });
+    if (!inline) return;
+    for (const sel of rule.selectors) {
+      const m = /(?:^|[\s>+~])\.([\w-]+)$/.exec(sel.trim());
+      if (m) out.add(m[1]);
+    }
+  });
+  return [...out];
 }

@@ -16,7 +16,7 @@ import { log } from "../lib/log.ts";
 import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
-import { editorMainCss, editorRevealCss, jsClasses, rewriteCss } from "../kadence/css.ts";
+import { editorMainCss, editorRevealCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const SKELETON = join(KIT, "theme-skeleton");
 const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
@@ -213,20 +213,23 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const toggled = jsClasses(jsFiles.map((j) => (existsSync(join(stage, j)) ? readFileSync(join(stage, j), "utf8") : "")));
     // Classes the blocks carry that the JS never adds: kept in the editor reveal rules (see editorRevealCss).
     const present = new Set(kadence.entries.flatMap((e) => e.classes).filter((c) => !toggled.has(c)));
+    const inline = new Set<string>();
     for (const css of cssFiles) {
       const file = join(stage, css);
       if (!existsSync(file)) continue;
       const source = readFileSync(file, "utf8");
+      inlineClasses(source).forEach((c) => inline.add(c));
       writeFileSync(file, rewriteCss(source, kadence.entries, { layer: "site" }));
       // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/assets.php).
       const editorCss = editorMainCss(rewriteCss(source, kadence.entries));
       const reveal = editorRevealCss(editorCss, toggled, present);
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
-    const inline = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
+    writeFileSync(join(stage, "data", "inline-classes.json"), JSON.stringify([...inline].sort()) + "\n");
+    const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
-    writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inline + "\n", kadence.entries, { layer: "site" }));
-    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inline + "\n", kadence.entries));
+    writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site" }));
+    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries));
     writeSvgs(stage, kadence, iconSprite(site, files[0]));
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
