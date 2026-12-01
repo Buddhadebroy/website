@@ -230,6 +230,14 @@ function {{prefix}}_setup_astra() {
 	$settings = (array) {{prefix}}_links_in( (array) $data['settings'] );
 	$current  = get_option( 'astra-settings' );
 	update_option( 'astra-settings', array_merge( is_array( $current ) ? $current : array(), $settings ) );
+	// The site's 9 main colours as Astra's global colours (Customize → Global → Colors); the blocks use them.
+	if ( ! empty( $data['palette'] ) && 9 === count( (array) $data['palette'] ) ) {
+		$palettes = get_option( 'astra-color-palettes' );
+		$palettes = is_array( $palettes ) ? $palettes : array( 'palettes' => array() );
+		$palettes['currentPalette']          = 'palette_1';
+		$palettes['palettes']['palette_1'] = array_values( array_map( 'sanitize_hex_color', (array) $data['palette'] ) );
+		update_option( 'astra-color-palettes', $palettes );
+	}
 	if ( ! empty( $data['logo']['src'] ) ) {
 		$logo = {{prefix}}_logo_id( (string) $data['logo']['src'] );
 		if ( $logo ) {

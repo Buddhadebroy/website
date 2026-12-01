@@ -4,6 +4,7 @@
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
  *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
+ *   2'. an icon <svg> on its own                         → Heading holding the icon (as icons inside text)
  *   2a. a page's top-level <section>                    → Row Layout      (row.ts)
  *   2b. <ul>/<ol> of text-only items                    → Icon List       (list.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
@@ -36,6 +37,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
+  // A sprite icon or small drawing on its own: a text block holding it (the theme prints the real SVG).
+  if (el.name === "svg") return textRunBlock([el], ctx);
   if (el.name === ROW_TAG && !ctx.inRow) return rowBlock(el, ctx);
   if (isSimpleList(el)) return listBlock(el, ctx);
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);

@@ -243,7 +243,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, m] of Object.entries(h.megas)) writeFileSync(join(hdir, "mega", `${k}.html`), m.code);
     }
     if (h.astra) {
-      writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: h.astra.settings, logo: h.astra.logo ?? null }, null, 1) + "\n");
+      writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: h.astra.settings, logo: h.astra.logo ?? null, palette: kadence.palette }, null, 1) + "\n");
       writeFileSync(join(stage, "assets", "kit", "header-site.css"), h.astra.css);
     }
     if (h.footer) writeFileSync(join(hdir, "footer.html"), h.footer);

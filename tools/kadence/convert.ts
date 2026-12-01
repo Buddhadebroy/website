@@ -35,6 +35,7 @@ import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts"
 import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
 import { astraHeader, type AstraHeader } from "./astra-header.ts";
 import { shareSections, type SharedSection } from "./shared.ts";
+import { sitePalette, withPalette } from "./palette.ts";
 
 export interface KadenceOptions {
   /** Live site address, e.g. https://multivendorx.com. Without it links are root-relative (/pricing/). */
@@ -60,6 +61,8 @@ export interface KadenceResult {
   header: HeaderParts;
   /** Sections that are the same on several pages: synced patterns (data/shared/). */
   shared: Record<string, SharedSection>;
+  /** The site's 9 main colours: Astra's global colours, used by the blocks as var(--ast-global-color-N). */
+  palette: string[];
 }
 
 export interface HeaderParts {
@@ -278,7 +281,12 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   await closeBrowser();
   // Sections that are the same on several pages: one synced pattern each (shared.ts).
   const { pages: finalCodes, shared } = shareSections(codes, prefix);
-  for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), code);
+  // Colours that are the site's main colours: Astra's global colours (palette.ts), like the demo pages.
+  const palette = sitePalette(cssSources);
+  for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), withPalette(code, palette));
+  for (const x of Object.values(shared)) x.code = withPalette(x.code, palette);
+  for (const m of Object.values(header.megas)) m.code = withPalette(m.code, palette);
+  log.ok(`global colours: ${palette.join(" ")}`);
   if (Object.keys(shared).length) {
     log.ok(`${Object.keys(shared).length} sections shared by several pages → synced patterns: ${Object.values(shared).map((x) => `${x.title} (${x.pages.length} pages)`).join(", ")}`);
   }
@@ -298,7 +306,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphic/parts/)`);
-  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared };
+  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette };
 }
 
 /**
