@@ -13,7 +13,20 @@
 	var inlineSelector = ( window.{{PREFIX}}_INLINE || [] ).map( function ( c ) {
 		return '.' + ( window.CSS && CSS.escape ? CSS.escape( c ) : c );
 	} ).join( ',' );
+	// A mega menu's panel classes on the editor's content area (inc/assets.php), as the panel holds them on the site.
+	var rootClasses = window.{{PREFIX}}_ROOT || [];
+	var placeRoot = function () {
+		var root = rootClasses.length && document.querySelector( '.is-root-container' );
+		if ( root ) {
+			rootClasses.forEach( function ( c ) {
+				if ( ! root.classList.contains( c ) ) {
+					root.classList.add( c );
+				}
+			} );
+		}
+	};
 	var placeInline = function () {
+		placeRoot();
 		var boxes = document.querySelectorAll( '.kadence-inner-column-inner' );
 		for ( var i = 0; i < boxes.length; i++ ) {
 			var box = boxes[ i ];

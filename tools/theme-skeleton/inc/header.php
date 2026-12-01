@@ -64,8 +64,8 @@ function {{prefix}}_mega_post( $key ) {
 	return $found ? $found[0] : null;
 }
 
-/** A mega menu as HTML: its blocks inside the site's panel element. */
-function {{prefix}}_mega_html( $id ) {
+/** The site's panel classes of a mega menu ("mega", "mega mega-features" …). */
+function {{prefix}}_mega_class( $id ) {
 	$class = (string) get_post_meta( $id, '_{{prefix}}_mega_class', true );
 	if ( '' === $class ) {
 		// A mega menu added by hand: the site's panel class from the menu data, by its title.
@@ -76,8 +76,13 @@ function {{prefix}}_mega_html( $id ) {
 			}
 		}
 	}
+	return '' !== $class ? $class : 'mega';
+}
+
+/** A mega menu as HTML: its blocks inside the site's panel element. */
+function {{prefix}}_mega_html( $id ) {
 	$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
-	return '<div class="' . esc_attr( ( $class ? $class : 'mega' ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
+	return '<div class="' . esc_attr( {{prefix}}_mega_class( $id ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
 }
 
 /* ---------- Helpers ---------- */

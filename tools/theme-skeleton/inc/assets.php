@@ -177,6 +177,12 @@ add_action(
 		wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_SPRITE=' . wp_json_encode( (string) file_get_contents( {{PREFIX}}_DIR . '/assets/img/icons.svg' ) ) . ';', 'before' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 		// Classes the site makes inline-level (data/inline-classes.json): assets/kit/sprite.js keeps them in place.
 		wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_INLINE=' . wp_json_encode( array_values( (array) {{prefix}}_data( 'inline-classes' ) ) ) . ';', 'before' );
+		// A mega menu: its blocks sit in the site's panel element (.mega …) on the site, so the editor's content area
+		// gets the panel's classes too (assets/kit/sprite.js), and editor.css keeps the panel visible there.
+		if ( $post && '{{prefix}}_mega' === $post->post_type && function_exists( '{{prefix}}_mega_class' ) ) {
+			$panel = preg_split( '/\s+/', {{prefix}}_mega_class( $post->ID ) . ' kit-mega-panel kit-mega-root' );
+			wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_ROOT=' . wp_json_encode( array_values( array_filter( array_map( 'sanitize_html_class', $panel ) ) ) ) . ';', 'before' );
+		}
 		// The page's body classes (pg-home …) on the canvas body: much of the site CSS is written for them.
 		$body = (array) ( ( $pages[ $key ] ?? array() )['body'] ?? array() );
 		if ( $body ) {

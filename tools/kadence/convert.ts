@@ -36,6 +36,7 @@ import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
 import { astraHeader, type AstraHeader } from "./astra-header.ts";
 import { shareSections, type SharedSection } from "./shared.ts";
 import { sitePalette, withPalette } from "./palette.ts";
+import { setIconSymbols, spriteSymbols } from "./mappers/icon.ts";
 
 export interface KadenceOptions {
   /** Live site address, e.g. https://multivendorx.com. Without it links are root-relative (/pricing/). */
@@ -248,6 +249,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   for (const file of files) {
     const key = pageKey(file);
     const doc = parse(file);
+    // The page's icon sprite: standalone icons become Icon blocks with the real drawing (mappers/icon.ts).
+    setIconSymbols(spriteSymbols(doc.children.filter(isElement)));
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
     const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(buildDir(site), "capture-cache"));

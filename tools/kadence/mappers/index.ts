@@ -4,7 +4,8 @@
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
  *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
- *   2'. an icon <svg> on its own                         → Heading holding the icon (as icons inside text)
+ *   2'. an icon <svg> on its own                         → Icon block      (icon.ts: SVG code, size, colour)
+ *       a box holding only an icon (.ico)               → Column with the Icon block inside
  *   2a. a page's top-level <section>                    → Row Layout      (row.ts)
  *   2b. <ul>/<ol> of text-only items                    → Icon List       (list.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
@@ -23,6 +24,7 @@ import { graphicBlock } from "./graphic.ts";
 import { imageBlock } from "./image.ts";
 import { ROW_TAG, rowBlock } from "./row.ts";
 import { isSimpleList, listBlock } from "./list.ts";
+import { holdsOnlyIcon, iconBlock, isIcon } from "./icon.ts";
 
 const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
 const isInlineNode = (n: ChildNode) =>
@@ -37,12 +39,16 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
-  // A sprite icon or small drawing on its own: a text block holding it (the theme prints the real SVG).
+  // An icon on its own: the theme's Icon block (SVG code, size, colour in the sidebar), mappers/icon.ts.
+  if (isIcon(el)) return iconBlock(el, ctx);
+  // Another small drawing on its own: a text block holding it (the theme prints the real SVG).
   if (el.name === "svg") return textRunBlock([el], ctx);
   if (el.name === ROW_TAG && !ctx.inRow) return rowBlock(el, ctx);
   if (isSimpleList(el)) return listBlock(el, ctx);
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
+  // A box that holds only an icon (<span class="ico"><svg class="i">): a Section with the Icon block inside.
+  if (holdsOnlyIcon(el)) return columnBlock(el, ctx);
   if (inlineOnly(el)) return headingBlock(el, ctx);
   return columnBlock(el, ctx);
 }
