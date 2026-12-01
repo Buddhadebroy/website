@@ -1,10 +1,9 @@
 <?php
 /**
- * Header, footer and full-width pages.
+ * Footer and full-width pages.
  *
- * Header and footer: synced patterns named "{{site_name}} Header" and "{{site_name}} Footer"
- * (paste dist/{{site}}/kadence/patterns/header.html and footer.html). When they exist they replace Astra's
- * header and footer on every page. Without them Astra's own header and footer stay.
+ * The header is Astra's own (Appearance → Customize → Header Builder, see inc/header.php).
+ * Footer: the synced pattern "{{site_name}} Footer". When it exists it replaces Astra's footer on every page.
  *
  * @package {{package}}
  */
@@ -29,7 +28,7 @@ function {{prefix}}_pattern( $title ) {
 	return $cache[ $title ];
 }
 
-/** The header or footer pattern as HTML, with the current menu item marked. */
+/** The footer pattern as HTML, with the current menu item marked. */
 function {{prefix}}_part( $part ) {
 	$theme   = {{prefix}}_data( 'theme' );
 	$content = {{prefix}}_pattern( $theme[ $part . 'Pattern' ] ?? '' );
@@ -47,7 +46,7 @@ function {{prefix}}_part( $part ) {
 add_action(
 	'wp',
 	function () {
-		foreach ( array( 'header', 'footer' ) as $part ) {
+		foreach ( array( 'footer' ) as $part ) {
 			$theme = {{prefix}}_data( 'theme' );
 			if ( '' === {{prefix}}_pattern( $theme[ $part . 'Pattern' ] ?? '' ) ) {
 				continue;

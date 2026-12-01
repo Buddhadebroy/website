@@ -58,6 +58,14 @@ function {{prefix}}_clean_kadence_css( $css ) {
 		},
 		$css
 	);
+	// Kadence centres every vertical Section on tablet and mobile; the site CSS has the real alignment.
+	$css = (string) preg_replace_callback(
+		'/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)([^}]*)\}/',
+		function ( $m ) {
+			return $m[1] . str_replace( 'justify-content:center;', '', $m[2] ) . '}';
+		},
+		$css
+	);
 	// The site CSS has each element's own display (grid, flex, block …).
 	$css = (string) preg_replace( '/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)display:flex;\}/', '', $css );
 	return (string) preg_replace_callback(

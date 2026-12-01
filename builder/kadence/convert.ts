@@ -5,7 +5,8 @@
  *   child-themes/<site>/kadence/pages/<page>.html   paste into the page (Code editor)
  *   child-themes/<site>/kadence/manifest.json       pages, menu, header and footer
  *
- * The header (top bar, logo, menu with mega menus, buttons) and the footer go into the theme (data/header/),
+ * The header becomes Astra's own header: Customizer settings, a WordPress menu and "Mega Menu" posts
+ * (astra-header.ts, navigation.ts). The footer is a synced pattern. All of it goes into the theme (data/header/),
  * which creates them in WordPress (see theme/skeleton/inc/header.php).
  *
  * Every element is read in headless Chrome first (capture.ts): its computed padding, margin, colours, fonts,
@@ -31,7 +32,8 @@ import { matcher } from "../graphics/selector.ts";
 import { SvgStore } from "./svg-store.ts";
 import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
-import { navigation, type MenuItem } from "./navigation.ts";
+import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
+import { astraHeader, type AstraHeader } from "./astra-header.ts";
 
 export interface KadenceOptions {
   /** Live site address, e.g. https://multivendorx.com. Without it links are root-relative (/pricing/). */
@@ -58,14 +60,16 @@ export interface KadenceResult {
 }
 
 export interface HeaderParts {
-  /** Top bar + header with {{navigation}} where the menu goes. */
-  header?: string;
-  /** Navigation links (kadence/navigation-link), mega menus inside. */
-  navigation?: string;
-  /** Kadence Navigation settings (post meta _kad_navigation_<key>). */
-  navigationMeta?: Record<string, unknown>;
-  footer?: string;
+  /** The WordPress menu (Appearance → Menus). */
   menu: MenuItem[];
+  /** Mega menus by key: Kadence block code for the theme's "Mega Menu" posts. */
+  megas: Record<string, MegaMenu>;
+  /** Classes of the site's menu links (added to the WordPress menu links). */
+  linkClass?: string;
+  /** Astra's header: Customizer settings, logo and the site's header CSS. */
+  astra?: AstraHeader;
+  /** Footer block code (synced pattern). */
+  footer?: string;
 }
 
 /** Page key: index.html → home, pricing.html → pricing. */
@@ -185,7 +189,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   // Pages.
   const navOf = new Map(config.pages(contextless(site)).map((p) => [p.file, p.nav]));
   const pages: Record<string, unknown>[] = [];
-  let header: HeaderParts = { menu: [] };
+  let header: HeaderParts = { menu: [], megas: {} };
+  const cssSources = [...cssFiles].map(read);
   for (const file of files) {
     const key = pageKey(file);
     const doc = parse(file);
@@ -211,16 +216,16 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       graphics: page.stats.graphics,
     });
     // Header and footer: from the home page.
-    if (key === "home") header = headerParts(before, after, (scope, nodes) => {
+    if (key === "home") header = headerParts(main ?? null, before, after, (scope, nodes) => {
       const c = convertNodes(nodes, context(scope, s, computed), rw);
       count(c);
       return c.code;
-    }, rw, s, computed);
+    }, rw, prefix, computed, cssSources);
   }
   await closeBrowser();
   log.ok(`${pages.length} pages → child-themes/${site}/kadence/pages/`);
   if (styled) log.info(`computed styles of ${styled} elements → Kadence settings`);
-  if (header.navigation) log.ok(`header: ${header.menu.length} menu items (${header.menu.filter((m) => m.mega).length} mega menus), footer${header.footer ? "" : " (none)"} → theme data/header/`);
+  if (header.astra) log.ok(`header: Astra header, menu of ${header.menu.length} items (${Object.keys(header.megas).length} mega menus), footer${header.footer ? "" : " (none)"} → theme data/header/`);
 
   writeFileSync(
     join(out, "manifest.json"),
@@ -233,41 +238,33 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 }
 
 /**
- * Header: the top bar and <header>, with the <nav> replaced by {{navigation}} (a Kadence Navigation the theme
- * creates from the menu items; a nav item's panel whose class starts with "mega" becomes its mega menu).
+ * Header: Astra's own header made from the top bar and <header> (astra-header.ts), and the <nav> as a WordPress
+ * menu whose items with a panel (class "mega…") get a mega menu (navigation.ts).
  * Footer: everything after <main>.
  */
 function headerParts(
+  main: Element | null,
   before: Element[],
   after: Element[],
   convert: (scope: string, nodes: ChildNode[]) => string,
   rw: Rewriter,
-  s: Shared,
+  prefix: string,
   computed: Map<string, Computed>,
+  cssSources: string[],
 ): HeaderParts {
-  const out: HeaderParts = { menu: [] };
-  const hdr = before.find((e) => e.name === "header") ?? before[before.length - 1];
+  const out: HeaderParts = { menu: [], megas: {} };
+  const hdr = before.find((e) => e.name === "header") ?? before.find((e) => !!findOne((x) => x.name === "nav", e.children, true));
   const nav = hdr ? findOne((e) => e.name === "nav", hdr.children, true) : null;
-  if (nav) {
-    const built = navigation(nav, rw, {
-      convert: (scope, nodes) => convert(scope, nodes),
-      computed,
-      ctx: (scope) => context(scope, s, computed),
-    });
+  if (hdr && nav) {
+    const built = navigation(nav, rw, convert);
     out.menu = built.menu;
-    out.navigation = built.code;
-    out.navigationMeta = built.meta;
-    // The <nav> becomes a placeholder graphic-free marker, replaced by the theme with the navigation block.
-    const marker = parseDocument('<div data-kit-navigation=""></div>', { decodeEntities: false }).children[0] as Element;
-    const parent = nav.parent as Element;
-    parent.children[parent.children.indexOf(nav)] = marker;
-    marker.parent = parent;
-  }
-  if (before.length) {
-    out.header = convert("fragment:header", before).replace(
-      /<!-- wp:kadence\/column [^>]*-->\s*<div[^>]*>\s*<div class="kt-inside-inner-col">\s*<\/div><\/div>\s*<!-- \/wp:kadence\/column -->/g,
-      (m) => (m.includes('"data-kit-navigation"') ? "{{navigation}}" : m),
-    );
+    out.megas = built.megas;
+    out.linkClass = built.linkClass || undefined;
+    // Classes only the header uses: its CSS rules are moved onto Astra's header.
+    const classesOf = (nodes: ChildNode[]) => new Set(findAll(() => true, nodes).flatMap((e) => (e.attribs.class ?? "").split(/\s+/).filter(Boolean)));
+    const elsewhere = classesOf([...(main ? [main] : []), ...after]);
+    const own = new Set([...classesOf(before)].filter((c) => !elsewhere.has(c)));
+    out.astra = astraHeader(before, hdr, nav, built, own, cssSources, rw, prefix, computed);
   }
   if (after.length) out.footer = convert("fragment:footer", after);
   return out;
@@ -311,12 +308,16 @@ Install **Astra** and **Kadence Blocks**, then upload and activate \`../theme/${
 Settings → Permalinks → **Post name**.
 
 ## 2. Header, menu and footer
-Nothing to do: on activation the theme creates them${header.menu.some((m) => m.mega) ? " (with the mega menus)" : ""}:
-- **${name} Menu** (Kadence Navigation): edit it in any page with the Navigation block, or Appearance → Kadence Navigation.
-- **${name} Header** and **${name} Footer** (synced patterns): Appearance → Patterns.
+Nothing to do: on activation the theme sets them up:
+- **Header**: Astra's own header. Appearance → Customize → **Header Builder** (top bar = HTML 1, icons and links =
+  HTML 2, the main button = Button 1; logo, colours, heights and menu font are set from the site).
+- **${name} Menu**: Appearance → Menus (locations Primary Menu and Mobile Menu).${Object.keys(header.megas).length ? `
+- **Mega menus** (${Object.values(header.megas).map((m) => m.title).join(", ")}): Appearance → **Mega Menus**, edited with
+  Kadence. A menu item shows one: Appearance → Menus → open the item → *Mega menu*.` : ""}
+- **${name} Footer** (synced pattern): Appearance → Patterns.
 
-They are only created when they do not exist yet, so your changes are kept. To create them again, delete them and
-use Appearance → Customize → **${name}** → *Create header and footer*.
+Existing ones are never changed, so your edits are kept. To create a deleted one again use Appearance → Customize →
+**${name}** → *Create menu, mega menus and footer*.
 
 ## 3. Pages
 For each row: Pages → Add new, set the title and slug, ⋮ menu → **Code editor** (Ctrl+Shift+Alt+M), paste the file, save.

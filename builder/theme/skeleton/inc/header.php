@@ -1,21 +1,75 @@
 <?php
 /**
- * Creates the site's header, menu and footer in WordPress, from data/header/ (made by the builder):
+ * The site's header, menu, mega menus and footer in WordPress, from data/header/ (made by the builder):
  *
- *   "{{site_name}} Menu"    Kadence Navigation (post type kadence_navigation): the menu links, with the mega
- *                           menus inside them (Kadence's own mega menu: a link with "Mega menu" on)
- *   "{{site_name}} Header"  synced pattern: top bar, logo, the menu (Kadence Navigation block) and buttons
- *   "{{site_name}} Footer"  synced pattern
+ *   Header      Astra's own header: Appearance → Customize → Header Builder. data/header/astra.json holds the
+ *               Customizer values taken from the site: top bar (HTML 1), icon links (HTML 2), main button
+ *               (Button 1), logo, heights, colours and menu font. They are written once, then they are yours.
+ *   Menu        "{{site_name}} Menu" in Appearance → Menus, in Astra's Primary Menu and Mobile Menu locations.
+ *   Mega menus  Appearance → Mega Menus: one post per mega menu, edited with Kadence. A top-level menu item shows
+ *               one: Appearance → Menus → open the item → "Mega menu". Phones show the item's sub items instead.
+ *   Footer      "{{site_name}} Footer" synced pattern (inc/layout.php prints it).
  *
- * inc/layout.php prints the two patterns instead of Astra's header and footer.
+ * The look Astra has no setting for (rounded bar, shadow, sticky, the mega panels) is the site CSS:
+ * assets/kit/header-site.css (the site's header rules on Astra's markup) and assets/kit/header.css.
  *
- * They are created when the theme is activated, and from Appearance → Themes (notice) or the Customizer
- * ({{site_name}} section) when one is missing. Existing ones are never changed, so your edits are kept.
+ * Created when the theme is activated, and from Appearance → Themes (notice) or the Customizer ({{site_name}}
+ * section) when one is missing. Existing ones are never changed, so your edits are kept.
  *
  * @package {{package}}
  */
 
 defined( 'ABSPATH' ) || exit;
+
+/* ---------- Mega Menu posts ---------- */
+
+add_action(
+	'init',
+	function () {
+		register_post_type(
+			'{{prefix}}_mega',
+			array(
+				'labels'       => array(
+					'name'          => __( 'Mega Menus', '{{text_domain}}' ),
+					'singular_name' => __( 'Mega Menu', '{{text_domain}}' ),
+					'add_new_item'  => __( 'Add New Mega Menu', '{{text_domain}}' ),
+					'edit_item'     => __( 'Edit Mega Menu', '{{text_domain}}' ),
+					'all_items'     => __( 'Mega Menus', '{{text_domain}}' ),
+				),
+				'public'       => false,
+				'show_ui'      => true,
+				'show_in_menu' => 'themes.php',
+				'show_in_rest' => true,
+				'supports'     => array( 'title', 'editor', 'revisions' ),
+				'map_meta_cap' => true,
+			)
+		);
+	}
+);
+
+/** The Mega Menu post made from data/header/mega/<key>.html, or null. */
+function {{prefix}}_mega_post( $key ) {
+	$found = get_posts(
+		array(
+			'post_type'      => '{{prefix}}_mega',
+			'post_status'    => array( 'publish', 'draft', 'private' ),
+			'meta_key'       => '_{{prefix}}_mega_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'posts_per_page' => 1,
+			'no_found_rows'  => true,
+		)
+	);
+	return $found ? $found[0] : null;
+}
+
+/** A mega menu as HTML: its blocks inside the site's panel element. */
+function {{prefix}}_mega_html( $id ) {
+	$class   = (string) get_post_meta( $id, '_{{prefix}}_mega_class', true );
+	$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
+	return '<div class="' . esc_attr( ( $class ? $class : 'mega' ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
+}
+
+/* ---------- Helpers ---------- */
 
 /** A post of a type by its exact title (any status), or null. */
 function {{prefix}}_post_by_title( $type, $title ) {
@@ -37,75 +91,239 @@ function {{prefix}}_header_file( $name ) {
 	return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
 }
 
-/** What is still missing: list of titles. */
+/** Root-relative link from the builder (/pricing/) → full link of this site. */
+function {{prefix}}_link( $url ) {
+	$url = (string) $url;
+	return ( '/' === substr( $url, 0, 1 ) && '//' !== substr( $url, 0, 2 ) ) ? home_url( $url ) : $url;
+}
+
+/** The same for every href/src and "url" value in Customizer settings. */
+function {{prefix}}_links_in( $value, $key = '' ) {
+	if ( is_array( $value ) ) {
+		foreach ( $value as $k => $v ) {
+			$value[ $k ] = {{prefix}}_links_in( $v, (string) $k );
+		}
+		return $value;
+	}
+	if ( ! is_string( $value ) ) {
+		return $value;
+	}
+	if ( 'url' === $key ) {
+		return {{prefix}}_link( $value );
+	}
+	return (string) preg_replace_callback(
+		'#\b(href|src)="(/(?!/)[^"]*)"#',
+		function ( $m ) {
+			return $m[1] . '="' . esc_url( home_url( $m[2] ) ) . '"';
+		},
+		$value
+	);
+}
+
+/** Menu item fields for a link: the page it points to when there is one, else a custom link. */
+function {{prefix}}_menu_item_args( $title, $url ) {
+	$args = array(
+		'menu-item-title'  => $title,
+		'menu-item-status' => 'publish',
+	);
+	$page = 0;
+	if ( '/' === substr( $url, 0, 1 ) && '//' !== substr( $url, 0, 2 ) && ! wp_parse_url( $url, PHP_URL_FRAGMENT ) ) {
+		$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+		if ( '' === $path ) {
+			$page = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+		} else {
+			$found = get_page_by_path( $path );
+			$page  = $found ? $found->ID : 0;
+		}
+	}
+	if ( $page ) {
+		$args['menu-item-type']      = 'post_type';
+		$args['menu-item-object']    = 'page';
+		$args['menu-item-object-id'] = $page;
+	} else {
+		$args['menu-item-type'] = 'custom';
+		$args['menu-item-url']  = '#' === $url ? '#' : {{prefix}}_link( $url );
+	}
+	return $args;
+}
+
+/* ---------- Setup ---------- */
+
+/** What is still missing: list of names. */
 function {{prefix}}_header_missing() {
+	$data    = {{prefix}}_data( 'header/menu' );
 	$theme   = {{prefix}}_data( 'theme' );
 	$missing = array();
-	if ( '' !== {{prefix}}_header_file( 'navigation' ) && ! {{prefix}}_post_by_title( 'kadence_navigation', '{{site_name}} Menu' ) ) {
+	foreach ( (array) ( $data['megas'] ?? array() ) as $key => $mega ) {
+		if ( ! {{prefix}}_mega_post( $key ) ) {
+			/* translators: %s: menu item title */
+			$missing[] = sprintf( __( '%s mega menu', '{{text_domain}}' ), $mega['title'] );
+		}
+	}
+	if ( ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( '{{site_name}} Menu' ) ) {
 		$missing[] = '{{site_name}} Menu';
 	}
-	foreach ( array( 'header', 'footer' ) as $part ) {
-		$title = (string) ( $theme[ $part . 'Pattern' ] ?? '' );
-		if ( $title && '' !== {{prefix}}_header_file( $part ) && ! {{prefix}}_post_by_title( 'wp_block', $title ) ) {
-			$missing[] = $title;
-		}
+	$footer = (string) ( $theme['footerPattern'] ?? '' );
+	if ( $footer && '' !== {{prefix}}_header_file( 'footer' ) && ! {{prefix}}_post_by_title( 'wp_block', $footer ) ) {
+		$missing[] = $footer;
 	}
 	return $missing;
 }
 
-/** Create what is missing. Returns the titles created. */
-function {{prefix}}_setup_header() {
-	$theme   = {{prefix}}_data( 'theme' );
-	$created = array();
+/** The logo image of the theme in the Media Library (added once). Returns its ID or 0. */
+function {{prefix}}_logo_id( $src ) {
+	$found = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'meta_key'       => '_{{prefix}}_logo', // phpcs:ignore WordPress.DB.SlowDBQuery
+			'meta_value'     => $src, // phpcs:ignore WordPress.DB.SlowDBQuery
+			'posts_per_page' => 1,
+			'fields'         => 'ids',
+		)
+	);
+	if ( $found ) {
+		return (int) $found[0];
+	}
+	$file = {{PREFIX}}_DIR . '/' . ltrim( $src, '/' );
+	if ( ! $src || ! file_exists( $file ) ) {
+		return 0;
+	}
+	$upload = wp_upload_bits( basename( $file ), null, (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( ! empty( $upload['error'] ) ) {
+		return 0;
+	}
+	$type = wp_check_filetype( $upload['file'] );
+	$id   = wp_insert_attachment(
+		array(
+			'post_mime_type' => $type['type'],
+			'post_title'     => '{{site_name}} logo',
+			'post_status'    => 'inherit',
+		),
+		$upload['file']
+	);
+	if ( ! $id || is_wp_error( $id ) ) {
+		return 0;
+	}
+	// Only the size, no thumbnails: the logo is shown at its full size.
+	$size = function_exists( 'wp_getimagesize' ) ? wp_getimagesize( $upload['file'] ) : getimagesize( $upload['file'] );
+	wp_update_attachment_metadata(
+		$id,
+		array(
+			'width'  => $size ? (int) $size[0] : 0,
+			'height' => $size ? (int) $size[1] : 0,
+			'file'   => _wp_relative_upload_path( $upload['file'] ),
+		)
+	);
+	update_post_meta( $id, '_{{prefix}}_logo', $src );
+	return (int) $id;
+}
 
-	// 1. The menu (needs Kadence Blocks for the kadence_navigation post type).
-	$nav_id = 0;
-	$links  = {{prefix}}_header_file( 'navigation' );
-	if ( '' !== $links && post_type_exists( 'kadence_navigation' ) ) {
-		$nav = {{prefix}}_post_by_title( 'kadence_navigation', '{{site_name}} Menu' );
-		if ( $nav ) {
-			$nav_id = $nav->ID;
-		} else {
-			$nav_id = (int) wp_insert_post(
-				array(
-					'post_type'    => 'kadence_navigation',
-					'post_title'   => '{{site_name}} Menu',
-					'post_status'  => 'publish',
-					'post_content' => wp_slash( "<!-- wp:kadence/navigation -->\n" . $links . "<!-- /wp:kadence/navigation -->" ),
-				)
-			);
-			if ( $nav_id ) {
-				update_post_meta( $nav_id, '_kad_navigation_orientation', 'horizontal' );
-				// The menu's look from the site (builder: link padding, colour, font).
-				$meta_file = {{PREFIX}}_DIR . '/data/header/navigation.json';
-				$meta      = file_exists( $meta_file ) ? (array) json_decode( (string) file_get_contents( $meta_file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
-				foreach ( $meta as $key => $value ) {
-					update_post_meta( $nav_id, '_kad_navigation_' . $key, $value );
-				}
-				$created[] = '{{site_name}} Menu';
+/** Astra's Customizer settings and the logo from the site (once). */
+function {{prefix}}_setup_astra() {
+	$data = {{prefix}}_data( 'header/astra' );
+	if ( empty( $data['settings'] ) || get_option( '{{prefix}}_astra_done' ) ) {
+		return false;
+	}
+	$settings = (array) {{prefix}}_links_in( (array) $data['settings'] );
+	$current  = get_option( 'astra-settings' );
+	update_option( 'astra-settings', array_merge( is_array( $current ) ? $current : array(), $settings ) );
+	if ( ! empty( $data['logo']['src'] ) ) {
+		$logo = {{prefix}}_logo_id( (string) $data['logo']['src'] );
+		if ( $logo ) {
+			set_theme_mod( 'custom_logo', $logo );
+			if ( ! empty( $data['logo']['alt'] ) ) {
+				update_post_meta( $logo, '_wp_attachment_image_alt', sanitize_text_field( $data['logo']['alt'] ) );
 			}
 		}
 	}
+	update_option( '{{prefix}}_astra_done', 1, false );
+	return true;
+}
 
-	// 2. Header and footer patterns.
-	foreach ( array( 'header', 'footer' ) as $part ) {
-		$title = (string) ( $theme[ $part . 'Pattern' ] ?? '' );
-		$code  = {{prefix}}_header_file( $part );
-		if ( ! $title || '' === $code || {{prefix}}_post_by_title( 'wp_block', $title ) ) {
+/** Create what is missing. Returns the names created. */
+function {{prefix}}_setup_header() {
+	$data    = {{prefix}}_data( 'header/menu' );
+	$theme   = {{prefix}}_data( 'theme' );
+	$created = array();
+
+	// 1. Mega menus (Appearance → Mega Menus).
+	$mega_ids = array();
+	foreach ( (array) ( $data['megas'] ?? array() ) as $key => $mega ) {
+		$post = {{prefix}}_mega_post( $key );
+		if ( $post ) {
+			$mega_ids[ $key ] = $post->ID;
 			continue;
 		}
-		$menu = $nav_id ? '<!-- wp:kadence/navigation {"id":' . $nav_id . ',"uniqueID":"{{prefix}}_nav"} /-->' : '';
-		$code = str_replace( '{{navigation}}', $menu, $code );
-		$id   = wp_insert_post(
+		$id = wp_insert_post(
+			array(
+				'post_type'    => '{{prefix}}_mega',
+				'post_title'   => (string) $mega['title'],
+				'post_status'  => 'publish',
+				'post_content' => wp_slash( {{prefix}}_header_file( 'mega/' . $key ) ),
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_{{prefix}}_mega_key', $key );
+			update_post_meta( $id, '_{{prefix}}_mega_class', (string) ( $mega['className'] ?? 'mega' ) );
+			$mega_ids[ $key ] = $id;
+			/* translators: %s: menu item title */
+			$created[] = sprintf( __( '%s mega menu', '{{text_domain}}' ), $mega['title'] );
+		}
+	}
+
+	// 2. The menu (Appearance → Menus), in Astra's Primary Menu and Mobile Menu locations.
+	if ( ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( '{{site_name}} Menu' ) ) {
+		$menu_id = wp_create_nav_menu( '{{site_name}} Menu' );
+		if ( ! is_wp_error( $menu_id ) ) {
+			foreach ( (array) $data['menu'] as $item ) {
+				$args = {{prefix}}_menu_item_args( (string) $item['title'], (string) $item['url'] );
+				if ( ! empty( $item['classes'] ) ) {
+					$args['menu-item-classes'] = (string) $item['classes'];
+				}
+				$item_id = wp_update_nav_menu_item( $menu_id, 0, $args );
+				if ( is_wp_error( $item_id ) ) {
+					continue;
+				}
+				if ( ! empty( $item['mega'] ) && ! empty( $mega_ids[ $item['mega'] ] ) ) {
+					update_post_meta( $item_id, '_{{prefix}}_mega', (int) $mega_ids[ $item['mega'] ] );
+				}
+				foreach ( (array) ( $item['children'] ?? array() ) as $child ) {
+					$child_args                          = {{prefix}}_menu_item_args( (string) $child['title'], (string) $child['url'] );
+					$child_args['menu-item-parent-id'] = $item_id;
+					wp_update_nav_menu_item( $menu_id, 0, $child_args );
+				}
+			}
+			$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+			foreach ( array( 'primary', 'mobile_menu' ) as $location ) {
+				if ( empty( $locations[ $location ] ) || ! wp_get_nav_menu_object( $locations[ $location ] ) ) {
+					$locations[ $location ] = $menu_id;
+				}
+			}
+			set_theme_mod( 'nav_menu_locations', $locations );
+			$created[] = '{{site_name}} Menu';
+		}
+	}
+
+	// 3. Astra's header settings and logo (once).
+	if ( {{prefix}}_setup_astra() ) {
+		$created[] = __( 'Astra header settings', '{{text_domain}}' );
+	}
+
+	// 4. Footer pattern.
+	$footer = (string) ( $theme['footerPattern'] ?? '' );
+	$code   = {{prefix}}_header_file( 'footer' );
+	if ( $footer && '' !== $code && ! {{prefix}}_post_by_title( 'wp_block', $footer ) ) {
+		$id = wp_insert_post(
 			array(
 				'post_type'    => 'wp_block',
-				'post_title'   => $title,
+				'post_title'   => $footer,
 				'post_status'  => 'publish',
 				'post_content' => wp_slash( $code ),
 			)
 		);
-		if ( $id ) {
-			$created[] = $title;
+		if ( $id && ! is_wp_error( $id ) ) {
+			$created[] = $footer;
 		}
 	}
 	return $created;
@@ -118,11 +336,11 @@ add_action(
 	}
 );
 
-/* Kadence Blocks may load after the theme is activated: try again once it is there. */
+/* Once, in case the activation ran before the Mega Menu post type existed. */
 add_action(
 	'admin_init',
 	function () {
-		if ( post_type_exists( 'kadence_navigation' ) && ! get_option( '{{prefix}}_header_done' ) ) {
+		if ( ! get_option( '{{prefix}}_header_done' ) && current_user_can( 'edit_theme_options' ) ) {
 			{{prefix}}_setup_header();
 			update_option( '{{prefix}}_header_done', 1, false );
 		}
@@ -138,7 +356,7 @@ add_action(
 		}
 		check_admin_referer( '{{prefix}}_setup_header' );
 		$created = {{prefix}}_setup_header();
-		wp_safe_redirect( add_query_arg( '{{prefix}}_created', rawurlencode( implode( ', ', $created ) ? implode( ', ', $created ) : '-' ), wp_get_referer() ? wp_get_referer() : admin_url( 'themes.php' ) ) );
+		wp_safe_redirect( add_query_arg( '{{prefix}}_created', rawurlencode( $created ? implode( ', ', $created ) : '-' ), wp_get_referer() ? wp_get_referer() : admin_url( 'themes.php' ) ) );
 		exit;
 	}
 );
@@ -148,12 +366,132 @@ function {{prefix}}_setup_header_url() {
 	return wp_nonce_url( admin_url( 'admin-post.php?action={{prefix}}_setup_header' ), '{{prefix}}_setup_header' );
 }
 
+/* ---------- Front end ---------- */
+
+/** Is this the desktop header menu (Astra's Primary Menu)? */
+function {{prefix}}_is_header_menu( $args ) {
+	return is_object( $args ) && isset( $args->theme_location ) && 'primary' === $args->theme_location;
+}
+
+/* The mega menu after its top-level link (desktop menu only; phones show the sub items). */
+add_filter(
+	'walker_nav_menu_start_el',
+	function ( $output, $item, $depth, $args ) {
+		if ( $depth || ! {{prefix}}_is_header_menu( $args ) ) {
+			return $output;
+		}
+		$id = (int) get_post_meta( $item->ID, '_{{prefix}}_mega', true );
+		if ( ! $id || '{{prefix}}_mega' !== get_post_type( $id ) || 'publish' !== get_post_status( $id ) ) {
+			return $output;
+		}
+		return $output . {{prefix}}_mega_html( $id );
+	},
+	10,
+	4
+);
+
+add_filter(
+	'nav_menu_css_class',
+	function ( $classes, $item, $args, $depth ) {
+		if ( ! $depth && (int) get_post_meta( $item->ID, '_{{prefix}}_mega', true ) ) {
+			$classes[] = 'kit-has-mega';
+		}
+		return $classes;
+	},
+	10,
+	4
+);
+
+/* The site's classes on the top-level links (its CSS styles them), and its "current page" class. */
+add_filter(
+	'nav_menu_link_attributes',
+	function ( $atts, $item, $args, $depth ) {
+		if ( $depth || ! {{prefix}}_is_header_menu( $args ) ) {
+			return $atts;
+		}
+		$data    = {{prefix}}_data( 'header/menu' );
+		$classes = array( (string) ( $data['linkClass'] ?? '' ) );
+		if ( $item->current || $item->current_item_ancestor || $item->current_item_parent ) {
+			$classes[] = (string) ( $data['activeClass'] ?? '' );
+		}
+		$classes       = trim( implode( ' ', array_filter( $classes ) ) );
+		$atts['class'] = trim( ( $atts['class'] ?? '' ) . ' ' . $classes );
+		return $atts;
+	},
+	10,
+	4
+);
+
+add_action(
+	'wp_enqueue_scripts',
+	function () {
+		foreach ( array( 'header-site', 'header' ) as $name ) {
+			if ( file_exists( {{PREFIX}}_DIR . '/assets/kit/' . $name . '.css' ) ) {
+				wp_enqueue_style( '{{prefix}}-kit-' . $name, {{PREFIX}}_URI . '/assets/kit/' . $name . '.css', array(), {{prefix}}_ver( 'assets/kit/' . $name . '.css' ) );
+			}
+		}
+		wp_enqueue_script( '{{prefix}}-kit-header', {{PREFIX}}_URI . '/assets/kit/header.js', array(), {{prefix}}_ver( 'assets/kit/header.js' ), true );
+	},
+	21
+);
+
+/* ---------- Appearance → Menus: "Mega menu" on top-level items ---------- */
+
+add_action(
+	'wp_nav_menu_item_custom_fields',
+	function ( $item_id, $item, $depth ) {
+		if ( $depth > 0 ) {
+			return;
+		}
+		$current = (int) get_post_meta( $item_id, '_{{prefix}}_mega', true );
+		$megas   = get_posts(
+			array(
+				'post_type'   => '{{prefix}}_mega',
+				'numberposts' => 100,
+				'orderby'     => 'title',
+				'order'       => 'ASC',
+			)
+		);
+		echo '<p class="description description-wide"><label>' . esc_html__( 'Mega menu', '{{text_domain}}' ) . '<br><select class="widefat" name="{{prefix}}_mega[' . (int) $item_id . ']"><option value="0">' . esc_html__( 'None (normal dropdown)', '{{text_domain}}' ) . '</option>';
+		foreach ( $megas as $mega ) {
+			echo '<option value="' . (int) $mega->ID . '"' . selected( $current, $mega->ID, false ) . '>' . esc_html( $mega->post_title ) . '</option>';
+		}
+		echo '</select></label>';
+		if ( $current && get_edit_post_link( $current ) ) {
+			echo '<a href="' . esc_url( (string) get_edit_post_link( $current ) ) . '">' . esc_html__( 'Edit this mega menu', '{{text_domain}}' ) . '</a> · ';
+		}
+		echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type={{prefix}}_mega' ) ) . '">' . esc_html__( 'New mega menu', '{{text_domain}}' ) . '</a>';
+		echo '<br><span>' . esc_html__( 'Desktop shows the mega menu; phones show the sub items.', '{{text_domain}}' ) . '</span></p>';
+	},
+	10,
+	3
+);
+
+add_action(
+	'wp_update_nav_menu_item',
+	function ( $menu_id, $item_id ) {
+		// WordPress has checked the menu screen's nonce before this runs.
+		if ( current_user_can( 'edit_theme_options' ) && isset( $_POST['{{prefix}}_mega'][ $item_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+			$id = absint( $_POST['{{prefix}}_mega'][ $item_id ] ); // phpcs:ignore WordPress.Security.NonceVerification
+			if ( $id ) {
+				update_post_meta( $item_id, '_{{prefix}}_mega', $id );
+			} else {
+				delete_post_meta( $item_id, '_{{prefix}}_mega' );
+			}
+		}
+	},
+	10,
+	2
+);
+
+/* ---------- Notice and Customizer ---------- */
+
 /* Notice on Appearance screens when something is missing. */
 add_action(
 	'admin_notices',
 	function () {
 		$screen = get_current_screen();
-		if ( ! current_user_can( 'edit_theme_options' ) || ! $screen || 0 !== strpos( (string) $screen->id, 'appearance' ) && 'themes' !== $screen->id ) {
+		if ( ! current_user_can( 'edit_theme_options' ) || ! $screen || ( 0 !== strpos( (string) $screen->id, 'appearance' ) && 'themes' !== $screen->id && 'nav-menus' !== $screen->id ) ) {
 			return;
 		}
 		if ( isset( $_GET['{{prefix}}_created'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
@@ -167,7 +505,7 @@ add_action(
 				esc_html__( '{{site_name}} theme: not created yet:', '{{text_domain}}' ),
 				esc_html( implode( ', ', $missing ) ),
 				esc_url( {{prefix}}_setup_header_url() ),
-				esc_html__( 'Create header, menu and footer', '{{text_domain}}' )
+				esc_html__( 'Create menu, mega menus and footer', '{{text_domain}}' )
 			);
 		}
 	}
@@ -178,14 +516,15 @@ add_action(
 	'customize_register',
 	function ( $wp_customize ) {
 		$missing = {{prefix}}_header_missing();
+		$help    = esc_html__( 'The header is Astra\'s Header Builder (HTML 1 = top bar, HTML 2 = icon links, Button 1 = main button). Menu: Appearance → Menus. Mega menus: Appearance → Mega Menus.', '{{text_domain}}' );
 		$wp_customize->add_section(
 			'{{prefix}}_site',
 			array(
 				'title'       => '{{site_name}}',
 				'priority'    => 1,
 				'description' => $missing
-					? sprintf( '%s %s. <a class="button" href="%s">%s</a>', esc_html__( 'Not created yet:', '{{text_domain}}' ), esc_html( implode( ', ', $missing ) ), esc_url( {{prefix}}_setup_header_url() ), esc_html__( 'Create header and footer', '{{text_domain}}' ) )
-					: esc_html__( 'Header, menu and footer are created. Edit them in Appearance → Patterns and Kadence Blocks → Navigations.', '{{text_domain}}' ),
+					? sprintf( '%s %s. <a class="button" href="%s">%s</a><br><br>%s', esc_html__( 'Not created yet:', '{{text_domain}}' ), esc_html( implode( ', ', $missing ) ), esc_url( {{prefix}}_setup_header_url() ), esc_html__( 'Create menu, mega menus and footer', '{{text_domain}}' ), $help )
+					: $help,
 			)
 		);
 		$wp_customize->add_setting( '{{prefix}}_site_note', array( 'sanitize_callback' => 'sanitize_text_field' ) );

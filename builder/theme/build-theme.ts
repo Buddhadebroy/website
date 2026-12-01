@@ -201,7 +201,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
   writeFileSync(
     join(stage, "data", "theme.json"),
-    JSON.stringify({ site: config.name, prefix: config.theme.prefix, headerPattern: `${config.name} Header`, footerPattern: `${config.name} Footer` }, null, 2) + "\n",
+    JSON.stringify({ site: config.name, prefix: config.theme.prefix, footerPattern: `${config.name} Footer` }, null, 2) + "\n",
   );
 
   // 3b. Site CSS for the Kadence markup (css.ts), in the "site" layer so Kadence settings win over it.
@@ -228,9 +228,17 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const hdir = join(stage, "data", "header");
     mkdirSync(hdir, { recursive: true });
     const h = kadence.header;
-    if (h.header) writeFileSync(join(hdir, "header.html"), h.header);
-    if (h.navigation) writeFileSync(join(hdir, "navigation.html"), h.navigation);
-    if (h.navigationMeta) writeFileSync(join(hdir, "navigation.json"), JSON.stringify(h.navigationMeta, null, 1) + "\n");
+    // Astra header (inc/header.php): menu + mega menus, Customizer settings, logo, and the site's header CSS.
+    if (h.menu.length) {
+      const megas = Object.fromEntries(Object.entries(h.megas).map(([k, m]) => [k, { title: m.title, className: m.className }]));
+      writeFileSync(join(hdir, "menu.json"), JSON.stringify({ menu: h.menu, megas, linkClass: h.linkClass ?? "", activeClass: "on" }, null, 1) + "\n");
+      mkdirSync(join(hdir, "mega"), { recursive: true });
+      for (const [k, m] of Object.entries(h.megas)) writeFileSync(join(hdir, "mega", `${k}.html`), m.code);
+    }
+    if (h.astra) {
+      writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: h.astra.settings, logo: h.astra.logo ?? null }, null, 1) + "\n");
+      writeFileSync(join(stage, "assets", "kit", "header-site.css"), h.astra.css);
+    }
     if (h.footer) writeFileSync(join(hdir, "footer.html"), h.footer);
   }
 

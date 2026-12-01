@@ -114,7 +114,9 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
   const vjustify = (v?: string) =>
     ({ normal: "top", "flex-start": "top", start: "top", left: "top", center: "center", "flex-end": "bottom", end: "bottom", right: "bottom", "space-between": "space-between", "space-around": "space-around", "space-evenly": "space-evenly", stretch: "stretch" })[v ?? ""];
   const hjustify = (v?: string) => ({ normal: "flex-start", start: "flex-start", left: "flex-start", end: "flex-end", right: "flex-end" })[v ?? ""] ?? v;
-  if (!has(dyn, "justify-content", "align-items")) {
+  // Alignment only for flex elements: these settings make Kadence print display:flex (breaks grids).
+  const isFlex = DEVICES.some((d) => /flex$/.test(c[d].display ?? ""));
+  if (isFlex && !has(dyn, "justify-content", "align-items")) {
     const just: unknown[] = [];
     const va: unknown[] = [];
     DEVICES.forEach((d, i) => {

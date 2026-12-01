@@ -27,12 +27,21 @@ while IFS=$'\t' read -r slug title file front; do
   fi
   if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
 done
-# Header, menu and footer: made fresh from the theme on every run (this is a throwaway dev site).
+# Header (Astra settings), menu, mega menus and footer: made fresh from the theme on every run (throwaway dev site).
 PREFIX=$(php -r 'echo json_decode(file_get_contents("'$K'/manifest.json"),true)["prefix"];')
 wp eval '
-$t = '"${PREFIX}"'_data("theme");
-foreach ( get_posts( array( "post_type" => array( "wp_block", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $p ) {
-  if ( in_array( $p->post_title, array( $t["headerPattern"] ?? "", $t["footerPattern"] ?? "" ), true ) || "kadence_navigation" === $p->post_type ) wp_delete_post( $p->ID, true );
+$p = "'"${PREFIX}"'";
+$t = $p . "_data";
+$t = $t( "theme" );
+$site = json_decode( file_get_contents( "'$K'/manifest.json" ), true )["site"];
+// Also the header pattern and Kadence navigation of older builds.
+foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $post ) {
+  if ( "wp_block" !== $post->post_type || in_array( $post->post_title, array( $t["footerPattern"] ?? "", $site . " Header" ), true ) ) wp_delete_post( $post->ID, true );
 }
-echo "created: " . implode( ", ", '"${PREFIX}"'_setup_header() ) . "\n";'
+$menu = wp_get_nav_menu_object( $site . " Menu" );
+if ( $menu ) wp_delete_nav_menu( $menu->term_id );
+delete_option( $p . "_astra_done" );
+update_option( $p . "_header_done", 1, false );
+$setup = $p . "_setup_header";
+echo "created: " . implode( ", ", $setup() ) . "\n";'
 echo "pages: $(wp post list --post_type=page --format=count)"
