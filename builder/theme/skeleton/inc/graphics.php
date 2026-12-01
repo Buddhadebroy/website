@@ -31,10 +31,11 @@ function {{prefix}}_graphics() {
 }
 
 /**
- * HTML of one graphic.
+ * HTML of one graphic. Its root element gets the classes ({{prefix}}-graphic {{prefix}}-graphic-<name> + class),
+ * style and other attributes, so there is no wrapper around the graphic's own HTML (the site CSS expects none).
  *
  * @param string $name Graphic name (file name in graphic/parts/).
- * @param array  $opt  class, style, args (passed to the part as $args).
+ * @param array  $opt  class, style, attrs (more attributes), args (passed to the part as $args).
  */
 function {{prefix}}_graphic( $name, $opt = array() ) {
 	$name = sanitize_key( $name );
@@ -45,10 +46,21 @@ function {{prefix}}_graphic( $name, $opt = array() ) {
 	ob_start();
 	$args = $opt['args'] ?? array(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
 	include $file;
-	$html  = ob_get_clean();
-	$class = trim( '{{prefix}}-graphic {{prefix}}-graphic-' . $name . ' ' . ( $opt['class'] ?? '' ) );
-	$style = empty( $opt['style'] ) ? '' : ' style="' . esc_attr( $opt['style'] ) . '"';
-	return '<div class="' . esc_attr( $class ) . '"' . $style . '>' . $html . '</div>';
+	$html = trim( (string) ob_get_clean() );
+	$p    = new WP_HTML_Tag_Processor( $html );
+	if ( ! $p->next_tag() ) {
+		return $html;
+	}
+	foreach ( preg_split( '/\s+/', trim( '{{prefix}}-graphic {{prefix}}-graphic-' . $name . ' ' . ( $opt['class'] ?? '' ) ) ) as $class ) {
+		$p->add_class( $class );
+	}
+	if ( ! empty( $opt['style'] ) ) {
+		$p->set_attribute( 'style', trim( (string) $p->get_attribute( 'style' ) . ';' . $opt['style'], ';' ) );
+	}
+	foreach ( (array) ( $opt['attrs'] ?? array() ) as $key => $value ) {
+		$p->set_attribute( $key, $value );
+	}
+	return $p->get_updated_html();
 }
 
 // [{{prefix}}_graphic name="…" max_width="" class=""]

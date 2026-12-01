@@ -16,7 +16,7 @@ code in `dist/{{site}}/kadence/` (see the README there).
 |---|---|
 | `functions.php` | Loads every file in `inc/` |
 | `inc/assets.php` | Loads each page's CSS and JS (from `data/pages.json`), the icon sprite and the body classes |
-| `inc/kadence.php` | Prints the original HTML for the kit's Kadence blocks (`kitTag`, `kitAttrs`) |
+| `inc/kadence.php` | Adds the elements' data-/aria- attributes (`kitAttrs`) to the blocks Kadence prints, and the real inline SVG icons |
 | `inc/layout.php` | Uses the "{{site_name}} Header" / "{{site_name}} Footer" synced patterns, full-width kit pages |
 | `inc/graphics.php` | Registers the "{{site_name}} Graphic" block and renders a graphic by name |
 | `inc/shortcodes.php` | `[{{prefix}}_icon name]`, `[{{prefix}}_year]` |

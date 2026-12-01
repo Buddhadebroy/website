@@ -2,7 +2,8 @@
  * kit: build the HTML sites, the child themes and the Kadence page code.
  *
  *   tsx builder/cli.ts site  <site|all> [page …]              HTML site (step 1)
- *   tsx builder/cli.ts theme <site|all> [--site-url URL]      theme zip + Kadence code (step 2)
+ *   tsx builder/cli.ts theme <site|all> [--site-url URL]      theme zip + Kadence code (step 2); raises the theme
+ *                                                             version (2.2.0 → 2.2.1) unless --keep-version
  *   tsx builder/cli.ts all   [--site-url URL]                 both, for every site
  *   tsx builder/cli.ts watch <site>                           rebuild the HTML site when src/ changes
  *   tsx builder/cli.ts serve [port]                           preview the sites on http://localhost:8080
@@ -29,13 +30,15 @@ const flag = (name: string) => {
   return value;
 };
 const siteUrl = flag("site-url") ?? process.env.SITE_URL;
+const keepVersion = args.includes("--keep-version");
+if (keepVersion) args.splice(args.indexOf("--keep-version"), 1);
 const [cmd, target, ...rest] = args;
 const sites = (t?: string) => (!t || t === "all" ? listSites() : [t]);
 
 async function theme(site: string) {
   await buildSite(site);
-  const { graphics } = await buildKadence(site, { siteUrl });
-  await buildTheme(site, graphics);
+  const kadence = await buildKadence(site, { siteUrl });
+  await buildTheme(site, kadence, { bump: !keepVersion });
   log.info(`→ child-themes/${site}/theme/ and child-themes/${site}/kadence/`);
 }
 
@@ -74,7 +77,7 @@ async function main() {
     default:
       console.log(`Usage:
   site  <site|all> [page …]          build the HTML site
-  theme <site|all> [--site-url URL]  build the theme zip and the Kadence code
+  theme <site|all> [--site-url URL] [--keep-version]  build the theme zip (version +1) and the Kadence code
   all   [--site-url URL]             everything
   watch <site>                       rebuild the HTML site on change
   serve [port]                       preview the sites (default 8080)

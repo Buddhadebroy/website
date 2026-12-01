@@ -73,6 +73,7 @@ export function richNodes(nodes: ChildNode[], svgs: SvgStore): string {
   const swap = (list: ChildNode[]) => {
     list.forEach((n, i) => {
       if (!isElement(n)) return;
+      delete n.attribs["data-kid"];
       if (n.name === "svg") {
         const name = iconName(n);
         const img = svgs.image(name ? { icon: name } : { svg: render(n, { decodeEntities: false } as never) });

@@ -79,7 +79,7 @@ ${ctx.read("footer.html")}
     slug: "multivendorx-astra-child",
     prefix: "mvx",
     name: "MultiVendorX Astra Child",
-    version: "2.0.0",
+    version: "2.0.2",
     textDomain: "multivendorx-child",
     description: "The MultiVendorX website as an Astra child theme. Pages are Kadence blocks from child-themes/multivendorx/kadence.",
     author: "MultiVendorX",

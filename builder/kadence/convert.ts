@@ -1,20 +1,26 @@
 /**
- * Static HTML → Kadence block editor code (no Custom HTML blocks).
+ * Static HTML → Kadence block code (no Custom HTML blocks). Kadence prints the blocks, in the editor and on the
+ * site, so the editor looks like the site.
  *
- *   child-themes/<site>/kadence/pages/<page>.html        paste into the page (Code editor)
- *   child-themes/<site>/kadence/mega-menus/<name>.html   paste into Appearance → Mega Menus → <name>
- *   child-themes/<site>/kadence/header-top.html          paste into an Astra header widget (top bar)
- *   child-themes/<site>/kadence/footer.html              paste into an Astra footer widget
- *   child-themes/<site>/kadence/manifest.json            pages, mega menus and the menu
+ *   child-themes/<site>/kadence/pages/<page>.html   paste into the page (Code editor)
+ *   child-themes/<site>/kadence/manifest.json       pages, menu, header and footer
+ *
+ * The header (top bar, logo, menu with mega menus, buttons) and the footer go into the theme (data/header/),
+ * which creates them in WordPress (see theme/skeleton/inc/header.php).
+ *
+ * Every element is read in headless Chrome first (capture.ts): its computed padding, margin, colours, fonts,
+ * gaps and flex layout become the block's Kadence settings (style-map.ts). The rest (hover, animation, grid,
+ * ::before …) stays in the site CSS, rewritten for the Kadence markup when the theme is built (css.ts).
  */
+import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument } from "htmlparser2";
 import { findAll, findOne, textContent } from "domutils";
-import type { ChildNode, Element } from "domhandler";
+import render from "dom-serializer";
+import type { ChildNode, Document, Element } from "domhandler";
 import { DIST, SITES, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
-import { icon } from "../site/build-site.ts";
 import { idMaker } from "./ids.ts";
 import { rewriter, rewriteTree, type Rewriter } from "./rewrite.ts";
 import { isElement } from "./mappers/classify.ts";
@@ -23,6 +29,9 @@ import type { ConvertContext } from "./mappers/context.ts";
 import { GraphicRegistry } from "../graphics/registry.ts";
 import { matcher } from "../graphics/selector.ts";
 import { SvgStore } from "./svg-store.ts";
+import { capture, closeBrowser, chromePath, type Computed } from "./capture.ts";
+import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
+import { navigation, type MenuItem } from "./navigation.ts";
 
 export interface KadenceOptions {
   /** Live site address, e.g. https://multivendorx.com. Without it links are root-relative (/pricing/). */
@@ -40,6 +49,21 @@ export interface KadenceResult {
   svgs: SvgStore;
   /** Inline scripts per page key. */
   scripts: Record<string, string[]>;
+  /** Every converted element (for the CSS rewrite). */
+  entries: Entry[];
+  /** kit-s-<hash> class → inline style. */
+  inlineCss: Map<string, string>;
+  /** Header and footer block code for the theme (data/header/). */
+  header: HeaderParts;
+}
+
+export interface HeaderParts {
+  /** Top bar + header with {{navigation}} where the menu goes. */
+  header?: string;
+  /** Navigation links (kadence/navigation-link), mega menus inside. */
+  navigation?: string;
+  footer?: string;
+  menu: MenuItem[];
 }
 
 /** Page key: index.html → home, pricing.html → pricing. */
@@ -50,23 +74,38 @@ interface Shared {
   rw: Rewriter;
   graphics: GraphicRegistry;
   svgs: SvgStore;
+  dynamic: DynamicRule[];
+  entries: Entry[];
+  inlineCss: Map<string, string>;
 }
 
-function convertNodes(nodes: ChildNode[], scope: string, s: Shared, page?: string): Converted {
-  const where = scope.replace(/^\w+:/, "");
-  const ctx: ConvertContext = { prefix: s.prefix, nextId: idMaker(s.prefix, scope), page, graphics: s.graphics, svgs: s.svgs, scripts: [], where, stats: { blocks: 0, graphics: 0 } };
-  for (const n of nodes) if (isElement(n)) rewriteTree(n, s.rw);
+function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
+  return {
+    prefix: s.prefix,
+    nextId: idMaker(s.prefix, scope),
+    page,
+    graphics: s.graphics,
+    svgs: s.svgs,
+    scripts: [],
+    where: scope.replace(/^\w+:/, ""),
+    stats: { blocks: 0, graphics: 0 },
+    computed,
+    dynamic: s.dynamic,
+    entries: s.entries,
+    inlineCss: s.inlineCss,
+  };
+}
+
+export function convertNodes(nodes: ChildNode[], ctx: ConvertContext, rw: Rewriter): Converted {
+  for (const n of nodes) if (isElement(n)) rewriteTree(n, rw);
   return { code: topBlocks(nodes, ctx).join("\n\n") + "\n", stats: ctx.stats, scripts: ctx.scripts };
 }
 
-/** A full page: converts what is inside <main>. */
-function convertPage(html: string, key: string, s: Shared): Converted & { title: string } {
-  const doc = parseDocument(html, { decodeEntities: false });
-  const main = findOne((e) => e.name === "main", doc.children, true);
+/** data-kid="<n>" on every element of the body, so computed styles can be matched to elements. */
+function mark(doc: Document) {
+  let n = 0;
   const body = findOne((e) => e.name === "body", doc.children, true);
-  const titleEl = findOne((e) => e.name === "title", doc.children, true);
-  const nodes = (main ?? body)?.children ?? doc.children;
-  return { ...convertNodes(nodes, `page:${key}`, s, key), title: titleEl ? textContent(titleEl).trim() : key };
+  for (const el of findAll(() => true, body ? body.children : doc.children)) el.attribs["data-kid"] = String(++n);
 }
 
 export const themeUrl = (slug: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/${slug}`;
@@ -74,70 +113,68 @@ export const themeUrl = (slug: string, siteUrl?: string) => `${(siteUrl ?? "").r
 /** Static pages of a site folder (every .html file in it, except 404 pages). */
 export function sitePages(site: string, skip: string[] = []) {
   return readdirSync(join(SITES, site))
-    .filter((f) => f.endsWith(".html") && !/^404/.test(f) && !skip.includes(f))
+    .filter((f) => f.endsWith(".html") && !/^(404|\.)/.test(f) && !skip.includes(f))
     .sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)));
 }
 
-const hasClass = (el: Element, re: RegExp) => (el.attribs.class ?? "").split(/\s+/).some((c) => re.test(c));
-const slugOf = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
-const label = (el: Element) => textContent(el).replace(/\s+/g, " ").trim();
-
-interface MenuItem {
-  title: string;
-  url: string;
-  megaMenu?: string;
+/** Local CSS and JS files a page loads. */
+function pageFiles(doc: Document) {
+  const local = (u?: string) => (u && !/^(?:[a-z]+:)?\/\//i.test(u) ? u.split(/[?#]/)[0].replace(/^\.\//, "") : null);
+  const css = findAll((e) => e.name === "link" && /\bstylesheet\b/.test(e.attribs.rel ?? ""), doc.children).map((e) => local(e.attribs.href));
+  const js = findAll((e) => e.name === "script" && !!e.attribs.src, doc.children).map((e) => local(e.attribs.src));
+  return { css: css.filter(Boolean) as string[], js: js.filter(Boolean) as string[] };
 }
 
-/**
- * Reads src/header.html: the top bar (anything before <header>), the menu items in <nav> with their mega
- * panels (an element whose class starts with "mega"), and the buttons (a.btn outside the nav).
- */
-function readHeader(raw: string, rw: Rewriter) {
-  const doc = parseDocument(icon(raw.replace(/\{ON_[\w-]+\}/g, "")), { decodeEntities: false });
-  const header = findOne((e) => e.name === "header", doc.children, true);
-  const top = doc.children.slice(0, header ? doc.children.indexOf(header) : 0).filter(isElement);
-  const nav = header ? findOne((e) => e.name === "nav", header.children, true) : null;
-  const menu: MenuItem[] = [];
-  const megas: { key: string; title: string; el: Element }[] = [];
-  for (const item of nav ? nav.children.filter(isElement) : []) {
-    const link = findOne((e) => e.name === "a" || e.name === "button", [item], true);
-    if (!link) continue;
-    const title = label(link);
-    const mega = findOne((e) => hasClass(e, /^mega$/), item.children, true) ?? findOne((e) => hasClass(e, /^mega/) && e !== link, item.children, true);
-    const entry: MenuItem = { title, url: link.attribs.href && link.attribs.href !== "#" ? rw.url(link.attribs.href) : "#" };
-    if (mega) {
-      const key = slugOf(title);
-      megas.push({ key, title, el: mega });
-      entry.megaMenu = key;
-    }
-    menu.push(entry);
-  }
-  const buttons = header
-    ? findAll((e) => e.name === "a" && hasClass(e, /^btn$/) && !(nav && findOne((x) => x === e, [nav], true)), header.children).map((a) => ({
-        title: label(a),
-        url: rw.url(a.attribs.href ?? "#"),
-      }))
-    : [];
-  return { top, menu, megas, buttons };
+/** The body's parts: what comes before <main> (top bar, header) and after it (footer). */
+function bodyParts(doc: Document) {
+  const body = findOne((e) => e.name === "body", doc.children, true);
+  const kids = (body?.children ?? []).filter(isElement);
+  const main = kids.find((e) => e.name === "main");
+  const i = main ? kids.indexOf(main) : -1;
+  const isSprite = (e: Element) => e.name === "svg" && !!findOne((x) => x.name === "symbol", e.children, true);
+  const before = (i >= 0 ? kids.slice(0, i) : []).filter((e) => !isSprite(e) && e.name !== "script");
+  const after = (i >= 0 ? kids.slice(i + 1) : []).filter((e) => e.name !== "script" && e.name !== "style");
+  return { main, before, after };
 }
 
 export async function buildKadence(site: string, opts: KadenceOptions = {}): Promise<KadenceResult> {
   const config = await loadSite(site);
   const { prefix, slug } = config.theme;
+  const dir = join(SITES, site);
   const rw = rewriter(themeUrl(slug, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
   const out = join(DIST, site, "kadence");
   rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, "pages"), { recursive: true });
   log.step(`Kadence · ${config.name}`);
+  if (!chromePath()) log.warn("Chrome not found (set CHROME_PATH): blocks get no Kadence style settings, the CSS does all the styling.");
+
+  const files = sitePages(site, config.theme.skipPages);
+  const docs = new Map(files.map((f) => [f, parseDocument(readFileSync(join(dir, f), "utf8"), { decodeEntities: false })]));
+
+  // Hover/JS rules of every CSS file the site uses.
+  const cssFiles = new Set<string>();
+  const jsFiles = new Set<string>();
+  for (const doc of docs.values()) {
+    const f = pageFiles(doc);
+    f.css.forEach((x) => cssFiles.add(x));
+    f.js.forEach((x) => jsFiles.add(x));
+  }
+  const read = (f: string) => (existsSync(join(dir, f)) ? readFileSync(join(dir, f), "utf8") : "");
+  const dynamic = dynamicRules([...cssFiles].map(read), jsClasses([...jsFiles].map(read)));
+
   const s: Shared = {
     prefix,
     rw,
     graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(slug, opts.siteUrl)),
     svgs: new SvgStore(themeUrl(slug, opts.siteUrl)),
+    dynamic,
+    entries: [],
+    inlineCss: new Map(),
   };
   const scripts: Record<string, string[]> = {};
   let blocks = 0;
   let graphicUses = 0;
+  let styled = 0;
   const count = (c: Converted) => {
     blocks += c.stats.blocks;
     graphicUses += c.stats.graphics;
@@ -146,15 +183,24 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   // Pages.
   const navOf = new Map(config.pages(contextless(site)).map((p) => [p.file, p.nav]));
   const pages: Record<string, unknown>[] = [];
-  for (const file of sitePages(site, config.theme.skipPages)) {
+  let header: HeaderParts = { menu: [] };
+  for (const file of files) {
     const key = pageKey(file);
-    const page = convertPage(readFileSync(join(SITES, site, file), "utf8"), key, s);
+    const doc = docs.get(file)!;
+    mark(doc);
+    const marked = render(doc, { decodeEntities: false } as never);
+    const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(DIST, site, ".capture-cache"));
+    styled += computed.size;
+    const titleEl = findOne((e) => e.name === "title", doc.children, true);
+    const title = titleEl ? textContent(titleEl).trim() : key;
+    const { main, before, after } = bodyParts(doc);
+    const page = convertNodes(main?.children ?? [], context(`page:${key}`, s, computed, key), rw);
     writeFileSync(join(out, "pages", `${key}.html`), page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
     pages.push({
       key,
-      title: page.title.split(" | ")[0].split(": ")[0],
+      title: title.split(" | ")[0].split(": ")[0],
       slug: key,
       frontPage: key === "home" || undefined,
       file: `pages/${key}.html`,
@@ -162,61 +208,84 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       blocks: page.stats.blocks,
       graphics: page.stats.graphics,
     });
+    // Header and footer: from the home page.
+    if (key === "home") header = headerParts(before, after, (scope, nodes) => {
+      const c = convertNodes(nodes, context(scope, s, computed), rw);
+      count(c);
+      return c.code;
+    }, rw, s, computed);
   }
+  await closeBrowser();
   log.ok(`${pages.length} pages → child-themes/${site}/kadence/pages/`);
-
-  // Header: mega menus and the top bar. Footer.
-  const src = join(SITES, site, "src");
-  let header: ReturnType<typeof readHeader> | null = null;
-  const megaMenus: Record<string, unknown>[] = [];
-  if (existsSync(join(src, "header.html"))) {
-    header = readHeader(readFileSync(join(src, "header.html"), "utf8"), rw);
-    if (header.megas.length) mkdirSync(join(out, "mega-menus"), { recursive: true });
-    for (const m of header.megas) {
-      const c = convertNodes([m.el], `mega:${m.key}`, s);
-      writeFileSync(join(out, "mega-menus", `${m.key}.html`), c.code);
-      count(c);
-      megaMenus.push({ key: m.key, title: m.title, file: `mega-menus/${m.key}.html` });
-    }
-    if (header.top.length) {
-      const c = convertNodes(header.top, "fragment:header-top", s);
-      writeFileSync(join(out, "header-top.html"), c.code);
-      count(c);
-    }
-    log.ok(`${header.megas.length} mega menus, ${header.menu.length} menu items → child-themes/${site}/kadence/mega-menus/`);
-  }
-  if (existsSync(join(src, "footer.html"))) {
-    const doc = parseDocument(icon(readFileSync(join(src, "footer.html"), "utf8")), { decodeEntities: false });
-    const c = convertNodes(doc.children, "fragment:footer", s);
-    writeFileSync(join(out, "footer.html"), c.code);
-    count(c);
-    log.ok(`footer → child-themes/${site}/kadence/footer.html`);
-  }
+  if (styled) log.info(`computed styles of ${styled} elements → Kadence settings`);
+  if (header.navigation) log.ok(`header: ${header.menu.length} menu items (${header.menu.filter((m) => m.mega).length} mega menus), footer${header.footer ? "" : " (none)"} → theme data/header/`);
 
   writeFileSync(
     join(out, "manifest.json"),
-    JSON.stringify(
-      {
-        site: config.name,
-        theme: slug,
-        prefix,
-        siteUrl: opts.siteUrl ?? "",
-        megaMenuType: `${prefix}_mega_menu`,
-        pages,
-        megaMenus,
-        menu: header?.menu ?? [],
-        headerButtons: header?.buttons ?? [],
-        headerTop: header?.top.length ? "header-top.html" : undefined,
-        footer: existsSync(join(src, "footer.html")) ? "footer.html" : undefined,
-      },
-      null,
-      2,
-    ) + "\n",
+    JSON.stringify({ site: config.name, theme: slug, prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
   );
-  writeFileSync(join(out, "README.md"), readme(config.name, slug, prefix, pages, megaMenus, header));
+  writeFileSync(join(out, "README.md"), readme(config.name, slug, pages, header));
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphic/parts/)`);
-  return { graphics: s.graphics, svgs: s.svgs, scripts };
+  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header };
+}
+
+/**
+ * Header: the top bar and <header>, with the <nav> replaced by {{navigation}} (a Kadence Navigation the theme
+ * creates from the menu items; a nav item's panel whose class starts with "mega" becomes its mega menu).
+ * Footer: everything after <main>.
+ */
+function headerParts(
+  before: Element[],
+  after: Element[],
+  convert: (scope: string, nodes: ChildNode[]) => string,
+  rw: Rewriter,
+  s: Shared,
+  computed: Map<string, Computed>,
+): HeaderParts {
+  const out: HeaderParts = { menu: [] };
+  const hdr = before.find((e) => e.name === "header") ?? before[before.length - 1];
+  const nav = hdr ? findOne((e) => e.name === "nav", hdr.children, true) : null;
+  if (nav) {
+    const built = navigation(nav, rw, {
+      convert: (scope, nodes) => convert(scope, nodes),
+      computed,
+      ctx: (scope) => context(scope, s, computed),
+    });
+    out.menu = built.menu;
+    out.navigation = built.code;
+    // The <nav> becomes a placeholder graphic-free marker, replaced by the theme with the navigation block.
+    const marker = parseDocument('<div data-kit-navigation=""></div>', { decodeEntities: false }).children[0] as Element;
+    const parent = nav.parent as Element;
+    parent.children[parent.children.indexOf(nav)] = marker;
+    marker.parent = parent;
+  }
+  if (before.length) {
+    out.header = convert("fragment:header", before).replace(
+      /<!-- wp:kadence\/column [^>]*-->\s*<div[^>]*>\s*<div class="kt-inside-inner-col">\s*<\/div><\/div>\s*<!-- \/wp:kadence\/column -->/g,
+      (m) => (m.includes('"data-kit-navigation"') ? "{{navigation}}" : m),
+    );
+  }
+  if (after.length) out.footer = convert("fragment:footer", after);
+  return out;
+}
+
+/**
+ * capture() is slow (Chrome, 8 widths): its result is kept in child-themes/<site>/.capture-cache/ and reused while
+ * the page and the CSS/JS it loads are unchanged.
+ */
+async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
+  const hash = createHash("md5").update(html);
+  for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
+  const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
+  if (existsSync(file)) return new Map<string, Computed>(JSON.parse(readFileSync(file, "utf8")));
+  const computed = await capture(html, dir, key);
+  if (computed.size) {
+    mkdirSync(cacheDir, { recursive: true });
+    for (const old of readdirSync(cacheDir)) if (old.startsWith(`${key}-`)) rmSync(join(cacheDir, old));
+    writeFileSync(file, JSON.stringify([...computed]));
+  }
+  return computed;
 }
 
 /** Page list without reading src files (nav names only). */
@@ -225,29 +294,27 @@ function contextless(site: string) {
   return { dir: join(SITES, site), read: fail, exists: () => true, list: () => [], ver: fail, header: fail };
 }
 
-function readme(
-  name: string,
-  slug: string,
-  prefix: string,
-  pages: Record<string, unknown>[],
-  megas: Record<string, unknown>[],
-  header: ReturnType<typeof readHeader> | null,
-) {
+function readme(name: string, slug: string, pages: Record<string, unknown>[], header: HeaderParts) {
   const rows = pages.map((p) => `| ${p.title} | \`${p.slug}\`${p.frontPage ? " (front page)" : ""} | \`${p.file}\` |`).join("\n");
-  const menu = (header?.menu ?? [])
-    .map((m) => `| ${m.title} | \`${m.url}\` | ${m.megaMenu ? `Mega Menu: **${megas.find((x) => x.key === m.megaMenu)?.title}**` : "–"} |`)
-    .join("\n");
-  const buttons = (header?.buttons ?? []).map((b) => `- **${b.title}** → \`${b.url}\``).join("\n");
   return `# ${name}: Kadence block code
 
-Made by \`npm run build:theme ${slug.replace(/-astra-child$/, "")}\`. Do not edit these files: change the HTML site and build again.
-Every file here is Kadence blocks (no Custom HTML). Graphics are the theme's **Graphic** block.
+Made by \`docker compose run --rm builder theme ${slug.replace(/-astra-child$/, "")}\`. Do not edit these files: change the HTML
+site and build again. Every block is a Kadence block (no Custom HTML); its look is in the block's Kadence settings, and
+what Kadence has no setting for (hover, animation, grid …) is in the theme CSS under the block's class.
 
 ## 1. Theme
 Install **Astra** and **Kadence Blocks**, then upload and activate \`../theme/${slug}-*.zip\`.
 Settings → Permalinks → **Post name**.
 
-## 2. Pages
+## 2. Header, menu and footer
+Nothing to do: on activation the theme creates them${header.menu.some((m) => m.mega) ? " (with the mega menus)" : ""}:
+- **${name} Menu** (Kadence Navigation): edit it in any page with the Navigation block, or Appearance → Kadence Navigation.
+- **${name} Header** and **${name} Footer** (synced patterns): Appearance → Patterns.
+
+They are only created when they do not exist yet, so your changes are kept. To create them again, delete them and
+use Appearance → Customize → **${name}** → *Create header and footer*.
+
+## 3. Pages
 For each row: Pages → Add new, set the title and slug, ⋮ menu → **Code editor** (Ctrl+Shift+Alt+M), paste the file, save.
 Then Settings → Reading → A static page → **${pages.find((p) => p.frontPage)?.title ?? "Home"}**.
 
@@ -257,33 +324,8 @@ ${rows}
 
 Each page carries its own key, so the theme loads the right CSS and JS even with a different slug.
 
-## 3. Mega menus
-Appearance → **Mega Menus** → Add new. Use the title below, ⋮ menu → **Code editor**, paste the file, publish.
-
-${megas.map((m) => `- **${m.title}** → \`${m.file}\``).join("\n") || "- none"}
-
-## 4. Menu
-Appearance → Menus → create a menu, tick **Primary Menu**, add these items (Custom Links):
-
-| Item | URL | Mega menu |
-|---|---|---|
-${menu || "| – | – | – |"}
-
-For an item with a mega menu: open the item, tick **Enable Mega Menu** and pick its mega menu. Save.
-
-## 5. Header (Astra header builder)
-Appearance → Customize → Header Builder:
-- Primary header: **Site Title & Logo** (left), **Primary Menu** (centre)${buttons ? ", **Button**s (right)" : ""}.
-${buttons ? `${buttons}\n` : ""}${header?.top.length ? `- Top bar: add a **Widget** to the Above Header row, then in Appearance → Widgets → *Header Widget 1* paste \`header-top.html\` (see "Pasting block code" below).\n` : ""}
-## 6. Footer (Astra footer builder)
-Appearance → Customize → Footer Builder → Primary Footer: 1 column, **Full Width**, add **Widget 1** (remove the Copyright row if you like).
-Appearance → Widgets → *Footer Widget 1*: paste \`footer.html\` (see below).
-
-### Pasting block code into a widget area
-Copy the whole file, click into the empty widget area and paste (Ctrl+V). WordPress turns the code into Kadence blocks.
-
 ## Graphics
-UI mockups, drawings, form fields and videos are the **Graphic** block (\`${prefix}/graphic\`). Select one to pick
-another graphic, change its colours or limit its width. Its HTML is in the theme: \`graphic/parts/<name>.php\`.
+UI mockups, drawings and form fields are the **${name} Graphic** block. Select one to pick another graphic or limit
+its width. Its HTML is in the theme: \`graphic/parts/<name>.php\`.
 `;
 }

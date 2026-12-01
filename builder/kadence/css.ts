@@ -1,0 +1,288 @@
+/**
+ * The site CSS and the Kadence markup.
+ *
+ * 1. dynamicProps(): which properties the CSS changes on hover/focus or after JS adds a class. Those never become
+ *    Kadence settings (a Kadence setting would win over the hover rule), they stay in the CSS.
+ *
+ * 2. rewriteCss(): the site CSS made to fit the HTML Kadence prints, in the "site" CSS layer so a Kadence setting
+ *    (unlayered CSS) always wins over it:
+ *      - A Section (column) is two elements: the block (classes, margin, width, position …) and its inner
+ *        .kt-inside-inner-col (padding, background, border, display/flex/grid, gap …). Box properties of a rule
+ *        for a Section go to the inner element.
+ *      - a > b: Kadence adds wrappers (.kt-inside-inner-col, .kb-buttons-wrap, the image <figure>), so the
+ *        selector also gets those steps, inside :where() so the specificity stays the same.
+ *      - Tags Kadence cannot print (li saved as div …) get a class: li → :where(li, .kit-li).
+ *      - Images: the block's classes are on the <figure> (display: contents), the rules go to its <img>.
+ */
+import postcss, { type Declaration, type Root, type Rule } from "postcss";
+import selectorParser from "postcss-selector-parser";
+
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic";
+
+/** One converted element: what it became and how CSS can select it. */
+export interface Entry {
+  type: BlockType;
+  tag: string;
+  classes: string[];
+  id?: string;
+}
+
+interface Compound {
+  tag?: string;
+  classes: string[];
+  ids: string[];
+}
+
+type SelNode = selectorParser.Node;
+type Sel = selectorParser.Selector;
+
+/** Split a complex selector into compounds and the combinators between them. */
+function compounds(sel: Sel): { parts: SelNode[][]; combinators: string[] } {
+  const parts: SelNode[][] = [[]];
+  const combinators: string[] = [];
+  for (const n of sel.nodes) {
+    if (n.type === "combinator") {
+      combinators.push(n.value.trim() || " ");
+      parts.push([]);
+    } else if (n.type !== "comment") parts[parts.length - 1].push(n);
+  }
+  return { parts, combinators };
+}
+
+function describe(nodes: SelNode[]): Compound {
+  const c: Compound = { classes: [], ids: [] };
+  for (const n of nodes) {
+    if (n.type === "tag" && n.value !== "*") c.tag = n.value.toLowerCase();
+    else if (n.type === "class") c.classes.push(n.value);
+    else if (n.type === "id") c.ids.push(n.value);
+  }
+  return c;
+}
+
+const matches = (c: Compound, e: Pick<Entry, "tag" | "classes" | "id">) =>
+  (!c.tag || c.tag === e.tag) && c.classes.every((x) => e.classes.includes(x)) && c.ids.every((x) => x === e.id);
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1. Dynamic properties
+// ---------------------------------------------------------------------------------------------------------------
+
+const STATE_PSEUDO = /^:(hover|focus|focus-visible|focus-within|active|checked|target|visited|open|popover-open)$/;
+const STATE_ATTR = /^(aria-(expanded|selected|current|pressed|checked|hidden)|open|data-state|data-active|data-open)$/;
+
+/** Classes the site JS adds or removes (classList.add/remove/toggle, jQuery addClass …). */
+export function jsClasses(js: string[]): Set<string> {
+  const out = new Set<string>();
+  for (const src of js) {
+    for (const m of src.matchAll(/classList\.(?:add|remove|toggle|replace)\(([^)]*)\)/g)) {
+      for (const s of m[1].matchAll(/['"`]([\w-]+)['"`]/g)) out.add(s[1]);
+    }
+    for (const m of src.matchAll(/(?:add|remove|toggle)Class\(\s*['"`]([\w\s-]+)['"`]/g)) for (const c of m[1].split(/\s+/)) if (c) out.add(c);
+  }
+  return out;
+}
+
+export interface DynamicRule {
+  subject: Compound;
+  props: string[];
+}
+
+/** Rules that change something on hover/focus/JS state. */
+export function dynamicRules(css: string[], toggled: Set<string>): DynamicRule[] {
+  const out: DynamicRule[] = [];
+  for (const text of css) {
+    let root: Root;
+    try {
+      root = postcss.parse(text);
+    } catch {
+      continue;
+    }
+    root.walkRules((rule) => {
+      if (isKeyframes(rule)) return;
+      const props = rule.nodes.filter((n): n is Declaration => n.type === "decl").map((d) => d.prop.toLowerCase());
+      if (!props.length) return;
+      try {
+        selectorParser((sels) => {
+          sels.each((sel) => {
+            let state = false;
+            sel.walk((n) => {
+              if (n.type === "pseudo" && STATE_PSEUDO.test(n.value)) state = true;
+              if (n.type === "class" && toggled.has(n.value)) state = true;
+              if (n.type === "attribute" && STATE_ATTR.test(n.attribute)) state = true;
+            });
+            if (!state) return;
+            const { parts } = compounds(sel);
+            out.push({ subject: describe(parts[parts.length - 1]), props });
+          });
+        }).processSync(rule.selector);
+      } catch {
+        /* selectors the parser cannot read stay as they are */
+      }
+    });
+  }
+  return out;
+}
+
+/** Properties some dynamic rule changes on this element. */
+export function dynamicProps(rules: DynamicRule[], el: Pick<Entry, "tag" | "classes" | "id">): Set<string> {
+  const out = new Set<string>();
+  for (const r of rules) {
+    if (!r.subject.tag && !r.subject.classes.length && !r.subject.ids.length) continue;
+    if (matches(r.subject, el)) for (const p of r.props) out.add(p);
+  }
+  return out;
+}
+
+const isKeyframes = (rule: Rule) => {
+  for (let p: postcss.Node | undefined = rule.parent as postcss.Node | undefined; p; p = p.parent as postcss.Node | undefined) {
+    if (p.type === "atrule" && /keyframes$/i.test((p as postcss.AtRule).name)) return true;
+  }
+  return false;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// 2. Rewrite
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Properties that belong to the inner .kt-inside-inner-col of a Section. Everything else stays on the block. */
+const INNER = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|overflow.*|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
+const BOTH = /^(transition.*|will-change)$/;
+
+const INNER_COL = ":where(.kt-inside-inner-col)";
+const MAX_VARIANTS = 16;
+
+export interface RewriteOptions {
+  /** CSS layer for the rewritten rules. */
+  layer?: string;
+}
+
+export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
+  const root = postcss.parse(css);
+  const changedTags = new Set(entries.filter((e) => e.classes.includes(`kit-${e.tag}`)).map((e) => e.tag));
+  const typesOf = (c: Compound): Set<BlockType | "any"> => {
+    if (!c.tag && !c.classes.length && !c.ids.length) return new Set(["any"]);
+    return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
+  };
+
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    let result: { outer: string[]; inner: string[] } | null = null;
+    try {
+      result = rewriteSelector(rule.selector, typesOf, changedTags);
+    } catch {
+      return;
+    }
+    if (!result) return;
+    const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
+    const innerDecls = result.inner.length ? decls.filter((d) => INNER.test(d.prop.toLowerCase()) || BOTH.test(d.prop.toLowerCase())) : [];
+    if (innerDecls.length) {
+      const inner = rule.clone({ selector: result.inner.join(", ") });
+      inner.removeAll();
+      for (const d of innerDecls) inner.append(d.clone());
+      for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
+      rule.after(inner);
+    }
+    rule.selector = result.outer.join(", ");
+    if (!rule.nodes.length) rule.remove();
+  });
+
+  let out = root.toString();
+  if (opts.layer) {
+    // @charset / @import must stay first, outside the layer.
+    const head: string[] = [];
+    out = out.replace(/@(charset|import)\s[^;]+;\s*/g, (m) => (head.push(m.trim()), ""));
+    out = `${head.join("\n")}${head.length ? "\n" : ""}@layer ${opts.layer} {\n${out}\n}\n`;
+  }
+  return out;
+}
+
+/**
+ * New selectors for one rule: `outer` for the block itself, `inner` (only when the rule may style a Section)
+ * for box properties.
+ */
+function rewriteSelector(
+  selector: string,
+  typesOf: (c: Compound) => Set<BlockType | "any">,
+  changedTags: Set<string>,
+): { outer: string[]; inner: string[] } | null {
+  const outer: string[] = [];
+  const inner: string[] = [];
+  let changed = false;
+  selectorParser((sels) => {
+    sels.each((sel) => {
+      const { parts, combinators } = compounds(sel);
+      const info = parts.map((p) => describe(p));
+      const types = info.map(typesOf);
+      const text = parts.map((p, i) => compoundText(p, changedTags, () => (changed = true), i === parts.length - 1 && types[i].has("image")));
+
+      // Variants for each ">" step.
+      let variants = [text[0]];
+      for (let i = 0; i < combinators.length; i++) {
+        const comb = combinators[i];
+        const L = types[i];
+        const R = types[i + 1];
+        let steps = [""];
+        if (comb === ">") {
+          const via: string[] = [];
+          const anyL = L.has("any");
+          if (L.has("column") || anyL) via.push(`${INNER_COL} > `);
+          if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
+          if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
+          const keepDirect = anyL || !L.has("column") || [...L].some((t) => t !== "column");
+          steps = [...(keepDirect ? [""] : []), ...via];
+          if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
+          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image) > `]))];
+          if (steps.length > 1 || steps[0] !== "") changed = true;
+        }
+        const glue = comb === " " ? " " : ` ${comb} `;
+        const next: string[] = [];
+        for (const v of variants) for (const s of steps) next.push(`${v}${glue}${s}${text[i + 1]}`);
+        variants = next;
+        if (variants.length > MAX_VARIANTS) {
+          // Too many combinations: loosen this ">" to a descendant step instead.
+          variants = variants.slice(0, 1).map(() => text.slice(0, i + 2).join(" "));
+          changed = true;
+        }
+      }
+
+      // Images: the block's classes are on the <figure>, the rules go to its <img>.
+      const subject = types[types.length - 1];
+      const last = parts[parts.length - 1];
+      const hasPseudoElement = last.some((n) => n.type === "pseudo" && (n.value.startsWith("::") || /^:(before|after)$/.test(n.value)));
+      if (subject.has("image") && !hasPseudoElement) {
+        const figureText = compoundText(last, changedTags, () => {}, false, true);
+        const prefix = variants.map((v) => v.slice(0, v.length - text[text.length - 1].length));
+        for (const p of prefix) outer.push(`${p}${figureText} > img`);
+        changed = true;
+      }
+
+      if ((subject.has("column") || (subject.has("any") && combinators.length)) && !hasPseudoElement) {
+        for (const v of variants) {
+          inner.push(`${v}:where(:not(.wp-block-kadence-column))`);
+          inner.push(`${v} > ${INNER_COL}`);
+        }
+        changed = true;
+      }
+      outer.push(...variants);
+    });
+  }).processSync(selector);
+  if (!changed) return null;
+  return { outer: [...new Set(outer)], inner: [...new Set(inner)] };
+}
+
+/** One compound as text, with tags Kadence cannot print widened to their kit-<tag> class. */
+function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () => void, _isImage = false, asFigure = false): string {
+  return nodes
+    .map((n) => {
+      if (n.type === "tag" && n.value !== "*") {
+        const t = n.value.toLowerCase();
+        if (asFigure && t === "img") return ":where(figure)";
+        if (changedTags.has(t)) {
+          onChange();
+          return `:where(${t}, .kit-${t})`;
+        }
+      }
+      return n.toString();
+    })
+    .join("")
+    .trim();
+}

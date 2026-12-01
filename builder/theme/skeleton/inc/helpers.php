@@ -38,7 +38,7 @@ function {{prefix}}_page_key() {
 		$content = (string) get_post_field( 'post_content', get_queried_object_id() );
 		if ( preg_match( '/"kitPage":"([a-z0-9_-]+)"/', $content, $m ) && isset( $pages[ $m[1] ] ) ) {
 			$key = $m[1];
-		} elseif ( isset( $pages[ get_post_field( 'post_name', get_queried_object_id() ) ] ) && false !== strpos( $content, '"kitTag"' ) ) {
+		} elseif ( isset( $pages[ get_post_field( 'post_name', get_queried_object_id() ) ] ) && false !== strpos( $content, 'wp:kadence/' ) ) {
 			$key = (string) get_post_field( 'post_name', get_queried_object_id() );
 		}
 	}

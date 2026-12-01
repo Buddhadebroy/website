@@ -15,7 +15,8 @@ import { DIST, KIT, ROOT, SITES, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
-import type { GraphicRegistry } from "../graphics/registry.ts";
+import type { KadenceResult } from "../kadence/convert.ts";
+import { rewriteCss } from "../kadence/css.ts";
 
 const SKELETON = join(KIT, "theme", "skeleton");
 const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
@@ -107,6 +108,32 @@ function copyTemplate(from: string, to: string, vars: Record<string, string>) {
   }
 }
 
+/**
+ * Icons and small drawings inside text are images in the editor (svg-store.ts): write those image files, and
+ * data/svgs.json so the theme prints the real inline SVG on the site.
+ */
+function writeSvgs(stage: string, kadence: KadenceResult, sprite: string) {
+  const icons = join(stage, "assets", "kit", "icons");
+  const drawings = join(stage, "assets", "kit", "svg");
+  mkdirSync(icons, { recursive: true });
+  mkdirSync(drawings, { recursive: true });
+  const doc = parseDocument(sprite, { decodeEntities: false });
+  for (const name of kadence.svgs.icons) {
+    const symbol = findOne((e) => e.name === "symbol" && e.attribs.id === name, doc.children, true);
+    if (!symbol) continue;
+    const inner = render(symbol.children, { decodeEntities: false } as never);
+    const view = symbol.attribs.viewBox ?? "0 0 24 24";
+    writeFileSync(join(icons, `${name}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937">${inner.replace(/currentColor/g, "#1f2937")}</svg>\n`);
+  }
+  const svgs: Record<string, string> = {};
+  for (const [hash, svg] of kadence.svgs.drawings) {
+    svgs[hash] = svg;
+    const file = /xmlns=/.test(svg) ? svg : svg.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    writeFileSync(join(drawings, `${hash}.svg`), file.replace(/currentColor/g, "#1f2937") + "\n");
+  }
+  writeFileSync(join(stage, "data", "svgs.json"), JSON.stringify(svgs) + "\n");
+}
+
 /** The icon sprite: src/icons.html, or the first hidden SVG with <symbol>s in a built page. */
 function iconSprite(site: string, firstPage: string): string {
   const src = join(SITES, site, "src", "icons.html");
@@ -116,8 +143,29 @@ function iconSprite(site: string, firstPage: string): string {
   return svg ? render(svg, { decodeEntities: false } as never) : '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
 }
 
-export async function buildTheme(site: string, graphics?: GraphicRegistry) {
+/**
+ * Raise the last number of theme.version (2.2.0 → 2.2.1) and save it in websites/<site>/site.config.ts,
+ * so every zip built gets a new version and WordPress sees it as an update.
+ */
+function bumpVersion(site: string, current: string): string {
+  const file = join(SITES, site, "site.config.ts");
+  const src = readFileSync(file, "utf8");
+  const parts = current.split(".");
+  const last = Number(parts[parts.length - 1]);
+  if (!Number.isInteger(last)) throw new Error(`Theme version "${current}" in ${relative(ROOT, file)} must end in a number`);
+  parts[parts.length - 1] = String(last + 1);
+  const next = parts.join(".");
+  const re = new RegExp(`(\\bversion:\\s*["'])${current.replace(/\./g, "\\.")}(["'])`);
+  if (!re.test(src)) throw new Error(`Could not find version: "${current}" in ${relative(ROOT, file)}`);
+  writeFileSync(file, src.replace(re, `$1${next}$2`));
+  log.info(`theme version ${current} → ${next}`);
+  return next;
+}
+
+export async function buildTheme(site: string, kadence?: KadenceResult, { bump = true } = {}) {
+  const graphics = kadence?.graphics;
   const config = await loadSite(site);
+  if (bump) config.theme.version = bumpVersion(site, config.theme.version);
   const { slug, version } = config.theme;
   log.step(`Theme · ${config.name}`);
 
@@ -155,6 +203,26 @@ export async function buildTheme(site: string, graphics?: GraphicRegistry) {
     join(stage, "data", "theme.json"),
     JSON.stringify({ site: config.name, prefix: config.theme.prefix, headerPattern: `${config.name} Header`, footerPattern: `${config.name} Footer` }, null, 2) + "\n",
   );
+
+  // 3b. Site CSS for the Kadence markup (css.ts), in the "site" layer so Kadence settings win over it.
+  if (kadence) {
+    const cssFiles = new Set(list.flatMap((p) => p.css).filter((c) => !isExternal(c)));
+    for (const css of cssFiles) {
+      const file = join(stage, css);
+      if (existsSync(file)) writeFileSync(file, rewriteCss(readFileSync(file, "utf8"), kadence.entries, { layer: "site" }));
+    }
+    const inline = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
+    mkdirSync(join(stage, "assets", "kit"), { recursive: true });
+    writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inline + "\n", kadence.entries, { layer: "site" }));
+    writeSvgs(stage, kadence, iconSprite(site, files[0]));
+    writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
+    const hdir = join(stage, "data", "header");
+    mkdirSync(hdir, { recursive: true });
+    const h = kadence.header;
+    if (h.header) writeFileSync(join(hdir, "header.html"), h.header);
+    if (h.navigation) writeFileSync(join(hdir, "navigation.html"), h.navigation);
+    if (h.footer) writeFileSync(join(hdir, "footer.html"), h.footer);
+  }
 
   // 4. Graphics: one PHP file per graphic in graphic/parts/, rendered by the single "{{site_name}} Graphic" block
   // (graphic/block/, from the skeleton). The block's sidebar list comes from these files' own doc comments

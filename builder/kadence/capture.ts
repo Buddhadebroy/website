@@ -1,0 +1,146 @@
+/**
+ * Computed styles of the built HTML pages, read in headless Chrome, so every block can get real Kadence settings.
+ *
+ * Every element of a page gets data-kid="<n>" (mark()). capture() loads the page at a few widths per Kadence
+ * breakpoint (desktop ≥ 1025, tablet 768–1024, mobile ≤ 767) and returns the computed values per element.
+ * A value is kept only when it is the same at every width of its breakpoint: anything that changes inside a
+ * breakpoint (a site media query at 900px …) stays in the CSS instead of becoming a Kadence setting.
+ *
+ * Chrome: $CHROME_PATH, else the usual install paths. Without Chrome the blocks get no Kadence style settings
+ * and the class CSS does all the styling.
+ */
+import { existsSync, rmSync, writeFileSync } from "node:fs";
+import { homedir } from "node:os";
+import { join } from "node:path";
+import { pathToFileURL } from "node:url";
+import type { Browser } from "puppeteer-core";
+import { log } from "../lib/log.ts";
+
+export type Device = "desktop" | "tablet" | "mobile";
+export const DEVICES: Device[] = ["desktop", "tablet", "mobile"];
+const WIDTHS: Record<Device, number[]> = { desktop: [1440, 1200], tablet: [1024, 900, 800], mobile: [767, 540, 390] };
+
+/** CSS properties read for every element (camelCase, as getComputedStyle has them). */
+export const PROPS = [
+  "display", "flexDirection", "flexWrap", "justifyContent", "alignItems", "columnGap", "rowGap",
+  "paddingTop", "paddingRight", "paddingBottom", "paddingLeft",
+  "marginTop", "marginRight", "marginBottom", "marginLeft",
+  "backgroundColor", "backgroundImage", "color",
+  "borderTopWidth", "borderRightWidth", "borderBottomWidth", "borderLeftWidth",
+  "borderTopStyle", "borderRightStyle", "borderBottomStyle", "borderLeftStyle",
+  "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
+  "borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius",
+  "fontSize", "lineHeight", "fontWeight", "fontStyle", "letterSpacing", "textTransform", "textAlign", "maxWidth",
+] as const;
+export type Prop = (typeof PROPS)[number];
+/** Extra values: the first <mark> inside the element. */
+export type Extra = "markColor" | "markBackground";
+
+/** Values per breakpoint; a missing value differs inside the breakpoint (or was not read). */
+export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
+
+export function chromePath(): string | undefined {
+  const list = [
+    process.env.CHROME_PATH,
+    "/usr/bin/google-chrome",
+    "/usr/bin/google-chrome-stable",
+    "/usr/bin/chromium",
+    "/usr/bin/chromium-browser",
+    join(homedir(), ".cache/ms-playwright/chromium-1234/chrome-linux64/chrome"),
+  ];
+  return list.find((p) => p && existsSync(p));
+}
+
+let browser: Promise<Browser> | null = null;
+
+async function getBrowser(): Promise<Browser | null> {
+  const path = chromePath();
+  if (!path) return null;
+  if (!browser) {
+    const { default: puppeteer } = await import("puppeteer-core");
+    // In Docker Chrome runs as a normal user without a sandbox user namespace: set CHROME_NO_SANDBOX=1 there.
+    const args = process.env.CHROME_NO_SANDBOX === "1" ? ["--no-sandbox"] : [];
+    browser = puppeteer.launch({ executablePath: path, headless: true, args });
+  }
+  return browser;
+}
+
+export async function closeBrowser() {
+  if (browser) await (await browser).close();
+  browser = null;
+}
+
+/** Runs in the page: the values of every [data-kid] element. */
+function readAll(props: readonly string[]) {
+  const out: Record<string, Record<string, string>> = {};
+  for (const el of Array.from(document.querySelectorAll<HTMLElement>("[data-kid]"))) {
+    const cs = getComputedStyle(el);
+    const v: Record<string, string> = {};
+    for (const p of props) v[p] = (cs as unknown as Record<string, string>)[p];
+    const mark = el.querySelector("mark");
+    if (mark) {
+      const ms = getComputedStyle(mark);
+      v.markColor = ms.color;
+      v.markBackground = ms.backgroundColor;
+    }
+    out[el.dataset.kid!] = v;
+  }
+  return out;
+}
+
+/**
+ * Computed values of the elements of one page.
+ * @param html the built page with data-kid attributes (see mark()), written next to the page so links work.
+ * @param dir  the site folder.
+ */
+export async function capture(html: string, dir: string, name: string): Promise<Map<string, Computed>> {
+  const result = new Map<string, Computed>();
+  const b = await getBrowser();
+  if (!b) return result;
+  const file = join(dir, `.kit-capture-${name}.html`);
+  // No transitions or animations: read the final values, not a frame in the middle.
+  const still = "<style>*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important}</style>";
+  writeFileSync(file, html.replace(/<\/head>/i, `${still}</head>`));
+  const page = await b.newPage();
+  try {
+    await page.emulateMediaFeatures([{ name: "prefers-reduced-motion", value: "reduce" }]);
+    await page.setViewport({ width: 1440, height: 900 });
+    await page.goto(pathToFileURL(file).href, { waitUntil: "load", timeout: 60000 });
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      // Scroll through the page once, so elements that appear on scroll get their final state.
+      for (let y = 0; y < document.body.scrollHeight; y += 600) {
+        window.scrollTo(0, y);
+        await new Promise((r) => setTimeout(r, 20));
+      }
+      window.scrollTo(0, 0);
+      await new Promise((r) => setTimeout(r, 300));
+    });
+    const seen: Record<Device, Record<string, Record<string, string>>[]> = { desktop: [], tablet: [], mobile: [] };
+    for (const d of DEVICES) {
+      for (const w of WIDTHS[d]) {
+        await page.setViewport({ width: w, height: 900 });
+        await new Promise((r) => setTimeout(r, 150));
+        seen[d].push(await page.evaluate(readAll, PROPS as unknown as string[]));
+      }
+    }
+    for (const kid of Object.keys(seen.desktop[0])) {
+      const c = { desktop: {}, tablet: {}, mobile: {} } as Computed;
+      for (const d of DEVICES) {
+        const runs = seen[d].map((r) => r[kid]).filter(Boolean);
+        if (!runs.length) continue;
+        for (const p of Object.keys(runs[0])) {
+          const v = runs[0][p];
+          if (runs.every((r) => r[p] === v)) (c[d] as Record<string, string>)[p] = v;
+        }
+      }
+      result.set(kid, c);
+    }
+  } catch (e) {
+    log.warn(`styles of ${name}: ${(e as Error).message}`);
+  } finally {
+    await page.close();
+    rmSync(file, { force: true });
+  }
+  return result;
+}

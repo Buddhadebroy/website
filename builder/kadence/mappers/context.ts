@@ -1,6 +1,8 @@
 import type { NextId } from "../ids.ts";
 import type { GraphicRegistry } from "../../graphics/registry.ts";
 import type { SvgStore } from "../svg-store.ts";
+import type { Computed } from "../capture.ts";
+import type { DynamicRule, Entry } from "../css.ts";
 
 /** Shared state while converting one page or fragment. */
 export interface ConvertContext {
@@ -17,6 +19,14 @@ export interface ConvertContext {
   scripts: string[];
   /** Page or fragment name, used for graphic names. */
   where: string;
+  /** Computed styles by data-kid (capture.ts). */
+  computed: Map<string, Computed>;
+  /** Rules that change things on hover/JS (css.ts). */
+  dynamic: DynamicRule[];
+  /** Every converted element, for the CSS rewrite. */
+  entries: Entry[];
+  /** kit-s-<hash> class → the inline style it replaces. */
+  inlineCss: Map<string, string>;
 }
 
 /** kitPage goes on the first block of a page, then is cleared. */

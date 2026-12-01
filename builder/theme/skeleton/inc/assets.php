@@ -5,7 +5,9 @@
  * data/pages.json lists, for every page, the files its HTML page loaded, in the same order.
  * "_default" holds the files every page shares; it is used on normal WordPress pages (blog posts …).
  *
- * Astra's and Kadence's CSS go in weaker CSS layers, so the site CSS wins without !important.
+ * CSS layers, weakest first: astra (Astra), kadence (Kadence's default block CSS), site (the site CSS, made for the
+ * Kadence markup when the theme was built). The CSS Kadence prints for a block's own settings has no layer, so a
+ * setting changed in the Kadence sidebar always wins over the site CSS.
  *
  * @package {{package}}
  */
@@ -36,6 +38,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		{{prefix}}_enqueue( {{prefix}}_page() );
+		wp_enqueue_style( '{{prefix}}-kit-inline', {{PREFIX}}_URI . '/assets/kit/inline.css', array(), {{prefix}}_ver( 'assets/kit/inline.css' ) );
 		wp_enqueue_style( '{{prefix}}-kit', {{PREFIX}}_URI . '/assets/kit/bridge.css', array(), {{prefix}}_ver( 'assets/kit/bridge.css' ) );
 		wp_enqueue_style( '{{prefix}}-style', get_stylesheet_uri(), array(), {{prefix}}_ver( 'style.css' ) );
 	},
@@ -47,7 +50,7 @@ add_action(
 	'wp_head',
 	function () {
 		$page = {{prefix}}_page();
-		echo '<style id="{{prefix}}-layers">@layer astra,kadence;</style>' . "\n";
+		echo '<style id="{{prefix}}-layers">@layer astra,kadence,site;</style>' . "\n";
 		foreach ( (array) ( $page['head'] ?? array() ) as $tag ) {
 			echo str_replace( '{theme}', esc_url( {{PREFIX}}_URI ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
 		}
@@ -126,12 +129,31 @@ add_action(
 		$post  = get_post();
 		$key   = $post && preg_match( '/"kitPage":"([a-z0-9_-]+)"/', (string) $post->post_content, $m ) ? $m[1] : '';
 		{{prefix}}_enqueue( array( 'css' => (array) ( ( $pages[ $key ] ?? $pages['_default'] ?? array() )['css'] ?? array() ) ) );
+		wp_enqueue_style( '{{prefix}}-kit-inline', {{PREFIX}}_URI . '/assets/kit/inline.css', array(), {{prefix}}_ver( 'assets/kit/inline.css' ) );
+		wp_enqueue_style( '{{prefix}}-kit', {{PREFIX}}_URI . '/assets/kit/bridge.css', array(), {{prefix}}_ver( 'assets/kit/bridge.css' ) );
 		wp_enqueue_style( '{{prefix}}-kit-editor', {{PREFIX}}_URI . '/assets/kit/editor.css', array(), {{prefix}}_ver( 'assets/kit/editor.css' ) );
+		// The icon sprite in the editor canvas, for graphics and icons (<use href="#name">).
+		wp_enqueue_script( '{{prefix}}-kit-sprite', {{PREFIX}}_URI . '/assets/kit/sprite.js', array(), {{prefix}}_ver( 'assets/kit/sprite.js' ), true );
+		wp_add_inline_script( '{{prefix}}-kit-sprite', 'window.{{PREFIX}}_SPRITE=' . wp_json_encode( (string) file_get_contents( {{PREFIX}}_DIR . '/assets/img/icons.svg' ) ) . ';', 'before' ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 	}
 );
 add_action(
 	'enqueue_block_editor_assets',
 	function () {
-		wp_enqueue_script( '{{prefix}}-kit-editor', {{PREFIX}}_URI . '/assets/kit/editor.js', array( 'wp-hooks', 'wp-compose', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-i18n' ), {{prefix}}_ver( 'assets/kit/editor.js' ), true );
+		wp_enqueue_script( '{{prefix}}-kit-editor', {{PREFIX}}_URI . '/assets/kit/editor.js', array( 'wp-hooks', 'wp-blocks' ), {{prefix}}_ver( 'assets/kit/editor.js' ), false );
 	}
+);
+
+/* Inline <script>s that were inside the page content (data/scripts.json), after the page's own scripts. */
+add_action(
+	'wp_footer',
+	function () {
+		$key = {{prefix}}_page_key();
+		if ( $key ) {
+			foreach ( (array) ( {{prefix}}_data( 'scripts' )[ $key ] ?? array() ) as $script ) {
+				echo $script . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
+			}
+		}
+	},
+	99
 );

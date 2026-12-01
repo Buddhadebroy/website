@@ -1,25 +1,27 @@
-/** Links with text only (a.btn, text links, menu links) → Kadence Advanced Button + Single Button. */
+/** Links with text only (a.btn, text links, menu links) → Kadence Buttons + Single Button. */
 import type { Element } from "domhandler";
 import { decodeHTML } from "entities";
 import { button, buttons } from "../blocks.ts";
-import { richText, splitAttrs } from "./classify.ts";
+import { buttonAttrs } from "../style-map.ts";
+import { richText } from "./classify.ts";
+import { blockInfo } from "./attrs.ts";
 import { takePage, type ConvertContext } from "./context.ts";
 
-export function buttonGroup(links: Element[], ctx: ConvertContext, isTight = false): string {
+export function buttonGroup(links: Element[], ctx: ConvertContext): string {
   const uid = ctx.nextId();
   const page = takePage(ctx);
-  const inner = links.map((a, i) => {
+  const inner = links.map((a) => {
     ctx.stats.blocks++;
-    const { className, attrs } = splitAttrs(a, ["href", "target"]);
+    const info = blockInfo(a, ctx, "button", "a", ["href", "target"]);
     return button(ctx.nextId(), {
       text: richText(a, ctx.svgs),
       link: a.attribs.href != null ? decodeHTML(a.attribs.href) : undefined,
       target: a.attribs.target === "_blank" ? "_blank" : undefined,
-      className,
-      kitTag: "a",
-      kitAttrs: attrs,
-      ...(i === 0 ? page : {}),
+      ...buttonAttrs(info.computed, info.dynamic),
+      className: info.className,
+      anchor: info.anchor,
+      kitAttrs: info.kitAttrs,
     });
   });
-  return buttons(uid, inner, isTight);
+  return buttons(uid, inner, page);
 }

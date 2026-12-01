@@ -9,7 +9,6 @@
  *   5. holds links and no loose text                    → Column
  *   6. only text and inline tags (icons included)       → Heading         (heading.ts)
  *   7. anything else                                    → Column; loose text inside it becomes text-only headings
- * Top-level sections use rowBlock (row.ts) instead of a column.
  */
 import type { ChildNode, Element } from "domhandler";
 import { hasText, holdsLinks, inlineOnly, INLINE_TAGS, isElement, isEmpty, isGraphicTag, outerHTML, VOID_TAGS } from "./classify.ts";
@@ -19,7 +18,6 @@ import { columnBlock } from "./column.ts";
 import { headingBlock, textRunBlock } from "./heading.ts";
 import { graphicBlock } from "./graphic.ts";
 import { imageBlock } from "./image.ts";
-import { rowBlock } from "./row.ts";
 
 const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
 const isInlineNode = (n: ChildNode) =>
@@ -28,6 +26,7 @@ const isInlineNode = (n: ChildNode) =>
 /** One element at block level. */
 export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (el.name === "script") {
+    delete el.attribs["data-kid"];
     ctx.scripts.push(outerHTML(el));
     return "";
   }
@@ -64,34 +63,22 @@ export function childBlocks(parent: Element, ctx: ConvertContext): string[] {
   return nodesToBlocks(parent.children, ctx, (el) => elementBlock(el, ctx));
 }
 
-/** Top level of a page or fragment: containers become rows. */
+/** Top level of a page or fragment: the same rules (containers become Sections). */
 export function topBlocks(nodes: ChildNode[], ctx: ConvertContext): string[] {
-  return nodesToBlocks(nodes, ctx, (el) =>
-    el.name === "script" || el.name === "img" || ctx.graphics.isGraphic(el) || isGraphicTag(el) || isEmpty(el) || inlineOnly(el) || hasText(el)
-      ? elementBlock(el, ctx)
-      : rowBlock(el, ctx),
-  );
+  return nodesToBlocks(nodes, ctx, (el) => elementBlock(el, ctx));
 }
 
 function nodesToBlocks(nodes: ChildNode[], ctx: ConvertContext, one: (el: Element) => string): string[] {
   const out: string[] = [];
   let links: Element[] = [];
-  let gap = false; // whitespace between two of the links
-  let space = false; // whitespace since the last link
   const flush = () => {
-    if (links.length) out.push(buttonGroup(links, ctx, links.length > 1 && !gap));
+    if (links.length) out.push(buttonGroup(links, ctx));
     links = [];
-    gap = space = false;
   };
   for (const n of nodes) {
     if (n.type === "comment") continue;
-    if (n.type === "text" && !n.data.trim()) {
-      if (links.length) space = true;
-      continue;
-    }
+    if (n.type === "text" && !n.data.trim()) continue;
     if (isTextLink(n)) {
-      if (space) gap = true;
-      space = false;
       links.push(n);
       continue;
     }
