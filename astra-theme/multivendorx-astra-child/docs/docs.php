@@ -147,7 +147,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( mvx_is_docs_page() ) {
-			wp_enqueue_style( 'mvx-docs', MVX_THEME_URI . '/docs/css/docs.css', array(), mvx_ver( 'docs/css/docs.css' ) );
+			mvx_style( 'docs/docs.css' );
 		}
 	},
 	30

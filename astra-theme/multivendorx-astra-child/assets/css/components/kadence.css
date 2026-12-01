@@ -1,0 +1,27 @@
+/* Kadence block wrappers inside the theme sections: no extra space or width, so the theme CSS sets the layout. */
+@layer mvx-kadence {
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.kb-row-layout-wrap,.wp-block-kadence-column,.kt-inside-inner-col,.kt-row-column-wrap){min-width:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.kt-row-column-wrap){padding:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.wp-block-kadence-advancedheading){margin:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.kb-buttons-wrap){gap:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.wp-block-kadence-icon){display:inline-flex;gap:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.kb-svg-icon-wrap svg){width:1em;height:1em}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.wp-block-kadence-image){margin:0}
+:where([class*="mvx-s-"],.topbar,.hdr,.drawer,.ftr,.mega) :where(.wp-block-kadence-image img){display:block}
+.mvx-inline{display:inline}
+.mvx-inline-flex{display:inline-flex}
+.mvx-holder,.mvx-holder > .kt-inside-inner-col{display:contents!important}
+/* Sections that were normal page flow: margins of stacked blocks overlap again, as on a normal page. */
+.wp-block-kadence-column.mvx-flow > .kt-inside-inner-col{display:block!important}
+.kb-row-layout-wrap.mvx-flow > .kt-row-column-wrap{display:block!important}
+.mvx-flow > :where(.kt-inside-inner-col,.kt-row-column-wrap) > .wp-block-kadence-column{display:flow-root}
+.mvx-empty > .kt-inside-inner-col{display:none}
+.mvx-between{justify-content:space-between}
+.mvx-center{justify-content:center}
+.mvx-valign-center > .kt-row-column-wrap{align-items:center}
+.mvx-valign-end > .kt-row-column-wrap{align-items:end}
+.mvx-valign-start > .kt-row-column-wrap{align-items:start}
+.mvx-accent-block mark{display:block}
+.mvx-accent-gradient mark{background:linear-gradient(120deg,var(--brand),#9b5cf6);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.mvx-graphic-missing{color:#e11d48}
+}

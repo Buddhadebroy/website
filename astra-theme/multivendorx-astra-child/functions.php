@@ -16,6 +16,7 @@ foreach ( array(
 	'inc/helpers.php',
 	'inc/customizer.php',
 	'inc/icons.php',
+	'inc/kadence.php',
 	'inc/patterns.php',
 	'inc/assets.php',
 	'inc/menu.php',
@@ -26,6 +27,7 @@ foreach ( array(
 	'inc/release-pro.php',
 	'woocommerce/woocommerce.php',
 	'docs/docs.php',
+	'graphic/graphic.php',
 ) as $mvx_file ) {
 	require_once MVX_THEME_DIR . '/' . $mvx_file;
 }

@@ -1,0 +1,18 @@
+<?php
+/**
+ * Migrate to MultiVendorX from Dokan, WCFM or WC Vendors · mvh rf-live
+ *
+ * @package MultiVendorX_Child
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<div aria-hidden="true" class="mvh rf-live rv r" data-mid="migration-703">
+<div class="mvh-sky" data-mid="migration-704"><i data-mid="migration-705"></i><i data-mid="migration-706"></i><i data-mid="migration-707"></i></div>
+<div class="mvh-win old" data-mid="migration-708"><div class="bar" data-mid="migration-709"><i data-mid="migration-710"></i><i data-mid="migration-711"></i><i data-mid="migration-712"></i></div><div class="logo" data-mid="migration-713"><span class="d" data-mid="migration-714">D</span><span class="w" data-mid="migration-715">W</span><span class="f" data-mid="migration-716">F</span></div><div class="ln" data-mid="migration-717"><i data-mid="migration-718"></i><i data-mid="migration-719" style="width:70%"></i><i data-mid="migration-720" style="width:50%"></i></div><div class="boxes" data-mid="migration-721"><i data-mid="migration-722"></i><i data-mid="migration-723"></i><i data-mid="migration-724"></i><i data-mid="migration-725"></i></div></div>
+<svg class="mvh-arc" data-mid="migration-726" preserveaspectratio="none" viewbox="0 0 300 120"><path d="M10 110 C 90 -20, 210 -20, 290 110" data-mid="migration-727"></path></svg>
+<div class="mvh-pk" data-mid="migration-728" style="--d:0s"><span data-mid="migration-729"><svg aria-hidden="true" class="i" data-mid="migration-730"><use data-mid="migration-731" href="#users"></use></svg></span></div><div class="mvh-pk" data-mid="migration-732" style="--d:1.25s"><span data-mid="migration-733"><svg aria-hidden="true" class="i" data-mid="migration-734"><use data-mid="migration-735" href="#box"></use></svg></span></div><div class="mvh-pk" data-mid="migration-736" style="--d:2.5s"><span data-mid="migration-737"><svg aria-hidden="true" class="i" data-mid="migration-738"><use data-mid="migration-739" href="#cart"></use></svg></span></div><div class="mvh-pk" data-mid="migration-740" style="--d:3.75s"><span data-mid="migration-741"><svg aria-hidden="true" class="i" data-mid="migration-742"><use data-mid="migration-743" href="#percent"></use></svg></span></div>
+<div class="mvh-win new" data-mid="migration-744"><div class="bar" data-mid="migration-745"><i data-mid="migration-746"></i><i data-mid="migration-747"></i><i data-mid="migration-748"></i></div><div class="logo" data-mid="migration-749"><span data-mid="migration-750">X</span></div><div class="slots" data-mid="migration-751"><span data-mid="migration-752" style="--d:0s"><svg aria-hidden="true" class="i" data-mid="migration-753"><use data-mid="migration-754" href="#users"></use></svg></span><span data-mid="migration-755" style="--d:1.25s"><svg aria-hidden="true" class="i" data-mid="migration-756"><use data-mid="migration-757" href="#box"></use></svg></span><span data-mid="migration-758" style="--d:2.5s"><svg aria-hidden="true" class="i" data-mid="migration-759"><use data-mid="migration-760" href="#cart"></use></svg></span><span data-mid="migration-761" style="--d:3.75s"><svg aria-hidden="true" class="i" data-mid="migration-762"><use data-mid="migration-763" href="#percent"></use></svg></span></div></div>
+<div class="mvh-live" data-mid="migration-764"><span class="dot" data-mid="migration-765"></span><b data-mid="migration-766">Your store stays open</b><span class="spark" data-mid="migration-767"><i data-mid="migration-768"></i><i data-mid="migration-769"></i><i data-mid="migration-770"></i><i data-mid="migration-771"></i><i data-mid="migration-772"></i><i data-mid="migration-773"></i><i data-mid="migration-774"></i></span></div>
+<div class="mvh-free" data-mid="migration-775">$0</div>
+</div>

@@ -17,7 +17,7 @@ add_action(
 	'wp_enqueue_scripts',
 	function () {
 		if ( is_account_page() ) {
-			wp_enqueue_style( 'mvx-woocommerce', MVX_THEME_URI . '/woocommerce/css/woocommerce.css', array(), mvx_ver( 'woocommerce/css/woocommerce.css' ) );
+			mvx_style( 'woocommerce/woocommerce.css' );
 		}
 		if ( mvx_opt( 'use_header' ) ) {
 			wp_enqueue_script( 'wc-cart-fragments' );
