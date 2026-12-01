@@ -156,50 +156,15 @@ export async function buildTheme(site: string, graphics?: GraphicRegistry) {
     JSON.stringify({ site: config.name, prefix: config.theme.prefix, headerPattern: `${config.name} Header`, footerPattern: `${config.name} Footer` }, null, 2) + "\n",
   );
 
-  // 4. Graphic blocks: blocks/<name>/block.json + template.html, and data/graphics.json for the editor.
-  const t = config.theme;
+  // 4. Graphics: one PHP file per graphic in graphic/parts/, rendered by the single "{{site_name}} Graphic" block
+  // (graphic/block/, from the skeleton). The block's sidebar list comes from these files' own doc comments
+  // (see inc/graphics.php), so nothing else needs writing out here.
   const list2 = [...(graphics?.defs.values() ?? [])].sort((a, b) => a.name.localeCompare(b.name));
+  if (list2.length) mkdirSync(join(stage, "graphic", "parts"), { recursive: true });
   for (const g of list2) {
-    const dir = join(stage, "blocks", g.name);
-    mkdirSync(dir, { recursive: true });
-    const name = graphics!.blockName(g);
-    const description = `From: ${g.pages.join(", ")}. Edit the texts and colours in the sidebar.`;
-    writeFileSync(join(dir, "template.html"), g.template + "\n");
-    writeFileSync(
-      join(dir, "block.json"),
-      JSON.stringify(
-        {
-          $schema: "https://schemas.wp.org/trunk/block.json",
-          apiVersion: 3,
-          name,
-          title: `Graphic: ${g.title}`,
-          category: `${t.prefix}-graphics`,
-          icon: "art",
-          description,
-          keywords: ["graphic", ...g.pages],
-          textdomain: t.textDomain,
-          attributes: {
-            kitPage: { type: "string" },
-            ...Object.fromEntries(g.fields.map((f) => [f.key, { type: "string", default: f.default }])),
-          },
-          supports: { html: false, className: false, customClassName: false },
-        },
-        null,
-        2,
-      ) + "\n",
-    );
+    const doc = `/**\n * ${g.title}\n * Used on: ${g.pages.join(", ")}\n *\n * @package ${vars.package}\n */`;
+    writeFileSync(join(stage, "graphic", "parts", `${g.name}.php`), `<?php\n${doc}\n\ndefined( 'ABSPATH' ) || exit;\n?>\n${g.html}\n`);
   }
-  writeFileSync(
-    join(stage, "data", "graphics.json"),
-    JSON.stringify(
-      {
-        category: `${t.prefix}-graphics`,
-        blocks: list2.map((g) => ({ name: graphics!.blockName(g), title: `Graphic: ${g.title}`, description: `From: ${g.pages.join(", ")}`, fields: g.fields })),
-      },
-      null,
-      1,
-    ) + "\n",
-  );
 
   // 5. Site-only extras: <site>/theme/ is copied over the result (extra inc/*.php, screenshot.png …).
   const extra = join(SITES, site, "theme");

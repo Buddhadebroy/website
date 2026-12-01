@@ -1,51 +1,90 @@
 import { defineSite, type Page } from "../../builder/lib/types.ts";
 
+// Mirror of the live https://vuloform.com (Astra + Kadence Blocks + vuloform-astra-child 2.1.0).
+// Live URL → file: / → index.html, /compare/wpforms/ → compare-wpforms.html, /blog/<slug>/ → <slug>.html,
+// /blog/category/<slug>/ → category-<slug>.html, /blog/compare/ → blog-compare.html.
 const PAGES: Page[] = [
-  { file: "index.html", src: "home", title: "VuloForm: Every Form Your WordPress Website Needs", desc: "VuloForm is a free, drag-and-drop form builder for WordPress. Conditional logic, multi-step forms, calculations, signed webhooks and embeds — no account, no subscription, no limits.", nav: "home" },
-  { file: "compare.html", src: "compare", title: "Compare | VuloForm vs WPForms, Gravity Forms, Ninja Forms and more", desc: "VuloForm compared feature by feature and cost by cost with Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Formidable, Fluent Forms and Forminator.", nav: "compare" },
-  { file: "vuloform-vs-contact-form-7.html", src: "vuloform-vs-contact-form-7", title: "VuloForm vs Contact Form 7", desc: "Contact Form 7 is free and light but only emails submissions. See how VuloForm compares feature by feature.", nav: "compare" },
-  { file: "vuloform-vs-wpforms.html", src: "vuloform-vs-wpforms", title: "VuloForm vs WPForms", desc: "WPForms Lite is easy to use but holds logic, steps, calculations and webhooks behind paid plans. See how VuloForm compares.", nav: "compare" },
-  { file: "vuloform-vs-gravity-forms.html", src: "vuloform-vs-gravity-forms", title: "VuloForm vs Gravity Forms", desc: "Gravity Forms has no free version. See how it compares feature by feature and cost by cost with the free VuloForm plugin.", nav: "compare" },
-  { file: "vuloform-vs-ninja-forms.html", src: "vuloform-vs-ninja-forms", title: "VuloForm vs Ninja Forms", desc: "Ninja Forms Core is free but logic, steps and uploads are paid add-ons. See how VuloForm compares.", nav: "compare" },
-  { file: "vuloform-vs-formidable-forms.html", src: "vuloform-vs-formidable-forms", title: "VuloForm vs Formidable Forms", desc: "Formidable Lite is free but most advanced features are paid. See how VuloForm compares feature by feature.", nav: "compare" },
-  { file: "vuloform-vs-fluent-forms.html", src: "vuloform-vs-fluent-forms", title: "VuloForm vs Fluent Forms", desc: "Fluent Forms Free is generous but multi-step, calculations, uploads and webhooks need Pro. See how VuloForm compares.", nav: "compare" },
-  { file: "vuloform-vs-forminator.html", src: "vuloform-vs-forminator", title: "VuloForm vs Forminator", desc: "Forminator is VuloForm's closest free competitor. See the honest, feature-by-feature comparison.", nav: "compare" },
-  { file: "blog.html", src: "blog", title: "Blog | VuloForm", desc: "How-to guides, honest plugin comparisons and deep dives on WordPress forms: conditional logic, spam, privacy and webhooks.", nav: "blog" },
-  { file: "best-free-wordpress-form-plugins.html", src: "best-free-wordpress-form-plugins", title: "The Best Free WordPress Form Plugins in 2026 | VuloForm", desc: "Compare the free versions of VuloForm, Contact Form 7, WPForms, Ninja Forms, Formidable, Fluent Forms and Forminator, and see which features sit behind a paywall.", nav: "blog" },
+  { file: "index.html", src: "home", title: "VuloForm: Free WordPress Form Builder with Conditional Logic", desc: "", nav: "home" },
+  { file: "blog.html", src: "blog", title: "WordPress Forms Guide: Tutorials and Comparisons | VuloForm", desc: "Your WordPress forms guide: practical tutorials on form UX, conditional logic, multi-step forms and accessibility, plus honest form plugin comparisons.", nav: "blog" },
+  { file: "compare.html", src: "compare", title: "Best WordPress Form Plugins Compared: Free vs Paid (2026)", desc: "Find the best WordPress form plugin for your budget: VuloForm vs CF7, WPForms, Gravity, Ninja, Formidable, Fluent and Forminator. Features and cost, Oct 2026.", nav: "compare" },
+  { file: "contact-us.html", src: "contact-us", title: "Contact Us | VuloForm", desc: "Contact Let’s talk forms. Questions, bug reports, feature ideas or partnerships. Send us a message and a real person on […]", nav: "" },
+  { file: "compare-contact-form-7.html", src: "compare-contact-form-7", title: "VuloForm vs Contact Form 7: Free CF7 Alternative", desc: "Need a Contact Form 7 alternative that saves submissions? VuloForm adds conditional logic, multi-step forms and webhooks, free. Compared October 2026.", nav: "compare" },
+  { file: "compare-fluent-forms.html", src: "compare-fluent-forms", title: "VuloForm vs Fluent Forms: Free Fluent Forms Alternative", desc: "A Fluent Forms alternative with multi-step, calculations, uploads and webhooks free. Fluent Forms Free lacks all four; Pro starts at $63/yr.", nav: "compare" },
+  { file: "compare-formidable-forms.html", src: "compare-formidable-forms", title: "VuloForm vs Formidable Forms: Free Formidable Alternative", desc: "A free Formidable Forms alternative: VuloForm includes logic, multi-step, calculations, uploads and webhooks. Formidable Business costs $199.50/yr.", nav: "compare" },
+  { file: "compare-forminator.html", src: "compare-forminator", title: "VuloForm vs Forminator: Free Forminator Alternative", desc: "Forminator alternative? Both are free with conditional logic. Forminator adds Stripe and PayPal; VuloForm adds signed webhooks and no telemetry.", nav: "compare" },
+  { file: "compare-gravity-forms.html", src: "compare-gravity-forms", title: "VuloForm vs Gravity Forms: Free Gravity Forms Alternative", desc: "A free Gravity Forms alternative: VuloForm includes logic, steps, calculations, uploads and webhooks. Gravity Forms has no free plan; Elite is $259/yr.", nav: "compare" },
+  { file: "compare-ninja-forms.html", src: "compare-ninja-forms", title: "VuloForm vs Ninja Forms: Free Ninja Forms Alternative", desc: "A Ninja Forms alternative with logic, steps and uploads built in, free. Ninja Forms sells them as add-ons: $299.40 first year, $499 at renewal.", nav: "compare" },
+  { file: "compare-wpforms.html", src: "compare-wpforms", title: "VuloForm vs WPForms: Free WPForms Alternative (2026)", desc: "Looking for a WPForms alternative? VuloForm gives conditional logic, multi-step forms, calculations, uploads and webhooks free; WPForms Elite is $299.50/yr.", nav: "compare" },
+  { file: "blog-compare.html", src: "blog-compare", title: "WordPress Form Plugins Compared: 8 Free Options", desc: "Compare 8 WordPress form plugins by free features, pricing, conditional logic, multi-step forms and submissions. Find the right free form builder.", nav: "blog" },
+  { file: "building-better-forms-in-wordpress.html", src: "building-better-forms-in-wordpress", title: "How to Create Better WordPress Forms: 14 Best Practices", desc: "Discover how to build better WordPress forms with practical tips for form fields, templates, conditional logic, mobile design, validation and accessibility.", nav: "blog" },
+  { file: "how-to-create-better-wordpress-forms-with-great-ux.html", src: "how-to-create-better-wordpress-forms-with-great-ux", title: "Form Design Best Practices for Better WordPress UX", desc: "Learn WordPress form design best practices to create user-friendly forms. Improve layouts, simplify fields, and make forms easier to complete with VuloForm.", nav: "blog" },
+  { file: "how-to-generate-more-leads-through-wordpress.html", src: "how-to-generate-more-leads-through-wordpress", title: "How to Generate More Leads Through WordPress", desc: "Learn how to generate more leads through WordPress with 10 practical ways to improve lead generation forms, increase conversions, and collect better enquiries.", nav: "blog" },
+  { file: "how-to-create-customize-and-manage-better-forms.html", src: "how-to-create-customize-and-manage-better-forms", title: "WordPress Form Builders: The Complete Guide (2027)", desc: "Learn how WordPress form builders work, explore essential features and form types, and discover how to choose the right solution for your website.", nav: "blog" },
+  { file: "category-wordpress-forms.html", src: "category-wordpress-forms", title: "WordPress Forms | VuloForm", desc: "WordPress Forms", nav: "blog" },
+  { file: "category-form-design-ux.html", src: "category-form-design-ux", title: "Form Design & UX | VuloForm", desc: "Form Design & UX", nav: "blog" },
+  { file: "category-lead-generation.html", src: "category-lead-generation", title: "Lead Generation & Conversion | VuloForm", desc: "Lead Generation & Conversion", nav: "blog" },
+  { file: "category-wordpress-form-building.html", src: "category-wordpress-form-building", title: "WordPress Form Building | VuloForm", desc: "WordPress Form Building", nav: "blog" },
 ];
+
+const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
+
+/** src/pages/<name>.html is split into sections by <!--vf:name--> markers. */
+function sections(src: string): Record<string, string> {
+  const out: Record<string, string> = {};
+  const parts = src.split(/<!--vf:(\w+)-->\n?/);
+  for (let i = 1; i < parts.length; i += 2) out[parts[i]] = parts[i + 1].trim();
+  return out;
+}
 
 export default defineSite({
   name: "VuloForm",
-  navKeys: ["compare", "blog"],
+  navKeys: [],
   pages: () => PAGES,
 
   render(page, ctx) {
-    let body = ctx.read(`pages/${page.src}.html`);
-    return `<!doctype html>
-<html lang="en">
+    const s = sections(ctx.read(`pages/${page.src}.html`));
+    const v = (p: string) => `${p}?v=${ctx.ver(p)}`;
+    const desc = page.desc ? `\n<meta name="description" content="${esc(page.desc)}">` : "";
+    return `<!DOCTYPE html>
+<html lang="en-US">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>${page.title}</title>
-<meta name="description" content="${page.desc}">
-<script>document.documentElement.className+=" js"</script>
-<link rel="stylesheet" href="assets/css/vuloform.css?v=${ctx.ver("assets/css/vuloform.css")}">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>${esc(page.title)}</title>${desc}
+<script>document.documentElement.classList.add('vf-js');setTimeout(function(){if(!window.VF_FX)document.documentElement.classList.add('vf-noanim')},3000);</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="assets/uploads/2026/11/site-icon-150x150.png" sizes="32x32">
+<link rel="icon" href="assets/uploads/2026/11/site-icon-300x300.png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/uploads/2026/11/site-icon-300x300.png">
+${s.head}
 </head>
-<body class="pg-${page.src}">
-${ctx.read("icons.html")}
-${ctx.header(page.nav)}
-<main>
-${body}
-</main>
+<body class="${s.body}">
+<div class="hfeed site" id="page">
+${s.pre}
+${ctx.read("header.html")}
+${s.content}
 ${ctx.read("footer.html")}
-<script src="assets/js/vuloform.js?v=${ctx.ver("assets/js/vuloform.js")}"></script>
+</div><!-- #page -->
+<div id="ast-scroll-top" tabindex="0" class="ast-scroll-top-icon ast-scroll-to-top-right" data-on-devices="both">
+<span class="ast-icon icon-arrow"><svg class="ast-arrow-svg" xmlns="http://www.w3.org/2000/svg" width="26px" height="16.043px" viewBox="57 35.171 26 16.043"><path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" /></svg></span>
+<span class="screen-reader-text">Scroll to Top</span>
+</div>
+<script id="astra-theme-js-js-extra">
+var astra = {"break_point":"921","isRtl":"","is_scroll_to_id":"1","is_scroll_to_top":"1","is_header_footer_builder_active":"1","responsive_cart_click":"flyout","is_dark_palette":""};
+</script>
+<script id="astra-theme-js-js" src="${v("assets/themes/astra/assets/js/minified/frontend.min.js")}"></script>
+<script id="vf-effects-js" src="${v("assets/themes/vuloform-astra-child/assets/js/vf-effects.js")}"></script>
+<script id="vf-site-js" src="${v("assets/themes/vuloform-astra-child/assets/js/vf-site.js")}"></script>
+<script id="lenis-js" src="assets/vendor/lenis.min.js"></script>
+<script id="lenis-js-after">
+if(!matchMedia("(prefers-reduced-motion: reduce)").matches){window.vfLenis=new Lenis({autoRaf:true,lerp:.1,anchors:{offset:-80}});document.documentElement.classList.add("lenis")}
+</script>
+${s.scripts ?? ""}
 </body>
 </html>
 `;
   },
-
-  // Graphics (UI mockups, drawings) → one Gutenberg block each, texts and colours editable in the sidebar.
-  graphics: [".form-card", ".builder-app", ".demo-box", ".code-win"],
 
   theme: {
     slug: "vuloform-astra-child",

@@ -18,13 +18,13 @@ code in `dist/{{site}}/kadence/` (see the README there).
 | `inc/assets.php` | Loads each page's CSS and JS (from `data/pages.json`), the icon sprite and the body classes |
 | `inc/kadence.php` | Prints the original HTML for the kit's Kadence blocks (`kitTag`, `kitAttrs`) |
 | `inc/layout.php` | Uses the "{{site_name}} Header" / "{{site_name}} Footer" synced patterns, full-width kit pages |
-| `inc/graphics.php` | Registers the graphic blocks in `blocks/` and renders them from their templates |
+| `inc/graphics.php` | Registers the "{{site_name}} Graphic" block and renders a graphic by name |
 | `inc/shortcodes.php` | `[{{prefix}}_icon name]`, `[{{prefix}}_year]` |
 | `inc/helpers.php` | Data files, page key, icon helper |
 | `data/pages.json` | CSS, JS, `<head>` tags, body classes and menu item for every page |
 | `data/theme.json` | Theme settings (pattern names, prefix) |
-| `data/graphics.json` | Graphic blocks and their fields, for the editor |
-| `blocks/<name>/` | One graphic block: `block.json` (texts and colours as attributes) + `template.html` |
+| `graphic/parts/<name>.php` | One PHP file per graphic; its first doc-comment line is its label in the block's picker |
+| `graphic/block/` | The single `{{site}}/graphic` block: `block.json`, `index.js` (sidebar picker), `render.php` |
 | `assets/` | The HTML site's assets, unchanged; `assets/img/icons.svg` is the icon sprite |
-| `assets/kit/` | Theme glue: `bridge.css` (Astra fixes), `editor.css`, `editor.js`, `graphics.js` (graphic block sidebar) |
+| `assets/kit/` | Theme glue: `bridge.css` (Astra fixes), `editor.css`, `editor.js` |
 | `style.css` | Theme header and **your own CSS** (loads last) |

@@ -132,7 +132,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const s: Shared = {
     prefix,
     rw,
-    graphics: new GraphicRegistry(prefix, matcher(config.graphics), themeUrl(slug, opts.siteUrl)),
+    graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(slug, opts.siteUrl)),
     svgs: new SvgStore(themeUrl(slug, opts.siteUrl)),
   };
   const scripts: Record<string, string[]> = {};

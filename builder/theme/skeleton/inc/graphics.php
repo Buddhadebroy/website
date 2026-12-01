@@ -1,64 +1,77 @@
 <?php
 /**
- * Graphic blocks: the site's UI mockups, dashboards and drawings as Gutenberg blocks.
+ * Graphics: the site's UI mockups, dashboards and drawings, as one "{{site_name}} Graphic" block.
  *
- * Each folder in blocks/ is one block: block.json (name, title, one attribute per text and colour) and
- * template.html (the graphic's HTML with {{t1}} … for texts, {{c1}} … for colours and {{theme}} for the theme URL).
- * Edit a graphic's texts and colours in the block sidebar. To change its layout, change the HTML site and rebuild.
+ *   graphic/parts/   one PHP file per graphic; file name = graphic name, first doc-comment line = its label
+ *   graphic/block/   the block ({{site}}/graphic): pick a graphic from the list in the sidebar
+ *
+ * Use a graphic anywhere:
+ *   Block editor   add the block "{{site_name}} Graphic" and pick one from the list
+ *   Shortcode      [{{prefix}}_graphic name="…"]   optional: max_width="640" class="my-class"
+ *   PHP            echo {{prefix}}_graphic( 'name' );
  *
  * @package {{package}}
  */
 
 defined( 'ABSPATH' ) || exit;
 
-/** HTML of a graphic block with its attributes filled in. */
-function {{prefix}}_graphic_html( $dir, $attrs ) {
-	static $cache = array();
-	if ( ! isset( $cache[ $dir ] ) ) {
-		$meta           = json_decode( (string) file_get_contents( $dir . '/block.json' ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		$cache[ $dir ] = array(
-			'template' => (string) file_get_contents( $dir . '/template.html' ), // phpcs:ignore WordPress.WP.AlternativeFunctions
-			'fields'   => (array) ( $meta['attributes'] ?? array() ),
-		);
+/** Every graphic: name => label (from the first line of each file's doc comment). */
+function {{prefix}}_graphics() {
+	static $list = null;
+	if ( null === $list ) {
+		$list = array();
+		foreach ( glob( {{PREFIX}}_DIR . '/graphic/parts/*.php' ) as $file ) {
+			$head = file_get_contents( $file, false, null, 0, 400 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$name = basename( $file, '.php' );
+			$list[ $name ] = preg_match( '/\*\s+([^\n*][^\n]*)/', $head, $m ) ? trim( $m[1] ) : $name;
+		}
+		$list = apply_filters( '{{prefix}}_graphics', $list );
 	}
-	$fields = $cache[ $dir ]['fields'];
-	$theme  = function_exists( 'get_stylesheet_directory_uri' ) ? get_stylesheet_directory_uri() : '';
-	return preg_replace_callback(
-		'/\{\{(t\d+|c\d+|theme)\}\}/',
-		function ( $m ) use ( $attrs, $fields, $theme ) {
-			$key = $m[1];
-			if ( 'theme' === $key ) {
-				return esc_url( $theme );
-			}
-			$value = (string) ( $attrs[ $key ] ?? ( $fields[ $key ]['default'] ?? '' ) );
-			if ( 'c' === $key[0] ) {
-				return preg_match( '/^#[0-9a-fA-F]{3,8}$/', $value ) ? $value : (string) ( $fields[ $key ]['default'] ?? '' );
-			}
-			return esc_html( $value );
-		},
-		$cache[ $dir ]['template']
-	);
+	return $list;
 }
 
+/**
+ * HTML of one graphic.
+ *
+ * @param string $name Graphic name (file name in graphic/parts/).
+ * @param array  $opt  class, style, args (passed to the part as $args).
+ */
+function {{prefix}}_graphic( $name, $opt = array() ) {
+	$name = sanitize_key( $name );
+	$file = {{PREFIX}}_DIR . '/graphic/parts/' . $name . '.php';
+	if ( ! file_exists( $file ) ) {
+		return current_user_can( 'edit_posts' ) ? '<p style="color:#c00">{{site_name}}: unknown graphic "' . esc_html( $name ) . '"</p>' : '';
+	}
+	ob_start();
+	$args = $opt['args'] ?? array(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals
+	include $file;
+	$html  = ob_get_clean();
+	$class = trim( '{{prefix}}-graphic {{prefix}}-graphic-' . $name . ' ' . ( $opt['class'] ?? '' ) );
+	$style = empty( $opt['style'] ) ? '' : ' style="' . esc_attr( $opt['style'] ) . '"';
+	return '<div class="' . esc_attr( $class ) . '"' . $style . '>' . $html . '</div>';
+}
+
+// [{{prefix}}_graphic name="…" max_width="" class=""]
+add_shortcode(
+	'{{prefix}}_graphic',
+	function ( $a ) {
+		$a = shortcode_atts( array( 'name' => '', 'max_width' => '', 'class' => '' ), $a );
+		$w = (int) $a['max_width'];
+		return {{prefix}}_graphic( $a['name'], array( 'class' => sanitize_text_field( $a['class'] ), 'style' => $w ? "max-width:{$w}px;margin-inline:auto" : '' ) );
+	}
+);
+
+// Block "{{site_name}} Graphic" ({{site}}/graphic). The editor gets the list of graphics as {{PREFIX}}_GRAPHICS.
 add_action(
 	'init',
 	function () {
-		foreach ( glob( {{PREFIX}}_DIR . '/blocks/*/block.json' ) as $file ) {
-			$dir = dirname( $file );
-			register_block_type(
-				$dir,
-				array(
-					'render_callback' => function ( $attrs ) use ( $dir ) {
-						$html = {{prefix}}_graphic_html( $dir, (array) $attrs );
-						// Editor preview: add the icon sprite, the editor has no wp_body_open.
-						if ( defined( 'REST_REQUEST' ) && REST_REQUEST ) {
-							$html .= file_get_contents( {{PREFIX}}_DIR . '/assets/img/icons.svg' ); // phpcs:ignore WordPress
-						}
-						return $html;
-					},
-				)
-			);
-		}
+		register_block_type( {{PREFIX}}_DIR . '/graphic/block' );
+	}
+);
+add_action(
+	'enqueue_block_editor_assets',
+	function () {
+		wp_add_inline_script( '{{site}}-graphic-editor-script', 'window.{{PREFIX}}_GRAPHICS=' . wp_json_encode( {{prefix}}_graphics() ) . ';', 'before' );
 	}
 );
 
@@ -74,14 +87,5 @@ add_filter(
 			)
 		);
 		return $categories;
-	}
-);
-
-/* The editor script that adds the sidebar fields. */
-add_action(
-	'enqueue_block_editor_assets',
-	function () {
-		wp_enqueue_script( '{{prefix}}-graphics', {{PREFIX}}_URI . '/assets/kit/graphics.js', array( 'wp-blocks', 'wp-element', 'wp-block-editor', 'wp-components', 'wp-server-side-render', 'wp-i18n' ), {{prefix}}_ver( 'assets/kit/graphics.js' ), true );
-		wp_localize_script( '{{prefix}}-graphics', 'kitGraphics', {{prefix}}_data( 'graphics' ) );
 	}
 );

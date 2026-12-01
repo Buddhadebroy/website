@@ -30,7 +30,8 @@ export class GraphicRegistry {
   readonly isGraphic: (el: Element) => boolean;
 
   constructor(
-    readonly prefix: string,
+    /** Block namespace: the site slug, e.g. "vuloform" → block "vuloform/graphic". */
+    readonly namespace: string,
     isGraphic: (el: Element) => boolean,
     /** Theme URL used by the link rewriter; written as {{theme}} so the theme fills in its real URL. */
     readonly themeUrl = "",
@@ -39,7 +40,7 @@ export class GraphicRegistry {
   }
 
   get blockName() {
-    return `${this.prefix}/graphic`;
+    return `${this.namespace}/graphic`;
   }
 
   /** Block markup for one graphic. `where` is the page or fragment it was found in. */

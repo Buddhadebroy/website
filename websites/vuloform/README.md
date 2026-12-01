@@ -1,33 +1,34 @@
-# VuloForm website (static HTML, CSS, vanilla JS)
+# VuloForm website (mirror of https://vuloform.com)
 
-Open `index.html` in a browser. No server or build step is needed to view it.
+A static copy of the live site: the same markup, CSS and JS as WordPress serves it
+(Astra 4.14 + Kadence Blocks 3.9 + vuloform-astra-child 2.1.0 + the Customizer's Additional CSS).
 
-## What's here
-- `index.html` Home page: hero, ready-made forms marquee, the builder, smart forms (logic), features, a compare teaser, embed-anywhere, privacy & ownership, FAQ
-- `compare.html` Feature-by-feature and cost comparison against seven WordPress form plugins, plus links to every head-to-head page
-- `vuloform-vs-*.html` One page per competitor (Contact Form 7, WPForms, Gravity Forms, Ninja Forms, Formidable Forms, Fluent Forms, Forminator): choose-this-if, a two-column feature table, sections, price box, FAQ
-- `blog.html` Blog listing with category filter, ported from `data/posts.json`
-- `best-free-wordpress-form-plugins.html` One full sample post with a sticky table of contents, ported from `data/posts.json`
-- `assets/css/vuloform.css` all styles (its own design system: Nunito font, navy/mint/sky/peach/butter/lilac soft palette, pill buttons, rounded 24px cards)
-- `assets/js/vuloform.js` vanilla JS: mobile drawer, fade-up on scroll, FAQ/compare-tab accordions, blog category filter
+## Pages
 
-## Editing
-Edit `src/` (header, footer, icon sprite, `pages/*.html`) and rebuild from the repo root:
+| Live URL | File |
+| --- | --- |
+| `/` | `index.html` |
+| `/compare/` | `compare.html` |
+| `/compare/<plugin>/` | `compare-<plugin>.html` (7 pages) |
+| `/blog/` | `blog.html` |
+| `/blog/<slug>/` | `<slug>.html` (4 posts) and `blog-compare.html` for `/blog/compare/` |
+| `/blog/category/<slug>/` | `category-<slug>.html` (4 pages) |
+| `/contact-us/` | `contact-us.html` |
 
-    docker compose run --rm builder site vuloform            # all pages
-    docker compose run --rm builder site vuloform compare    # one page
-    docker compose run --rm builder theme vuloform            # theme zip + Kadence code (child-themes/vuloform/)
+## Source
 
-Icons are written as `{i:name}` and become inline SVG (names in `src/icons.html`).
-CSS and JS links get `?v=<hash>` so browsers load the new files after every change.
+- `src/header.html`, `src/footer.html`: shared by every page.
+- `src/pages/<name>.html`: one page, split by markers:
+  `<!--vf:head-->` CSS in the live order · `<!--vf:body-->` body classes · `<!--vf:pre-->` styles before the header ·
+  `<!--vf:content-->` the page · `<!--vf:scripts-->` page-only scripts.
+- `site.config.ts`: page list and the HTML template (head, shared scripts: Astra, vf-effects, vf-site, Lenis).
+- `assets/` mirrors `wp-content/` (`themes/`, `plugins/`, `uploads/`), plus `wp-includes/`, `vendor/lenis.min.js`
+  and `css/inline/`. The inline `<style>` blocks from WordPress are stored there as files; pages that share one reuse the same file.
 
-## Notes
-- Ported from the older hand-made `vuloform-astra-child` WordPress theme (PHP patterns + `.py`/`.mjs` build scripts), which is not part of this builder pipeline. Real copy, comparison data and blog posts came from that theme's `inc/content-data.php`, `data/compare.json` and `data/posts.json`.
-- The old theme's "Canvas" page template was a blank full-width shell with no real content (just header + footer + whatever you build in the editor) — it had nothing to port, so it was skipped.
-- The compare feature table only lists VuloForm plus the competitor shown; `compare.html` carries the full 8-plugin table.
-- The "Download VuloForm" and "Get it free" buttons are `#` placeholders, matching this repo's convention for pages/links not built yet.
-- Graphics (the form-card mockup, the builder app pane, the logic demos, the code window) are small HTML/CSS mockups, not real app screenshots. Nothing loops; cards fade up once on scroll.
+Build from the repo root: `docker compose run --rm builder site vuloform` (or `npm run builder -- site vuloform`).
 
-## Build settings
-`site.config.ts` holds the page list (file, title, description, active menu item), the page layout and the theme settings
-(slug, prefix, version). `theme/` holds files added to the child theme for this site only (`screenshot.jpg`, carried over from the old theme).
+## Not copied
+
+- Tracking and chat: Google Tag Manager, Tawk.to, the VuloPilot vitals beacon, the WordPress emoji loader.
+- Author pages (`/blog/author/…`) and the form on `contact-us.html` still point to the live site.
+  The form needs WordPress to submit.
