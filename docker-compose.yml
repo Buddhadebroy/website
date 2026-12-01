@@ -1,0 +1,23 @@
+services:
+  # docker compose run --rm builder <command> …   (see README.md)
+  builder:
+    build: .
+    image: website-builder
+    working_dir: /work
+    user: "${UID:-1000}:${GID:-1000}"
+    environment:
+      SITE_URL: ${SITE_URL:-}
+    volumes:
+      - .:/work
+      - /work/node_modules # keep the image's packages, not the host's
+
+  # docker compose up preview   → http://localhost:8080/multivendorx/
+  preview:
+    image: website-builder
+    working_dir: /work
+    command: ["serve"]
+    ports:
+      - "8080:8080"
+    volumes:
+      - .:/work:ro
+      - /work/node_modules

@@ -1,0 +1,90 @@
+/**
+ * kit: build the HTML sites, the child themes and the Kadence page code.
+ *
+ *   tsx builder/cli.ts site  <site|all> [page …]              HTML site (step 1)
+ *   tsx builder/cli.ts theme <site|all> [--site-url URL]      theme zip + Kadence code (step 2)
+ *   tsx builder/cli.ts all   [--site-url URL]                 both, for every site
+ *   tsx builder/cli.ts watch <site>                           rebuild the HTML site when src/ changes
+ *   tsx builder/cli.ts serve [port]                           preview the sites on http://localhost:8080
+ *   tsx builder/cli.ts list                                   sites in this repo
+ *
+ * In Docker: docker compose run --rm kit <command> …
+ */
+import { watch } from "node:fs";
+import { join } from "node:path";
+import { buildSite } from "./site/build-site.ts";
+import { buildTheme } from "./theme/build-theme.ts";
+import { buildKadence } from "./kadence/convert.ts";
+import { ROOT, SITES, listSites, loadSite } from "./lib/paths.ts";
+import { bold, dim, log } from "./lib/log.ts";
+import { serve } from "./lib/serve.ts";
+
+const args = process.argv.slice(2);
+const flag = (name: string) => {
+  const i = args.findIndex((a) => a === `--${name}` || a.startsWith(`--${name}=`));
+  if (i === -1) return undefined;
+  const [, inline] = args[i].split("=");
+  const value = inline ?? args[i + 1];
+  args.splice(i, inline ? 1 : 2);
+  return value;
+};
+const siteUrl = flag("site-url") ?? process.env.SITE_URL;
+const [cmd, target, ...rest] = args;
+const sites = (t?: string) => (!t || t === "all" ? listSites() : [t]);
+
+async function theme(site: string) {
+  await buildSite(site);
+  const { graphics } = await buildKadence(site, { siteUrl });
+  await buildTheme(site, graphics);
+  log.info(`→ child-themes/${site}/theme/ and child-themes/${site}/kadence/`);
+}
+
+async function main() {
+  switch (cmd) {
+    case "site":
+      for (const s of sites(target)) await buildSite(s, rest);
+      break;
+    case "theme":
+      if (!target) throw new Error("Which site? e.g. theme multivendorx (or: theme all)");
+      for (const s of sites(target)) await theme(s);
+      break;
+    case "all":
+      for (const s of sites()) await theme(s);
+      break;
+    case "watch": {
+      if (!target) throw new Error("Which site? e.g. watch multivendorx");
+      await buildSite(target);
+      let timer: NodeJS.Timeout | undefined;
+      watch(join(SITES, target, "src"), { recursive: true }, () => {
+        clearTimeout(timer);
+        timer = setTimeout(() => buildSite(target).catch((e) => log.error(e.message)), 150);
+      });
+      log.info(`Watching ${target}/src … (Ctrl+C to stop)`);
+      return;
+    }
+    case "serve":
+      serve(Number(target) || 8080);
+      return;
+    case "list":
+      for (const s of listSites()) {
+        const c = await loadSite(s);
+        console.log(`${bold(s.padEnd(14))} ${c.name} ${dim(`→ ${c.theme.slug} ${c.theme.version}`)}`);
+      }
+      break;
+    default:
+      console.log(`Usage:
+  site  <site|all> [page …]          build the HTML site
+  theme <site|all> [--site-url URL]  build the theme zip and the Kadence code
+  all   [--site-url URL]             everything
+  watch <site>                       rebuild the HTML site on change
+  serve [port]                       preview the sites (default 8080)
+  list                               list sites
+Sites: ${listSites().join(", ")}`);
+      if (cmd && cmd !== "help") process.exitCode = 1;
+  }
+}
+
+main().catch((e) => {
+  log.error(e instanceof Error ? e.message : String(e));
+  process.exitCode = 1;
+});

@@ -1,0 +1,150 @@
+import { defineSite, type Page, type SiteContext } from "../../builder/lib/types.ts";
+import { MODULES, type Module } from "./src/modules.ts";
+
+const MODS: Record<string, string> = { catalog: "Catalog", enquiry: "Enquiry", quotation: "Quotation", wholesale: "Wholesale", pricing: "Dynamic Pricing", builder: "Builder & Blocks" };
+const amp = (s: string) => s.split("&").join("&amp;");
+const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
+
+/** Rows of src/data/features.tsv: [cat, tier, icon, name, desc]. */
+const rows = (ctx: SiteContext) =>
+  ctx.read("data/features.tsv").trim().split(/\r?\n/).slice(1).map((l) => l.split("\t") as [string, string, string, string, string]);
+
+function features(ctx: SiteContext) {
+  return rows(ctx)
+    .map(([cat, tier, ic, name, desc]) =>
+      `      <div class="fx" data-cat="${cat}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div>` +
+      `<span class="mod"><i></i>${amp(MODS[cat])}</span><span class="tier pill ${tier}">${title(tier)}</span></div>`)
+    .join("\n");
+}
+
+function modulePage(m: Module, ctx: SiteContext) {
+  const fx = rows(ctx)
+    .filter((r) => m.cats.includes(r[0]) && (!m.only?.length || m.only.includes(r[3])))
+    .map(([c, t, ic, n, d]) => `      <div class="fx rv"><span class="ico">{i:${ic}}</span><div><b>${n}</b><p>${d}</p></div><span class="mod"><i></i>${amp(MODS[c])}</span><span class="tier pill ${t}">${title(t)}</span></div>`)
+    .join("\n");
+  const hi = m.hi.map(([ic, h, d]) => `<div class="hc rv"><span class="ico">{i:${ic}}</span><h3>${h}</h3><p>${d}</p></div>`).join("");
+  const steps = m.steps.map(([h, d], k) => `<div class="step rv"><span class="n">${k + 1}</span><b>${h}</b><p>${d}</p></div>`).join("");
+  const faq = m.faq
+    .map(([q, a], k) => `<div class="qa rv${k === 0 ? " open" : ""}"><button class="qa-q" type="button" aria-expanded="${k === 0 ? "true" : "false"}">${q}<span class="pm">{i:plus}</span></button><div class="qa-a"${k === 0 ? ' style="display:block"' : ""}>${a}</div></div>`)
+    .join("");
+  const others = [...MODULES.filter((x) => x.slug !== m.slug), { slug: "quotation", name: "Quotation", icon: "quote" }];
+  const rel =
+    others.slice(0, 7).map((x) => `<a class="rs rv" href="${x.slug}.html"><span class="ico">{i:${x.icon}}</span><div><b>${x.name}</b><small>See the module</small></div></a>`).join("") +
+    '<a class="rs rv" href="features.html" style="background:var(--p-50);border-color:var(--p-100)"><span class="ico" style="background:var(--p);color:#fff">{i:list}</span><div><b>All features</b><small>Filter by module</small></div></a>';
+  return `<section class="phero">
+  <div class="wrap phero-in">
+    <div class="rv">
+      <div class="crumbs"><a href="index.html">Home</a>/<a href="features.html">Features</a>/<span>${m.name}</span></div>
+      <span class="eyebrow"><span class="dot"></span>${m.eyebrow}</span>
+      <h1>${m.h1}</h1>
+      <p class="lead">${m.lead}</p>
+      <div class="btns"><a class="btn btn-p" href="pricing.html">Power Up With CatalogX {i:arrow}</a><a class="btn btn-o" href="#">{i:eye} See It Live</a></div>
+    </div>
+    <div class="rv" aria-hidden="true">${m.mock}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow"><span class="dot"></span>Why it matters</span><h2>What ${m.name} does for your store</h2></div>
+    <div class="hubc">${hi}</div>
+  </div>
+</section>
+<section class="sec soft">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow"><span class="dot"></span>3 steps</span><h2>How it <span class="hl">works</span></h2></div>
+    <div class="steps">${steps}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head-row rv"><div class="head left"><span class="eyebrow"><span class="dot"></span>Features</span><h2>Everything in ${m.name}</h2><p>Free features work in the free plugin. Pro features come with every CatalogX Pro plan.</p></div><a class="btn btn-o" href="features.html">All features {i:arrow}</a></div>
+    <div class="fx-list">
+${fx}
+    </div>
+  </div>
+</section>
+<section class="sec soft">
+  <div class="wrap faq-split">
+    <div class="head left rv"><span class="eyebrow"><span class="dot"></span>FAQ</span><h2>${m.name} <span class="hl">questions</span></h2><p>Still unsure? Our team is happy to help.</p><a class="txt-link" href="contact.html" style="margin-top:16px">Contact us {i:arrow}</a></div>
+    <div class="faq">${faq}</div>
+  </div>
+</section>
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv"><span class="eyebrow"><span class="dot"></span>Works together</span><h2>Pair it with other modules</h2><p>Every module shares the same settings, roles and rules.</p></div>
+    <div class="reasons">${rel}</div>
+  </div>
+</section>`;
+}
+
+const PAGES: Page[] = [
+  { file: "index.html", src: "home", title: "CatalogX: The WooCommerce Catalog Plugin That Turns Browsers Into Buyers", desc: "Hide prices, replace Add to Cart with enquiry or quote forms, set wholesale pricing by role, and manage every customer conversation from one dashboard.", nav: "" },
+  { file: "quotation.html", src: "quotation", title: "Quotation | CatalogX", desc: "Quotation mastery: craft, convert, and close deals faster with CatalogX quotes for WooCommerce.", nav: "features" },
+  { file: "features.html", src: "features", title: "All Features | CatalogX", desc: "Every CatalogX feature on one page. Filter by module, Free or Pro.", nav: "features" },
+  { file: "pricing.html", src: "pricing", title: "Pricing | CatalogX", desc: "From catalog to quotes: scalable plans for every e-commerce need. 15-day money back guarantee.", nav: "pricing" },
+  { file: "community.html", src: "community", title: "Community | CatalogX", desc: "CatalogX Community: where innovation meets collaboration.", nav: "res" },
+  { file: "blocks.html", src: "blocks", title: "Blocks Guide | CatalogX", desc: "Add enquiry and quote buttons, quote lists and wholesale order pages with CatalogX blocks.", nav: "res" },
+  ...MODULES.map((m) => ({ file: `${m.slug}.html`, src: `mod:${m.slug}`, title: `${m.name} | CatalogX`, desc: m.lead.split('"').join("&quot;"), nav: "features" })),
+  { file: "blog.html", src: "blog", title: "Blog | CatalogX", desc: "Guides, comparisons and ideas for WooCommerce catalog, quote and wholesale stores.", nav: "res" },
+  { file: "support.html", src: "support", title: "Support | CatalogX", desc: "Get help with CatalogX: docs, community forum and priority support for Pro customers.", nav: "res" },
+  { file: "contact.html", src: "contact", title: "Contact Us | CatalogX", desc: "Talk to the CatalogX team about sales, support or partnerships.", nav: "res" },
+  { file: "about.html", src: "about", title: "About Us | CatalogX", desc: "CatalogX is built by the team behind MultiVendorX to help WooCommerce stores sell with catalogs, enquiries and quotes.", nav: "" },
+];
+
+export default defineSite({
+  name: "CatalogX",
+  navKeys: ["features", "pricing", "res"],
+  pages: () => PAGES,
+
+  render(page, ctx) {
+    let src = page.src;
+    let body: string;
+    if (src.startsWith("mod:")) {
+      body = modulePage(MODULES.find((m) => m.slug === src.slice(4))!, ctx);
+      src = "module";
+    } else {
+      body = ctx.read(`pages/${src}.html`).split("{FEATURES}").join(features(ctx));
+    }
+    for (const part of ctx.list("partials").filter((f) => f.endsWith(".html"))) {
+      body = body.split(`{${part.replace(/\.html$/, "").toUpperCase()}}`).join(ctx.read(`partials/${part}`));
+    }
+    return `<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#5e2ede">
+<title>${page.title}</title>
+<meta name="description" content="${page.desc}">
+<script>document.documentElement.className+=" js"</script>
+<link rel="preload" href="assets/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/catalogx.css?v=${ctx.ver("assets/css/catalogx.css")}">
+</head>
+<body class="pg-${src}">
+${ctx.read("icons.html")}
+${ctx.header(page.nav)}
+<main>
+${body}
+</main>
+${ctx.read("footer.html")}
+<script src="assets/js/jquery-3.7.1.min.js"></script>
+<script src="assets/js/catalogx.js?v=${ctx.ver("assets/js/catalogx.js")}"></script>
+</body>
+</html>
+`;
+  },
+
+  // Graphics (UI mockups, drawings) → one Gutenberg block each, texts and colours editable in the sidebar.
+  // Add data-graphic="name" to any element in src/ to make it a graphic with that block name.
+  graphics: [".ui", ".ms-art", ".cta-art", ".vs2-mid", ".post-art", ".bc-art"],
+
+  theme: {
+    slug: "catalogx-astra-child",
+    prefix: "cx",
+    name: "CatalogX Astra Child",
+    version: "1.0.0",
+    textDomain: "catalogx-child",
+    description: "The CatalogX website as an Astra child theme. Pages are Kadence blocks from child-themes/catalogx/kadence.",
+    author: "CatalogX",
+  },
+});
