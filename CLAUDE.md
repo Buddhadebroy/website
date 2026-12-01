@@ -18,6 +18,8 @@ prefix, version, text domain) live in `websites/<site>/site.config.ts`.
 When writing a site's HTML, decide it there:
 - Mockups, animated illustrations, charts and demo windows: put `data-graphic` on the element. It becomes one graphic
   block (its HTML in `graphic/parts/<name>.php`).
+- Decorative drawings marked `aria-hidden="true"` with 3+ elements inside also become graphic blocks automatically
+  (tools/graphics/selector.ts). So keep real content (text people edit) out of `aria-hidden` elements.
 - Everything else (text, headings, buttons, images, cards, layout) stays plain HTML and becomes editable Kadence blocks.
 - Older sites also use `graphics: [...]` class lists in `site.config.ts`. Keep those working.
 
