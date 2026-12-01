@@ -37,7 +37,7 @@ export function blockInfo(el: Element, ctx: ConvertContext, type: BlockType, pri
   const kitAttrs: Record<string, string> = {};
   for (const [k, v] of Object.entries(el.attribs)) if (!OWN.has(k) && !drop.includes(k)) kitAttrs[k] = decodeHTML(v);
   const anchor = el.attribs.id ? decodeHTML(el.attribs.id) : undefined;
-  const entry: Entry = { type, tag: el.name, classes, id: anchor };
+  const entry: Entry = { type, tag: el.name, classes, id: anchor, attrs: Object.keys(el.attribs).filter((k) => k !== "data-kid") };
   ctx.entries.push(entry);
   return {
     className: classes.join(" ") || undefined,

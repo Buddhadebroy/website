@@ -29,12 +29,16 @@ export interface Entry {
   tag: string;
   classes: string[];
   id?: string;
+  /** The element's attribute names (data-panel …), when known: attribute selectors are matched against them. */
+  attrs?: string[];
 }
 
 interface Compound {
   tag?: string;
   classes: string[];
   ids: string[];
+  /** Attribute names the compound requires ([data-panel], [aria-expanded="true"] …). */
+  attrs: string[];
 }
 
 type SelNode = selectorParser.Node;
@@ -54,17 +58,25 @@ function compounds(sel: Sel): { parts: SelNode[][]; combinators: string[] } {
 }
 
 function describe(nodes: SelNode[]): Compound {
-  const c: Compound = { classes: [], ids: [] };
+  const c: Compound = { classes: [], ids: [], attrs: [] };
   for (const n of nodes) {
     if (n.type === "tag" && n.value !== "*") c.tag = n.value.toLowerCase();
     else if (n.type === "class") c.classes.push(n.value);
     else if (n.type === "id") c.ids.push(n.value);
+    else if (n.type === "attribute") c.attrs.push((n as selectorParser.Attribute).attribute.toLowerCase());
   }
   return c;
 }
 
-const matches = (c: Compound, e: Pick<Entry, "tag" | "classes" | "id">) =>
-  (!c.tag || c.tag === e.tag) && c.classes.every((x) => e.classes.includes(x)) && c.ids.every((x) => x === e.id);
+/**
+ * Does a compound select this element? Attribute selectors count when the element's attribute names are known
+ * ([data-panel].on is not every .on element); without them the rule is assumed to match (the cautious side).
+ */
+const matches = (c: Compound, e: Pick<Entry, "tag" | "classes" | "id" | "attrs">) =>
+  (!c.tag || c.tag === e.tag) &&
+  c.classes.every((x) => e.classes.includes(x)) &&
+  c.ids.every((x) => x === e.id) &&
+  (!e.attrs || c.attrs.every((a) => a === "class" || a === "id" || e.attrs!.includes(a)));
 
 // ---------------------------------------------------------------------------------------------------------------
 // 1. Dynamic properties
@@ -127,7 +139,7 @@ export function dynamicRules(css: string[], toggled: Set<string>): DynamicRule[]
 }
 
 /** Properties some dynamic rule changes on this element. */
-export function dynamicProps(rules: DynamicRule[], el: Pick<Entry, "tag" | "classes" | "id">): Set<string> {
+export function dynamicProps(rules: DynamicRule[], el: Pick<Entry, "tag" | "classes" | "id" | "attrs">): Set<string> {
   const out = new Set<string>();
   for (const r of rules) {
     if (!r.subject.tag && !r.subject.classes.length && !r.subject.ids.length) continue;
@@ -408,7 +420,14 @@ export function editorMainCss(css: string): string {
     if (isKeyframes(rule)) return;
     // Kadence's editor markup: a Section's inner box is .kadence-inner-column-inner (.kt-inside-inner-col on the
     // site), and the Section itself has .kadence-column instead of .wp-block-kadence-column.
-    if (rule.selector.includes("kt-inside-inner-col")) rule.selector = rule.selector.replace(/\.kt-inside-inner-col\b/g, ":is(.kt-inside-inner-col, .kadence-inner-column-inner)");
+    if (rule.selector.includes("kt-inside-inner-col")) {
+      rule.selector = rule.selector.replace(/\.kt-inside-inner-col\b/g, ":is(.kt-inside-inner-col, .kadence-inner-column-inner)");
+      // Kadence's editor makes that box a flex column with a stronger selector; the site's own display (grid, block,
+      // flex) is what the site shows, so it wins here.
+      rule.walkDecls("display", (d) => {
+        d.important = true;
+      });
+    }
     // A Row Layout's inner wrapper: .innerblocks-wrap in the editor, .kt-row-column-wrap on the site.
     if (rule.selector.includes("kt-row-column-wrap")) rule.selector = rule.selector.replace(/\.kt-row-column-wrap\b/g, ":is(.kt-row-column-wrap, .innerblocks-wrap)");
     if (rule.selector.includes(":not(.wp-block-kadence-column)")) rule.selector = rule.selector.split(":not(.wp-block-kadence-column)").join(":not(.wp-block-kadence-column, .kadence-column)");
