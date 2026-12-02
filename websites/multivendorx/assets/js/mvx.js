@@ -223,10 +223,24 @@ jQuery(function ($) {
     }, 2400);
   });
 
-  /* pricing: show full comparison */
+  /* pricing: show full comparison (animates to the real height, then lets it size itself) */
   $('[data-expand]').on('click', function () {
-    var $t = $($(this).data('expand')); $t.toggleClass('expanded');
-    $(this).find('span').text($t.hasClass('expanded') ? 'Show less' : 'Show the full comparison');
+    var $b = $(this), t = $($b.data('expand'))[0];
+    if (!t) return;
+    var open = !t.classList.contains('expanded');
+    var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    t.style.height = (open ? 0 : t.scrollHeight) + 'px';
+    t.offsetHeight; // start from that height
+    t.classList.toggle('expanded', open);
+    t.style.height = (open ? t.scrollHeight : 0) + 'px';
+    var done = function () { if (open) t.style.height = 'auto'; };
+    $(t).off('transitionend.cmp');
+    if (still) done();
+    else $(t).on('transitionend.cmp', function (e) {
+      if (e.target !== t || e.originalEvent.propertyName !== 'height') return; // the table's own fade also ends here
+      $(t).off('transitionend.cmp'); done();
+    });
+    $b.attr('aria-expanded', open).find('span').text(open ? 'Show less' : 'Show the full comparison');
   });
 
   /* fake form submit (static site) */

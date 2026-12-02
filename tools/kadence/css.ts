@@ -160,9 +160,10 @@ const isKeyframes = (rule: Rule) => {
 // ---------------------------------------------------------------------------------------------------------------
 
 /** Properties that belong to the inner .kt-inside-inner-col of a Section. Everything else stays on the block. */
-const INNER = /^(flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|overflow.*|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
-/* On both: display (hide/show a block, and its inner box lays out the children), transitions. */
-const BOTH = /^(display|transition.*|will-change)$/;
+const INNER = /^(flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
+/* On both: display (hide/show a block, and its inner box lays out the children), overflow (a height set on the
+   block still clips), transitions. */
+const BOTH = /^(display|overflow.*|transition.*|will-change)$/;
 
 const INNER_COL = ":where(.kt-inside-inner-col)";
 const ROW_WRAP = ":where(.kt-row-column-wrap)";
