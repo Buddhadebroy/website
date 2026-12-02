@@ -10,6 +10,7 @@ const PAGES: Page[] = [
   { file: "b2c-marketplace.html", src: "b2b", title: "B2B Marketplace Playbook | MultiVendorX", desc: "Build a B2B marketplace businesses trust with big orders: a 90-day plan from niche to repeat business buyers.", nav: "market" },
   { file: "why-multivendorx.html", src: "why", title: "Why MultiVendorX | Discover Why Thousands Choose MultiVendorX", desc: "More than software: a complete solution with genuine community support.", nav: "features" },
   { file: "community.html", src: "community", title: "Community | MultiVendorX", desc: "Build smarter. Grow faster. Together.", nav: "res" },
+  { file: "custom-development.html", src: "custom-development", title: "Custom Development | Hire MultiVendorX Experts", desc: "Need a custom WooCommerce marketplace plugin? Our experts can build or modify MultiVendorX features to match your business.", nav: "" },
   { file: "support.html", src: "support", title: "Support | MultiVendorX", desc: "Free community help for the plugin, or a direct line to our Pro support team.", nav: "res" },
   { file: "migration.html", src: "migration", title: "Migrate to MultiVendorX from Dokan, WCFM or WC Vendors", desc: "Move from Dokan, WCFM or WC Vendors and keep your vendors, products and orders. Free migration help.", nav: "res" },
   { file: "pricing.html", src: "pricing", title: "Pricing | MultiVendorX", desc: "Every Pro feature in every plan, from $149/year. Plans differ only by number of sites.", nav: "pricing" },
