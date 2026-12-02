@@ -1422,3 +1422,29 @@ main:has(> .sec.soft:last-child) + .cta-band{background:linear-gradient(180deg,v
 .pz{background:#f5f3fb;border:0;box-shadow:none}
 .pz-plan{border:0;box-shadow:0 14px 30px -26px rgba(50,6,110,.35)}
 .pz-incl{background:#fff}
+/* v11: same width for the five-ways card as the sections below, balanced headings */
+.m2-card{max-width:none}
+.head h2{text-wrap:balance}
+/* v12: animated inbox flow (12s loop): requests arrive, a quote goes out, the email follows */
+.hf-mail{right:-24px;top:-26px}
+.hf-mail .ico{background:var(--ok-bg);color:var(--ok)}
+.inbox-flow .dash-main .ui-row{animation:ifRow 12s ease both infinite}
+.inbox-flow .dash-main .ui-row:nth-child(3){animation-name:ifR1}
+.inbox-flow .dash-main .ui-row:nth-child(4){animation-name:ifR2}
+.inbox-flow .dash-main .ui-row:nth-child(5){animation-name:ifR3}
+.inbox-flow .dash-main .ui-row:nth-child(6){animation-name:ifR4}
+@keyframes ifR1{0%,2%{opacity:0;transform:translateY(-12px)}7%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes ifR2{0%,9%{opacity:0;transform:translateY(-12px)}14%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes ifR3{0%,16%{opacity:0;transform:translateY(-12px)}21%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes ifR4{0%,23%{opacity:0;transform:translateY(-12px)}28%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+.inbox-flow .hf-3{animation:ifPdf 12s ease both infinite}
+.inbox-flow .hf-mail{animation:ifMail 12s ease both infinite}
+@keyframes ifPdf{0%,38%{opacity:0;transform:translateY(14px) scale(.96)}43%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+@keyframes ifMail{0%,62%{opacity:0;transform:translateY(-14px) scale(.96)}67%,92%{opacity:1;transform:none}98%,100%{opacity:0}}
+.inbox-flow .tk{transition:none;animation:ifT1 12s ease infinite}
+.inbox-flow .tk:nth-child(2){animation-name:ifT2}
+.inbox-flow .tk:nth-child(3){animation-name:ifT3}
+@keyframes ifT1{0%,36%{opacity:1}40%,100%{opacity:.4}}
+@keyframes ifT2{0%,36%{opacity:.4}40%,60%{opacity:1}64%,100%{opacity:.4}}
+@keyframes ifT3{0%,60%{opacity:.4}64%,94%{opacity:1}98%,100%{opacity:.4}}
+@media (prefers-reduced-motion:reduce){.inbox-flow .dash-main .ui-row,.inbox-flow .hf-3,.inbox-flow .hf-mail,.inbox-flow .tk{animation:none;opacity:1;transform:none}}
