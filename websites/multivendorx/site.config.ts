@@ -21,7 +21,7 @@ const PAGES: Page[] = [
   { file: "multivendorx-vs-dokan.html", src: "dokan", title: "MultiVendorX vs Dokan | Honest Comparison", desc: "MultiVendorX vs Dokan: features, support, pricing, reliability and credibility compared.", nav: "res" },
 ];
 
-const PARTS: Record<string, string> = { PLANS: "plans", TESTI: "testi", TESTI2: "testi2", TRUST: "trust", REVIEWS: "reviews" };
+const PARTS: Record<string, string> = { PLANS: "plans", TESTI: "testi", TESTI2: "testi2", TRUST: "trust", REVIEWS: "reviews", TESTIMONIALS: "testimonials" };
 const FONTS = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n';
 
 export default defineSite({
@@ -43,7 +43,7 @@ export default defineSite({
           '<link rel="stylesheet" href="assets/css/home-ref.css?v=r98"><link rel="stylesheet" href="assets/css/home-nx.css?v=r98">\n'
         : FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n' +
-          '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98">\n';
+          '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98"><link rel="stylesheet" href="assets/css/testimonials.css?v=r98">\n';
     const pb = src === "wcfm" ? " pg-dokan" : src === "b2b" ? " pg-playbook" : ["booking", "rental", "subscription", "auction"].includes(src) ? " pg-niche" : "";
     if (pb === " pg-playbook") extra += '<link rel="stylesheet" href="assets/css/mkt.css?v=r98">\n';
 
