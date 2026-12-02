@@ -223,16 +223,27 @@ jQuery(function ($) {
     }, 2400);
   });
 
-  /* pricing: show full comparison (animates to the real height, then lets it size itself) */
+  /* pricing: show full comparison. The table is long, so: the speed follows its height (no shooting open), the page
+     does not jump (no scroll anchoring while it moves), and "Show less" scrolls back to the comparison smoothly while
+     the table closes, instead of leaving you far below. Reduced motion: no animation. */
   $('[data-expand]').on('click', function () {
     var $b = $(this), t = $($b.data('expand'))[0];
     if (!t) return;
     var open = !t.classList.contains('expanded');
     var still = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    t.style.height = (open ? 0 : t.scrollHeight) + 'px';
+    var full = t.scrollHeight;
+    var ms = still ? 0 : Math.round(Math.min(1100, Math.max(500, full * 0.22)));
+    t.style.transitionDuration = ms + 'ms';
+    t.style.height = (open ? 0 : full) + 'px';
     t.offsetHeight; // start from that height
     t.classList.toggle('expanded', open);
-    t.style.height = (open ? t.scrollHeight : 0) + 'px';
+    t.style.height = (open ? full : 0) + 'px';
+    if (!open) {
+      // Closing from below: go back to where the comparison starts, together with the table closing.
+      var head = document.querySelector('.hdr');
+      var top = t.getBoundingClientRect().top + window.pageYOffset - (head ? head.offsetHeight : 0) - 140;
+      if (window.pageYOffset > top) window.scrollTo({ top: Math.max(0, top), behavior: still ? 'auto' : 'smooth' });
+    }
     var done = function () { if (open) t.style.height = 'auto'; };
     $(t).off('transitionend.cmp');
     if (still) done();

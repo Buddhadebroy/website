@@ -1217,3 +1217,11 @@ body.scroll-lock{overflow:hidden}
 @media (max-width:1100px){.hub{width:200px;max-width:none}}
 @media (max-width:720px){.tabs{flex-wrap:wrap;width:auto;max-width:100%;justify-content:center}}
 @media (max-width:720px){.house .body{width:62px;padding:10px 4px}.house .body b{font-size:22px}.house .body small{font-size:8px}.house .roof{border-left-width:34px;border-right-width:34px;border-bottom-width:28px}.mg-flow{max-width:340px}}
+
+/* Pricing comparison: no scroll anchoring while it opens or closes (the page stays put), a softer ease, and the rows
+   fade in a little after the height starts moving. */
+.pr-full{overflow-anchor:none;will-change:height;transition-timing-function:cubic-bezier(.33,1,.68,1)}
+.pr-full>*{transition:opacity .45s ease,transform .6s cubic-bezier(.33,1,.68,1)}
+.pr-full.expanded>*{transition-delay:.12s}
+.pr-more [data-expand] svg.i{transition:transform .35s cubic-bezier(.33,1,.68,1)}
+@media(prefers-reduced-motion:reduce){.pr-full,.pr-full>*{transition:none}}
