@@ -179,7 +179,8 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
   }
   if (!has(dyn, "flex-wrap")) {
     const wrap = per(c, (v) => v.flexWrap);
-    if (wrap.some((x) => x === "wrap" || x === "wrap-reverse")) a.wrapContent = wrap;
+    // Kadence makes a horizontal Section wrap by default; the site's rows usually don't (nowrap), so that is written too.
+    if (wrap.some((x) => x === "wrap" || x === "wrap-reverse") || (horizontal && wrap.some((x) => x === "nowrap"))) a.wrapContent = wrap;
   }
   // Gaps. Kadence has its own default gap, so the row gap is always written ("none" when 0).
   if (horizontal && !has(dyn, "gap", "column-gap")) {
