@@ -545,19 +545,22 @@ $(function(){
   window.addEventListener('scroll',upd,{passive:true}); window.addEventListener('resize',upd); upd();
 });
 
-/* features page: readable list; area nav scrollspy, plan and search filters */
+/* features page: card list; who-uses-it, plan and search filters; area nav scrollspy */
 $(function(){
   var $r=$('[data-fl]'); if(!$r.length)return;
-  var st={p:'all',q:''},$a=$r.find('.fl-nav a'),secs=$a.map(function(){return document.querySelector($(this).attr('href'));}).get();
+  var st={p:'all',r:'all',q:''},$a=$r.find('.fl-nav a'),secs=$a.map(function(){return document.querySelector($(this).attr('href'));}).get();
   function run(){
     var n=0;
-    $r.find('.fl-s').each(function(){var c=0;$(this).find('li').each(function(){var $l=$(this),ok=(st.p==='all'||$l.data('p')===st.p)&&(!st.q||$l.text().toLowerCase().indexOf(st.q)>-1);$l.toggle(ok);if(ok)c++;});$(this).toggle(c>0);n+=c;});
-    $r.find('.fl-empty').prop('hidden',n>0);spy();
+    $r.find('.fl-s').each(function(i){var c=0;$(this).find('.fl-f').each(function(){var $l=$(this),ok=(st.p==='all'||$l.data('p')===st.p)&&(st.r==='all'||(' '+$l.attr('data-r')+' ').indexOf(' '+st.r+' ')>-1)&&(!st.q||$l.text().toLowerCase().indexOf(st.q)>-1);$l.toggle(ok);if(ok)c++;});
+      $(this).toggle(c>0).find("[data-fl-n]").text(c).end().find("[data-fl-w]").text(c===1?"feature":"features");$a.eq(i).toggleClass('off',c===0).find('[data-fl-n]').text(c);n+=c;});
+    $r.find('[data-fl-total]').text(n);$r.find('.fl-empty').prop('hidden',n>0);spy();
   }
   function spy(){var k=-1;secs.forEach(function(s,i){if(s&&s.offsetParent&&s.getBoundingClientRect().top<=160)k=i;});$a.removeClass('on');if(k>-1)$a.eq(k).addClass('on');
     var on=$a.filter('.on')[0];if(on&&window.innerWidth<=900){var nav=on.parentNode;nav.scrollLeft=on.offsetLeft-nav.clientWidth/2+on.clientWidth/2;}}
+  function seg(attr,key){$r.on('click','['+attr+']',function(){$r.find('['+attr+']').removeClass('on');$(this).addClass('on');st[key]=$(this).attr(attr);run();});}
+  seg('data-fl-p','p');seg('data-fl-r','r');
   $r.on('input','[data-fl-q]',function(){st.q=$.trim(this.value).toLowerCase();run();});
-  $r.on('click','[data-fl-p]',function(){$r.find('[data-fl-p]').removeClass('on');$(this).addClass('on');st.p=$(this).data('fl-p');run();});
+  $r.on('click','[data-fl-reset]',function(){st={p:'all',r:'all',q:''};$r.find('[data-fl-q]').val('');$r.find('[data-fl-p],[data-fl-r]').removeClass('on');$r.find('[data-fl-p="all"],[data-fl-r="all"]').addClass('on');run();});
   $(window).on('scroll',spy);spy();
 });
 
