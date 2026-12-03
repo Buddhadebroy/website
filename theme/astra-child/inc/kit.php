@@ -26,7 +26,7 @@ function astra_child_kit_ver( $file ) {
 	return file_exists( $path ) ? (string) filemtime( $path ) : astra_child_version();
 }
 
-/** An icon from the page's sprite (brands/<slug>/assets/img/icons.svg, printed after <body>). */
+/** An icon from the page's sprite (brands/<slug>/assets/icons.svg, printed after <body>). */
 function astra_child_sprite_icon( $name ) {
 	return '<svg class="i" aria-hidden="true"><use href="#' . esc_attr( $name ) . '"/></svg>';
 }

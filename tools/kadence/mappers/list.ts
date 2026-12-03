@@ -73,12 +73,14 @@ function iconLook(lead: Lead, ctx: ConvertContext) {
     const boxSize = px(b?.boxWidth);
     const pad = b === s ? num(s?.paddingLeft) : boxSize && size ? Math.max(0, Math.round((boxSize - size) / 2)) : num(b?.paddingLeft);
     look.padding = pad;
-    const r = px(b?.borderTopLeftRadius);
-    if (r) look.borderRadius = boxSize && r >= boxSize / 2 ? 50 : r;
-    if (num(b?.borderTopWidth) && b?.borderTopStyle !== "none") {
-      look.borderWidth = num(b?.borderTopWidth);
-      look.border = color(b?.borderTopColor);
-    }
+    // Kadence's radius here is a % of the box: 50 = a circle.
+    const rv = b?.borderTopLeftRadius ?? "";
+    const r = /%$/.test(rv) ? parseFloat(rv) : px(rv) && boxSize ? (px(rv)! / boxSize) * 100 : 0;
+    if (r) look.borderRadius = Math.min(50, Math.round(r));
+    // Kadence's stacked style has a border by default: none unless the site draws one.
+    const bw = b?.borderTopStyle !== "none" ? num(b?.borderTopWidth) : 0;
+    look.borderWidth = bw;
+    if (bw) look.border = color(b?.borderTopColor);
     // In a box the icon's own size is the drawing without the padding.
     if (size && b === s) look.size = Math.max(1, size - 2 * pad);
     else if (size) look.size = size;
@@ -103,8 +105,7 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
   // Columns: a grid list's tracks (Kadence's Columns setting, per device).
   if (grid && info.computed) {
     const cols = (dev: "desktop" | "tablet" | "mobile") => {
-      const t = info.computed![dev].gridTemplateColumns;
-      return t && t !== "none" ? t.trim().split(/\s+/).filter((x) => /px$/.test(x)).length : 0;
+      return Number(info.computed![dev].gridCols ?? 0);
     };
     const [dc, tc, mc] = [cols("desktop"), cols("tablet"), cols("mobile")];
     if (dc > 1) attrs.columns = dc;
@@ -131,13 +132,20 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
     Object.assign(attrs, rest);
     if (size) attrs.iconSize = [size, "", ""];
     // Gap between icon and text: the icon's (or box's) right margin plus the item's flex gap.
-    const li = first?.desktop;
     const lead = leads[0]!;
     const iconBox = kid(lead.box ?? lead.svg)?.desktop;
-    attrs.listLabelGap = num(iconBox?.marginRight) + (/flex|grid/.test(li?.display ?? "") ? num(li?.columnGap) : 0);
-    const align = li?.alignItems;
+    const li0 = first?.desktop;
+    attrs.listLabelGap = num(iconBox?.marginRight) + (/flex|grid/.test(li0?.display ?? "") ? num(li0?.columnGap) : 0);
+    const align = li0?.alignItems;
     attrs.iconAlign = align === "flex-start" || align === "start" ? "top" : align === "flex-end" || align === "end" ? "bottom" : "middle";
     // The text's look: Icon List → List Items typography.
+    // The text's look of most items (the first may be a highlighted one).
+    const styleKey = (e: Element) => {
+      const v = kid(e)?.desktop;
+      return v ? [v.fontSize, v.lineHeight, v.fontWeight, v.color].join("|") : "";
+    };
+    const common = count((i) => styleKey(items[i]));
+    const li = kid(items.find((e) => styleKey(e) === common) ?? items[0])?.desktop;
     if (li) {
       const st: Record<string, unknown> = {
         size: [px(li.fontSize) ?? "", "", ""], sizeType: "px", lineHeight: [px(li.lineHeight) ?? "", "", ""], lineType: "px",
@@ -156,6 +164,8 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
       const look = looks[i];
       if (!same(look, mainLook)) {
         for (const [k, v] of Object.entries(look)) if (!same(v, mainLook[k])) own[k] = v;
+        // Kadence applies an item's own colours and box only with the item's own style.
+        if (look.style) Object.assign(own, { style: look.style, padding: look.padding, borderRadius: look.borderRadius, borderWidth: look.borderWidth });
       }
       if (item.attribs.class) own.className = item.attribs.class;
       return listItem(ctx.nextId(), richText(item, ctx.svgs).trim(), own);

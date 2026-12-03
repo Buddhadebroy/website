@@ -31,12 +31,13 @@ export const PROPS = [
   "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
   "borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius",
   "fontSize", "lineHeight", "fontWeight", "fontStyle", "letterSpacing", "textTransform", "textAlign", "maxWidth",
-  "boxShadow", "textShadow", "gridTemplateColumns",
+  "boxShadow", "textShadow",
 ] as const;
 export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping";
+/** "gridCols": the number of columns of a grid (the same at every width of a breakpoint, unlike their sizes). */
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -55,7 +56,7 @@ export const DEFAULTS: Partial<Record<Prop, string>> = {
   borderTopStyle: "none", borderRightStyle: "none", borderBottomStyle: "none", borderLeftStyle: "none",
   borderTopLeftRadius: "0px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px", borderBottomLeftRadius: "0px",
   fontStyle: "normal", letterSpacing: "normal", textTransform: "none", textAlign: "start", maxWidth: "none",
-  boxShadow: "none", textShadow: "none", gridTemplateColumns: "none",
+  boxShadow: "none", textShadow: "none",
 };
 
 /** Stored values → full values (missing ones read as DEFAULTS). */
@@ -106,6 +107,7 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       const x = (cs as unknown as Record<string, string>)[p];
       if (x !== defaults[p]) v[p] = x;
     }
+    if (cs.display.indexOf("grid") !== -1 && cs.gridTemplateColumns !== "none") v.gridCols = String(cs.gridTemplateColumns.trim().split(/\s+/).length);
     const mark = el.querySelector("mark");
     if (mark) {
       const ms = getComputedStyle(mark);

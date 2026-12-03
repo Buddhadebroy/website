@@ -74,10 +74,65 @@
 			} );
 		}
 	};
+	/*
+	 * WordPress gives every block wrapper position:relative with a stronger selector than the site's, so a block the
+	 * site positions (a "Most popular" ribbon: position:absolute; top; right) falls into the flow. The site CSS's own
+	 * position rules are applied to those wrappers again.
+	 */
+	var positioned = null;
+	var sitePositions = function () {
+		if ( positioned ) {
+			return positioned;
+		}
+		positioned = [];
+		var walk = function ( rules ) {
+			for ( var i = 0; i < rules.length; i++ ) {
+				var r = rules[ i ];
+				if ( r.cssRules && ! r.selectorText ) {
+					// @media / @supports: only when it applies now.
+					if ( ! r.media || window.matchMedia( r.media.mediaText ).matches ) {
+						walk( r.cssRules );
+					}
+				} else if ( r.style && r.selectorText && /^(absolute|fixed|sticky)$/.test( r.style.position ) ) {
+					positioned.push( { sel: r.selectorText, pos: r.style.position } );
+				}
+			}
+		};
+		for ( var k = 0; k < document.styleSheets.length; k++ ) {
+			var sheet = document.styleSheets[ k ];
+			if ( ! sheet.href || sheet.href.indexOf( '/brands/' ) === -1 ) {
+				continue;
+			}
+			try {
+				walk( sheet.cssRules );
+			} catch ( e ) {}
+		}
+		return positioned;
+	};
+	var placePositioned = function () {
+		var list = sitePositions();
+		if ( ! list.length ) {
+			return;
+		}
+		var blocks = document.querySelectorAll( '.block-editor-block-list__block' );
+		for ( var i = 0; i < blocks.length; i++ ) {
+			var el = blocks[ i ];
+			for ( var j = 0; j < list.length; j++ ) {
+				var hit = false;
+				try {
+					hit = el.matches( list[ j ].sel );
+				} catch ( e ) {}
+				if ( hit && el.style.position !== list[ j ].pos ) {
+					el.style.position = list[ j ].pos;
+				}
+			}
+		}
+	};
 	var placeInline = function () {
 		placeRoot();
 		markButtons();
 		placeItems();
+		placePositioned();
 		var boxes = document.querySelectorAll( '.kadence-inner-column-inner' );
 		for ( var i = 0; i < boxes.length; i++ ) {
 			var box = boxes[ i ];

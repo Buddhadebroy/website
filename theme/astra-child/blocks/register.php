@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/icon/icon.php';
 
 /**
- * Every icon of every brand's sprite (brands/<slug>/assets/img/icons.svg), as full SVG code for the Icon block's
+ * Every icon of every brand's sprite (brands/<slug>/assets/icons.svg), as full SVG code for the Icon block's
  * picker: [ { brand: label, icons: { name: svg } } ]. An icon that another brand already lists with the same
  * drawing is left out, so the picker shows each icon once.
  */
@@ -24,7 +24,7 @@ function astra_child_icon_library() {
 	$out  = array();
 	$seen = array();
 	foreach ( astra_child_brands() as $slug => $brand ) {
-		$file = get_stylesheet_directory() . '/brands/' . $slug . '/assets/img/icons.svg';
+		$file = get_stylesheet_directory() . '/brands/' . $slug . '/assets/icons.svg';
 		if ( ! is_readable( $file ) || ! preg_match_all( '#<symbol\b([^>]*)>(.*?)</symbol>#s', (string) file_get_contents( $file ), $all, PREG_SET_ORDER ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
 			continue;
 		}
