@@ -53,7 +53,7 @@ foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kad
 }
 $menu = wp_get_nav_menu_object( $b->label . " Menu" );
 if ( $menu ) wp_delete_nav_menu( $menu->term_id );
-delete_option( $p . "_astra_done" );
+delete_option( $p . "_astra_done" ); delete_option( $p . "_fonts_done" ); remove_theme_mod( "custom_logo" );
 update_option( $p . "_header_done", 1, false );
 echo "created: " . implode( ", ", array_merge( $b->setup_header( true ), $b->setup_shared() ) ) . "\n";'
 echo "pages: $(wp post list --post_type=page --format=count)"

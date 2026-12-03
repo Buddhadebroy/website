@@ -149,9 +149,19 @@ export function writeGuide(site: string): string {
   lines.push(`| Theme zip (shared by every brand) | \`theme/${zipName}\` |`);
   if (megas.length) lines.push(`| Mega menu code | \`mega-menus/<name>.html\` |`);
   lines.push(`| Page code, one file per page | \`<page>.html\` |`);
+  const imageDir = join(DIST, site, "images");
+  const images = existsSync(imageDir) ? readdirSync(imageDir) : [];
+  if (images.length) lines.push(`| Images for the Media Library (${images.length}) | \`images/\` |`);
   lines.push("");
   lines.push("Do the steps in this order.");
   lines.push("");
+  if (images.length) {
+    h2("Upload the images");
+    lines.push(`The theme holds no images. Media → **Add New** → drag in every file of \`images/\` (${images.length} files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.`);
+    lines.push("");
+    lines.push("SVG files upload only for administrators (the theme allows them for you).");
+    lines.push("");
+  }
 
   h2("Upload the theme");
   lines.push("1. Plugins → Add New: install and activate **Kadence Blocks**.");
@@ -160,6 +170,8 @@ export function writeGuide(site: string): string {
   lines.push(`4. Appearance → Customize → **Website Brand** → **${manifest.site}** → Publish. Only ${manifest.site}'s CSS/JS, header and footer load; the ${manifest.site} Graphic and Icon blocks are available for every brand.`);
   lines.push("");
   lines.push("After the brand is selected, the next wp-admin page you open fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
+  lines.push("");
+  lines.push("**Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.");
   const sharedList = Object.values(sharedData);
   if (sharedList.length) {
     lines.push("");

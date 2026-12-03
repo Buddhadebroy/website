@@ -3,7 +3,9 @@
  * There is one theme for every brand; each brand's runtime is the shared inc/class-brand.php.
  *
  * Generated here (replaced on every run, only for this brand):
- *   brands/<site>/assets/                   the site's css, js, fonts, img + kit/{inline*.css,header-site.css,icons,svg}
+ *   brands/<site>/assets/                   the site's css and js, icons.svg (icon sprite) + kit/{inline*.css,header-site.css}
+ *                                           No fonts (Astra's Customizer typography serves them, data/fonts.json) and no
+ *                                           images (Media Library: theme/kadence-code/<site>/images/, inc/media.php).
  *   brands/<site>/data/                     page and header settings (JSON)
  *   brands/<site>/brand.json                created once (label, prefix) when the brand is new
  *   patterns/<site>/                        footer, mega menu and shared-section block code (.html)
@@ -16,6 +18,7 @@
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import { zipSync } from "fflate";
+import postcss from "postcss";
 import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
@@ -25,6 +28,7 @@ import { log } from "../lib/log.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
 import { iconSprite } from "../kadence/svg-store.ts";
+import { isMediaImage, mediaName } from "../kadence/rewrite.ts";
 import { Tokenizer } from "../kadence/tokens.ts";
 import { baseClass, primaryButton, primaryClass } from "../kadence/buttons.ts";
 import { editorMainCss, editorRevealCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
@@ -43,6 +47,13 @@ interface PageAssets {
   nav?: string;
 }
 
+/**
+ * <head> links the theme no longer serves: the site's fonts (Astra loads them), its favicon and other images
+ * (WordPress's Site Icon and the Media Library), and the Google Fonts preconnects (Astra adds its own).
+ */
+const notInTheme = (href: string) =>
+  /fonts\.(googleapis|gstatic)\.com/.test(href) || (!isExternal(href) && /(^|\/)assets\/(fonts|img)\//.test(localPath(href)) && !/icons\.svg$/.test(href));
+
 /** What a built HTML page loads: stylesheets, scripts, <head> extras and body classes. */
 function readPage(html: string): PageAssets {
   const doc = parseDocument(html, { decodeEntities: false });
@@ -59,7 +70,7 @@ function readPage(html: string): PageAssets {
   const extras = head
     ? head.children.filter(
         (e): e is Element =>
-          (e.type === "tag" && e.name === "link" && /\b(preconnect|preload|dns-prefetch|icon)\b/.test(e.attribs.rel ?? "")) ||
+          (e.type === "tag" && e.name === "link" && /\b(preconnect|preload|dns-prefetch|icon)\b/.test(e.attribs.rel ?? "") && !notInTheme(e.attribs.href ?? "")) ||
           (e.type === "tag" && e.name === "meta" && e.attribs.name === "theme-color") ||
           (e.type === "script" && !e.attribs.src),
       )
@@ -99,7 +110,7 @@ function writeSvgs(stage: string, kadence: KadenceResult) {
  * mega menus, footer, shared sections) each colour becomes an Astra global colour, a mix of them, or a brand colour,
  * and each font stack a font setting. data/tokens.json holds the brand colours and fonts the Customizer edits.
  */
-function tokenize(site: string, stage: string, pdir: string, palette: string[], configuredPrimary?: string) {
+function tokenize(site: string, stage: string, pdir: string, palette: string[], fontFiles: Map<string, string>, configuredPrimary?: string) {
   const tok = new Tokenizer(palette);
   const css = walk(join(stage, "assets")).filter((f) => f.endsWith(".css"));
   const html = [pdir, join(DIST, site)].filter(existsSync).flatMap((d) => walk(d)).filter((f) => f.endsWith(".html") && !f.includes("/.build/"));
@@ -121,7 +132,60 @@ function tokenize(site: string, stage: string, pdir: string, palette: string[], 
   for (const [f, text] of sources) writeFileSync(f, text);
   const tokens = tok.tokens();
   writeFileSync(join(stage, "data", "tokens.json"), JSON.stringify(tokens, null, 1) + "\n");
+  // The body and heading fonts as Google Fonts names, for Astra's typography settings (inc/class-brand.php).
+  const google = (stack?: string) => {
+    const fam = (stack ?? "").split(",")[0].trim().replace(/^["']|["']$/g, "");
+    return fam ? (fontFiles.get(fam.toLowerCase()) ?? fam) : "";
+  };
+  writeFileSync(join(stage, "data", "fonts.json"), JSON.stringify({ body: google(tokens.fonts.body), heading: google(tokens.fonts.heading ?? tokens.fonts.body) }, null, 1) + "\n");
   log.ok(`tokens: ${Object.keys(tokens.colors).length} brand colours, fonts ${Object.keys(tokens.fonts).join(", ") || "none"}`);
+}
+
+/**
+ * Removes the @font-face rules from the brand CSS (no font files in the theme: Astra's Customizer typography loads
+ * the font). Returns each declared family (lower case) → its Google Fonts name, read from the font file's name
+ * (plus-jakarta-sans-latin-wght-normal.woff2 → Plus Jakarta Sans), so an alias like "Jakarta" maps to the real font.
+ */
+function stripFontFaces(dir: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const file of walk(dir).filter((f) => f.endsWith(".css"))) {
+    const src = readFileSync(file, "utf8");
+    if (!src.includes("@font-face")) continue;
+    const root = postcss.parse(src);
+    root.walkAtRules("font-face", (r) => {
+      let fam = "";
+      let url = "";
+      r.walkDecls((d) => {
+        if (d.prop === "font-family") fam = d.value.trim().replace(/^["']|["']$/g, "");
+        if (d.prop === "src") url = /url\(\s*["']?([^"')]+)/.exec(d.value)?.[1] ?? "";
+      });
+      const base = (url.split("/").pop() ?? "").replace(/\.\w+$/, "").replace(/-(latin|cyrillic|greek|vietnamese|ext|wght|normal|italic|variable|\d+).*$/i, "");
+      if (fam && base) out.set(fam.toLowerCase(), base.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "));
+      r.remove();
+    });
+    writeFileSync(file, root.toString());
+  }
+  return out;
+}
+
+/**
+ * The site's images, for the Media Library: theme/kadence-code/<site>/images/<brand>-<path>.png (rewrite.ts
+ * mediaName, the names the Kadence code links to). The user uploads this folder in Media → Add New.
+ */
+function copyImages(site: string) {
+  const src = join(SITES, site, "assets", "img");
+  const out = join(DIST, site, "images");
+  rmSync(out, { recursive: true, force: true });
+  if (!existsSync(src)) return;
+  mkdirSync(out, { recursive: true });
+  let n = 0;
+  for (const file of walk(src)) {
+    const rel = "assets/img/" + relative(src, file).split("\\").join("/");
+    if (!isMediaImage(rel)) continue;
+    cpSync(file, join(out, mediaName(site, rel)));
+    n++;
+  }
+  log.ok(`${n} images → theme/kadence-code/${site}/images/ (upload in Media → Add New)`);
 }
 
 /**
@@ -159,14 +223,15 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     writeFileSync(brandJson, JSON.stringify({ label: brand.label ?? config.name, prefix: config.theme.prefix }, null, 1) + "\n");
   }
 
-  // 2. The site's assets, unchanged (minus its own jQuery copy).
+  // 2. The site's CSS and JS (minus its own jQuery copy). Not its fonts and images: see the header comment.
   const assets = join(SITES, site, "assets");
   if (existsSync(assets)) {
-    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) });
+    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) && !/^(fonts|img)(\/|$)/.test(relative(assets, p).split("\\").join("/")) });
   }
+  const fontFiles = stripFontFaces(join(stage, "assets"));
   const files = sitePages(site, config.theme.skipPages);
-  mkdirSync(join(stage, "assets", "img"), { recursive: true });
-  writeFileSync(join(stage, "assets", "img", "icons.svg"), iconSprite(site, files[0]));
+  writeFileSync(join(stage, "assets", "icons.svg"), iconSprite(site, files[0]));
+  copyImages(site);
 
   // 3. Page settings: what each HTML page loads.
   const navOf = new Map(config.pages({ dir: "", read: () => "", exists: () => true, list: () => [], ver: () => "", header: () => "" }).map((p) => [p.file, p.nav]));
@@ -237,7 +302,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
-    tokenize(site, stage, pdir, kadence.palette, config.theme.primaryButton);
+    tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton);
   }
 
   // 4. Into the theme: replace only this brand's generated files (assets/ and data/ are all generated).

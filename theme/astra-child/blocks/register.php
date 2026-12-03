@@ -149,7 +149,7 @@ add_filter(
 				'icon'  => 'art',
 			);
 		}
-		return array_merge( $own, $categories );
+		return array_merge( $categories, $own );
 	}
 );
 

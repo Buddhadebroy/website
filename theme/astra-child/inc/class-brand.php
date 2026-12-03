@@ -295,10 +295,18 @@ final class Astra_Child_Brand {
 				'color'       => array( 'button-color', $button['color'] ?? '' ),
 				'color-hover' => array( 'button-h-color', $button['colorHover'] ?? '' ),
 			);
+			// Kadence's own default button colours (--global-palette-btn-*) follow the same settings.
+			$kadence = array(
+				'bg'          => 'bg',
+				'bg-hover'    => 'bg-hover',
+				'color'       => '',
+				'color-hover' => 'hover',
+			);
 			foreach ( $vars as $name => $v ) {
 				$value = self::css_value( self::astra( $v[0], (string) $v[1] ) );
 				if ( '' !== $value ) {
 					$out[] = '--kit-btn-' . $name . ':' . $value;
+					$out[] = '--global-palette-btn' . ( '' !== $kadence[ $name ] ? '-' . $kadence[ $name ] : '' ) . ':var(--kit-btn-' . $name . ')';
 				}
 			}
 			if ( isset( $button['radius'] ) ) {
@@ -520,7 +528,7 @@ final class Astra_Child_Brand {
 		add_action(
 			'wp_body_open',
 			function () {
-				$file = $this->dir . '/assets/img/icons.svg';
+				$file = $this->dir . '/assets/icons.svg';
 				if ( file_exists( $file ) ) {
 					echo file_get_contents( $file ); // phpcs:ignore WordPress
 				}
@@ -594,7 +602,7 @@ final class Astra_Child_Brand {
 				wp_enqueue_style( 'astra-child-kit-editor', astra_child_kit_url( 'editor.css' ), array(), astra_child_kit_ver( 'editor.css' ) );
 				// The icon sprite in the canvas, for graphics and icons (<use href="#name">), and the classes the site
 				// makes inline-level (data/inline-classes.json): assets/kit/sprite.js keeps them in place.
-				$sprite = $this->dir . '/assets/img/icons.svg';
+				$sprite = $this->dir . '/assets/icons.svg';
 				$kit    = array(
 					'sprite' => file_exists( $sprite ) ? (string) file_get_contents( $sprite ) : '', // phpcs:ignore WordPress.WP.AlternativeFunctions
 					'inline' => array_values( (array) $this->data( 'inline-classes' ) ),
@@ -788,53 +796,58 @@ final class Astra_Child_Brand {
 		return ( $footer && '' !== $this->pattern_file( 'footer' ) && ! $found ) ? array( $footer ) : array();
 	}
 
-	/** The logo image in the Media Library (added once). Returns its ID or 0. */
+	/**
+	 * The logo image in the Media Library: the uploaded file of the site's logo (theme/kadence-code/<slug>/images/,
+	 * e.g. multivendorx-logo-brand-logo.png). Returns its ID, or 0 while it is not uploaded.
+	 */
 	private function logo_id( $src ) {
-		$found = get_posts(
-			array(
-				'post_type'      => 'attachment',
-				'post_status'    => 'inherit',
-				'meta_key'       => '_' . $this->prefix . '_logo', // phpcs:ignore WordPress.DB.SlowDBQuery
-				'meta_value'     => $src, // phpcs:ignore WordPress.DB.SlowDBQuery
-				'posts_per_page' => 1,
-				'fields'         => 'ids',
-			)
-		);
-		if ( $found ) {
-			return (int) $found[0];
+		$src  = (string) $src;
+		$name = false !== strpos( $src, '/wp-content/uploads/' )
+			? basename( (string) wp_parse_url( $src, PHP_URL_PATH ) )
+			: $this->slug . '-' . str_replace( '/', '-', (string) preg_replace( '#^.*?assets/img/#', '', $src ) );
+		$url  = astra_child_media_url( strtolower( $name ) );
+		return '' !== $url ? (int) attachment_url_to_postid( $url ) : 0;
+	}
+
+	/** The site's logo as Astra's logo (Customize → Site Identity), as soon as it is in the Media Library. */
+	private function setup_logo() {
+		$data = $this->data( 'header/astra' );
+		if ( empty( $data['logo']['src'] ) || get_theme_mod( 'custom_logo' ) ) {
+			return false;
 		}
-		$file = $this->dir . '/' . ltrim( $src, '/' );
-		if ( ! $src || ! file_exists( $file ) ) {
-			return 0;
+		$logo = $this->logo_id( (string) $data['logo']['src'] );
+		if ( ! $logo ) {
+			return false;
 		}
-		$upload = wp_upload_bits( basename( $file ), null, (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
-		if ( ! empty( $upload['error'] ) ) {
-			return 0;
+		set_theme_mod( 'custom_logo', $logo );
+		if ( ! empty( $data['logo']['alt'] ) && ! get_post_meta( $logo, '_wp_attachment_image_alt', true ) ) {
+			update_post_meta( $logo, '_wp_attachment_image_alt', sanitize_text_field( $data['logo']['alt'] ) );
 		}
-		$type = wp_check_filetype( $upload['file'] );
-		$id   = wp_insert_attachment(
-			array(
-				'post_mime_type' => $type['type'],
-				'post_title'     => $this->label . ' logo',
-				'post_status'    => 'inherit',
-			),
-			$upload['file']
-		);
-		if ( ! $id || is_wp_error( $id ) ) {
-			return 0;
+		return true;
+	}
+
+	/**
+	 * The site's fonts as Astra's typography (Customize → Global → Typography, once): body and heading font family
+	 * from data/fonts.json, loaded by Astra from Google Fonts and served from this site (Astra's "Load Google Fonts
+	 * Locally"). The brand CSS uses them through --kit-font-body / --kit-font-heading (tokens_css()).
+	 */
+	private function setup_fonts() {
+		$fonts = $this->data( 'fonts' );
+		if ( empty( $fonts['body'] ) || get_option( $this->prefix . '_fonts_done' ) ) {
+			return false;
 		}
-		// Only the size, no thumbnails: the logo is shown at its full size.
-		$size = function_exists( 'wp_getimagesize' ) ? wp_getimagesize( $upload['file'] ) : getimagesize( $upload['file'] );
-		wp_update_attachment_metadata(
-			$id,
-			array(
-				'width'  => $size ? (int) $size[0] : 0,
-				'height' => $size ? (int) $size[1] : 0,
-				'file'   => _wp_relative_upload_path( $upload['file'] ),
-			)
-		);
-		update_post_meta( $id, '_' . $this->prefix . '_logo', $src );
-		return (int) $id;
+		$astra = (array) get_option( 'astra-settings', array() );
+		$stack = static function ( $family ) {
+			return "'" . sanitize_text_field( (string) $family ) . "', sans-serif";
+		};
+		$astra['body-font-family']     = $stack( $fonts['body'] );
+		$astra['headings-font-family'] = $stack( ! empty( $fonts['heading'] ) ? $fonts['heading'] : $fonts['body'] );
+		update_option( 'astra-settings', $astra );
+		if ( class_exists( 'Astra_API_Init' ) && method_exists( 'Astra_API_Init', 'update_admin_settings_option' ) ) {
+			Astra_API_Init::update_admin_settings_option( 'self_hosted_gfonts', true );
+		}
+		update_option( $this->prefix . '_fonts_done', 1, false );
+		return true;
 	}
 
 	/** The site's primary button as Astra's button settings (Customize → Global → Buttons, once), see tokens_css(). */
@@ -877,7 +890,7 @@ final class Astra_Child_Brand {
 		return true;
 	}
 
-	/** Astra's Customizer settings, colours and the logo from the site (once). */
+	/** Astra's Customizer settings and colours from the site (once). The logo: setup_logo(). */
 	private function setup_astra() {
 		$data = $this->data( 'header/astra' );
 		if ( empty( $data['settings'] ) || get_option( $this->prefix . '_astra_done' ) ) {
@@ -896,15 +909,6 @@ final class Astra_Child_Brand {
 			$astra                         = (array) get_option( 'astra-settings', array() );
 			$astra['global-color-palette'] = array( 'palette' => $palettes['palettes']['palette_1'] );
 			update_option( 'astra-settings', $astra );
-		}
-		if ( ! empty( $data['logo']['src'] ) ) {
-			$logo = $this->logo_id( (string) $data['logo']['src'] );
-			if ( $logo ) {
-				set_theme_mod( 'custom_logo', $logo );
-				if ( ! empty( $data['logo']['alt'] ) ) {
-					update_post_meta( $logo, '_wp_attachment_image_alt', sanitize_text_field( $data['logo']['alt'] ) );
-				}
-			}
 		}
 		update_option( $this->prefix . '_astra_done', 1, false );
 		return true;
@@ -984,6 +988,12 @@ final class Astra_Child_Brand {
 		if ( $this->setup_buttons() ) {
 			$created[] = __( 'Astra button settings', 'astra-child' );
 		}
+		if ( $this->setup_fonts() ) {
+			$created[] = __( 'Astra fonts', 'astra-child' );
+		}
+		if ( $this->setup_logo() ) {
+			$created[] = __( 'Logo', 'astra-child' );
+		}
 
 		// 4. Footer pattern.
 		$footer = (string) ( $this->data( 'theme' )['footerPattern'] ?? '' );
@@ -1062,6 +1072,28 @@ final class Astra_Child_Brand {
 					$this->setup_header();
 					update_option( $p . '_header_done', 1, false );
 				}
+			}
+		);
+		// The logo becomes Astra's logo when its file is uploaded to the Media Library (it is not in the theme).
+		add_action(
+			'add_attachment',
+			function () {
+				if ( $this === self::active() && current_user_can( 'edit_theme_options' ) ) {
+					$this->setup_logo();
+				}
+			}
+		);
+		// Astra loads only the weights picked in its typography settings; the brand CSS uses 400–800.
+		add_filter(
+			'astra_render_fonts',
+			function ( $fonts ) {
+				$mine = array_filter( array_map( 'strval', (array) $this->data( 'fonts' ) ) );
+				foreach ( (array) $fonts as $name => $font ) {
+					if ( in_array( trim( (string) $name, "'\" " ), $mine, true ) ) {
+						$fonts[ $name ]['variants'] = array_values( array_unique( array_merge( (array) ( $font['variants'] ?? array() ), array( '400', '500', '600', '700', '800' ) ) ) );
+					}
+				}
+				return $fonts;
 			}
 		);
 		add_action(

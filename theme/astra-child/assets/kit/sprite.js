@@ -26,8 +26,58 @@
 			} );
 		}
 	};
+	/*
+	 * A button with the site's class (.btn .btn-ghost …): in the editor Kadence puts that class on the block's wrapper
+	 * and on its inner button. The wrapper shows the site's button; kit-btn-styled lets editor.css make the inner one
+	 * plain (no second box, no Kadence default fill). Buttons without a class keep their Kadence look.
+	 */
+	var own = /^(kb-|kt-|wp-block|block-editor|is-|has-|wp-elements-|kit-|aos-|kadence-|inner-column)/;
+	var markButtons = function () {
+		var list = document.querySelectorAll( '.wp-block-kadence-singlebtn:not(.kit-btn-styled)' );
+		for ( var i = 0; i < list.length; i++ ) {
+			for ( var k = 0; k < list[ i ].classList.length; k++ ) {
+				if ( ! own.test( list[ i ].classList[ k ] ) ) {
+					list[ i ].classList.add( 'kit-btn-styled' );
+					break;
+				}
+			}
+		}
+	};
+	/*
+	 * In a grid or flex box the editor's wrapper around a block is the item, not the block. The site CSS places the
+	 * block (a heading across the grid: grid-column 1 / -1 …), so its placement is copied to the wrapper.
+	 */
+	var PLACE = [ 'gridColumnStart', 'gridColumnEnd', 'gridRowStart', 'gridRowEnd', 'order', 'flexGrow', 'flexShrink', 'flexBasis', 'alignSelf', 'justifySelf' ];
+	var DEFAULT = { gridColumnStart: 'auto', gridColumnEnd: 'auto', gridRowStart: 'auto', gridRowEnd: 'auto', order: '0', flexGrow: '0', flexShrink: '1', flexBasis: 'auto', alignSelf: 'auto', justifySelf: 'auto' };
+	var placeItems = function () {
+		var list = document.querySelectorAll( '.block-editor-block-list__layout > .block-editor-block-list__block' );
+		for ( var i = 0; i < list.length; i++ ) {
+			var wrap = list[ i ];
+			var block = wrap.firstElementChild;
+			while ( block && 'STYLE' === block.tagName ) {
+				block = block.nextElementSibling;
+			}
+			var parent = wrap.parentElement;
+			if ( ! block || ! parent ) {
+				continue;
+			}
+			var pd = getComputedStyle( parent ).display;
+			if ( -1 === pd.indexOf( 'grid' ) && -1 === pd.indexOf( 'flex' ) ) {
+				continue;
+			}
+			var bs = getComputedStyle( block );
+			PLACE.forEach( function ( prop ) {
+				var v = bs[ prop ];
+				if ( v && v !== DEFAULT[ prop ] && wrap.style[ prop ] !== v ) {
+					wrap.style[ prop ] = v;
+				}
+			} );
+		}
+	};
 	var placeInline = function () {
 		placeRoot();
+		markButtons();
+		placeItems();
 		var boxes = document.querySelectorAll( '.kadence-inner-column-inner' );
 		for ( var i = 0; i < boxes.length; i++ ) {
 			var box = boxes[ i ];
