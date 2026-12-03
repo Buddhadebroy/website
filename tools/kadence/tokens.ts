@@ -261,11 +261,19 @@ export class Tokenizer {
     root.walkDecls((d) => {
       // @font-face declares a font; its family name is not a use of it.
       if (d.parent?.type === "atrule" && (d.parent as postcss.AtRule).name === "font-face") return;
+      // Astra prints the global colours from the Customizer; the site's own copy of them would override that.
+      if (/^--ast-global-color-\d+$/.test(d.prop)) {
+        d.remove();
+        return;
+      }
       if (this.isStack(d.prop, d.value)) {
         d.value = `var(--kit-font-${this.font(d.value)})`;
         return;
       }
-      d.value = this.value(d.value);
+      const value = this.value(d.value);
+      // A custom property must not become a reference to itself (a cycle makes every use of it invalid).
+      if (d.prop.startsWith("--") && value.includes(`var(${d.prop})`)) return;
+      d.value = value;
     });
     return root.toString();
   }
@@ -287,7 +295,10 @@ export class Tokenizer {
     const fonts: Record<string, string> = {};
     for (const [fam, name] of this.fontNames) {
       const stacks = [...(this.fontStacks.get(fam) ?? new Map()).entries()].sort((a, b) => b[1] - a[1]);
-      fonts[name] = stacks[0]?.[0] ?? fam;
+      // The most used stack that ends in a generic family; else the most used one with one added.
+      const full = stacks.find(([st]) => GENERIC.test(st))?.[0];
+      const top = stacks[0]?.[0] ?? fam;
+      fonts[name] = full ?? `${top}, ${name === "mono" ? "monospace" : "sans-serif"}`;
     }
     return { colors: Object.fromEntries(this.extras.map((e) => [e.name, hex(e.rgb)])), fonts };
   }

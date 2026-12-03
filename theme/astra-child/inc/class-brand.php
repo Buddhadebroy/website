@@ -282,7 +282,8 @@ final class Astra_Child_Brand {
 			$value = (string) get_theme_mod( $p . '_font_' . $name, $default );
 			if ( isset( $astra_font[ $name ] ) ) {
 				$astra = self::astra( $astra_font[ $name ], 'inherit' );
-				$value = 'inherit' === $astra ? $value : $astra;
+				// Astra's font, with the site's own stack after it (Astra stores just "Mulish" for some fonts).
+				$value = 'inherit' === $astra ? $value : $astra . ', ' . $default;
 			}
 			$value = self::css_value( $value );
 			$out[] = '--kit-font-' . $name . ':' . ( '' !== $value ? $value : $default );
