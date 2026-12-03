@@ -1,7 +1,7 @@
 /**
  * Turns static-site links into WordPress links:
  *   pricing.html#plans  → /pricing/#plans      index.html → /
- *   assets/img/home/a.png → <site>/wp-content/uploads/<brand>-home-a.png   (an image of the Media Library)
+ *   assets/img/home/a.png → <site>/wp-content/uploads/<brand>-home-a.png   (an image of the Media Library; also assets/uploads/)
  *   assets/…              → <theme url>/assets/…
  *
  * Images are not part of the theme: the build copies them to theme/kadence-code/<brand>/images/ under these
@@ -11,10 +11,10 @@
 
 /** Media Library file name of a site image: assets/img/home/h0.png → multivendorx-home-h0.png. */
 export const mediaName = (brand: string, path: string) =>
-  `${brand}-${path.replace(/^(\.\/)?assets\/img\//, "").split("/").join("-")}`.toLowerCase();
+  `${brand}-${path.replace(/^(\.\/)?assets\/(img|uploads)\//, "").split("/").join("-")}`.toLowerCase();
 
 /** Site images that go to the Media Library (the icon sprite stays in the theme). */
-export const isMediaImage = (path: string) => /^(\.\/)?assets\/img\/.+\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path) && !/\/icons\.svg$/.test(path);
+export const isMediaImage = (path: string) => /^(\.\/)?assets\/(img|uploads)\/.+\.(png|jpe?g|gif|webp|avif|svg)$/i.test(path) && !/\/icons\.svg$/.test(path);
 import type { Element } from "domhandler";
 
 export interface Rewriter {

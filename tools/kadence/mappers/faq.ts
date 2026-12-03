@@ -24,7 +24,7 @@ export function isFaq(el: Element) {
 
 /** The question's text: a "01" counter or a plus icon is drawn by the CSS. */
 const question = (q: Element) => {
-  const parts = q.children.map((c) => decodeHTML(textContent(c)).trim()).filter((t) => t && !/^\d{1,2}$|^[+−–×-]$/.test(t));
+  const parts = q.children.map((c) => decodeHTML(textContent(c)).trim()).filter((t) => t && !/^\d{1,2}$|^[+−–×\s-]+$/.test(t));
   return parts.join(" ").replace(/\s+/g, " ");
 };
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");

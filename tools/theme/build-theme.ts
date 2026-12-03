@@ -52,7 +52,7 @@ interface PageAssets {
  * (WordPress's Site Icon and the Media Library), and the Google Fonts preconnects (Astra adds its own).
  */
 const notInTheme = (href: string) =>
-  /fonts\.(googleapis|gstatic)\.com/.test(href) || (!isExternal(href) && /(^|\/)assets\/(fonts|img)\//.test(localPath(href)) && !/icons\.svg$/.test(href));
+  /fonts\.(googleapis|gstatic)\.com/.test(href) || (!isExternal(href) && /(^|\/)assets\/(fonts|img|uploads)\//.test(localPath(href)) && !/icons\.svg$/.test(href));
 
 /** What a built HTML page loads: stylesheets, scripts, <head> extras and body classes. */
 function readPage(html: string): PageAssets {
@@ -179,14 +179,15 @@ function stripFontFaces(dir: string): Map<string, string> {
  * mediaName, the names the Kadence code links to). The user uploads this folder in Media → Add New.
  */
 function copyImages(site: string) {
-  const src = join(SITES, site, "assets", "img");
   const out = join(DIST, site, "images");
   rmSync(out, { recursive: true, force: true });
-  if (!existsSync(src)) return;
+  // assets/img/ (built sites) and assets/uploads/ (sites copied from WordPress).
+  const files = ["img", "uploads"].flatMap((d) => (existsSync(join(SITES, site, "assets", d)) ? walk(join(SITES, site, "assets", d)) : []));
+  if (!files.length) return;
   mkdirSync(out, { recursive: true });
   let n = 0;
-  for (const file of walk(src)) {
-    const rel = "assets/img/" + relative(src, file).split("\\").join("/");
+  for (const file of files) {
+    const rel = relative(join(SITES, site), file).split("\\").join("/");
     if (!isMediaImage(rel)) continue;
     cpSync(file, join(out, mediaName(site, rel)));
     n++;
@@ -232,7 +233,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   // 2. The site's CSS and JS (minus its own jQuery copy). Not its fonts and images: see the header comment.
   const assets = join(SITES, site, "assets");
   if (existsSync(assets)) {
-    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) && !/^(fonts|img)(\/|$)/.test(relative(assets, p).split("\\").join("/")) });
+    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) && !/^(fonts|img|uploads)(\/|$)/.test(relative(assets, p).split("\\").join("/")) });
   }
   const fontFiles = stripFontFaces(join(stage, "assets"));
   const files = sitePages(site, config.theme.skipPages);
