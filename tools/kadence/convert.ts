@@ -205,7 +205,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site);
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
   mkdirSync(out, { recursive: true });
@@ -217,7 +217,10 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   if (!chromePath()) log.warn("Chrome not found (set CHROME_PATH): blocks get no Kadence style settings, the CSS does all the styling.");
 
   const files = sitePages(site, config.theme.skipPages);
-  const parse = (f: string) => parseDocument(readFileSync(join(dir, f), "utf8"), { decodeEntities: false });
+  // A link written as PHP that a copied site printed as text, closed with a curly quote (href="<?php … ?>“>): the
+  // quote is repaired so the link ends there (rewrite.ts phpLink turns the PHP into the address).
+  const repair = (html: string) => html.replace(/(href="<\?php [^"]*?\?>)(?:&#822[01];|[“”])>/g, '$1">');
+  const parse = (f: string) => parseDocument(repair(readFileSync(join(dir, f), "utf8")), { decodeEntities: false });
 
   // Hover/JS rules of every CSS file the site uses.
   const cssFiles = new Set<string>();
@@ -278,8 +281,12 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const { main, before, after } = bodyParts(doc);
     const looped = main ? loopingGraphics(main, computed, s.graphics.isGraphic) : 0;
     if (looped) log.info(`${key}: ${looped} animated part${looped > 1 ? "s" : ""} → graphic blocks`);
-    // Astra pages: the content is in <article> > .entry-content.
-    const content = main ? findOne((e) => (e.attribs.class ?? "").split(/\s+/).includes("entry-content"), main.children, true) ?? main : null;
+    // Astra pages: the content is in <main> > <article> > .entry-content (only that exact layout: a template that
+    // has its own title, table of contents … around an .entry-content keeps all of it).
+    const article = main?.children.find((e): e is Element => isElement(e) && e.name === "article");
+    const entry = article?.children.find((e): e is Element => isElement(e) && (e.attribs.class ?? "").split(/\s+/).includes("entry-content"));
+    const onlyArticle = !!article && main!.children.filter(isElement).length === 1;
+    const content = onlyArticle && entry ? entry : main;
     const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, key), rw);
     codes.set(key, page.code);
     if (page.scripts.length) scripts[key] = page.scripts;

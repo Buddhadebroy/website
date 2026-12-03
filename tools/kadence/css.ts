@@ -21,7 +21,8 @@
 import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
 
-export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid";
+/** "kadence": a block copied from a Kadence site (mappers/kadence-src.ts): its CSS already fits the markup. */
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence";
 
 /** One converted element: what it became and how CSS can select it. */
 export interface Entry {

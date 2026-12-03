@@ -61,6 +61,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (isSimpleList(el)) return listBlock(el, ctx);
   if (isGridRow(el, ctx)) return gridRowBlock(el, ctx);
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);
+  // A Kadence Advanced Heading of a copied Kadence site stays one, links in its text (not buttons).
+  if (inlineOnly(el) && (el.attribs.class ?? "").split(/\s+/).includes("wp-block-kadence-advancedheading")) return headingBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
   // A box that holds only an icon (<span class="ico"><svg class="i">): ONE Icon block with its background settings.
   if (holdsOnlyIcon(el)) return boxedIconBlock(el, ctx);

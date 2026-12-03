@@ -22,9 +22,31 @@ export interface Rewriter {
   style(value: string): string;
 }
 
-export function rewriter(themeUrl: string, home = "/", brand = ""): Rewriter {
+/**
+ * A link that is PHP code printed as text (a site copied from WordPress whose block held a PHP template): the
+ * address it was meant to be. home_url( '/x/' ) → /x/; a function → its address from site.config.ts phpLinks.
+ */
+function phpLink(v: string, base: string, phpLinks: Record<string, string>): string | undefined {
+  let s = v;
+  try {
+    s = decodeURIComponent(v);
+  } catch {
+    /* not URI-encoded */
+  }
+  s = s.replace(/&#0?39;|&apos;/g, "'");
+  const m = /^<?\?php\s+echo\s+esc_url\(\s*(.*?)\s*\);?\s*\?>?$/.exec(s.trim());
+  if (!m) return undefined;
+  const home = /^home_url\(\s*'([^']*)'\s*\)$/.exec(m[1]);
+  if (home) return base + home[1].replace(/^\//, "");
+  const fn = /^(\w+)\(\s*\)$/.exec(m[1]);
+  return fn ? phpLinks[fn[1]] : undefined;
+}
+
+export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Record<string, string> = {}): Rewriter {
   const base = home.endsWith("/") ? home : home + "/";
   const url = (v: string) => {
+    const php = phpLink(v, base, phpLinks);
+    if (php) return php;
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(v)) return v; // absolute, protocol, anchor or root path
     const clean = v.replace(/^\.\//, "");
     const [path, rest = ""] = clean.split(/(?=[?#])/);

@@ -185,15 +185,27 @@ export function astraHeader(
   computed: Map<string, Computed>,
 ): AstraHeader {
   const c = (el?: Element | null) => (el?.attribs["data-kid"] ? computed.get(el.attribs["data-kid"]) : undefined);
-  const hidden = (e: Element) => e.attribs["aria-hidden"] === "true" || e.name === "button" || classList(e).some((x) => /drawer|burger|toggle/.test(x));
+  // Not shown on the site: hidden (a phone menu the JS opens), aria-hidden, toggles.
+  const hidden = (e: Element) => e.attribs.hidden != null || e.attribs["aria-hidden"] === "true" || e.name === "button" || classList(e).some((x) => /drawer|burger|toggle/.test(x));
 
   const bar = (nav.parent as Element) ?? hdr;
   const topbar = before.find((e) => e !== hdr && !hidden(e) && !isInside(hdr, e));
   const logoLink = findOne((e) => e.name === "a" && !!findOne((i) => i.name === "img", e.children, true) && !isInside(e, nav), hdr.children, true);
   const logoImg = logoLink ? findOne((e) => e.name === "img", logoLink.children, true) : null;
 
-  // Actions: what follows the nav in its row (icon links, buttons); the last button becomes Button 1.
-  const after = bar.children.filter(isElement).slice(bar.children.filter(isElement).indexOf(nav) + 1).filter((e) => !hidden(e));
+  // Actions: what follows the nav in its row (icon links, buttons); the last button becomes Button 1. When the nav
+  // sits in a wrapper of its own (a Kadence Section, a menu block), the row is the first wrapper up that has
+  // something shown after it.
+  const following = (el: Element) => {
+    const sibs = ((el.parent as Element | null)?.children ?? []).filter(isElement);
+    return sibs.slice(sibs.indexOf(el) + 1).filter((e) => !hidden(e));
+  };
+  let after = following(nav);
+  let menuBox: Element = nav;
+  for (let box = nav.parent as Element | null; !after.length && box && box !== hdr; box = box.parent as Element | null) (after = following(box)), (menuBox = box);
+  // A row that spreads logo, menu and buttons apart (justify-content: space-between) has the menu in the middle:
+  // Astra's centre section. Otherwise the menu follows the logo.
+  const menuCentered = !!after.length && c(menuBox.parent as Element)?.desktop.justifyContent === "space-between";
   const actionBox = after.length === 1 && !["a", "button"].includes(after[0].name) ? after[0] : null;
   const actions = (actionBox ? actionBox.children.filter(isElement) : after).filter((e) => !hidden(e));
   const buttons = actions.filter((e) => e.name === "a" && classList(e).some((x) => /^btn\b|^button\b/.test(x)));
@@ -210,9 +222,9 @@ export function astraHeader(
     popup: { popup_content: ["mobile-menu"] },
     above: { above_left: [], above_left_center: [], above_center: topbar ? ["html-1"] : [], above_right_center: [], above_right: [] },
     primary: {
-      primary_left: ["logo", "menu-1"],
+      primary_left: menuCentered ? ["logo"] : ["logo", "menu-1"],
       primary_left_center: [],
-      primary_center: [],
+      primary_center: menuCentered ? ["menu-1"] : [],
       primary_right_center: [],
       primary_right: [...(actionsHtml ? ["html-2"] : []), ...(button ? ["button-1"] : [])],
     },

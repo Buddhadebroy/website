@@ -7,6 +7,12 @@ import { richText } from "./classify.ts";
 import { blockInfo } from "./attrs.ts";
 import { takePage, type ConvertContext } from "./context.ts";
 
+const innerText = (a: Element): Element => {
+  const kids = a.children.filter((c) => !(c.type === "text" && !c.data.trim()));
+  const only = kids.length === 1 && kids[0].type === "tag" ? (kids[0] as Element) : null;
+  return only && (only.attribs.class ?? "").split(/\s+/).includes("kt-btn-inner-text") ? only : a;
+};
+
 const styledByClass = (className?: string) => !!className && className.split(/\s+/).some((c) => c && !/^kit-/.test(c));
 
 export function buttonGroup(links: Element[], ctx: ConvertContext): string {
@@ -16,7 +22,8 @@ export function buttonGroup(links: Element[], ctx: ConvertContext): string {
     ctx.stats.blocks++;
     const info = blockInfo(a, ctx, "button", "a", ["href", "target"]);
     return button(ctx.nextId(), {
-      text: richText(a, ctx.svgs),
+      // A copied Kadence button already holds Kadence's <span class="kt-btn-inner-text">: only its content.
+      text: richText(innerText(a), ctx.svgs),
       link: a.attribs.href != null ? decodeHTML(a.attribs.href) : undefined,
       target: a.attribs.target === "_blank" ? "_blank" : undefined,
       // A button with a class is styled by that class, written once in the site CSS (.btn, .btn-ghost …; the

@@ -88,5 +88,12 @@ ${s.scripts ?? ""}
 
   theme: {
     prefix: "vf",
+    // The copied compare pages have PHP printed as text in some links: these are the addresses meant.
+    phpLinks: {
+      vf_download_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform",
+      vf_docs_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs",
+    },
+    // Category pages are WordPress category archives (Astra prints them from the posts), not pages.
+    skipPages: ["category-form-design-ux.html", "category-lead-generation.html", "category-wordpress-form-building.html", "category-wordpress-forms.html"],
   },
 });

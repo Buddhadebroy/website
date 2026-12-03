@@ -813,7 +813,7 @@ final class Astra_Child_Brand {
 		$src  = (string) $src;
 		$name = false !== strpos( $src, '/wp-content/uploads/' )
 			? basename( (string) wp_parse_url( $src, PHP_URL_PATH ) )
-			: $this->slug . '-' . str_replace( '/', '-', (string) preg_replace( '#^.*?assets/img/#', '', $src ) );
+			: $this->slug . '-' . str_replace( '/', '-', (string) preg_replace( '#^.*?assets/(img|uploads)/#', '', $src ) );
 		$url  = astra_child_media_url( strtolower( $name ) );
 		return '' !== $url ? (int) attachment_url_to_postid( $url ) : 0;
 	}
@@ -1145,6 +1145,23 @@ final class Astra_Child_Brand {
 			},
 			10,
 			4
+		);
+
+		/*
+		 * A link to a section of a page (/#builder) is not that page: WordPress marks it current on the page itself,
+		 * so every section link would look active. Items active through their sub items (a mega menu "#") stay.
+		 */
+		add_filter(
+			'nav_menu_css_class',
+			static function ( $classes, $item ) {
+				if ( ! $item->current_item_ancestor && preg_match( '/#[^#\s]+$/', (string) $item->url ) ) {
+					$item->current = false;
+					$classes       = array_values( array_diff( (array) $classes, array( 'current-menu-item', 'current_page_item' ) ) );
+				}
+				return $classes;
+			},
+			10,
+			2
 		);
 
 		/* The site's classes on the top-level links (its CSS styles them), and its "current page" class. */

@@ -26,7 +26,7 @@ export function kadenceColumnBlock(el: Element, ctx: ConvertContext): string {
   ctx.stats.blocks++;
   const inner = kids(el).find((k) => has(k, "kt-inside-inner-col"))!;
   const overlay = kids(el).find((k) => k.name === "a" && has(k, "kb-section-link-overlay"));
-  const info = blockInfo(el, ctx, "column", el.name);
+  const info = blockInfo(el, ctx, "kadence", el.name);
   const tag = SECTION_TAGS.has(el.name) ? el.name : "div";
   return column(
     ctx.nextId(),
@@ -71,7 +71,7 @@ function layout(wrap: Element) {
 export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
   ctx.stats.blocks++;
   const wrap = kids(el).find((k) => has(k, "kt-row-column-wrap"))!;
-  const info = blockInfo(el, ctx, "column", el.name);
+  const info = blockInfo(el, ctx, "kadence", el.name);
   const uid = ctx.nextId();
   const wasRow = ctx.inRow;
   ctx.inRow = true;

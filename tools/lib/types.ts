@@ -33,6 +33,8 @@ export interface ThemeOptions {
   skipPages?: string[];
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
+  /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
+  phpLinks?: Record<string, string>;
 }
 
 export interface SiteConfig {
