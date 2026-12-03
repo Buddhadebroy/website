@@ -4,7 +4,7 @@
 - Brand color: `#002991`
 - SVG tools used for the logo: https://www.vectorizer.io, https://editsvgcode.com
 
-## Full token set (`archive/astra-theme/vulopilot-astra-child/assets/css/root-vars.css` — matches the spec)
+## Recorded design tokens (summarized from the former theme source)
 - Background `--bg:#f5f7fc`, surface `--surface:#ffffff`
 - Ink `--ink:#0a1230`, muted `--muted:#5d6784`, line `--line:#e1e6f2`
 - Brand blue "sage" `--sage:#002991` (matches spec), soft `--sage-soft:#dfe7fb`
@@ -14,7 +14,7 @@
 
 ## Typography
 - Body/heading font: **Plus Jakarta Sans** (`--font-jakarta`). No font family was given in the brand spec
-  note; this comes from the live theme's CSS.
+  note; this was recorded from the former theme's CSS.
 - Built with Tailwind utility classes (standard 16px-root scale): `text-xs 12px, text-sm 14px, text-base 16px,
   text-lg 18px, text-xl 20px, text-2xl 24px, text-3xl 30px, text-4xl 36px`.
 - Border radius is unusually small and fixed sitewide: `--border-radius: 0.25rem` (4px) — every other brand in
@@ -22,8 +22,7 @@
 
 ## No live website yet
 There's no `websites/vulopilot/` in the builder pipeline — this theme hasn't been turned into a static HTML
-site in this project, so there's nothing to wire a logo into yet. Everything above comes from the original
-hand-made theme at `archive/astra-theme/vulopilot-astra-child/`.
+site in this project, so there's nothing to wire a logo into yet. The former theme archive has been removed. The values above are a retained summary, not the original source files.
 
 ## Logo
 Consolidated from a flat pile of loose files into `Logo/`: `vulopilot-logo.png` (+ `-ink`, `-reverse`, `-white` variants), `vulopilot-mark.png`/`.svg` (+ `-ink`, `-reverse`, `-white` variants). The whole previous `old logo/` set (black/white full-logo svgs, two Vectorizer.io exports) was kept, moved to `Logo/source/old-logo/` rather than deleted — unclear which of those predates the current `vulopilot-logo*`/`vulopilot-mark*` set, flagging rather than guessing. `.psd` source files (`bannerrss.psd`, `brand-icon.psd`, `brand-logo.psd`) moved to `Logo/source/`.

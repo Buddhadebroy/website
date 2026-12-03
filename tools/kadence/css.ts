@@ -201,7 +201,8 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     const toInner = (d: Declaration) => INNER.test(d.prop.toLowerCase()) || BOTH.test(d.prop.toLowerCase());
     const innerDecls = result.inner.length ? decls.filter(toInner) : [];
     if (innerDecls.length) {
-      const inner = rule.clone({ selector: result.inner.join(", ") });
+      // Also the list's other selectors (text, buttons …): they have no inner box, the properties stay on them.
+      const inner = rule.clone({ selector: [...result.inner, ...result.plain].join(", ") });
       inner.removeAll();
       for (const d of innerDecls) inner.append(d.clone());
       for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
@@ -243,8 +244,10 @@ function rewriteSelector(
   selector: string,
   typesOf: (c: Compound) => Set<BlockType | "any">,
   changedTags: Set<string>,
-): { outer: string[]; inner: string[]; rowPad: string[]; rowLayout: string[] } | null {
+): { outer: string[]; inner: string[]; rowPad: string[]; rowLayout: string[]; plain: string[] } | null {
   const outer: string[] = [];
+  /** Selectors of the list that cannot style a Section: they keep the box properties themselves. */
+  const plain: string[] = [];
   const inner: string[] = [];
   const rowPad: string[] = [];
   const rowLayout: string[] = [];
@@ -305,7 +308,7 @@ function rewriteSelector(
           inner.push(`${v} > ${INNER_COL}`);
         }
         changed = true;
-      }
+      } else plain.push(...variants);
       if (subject.has("row") && !hasPseudoElement) {
         for (const v of variants) {
           rowPad.push(`${v} > ${ROW_WRAP}`);
@@ -317,7 +320,7 @@ function rewriteSelector(
     });
   }).processSync(selector);
   if (!changed) return null;
-  return { outer: [...new Set(outer)], inner: [...new Set(inner)], rowPad: [...new Set(rowPad)], rowLayout: [...new Set(rowLayout)] };
+  return { outer: [...new Set(outer)], inner: [...new Set(inner)], rowPad: [...new Set(rowPad)], rowLayout: [...new Set(rowLayout)], plain: [...new Set(plain)] };
 }
 
 /** One compound as text, with tags Kadence cannot print widened to their kit-<tag> class. */

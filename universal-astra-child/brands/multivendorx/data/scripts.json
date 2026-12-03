@@ -1,0 +1,5 @@
+{
+ "blog-predictive-analytics": [
+  "<script>\n(function(){\n  var sections = Array.prototype.slice.call(document.querySelectorAll('.bp-prose [id]'));\n  var links = Array.prototype.slice.call(document.querySelectorAll('.bp-toc a'));\n  var bar = document.getElementById('bpProgress');\n  var article = document.querySelector('.bp-prose');\n  function onScroll(){\n    if (article && bar) {\n      var rect = article.getBoundingClientRect();\n      var total = rect.height - window.innerHeight;\n      var passed = -rect.top;\n      var pct = total > 0 ? Math.min(100, Math.max(0, (passed / total) * 100)) : 0;\n      bar.style.width = pct + '%';\n    }\n    var current = null;\n    sections.forEach(function(s){ if (s.getBoundingClientRect().top < 140) current = s.id; });\n    links.forEach(function(a){ a.classList.toggle('on', current && a.getAttribute('href') === '#' + current); });\n  }\n  document.addEventListener('scroll', onScroll, { passive: true });\n  onScroll();\n})();\n</script>"
+ ]
+}

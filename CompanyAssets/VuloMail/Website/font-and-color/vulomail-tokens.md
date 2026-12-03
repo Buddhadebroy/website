@@ -5,7 +5,7 @@
 - Light color: `#0063fc`
 - Font family: **Nunito**, weight 700
 
-## Full token set (`archive/astra-theme/vulomail-astra-child/assets/css/root-vars.css` — matches the spec)
+## Recorded design tokens (summarized from the former theme source)
 - Paper `--paper:#f7f4ee`, deep `--paper-deep:#efe9df`, surface `--surface:#ffffff`
 - Ink `--ink:#13141b`, soft `--ink-soft:#4b4c58`, muted `--ink-mute:#85858f`
 - Lines `--line:#e4ddd1`, strong `--line-strong:#d3cabb`
@@ -23,8 +23,7 @@
 
 ## No live website yet
 There's no `websites/vulomail/` in the builder pipeline — this theme hasn't been turned into a static HTML
-site in this project, so there's nothing to wire a logo into yet. Everything above comes from the original
-hand-made theme at `archive/astra-theme/vulomail-astra-child/`.
+site in this project, so there's nothing to wire a logo into yet. The former theme archive has been removed. The values above are a retained summary, not the original source files.
 
 ## Logo
 `Logo/brand-logo.png` (wordmark), `Logo/brand-icon.png` + `Logo/brand-icon.svg` (mark only). Source file: `Logo/source/brand-logo.psd`.

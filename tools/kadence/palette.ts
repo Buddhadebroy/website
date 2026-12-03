@@ -19,14 +19,14 @@ export const ASTRA_DEFAULT = ["#046bd2", "#045cb4", "#1e293b", "#334155", "#ffff
 
 /** Variable names per slot, best first. */
 const SLOTS: [number, string[]][] = [
-  [0, ["brand", "primary", "theme-color", "theme", "accent"]],
-  [1, ["brand-600", "brand-700", "brand-dark", "brand-hover", "primary-600", "primary-700", "primary-dark", "primary-hover", "brand-800", "theme-dark"]],
+  [0, ["brand", "primary", "theme-color", "theme", "accent", "p"]],
+  [1, ["brand-600", "brand-700", "brand-dark", "brand-hover", "primary-600", "primary-700", "primary-dark", "primary-hover", "brand-800", "theme-dark", "p-d"]],
   [2, ["ink", "heading", "headings", "title", "text-strong", "text-dark"]],
   [3, ["text", "body", "text-body", "ink-2", "copy"]],
   [5, ["bg", "background", "surface", "bg-soft", "soft", "light", "page"]],
   [6, ["navy-2", "dark", "ink-900", "navy", "black"]],
   [7, ["line", "border", "stroke", "divider"]],
-  [8, ["muted", "text-muted", "faint", "subtle", "grey", "gray"]],
+  [8, ["muted", "text-muted", "faint", "subtle", "grey", "gray", "mut"]],
 ];
 
 /** "#ABC" / "#aabbcc" / "rgb(…)" → "#aabbcc", or undefined for anything else (gradients, var(), alpha). */
@@ -84,6 +84,11 @@ export function sitePalette(sources: string[]): string[] {
   if (body && (body !== out[2] || !found.has(3))) {
     out[3] = body;
     found.add(3);
+  }
+  // The site's own Astra colours (--ast-global-color-N in its CSS) win.
+  for (let i = 0; i < 9; i++) {
+    const v = vars.get(`ast-global-color-${i}`);
+    if (v) (out[i] = v), found.add(i);
   }
   out[4] = "#ffffff";
   // No darker brand: the brand itself (Astra uses slot 1 for link hover).

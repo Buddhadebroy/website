@@ -7,7 +7,7 @@
  *
  * The header becomes Astra's own header: Customizer settings, a WordPress menu and "Mega Menu" posts
  * (astra-header.ts, navigation.ts). The footer is a synced pattern. All of it goes into the theme (data/header/),
- * which creates them in WordPress (see theme/skeleton/inc/header.php).
+ * which creates them in WordPress (see universal-astra-child/inc/brands/<site>/header.php).
  *
  * Every element is read in headless Chrome first (capture.ts): its computed padding, margin, colours, fonts,
  * gaps and flex layout become the block's Kadence settings (style-map.ts). The rest (hover, animation, grid,
@@ -159,7 +159,8 @@ function hasAncestor(el: Element, stop: Element, test: (a: Element) => boolean) 
   return false;
 }
 
-export const themeUrl = (slug: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/${slug}`;
+/** The brand's folder in the Universal Astra Child theme (universal-astra-child/brands/<site>/). */
+export const themeUrl = (site: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/universal-astra-child/brands/${site}`;
 
 /** Static pages of a site folder (every .html file in it, except 404 pages). */
 export function sitePages(site: string, skip: string[] = []) {
@@ -198,9 +199,9 @@ function bodyParts(doc: Document) {
 
 export async function buildKadence(site: string, opts: KadenceOptions = {}): Promise<KadenceResult> {
   const config = await loadSite(site);
-  const { prefix, slug } = config.theme;
+  const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(slug, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
   const out = join(DIST, site, "kadence");
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
@@ -225,8 +226,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const s: Shared = {
     prefix,
     rw,
-    graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(slug, opts.siteUrl)),
-    svgs: new SvgStore(themeUrl(slug, opts.siteUrl)),
+    graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(site, opts.siteUrl)),
+    svgs: new SvgStore(themeUrl(site, opts.siteUrl)),
     dynamic,
     entries: [],
     inlineCss: new Map(),
@@ -304,11 +305,11 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   writeFileSync(
     join(buildDir(site), "manifest.json"),
-    JSON.stringify({ site: config.name, theme: slug, prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
+    JSON.stringify({ site: config.name, theme: "universal-astra-child", prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
   );
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
-  log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphic/parts/)`);
+  log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphics/${site}/)`);
   return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette };
 }
 

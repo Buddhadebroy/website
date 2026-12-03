@@ -1,6 +1,7 @@
 /**
  * The converter. Claude runs it when the user asks for a site's zip ("give me the zip", "convert theme <site>"); the
- * user does not run it. Output: delivery/<site>/ (theme zip, kadence/<page>.html, GUIDE.md).
+ * user does not run it. Output: the brand's files in universal-astra-child/, delivery/universal-astra-child/universal-astra-child.zip,
+ * and delivery/<site>/ (kadence/<page>.html, GUIDE.md).
  *
  *   npx tsx tools/cli.ts site  <site|all> [page …]              HTML site (step 1)
  *   npx tsx tools/cli.ts theme <site|all> [--site-url URL]  theme zip + Kadence code + GUIDE.md; raises the theme
@@ -46,7 +47,7 @@ async function theme(site: string) {
   const kadence = await buildKadence(site, { siteUrl });
   await buildTheme(site, kadence, { bump: !keepVersion });
   writeGuide(site);
-  log.ok(`delivery/${site}/: theme zip, kadence/<page>.html, GUIDE.md`);
+  log.ok(`universal-astra-child.zip + delivery/${site}/: kadence/<page>.html, GUIDE.md`);
 }
 
 async function main() {

@@ -183,14 +183,15 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
     if (wrap.some((x) => x === "wrap" || x === "wrap-reverse") || (horizontal && wrap.some((x) => x === "nowrap"))) a.wrapContent = wrap;
   }
   // Gaps. Kadence has its own default gap, so the row gap is always written ("none" when 0).
-  if (horizontal && !has(dyn, "gap", "column-gap")) {
+  // Also for vertical Sections: Kadence prints its default column-gap on their inner box, which the site CSS may make a grid.
+  if (!has(dyn, "gap", "column-gap")) {
     a.gutter = per(c, (v) => (v.columnGap === "normal" ? 0 : px(v.columnGap)));
     a.gutterVariable = ["custom", "", ""];
   }
   if (!has(dyn, "gap", "row-gap")) {
     const g = per(c, (v) => (v.rowGap === "normal" ? 0 : px(v.rowGap)));
     a.rowGap = g;
-    a.rowGapVariable = g.every(zero) ? ["none", "", ""] : ["custom", "", ""];
+    a.rowGapVariable = g.every((x) => x === 0) ? ["none", "", ""] : ["custom", "", ""]; // "" = set by the site CSS (em, var …): Kadence prints nothing
   }
   if (!has(dyn, "text-align")) {
     const ta = per(c, (v) => ({ start: "left", end: "right", "-webkit-left": "left", "-webkit-center": "center", "-webkit-right": "right" })[v.textAlign ?? ""] ?? v.textAlign);
@@ -213,10 +214,15 @@ export function headingAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
     if (any(size)) a.fontSize = size;
   }
   if (!has(dyn, "line-height", "font")) {
-    const lh = per(c, (v) => px(v.lineHeight));
+    // Unitless (line height ÷ font size), as the site CSS writes it: inline children with another font size (<b>,
+    // <small> …) then get their own line height, as in the HTML. A px value would be inherited as is.
+    const lh = per(c, (v) => {
+      const l = px(v.lineHeight), f = px(v.fontSize);
+      return typeof l === "number" && typeof f === "number" && f > 0 ? Math.round((l / f) * 1000) / 1000 : undefined;
+    });
     if (any(lh)) {
       a.fontHeight = lh;
-      a.fontHeightType = "px";
+      a.fontHeightType = "";
     }
   }
   if (!has(dyn, "font-weight", "font") && d.fontWeight) a.fontWeight = d.fontWeight;

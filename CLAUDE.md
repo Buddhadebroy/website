@@ -1,34 +1,62 @@
-# Working in this repo
+# Working in this repository
 
-The user makes HTML websites with Claude, then asks for each one as WordPress: a theme zip + Kadence code.
-**The user never runs commands.** Don't tell them to run npm, tsx or docker. Run what's needed yourself.
+The user maintains multiple static websites in `websites/<site>/` and one canonical shared WordPress theme in `universal-astra-child/`.
 
-## Flow
-1. **Build the website** in `websites/<site>/` (src/ → `npx tsx tools/cli.ts site <site>` builds the *.html).
-2. **"give me the zip" / "convert theme <site>"**: use the `convert-theme` skill (`.claude/skills/convert-theme/`).
-   It runs `npx tsx tools/cli.ts theme <site>`, checks the result, and hands over `delivery/<site>/`:
-   `<slug>-<version>.zip`, `kadence/<page>.html`, `GUIDE.md`.
+## User's normal workflow
 
-## One theme structure
-Every site's theme comes from `tools/theme-skeleton/`. Change the structure there, for all sites at once, never in one
-site's output. Site-only extras go in `websites/<site>/theme/` (copied over the skeleton). Per-site values (name, slug,
-prefix, version, text domain) live in `websites/<site>/site.config.ts`.
+The user finishes a website first. When they say **“Update theme”**, update the canonical Universal Astra Child Theme with the latest completed website and provide all Kadence page files for that website.
 
-## Graphic block vs Kadence blocks
-When writing a site's HTML, decide it there:
-- Mockups, animated illustrations, charts and demo windows: put `data-graphic` on the element. It becomes one graphic
-  block (its HTML in `graphic/parts/<name>.php`).
-- Decorative drawings marked `aria-hidden="true"` with 3+ elements inside also become graphic blocks automatically
-  (tools/graphics/selector.ts). So keep real content (text people edit) out of `aria-hidden` elements.
-- Everything else (text, headings, buttons, images, cards, layout) stays plain HTML and becomes editable Kadence blocks.
-- Older sites also use `graphics: [...]` class lists in `site.config.ts`. Keep those working.
+- Do not rebuild a separate child theme per brand.
+- Do not replace the canonical theme with a single website's output.
+- Preserve every previously integrated brand.
+- If the latest completed website is unclear, ask which site to integrate.
+- Do not ask the user to run commands. Claude runs available commands and checks.
+- Do not merge unfinished website work. Convert/prepare the website first, then wait for “Update theme” before modifying the canonical theme.
 
-## Paths
-- `tools/`: the converter (TypeScript, run with `npx tsx`). No npm scripts.
-- `delivery/<site>/`: output, not in git. `delivery/<site>/.build/` holds internal files (manifest, capture cache,
-  theme staging, dev-check screenshots).
-- Local WordPress for checking: `npx tsx tools/cli.ts dev <site>` → http://localhost:8088 (admin / admin).
+## Canonical theme source
 
-## Parallel sessions
-A build clears `delivery/<site>/kadence/` and the staging folder. Before building, check `ListAgents` for another
-session working in this repo, and don't build the same site at the same time.
+`universal-astra-child/` is the source of truth. Update it incrementally and backward-compatibly.
+
+- `brands/<brand>/style.css` and `script.js`: only brand-specific CSS/JS.
+- `blocks/`: shared custom blocks. Register globally; blocks are available for all brands all the time.
+- `blocks/<block-name>/`: block-specific implementation and CSS/JS.
+- `graphics/<brand>/<graphic-name>/`: graphic implementation and graphic-specific CSS/JS.
+- `inc/`: shared PHP setup, helpers, enqueues, Customizer, integrations.
+- `assets/`: shared theme assets only.
+- `patterns/`: optional reusable WordPress patterns.
+- `templates/` and `template-parts/`: PHP overrides only when necessary.
+- `languages/`: translations.
+
+## Styling and ownership rules
+
+1. Use Kadence Block controls first for layout, spacing, typography, colors, backgrounds, borders, and responsive styling.
+2. Add a custom class only when Kadence controls are insufficient.
+3. For a class on a Kadence block, place its brand-specific CSS/JS in the matching brand folder.
+4. A reusable block owns its own code and block-specific CSS/JS in `blocks/<block-name>/`.
+5. A graphic owns its implementation and graphic-specific CSS/JS in `graphics/<brand>/<graphic-name>/`.
+6. Avoid duplicate CSS/JS and broad selectors. JavaScript only when Kadence, WordPress, or Astra does not already provide the behavior.
+
+## Brand selector
+
+Appearance → Customize → Website Brand chooses the active brand. Only that brand's CSS and JS should load. Brand assets must not be loaded for other brands. The selector must never control block registration: all custom blocks are globally registered and always available.
+
+## Conversion and delivery
+
+For each finished site, deliver every actual page as Kadence-compatible block markup, plus a `GUIDE.md` describing page sections, Kadence/custom block/graphic decisions, classes, and setup notes. Keep normal content editable in Kadence; do not turn entire pages into one HTML block or a static PHP template.
+
+When the user says “Update theme”:
+1. Identify the completed website (ask only if ambiguous).
+2. Inspect its current source, `site.config.ts`, page list, assets, and graphic markers.
+3. Convert every actual page to Kadence markup and produce its page files.
+4. Merge only that brand's required CSS/JS, graphics, blocks, and registrations into `universal-astra-child/`.
+5. Preserve existing brands and global blocks.
+6. Verify the Customizer registry and enqueue logic: only the selected brand assets load, all blocks remain available.
+7. Run PHP/JS/CSS checks and available WordPress validation. Never claim a test passed unless it ran.
+8. Package the complete canonical theme as `delivery/universal-astra-child/universal-astra-child.zip`.
+9. Provide the updated theme ZIP, every page file for the newly integrated website, and its guide. Include a concise change summary and actual validation results.
+
+There is no theme skeleton and no per-site theme. `npx tsx tools/cli.ts theme <site>` converts the pages, writes only that brand's generated files (`brands/<site>/assets`, `brands/<site>/data`, `graphics/<site>/`) into `universal-astra-child/`, and packages `delivery/universal-astra-child/universal-astra-child.zip`. Theme runtime code (`inc/`, `blocks/`, the brand's `assets/kit/` runtime files) is edited directly in `universal-astra-child/`. Every update ends by delivering the universal ZIP. `tools/cli.ts dev <site>` runs the local WordPress (http://localhost:8088, admin/admin) with that ZIP and the brand selected.
+
+## Before changing files
+
+Read `README.md`, this file, `.claude/skills/convert-theme/SKILL.md`, the site's configuration, and the canonical theme README. Inspect the current code before modifying it. Never overwrite original website sources or delete existing brands.

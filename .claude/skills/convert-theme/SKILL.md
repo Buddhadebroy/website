@@ -1,50 +1,53 @@
 ---
 name: convert-theme
-description: Turn one of the user's finished HTML websites (websites/<site>/) into the WordPress delivery - the Astra child theme zip, Kadence block code for every page, and GUIDE.md (every page's sections, which hold graphics, what animates). Use when the user says "give me the zip", "convert theme", "convert <site>", "make the theme for <site>", or asks for the Kadence code. The user never runs commands; Claude does.
+description: Integrate the latest completed website into the canonical Universal Astra Child Theme when the user says “Update theme”; produce all Kadence page files and the updated installable theme ZIP.
 ---
 
-# Convert theme
+# Update the Universal Astra Child Theme
 
-The user makes the website with Claude. When it's finished they ask for the zip, and you hand over
-`delivery/<site>/`. Never tell them to run npm, tsx or docker.
+When the user says **“Update theme”**, use this skill. The user expects Claude to do the work and deliver the files; never tell the user to run commands.
 
-## 1. Which site
-- Sites are folders in `websites/` with a `site.config.ts` (`npx tsx tools/cli.ts list`).
-- Take it from the prompt. If it's missing or ambiguous, ask.
+## 1. Identify the website
+- Inspect `websites/` and its `site.config.ts` files.
+- Use the website explicitly named in the current request.
+- If not named, infer the latest completed site from the current work and repository changes only when unambiguous; otherwise ask which site.
+- Do not merge an unfinished site.
 
-## 2. Don't clash with another session
-A build clears `delivery/<site>/kadence/` and the theme staging folder. Run `ListAgents`; if another session in this
-repo is busy, message it before building and wait until it's idle. Never run two builds at once.
+## 2. Inspect before changing
+Read `CLAUDE.md`, `README.md`, this skill, the selected site's configuration and source, and `universal-astra-child/README.md`.
+Inspect the full page inventory, assets, scripts, CSS, `data-graphic` markers, and existing theme code. Preserve original website source files.
 
-## 3. Build (writes everything, including GUIDE.md)
-```
-npx tsx tools/cli.ts theme <site>
-```
-- Raises the theme version (2.0.9 → 2.0.10). Add `--keep-version` only if the user asks.
-- Takes a few minutes, so use a long timeout.
-- If it fails, find the cause in `tools/`, fix it, and build again. Don't hand over a broken build.
+## 3. Convert all pages
+Use existing tools where useful, but adapt them as needed so the canonical theme is updated rather than generating a standalone per-site child theme.
+- Produce Kadence-compatible markup for every actual page.
+- Use Kadence controls first for normal layout and styling.
+- Add classes only for styling Kadence cannot provide.
+- Keep custom block and graphic decisions consistent with the user's explicit instructions and source markers.
+- Keep normal content editable; never convert a whole page into one HTML block or static PHP template.
 
-## 4. Check
-- `delivery/<site>/<slug>-<version>.zip` exists, and only one zip is there.
-- Unzip it into the scratchpad and run `php -l` on every `inc/*.php` and `graphic/**/*.php`.
-- `delivery/<site>/kadence/<page>.html` exists and isn't empty for every page in `delivery/<site>/.build/manifest.json`.
-- `delivery/<site>/GUIDE.md` exists.
-- The build log has no `✗` lines. Report any warnings to the user.
-- Optional, if the user asks to see it running: `npx tsx tools/cli.ts dev <site>` → http://localhost:8088
-  (admin / admin). This is another build, so the same clash rule applies.
+## 4. Integrate into the canonical theme
+`universal-astra-child/` is the only theme source of truth. Merge changes incrementally; never recreate it from a single site or remove existing brands.
 
-## 5. Hand over
-Short reply, with clickable links:
-- the zip `delivery/<site>/<zip>`
-- the Kadence code folder `delivery/<site>/kadence/`
-- `delivery/<site>/GUIDE.md`
-- the numbers: pages, graphics, theme version
-- anything that failed or looked wrong
+- Add/update `brands/<brand>/style.css` and `script.js` only for brand-specific CSS/JS.
+- CSS/JS for classes used on Kadence blocks goes in that brand folder.
+- Register reusable custom blocks globally in `blocks/`; blocks must always be available across all brands.
+- Keep block-specific implementation and CSS/JS together in `blocks/<block-name>/`.
+- Keep graphic-specific implementation and CSS/JS together in `graphics/<brand>/<graphic-name>/`.
+- Keep shared PHP in `inc/`.
+- Avoid duplicated CSS/JS; use narrow class scopes.
+- Keep JavaScript only for interactions not already provided by Kadence, WordPress, or Astra.
 
-Remind them in one line that the graphics and animations are already in the Kadence code: GUIDE.md only shows where
-they are. Don't paste page code into the chat (pages are hundreds of KB) unless they ask for a small piece.
+## 5. Brand selector
+The Customizer brand selector must list registered brands and persist the selected brand. Only the selected brand's stylesheet and script may be enqueued. Never condition custom block registration on the selected brand. Verify correct URLs, filesystem paths, enqueue dependencies, and editor CSS behavior.
 
-## Graphic or Kadence?
-That's decided in the HTML, not here: elements with `data-graphic` (or a class in `graphics: [...]` in
-`site.config.ts`) become graphic blocks; everything else becomes Kadence blocks. If the user wants a section switched,
-change the HTML or the config, then build again.
+## 6. Validate and package
+- Check page count against the site's actual configured page list.
+- Verify every page has non-empty Kadence markup and the guide.
+- Run available PHP syntax checks and relevant converter/build checks.
+- Verify brand assets, global block registration, and the selected-brand loading logic.
+- Test in local WordPress if configured. Report only tests that actually ran.
+- Build `delivery/universal-astra-child/universal-astra-child.zip` from the complete canonical theme source.
+- Deliver the updated ZIP, all Kadence page files for the integrated site, and `delivery/<site>/GUIDE.md`.
+- Summarize added/changed brand assets, blocks, graphics, page count, and validation outcomes.
+
+Do not delete old theme ZIPs, alter source website files, or claim the theme is fully tested when only static checks were performed.
