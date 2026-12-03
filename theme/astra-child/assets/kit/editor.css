@@ -15,8 +15,11 @@
 }
 
 /* No WordPress spacing between blocks (the blocks' own margins are in their Kadence settings). */
-.editor-styles-wrapper .is-root-container > .wp-block,
-.editor-styles-wrapper .block-editor-block-list__layout > .wp-block { margin-block: 0; max-width: none; }
+/* Not the width of Sections and not the margins of Icon Lists: the site CSS sets those on the block itself. */
+.editor-styles-wrapper .is-root-container > .wp-block:not(.kit-list),
+.editor-styles-wrapper .block-editor-block-list__layout > .wp-block:not(.kit-list) { margin-block: 0; }
+.editor-styles-wrapper .is-root-container > .wp-block:not(.kadence-column),
+.editor-styles-wrapper .block-editor-block-list__layout > .wp-block:not(.kadence-column) { max-width: none; }
 .editor-styles-wrapper .is-root-container { padding: 0; }
 .editor-styles-wrapper .block-list-appender { display: none; }
 
@@ -39,6 +42,29 @@
   letter-spacing: inherit !important;
 }
 
+/* The button's text sits where the site CSS of the button puts it (centred, at the start …). */
+.editor-styles-wrapper .kit-btn-styled > .btn-inner-wrap { justify-content: inherit; }
+.editor-styles-wrapper .kit-btn-styled > .btn-inner-wrap,
+.editor-styles-wrapper .kit-btn-styled .tooltip-ref-wrap,
+.editor-styles-wrapper .kit-btn-styled .kt-button { gap: inherit; }
+/* Text and arrow on one line, like the link's own text and icon on the site. */
+.editor-styles-wrapper .kit-btn-styled .kt-button-text { display: inline-flex; align-items: center; gap: inherit; white-space: nowrap; }
+
+/* A Section's inner box fills the Section (Kadence does this on the site). */
+.editor-styles-wrapper .kadence-column > .kadence-inner-column-inner { flex: 1 1 auto; }
+
+/* A text block the site lays out as flex or grid (price: sign, number, note): the editor's wrappers inside it pass that
+   layout on to the text, as on the site, where they do not exist. */
+.editor-styles-wrapper .wp-block-kadence-advancedheading.kb-adv-text > .kadence-advancedheading-text,
+.editor-styles-wrapper .wp-block-kadence-advancedheading.kb-adv-text > .kadence-advancedheading-text > .kb-adv-heading-inner {
+  display: inherit;
+  flex-flow: inherit;
+  align-items: inherit;
+  justify-content: inherit;
+  gap: inherit;
+  grid-template-columns: inherit;
+}
+
 /* A mega menu in the editor: the content area holds the site's panel classes (.mega …), which on the site hide
    the panel until its menu item is hovered and place it under the header. Here it is always shown, in place. */
 .editor-styles-wrapper .is-root-container.kit-mega-root {
@@ -56,3 +82,17 @@
 .editor-styles-wrapper .block-editor-block-list__block.kit-list:has(> .kt-svg-icon-list-container) {
   display: block !important;
 }
+.editor-styles-wrapper .kit-list > .kt-svg-icon-list-container,
+.editor-styles-wrapper .kit-list > .kt-svg-icon-list-container > .kit-list { margin: 0 !important; }
+.editor-styles-wrapper .kit-list > .kt-svg-icon-list-container > .kit-list { padding: 0 !important; border: 0 !important; background: none !important; }
+/* The icon keeps its size: round boxes stay round. */
+.editor-styles-wrapper .kb-icon-list-single-wrap { display: flex; }
+.editor-styles-wrapper .kb-icon-list-single-wrap,
+.editor-styles-wrapper .kt-svg-icon-list-single,
+.editor-styles-wrapper .kt-svg-icon-list-single svg { flex: none; }
+
+/* Astra's front-end place for raised and lowered text (a price's sign). */
+:where(.editor-styles-wrapper) sup,
+:where(.editor-styles-wrapper) sub { position: relative; }
+:where(.editor-styles-wrapper) sup { top: -0.5em; }
+:where(.editor-styles-wrapper) sub { bottom: -0.25em; }

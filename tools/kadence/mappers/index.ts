@@ -8,6 +8,8 @@
  *       a box holding only an icon (.ico)               → one Icon block (background colour/width/height/radius)
  *   2a. a page's top-level <section>                    → Row Layout      (row.ts)
  *   2b. <ul>/<ol> of text-only items                    → Icon List       (list.ts)
+ *   2c. blog cards (config "posts")                     → Kadence Posts   (posts.ts)
+ *   2d. FAQ lists → Rank Math FAQ (faq.ts); <table> → Table (table.ts); equal card grids → Row with columns (gridrow.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
  *   4. links with only text                             → Buttons         (button.ts), grouped with their neighbours
  *   5. holds links and no loose text                    → Column
@@ -24,6 +26,10 @@ import { graphicBlock } from "./graphic.ts";
 import { imageBlock } from "./image.ts";
 import { ROW_TAG, rowBlock } from "./row.ts";
 import { isSimpleList, listBlock } from "./list.ts";
+import { faqBlock, isFaq } from "./faq.ts";
+import { isTable, tableBlock } from "./table.ts";
+import { postsBlock } from "./posts.ts";
+import { gridRowBlock, isGridRow } from "./gridrow.ts";
 import { boxedIconBlock, holdsOnlyIcon, iconBlock, isIcon } from "./icon.ts";
 
 const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
@@ -38,6 +44,9 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
     return "";
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
+  if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
+  if (isTable(el)) return tableBlock(el, ctx);
+  if (isFaq(el)) return faqBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
   // An icon on its own: the theme's Icon block (SVG code, size, colour in the sidebar), mappers/icon.ts.
   if (isIcon(el)) return iconBlock(el, ctx);
@@ -45,6 +54,7 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (el.name === "svg") return textRunBlock([el], ctx);
   if (el.name === ROW_TAG && !ctx.inRow) return rowBlock(el, ctx);
   if (isSimpleList(el)) return listBlock(el, ctx);
+  if (isGridRow(el, ctx)) return gridRowBlock(el, ctx);
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
   // A box that holds only an icon (<span class="ico"><svg class="i">): ONE Icon block with its background settings.

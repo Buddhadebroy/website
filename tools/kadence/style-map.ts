@@ -150,7 +150,8 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
     return { row: "horizontal", "row-reverse": "horizontal-reverse", column: "vertical", "column-reverse": "vertical-reverse" }[v.flexDirection ?? ""];
   });
   const horizontal = dir.some((x) => /^horizontal/.test(String(x)));
-  if (!has(dyn, "display", "flex-direction") && dir.some((x) => x !== "" && x !== "vertical")) a.direction = dir;
+  // A rule that shows/hides the element (display) is kept on the block itself, so the direction is still a setting.
+  if (!has(dyn, "flex-direction") && dir.some((x) => x !== "" && x !== "vertical")) a.direction = dir;
   const isRow = (i: number) => /^horizontal/.test(String(dir.slice(0, i + 1).filter((x) => x !== "").pop() ?? ""));
   const valign = (v?: string) =>
     ({ normal: "stretch", stretch: "stretch", "flex-start": "top", start: "top", center: "center", "flex-end": "bottom", end: "bottom" })[v ?? ""];

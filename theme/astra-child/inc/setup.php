@@ -18,6 +18,18 @@ add_action(
 	}
 );
 
+/* The selected brand's own PHP (brands/<brand>/functions.php, optional). Never another brand's. */
+add_action(
+	'after_setup_theme',
+	static function () {
+		$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+		if ( $brand && is_readable( $brand['dir'] . '/functions.php' ) ) {
+			require_once $brand['dir'] . '/functions.php';
+		}
+	},
+	20
+);
+
 /** The selected brand's hand-written file (style.css, script.js), or null when it is missing or empty. */
 function astra_child_brand_file( $name ) {
 	$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;

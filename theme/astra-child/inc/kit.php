@@ -208,9 +208,9 @@ function astra_child_clean_kadence_css( $css ) {
 		$css
 	);
 	$css = (string) preg_replace( '/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)display:flex;\}/', '', $css );
-	// Icon List: Kadence 3.9 always resets the list block's own top/bottom margin (its margin setting goes on the
-	// inner <ul>), which cancels the site CSS margin of a converted list (.plan ul{margin-top:26px}).
-	$css = (string) preg_replace( '/\.wp-block-kadence-iconlist\.kt-svg-icon-list-items' . $id . ':not\(\.this-stops-third-party-issues\)\{margin-top:0px;margin-bottom:0px;\}/', '', $css );
+	// Icon List: Kadence 3.9 always sets the list block's own top/bottom margin (0, or 1.5rem below when its margin
+	// setting is empty), which cancels the site CSS margin of a converted list (.plan ul{margin-top:26px}).
+	$css = (string) preg_replace( '/\.wp-block-kadence-iconlist\.kt-svg-icon-list-items' . $id . ':not\(\.this-stops-third-party-issues\)\{(?:margin-top:0px;)?margin-bottom:(?:0px|var\(--global-kb-spacing-sm, 1\.5rem\));\}/', '', $css );
 	return (string) preg_replace_callback(
 		'/(\.kb-btn' . $id . '\.kb-button\{)([^}]*)\}/',
 		static function ( $m ) {
@@ -279,10 +279,11 @@ add_filter(
 	'register_block_type_args',
 	static function ( $args, $name ) {
 		$extra = array();
-		if ( 0 === strpos( $name, 'kadence/' ) || 'core/image' === $name ) {
+		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'rank-math/faq-block' ), true ) ) {
 			$extra = array(
 				'kitAttrs' => array( 'type' => 'object' ),
 				'kitPage'  => array( 'type' => 'string' ),
+				'kitRows'  => array( 'type' => 'object' ),
 			);
 		} elseif ( 'core/block' === $name ) {
 			$extra = array( 'kitShared' => array( 'type' => 'string' ) );
@@ -291,6 +292,49 @@ add_filter(
 			$args['attributes'] = array_merge( (array) ( $args['attributes'] ?? array() ), $extra );
 		}
 		return $args;
+	},
+	10,
+	2
+);
+
+/* Converted tables: the classes go from the <figure> to the <table>, the row classes (kitRows) to their rows. */
+add_filter(
+	'render_block_core/table',
+	static function ( $html, $block ) {
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		if ( is_admin() || ! preg_match( '/\bkit-tbl\b/', $class ) ) {
+			return $html;
+		}
+		$rows = (array) ( $block['attrs']['kitRows'] ?? array() );
+		$p    = new WP_HTML_Tag_Processor( $html );
+		$n    = 0;
+		while ( $p->next_tag() ) {
+			$tag = $p->get_tag();
+			if ( 'FIGURE' === $tag ) {
+				$p->set_attribute( 'class', 'wp-block-table kit-tbl' );
+			} elseif ( 'TABLE' === $tag ) {
+				$p->set_attribute( 'class', trim( str_replace( 'kit-tbl', 'kit-tbl-t', $class ) ) );
+			} elseif ( 'TR' === $tag ) {
+				foreach ( preg_split( '/\s+/', (string) ( $rows[ $n ] ?? '' ), -1, PREG_SPLIT_NO_EMPTY ) as $c ) {
+					$p->add_class( $c );
+				}
+				++$n;
+			}
+		}
+		return $p->get_updated_html();
+	},
+	10,
+	2
+);
+
+/* FAQ blocks (Rank Math) open and close with one shared script, loaded only where there is one. */
+add_filter(
+	'render_block_rank-math/faq-block',
+	static function ( $html, $block ) {
+		if ( ! is_admin() && preg_match( '/\bkit-faq\b/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
+			wp_enqueue_script( 'astra-child-kit-faq', astra_child_kit_url( 'faq.js' ), array( 'jquery' ), astra_child_kit_ver( 'faq.js' ), true );
+		}
+		return $html;
 	},
 	10,
 	2

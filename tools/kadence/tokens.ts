@@ -290,6 +290,14 @@ export class Tokenizer {
       .replace(/(<[a-z][^<>]*?\sstyle=")([^"]*)"/g, (_m, head: string, style: string) => `${head}${this.value(style)}"`);
   }
 
+  /** Drawings (graphics, inline SVG): the colours in style="…" and in fill/stroke/stop-color attributes. */
+  drawing(html: string): string {
+    return html.replace(
+      /(\s(?:style|fill|stroke|stop-color|flood-color|lighting-color|color)=)("|')([^"']*)\2/g,
+      (_m, attr: string, q: string, v: string) => `${attr}${q}${this.value(v)}${q}`,
+    );
+  }
+
   /** The brand colours and fonts the Customizer section edits (data/tokens.json). */
   tokens(): Tokens {
     const fonts: Record<string, string> = {};

@@ -11,6 +11,13 @@
 	 * changed (inline style on the editor's element), nothing is saved.
 	 */
 	var timer = 0;
+	// Changes are collected while measuring and made together at the end (measuring after each one is slow on big pages).
+	var todo = [];
+	var later = function ( el, prop, value ) {
+		if ( el.style[ prop ] !== value ) {
+			todo.push( [ el, prop, value ] );
+		}
+	};
 	var inlineSelector = ( kit.inline || [] ).map( function ( c ) {
 		return '.' + ( window.CSS && CSS.escape ? CSS.escape( c ) : c );
 	} ).join( ',' );
@@ -69,7 +76,7 @@
 			PLACE.forEach( function ( prop ) {
 				var v = bs[ prop ];
 				if ( v && v !== DEFAULT[ prop ] && wrap.style[ prop ] !== v ) {
-					wrap.style[ prop ] = v;
+					later( wrap, prop, v );
 				}
 			} );
 		}
@@ -114,23 +121,128 @@
 		if ( ! list.length ) {
 			return;
 		}
-		var blocks = document.querySelectorAll( '.block-editor-block-list__block' );
-		for ( var i = 0; i < blocks.length; i++ ) {
-			var el = blocks[ i ];
-			for ( var j = 0; j < list.length; j++ ) {
-				var hit = false;
-				try {
-					hit = el.matches( list[ j ].sel );
-				} catch ( e ) {}
-				if ( hit && el.style.position !== list[ j ].pos ) {
-					el.style.position = list[ j ].pos;
+		for ( var j = 0; j < list.length; j++ ) {
+			var found = [];
+			try {
+				found = document.querySelectorAll( list[ j ].sel );
+			} catch ( e ) {}
+			for ( var i = 0; i < found.length; i++ ) {
+				if ( found[ i ].classList.contains( 'block-editor-block-list__block' ) ) {
+					later( found[ i ], 'position', list[ j ].pos );
 				}
 			}
 		}
 	};
+	/*
+	 * Icons inside text are images in the editor (rich text cannot hold an <svg>). They take the place and colour of
+	 * the site's icon: the site rules for .i / svg also apply to img.kit-i, drawn as a mask in the text colour.
+	 */
+	var iconsDone = false;
+	var iconRules = function () {
+		var symbols = document.querySelectorAll( '#kit-sprite symbol' );
+		if ( iconsDone || ! symbols.length ) {
+			return;
+		}
+		var part = /svg\.i(?![\w-])|\.i(?![\w-])|(^|[\s>+~,(])svg(?=$|[\s>+~,:)])/g;
+		var walk = function ( owner ) {
+			for ( var i = owner.cssRules.length - 1; i >= 0; i-- ) {
+				var r = owner.cssRules[ i ];
+				if ( r.selectorText ) {
+					if ( -1 !== r.selectorText.indexOf( 'kit-i[' ) || ! r.selectorText.match( part ) || ! r.style.cssText ) {
+						continue;
+					}
+					var sel = r.selectorText.replace( part, function ( m, before ) {
+						return ( before || '' ) + 'img.kit-i[data-i]';
+					} );
+					try {
+						owner.insertRule( sel + '{' + r.style.cssText + '}', i + 1 );
+					} catch ( e ) {}
+				} else if ( r.cssRules && r.insertRule ) {
+					walk( r );
+				}
+			}
+		};
+		for ( var k = 0; k < document.styleSheets.length; k++ ) {
+			var sheet = document.styleSheets[ k ];
+			if ( sheet.href && -1 !== sheet.href.indexOf( '/brands/' ) ) {
+				try {
+					walk( sheet );
+					iconsDone = true;
+				} catch ( e ) {}
+			}
+		}
+		if ( ! iconsDone ) {
+			return;
+		}
+		var blank = "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1 1'/%3E\")";
+		var css = 'img.kit-i[data-i]{content:' + blank + ';background-color:currentColor;-webkit-mask:var(--kit-i) center/contain no-repeat;mask:var(--kit-i) center/contain no-repeat;}';
+		for ( var s = 0; s < symbols.length; s++ ) {
+			var svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' + ( symbols[ s ].getAttribute( 'viewBox' ) || '0 0 24 24' ) + '" fill="none" stroke="#000" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' + symbols[ s ].innerHTML.replace( /currentColor/g, '#000' ) + '</svg>';
+			css += 'img.kit-i[data-i="' + symbols[ s ].id + '"]{--kit-i:url("data:image/svg+xml,' + encodeURIComponent( svg ) + '")}';
+		}
+		var tag = document.createElement( 'style' );
+		tag.textContent = css;
+		document.head.appendChild( tag );
+	};
+	/*
+	 * A text block with a site class: in the editor the class is on the wrapper and the Kadence settings are on the
+	 * element inside it; on the site both are one element. A box side both of them draw is drawn once (inside, where
+	 * the settings panel shows its changes).
+	 */
+	var textBoxes = function () {
+		var list = document.querySelectorAll( '.wp-block-kadence-advancedheading.block-editor-block-list__block' );
+		for ( var i = 0; i < list.length; i++ ) {
+			var wrap = list[ i ];
+			var inner = wrap.querySelector( ':scope > .kadence-advancedheading-text, :scope > [class*="kt-adv-heading"]' );
+			if ( ! inner ) {
+				continue;
+			}
+			var a = getComputedStyle( wrap );
+			var b = getComputedStyle( inner );
+			[ 'Top', 'Right', 'Bottom', 'Left' ].forEach( function ( side ) {
+				[ 'padding' + side, 'margin' + side, 'border' + side + 'Width' ].forEach( function ( prop ) {
+					if ( '0px' !== a[ prop ] && '0px' !== b[ prop ] && ( 0 !== prop.indexOf( 'margin' ) || a[ prop ] === b[ prop ] ) ) {
+						later( wrap, prop, '0px' );
+					}
+				} );
+			} );
+		}
+	};
+	/* List items are boxes in the editor, not <li>: kit-li is the class the site's li rules also apply to. */
+	var markItems = function () {
+		var list = document.querySelectorAll( '.kit-list .wp-block-kadence-listitem:not(.kit-li)' );
+		for ( var i = 0; i < list.length; i++ ) {
+			list[ i ].classList.add( 'kit-li' );
+		}
+	};
+	/*
+	 * Some of Kadence's editor rules win over the site CSS, which they do not do on the site: no top margin on an Icon
+	 * List, no maximum width or centring inside a Row or Section. They stay, but the site CSS comes first.
+	 */
+	var KADENCE = /^\.block-editor-block-list__block\[data-type="?kadence\/iconlist"?\]$|^\.wp-block-kadence-rowlayout \.block-editor-block-list__layout \.block-editor-block-list__block$/;
+	var weakRules = function () {
+		for ( var k = 0; k < document.styleSheets.length; k++ ) {
+			var sheet = document.styleSheets[ k ];
+			if ( ! sheet.href || ! /blocks-(iconlist|rowlayout|column)/.test( sheet.href ) ) {
+				continue;
+			}
+			try {
+				for ( var i = 0; i < sheet.cssRules.length; i++ ) {
+					var r = sheet.cssRules[ i ];
+					if ( r.selectorText && 0 !== r.selectorText.indexOf( ':where(' ) && ( KADENCE.test( r.selectorText ) || ( -1 !== r.selectorText.indexOf( 'section-is-flex) > .wp-block' ) && ( r.style.maxWidth || r.style.marginLeft ) ) ) ) {
+						r.selectorText = ':where(' + r.selectorText + ')';
+					}
+				}
+			} catch ( e ) {}
+		}
+	};
 	var placeInline = function () {
+		weakRules();
+		iconRules();
+		markItems();
 		placeRoot();
 		markButtons();
+		textBoxes();
 		placeItems();
 		placePositioned();
 		var boxes = document.querySelectorAll( '.kadence-inner-column-inner' );
@@ -140,6 +252,11 @@
 			if ( 'flex' !== cs.display || 0 !== cs.flexDirection.indexOf( 'column' ) ) {
 				continue;
 			}
+			// The site's text columns (columns: 3) need a normal block, as on the site.
+			if ( 'auto' !== cs.columnCount ) {
+				later( box, 'display', 'block' );
+				continue;
+			}
 			var ta = cs.textAlign;
 			var self = 'center' === ta ? 'center' : ( 'right' === ta || 'end' === ta ? 'flex-end' : 'flex-start' );
 			for ( var j = 0; j < box.children.length; j++ ) {
@@ -147,11 +264,15 @@
 				// One of the classes the site CSS makes inline-level (a flex child always reads as a block here).
 				if ( inlineSelector && child.matches( inlineSelector ) ) {
 					if ( child.style.alignSelf !== self ) {
-						child.style.alignSelf = self;
+						later( child, 'alignSelf', self );
 					}
 				}
 			}
 		}
+		todo.forEach( function ( t ) {
+			t[ 0 ].style[ t[ 1 ] ] = t[ 2 ];
+		} );
+		todo = [];
 	};
 	var inlineItems = function () {
 		if ( document.body.kitInline ) {

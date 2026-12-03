@@ -52,6 +52,8 @@ export interface SiteConfig {
    * like "div.ui[aria-hidden]". Elements with data-graphic="name" are always graphics (and get that name).
    */
   graphics?: string[];
+  /** Lists of blog cards: each becomes a Kadence Posts block showing the newest posts (selectors as in graphics), per page key. */
+  posts?: Record<string, string[]>;
 }
 
 export const defineSite = (config: SiteConfig): SiteConfig => config;

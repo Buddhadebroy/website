@@ -110,7 +110,7 @@
 									onClick: function () {
 										props.onChange( svg );
 									},
-									style: { height: '36px', justifyContent: 'center', padding: '6px', border: '1px solid ' + ( on ? 'var(--wp-admin-theme-color)' : '#ddd' ) },
+									style: { height: '36px', justifyContent: 'center', padding: '6px', border: '1px solid ' + ( on ? 'var(--wp-admin-theme-color)' : 'currentColor' ) },
 								},
 								el( 'span', { style: { width: '20px', height: '20px', display: 'block', lineHeight: 0 }, dangerouslySetInnerHTML: { __html: svg.replace( '<svg ', '<svg width="20" height="20" ' ) } } )
 							);
@@ -222,7 +222,7 @@
 					),
 					html
 						? el( wp.element.RawHTML, null, html )
-						: el( 'span', { style: { color: '#c00', lineHeight: 1.4 } }, 'Choose an icon or add SVG code in the block sidebar' )
+						: el( 'span', { style: { color: 'inherit', lineHeight: 1.4 } }, 'Choose an icon or add SVG code in the block sidebar' )
 				);
 			},
 			save: function () {

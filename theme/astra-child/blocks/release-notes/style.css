@@ -1,0 +1,41 @@
+/* Release Notes: the layout every design shares. Designs (templates/*.css) set shapes and layout only. Every colour is an Astra
+   global colour (Customize → Global → Colors) or a mix of them: 0 brand, 1 alternate, 2 headings, 3 text, 4 white, 5 light background. */
+.acr{--acr-p:var(--ast-global-color-0);--acr-on:var(--ast-global-color-4);--acr-head:var(--ast-global-color-2);--acr-txt:var(--ast-global-color-3);--acr-card:var(--ast-global-color-4);--acr-tint:var(--ast-global-color-5);--acr-mut:color-mix(in srgb,var(--acr-txt) 78%,var(--acr-card));--acr-line:color-mix(in srgb,var(--acr-txt) 16%,var(--acr-card));--acr-sh:color-mix(in srgb,var(--acr-head) 10%,transparent);--acr-r:12px;--acr-pill:999px;--acr-tag-r:999px;
+--acr-added:color-mix(in srgb,var(--acr-p) 70%,var(--acr-head));--acr-added-bg:color-mix(in srgb,var(--acr-p) 14%,var(--acr-card));--acr-improved:var(--acr-head);--acr-improved-bg:color-mix(in srgb,var(--acr-head) 9%,var(--acr-card));--acr-fixed:var(--acr-on);--acr-fixed-bg:color-mix(in srgb,var(--acr-txt) 88%,var(--acr-card));--acr-security:var(--acr-on);--acr-security-bg:var(--acr-head);--acr-removed:var(--acr-mut);--acr-removed-bg:var(--acr-tint);--acr-other:var(--acr-txt);--acr-other-bg:var(--acr-tint);
+display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start;color:var(--acr-txt)}
+.acr.acr-full{grid-template-columns:minmax(0,1fr)}
+.acr-side{position:sticky;top:120px;display:grid;gap:22px;min-width:0}
+.acr p.acr-label{margin:0 0 10px;font-size:13px;font-weight:500;line-height:1.4;color:var(--acr-mut);text-transform:uppercase;letter-spacing:.08em}
+.acr-filter{display:flex;flex-wrap:wrap;gap:6px}
+.acr .acr-filter button{border:1px solid var(--acr-line);background:var(--acr-card);border-radius:var(--acr-pill);padding:6px 14px;font:inherit;font-size:14px;line-height:1.4;cursor:pointer;color:var(--acr-head)}
+.acr .acr-filter button:hover{border-color:var(--acr-p)}
+.acr .acr-filter button.on{background:var(--acr-p);border-color:var(--acr-p);color:var(--acr-on)}
+.acr-filter button:focus-visible,.acr-index a:focus-visible{outline:2px solid var(--acr-p);outline-offset:2px}
+.acr-index{display:grid;gap:2px;max-height:52vh;overflow:auto}
+.acr .acr-index a{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:7px 12px;border-radius:min(var(--acr-r),10px);font-size:14.5px;line-height:1.5;color:var(--acr-txt);text-decoration:none}
+.acr .acr-index a:hover{background:var(--acr-tint);color:var(--acr-p)}
+.acr-index small{color:var(--acr-mut);font-size:12.5px}
+.acr-help strong{display:block;color:var(--acr-head)}
+.acr .acr-help p{margin:4px 0 8px;font-size:14px}
+.acr .acr-help a{color:var(--acr-p);font-weight:600;font-size:14.5px}
+.acr-list{position:relative;display:grid;gap:18px;min-width:0}
+.acr-rel{position:relative;scroll-margin-top:120px;min-width:0}
+.acr-card{background:var(--acr-card);border:1px solid var(--acr-line);border-radius:var(--acr-r);padding:22px 26px}
+.acr-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
+.acr .acr-h h2{margin:0;padding:0;font-size:24px;line-height:1.3;font-weight:600;letter-spacing:-.02em;color:var(--acr-head)}
+.acr-h time{font-size:14px;color:var(--acr-mut)}
+.acr-latest{font-size:12.5px;line-height:1.5;color:var(--acr-on);background:var(--acr-p);border-radius:var(--acr-tag-r);padding:3px 10px}
+.acr .acr-list ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.acr .acr-list li{display:flex;gap:12px;align-items:flex-start;margin:0;padding:0;font-size:15.5px;line-height:1.5}
+.acr .acr-rel[hidden],.acr .acr-list li[hidden]{display:none}
+.acr-text{min-width:0;overflow-wrap:anywhere}
+.acr-tag{flex:none;min-width:76px;text-align:center;font-size:12px;font-weight:500;line-height:1.5;border-radius:var(--acr-tag-r);padding:3px 10px;color:var(--acr-other);background:var(--acr-other-bg)}
+.acr-tag-added{color:var(--acr-added);background:var(--acr-added-bg)}
+.acr-tag-improved{color:var(--acr-improved);background:var(--acr-improved-bg)}
+.acr-tag-fixed{color:var(--acr-fixed);background:var(--acr-fixed-bg)}
+.acr-tag-security{color:var(--acr-security);background:var(--acr-security-bg)}
+.acr-tag-removed{color:var(--acr-removed);background:var(--acr-removed-bg)}
+.acr-empty{padding:24px;border:1px dashed currentColor;border-radius:8px;text-align:center}
+@media (max-width:960px){.acr{grid-template-columns:minmax(0,1fr);gap:28px}.acr-side{position:static}.acr-versions{display:none}}
+@media (max-width:640px){.acr-card{padding:18px}}
+@media (max-width:480px){.acr .acr-list li{flex-direction:column;gap:4px}}

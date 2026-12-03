@@ -21,7 +21,7 @@
 import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
 
-export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list";
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid";
 
 /** One converted element: what it became and how CSS can select it. */
 export interface Entry {
@@ -169,7 +169,7 @@ const INNER_COL = ":where(.kt-inside-inner-col)";
 const ROW_WRAP = ":where(.kt-row-column-wrap)";
 const ROW_COL = `${ROW_WRAP} > :where(.kit-row-col) > ${INNER_COL}`;
 /** Block types that put wrappers between an element and its children. */
-const WRAPPED = new Set<string>(["column", "row", "list"]);
+const WRAPPED = new Set<string>(["column", "row", "list", "grid"]);
 const ROW_PAD = /^padding.*$/;
 const ROW_LAYOUT = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*)$/;
 const MAX_VARIANTS = 16;
@@ -271,6 +271,7 @@ function rewriteSelector(
           const anyL = L.has("any");
           if (L.has("column") || anyL) via.push(`${INNER_COL} > `);
           if (L.has("row")) via.push(`${ROW_WRAP} > `, `${ROW_COL} > `);
+          if (L.has("grid")) via.push(`${ROW_WRAP} > `);
           if (L.has("list")) via.push(info[i].tag === "li" ? ":where(.kt-svg-icon-list-text) > " : ":where(ul.kt-svg-icon-list) > ");
           if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
@@ -316,6 +317,14 @@ function rewriteSelector(
         }
         changed = true;
       }
+      // Grid row (gridrow.ts): padding and grid go to the wrap that holds its columns.
+      if (subject.has("grid") && !hasPseudoElement) {
+        for (const v of variants) {
+          rowPad.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+          rowLayout.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+        }
+        changed = true;
+      }
       outer.push(...variants);
     });
   }).processSync(selector);
@@ -331,8 +340,10 @@ function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () =
         const t = n.value.toLowerCase();
         if (asFigure && t === "img") return ":where(figure)";
         // Kadence's own text span in an Icon List item is not one of the site's <span>s (a rule for the icon box
-        // the site had there, "li span{color:…}", would colour the item's text). Same specificity as before.
-        const notKadence = t === "span" ? ":not(.kt-svg-icon-list-text)" : "";
+        // the site had there, "li span{color:…}", would colour the item's text). Nor are the spans only the block
+        // editor has around a heading's text and a button. Same specificity as before.
+        // Likewise a rule for <div> must not style the wrapper <div>s Kadence adds (double padding, lost grids).
+        const notKadence = t === "div" ? ":not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list)" : t === "span" ? ":not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap)" : "";
         if (changedTags.has(t)) {
           onChange();
           return `:where(${t}${notKadence}, .kit-${t})`;

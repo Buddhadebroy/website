@@ -17,6 +17,8 @@ export interface ConvertContext {
   svgs: SvgStore;
   /** Inline <script> elements found in the content: the theme prints them on that page. */
   scripts: string[];
+  /** A list of blog cards (site.config.ts "posts"). */
+  isPosts?: (el: import("domhandler").Element) => boolean;
   /** Page or fragment name, used for graphic names. */
   where: string;
   /** Computed styles by data-kid (capture.ts). */

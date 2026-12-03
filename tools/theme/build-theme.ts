@@ -110,7 +110,7 @@ function writeSvgs(stage: string, kadence: KadenceResult) {
  * mega menus, footer, shared sections) each colour becomes an Astra global colour, a mix of them, or a brand colour,
  * and each font stack a font setting. data/tokens.json holds the brand colours and fonts the Customizer edits.
  */
-function tokenize(site: string, stage: string, pdir: string, palette: string[], fontFiles: Map<string, string>, configuredPrimary?: string) {
+function tokenize(site: string, stage: string, pdir: string, palette: string[], fontFiles: Map<string, string>, configuredPrimary?: string, graphics: { html: string }[] = []) {
   const tok = new Tokenizer(palette);
   const css = walk(join(stage, "assets")).filter((f) => f.endsWith(".css"));
   const html = [pdir, join(DIST, site)].filter(existsSync).flatMap((d) => walk(d)).filter((f) => f.endsWith(".html") && !f.includes("/.build/"));
@@ -130,6 +130,12 @@ function tokenize(site: string, stage: string, pdir: string, palette: string[], 
     log.ok(`primary button .${primary}${defaults.base ? ` (base .${defaults.base})` : ""}: Customize → Global → Buttons`);
   }
   for (const [f, text] of sources) writeFileSync(f, text);
+  // Graphics, and the drawings inside text (data/svgs.json).
+  for (const g of graphics) g.html = tok.drawing(g.html);
+  const svgFile = join(stage, "data", "svgs.json");
+  const svgs = JSON.parse(readFileSync(svgFile, "utf8")) as Record<string, string>;
+  for (const k of Object.keys(svgs)) if (typeof svgs[k] === "string") svgs[k] = tok.drawing(svgs[k]);
+  writeFileSync(svgFile, JSON.stringify(svgs) + "\n");
   const tokens = tok.tokens();
   writeFileSync(join(stage, "data", "tokens.json"), JSON.stringify(tokens, null, 1) + "\n");
   // The body and heading fonts as Google Fonts names, for Astra's typography settings (inc/class-brand.php).
@@ -302,7 +308,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
-    tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton);
+    tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
   // 4. Into the theme: replace only this brand's generated files (assets/ and data/ are all generated).

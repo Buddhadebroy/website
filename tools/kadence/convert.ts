@@ -90,6 +90,7 @@ interface Shared {
   dynamic: DynamicRule[];
   entries: Entry[];
   inlineCss: Map<string, string>;
+  posts: Map<string, (el: Element) => boolean>;
 }
 
 function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
@@ -107,6 +108,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     dynamic: s.dynamic,
     entries: s.entries,
     inlineCss: s.inlineCss,
+    isPosts: page ? s.posts.get(page) : undefined,
   };
 }
 
@@ -234,6 +236,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     dynamic,
     entries: [],
     inlineCss: new Map(),
+    // Only the listed selectors (not data-graphic or aria-hidden, which matcher() also accepts).
+    posts: new Map(Object.entries(config.posts ?? {}).map(([k, sel]) => [k, (el: Element) => el.attribs["data-graphic"] == null && el.attribs["aria-hidden"] !== "true" && matcher(sel)(el)])),
   };
   const scripts: Record<string, string[]> = {};
   let blocks = 0;
@@ -354,7 +358,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v6").update(html); // v6: grid column count
+  const hash = createHash("md5").update("v9").update(html); // v9: equal grid tracks
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

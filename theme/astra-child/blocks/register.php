@@ -4,6 +4,7 @@
  *
  *   <slug>/icon      every brand     blocks/icon/     (SVG icon with an optional background box)
  *   <slug>/graphic   brands that have graphics/<slug>/  blocks/graphic/  (the brand's UI mockups and drawings)
+ *   astra-child/release-notes  one block for all websites  blocks/release-notes/ (changelog read from a Git link)
  *
  * One implementation per block: blocks/<block>/block.json holds its settings, and each brand gets a copy named
  * <slug>/<block> in its own block category ("<Label>"), so pages keep their block names (multivendorx/icon …).
@@ -14,6 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/icon/icon.php';
+require_once __DIR__ . '/release-notes/release-notes.php';
 
 /**
  * Every icon of every brand's sprite (brands/<slug>/assets/icons.svg), as full SVG code for the Icon block's
@@ -63,8 +65,8 @@ function astra_child_block_meta( $block ) {
 /** The brands each block is registered for: block => list of brand arrays. */
 function astra_child_block_brands() {
 	$out = array(
-		'icon'    => array(),
-		'graphic' => array(),
+		'icon'          => array(),
+		'graphic'       => array(),
 	);
 	foreach ( astra_child_brands() as $slug => $brand ) {
 		$out['icon'][] = $brand;
@@ -83,6 +85,8 @@ add_action(
 		wp_register_script( 'astra-child-icon-block', $dir . '/icon/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' ), $ver, true );
 		wp_register_style( 'astra-child-icon-block', $dir . '/icon/style.css', array(), $ver );
 		wp_register_script( 'astra-child-graphic-block', $dir . '/graphic/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render' ), $ver, true );
+
+		wp_register_script( 'astra-child-release-notes-block', $dir . '/release-notes/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render', 'wp-api-fetch' ), $ver, true );
 
 		$render = array(
 			'icon'    => static function ( $brand ) {
@@ -112,6 +116,32 @@ add_action(
 				};
 			},
 		);
+
+		// One Release Notes block, for every website (the design is a setting). The earlier one-per-brand names still
+		// work on pages that have them, but are not offered in the inserter.
+		$release = astra_child_block_meta( 'release-notes' );
+		$names   = array( $release['name'] );
+		foreach ( astra_child_brands() as $slug => $brand ) {
+			$names[] = $slug . '/release-notes';
+		}
+		foreach ( $names as $i => $name ) {
+			register_block_type(
+				$name,
+				array(
+					'api_version'           => 3,
+					'title'                 => $release['title'],
+					'category'              => 'widgets',
+					'icon'                  => $release['icon'],
+					'description'           => $release['description'],
+					'keywords'              => $release['keywords'],
+					'attributes'            => $release['attributes'],
+					'supports'              => array( 'inserter' => 0 === $i ) + $release['supports'],
+					'render_callback'       => 'astra_child_release_render',
+					'editor_script_handles' => array( 'astra-child-release-notes-block' ),
+				)
+			);
+		}
+		wp_add_inline_script( 'astra-child-release-notes-block', 'window.ASTRA_CHILD_RELEASE_BLOCKS=' . wp_json_encode( $names ) . ';', 'before' );
 
 		foreach ( astra_child_block_brands() as $block => $brands ) {
 			$meta = astra_child_block_meta( $block );
@@ -167,6 +197,7 @@ add_action(
 		};
 		wp_add_inline_script( 'astra-child-icon-block', 'window.ASTRA_CHILD_ICON_BLOCKS=' . wp_json_encode( $names( 'icon' ) ) . ';', 'before' );
 		wp_add_inline_script( 'astra-child-icon-block', 'window.ASTRA_CHILD_ICON_LIBRARY=' . wp_json_encode( astra_child_icon_library() ) . ';', 'before' );
+		wp_add_inline_script( 'astra-child-release-notes-block', 'window.ASTRA_CHILD_RELEASE_TEMPLATES=' . wp_json_encode( astra_child_release_templates() ) . ';', 'before' );
 		$graphics = array();
 		foreach ( astra_child_block_brands()['graphic'] as $brand ) {
 			$runtime                                   = Astra_Child_Brand::all()[ $brand['slug'] ] ?? null;

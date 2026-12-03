@@ -2,17 +2,17 @@
  * <ul>/<ol> of text items → Kadence Icon List, every item editable.
  *
  * Items that start with a sprite icon (<svg class="i"><use href="#check"/></svg>, or a box that holds only one)
- * get that icon as the list item's Kadence icon (kadence-icons.ts), styled by the Icon List's own settings: icon
- * colour, size, background/padding/radius (the "stacked" style), gap to the text, alignment, the text's typography
- * and columns. Settings shared by most items go on the list; an item that differs (a purple globe among green
- * ticks) gets its own. A list with an icon Kadence does not have keeps the site's icons in the text.
+ * get that same icon as the list item's Kadence icon (registered by the theme, inc/icons.php), styled by the Icon
+ * List's own settings: icon colour, size, line width, background/padding/radius (the "stacked" style), gap to the
+ * text, alignment, the text's typography and columns. Settings shared by most items go on the list; an item that differs (a purple globe among green
+ * ticks) gets its own. A list where only some items have an icon keeps
+ * them in the text.
  * Without icons the site CSS draws the bullets (icon "").
  */
 import type { Element } from "domhandler";
 import { removeElement } from "domutils";
 import { iconList, listItem } from "../blocks.ts";
 import { color } from "../style-map.ts";
-import { kadenceIcon } from "../kadence-icons.ts";
 import { blockInfo } from "./attrs.ts";
 import { iconName, inlineOnly, isElement, richText } from "./classify.ts";
 import { takePage, type ConvertContext } from "./context.ts";
@@ -40,8 +40,8 @@ interface Lead {
   icon: string;
 }
 
-/** The icon an item starts with, when Kadence has it. */
-function leadIcon(li: Element): Lead | undefined {
+/** The sprite icon an item starts with; the theme registers it with Kadence (inc/icons.php). */
+function leadIcon(li: Element, ctx: ConvertContext): Lead | undefined {
   const first = li.children.find((c) => !(c.type === "text" && !c.data.trim()) && c.type !== "comment");
   if (!first || !isElement(first)) return undefined;
   let svg: Element | undefined;
@@ -52,7 +52,7 @@ function leadIcon(li: Element): Lead | undefined {
     if (kids.length === 1) (svg = kids[0]), (box = first);
   }
   const name = svg && iconName(svg);
-  const icon = name ? kadenceIcon(name) : undefined;
+  const icon = name && ctx.svgs.iconSvg(name) ? `fe_kit-${ctx.prefix}-${name}` : undefined;
   return svg && icon ? { node: box ?? svg, svg, box, icon } : undefined;
 }
 
@@ -62,6 +62,8 @@ function iconLook(lead: Lead, ctx: ConvertContext) {
   const s = get(lead.svg)?.desktop;
   const b = get(lead.box)?.desktop ?? s;
   const look: Record<string, unknown> = {};
+  const stroke = parseFloat(s?.strokeWidth ?? "");
+  if (stroke > 0 && stroke !== 2) look.width = stroke;
   const c = color(s?.color);
   if (c && c !== "transparent") look.color = c;
   const size = px(get(lead.svg)?.desktop.boxWidth);
@@ -115,7 +117,7 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
     if (cg !== undefined && dc > 1) attrs.columnGap = cg;
   }
 
-  const leads = items.map(leadIcon);
+  const leads = items.map((li) => leadIcon(li, ctx));
   const withIcons = leads.every(Boolean);
   if (withIcons) {
     const looks = leads.map((l) => iconLook(l!, ctx));
@@ -152,6 +154,12 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
         letterSpacing: "", family: "", google: false, style: "", weight: li.fontWeight && li.fontWeight !== "400" ? li.fontWeight : "",
         variant: "", subset: "", loadGoogle: true, color: color(li.color) ?? "", textTransform: "",
       };
+      // Kadence sets the text's look per list, not per item: what a highlighted item changes is left to the site CSS.
+      const differs = (p: "fontSize" | "lineHeight" | "fontWeight" | "color") => new Set(items.map((e) => kid(e)?.desktop[p])).size > 1;
+      if (differs("fontSize")) st.size = ["", "", ""];
+      if (differs("lineHeight")) st.lineHeight = ["", "", ""];
+      if (differs("fontWeight")) st.weight = "";
+      if (differs("color")) st.color = "";
       attrs.listStyles = [st];
     }
     const lis = items.map((item, i) => {
@@ -160,8 +168,8 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
       removeElement(leads[i]!.node);
       // The item's own settings: only where it differs from the list.
       const own: Record<string, unknown> = {};
-      if (leads[i]!.icon !== mainIcon) own.icon = leads[i]!.icon;
       const look = looks[i];
+      if (leads[i]!.icon !== mainIcon || look.width !== mainLook.width) own.icon = leads[i]!.icon;
       if (!same(look, mainLook)) {
         for (const [k, v] of Object.entries(look)) if (!same(v, mainLook[k])) own[k] = v;
         // Kadence applies an item's own colours and box only with the item's own style.
@@ -170,7 +178,8 @@ export function listBlock(el: Element, ctx: ConvertContext): string {
       if (item.attribs.class) own.className = item.attribs.class;
       return listItem(ctx.nextId(), richText(item, ctx.svgs).trim(), own);
     });
-    return iconList(uid, info.className, attrs, lis);
+    // kit-ilist: the gap between icon and text is the block's setting (assets/kit/bridge.css).
+    return iconList(uid, `kit-ilist ${info.className ?? ""}`.trim(), attrs, lis);
   }
 
   const lis = items.map((item) => {

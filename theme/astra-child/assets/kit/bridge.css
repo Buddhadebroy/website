@@ -60,6 +60,8 @@ figure.wp-block-image.kit-img { display: contents !important; }
    classes), and the site CSS draws the bullets. */
 .wp-block-kadence-iconlist.kit-list ul.kt-svg-icon-list { margin: 0; padding: 0; display: contents; }
 .wp-block-kadence-iconlist.kit-list .kt-svg-icon-list-single:empty { display: none; }
+/* A list with Kadence icons: the space between icon and text is the block's own setting, not also the site's gap. */
+.wp-block-kadence-iconlist.kit-ilist.kit-ilist .kt-svg-icon-list-item-wrap.kt-svg-icon-list-item-wrap { column-gap: 0; }
 /* The item's own content (inline svg + text) sits in Kadence's text span: let it act as the <li>'s children, so the
    site's flex/gap/alignment on the <li> reaches them as in the original. */
 .wp-block-kadence-iconlist.kit-list .kt-svg-icon-list-text { display: contents; }
@@ -76,7 +78,7 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
 .kit-page .site-content > .ast-container,
 .kit-page #primary,
 .kit-page .entry-content,
-.kit-page article.ast-article-single {
+.kit-page article.ast-article-single:not(.loop-entry) {
   display: block;
   max-width: none;
   width: auto;
@@ -86,4 +88,15 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
   border: 0;
 }
 .kit-page .entry-content > :where(*) { margin-block: 0; }
-.kit-page .entry-header { display: none; }
+.kit-page #primary article > .entry-header:not(.loop-entry *) { display: none; }
+
+/* Converted lists: the site CSS sets the space under a list, not Kadence (its default is 24px). */
+@layer kit { .wp-block-kadence-iconlist.kit-list { margin: 0; } }
+
+/* Tables: the theme puts the classes on the <table> (inc/kit.php). */
+figure.wp-block-table.kit-tbl { display: contents; }
+.kit-page table.kit-tbl-t { margin: 0; }
+
+/* Grid rows (tools/kadence/mappers/gridrow.ts): the columns sit in the inner wrap, so the row itself is one column. */
+.wp-block-kadence-rowlayout.kit-grid { grid-template-columns: none; grid-template-areas: none; justify-items: stretch; gap: 0; padding: 0; }
+.wp-block-kadence-rowlayout.kit-grid > .kt-row-column-wrap { max-width: none; width: 100%; }

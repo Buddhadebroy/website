@@ -37,7 +37,7 @@ export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
 /** "gridCols": the number of columns of a grid (the same at every width of a breakpoint, unlike their sizes). */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols";
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -108,6 +108,11 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       if (x !== defaults[p]) v[p] = x;
     }
     if (cs.display.indexOf("grid") !== -1 && cs.gridTemplateColumns !== "none") v.gridCols = String(cs.gridTemplateColumns.trim().split(/\s+/).length);
+    if (v.gridCols) {
+      const t = cs.gridTemplateColumns.trim().split(/\s+/).map(parseFloat);
+      v.gridEq = t.every((x) => Math.abs(x - t[0]) < 1.5) ? "1" : "0";
+    }
+    if ([cs.gridColumnStart, cs.gridColumnEnd, cs.gridRowStart, cs.gridRowEnd, cs.order].some((x) => x !== "auto" && x !== "0")) v.gridPlaced = "1";
     const mark = el.querySelector("mark");
     if (mark) {
       const ms = getComputedStyle(mark);
@@ -123,6 +128,7 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
     if (iconOnly || (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)) {
       const r = el.getBoundingClientRect();
       if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
+      if (el.tagName.toLowerCase() === "svg") v.strokeWidth = cs.strokeWidth;
       if (r.width) v.boxWidth = `${Math.round(r.width)}px`;
     }
     out[el.dataset.kid!] = v;

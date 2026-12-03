@@ -62,7 +62,7 @@ function astra_child_icon_style( $style, array $add ) {
 function astra_child_icon_render( array $attributes, $wrapper = '', $block_class = '', $label = '' ) {
 	$svg = trim( wp_kses( (string) ( $attributes['svg'] ?? '' ), astra_child_icon_kses() ) );
 	if ( '' === $svg || 0 !== stripos( $svg, '<svg' ) ) {
-		return current_user_can( 'edit_posts' ) ? '<p style="color:#c00">' . esc_html( trim( $label . ' icon without SVG code' ) ) . '</p>' : '';
+		return current_user_can( 'edit_posts' ) ? '<p>' . esc_html( trim( $label . ' icon without SVG code' ) ) . '</p>' : '';
 	}
 
 	// The block wrapper's classes, id and style (margin), without the block's own class.

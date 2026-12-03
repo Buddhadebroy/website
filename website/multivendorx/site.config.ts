@@ -77,6 +77,9 @@ ${ctx.read("footer.html")}
   // Add data-graphic="name" to any element in src/ to make it a graphic with that block name.
   graphics: [".hx-stage", ".hw-vis", ".bx-vis", ".bx-stage", ".wy2-vis", ".cx-vis", ".vis", ".tv-win", ".mvh-win", ".wy2-win", ".win", ".ui", ".art", ".pk-art", ".bl-art", ".pv-art", ".mr-art"],
 
+  // Blog cards → Kadence Posts. Per page: third-party-themes.html uses .bl-grid for theme cards.
+  posts: { home: [".bl-grid"], blog: [".bl-grid"], "blog-predictive-analytics": [".bl-grid"] },
+
   theme: {
     prefix: "mvx",
   },

@@ -4,13 +4,14 @@
  */
 ( function ( wp ) {
 	wp.hooks.addFilter( 'blocks.registerBlockType', 'kit/attributes', function ( settings, name ) {
-		if ( 0 !== name.indexOf( 'kadence/' ) && 'core/image' !== name ) {
+		if ( 0 !== name.indexOf( 'kadence/' ) && [ 'core/image', 'core/table', 'rank-math/faq-block' ].indexOf( name ) < 0 ) {
 			return settings;
 		}
 		return Object.assign( {}, settings, {
 			attributes: Object.assign( {}, settings.attributes, {
 				kitAttrs: { type: 'object' },
 				kitPage: { type: 'string' },
+				kitRows: { type: 'object' },
 			} ),
 		} );
 	} );
