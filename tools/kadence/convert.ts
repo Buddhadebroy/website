@@ -358,7 +358,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v9").update(html); // v9: equal grid tracks
+  const hash = createHash("md5").update("v10").update(html); // v10: stroke colour of icons
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

@@ -17,7 +17,7 @@ The user finishes a website first. When they say **“Update theme”**, update 
 
 `theme/astra-child/` (theme name **Astra Child**) is the source of truth. Update it incrementally and backward-compatibly. Code that is the same for every brand exists once — never copy it per brand.
 
-- `brands/<brand>/brand.json`: label and prefix (the brand registry). `brands/<brand>/assets/` and `data/`: generated site files. Optional `style.css` / `script.js`: only brand-specific CSS/JS.
+- `brands/<brand>/brand.json`: label and prefix (the brand registry). `brands/<brand>/assets/`: generated site files. The site's settings are not in the theme: they go into `theme/kadence-code/<site>/<site>-import.json.gz`, imported in Customize → Website Brand → Import (`inc/import.php`). Optional `style.css` / `script.js`: only brand-specific CSS/JS.
 - `inc/`: shared PHP — `brands.php` (registry, selector), `setup.php`, `class-brand.php` (the runtime every brand shares), `kit.php` (bootstrap, Kadence filters, CSS layers).
 - `assets/kit/`: shared CSS/JS for converted pages.
 - `blocks/<block-name>/`: shared custom blocks with their own CSS/JS; `blocks/register.php` registers each block for every brand (`<brand>/icon`, `<brand>/graphic`), always.

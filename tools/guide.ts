@@ -33,8 +33,9 @@ export function writeGuide(site: string): string {
 
   // The brand's files in the theme.
   const zipName = `${THEME_SLUG}.zip`;
+  // The site's settings: kept by the build in .build/data/ (in WordPress they come from the import file).
   const inZip = (path: string) => {
-    const f = join(THEME, "brands", site, path);
+    const f = join(buildDir(site), path);
     return existsSync(f) ? readFileSync(f, "utf8") : "";
   };
 
@@ -148,7 +149,8 @@ export function writeGuide(site: string): string {
   lines.push(`|---|---|`);
   lines.push(`| Theme zip (shared by every brand) | \`theme/${zipName}\` |`);
   if (megas.length) lines.push(`| Mega menu code | \`mega-menus/<name>.html\` |`);
-  lines.push(`| Page code, one file per page | \`<page>.html\` |`);
+  lines.push(`| **Import file: settings + every page** | \`${site}-import.json.gz\` |`);
+  lines.push(`| Page code, one file per page (the import already has it) | \`<page>.html\` |`);
   const imageDir = join(DIST, site, "images");
   const images = existsSync(imageDir) ? readdirSync(imageDir) : [];
   if (images.length) lines.push(`| Images for the Media Library (${images.length}) | \`images/\` |`);
@@ -169,7 +171,13 @@ export function writeGuide(site: string): string {
   lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate** (if **Astra Child** is already installed, choose **Replace current with uploaded**; the brand chosen in the older *Universal Astra Child* theme is kept).`);
   lines.push(`4. Appearance → Customize → **Website Brand** → **${manifest.site}** → Publish. Only ${manifest.site}'s CSS/JS, header and footer load; the ${manifest.site} Graphic and Icon blocks are available for every brand.`);
   lines.push("");
-  lines.push("After the brand is selected, the next wp-admin page you open fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
+  lines.push("");
+  h2("Import the website");
+  lines.push(`Appearance → **Customize** → **Website Brand** → **Import website settings** → choose \`${site}-import.json.gz\` → **Import**. The Customizer reloads with ${manifest.site} selected. The theme holds no website settings: this file brings them (which CSS and JS each page loads, header, menu, mega menus, colours, fonts, buttons, drawings, shared sections), and the header, menu, mega menus, footer and shared sections are created on that reload. Tick **Also create or update the pages** to create every page with its Kadence code too (pages with the same slug are replaced; otherwise paste the page files as below). Import again after every update.`);
+  lines.push("");
+  lines.push("The mega menu and menu steps below are only needed if you build them by hand instead.");
+  lines.push("");
+  lines.push("The import fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
   lines.push("");
   lines.push("**Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.");
   const sharedList = Object.values(sharedData);

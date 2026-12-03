@@ -6,7 +6,6 @@
  *   brands/<site>/assets/                   the site's css and js, icons.svg (icon sprite) + kit/{inline*.css,header-site.css}
  *                                           No fonts (Astra's Customizer typography serves them, data/fonts.json) and no
  *                                           images (Media Library: theme/kadence-code/<site>/images/, inc/media.php).
- *   brands/<site>/data/                     page and header settings (JSON)
  *   brands/<site>/brand.json                created once (label, prefix) when the brand is new
  *   patterns/<site>/                        footer, mega menu and shared-section block code (.html)
  *   graphics/<site>/<graphic>/graphic.php   one folder per graphic
@@ -14,10 +13,13 @@
  * script.js (optional). No page content goes in the theme: that is in theme/kadence-code/<site>/ (kadence/convert.ts).
  *
  *   theme/astra-child.zip
+ * Not in the theme: the site's settings (which CSS/JS each page loads, header, menu, colours, fonts, drawings …) and
+ * its pages go into one import file, theme/kadence-code/<site>/<site>-import.json.gz (Customize → Website Brand → Import,
+ * inc/import.php). Its settings also stay in .build/data/ for the guide.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { zipSync } from "fflate";
+import { gzipSync, zipSync } from "fflate";
 import postcss from "postcss";
 import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
@@ -312,11 +314,14 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
-  // 4. Into the theme: replace only this brand's generated files (assets/ and data/ are all generated).
+  // 4. Into the theme: replace only this brand's generated files (assets/ is all generated). Its settings (data/)
+  // are not part of the theme: they go into the import file, with the pages.
   rmSync(join(brandDir, "assets"), { recursive: true, force: true });
   rmSync(join(brandDir, "data"), { recursive: true, force: true });
   cpSync(join(stage, "assets"), join(brandDir, "assets"), { recursive: true });
-  cpSync(join(stage, "data"), join(brandDir, "data"), { recursive: true });
+  rmSync(join(buildDir(site), "data"), { recursive: true, force: true });
+  cpSync(join(stage, "data"), join(buildDir(site), "data"), { recursive: true });
+  writeImport(site, join(buildDir(site), "data"));
   rmSync(stage, { recursive: true, force: true });
 
   // 5. Graphics: graphics/<site>/<name>/graphic.php, rendered by the "<Site> Graphic" block (blocks/graphic/).
@@ -331,6 +336,30 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   }
   log.ok(`theme/astra-child: brands/${site}/ (${list.length} pages), graphics/${site}/ (${list2.length} graphics)`);
   return packageTheme();
+}
+
+/**
+ * theme/kadence-code/<site>/<site>-import.json.gz: the site's settings (every data/*.json, by name without .json)
+ * and its pages (slug, title, front page, Kadence code), for Customize → Website Brand → Import (inc/import.php).
+ */
+export function writeImport(site: string, dataDir: string) {
+  const data: Record<string, unknown> = {};
+  for (const f of walk(dataDir).filter((x) => x.endsWith(".json"))) {
+    data[relative(dataDir, f).split("\\").join("/").replace(/\.json$/, "")] = JSON.parse(readFileSync(f, "utf8"));
+  }
+  const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8")) as {
+    site: string;
+    pages: { slug: string; title: string; file: string; frontPage?: boolean }[];
+  };
+  const pages = manifest.pages
+    .filter((p) => existsSync(join(DIST, site, p.file)))
+    .map((p) => ({ slug: p.slug, title: p.title, ...(p.frontPage ? { front: true } : {}), content: readFileSync(join(DIST, site, p.file), "utf8") }));
+  const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1] ?? "";
+  const file = join(DIST, site, `${site}-import.json.gz`);
+  const json = JSON.stringify({ format: "astra-child-import", site, label: manifest.site, version, data, pages });
+  writeFileSync(file, gzipSync(new TextEncoder().encode(json), { level: 9 }));
+  log.ok(`${relative(ROOT, file)} (${(statSync(file).size / 1024).toFixed(0)} KB: settings + ${pages.length} pages) → Customize → Website Brand → Import`);
+  return file;
 }
 
 /** theme/astra-child.zip: the complete theme. */

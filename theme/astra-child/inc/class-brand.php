@@ -2,8 +2,8 @@
 /**
  * The runtime of an integrated brand (one instance per brand), shared by every brand.
  *
- * The converter writes each brand's site files into brands/<slug>/ (assets/, data/), patterns/<slug>/ and
- * graphics/<slug>/. This class turns them into the WordPress site:
+ * The converter writes each brand's site files into brands/<slug>/assets/, patterns/<slug>/ and graphics/<slug>/,
+ * and its settings into one import file (Customize → Website Brand → Import, inc/import.php). This class turns them into the WordPress site:
  *
  *   Always, for every brand   shortcodes [<prefix>_icon], [<prefix>_year], [<prefix>_graphic], the brand's synced
  *                             patterns (shared sections), and the data the shared blocks and filters need.
@@ -77,11 +77,19 @@ final class Astra_Child_Brand {
 
 	/* ------------------------------------------------------------------ Data */
 
-	/** A file from data/ as an array (cached). */
+	/**
+	 * One part of the website's settings (pages, header/menu, tokens …) as an array (cached): from its import
+	 * (Customize → Website Brand → Import, inc/import.php), else from data/<part>.json of themes built before imports.
+	 */
 	public function data( $name ) {
 		if ( ! isset( $this->cache[ $name ] ) ) {
-			$file                 = $this->dir . '/data/' . $name . '.json';
-			$this->cache[ $name ] = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$imported = astra_child_imported_data( $this->slug );
+			if ( $imported ) {
+				$this->cache[ $name ] = (array) ( $imported[ $name ] ?? array() );
+			} else {
+				$file                 = $this->dir . '/data/' . $name . '.json';
+				$this->cache[ $name ] = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			}
 		}
 		return $this->cache[ $name ];
 	}

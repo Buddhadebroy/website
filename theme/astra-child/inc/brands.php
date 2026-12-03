@@ -3,7 +3,8 @@
  * Brand registry and the Website Brand selector (Appearance → Customize → Website Brand).
  *
  * A brand is a folder brands/<slug>/ with brand.json: { "label": "MultiVendorX", "prefix": "mvx" }.
- * A brand is "integrated" when the converter has written its site files (brands/<slug>/data/pages.json); its
+ * A brand is "integrated" when it has a prefix and its website was imported (Customize → Website Brand → Import), or (themes
+ * built before imports) has brands/<slug>/data/pages.json; its
  * runtime is then the shared Astra_Child_Brand class (inc/class-brand.php).
  *
  * Only the selected brand's CSS, JS, header and footer load. Blocks are registered for every brand, always.
@@ -23,8 +24,9 @@ function astra_child_brands() {
 	if ( null !== $brands ) {
 		return $brands;
 	}
-	$brands = array();
-	$root   = get_stylesheet_directory() . '/brands';
+	$brands   = array();
+	$root     = get_stylesheet_directory() . '/brands';
+	$imported = (array) get_option( 'astra_child_imported', array() );
 	foreach ( glob( $root . '/*/brand.json' ) ?: array() as $file ) {
 		$slug = basename( dirname( $file ) );
 		if ( ! preg_match( '/^[a-z0-9-]+$/', $slug ) ) {
@@ -37,7 +39,7 @@ function astra_child_brands() {
 			'prefix'     => (string) ( $meta['prefix'] ?? '' ),
 			'dir'        => $root . '/' . $slug,
 			'uri'        => get_stylesheet_directory_uri() . '/brands/' . $slug,
-			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && file_exists( $root . '/' . $slug . '/data/pages.json' ),
+			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
 		);
 	}
 	ksort( $brands );

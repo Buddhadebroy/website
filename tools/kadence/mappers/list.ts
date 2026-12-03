@@ -46,14 +46,33 @@ function leadIcon(li: Element, ctx: ConvertContext): Lead | undefined {
   if (!first || !isElement(first)) return undefined;
   let svg: Element | undefined;
   let box: Element | undefined;
-  if (iconName(first)) svg = first;
+  if (iconName(first) || (first.name === "svg" && kadenceIcon(first, ctx))) svg = first;
   else if (first.name !== "svg" && first.children.every((c) => (c.type === "text" && !c.data.trim()) || (isElement(c) && !!iconName(c)))) {
     const kids = first.children.filter(isElement);
     if (kids.length === 1) (svg = kids[0]), (box = first);
   }
   const name = svg && iconName(svg);
-  const icon = name && ctx.svgs.iconSvg(name) ? `fe_kit-${ctx.prefix}-${name}` : undefined;
+  // Kadence's own icon when the drawing is one (a tick → fe_check, as on dualcube.com), else the brand's icon.
+  const icon = (svg && kadenceIcon(svg, ctx)) ?? (name && ctx.svgs.iconSvg(name) ? `fe_kit-${ctx.prefix}-${name}` : undefined);
   return svg && icon ? { node: box ?? svg, svg, box, icon } : undefined;
+}
+
+/** Drawings that are one of Kadence's built-in (Feather) icons, by their shape. */
+const KADENCE_ICONS: [RegExp, string][] = [
+  [/^(M5 12l5 5 9-10|M20 6 9 17l-5-5|M20 6L9 17l-5-5|points=20 6 9 17 4 12|M4 12l5 5L20 6|M5 13l4 4L19 7)$/, "fe_check"],
+  [/^(M18 6 6 18M6 6l12 12|M18 6L6 18M6 6l12 12)$/, "fe_x"],
+  [/^(M5 12h14M12 5l7 7-7 7|M5 12h14m-7-7 7 7-7 7)$/, "fe_arrowRight"],
+];
+
+/** The Kadence icon an <svg> (inline, or a sprite icon) draws, if it is one. */
+function kadenceIcon(svg: Element, ctx: ConvertContext): string | undefined {
+  const name = iconName(svg);
+  const code = name ? ctx.svgs.iconSvg(name) : "";
+  const shapes = name ? [...code.matchAll(/<(path|polyline)\b[^>]*?(?:\bd|\bpoints)="([^"]+)"/g)].map((m) => (m[1] === "polyline" ? "points=" : "") + m[2])
+    : svg.children.filter(isElement).map((e) => (e.name === "polyline" ? "points=" + (e.attribs.points ?? "") : e.name === "path" ? e.attribs.d ?? "" : "?"));
+  if (shapes.length !== 1) return undefined;
+  const d = shapes[0].trim().replace(/\s+/g, " ").replace(/,/g, " ");
+  return KADENCE_ICONS.find(([re]) => re.test(d))?.[1];
 }
 
 /** The look of one item's icon, as Kadence Icon List settings. */
@@ -64,7 +83,8 @@ function iconLook(lead: Lead, ctx: ConvertContext) {
   const look: Record<string, unknown> = {};
   const stroke = parseFloat(s?.strokeWidth ?? "");
   if (stroke > 0 && stroke !== 2) look.width = stroke;
-  const c = color(s?.color);
+  // A line icon is drawn in its stroke colour (stroke: var(--brand)), else in the text colour (currentColor).
+  const c = color(s?.strokeColor) ?? color(s?.color);
   if (c && c !== "transparent") look.color = c;
   const size = px(get(lead.svg)?.desktop.boxWidth);
   // The box around the icon (its own background, or the wrapper's): Kadence's "stacked" style.

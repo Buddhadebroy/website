@@ -26,7 +26,8 @@ blocks/register.php    registers every block for every brand (<slug>/icon, <slug
 blocks/icon/           Icon block: SVG + icon width/height/colour + background colour/width/height/radius
 blocks/release-notes/  Release Notes block: changelog from a Git link; templates/<name>.css are the designs
 blocks/graphic/        Graphic block: one of the brand's graphics (graphics/<slug>/)
-brands/<slug>/         brand.json (label, prefix) — generated: assets/, data/ — optional: style.css, script.js
+brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js
+                       (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
                        optional: functions.php (PHP only for that brand, loaded when it is selected; DualCube uses it)
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
 patterns/<slug>/       generated block code: footer, mega menus, shared sections
@@ -53,7 +54,7 @@ No colour or font is hardcoded in a brand's CSS or block code (`tools/kadence/to
 | Code and other fonts | Customize → *Brand* colours & fonts | `var(--kit-font-mono)`, `var(--kit-font-N)` |
 | Primary button (`.btn-primary`, `.btn-p` …) | Customize → Global → Buttons | `var(--kit-btn-bg)`, `--kit-btn-color`, `--kit-btn-radius` … |
 
-`brands/<slug>/data/tokens.json` and `buttons.json` hold the site's own values (the defaults). The button values are
+The import file's `tokens` and `buttons` hold the site's own values (the defaults). The button values are
 written into Astra's button settings once (`<prefix>_buttons_done`). Every other button style is a class rule written
 once in the site CSS (`.btn-ghost`, `.btn-o` …): button blocks carry only the class.
 

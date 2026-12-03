@@ -38,6 +38,9 @@ if [ -d "$K/images" ]; then
   done
   echo "media: $(ls "$K"/images | wc -l) images"
 fi
+# The site's settings, as the user imports them (Customize → Website Brand → Import): the import file, without its pages
+# (created below, as before).
+wp eval '$r = astra_child_import( (string) file_get_contents( "'"$K/$SITE-import.json.gz"'" ), array( "pages" => false, "select" => true ) ); echo is_wp_error( $r ) ? "import: " . $r->get_error_message() . "\n" : "import: settings of " . $r["label"] . "\n";'
 # Pages from the manifest.
 php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
 while IFS=$'\t' read -r slug title file front; do

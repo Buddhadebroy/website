@@ -37,7 +37,7 @@ export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
 /** "gridCols": the number of columns of a grid (the same at every width of a breakpoint, unlike their sizes). */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth";
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth" | "strokeColor";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -128,7 +128,7 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
     if (iconOnly || (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)) {
       const r = el.getBoundingClientRect();
       if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
-      if (el.tagName.toLowerCase() === "svg") v.strokeWidth = cs.strokeWidth;
+      if (el.tagName.toLowerCase() === "svg") (v.strokeWidth = cs.strokeWidth), (v.strokeColor = cs.stroke);
       if (r.width) v.boxWidth = `${Math.round(r.width)}px`;
     }
     out[el.dataset.kid!] = v;
