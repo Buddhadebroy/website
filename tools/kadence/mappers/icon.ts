@@ -1,5 +1,5 @@
 /**
- * Icons that stand on their own → the theme's Icon block (<site>/icon, theme-skeleton/icon/block): its SVG code,
+ * Icons that stand on their own → the theme's Icon block (<site>/icon, universal-astra-child/blocks/<site>-icon): its SVG code,
  * size and colour are settings in the block sidebar, and the theme prints the <svg> itself with its classes (no
  * wrapper), so the site CSS (".mm-i > svg.i", ".ico svg.i" …) styles it like on the site.
  *

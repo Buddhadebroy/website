@@ -10,7 +10,6 @@
  */
 import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
-import { unzipSync, strFromU8 } from "fflate";
 import postcss from "postcss";
 import { pathToFileURL } from "node:url";
 import { DIST, ROOT, SITES, buildDir } from "./lib/paths.ts";
@@ -33,25 +32,23 @@ export function writeGuide(site: string): string {
   const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[] };
 
   // The newest theme zip and the files in it.
-  const zips = readdirSync(out)
-    .filter((f) => f.endsWith(".zip"))
-    .map((f) => ({ f, t: statSync(join(out, f)).mtimeMs }))
-    .sort((a, b) => b.t - a.t);
-  const zipName = zips[0]?.f ?? "";
-  const zip = zipName ? unzipSync(readFileSync(join(out, zipName))) : {};
+  // The brand's files in the universal theme.
+  const UAC = join(ROOT, "universal-astra-child");
+  const zipName = "universal-astra-child.zip";
   const inZip = (path: string) => {
-    const k = Object.keys(zip).find((x) => x.endsWith(`/${path}`));
-    return k ? strFromU8(zip[k]) : "";
+    const f = join(UAC, "brands", site, path);
+    return existsSync(f) ? readFileSync(f, "utf8") : "";
   };
 
   // Graphics: label (first doc-comment line) and HTML.
   const graphics = new Map<string, { label: string; html: string }>();
-  for (const k of Object.keys(zip)) {
-    const m = /\/graphic\/parts\/([\w-]+)\.php$/.exec(k);
-    if (!m) continue;
-    const src = strFromU8(zip[k]);
-    const label = /\*\s+([^\n*][^\n]*)/.exec(src)?.[1].trim() ?? m[1];
-    graphics.set(m[1], { label, html: src.split("?>").slice(1).join("?>") });
+  const gdir = join(UAC, "graphics", site);
+  for (const name of existsSync(gdir) ? readdirSync(gdir) : []) {
+    const f = join(gdir, name, "graphic.php");
+    if (!existsSync(f)) continue;
+    const src = readFileSync(f, "utf8");
+    const label = /\*\s+([^\n*][^\n]*)/.exec(src)?.[1].trim() ?? name;
+    graphics.set(name, { label, html: src.split("?>").slice(1).join("?>") });
   }
 
   // Classes the site CSS animates (a rule with animation / animation-name), and what the site JS toggles on scroll.
@@ -151,7 +148,7 @@ export function writeGuide(site: string): string {
 
   lines.push(`| What | File |`);
   lines.push(`|---|---|`);
-  lines.push(`| Theme zip | \`${zipName}\` |`);
+  lines.push(`| Theme zip (shared by every brand) | \`delivery/universal-astra-child/${zipName}\` |`);
   if (megas.length) lines.push(`| Mega menu code | \`kadence/mega-menus/<name>.html\` |`);
   lines.push(`| Page code, one file per page | \`kadence/<page>.html\` |`);
   lines.push("");
@@ -161,9 +158,10 @@ export function writeGuide(site: string): string {
   h2("Upload the theme");
   lines.push("1. Plugins → Add New: install and activate **Kadence Blocks**.");
   lines.push("2. Appearance → Themes → Add New: install **Astra** (the parent theme, do not activate it).");
-  lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate**.`);
+  lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate** (if an older Universal Astra Child is installed, choose **Replace current with uploaded**).`);
+  lines.push(`4. Appearance → Customize → **Website Brand** → **${manifest.site}** → Publish. Only ${manifest.site}'s CSS/JS, header and footer load; the ${manifest.site} Graphic and Icon blocks are available for every brand.`);
   lines.push("");
-  lines.push("Activating fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
+  lines.push("After the brand is selected, the next wp-admin page you open fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
   const sharedList = Object.values(sharedData);
   if (sharedList.length) {
     lines.push("");

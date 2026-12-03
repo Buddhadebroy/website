@@ -15,8 +15,9 @@ wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPAT
 wp theme is-installed astra || wp theme install astra
 wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
 wp plugin activate kadence-blocks >/dev/null
-ZIP=$(ls -t $K/*.zip | head -1)
-wp theme install "$ZIP" --force --activate
+# The canonical Universal Astra Child theme, with this site's brand selected (Customize → Website Brand).
+wp theme install /kit/universal-astra-child/universal-astra-child.zip --force --activate
+wp theme mod set uac_active_brand "$SITE" >/dev/null
 # Pages from the manifest.
 php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
 while IFS=$'\t' read -r slug title file front; do
