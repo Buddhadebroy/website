@@ -330,9 +330,16 @@ function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () =
       if (n.type === "tag" && n.value !== "*") {
         const t = n.value.toLowerCase();
         if (asFigure && t === "img") return ":where(figure)";
+        // Kadence's own text span in an Icon List item is not one of the site's <span>s (a rule for the icon box
+        // the site had there, "li span{color:…}", would colour the item's text). Same specificity as before.
+        const notKadence = t === "span" ? ":not(.kt-svg-icon-list-text)" : "";
         if (changedTags.has(t)) {
           onChange();
-          return `:where(${t}, .kit-${t})`;
+          return `:where(${t}${notKadence}, .kit-${t})`;
+        }
+        if (notKadence) {
+          onChange();
+          return `${n.toString()}:where(${notKadence})`;
         }
       }
       return n.toString();

@@ -208,6 +208,9 @@ function astra_child_clean_kadence_css( $css ) {
 		$css
 	);
 	$css = (string) preg_replace( '/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)display:flex;\}/', '', $css );
+	// Icon List: Kadence 3.9 always resets the list block's own top/bottom margin (its margin setting goes on the
+	// inner <ul>), which cancels the site CSS margin of a converted list (.plan ul{margin-top:26px}).
+	$css = (string) preg_replace( '/\.wp-block-kadence-iconlist\.kt-svg-icon-list-items' . $id . ':not\(\.this-stops-third-party-issues\)\{margin-top:0px;margin-bottom:0px;\}/', '', $css );
 	return (string) preg_replace_callback(
 		'/(\.kb-btn' . $id . '\.kb-button\{)([^}]*)\}/',
 		static function ( $m ) {
