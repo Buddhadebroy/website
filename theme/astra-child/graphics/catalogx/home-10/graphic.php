@@ -3,7 +3,7 @@
  * home-10 (bc-art)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

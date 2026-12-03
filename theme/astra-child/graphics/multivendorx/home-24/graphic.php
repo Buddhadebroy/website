@@ -3,7 +3,7 @@
  * home-24 (cx-vis)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

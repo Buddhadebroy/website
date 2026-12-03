@@ -1,0 +1,1065 @@
+<?php
+/**
+ * The runtime of an integrated brand (one instance per brand), shared by every brand.
+ *
+ * The converter writes each brand's site files into brands/<slug>/ (assets/, data/), patterns/<slug>/ and
+ * graphics/<slug>/. This class turns them into the WordPress site:
+ *
+ *   Always, for every brand   shortcodes [<prefix>_icon], [<prefix>_year], [<prefix>_graphic], the brand's synced
+ *                             patterns (shared sections), and the data the shared blocks and filters need.
+ *   Only the selected brand   page CSS/JS, CSS layers, icon sprite, body classes, editor canvas CSS, Astra header,
+ *                             menu and mega menus, footer and full-width kit pages.
+ *
+ * Everything WordPress stores keeps the brand's prefix (post type <prefix>_mega, meta _<prefix>_*, options
+ * <prefix>_*_done), so sites set up with the earlier per-brand runtime keep working.
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** One integrated brand. */
+final class Astra_Child_Brand {
+
+	/** @var string brands/<slug>/ */
+	public $slug;
+	/** @var string MultiVendorX */
+	public $label;
+	/** @var string mvx */
+	public $prefix;
+	/** @var string Path of brands/<slug>/ */
+	public $dir;
+	/** @var string URL of brands/<slug>/ */
+	public $uri;
+	/** @var string Path of patterns/<slug>/ */
+	public $patterns_dir;
+	/** @var string Path of graphics/<slug>/ */
+	public $graphics_dir;
+
+	/** @var array data/*.json cache */
+	private $cache = array();
+	/** @var string|null */
+	private $page_key = null;
+	/** @var array|null */
+	private $shared_ids = null;
+	/** @var array<string,string> */
+	private $pattern_cache = array();
+
+	/** @var Astra_Child_Brand[] */
+	private static $all = array();
+
+	/** Every integrated brand: slug => instance. */
+	public static function all() {
+		if ( ! self::$all ) {
+			foreach ( astra_child_brands() as $slug => $b ) {
+				if ( $b['integrated'] ) {
+					self::$all[ $slug ] = new self( $b );
+				}
+			}
+		}
+		return self::$all;
+	}
+
+	/** The selected brand, when it is integrated. */
+	public static function active() {
+		return self::all()[ astra_child_active_brand() ] ?? null;
+	}
+
+	private function __construct( array $b ) {
+		$this->slug         = $b['slug'];
+		$this->label        = $b['label'];
+		$this->prefix       = $b['prefix'];
+		$this->dir          = $b['dir'];
+		$this->uri          = $b['uri'];
+		$this->patterns_dir = get_stylesheet_directory() . '/patterns/' . $b['slug'];
+		$this->graphics_dir = get_stylesheet_directory() . '/graphics/' . $b['slug'];
+	}
+
+	/* ------------------------------------------------------------------ Data */
+
+	/** A file from data/ as an array (cached). */
+	public function data( $name ) {
+		if ( ! isset( $this->cache[ $name ] ) ) {
+			$file                 = $this->dir . '/data/' . $name . '.json';
+			$this->cache[ $name ] = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		}
+		return $this->cache[ $name ];
+	}
+
+	/** Version of a brand file, for cache busting. */
+	public function ver( $file ) {
+		$path = $this->dir . '/' . ltrim( $file, '/' );
+		return file_exists( $path ) ? (string) filemtime( $path ) : astra_child_version();
+	}
+
+	/**
+	 * Key of the page being shown ("home", "pricing" …), or '' for normal WordPress pages.
+	 * Every page pasted from theme/kadence-code/<site>/ carries its key ("kitPage"), so the slug can be anything.
+	 */
+	public function page_key() {
+		if ( null !== $this->page_key ) {
+			return $this->page_key;
+		}
+		$this->page_key = '';
+		$pages          = $this->data( 'pages' );
+		if ( is_singular() ) {
+			$id      = get_queried_object_id();
+			$content = (string) get_post_field( 'post_content', $id );
+			$slug    = (string) get_post_field( 'post_name', $id );
+			if ( preg_match( '/"kitPage":"([a-z0-9_-]+)"/', $content, $m ) && isset( $pages[ $m[1] ] ) ) {
+				$this->page_key = $m[1];
+			} elseif ( isset( $pages[ $slug ] ) && false !== strpos( $content, 'wp:kadence/' ) ) {
+				$this->page_key = $slug;
+			}
+		}
+		return $this->page_key;
+	}
+
+	/** Settings of the page being shown (CSS, JS, body classes), or the site-wide defaults. */
+	public function page() {
+		$pages = $this->data( 'pages' );
+		$key   = $this->page_key();
+		return $key ? $pages[ $key ] : ( $pages['_default'] ?? array() );
+	}
+
+	/** Is this page built from the converter's Kadence code? */
+	public function is_kit_page() {
+		return '' !== $this->page_key();
+	}
+
+	/** Inline SVG drawing by hash (data/svgs.json), or ''. */
+	public function svg( $hash ) {
+		$svgs = $this->data( 'svgs' );
+		return isset( $svgs[ $hash ] ) ? (string) $svgs[ $hash ] : '';
+	}
+
+	/** Block code from patterns/<slug>/<name>.html (footer, mega/<key>, shared/<key>), or ''. */
+	public function pattern_file( $name ) {
+		$file = $this->patterns_dir . '/' . $name . '.html';
+		return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+
+	/* ------------------------------------------------------------- Graphics */
+
+	/** Every graphic: name => label (first line of each graphic.php doc comment). */
+	public function graphics() {
+		if ( ! isset( $this->cache['_graphics'] ) ) {
+			$list = array();
+			foreach ( glob( $this->graphics_dir . '/*/graphic.php' ) ?: array() as $file ) {
+				$head          = (string) file_get_contents( $file, false, null, 0, 400 ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				$name          = basename( dirname( $file ) );
+				$list[ $name ] = preg_match( '/\*\s+([^\n*][^\n]*)/', $head, $m ) ? trim( $m[1] ) : $name;
+			}
+			$this->cache['_graphics'] = (array) apply_filters( 'astra_child_graphics', $list, $this->slug );
+		}
+		return $this->cache['_graphics'];
+	}
+
+	/**
+	 * HTML of one graphic. Its root element gets the classes (kit-graphic kit-graphic-<name> + class), style and
+	 * other attributes, so there is no wrapper around the graphic's own HTML (the site CSS expects none).
+	 *
+	 * @param string $name Graphic name (folder in graphics/<slug>/).
+	 * @param array  $opt  class, style, attrs (more attributes), args (passed to graphic.php as $args).
+	 */
+	public function graphic( $name, $opt = array() ) {
+		$name = sanitize_key( $name );
+		$file = $this->graphics_dir . '/' . $name . '/graphic.php';
+		if ( '' === $name || ! file_exists( $file ) ) {
+			return current_user_can( 'edit_posts' ) ? '<p style="color:#c00">' . esc_html( $this->label ) . ': unknown graphic "' . esc_html( $name ) . '"</p>' : '';
+		}
+		ob_start();
+		$args = $opt['args'] ?? array(); // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals -- read by graphic.php.
+		include $file;
+		$html = trim( (string) ob_get_clean() );
+		$p    = new WP_HTML_Tag_Processor( $html );
+		if ( ! $p->next_tag() ) {
+			return $html;
+		}
+		foreach ( preg_split( '/\s+/', trim( 'kit-graphic kit-graphic-' . $name . ' ' . ( $opt['class'] ?? '' ) ) ) as $class ) {
+			$p->add_class( $class );
+		}
+		if ( ! empty( $opt['style'] ) ) {
+			$p->set_attribute( 'style', trim( (string) $p->get_attribute( 'style' ) . ';' . $opt['style'], ';' ) );
+		}
+		foreach ( (array) ( $opt['attrs'] ?? array() ) as $key => $value ) {
+			$p->set_attribute( $key, $value );
+		}
+		return $p->get_updated_html();
+	}
+
+	/* ------------------------------------------------ Shared sections (patterns) */
+
+	/** The synced pattern made for a shared section, or null. */
+	public function shared_post( $key ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'wp_block',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'meta_key'       => '_' . $this->prefix . '_shared_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+		return $found ? $found[0] : null;
+	}
+
+	/** Shared section key → synced pattern ID, for the ones that exist. */
+	public function shared_ids() {
+		if ( null === $this->shared_ids ) {
+			$this->shared_ids = array();
+			foreach ( array_keys( $this->data( 'shared' ) ) as $key ) {
+				$post = $this->shared_post( $key );
+				if ( $post ) {
+					$this->shared_ids[ $key ] = (int) $post->ID;
+				}
+			}
+		}
+		return $this->shared_ids;
+	}
+
+	/** Create the missing synced patterns (patterns/<slug>/shared/<key>.html, never changed after that). */
+	public function setup_shared() {
+		$created = array();
+		foreach ( $this->data( 'shared' ) as $key => $section ) {
+			$code = $this->pattern_file( 'shared/' . $key );
+			if ( '' === $code || $this->shared_post( $key ) ) {
+				continue;
+			}
+			$title = $this->label . ': ' . $section['title'];
+			$id    = wp_insert_post(
+				array(
+					'post_type'    => 'wp_block',
+					'post_title'   => $title,
+					'post_status'  => 'publish',
+					'post_content' => wp_slash( $code ),
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_' . $this->prefix . '_shared_key', $key );
+				$created[] = $title;
+			}
+		}
+		return $created;
+	}
+
+	/* ------------------------------------------------ Always, for every brand */
+
+	public function register_always() {
+		$p = $this->prefix;
+
+		// [<prefix>_icon arrow]: an icon from the sprite. [<prefix>_year]: the current year.
+		add_shortcode(
+			$p . '_icon',
+			static function ( $atts ) {
+				$atts = (array) $atts;
+				return astra_child_sprite_icon( $atts['name'] ?? ( $atts[0] ?? 'arrow' ) );
+			}
+		);
+		add_shortcode(
+			$p . '_year',
+			static function () {
+				return esc_html( wp_date( 'Y' ) );
+			}
+		);
+		// [<prefix>_graphic name="…" max_width="" class=""]
+		add_shortcode(
+			$p . '_graphic',
+			function ( $a ) {
+				$a = shortcode_atts( array( 'name' => '', 'max_width' => '', 'class' => '' ), $a );
+				$w = (int) $a['max_width'];
+				return $this->graphic( $a['name'], array( 'class' => sanitize_text_field( $a['class'] ), 'style' => $w ? "max-width:{$w}px;margin-inline:auto" : '' ) );
+			}
+		);
+
+		// Synced patterns for the shared sections: on activation, and once more in case that ran too early.
+		add_action( 'after_switch_theme', array( $this, 'setup_shared' ) );
+		add_action(
+			'admin_init',
+			function () {
+				if ( ! get_option( $this->prefix . '_shared_done' ) && current_user_can( 'edit_theme_options' ) ) {
+					$this->setup_shared();
+					update_option( $this->prefix . '_shared_done', 1, false );
+				}
+			}
+		);
+	}
+
+	/* ------------------------------------------------ Only the selected brand */
+
+	public function register_active() {
+		$this->register_assets();
+		$this->register_editor();
+		$this->register_layout();
+		$this->register_header();
+	}
+
+	/** Enqueue CSS and JS entries from data/pages.json. */
+	public function enqueue( array $page ) {
+		foreach ( (array) ( $page['css'] ?? array() ) as $i => $css ) {
+			$handle = 'astra-child-css-' . sanitize_title( basename( $css ) ) . '-' . $i;
+			if ( preg_match( '#^(https?:)?//#', $css ) ) {
+				wp_enqueue_style( $handle, $css, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+			} else {
+				wp_enqueue_style( $handle, $this->uri . '/' . $css, array(), $this->ver( $css ) );
+			}
+		}
+		foreach ( (array) ( $page['js'] ?? array() ) as $i => $js ) {
+			$handle = 'astra-child-js-' . sanitize_title( basename( $js ) ) . '-' . $i;
+			if ( preg_match( '#^(https?:)?//#', $js ) ) {
+				wp_enqueue_script( $handle, $js, array( 'jquery' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+			} else {
+				wp_enqueue_script( $handle, $this->uri . '/' . $js, array( 'jquery' ), $this->ver( $js ), true );
+			}
+		}
+	}
+
+	/**
+	 * The site's CSS, JS, fonts and icons. data/pages.json lists, for every page, the files its HTML page loaded.
+	 *
+	 * CSS layers, weakest first: wp (WordPress core and plugins), astra, kadence (Kadence's default block CSS), kit
+	 * (assets/kit/bridge.css resets), site (the site CSS, made for the Kadence markup). The CSS Kadence prints for a
+	 * block's own settings has no layer, so a setting changed in the Kadence sidebar always wins over the site CSS.
+	 */
+	private function register_assets() {
+		add_action(
+			'wp_enqueue_scripts',
+			function () {
+				$this->enqueue( $this->page() );
+				// The site's scripts use jQuery as $ (WordPress loads jQuery in no-conflict mode).
+				wp_add_inline_script( 'jquery-core', 'window.$=window.$||window.jQuery;' );
+				wp_enqueue_script( 'astra-child-kit-compat', astra_child_kit_url( 'compat.js' ), array( 'jquery' ), astra_child_kit_ver( 'compat.js' ), false );
+				wp_enqueue_style( 'astra-child-kit-inline', $this->uri . '/assets/kit/inline.css', array(), $this->ver( 'assets/kit/inline.css' ) );
+				wp_enqueue_style( 'astra-child-kit', astra_child_kit_url( 'bridge.css' ), array(), astra_child_kit_ver( 'bridge.css' ) );
+			},
+			20
+		);
+
+		/* <head> extras of the HTML page: preconnects, font preloads and small inline scripts. */
+		add_action(
+			'wp_head',
+			function () {
+				echo '<style id="astra-child-layers">@layer wp,astra,kadence,kit,site;</style>' . "\n";
+				foreach ( (array) ( $this->page()['head'] ?? array() ) as $tag ) {
+					echo str_replace( '{theme}', esc_url( $this->uri ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
+				}
+			},
+			1
+		);
+
+		/* Stylesheet links of WordPress, Astra and Kadence: imported into their layer. */
+		add_filter(
+			'style_loader_tag',
+			static function ( $tag, $handle, $href ) {
+				if ( is_admin() || ! $href ) {
+					return $tag;
+				}
+				$layer = astra_child_layer_of( $handle, $href );
+				if ( '' === $layer ) {
+					return $tag;
+				}
+				return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(' . $layer . ');</style>' . "\n";
+			},
+			10,
+			3
+		);
+		/* Their inline CSS (global styles, block library, Astra's dynamic CSS …): wrapped in the same layer. */
+		add_action( 'wp_print_styles', 'astra_child_layer_inline', 999 );
+		add_action( 'wp_print_footer_scripts', 'astra_child_layer_inline', 1 );
+
+		/* The icon sprite, right after <body>. */
+		add_action(
+			'wp_body_open',
+			function () {
+				$file = $this->dir . '/assets/img/icons.svg';
+				if ( file_exists( $file ) ) {
+					echo file_get_contents( $file ); // phpcs:ignore WordPress
+				}
+			}
+		);
+
+		/* The body classes of the HTML page (pg-home, pg-pricing …). */
+		add_filter(
+			'body_class',
+			function ( $classes ) {
+				if ( $this->is_kit_page() ) {
+					$classes   = array_merge( $classes, (array) ( $this->page()['body'] ?? array() ) );
+					$classes[] = 'kit-page';
+				}
+				return array_values( array_unique( $classes ) );
+			}
+		);
+
+		/* Keep the text exactly as written (no curly quotes) on kit pages. */
+		add_action(
+			'template_redirect',
+			function () {
+				if ( $this->is_kit_page() ) {
+					remove_filter( 'the_content', 'wptexturize' );
+				}
+			}
+		);
+
+		/* Inline <script>s that were inside the page content (data/scripts.json), after the page's own scripts. */
+		add_action(
+			'wp_footer',
+			function () {
+				$key = $this->page_key();
+				if ( $key ) {
+					foreach ( (array) ( $this->data( 'scripts' )[ $key ] ?? array() ) as $script ) {
+						echo $script . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
+					}
+				}
+			},
+			99
+		);
+	}
+
+	/** Editor canvas: the page's CSS (or the shared CSS), so text and graphics look like the site. */
+	private function register_editor() {
+		add_action(
+			'enqueue_block_assets',
+			function () {
+				// Only into the editor canvas (the page), never WordPress's own editor screen: the site CSS restyles
+				// buttons, links and lists, which breaks the toolbar and sidebars. WordPress turns this off while it
+				// collects the canvas styles (_wp_get_iframed_editor_assets), so "on" here means the outer screen.
+				if ( ! is_admin() || wp_should_load_block_editor_scripts_and_styles() ) {
+					return;
+				}
+				$pages = $this->data( 'pages' );
+				$post  = get_post();
+				$key   = $post && preg_match( '/"kitPage":"([a-z0-9_-]+)"/', (string) $post->post_content, $m ) ? $m[1] : '';
+				// The editor copies (*.editor.css): same rules without the "site" layer, because the editor's own CSS
+				// (WordPress, Kadence) is not layered there.
+				$css = array_map(
+					function ( $file ) {
+						$copy = preg_replace( '/\.css$/', '.editor.css', $file );
+						return file_exists( $this->dir . '/' . $copy ) ? $copy : $file;
+					},
+					(array) ( ( $pages[ $key ] ?? $pages['_default'] ?? array() )['css'] ?? array() )
+				);
+				$this->enqueue( array( 'css' => $css ) );
+				wp_enqueue_style( 'astra-child-kit-inline', $this->uri . '/assets/kit/inline.editor.css', array(), $this->ver( 'assets/kit/inline.editor.css' ) );
+				wp_enqueue_style( 'astra-child-kit', astra_child_kit_url( 'bridge.css' ), array(), astra_child_kit_ver( 'bridge.css' ) );
+				wp_enqueue_style( 'astra-child-kit-editor', astra_child_kit_url( 'editor.css' ), array(), astra_child_kit_ver( 'editor.css' ) );
+				// The icon sprite in the canvas, for graphics and icons (<use href="#name">), and the classes the site
+				// makes inline-level (data/inline-classes.json): assets/kit/sprite.js keeps them in place.
+				$sprite = $this->dir . '/assets/img/icons.svg';
+				$kit    = array(
+					'sprite' => file_exists( $sprite ) ? (string) file_get_contents( $sprite ) : '', // phpcs:ignore WordPress.WP.AlternativeFunctions
+					'inline' => array_values( (array) $this->data( 'inline-classes' ) ),
+					// The page's body classes (pg-home …) on the canvas body: much of the site CSS is written for them.
+					'body'   => array_values( array_map( 'sanitize_html_class', (array) ( ( $pages[ $key ] ?? array() )['body'] ?? array() ) ) ),
+					'root'   => array(),
+				);
+				// A mega menu: its blocks sit in the site's panel element (.mega …), so the editor's content area gets
+				// the panel's classes too, and editor.css keeps the panel visible there.
+				if ( $post && $this->prefix . '_mega' === $post->post_type ) {
+					$panel       = preg_split( '/\s+/', $this->mega_class( $post->ID ) . ' kit-mega-panel kit-mega-root' );
+					$kit['root'] = array_values( array_filter( array_map( 'sanitize_html_class', $panel ) ) );
+				}
+				wp_enqueue_script( 'astra-child-kit-sprite', astra_child_kit_url( 'sprite.js' ), array(), astra_child_kit_ver( 'sprite.js' ), true );
+				wp_add_inline_script( 'astra-child-kit-sprite', 'window.KIT_CANVAS=' . wp_json_encode( $kit ) . ';', 'before' );
+			}
+		);
+	}
+
+	/* --------------------------------------------------------- Footer, layout */
+
+	/** Content of a synced pattern by its title, or ''. */
+	private function pattern_by_title( $title ) {
+		if ( ! isset( $this->pattern_cache[ $title ] ) ) {
+			$found                         = '' === $title ? array() : get_posts(
+				array(
+					'post_type'      => 'wp_block',
+					'title'          => $title,
+					'post_status'    => 'publish',
+					'posts_per_page' => 1,
+					'no_found_rows'  => true,
+				)
+			);
+			$this->pattern_cache[ $title ] = $found ? (string) $found[0]->post_content : '';
+		}
+		return $this->pattern_cache[ $title ];
+	}
+
+	/** The footer pattern as HTML, with the current menu item marked. */
+	private function footer_html() {
+		$html = do_shortcode( do_blocks( $this->pattern_by_title( (string) ( $this->data( 'theme' )['footerPattern'] ?? '' ) ) ) );
+		$nav  = (string) ( $this->page()['nav'] ?? '' );
+		if ( $nav ) {
+			$html = str_replace( 'kit-nav-' . $nav, 'on', $html );
+		}
+		return (string) preg_replace( '/\s?kit-nav-[\w-]+/', '', $html );
+	}
+
+	/**
+	 * Footer: the synced pattern "<Label> Footer" replaces Astra's footer when it exists.
+	 * Kit pages: full width, no Astra title, sidebar or featured image.
+	 */
+	private function register_layout() {
+		add_action(
+			'wp',
+			function () {
+				if ( '' === $this->pattern_by_title( (string) ( $this->data( 'theme' )['footerPattern'] ?? '' ) ) ) {
+					return;
+				}
+				remove_all_actions( 'astra_footer' );
+				add_action(
+					'astra_footer',
+					function () {
+						echo $this->footer_html(); // phpcs:ignore WordPress.Security.EscapeOutput
+					}
+				);
+			}
+		);
+		add_filter(
+			'astra_page_layout',
+			function ( $layout ) {
+				return $this->is_kit_page() ? 'no-sidebar' : $layout;
+			}
+		);
+		add_filter(
+			'astra_get_content_layout',
+			function ( $layout ) {
+				return $this->is_kit_page() ? 'page-builder' : $layout;
+			}
+		);
+		foreach ( array( 'astra_the_title_enabled', 'astra_featured_image_enabled', 'astra_single_post_navigation_enabled' ) as $hook ) {
+			add_filter(
+				$hook,
+				function ( $on ) {
+					return $this->is_kit_page() ? false : $on;
+				}
+			);
+		}
+	}
+
+	/* ------------------------------------------------- Header, menu, mega menus */
+
+	/** The Mega Menu post made from patterns/<slug>/mega/<key>.html, or null. */
+	private function mega_post( $key ) {
+		$found = get_posts(
+			array(
+				'post_type'      => $this->prefix . '_mega',
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'meta_key'       => '_' . $this->prefix . '_mega_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'posts_per_page' => 1,
+				'no_found_rows'  => true,
+			)
+		);
+		return $found ? $found[0] : null;
+	}
+
+	/** The site's panel classes of a mega menu ("mega", "mega mega-features" …). */
+	public function mega_class( $id ) {
+		$class = (string) get_post_meta( $id, '_' . $this->prefix . '_mega_class', true );
+		if ( '' === $class ) {
+			// A mega menu added by hand: the site's panel class from the menu data, by its title.
+			$title = strtolower( trim( (string) get_the_title( $id ) ) );
+			foreach ( (array) ( $this->data( 'header/menu' )['megas'] ?? array() ) as $mega ) {
+				if ( strtolower( (string) $mega['title'] ) === $title ) {
+					$class = (string) ( $mega['className'] ?? '' );
+				}
+			}
+		}
+		return '' !== $class ? $class : 'mega';
+	}
+
+	/** Root-relative link from the converter (/pricing/) → full link of this site. */
+	private function link( $url ) {
+		$url = (string) $url;
+		return ( '/' === substr( $url, 0, 1 ) && '//' !== substr( $url, 0, 2 ) ) ? home_url( $url ) : $url;
+	}
+
+	/** The same for every href/src and "url" value in Customizer settings. */
+	private function links_in( $value, $key = '' ) {
+		if ( is_array( $value ) ) {
+			foreach ( $value as $k => $v ) {
+				$value[ $k ] = $this->links_in( $v, (string) $k );
+			}
+			return $value;
+		}
+		if ( ! is_string( $value ) ) {
+			return $value;
+		}
+		if ( 'url' === $key ) {
+			return $this->link( $value );
+		}
+		return (string) preg_replace_callback(
+			'#\b(href|src)="(/(?!/)[^"]*)"#',
+			static function ( $m ) {
+				return $m[1] . '="' . esc_url( home_url( $m[2] ) ) . '"';
+			},
+			$value
+		);
+	}
+
+	/** Menu item fields for a link: the page it points to when there is one, else a custom link. */
+	private function menu_item_args( $title, $url ) {
+		$args = array(
+			'menu-item-title'  => $title,
+			'menu-item-status' => 'publish',
+		);
+		$page = 0;
+		if ( '/' === substr( $url, 0, 1 ) && '//' !== substr( $url, 0, 2 ) && ! wp_parse_url( $url, PHP_URL_FRAGMENT ) ) {
+			$path = trim( (string) wp_parse_url( $url, PHP_URL_PATH ), '/' );
+			if ( '' === $path ) {
+				$page = 'page' === get_option( 'show_on_front' ) ? (int) get_option( 'page_on_front' ) : 0;
+			} else {
+				$found = get_page_by_path( $path );
+				$page  = $found ? $found->ID : 0;
+			}
+		}
+		if ( $page ) {
+			$args['menu-item-type']      = 'post_type';
+			$args['menu-item-object']    = 'page';
+			$args['menu-item-object-id'] = $page;
+		} else {
+			$args['menu-item-type'] = 'custom';
+			$args['menu-item-url']  = '#' === $url ? '#' : $this->link( $url );
+		}
+		return $args;
+	}
+
+	/** The footer pattern, when it is not created yet: list of names. */
+	private function header_missing() {
+		$footer = (string) ( $this->data( 'theme' )['footerPattern'] ?? '' );
+		$found  = $footer ? get_posts(
+			array(
+				'post_type'      => 'wp_block',
+				'title'          => $footer,
+				'post_status'    => array( 'publish', 'draft', 'private' ),
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		) : array( 1 );
+		return ( $footer && '' !== $this->pattern_file( 'footer' ) && ! $found ) ? array( $footer ) : array();
+	}
+
+	/** The logo image in the Media Library (added once). Returns its ID or 0. */
+	private function logo_id( $src ) {
+		$found = get_posts(
+			array(
+				'post_type'      => 'attachment',
+				'post_status'    => 'inherit',
+				'meta_key'       => '_' . $this->prefix . '_logo', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $src, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( $found ) {
+			return (int) $found[0];
+		}
+		$file = $this->dir . '/' . ltrim( $src, '/' );
+		if ( ! $src || ! file_exists( $file ) ) {
+			return 0;
+		}
+		$upload = wp_upload_bits( basename( $file ), null, (string) file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+		if ( ! empty( $upload['error'] ) ) {
+			return 0;
+		}
+		$type = wp_check_filetype( $upload['file'] );
+		$id   = wp_insert_attachment(
+			array(
+				'post_mime_type' => $type['type'],
+				'post_title'     => $this->label . ' logo',
+				'post_status'    => 'inherit',
+			),
+			$upload['file']
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			return 0;
+		}
+		// Only the size, no thumbnails: the logo is shown at its full size.
+		$size = function_exists( 'wp_getimagesize' ) ? wp_getimagesize( $upload['file'] ) : getimagesize( $upload['file'] );
+		wp_update_attachment_metadata(
+			$id,
+			array(
+				'width'  => $size ? (int) $size[0] : 0,
+				'height' => $size ? (int) $size[1] : 0,
+				'file'   => _wp_relative_upload_path( $upload['file'] ),
+			)
+		);
+		update_post_meta( $id, '_' . $this->prefix . '_logo', $src );
+		return (int) $id;
+	}
+
+	/** Astra's Customizer settings, colours and the logo from the site (once). */
+	private function setup_astra() {
+		$data = $this->data( 'header/astra' );
+		if ( empty( $data['settings'] ) || get_option( $this->prefix . '_astra_done' ) ) {
+			return false;
+		}
+		$current = get_option( 'astra-settings' );
+		update_option( 'astra-settings', array_merge( is_array( $current ) ? $current : array(), (array) $this->links_in( (array) $data['settings'] ) ) );
+		// The site's 9 main colours as Astra's global colours (Customize → Global → Colors); the blocks use them.
+		if ( ! empty( $data['palette'] ) && 9 === count( (array) $data['palette'] ) ) {
+			$palettes                          = get_option( 'astra-color-palettes' );
+			$palettes                          = is_array( $palettes ) ? $palettes : array( 'palettes' => array() );
+			$palettes['currentPalette']        = 'palette_1';
+			$palettes['palettes']['palette_1'] = array_values( array_map( 'sanitize_hex_color', (array) $data['palette'] ) );
+			update_option( 'astra-color-palettes', $palettes );
+			// Astra prints --ast-global-color-N from this setting (the option above is the Customizer's palette list).
+			$astra                         = (array) get_option( 'astra-settings', array() );
+			$astra['global-color-palette'] = array( 'palette' => $palettes['palettes']['palette_1'] );
+			update_option( 'astra-settings', $astra );
+		}
+		if ( ! empty( $data['logo']['src'] ) ) {
+			$logo = $this->logo_id( (string) $data['logo']['src'] );
+			if ( $logo ) {
+				set_theme_mod( 'custom_logo', $logo );
+				if ( ! empty( $data['logo']['alt'] ) ) {
+					update_post_meta( $logo, '_wp_attachment_image_alt', sanitize_text_field( $data['logo']['alt'] ) );
+				}
+			}
+		}
+		update_option( $this->prefix . '_astra_done', 1, false );
+		return true;
+	}
+
+	/**
+	 * Create what is missing: Astra's header settings and logo, the footer pattern, and (local dev site only,
+	 * $with_menu) the mega menus and the menu. Returns the names created.
+	 */
+	public function setup_header( $with_menu = false ) {
+		$data    = $this->data( 'header/menu' );
+		$created = array();
+
+		// 1. Mega menus (Appearance → Mega Menus).
+		$mega_ids = array();
+		foreach ( $with_menu ? (array) ( $data['megas'] ?? array() ) : array() as $key => $mega ) {
+			$post = $this->mega_post( $key );
+			if ( $post ) {
+				$mega_ids[ $key ] = $post->ID;
+				continue;
+			}
+			$id = wp_insert_post(
+				array(
+					'post_type'    => $this->prefix . '_mega',
+					'post_title'   => (string) $mega['title'],
+					'post_status'  => 'publish',
+					'post_content' => wp_slash( $this->pattern_file( 'mega/' . $key ) ),
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				update_post_meta( $id, '_' . $this->prefix . '_mega_key', $key );
+				update_post_meta( $id, '_' . $this->prefix . '_mega_class', (string) ( $mega['className'] ?? 'mega' ) );
+				$mega_ids[ $key ] = $id;
+				/* translators: %s: menu item title */
+				$created[] = sprintf( __( '%s mega menu', 'astra-child' ), $mega['title'] );
+			}
+		}
+
+		// 2. The menu (Appearance → Menus), in Astra's Primary Menu and Mobile Menu locations.
+		$menu_name = $this->label . ' Menu';
+		if ( $with_menu && ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( $menu_name ) ) {
+			$menu_id = wp_create_nav_menu( $menu_name );
+			if ( ! is_wp_error( $menu_id ) ) {
+				foreach ( (array) $data['menu'] as $item ) {
+					$args = $this->menu_item_args( (string) $item['title'], (string) $item['url'] );
+					if ( ! empty( $item['classes'] ) ) {
+						$args['menu-item-classes'] = (string) $item['classes'];
+					}
+					$item_id = wp_update_nav_menu_item( $menu_id, 0, $args );
+					if ( is_wp_error( $item_id ) ) {
+						continue;
+					}
+					if ( ! empty( $item['mega'] ) && ! empty( $mega_ids[ $item['mega'] ] ) ) {
+						update_post_meta( $item_id, '_' . $this->prefix . '_mega', (int) $mega_ids[ $item['mega'] ] );
+					}
+					foreach ( (array) ( $item['children'] ?? array() ) as $child ) {
+						$child_args                        = $this->menu_item_args( (string) $child['title'], (string) $child['url'] );
+						$child_args['menu-item-parent-id'] = $item_id;
+						wp_update_nav_menu_item( $menu_id, 0, $child_args );
+					}
+				}
+				$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+				foreach ( array( 'primary', 'mobile_menu' ) as $location ) {
+					if ( empty( $locations[ $location ] ) || ! wp_get_nav_menu_object( $locations[ $location ] ) ) {
+						$locations[ $location ] = $menu_id;
+					}
+				}
+				set_theme_mod( 'nav_menu_locations', $locations );
+				$created[] = $menu_name;
+			}
+		}
+
+		// 3. Astra's header settings and logo (once).
+		if ( $this->setup_astra() ) {
+			$created[] = __( 'Astra header settings', 'astra-child' );
+		}
+
+		// 4. Footer pattern.
+		$footer = (string) ( $this->data( 'theme' )['footerPattern'] ?? '' );
+		$code   = $this->pattern_file( 'footer' );
+		if ( $this->header_missing() ) {
+			$id = wp_insert_post(
+				array(
+					'post_type'    => 'wp_block',
+					'post_title'   => $footer,
+					'post_status'  => 'publish',
+					'post_content' => wp_slash( $code ),
+				)
+			);
+			if ( $id && ! is_wp_error( $id ) ) {
+				$created[] = $footer;
+			}
+		}
+		return $created;
+	}
+
+	/** Link that creates the missing parts. */
+	private function setup_url() {
+		return wp_nonce_url( admin_url( 'admin-post.php?action=' . $this->prefix . '_setup_header' ), $this->prefix . '_setup_header' );
+	}
+
+	/** Is this the desktop header menu (Astra's Primary Menu)? */
+	private static function is_header_menu( $args ) {
+		return is_object( $args ) && isset( $args->theme_location ) && 'primary' === $args->theme_location;
+	}
+
+	/**
+	 * The header is Astra's own (Customize → Header Builder): data/header/astra.json holds the values taken from the
+	 * site, written once on activation. Mega menus: Appearance → Mega Menus (post type <prefix>_mega), shown by a
+	 * top-level menu item (Appearance → Menus → "Mega menu"); phones show the item's sub items instead.
+	 */
+	private function register_header() {
+		$p    = $this->prefix;
+		$type = $p . '_mega';
+		$meta = '_' . $p . '_mega';
+
+		add_action(
+			'init',
+			static function () use ( $type ) {
+				register_post_type(
+					$type,
+					array(
+						'labels'       => array(
+							'name'          => __( 'Mega Menus', 'astra-child' ),
+							'singular_name' => __( 'Mega Menu', 'astra-child' ),
+							'add_new_item'  => __( 'Add New Mega Menu', 'astra-child' ),
+							'edit_item'     => __( 'Edit Mega Menu', 'astra-child' ),
+							'all_items'     => __( 'Mega Menus', 'astra-child' ),
+						),
+						'public'       => false,
+						'show_ui'      => true,
+						'show_in_menu' => 'themes.php',
+						'show_in_rest' => true,
+						'supports'     => array( 'title', 'editor', 'revisions' ),
+						'map_meta_cap' => true,
+					)
+				);
+			}
+		);
+
+		// Setup: on activation, once more in case that ran before the post type existed, and a button.
+		add_action(
+			'after_switch_theme',
+			function () {
+				$this->setup_header();
+			}
+		);
+		add_action(
+			'admin_init',
+			function () use ( $p ) {
+				if ( ! get_option( $p . '_header_done' ) && current_user_can( 'edit_theme_options' ) ) {
+					$this->setup_header();
+					update_option( $p . '_header_done', 1, false );
+				}
+			}
+		);
+		add_action(
+			'admin_post_' . $p . '_setup_header',
+			function () use ( $p ) {
+				if ( ! current_user_can( 'edit_theme_options' ) ) {
+					wp_die( esc_html__( 'Not allowed.', 'astra-child' ) );
+				}
+				check_admin_referer( $p . '_setup_header' );
+				$created = $this->setup_header();
+				wp_safe_redirect( add_query_arg( 'astra_child_created', rawurlencode( $created ? implode( ', ', $created ) : '-' ), wp_get_referer() ? wp_get_referer() : admin_url( 'themes.php' ) ) );
+				exit;
+			}
+		);
+
+		/* The mega menu after its top-level link (desktop menu only). */
+		add_filter(
+			'walker_nav_menu_start_el',
+			function ( $output, $item, $depth, $args ) use ( $type, $meta ) {
+				if ( $depth || ! self::is_header_menu( $args ) ) {
+					return $output;
+				}
+				$id = (int) get_post_meta( $item->ID, $meta, true );
+				if ( ! $id || get_post_type( $id ) !== $type || 'publish' !== get_post_status( $id ) ) {
+					return $output;
+				}
+				$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
+				return $output . '<div class="' . esc_attr( $this->mega_class( $id ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
+			},
+			10,
+			4
+		);
+		add_filter(
+			'nav_menu_css_class',
+			static function ( $classes, $item, $args, $depth ) use ( $meta ) {
+				if ( ! $depth && (int) get_post_meta( $item->ID, $meta, true ) ) {
+					$classes[] = 'kit-has-mega';
+				}
+				return $classes;
+			},
+			10,
+			4
+		);
+
+		/* The site's classes on the top-level links (its CSS styles them), and its "current page" class. */
+		add_filter(
+			'nav_menu_link_attributes',
+			function ( $atts, $item, $args, $depth ) {
+				if ( $depth || ! self::is_header_menu( $args ) ) {
+					return $atts;
+				}
+				$data    = $this->data( 'header/menu' );
+				$classes = array( (string) ( $data['linkClass'] ?? '' ) );
+				if ( $item->current || $item->current_item_ancestor || $item->current_item_parent ) {
+					$classes[] = (string) ( $data['activeClass'] ?? '' );
+				}
+				$atts['class'] = trim( ( $atts['class'] ?? '' ) . ' ' . trim( implode( ' ', array_filter( $classes ) ) ) );
+				return $atts;
+			},
+			10,
+			4
+		);
+
+		/*
+		 * Order, all without a CSS layer so they win over the site CSS (whose resets would undo Astra's settings):
+		 *   1. Astra's own CSS for the header (its Customizer settings), copied out of Astra's layer
+		 *   2. header-site.css: the site's header rules on Astra's markup (brands/<slug>/assets/kit/)
+		 *   3. header.css: mega menu placement (assets/kit/, shared)
+		 */
+		add_action(
+			'wp_enqueue_scripts',
+			function () {
+				wp_register_style( 'astra-child-kit-astra-header', false, array(), astra_child_version() );
+				wp_enqueue_style( 'astra-child-kit-astra-header' );
+				$deps = array( 'astra-child-kit-astra-header' );
+				if ( file_exists( $this->dir . '/assets/kit/header-site.css' ) ) {
+					wp_enqueue_style( 'astra-child-kit-header-site', $this->uri . '/assets/kit/header-site.css', $deps, $this->ver( 'assets/kit/header-site.css' ) );
+					$deps = array( 'astra-child-kit-header-site' );
+				}
+				wp_enqueue_style( 'astra-child-kit-header', astra_child_kit_url( 'header.css' ), $deps, astra_child_kit_ver( 'header.css' ) );
+				wp_enqueue_script( 'astra-child-kit-header', astra_child_kit_url( 'header.js' ), array(), astra_child_kit_ver( 'header.js' ), true );
+			},
+			21
+		);
+		add_action(
+			'wp_print_styles',
+			static function () {
+				$styles = wp_styles();
+				$astra  = $styles->registered['astra-theme-css'] ?? null;
+				if ( is_admin() || ! $astra || empty( $astra->extra['after'] ) || ! isset( $styles->registered['astra-child-kit-astra-header'] ) ) {
+					return;
+				}
+				$css = astra_child_astra_header_rules( implode( "\n", array_filter( (array) $astra->extra['after'], 'is_string' ) ) );
+				if ( '' !== $css ) {
+					wp_add_inline_style( 'astra-child-kit-astra-header', $css );
+				}
+			},
+			998
+		);
+
+		/* Appearance → Menus: "Mega menu" on top-level items. */
+		add_action(
+			'wp_nav_menu_item_custom_fields',
+			static function ( $item_id, $item, $depth ) use ( $type, $meta ) {
+				if ( $depth > 0 ) {
+					return;
+				}
+				$current = (int) get_post_meta( $item_id, $meta, true );
+				$megas   = get_posts(
+					array(
+						'post_type'   => $type,
+						'numberposts' => 100,
+						'orderby'     => 'title',
+						'order'       => 'ASC',
+					)
+				);
+				echo '<p class="description description-wide"><label>' . esc_html__( 'Mega menu', 'astra-child' ) . '<br><select class="widefat" name="astra_child_mega[' . (int) $item_id . ']"><option value="0">' . esc_html__( 'None (normal dropdown)', 'astra-child' ) . '</option>';
+				foreach ( $megas as $mega ) {
+					echo '<option value="' . (int) $mega->ID . '"' . selected( $current, $mega->ID, false ) . '>' . esc_html( $mega->post_title ) . '</option>';
+				}
+				echo '</select></label>';
+				if ( $current && get_edit_post_link( $current ) ) {
+					echo '<a href="' . esc_url( (string) get_edit_post_link( $current ) ) . '">' . esc_html__( 'Edit this mega menu', 'astra-child' ) . '</a> · ';
+				}
+				echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . $type ) ) . '">' . esc_html__( 'New mega menu', 'astra-child' ) . '</a>';
+				echo '<br><span>' . esc_html__( 'Desktop shows the mega menu; phones show the sub items.', 'astra-child' ) . '</span></p>';
+			},
+			10,
+			3
+		);
+		add_action(
+			'wp_update_nav_menu_item',
+			static function ( $menu_id, $item_id ) use ( $meta ) {
+				// WordPress has checked the menu screen's nonce before this runs.
+				if ( current_user_can( 'edit_theme_options' ) && isset( $_POST['astra_child_mega'][ $item_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+					$id = absint( $_POST['astra_child_mega'][ $item_id ] ); // phpcs:ignore WordPress.Security.NonceVerification
+					if ( $id ) {
+						update_post_meta( $item_id, $meta, $id );
+					} else {
+						delete_post_meta( $item_id, $meta );
+					}
+				}
+			},
+			10,
+			2
+		);
+
+		/* Notice on Appearance screens when the footer is missing, and a Customizer section with the same button. */
+		add_action(
+			'admin_notices',
+			function () {
+				$screen = get_current_screen();
+				if ( ! current_user_can( 'edit_theme_options' ) || ! $screen || ( 0 !== strpos( (string) $screen->id, 'appearance' ) && 'themes' !== $screen->id && 'nav-menus' !== $screen->id ) ) {
+					return;
+				}
+				if ( isset( $_GET['astra_child_created'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+					echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Created:', 'astra-child' ) . ' ' . esc_html( sanitize_text_field( wp_unslash( $_GET['astra_child_created'] ) ) ) . '</p></div>'; // phpcs:ignore WordPress.Security.NonceVerification
+					return;
+				}
+				$missing = $this->header_missing();
+				if ( $missing ) {
+					printf(
+						'<div class="notice notice-info"><p>%s: %s <strong>%s</strong>. <a class="button button-primary" href="%s">%s</a></p></div>',
+						esc_html( $this->label ),
+						esc_html__( 'not created yet:', 'astra-child' ),
+						esc_html( implode( ', ', $missing ) ),
+						esc_url( $this->setup_url() ),
+						esc_html__( 'Create the footer', 'astra-child' )
+					);
+				}
+			}
+		);
+		add_action(
+			'customize_register',
+			function ( $wp_customize ) use ( $p ) {
+				$missing = $this->header_missing();
+				$help    = esc_html__( 'The header is Astra\'s Header Builder (HTML 1 = top bar, HTML 2 = icon links, Button 1 = main button). Menu: Appearance → Menus. Mega menus: Appearance → Mega Menus.', 'astra-child' );
+				$wp_customize->add_section(
+					$p . '_site',
+					array(
+						'title'       => $this->label,
+						'priority'    => 1,
+						'description' => $missing
+							? sprintf( '%s %s. <a class="button" href="%s">%s</a><br><br>%s', esc_html__( 'Not created yet:', 'astra-child' ), esc_html( implode( ', ', $missing ) ), esc_url( $this->setup_url() ), esc_html__( 'Create the footer', 'astra-child' ), $help )
+							: $help,
+					)
+				);
+				$wp_customize->add_setting( $p . '_site_note', array( 'sanitize_callback' => 'sanitize_text_field' ) );
+				$wp_customize->add_control( $p . '_site_note', array( 'section' => $p . '_site', 'type' => 'hidden' ) );
+			}
+		);
+	}
+}

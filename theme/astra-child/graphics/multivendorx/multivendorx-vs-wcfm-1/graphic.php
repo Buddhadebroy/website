@@ -3,7 +3,7 @@
  * multivendorx-vs-wcfm-1 (dk-vs)
  * Used on: multivendorx-vs-wcfm
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

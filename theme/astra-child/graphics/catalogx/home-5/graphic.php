@@ -3,7 +3,7 @@
  * home-5 (ui)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

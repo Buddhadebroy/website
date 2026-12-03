@@ -3,7 +3,7 @@
  * multivendorx-vs-wcfm-4 (pk-art)
  * Used on: multivendorx-vs-wcfm
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

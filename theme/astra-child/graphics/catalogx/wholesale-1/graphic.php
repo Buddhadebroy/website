@@ -3,7 +3,7 @@
  * wholesale-1 (div)
  * Used on: wholesale
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * rental-marketplace-2 (cam)
  * Used on: rental-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

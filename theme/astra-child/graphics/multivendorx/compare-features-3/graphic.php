@@ -3,7 +3,7 @@
  * compare-features-3 (input)
  * Used on: compare-features
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

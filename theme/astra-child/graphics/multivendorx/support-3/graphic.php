@@ -3,7 +3,7 @@
  * support-3 (textarea)
  * Used on: support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

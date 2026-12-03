@@ -3,7 +3,7 @@
  * custom-development-4 (input)
  * Used on: custom-development
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

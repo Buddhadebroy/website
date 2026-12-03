@@ -1,34 +1,40 @@
-# Universal Astra Child Theme
+# Astra Child
 
-A shared Astra child theme source for multiple brand websites. Use Kadence Blocks for normal page content and use custom CSS only when Kadence controls are insufficient.
+One Astra child theme for every brand website. Pages are Kadence blocks (theme/kadence-code/<site>/).
 
-## Install prerequisites
-- Install and activate Astra.
-- Install Kadence Blocks.
-- Upload this folder as a ZIP from Appearance → Themes → Add New → Upload Theme.
+## Install
 
-## Select a brand
-Open Appearance → Customize → Website Brand and choose the active brand. The theme loads only that brand's `style.css` and `script.js`. Brand CSS is also enqueued in the block editor for visual parity.
+1. Install and activate **Kadence Blocks**; install **Astra** (the parent theme).
+2. Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → Activate.
+3. Appearance → Customize → **Website Brand** → choose the brand → Publish.
 
-## Styling and code ownership
-- Kadence styling first; add a CSS class only for additional styling.
-- Brand-specific class CSS/JS goes in `brands/{brand}/`.
-- Shared custom blocks are registered globally through `blocks/register.php` and remain available for every brand.
-- Keep each custom block's implementation and block-specific CSS/JS together in `blocks/{block-name}/`.
-- Keep graphic-specific files and CSS/JS together in `graphics/{graphic-name}/`.
-- Do not duplicate code across brand, block, and graphic folders.
+Only the selected brand's CSS, JS, header and footer load. Every brand's blocks stay available in the editor.
+Coming from the earlier *Universal Astra Child* theme: the brand chosen there is kept, and block names, shortcodes
+and everything stored in WordPress (mega menus, synced patterns, Astra settings) still work.
 
-## Adding a website
-Convert the website into Kadence page markup and required brand assets first. When the user says **“Update theme”**, merge its brand CSS/JS, blocks, graphics, and registrations into this canonical theme, preserve existing brands, validate, and provide the updated installable ZIP plus all page files for the new site.
+## Folders
 
-This folder is the canonical theme source. Do not regenerate it from a single website or replace existing brands.
+```
+functions.php          loads the files below
+style.css              theme header (Version is raised on every build)
+inc/brands.php         brand registry (brands/<slug>/brand.json) and the Website Brand selector
+inc/setup.php          theme supports; the selected brand's optional style.css / script.js
+inc/class-brand.php    the runtime every brand shares (one Astra_Child_Brand per brand)
+inc/kit.php            brand bootstrap, Kadence filters, CSS layers (registered once for all brands)
+assets/kit/            shared CSS/JS for converted pages (bridge, editor, header, sprite …)
+blocks/register.php    registers every block for every brand (<slug>/icon, <slug>/graphic)
+blocks/icon/           Icon block: SVG + icon width/height/colour + background colour/width/height/radius
+blocks/graphic/        Graphic block: one of the brand's graphics (graphics/<slug>/)
+brands/<slug>/         brand.json (label, prefix) — generated: assets/, data/ — optional: style.css, script.js
+graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
+patterns/<slug>/       generated block code: footer, mega menus, shared sections
+```
 
+## Rules
 
-## Integrated brands
-
-- **MultiVendorX** (`multivendorx`): brand CSS/JS, source assets, page body-class mapping, and Kadence page files are included in this update.
-
-
-## MultiVendorX page-layout compatibility fix
-
-The MultiVendorX page wrapper uses a default/full-width Group layout instead of WordPress's constrained content width. Its legacy CSS is scoped to `.mvx-page` (with intentional body classes for brand/page-specific rules), so it does not reset Astra or Kadence styles site-wide. The theme adds the active brand class and queried page slug to `body` for legacy page selectors. Select MultiVendorX in Appearance → Customize → Website Brand.
+- Kadence block settings first. Add a class only when Kadence has no setting for it; its CSS/JS goes in
+  `brands/<slug>/style.css` / `script.js`.
+- Code that is the same for every brand lives once, in `inc/`, `assets/kit/` or `blocks/` — never per brand.
+- A new brand needs no PHP: the converter writes `brands/<slug>/brand.json` and its generated files.
+- Everything WordPress stores keeps the brand's prefix (`<prefix>_mega` post type, `_<prefix>_*` meta,
+  `<prefix>_*_done` options), so existing sites keep working.

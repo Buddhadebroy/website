@@ -3,7 +3,7 @@
  * product-catalog-1 (div)
  * Used on: product-catalog
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

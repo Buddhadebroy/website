@@ -3,7 +3,7 @@
  * booking-marketplace-1 (bk-hero)
  * Used on: booking-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

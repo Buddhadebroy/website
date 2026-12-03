@@ -3,7 +3,7 @@
  * home-2 (hub)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

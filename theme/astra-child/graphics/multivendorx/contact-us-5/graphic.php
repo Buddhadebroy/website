@@ -3,7 +3,7 @@
  * contact-us-5 (input)
  * Used on: contact-us, support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

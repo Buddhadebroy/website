@@ -3,7 +3,7 @@
  * quotation-6 (ui)
  * Used on: quotation
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

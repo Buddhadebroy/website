@@ -3,7 +3,7 @@
  * home-16 (svg)
  * Used on: home, about-us, migration, pricing, why-multivendorx
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

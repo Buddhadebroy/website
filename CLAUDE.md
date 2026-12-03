@@ -1,10 +1,10 @@
 # Working in this repository
 
-The user maintains multiple static websites in `websites/<site>/` and one canonical shared WordPress theme in `universal-astra-child/`.
+The repository has three folders: `CompanyAssets/` (brand source files), `website/<site>/` (the static websites) and `theme/` (the WordPress theme `theme/astra-child/` and the generated hand-over files in `theme/delivery/`). `tools/` holds the build tools.
 
 ## User's normal workflow
 
-The user finishes a website first. When they say **“Update theme”**, update the canonical Universal Astra Child Theme with the latest completed website and provide all Kadence page files for that website.
+The user finishes a website first. When they say **“Update theme”**, update the Astra Child theme with the latest completed website and provide all Kadence page files for that website.
 
 - Do not rebuild a separate child theme per brand.
 - Do not replace the canonical theme with a single website's output.
@@ -13,19 +13,16 @@ The user finishes a website first. When they say **“Update theme”**, update 
 - Do not ask the user to run commands. Claude runs available commands and checks.
 - Do not merge unfinished website work. Convert/prepare the website first, then wait for “Update theme” before modifying the canonical theme.
 
-## Canonical theme source
+## Theme source
 
-`universal-astra-child/` is the source of truth. Update it incrementally and backward-compatibly.
+`theme/astra-child/` (theme name **Astra Child**) is the source of truth. Update it incrementally and backward-compatibly. Code that is the same for every brand exists once — never copy it per brand.
 
-- `brands/<brand>/style.css` and `script.js`: only brand-specific CSS/JS.
-- `blocks/`: shared custom blocks. Register globally; blocks are available for all brands all the time.
-- `blocks/<block-name>/`: block-specific implementation and CSS/JS.
-- `graphics/<brand>/<graphic-name>/`: graphic implementation and graphic-specific CSS/JS.
-- `inc/`: shared PHP setup, helpers, enqueues, Customizer, integrations.
-- `assets/`: shared theme assets only.
-- `patterns/`: optional reusable WordPress patterns.
-- `templates/` and `template-parts/`: PHP overrides only when necessary.
-- `languages/`: translations.
+- `brands/<brand>/brand.json`: label and prefix (the brand registry). `brands/<brand>/assets/` and `data/`: generated site files. Optional `style.css` / `script.js`: only brand-specific CSS/JS.
+- `inc/`: shared PHP — `brands.php` (registry, selector), `setup.php`, `class-brand.php` (the runtime every brand shares), `kit.php` (bootstrap, Kadence filters, CSS layers).
+- `assets/kit/`: shared CSS/JS for converted pages.
+- `blocks/<block-name>/`: shared custom blocks with their own CSS/JS; `blocks/register.php` registers each block for every brand (`<brand>/icon`, `<brand>/graphic`), always.
+- `graphics/<brand>/<graphic-name>/`: generated graphics.
+- `patterns/<brand>/`: generated footer, mega menu and shared-section block code.
 
 ## Styling and ownership rules
 
@@ -38,7 +35,7 @@ The user finishes a website first. When they say **“Update theme”**, update 
 
 ## Brand selector
 
-Appearance → Customize → Website Brand chooses the active brand. Only that brand's CSS and JS should load. Brand assets must not be loaded for other brands. The selector must never control block registration: all custom blocks are globally registered and always available.
+Appearance → Customize → Website Brand (`astra_child_brand`) chooses the active brand. Only that brand's CSS and JS should load. Brand assets must not be loaded for other brands. The selector must never control block registration: all custom blocks are globally registered and always available.
 
 ## Conversion and delivery
 
@@ -48,15 +45,15 @@ When the user says “Update theme”:
 1. Identify the completed website (ask only if ambiguous).
 2. Inspect its current source, `site.config.ts`, page list, assets, and graphic markers.
 3. Convert every actual page to Kadence markup and produce its page files.
-4. Merge only that brand's required CSS/JS, graphics, blocks, and registrations into `universal-astra-child/`.
+4. Merge only that brand's generated files (and any brand-specific CSS/JS) into `theme/astra-child/`.
 5. Preserve existing brands and global blocks.
 6. Verify the Customizer registry and enqueue logic: only the selected brand assets load, all blocks remain available.
 7. Run PHP/JS/CSS checks and available WordPress validation. Never claim a test passed unless it ran.
-8. Package the complete canonical theme as `delivery/universal-astra-child/universal-astra-child.zip`.
+8. Package the complete theme as `theme/delivery/astra-child/astra-child.zip`.
 9. Provide the updated theme ZIP, every page file for the newly integrated website, and its guide. Include a concise change summary and actual validation results.
 
-There is no theme skeleton and no per-site theme. `npx tsx tools/cli.ts theme <site>` converts the pages, writes only that brand's generated files (`brands/<site>/assets`, `brands/<site>/data`, `graphics/<site>/`) into `universal-astra-child/`, and packages `delivery/universal-astra-child/universal-astra-child.zip`. Theme runtime code (`inc/`, `blocks/`, the brand's `assets/kit/` runtime files) is edited directly in `universal-astra-child/`. Every update ends by delivering the universal ZIP. `tools/cli.ts dev <site>` runs the local WordPress (http://localhost:8088, admin/admin) with that ZIP and the brand selected.
+There is one theme and no per-site theme. `npx tsx tools/cli.ts theme <site>` builds the site, converts the pages into `theme/delivery/<site>/`, writes only that brand's generated files (`brands/<site>/assets`, `brands/<site>/data`, `brands/<site>/brand.json` when new, `patterns/<site>/`, `graphics/<site>/`) into `theme/astra-child/`, raises the theme version, and packages `theme/delivery/astra-child/astra-child.zip`. `tools/cli.ts package` only re-zips the theme. Theme runtime code (`inc/`, `blocks/`, `assets/kit/`) is edited directly in `theme/astra-child/`. Every update ends by delivering the ZIP. `tools/cli.ts dev <site>` runs the local WordPress (http://localhost:8088, admin/admin) with that ZIP and the brand selected.
 
 ## Before changing files
 
-Read `README.md`, this file, `.claude/skills/convert-theme/SKILL.md`, the site's configuration, and the canonical theme README. Inspect the current code before modifying it. Never overwrite original website sources or delete existing brands.
+Read `README.md`, this file, `.claude/skills/convert-theme/SKILL.md`, the site's configuration, and `theme/astra-child/README.md`. Inspect the current code before modifying it. Never overwrite original website sources or delete existing brands.

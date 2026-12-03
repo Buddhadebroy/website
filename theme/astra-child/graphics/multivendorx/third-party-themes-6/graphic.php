@@ -3,7 +3,7 @@
  * third-party-themes-6 (bl-art)
  * Used on: third-party-themes
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

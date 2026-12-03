@@ -1,6 +1,6 @@
 # CatalogX — design tokens
 
-Source: `websites/catalogx/assets/css/catalogx.css` `:root` (the file every page loads).
+Source: `website/catalogx/assets/css/catalogx.css` `:root` (the file every page loads).
 
 ## Colors
 

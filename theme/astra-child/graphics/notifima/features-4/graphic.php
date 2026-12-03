@@ -3,7 +3,7 @@
  * features-4 (zz-art)
  * Used on: features
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -1,0 +1,309 @@
+<?php
+/**
+ * What every converted page needs, for every brand, registered once:
+ *   - the runtime of each integrated brand (inc/class-brand.php), and the selected brand's front end
+ *   - Kadence blocks made by the converter: their other attributes (kitAttrs: data-*, aria-*, role …) printed back,
+ *     icons and drawings inside text printed as real inline SVG, and Kadence's forced CSS removed
+ *   - shared sections: <!-- wp:block {"kitShared":"<key>"} /--> points to the brand's synced pattern
+ *   - CSS layers (wp, astra, kadence, kit, site) and the shared kit files in assets/kit/
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/** The theme's version (style.css), for cache busting. */
+function astra_child_version() {
+	return (string) wp_get_theme()->get( 'Version' );
+}
+
+/** URL and version of a shared kit file (assets/kit/<file>). */
+function astra_child_kit_url( $file ) {
+	return get_stylesheet_directory_uri() . '/assets/kit/' . $file;
+}
+function astra_child_kit_ver( $file ) {
+	$path = get_stylesheet_directory() . '/assets/kit/' . $file;
+	return file_exists( $path ) ? (string) filemtime( $path ) : astra_child_version();
+}
+
+/** An icon from the page's sprite (brands/<slug>/assets/img/icons.svg, printed after <body>). */
+function astra_child_sprite_icon( $name ) {
+	return '<svg class="i" aria-hidden="true"><use href="#' . esc_attr( $name ) . '"/></svg>';
+}
+
+/* ------------------------------------------------------------- Brand runtimes */
+
+foreach ( Astra_Child_Brand::all() as $astra_child_brand ) {
+	$astra_child_brand->register_always();
+}
+if ( Astra_Child_Brand::active() ) {
+	Astra_Child_Brand::active()->register_active();
+}
+
+/* ------------------------------------------------------------------ CSS layers */
+
+/**
+ * Layer of a stylesheet that is not the theme's own: wp (WordPress core and plugins), astra, kadence (Kadence's
+ * default block CSS), or '' for no layer (the theme's files and Kadence's CSS for each block's own settings).
+ */
+function astra_child_layer_of( $handle, $href = '' ) {
+	// Kadence's navigation/header CSS: the site CSS has no rules for that markup, but its resets (* { padding:0 } …)
+	// would win over a layer, so it stays unlayered.
+	if ( 0 === strpos( $handle, 'astra-child-' ) || 'kadence_blocks_css' === $handle || 0 === strpos( $handle, 'kadence-blocks-global-variables' ) || preg_match( '/^kadence-blocks-(navigation|header)/', $handle ) ) {
+		return '';
+	}
+	if ( 0 === strpos( $handle, 'astra' ) ) {
+		return 'astra';
+	}
+	if ( false !== strpos( (string) $href, '/kadence-blocks/' ) || 0 === strpos( $handle, 'kadence' ) || 0 === strpos( $handle, 'kb-' ) ) {
+		return 'kadence';
+	}
+	return 'wp';
+}
+
+/** Inline CSS of layered stylesheets (global styles, block library, Astra's dynamic CSS …): wrapped in their layer. */
+function astra_child_layer_inline() {
+	if ( is_admin() ) {
+		return;
+	}
+	foreach ( wp_styles()->registered as $handle => $style ) {
+		$layer = astra_child_layer_of( $handle, (string) $style->src );
+		if ( '' === $layer || empty( $style->extra['after'] ) || ! empty( $style->extra['astra_child_layered'] ) ) {
+			continue;
+		}
+		$css                                 = implode( "\n", array_filter( (array) $style->extra['after'], 'is_string' ) );
+		$style->extra['after']               = array( '@layer ' . $layer . '{' . $css . '}' );
+		$style->extra['astra_child_layered'] = true;
+	}
+}
+
+/** The rules of a CSS text that style Astra's header markup (each rule keeps only its header selectors). */
+function astra_child_astra_header_rules( $css ) {
+	$header = '/#masthead|#ast-desktop-header|#ast-mobile-header|\.ast-builder-menu|\.ast-header-button-|\.ast-primary-header|\.ast-above-header|\.ast-below-header|\.site-(primary|above|below)-header-wrap|\.ast-header-html|\.site-logo-img|\.custom-logo-link|\.ast-mobile-popup|\.ast-mobile-header|\.main-header-bar|\.site-header-section|\.ast-builder-layout-element/';
+	$out    = '';
+	$len    = strlen( $css );
+	$i      = 0;
+	while ( $i < $len ) {
+		$open = strpos( $css, '{', $i );
+		if ( false === $open ) {
+			break;
+		}
+		$prelude = trim( substr( $css, $i, $open - $i ) );
+		$depth   = 1;
+		$j       = $open + 1;
+		while ( $j < $len && $depth ) {
+			if ( '{' === $css[ $j ] ) {
+				++$depth;
+			} elseif ( '}' === $css[ $j ] ) {
+				--$depth;
+			}
+			++$j;
+		}
+		$body = substr( $css, $open + 1, $j - $open - 2 );
+		if ( '@' === substr( $prelude, 0, 1 ) ) {
+			if ( preg_match( '/^@(media|supports)\b/i', $prelude ) ) {
+				$inner = astra_child_astra_header_rules( $body );
+				if ( '' !== $inner ) {
+					$out .= $prelude . '{' . $inner . '}';
+				}
+			}
+		} else {
+			$keep = array();
+			foreach ( explode( ',', $prelude ) as $selector ) {
+				if ( preg_match( $header, $selector ) ) {
+					$keep[] = trim( $selector );
+				}
+			}
+			if ( $keep ) {
+				$out .= implode( ',', $keep ) . '{' . $body . '}';
+			}
+		}
+		$i = $j;
+	}
+	return $out;
+}
+
+/* ---------------------------------------------------- Kadence blocks of the converter */
+
+/**
+ * <img class="kit-i" src=".../icons/arrow.svg"> → the sprite icon; <img class="kit-svg" src=".../svg/<hash>.svg"> →
+ * the drawing (the editor shows them as images; the site prints the real SVG).
+ */
+function astra_child_swap_svgs( $html ) {
+	if ( false === strpos( $html, 'kit-i' ) && false === strpos( $html, 'kit-svg' ) ) {
+		return $html;
+	}
+	return (string) preg_replace_callback(
+		'#<img\b[^>]*\bclass="[^"]*\bkit-(i|svg)\b[^"]*"[^>]*>#',
+		static function ( $m ) {
+			if ( ! preg_match( '#/brands/([a-z0-9-]+)/assets/kit/(icons|svg)/([\w-]+)\.svg#', $m[0], $f ) ) {
+				return $m[0];
+			}
+			if ( 'icons' === $f[2] ) {
+				return astra_child_sprite_icon( $f[3] );
+			}
+			$brand = Astra_Child_Brand::all()[ $f[1] ] ?? null;
+			$svg   = $brand ? $brand->svg( $f[3] ) : '';
+			return '' !== $svg ? $svg : $m[0];
+		},
+		$html
+	);
+}
+
+/**
+ * Kadence prints a few values for every block even when no setting asks for them, and that CSS beats the site CSS:
+ * position:relative on every Section (breaks fixed/absolute/sticky elements), display on headings, centring on
+ * tablet/mobile, and margin, padding and box-shadow resets on buttons. Removed for the converter's blocks (IDs
+ * <prefix>_<6 hex>_<4 hex>, older builds <prefix><6 hex>_<4 hex>); a value set in the Kadence sidebar is printed
+ * separately and stays.
+ */
+function astra_child_clean_kadence_css( $css ) {
+	static $id = null;
+	if ( null === $id ) {
+		$prefixes = array_map(
+			static function ( $b ) {
+				return preg_quote( $b->prefix, '/' );
+			},
+			Astra_Child_Brand::all()
+		);
+		$id       = $prefixes ? '(?:' . implode( '|', $prefixes ) . ')_?[0-9a-f]{6}_[0-9a-f]{4}' : '';
+	}
+	if ( '' === $id ) {
+		return $css;
+	}
+	$css = (string) preg_replace( '/\.kadence-column' . $id . '\{position:relative;\}/', '', $css );
+	$css = (string) preg_replace_callback(
+		'/([^{}]*\.kt-adv-heading' . $id . '[^{]*\{)([^}]*)\}/',
+		static function ( $m ) {
+			return $m[1] . str_replace( 'display:block;', '', $m[2] ) . '}';
+		},
+		$css
+	);
+	$css = (string) preg_replace_callback(
+		'/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)([^}]*)\}/',
+		static function ( $m ) {
+			return $m[1] . str_replace( 'justify-content:center;', '', $m[2] ) . '}';
+		},
+		$css
+	);
+	$css = (string) preg_replace( '/(\.kadence-column' . $id . ' > \.kt-inside-inner-col\{)display:flex;\}/', '', $css );
+	return (string) preg_replace_callback(
+		'/(\.kb-btn' . $id . '\.kb-button\{)([^}]*)\}/',
+		static function ( $m ) {
+			return $m[1] . str_replace( array( 'padding:var(--kb-btn-padding);', 'margin:var(--kb-btn-margin);', 'box-shadow:none;' ), '', $m[2] ) . '}';
+		},
+		$css
+	);
+}
+
+/** Adds attributes to the first tag of $html that is not a <style> (only those it does not have yet). */
+function astra_child_add_attrs( $html, $attrs ) {
+	if ( ! is_array( $attrs ) || ! $attrs ) {
+		return $html;
+	}
+	$p = new WP_HTML_Tag_Processor( $html );
+	while ( $p->next_tag() ) {
+		if ( 'STYLE' === $p->get_tag() ) {
+			continue;
+		}
+		foreach ( $attrs as $key => $value ) {
+			if ( preg_match( '/^[a-zA-Z_:][a-zA-Z0-9_.:-]*$/', (string) $key ) && null === $p->get_attribute( $key ) ) {
+				$p->set_attribute( $key, '' === $value ? true : (string) $value );
+			}
+		}
+		break;
+	}
+	return $p->get_updated_html();
+}
+
+/* Kadence's CSS for the blocks of the page content, printed in <head>. */
+add_action(
+	'wp_print_styles',
+	static function () {
+		$style = wp_styles()->registered['kadence_blocks_css'] ?? null;
+		if ( ! is_admin() && $style && ! empty( $style->extra['after'] ) ) {
+			$style->extra['after'] = array_map( 'astra_child_clean_kadence_css', array_filter( (array) $style->extra['after'], 'is_string' ) );
+		}
+	},
+	998
+);
+
+add_filter(
+	'render_block',
+	static function ( $html, $block ) {
+		if ( is_admin() || '' === $html ) {
+			return $html;
+		}
+		// Kadence's CSS printed next to a block (header and footer patterns …).
+		if ( false !== strpos( $html, '<style' ) ) {
+			$html = (string) preg_replace_callback(
+				'#(<style[^>]*>)(.*?)(</style>)#s',
+				static function ( $m ) {
+					return $m[1] . astra_child_clean_kadence_css( $m[2] ) . $m[3];
+				},
+				$html
+			);
+		}
+		return astra_child_swap_svgs( astra_child_add_attrs( $html, $block['attrs']['kitAttrs'] ?? array() ) );
+	},
+	20,
+	2
+);
+
+/* Keep the converter's attributes when WordPress checks block attributes on the server. */
+add_filter(
+	'register_block_type_args',
+	static function ( $args, $name ) {
+		$extra = array();
+		if ( 0 === strpos( $name, 'kadence/' ) || 'core/image' === $name ) {
+			$extra = array(
+				'kitAttrs' => array( 'type' => 'object' ),
+				'kitPage'  => array( 'type' => 'string' ),
+			);
+		} elseif ( 'core/block' === $name ) {
+			$extra = array( 'kitShared' => array( 'type' => 'string' ) );
+		}
+		if ( $extra ) {
+			$args['attributes'] = array_merge( (array) ( $args['attributes'] ?? array() ), $extra );
+		}
+		return $args;
+	},
+	10,
+	2
+);
+
+/** Shared section key → synced pattern ID, the selected brand's first. */
+function astra_child_shared_ids() {
+	$ids    = array();
+	$active = Astra_Child_Brand::active();
+	foreach ( Astra_Child_Brand::all() as $brand ) {
+		if ( $brand !== $active ) {
+			$ids += $brand->shared_ids();
+		}
+	}
+	return ( $active ? $active->shared_ids() : array() ) + $ids;
+}
+
+/* Site: a pasted page's shared sections point to their synced pattern. */
+add_filter(
+	'render_block_data',
+	static function ( $block ) {
+		if ( 'core/block' === ( $block['blockName'] ?? '' ) && empty( $block['attrs']['ref'] ) && ! empty( $block['attrs']['kitShared'] ) ) {
+			$ids = astra_child_shared_ids();
+			$key = (string) $block['attrs']['kitShared'];
+			if ( isset( $ids[ $key ] ) ) {
+				$block['attrs']['ref'] = $ids[ $key ];
+			}
+		}
+		return $block;
+	}
+);
+
+/* Editor: the same attributes and shared-section IDs (assets/kit/editor.js). */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks' ), astra_child_kit_ver( 'editor.js' ), false );
+		wp_add_inline_script( 'astra-child-kit-editor', 'window.KIT_SHARED=' . wp_json_encode( (object) astra_child_shared_ids() ) . ';', 'before' );
+	}
+);

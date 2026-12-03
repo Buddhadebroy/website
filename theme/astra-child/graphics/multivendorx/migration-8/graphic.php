@@ -3,7 +3,7 @@
  * migration-8 (mvf-top)
  * Used on: migration
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

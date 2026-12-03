@@ -1,36 +1,18 @@
 <?php
 /**
- * Universal Astra Child Theme bootstrap.
+ * Astra Child: one Astra child theme for every brand website.
  *
- * @package UniversalAstraChild
+ *   inc/brands.php       brand registry (brands/<slug>/brand.json) and the Website Brand selector
+ *   inc/setup.php        theme supports, the selected brand's optional style.css / script.js
+ *   inc/class-brand.php  the runtime every integrated brand shares (one instance per brand)
+ *   inc/kit.php          brand bootstrap, Kadence/converter filters, CSS layers (registered once)
+ *   blocks/register.php  shared blocks (Icon, Graphic), registered for every brand
+ *
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$uac_inc_files = array(
-    'setup.php',
-    'helpers.php',
-    'enqueue.php',
-    'kadence.php',
-    'graphics.php',
-    'integrations.php',
-    'customizer.php',
-);
-
-foreach ( $uac_inc_files as $uac_inc_file ) {
-    $uac_inc_path = get_stylesheet_directory() . '/inc/' . $uac_inc_file;
-    if ( is_readable( $uac_inc_path ) ) {
-        require_once $uac_inc_path;
-    }
-}
-
-$uac_blocks_registry = get_stylesheet_directory() . '/blocks/register.php';
-if ( is_readable( $uac_blocks_registry ) ) {
-    require_once $uac_blocks_registry;
-}
-
-// Brand runtimes (inc/brands/{brand}/bootstrap.php). Each loads its CSS/JS, header and footer only for the
-// brand selected in Appearance → Customize → Website Brand; its blocks are always available.
-foreach ( glob( get_stylesheet_directory() . '/inc/brands/*/bootstrap.php' ) ?: array() as $uac_brand_bootstrap ) {
-    require_once $uac_brand_bootstrap;
+foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'blocks/register.php' ) as $astra_child_file ) {
+	require_once __DIR__ . '/' . $astra_child_file;
 }

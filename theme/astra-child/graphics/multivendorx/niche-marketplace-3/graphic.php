@@ -3,7 +3,7 @@
  * niche-marketplace-3 (svg)
  * Used on: niche-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

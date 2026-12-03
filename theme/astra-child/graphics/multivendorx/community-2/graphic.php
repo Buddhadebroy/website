@@ -3,7 +3,7 @@
  * community-2 (links)
  * Used on: community
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

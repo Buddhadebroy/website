@@ -3,7 +3,7 @@
  * contact-1 (input)
  * Used on: contact, support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

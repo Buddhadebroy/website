@@ -3,7 +3,7 @@
  * home-4 (st-note)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

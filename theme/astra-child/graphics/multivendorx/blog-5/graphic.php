@@ -3,7 +3,7 @@
  * blog-5 (input)
  * Used on: blog
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

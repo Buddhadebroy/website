@@ -3,7 +3,7 @@
  * custom-development-6 (textarea)
  * Used on: custom-development
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

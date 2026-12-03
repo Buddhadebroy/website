@@ -3,7 +3,7 @@
  * booking-marketplace-7 (bk-dash)
  * Used on: booking-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

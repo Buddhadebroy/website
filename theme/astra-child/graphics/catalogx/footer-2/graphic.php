@@ -3,7 +3,7 @@
  * footer-2 (input)
  * Used on: footer
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

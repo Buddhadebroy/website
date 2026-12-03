@@ -1,17 +1,62 @@
 <?php
 /**
- * Shared theme setup.
+ * Theme setup and the selected brand's hand-written style.css / script.js (brands/<brand>/, optional).
  *
- * @package UniversalAstraChild
+ * Astra loads its own CSS, and this theme's style.css holds only the theme header, so neither is enqueued here.
+ *
+ * @package AstraChild
  */
+
 defined( 'ABSPATH' ) || exit;
 
 add_action(
-    'after_setup_theme',
-    static function () {
-        load_child_theme_textdomain( 'universal-astra-child', get_stylesheet_directory() . '/languages' );
-        add_theme_support( 'title-tag' );
-        add_theme_support( 'post-thumbnails' );
-        add_theme_support( 'responsive-embeds' );
-    }
+	'after_setup_theme',
+	static function () {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'responsive-embeds' );
+	}
+);
+
+/** The selected brand's hand-written file (style.css, script.js), or null when it is missing or empty. */
+function astra_child_brand_file( $name ) {
+	$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+	if ( ! $brand ) {
+		return null;
+	}
+	$path = $brand['dir'] . '/' . $name;
+	if ( ! is_readable( $path ) || ! filesize( $path ) ) {
+		return null;
+	}
+	return array(
+		'handle' => 'astra-child-brand-' . $brand['slug'],
+		'url'    => $brand['uri'] . '/' . $name,
+		'ver'    => (string) filemtime( $path ),
+	);
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$css = astra_child_brand_file( 'style.css' );
+		if ( $css ) {
+			wp_enqueue_style( $css['handle'], $css['url'], array(), $css['ver'] );
+		}
+		$js = astra_child_brand_file( 'script.js' );
+		if ( $js ) {
+			wp_enqueue_script( $js['handle'], $js['url'], array( 'jquery' ), $js['ver'], true );
+		}
+	},
+	30
+);
+
+/* The same CSS in the editor, so the editor looks like the site. */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		$css = astra_child_brand_file( 'style.css' );
+		if ( $css ) {
+			wp_enqueue_style( $css['handle'] . '-editor', $css['url'], array(), $css['ver'] );
+		}
+	}
 );

@@ -3,7 +3,7 @@
  * multivendorx-vs-dokan-4 (dv-ch)
  * Used on: multivendorx-vs-dokan
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

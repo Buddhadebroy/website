@@ -3,7 +3,7 @@
  * home-10 (bx-vis)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

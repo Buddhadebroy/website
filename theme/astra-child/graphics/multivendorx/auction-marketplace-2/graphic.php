@@ -3,7 +3,7 @@
  * auction-marketplace-2 (cam)
  * Used on: auction-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

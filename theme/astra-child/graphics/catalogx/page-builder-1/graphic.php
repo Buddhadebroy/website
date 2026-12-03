@@ -3,7 +3,7 @@
  * page-builder-1 (div)
  * Used on: page-builder
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

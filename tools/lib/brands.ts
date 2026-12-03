@@ -1,4 +1,4 @@
-/** Site slug (websites/<slug>/) → CompanyAssets brand folder name. */
+/** Site slug (website/<slug>/) → CompanyAssets brand folder name. */
 export const BRANDS: Record<string, string> = {
   catalogx: "CatalogX",
   multivendorx: "MultivendorX",

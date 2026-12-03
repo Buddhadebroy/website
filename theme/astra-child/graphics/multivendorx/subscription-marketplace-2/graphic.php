@@ -3,7 +3,7 @@
  * subscription-marketplace-2 (cam)
  * Used on: subscription-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * about-us-5 (vis)
  * Used on: about-us
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

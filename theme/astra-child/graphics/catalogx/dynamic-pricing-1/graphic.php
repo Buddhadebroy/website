@@ -3,7 +3,7 @@
  * dynamic-pricing-1 (div)
  * Used on: dynamic-pricing
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

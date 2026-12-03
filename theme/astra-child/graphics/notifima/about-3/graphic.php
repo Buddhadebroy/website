@@ -3,7 +3,7 @@
  * about-3 (zz-art)
  * Used on: about
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

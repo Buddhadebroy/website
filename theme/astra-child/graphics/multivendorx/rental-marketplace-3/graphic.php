@@ -3,7 +3,7 @@
  * rental-marketplace-3 (rt-inv)
  * Used on: rental-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

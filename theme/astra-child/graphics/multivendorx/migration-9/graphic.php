@@ -3,7 +3,7 @@
  * migration-9 (input)
  * Used on: migration
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

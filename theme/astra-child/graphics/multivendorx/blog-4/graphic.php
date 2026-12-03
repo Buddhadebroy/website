@@ -3,7 +3,7 @@
  * blog-4 (bl-art)
  * Used on: blog
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

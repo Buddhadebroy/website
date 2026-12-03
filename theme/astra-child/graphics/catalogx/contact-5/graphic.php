@@ -3,7 +3,7 @@
  * contact-5 (textarea)
  * Used on: contact
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

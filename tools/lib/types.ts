@@ -27,16 +27,8 @@ export interface SiteContext {
 }
 
 export interface ThemeOptions {
-  /** Theme folder and zip name, e.g. "multivendorx-astra-child". */
-  slug: string;
-  /** Short prefix for PHP functions, CSS classes and block attributes, e.g. "mvx". */
+  /** Short prefix for the brand's shortcodes, Kadence block IDs and stored WordPress data, e.g. "mvx". */
   prefix: string;
-  /** Theme name shown in WordPress. */
-  name: string;
-  version: string;
-  textDomain: string;
-  description?: string;
-  author?: string;
   /** Page files that should not get Kadence code (default: none). */
   skipPages?: string[];
 }
@@ -50,7 +42,7 @@ export interface SiteConfig {
   pages(ctx: SiteContext): Page[];
   /** Full HTML of one page. {i:name} icons are turned into SVG afterwards. */
   render(page: Page, ctx: SiteContext): string;
-  /** Child theme settings. */
+  /** Theme settings for this brand (theme/astra-child/brands/<site>/). */
   theme: ThemeOptions;
   /**
    * Which elements are graphics (UI mockups, dashboards, drawings). Each becomes its own Gutenberg block

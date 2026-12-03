@@ -3,7 +3,7 @@
  * exclusion-hub-1 (div)
  * Used on: exclusion-hub
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * home-2 (tw-av)
  * Used on: home, community, custom-development, support, why-multivendorx
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -46,7 +46,9 @@ export interface ColumnOptions {
 /** Kadence Section (kadence/column): <tag class="… kadence-column{uid} …"><div class="kt-inside-inner-col">…</div></tag> */
 export function column(uid: string, o: ColumnOptions, inner: string[]) {
   const dir = (o.attrs.direction as string[] | undefined) ?? [];
-  const attrs: Attrs = { uniqueID: uid, htmlTag: o.tag !== "div" ? o.tag : undefined, ...o.attrs, className: o.className, anchor: o.anchor };
+  // kbVersion 2 and an empty borderWidth: otherwise Kadence migrates every Section when the editor opens (slow on
+  // big pages), and its borderWidth default [0,0,0,0] wipes the widths in borderStyle.
+  const attrs: Attrs = { uniqueID: uid, htmlTag: o.tag !== "div" ? o.tag : undefined, kbVersion: 2, borderWidth: ["", "", "", ""], ...o.attrs, className: o.className, anchor: o.anchor };
   if (o.link) Object.assign(attrs, { link: o.link, linkTarget: o.linkTarget || undefined });
   const classes = cls(
     "wp-block-kadence-column",

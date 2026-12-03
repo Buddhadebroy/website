@@ -3,7 +3,7 @@
  * footer-1 (cta-art)
  * Used on: footer
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

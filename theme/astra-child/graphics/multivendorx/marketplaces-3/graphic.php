@@ -3,7 +3,7 @@
  * marketplaces-3 (pv-art)
  * Used on: marketplaces
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

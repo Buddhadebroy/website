@@ -3,7 +3,7 @@
  * auction-marketplace-6 (input)
  * Used on: auction-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

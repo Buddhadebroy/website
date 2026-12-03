@@ -1,18 +1,18 @@
 /**
  * GUIDE.md for a converted site: what to install and, page by page, every section in order with the graphics
- * inside it and what animates. Reads only the build output (delivery/<site>/). The `theme` command writes it after
+ * inside it and what animates. Reads only the build output (theme/kadence-code/<site>/). The `theme` command writes it after
  * every build; on its own:
  *
- *   npx tsx tools/guide.ts <site>      → delivery/<site>/GUIDE.md
+ *   npx tsx tools/guide.ts <site>      → theme/kadence-code/<site>/GUIDE.md
  *
  * The graphics are already inside the Kadence code (as "<Site> Graphic" blocks): the guide lists them so it is
  * clear which section shows which graphic, not because anything has to be added by hand.
  */
-import { existsSync, readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
+import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import postcss from "postcss";
 import { pathToFileURL } from "node:url";
-import { DIST, ROOT, SITES, buildDir } from "./lib/paths.ts";
+import { DIST, ROOT, SITES, THEME, THEME_SLUG, buildDir } from "./lib/paths.ts";
 
 interface Page {
   key: string;
@@ -24,25 +24,23 @@ interface Page {
   graphics?: number;
 }
 
-/** Write delivery/<site>/GUIDE.md. Returns its path. */
+/** Write theme/kadence-code/<site>/GUIDE.md. Returns its path. */
 export function writeGuide(site: string): string {
   const out = join(DIST, site);
   const manifestFile = join(buildDir(site), "manifest.json");
   if (!existsSync(manifestFile)) throw new Error(`No build for ${site}: ${relative(ROOT, manifestFile)} is missing.`);
   const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[] };
 
-  // The newest theme zip and the files in it.
-  // The brand's files in the universal theme.
-  const UAC = join(ROOT, "universal-astra-child");
-  const zipName = "universal-astra-child.zip";
+  // The brand's files in the theme.
+  const zipName = `${THEME_SLUG}.zip`;
   const inZip = (path: string) => {
-    const f = join(UAC, "brands", site, path);
+    const f = join(THEME, "brands", site, path);
     return existsSync(f) ? readFileSync(f, "utf8") : "";
   };
 
   // Graphics: label (first doc-comment line) and HTML.
   const graphics = new Map<string, { label: string; html: string }>();
-  const gdir = join(UAC, "graphics", site);
+  const gdir = join(THEME, "graphics", site);
   for (const name of existsSync(gdir) ? readdirSync(gdir) : []) {
     const f = join(gdir, name, "graphic.php");
     if (!existsSync(f)) continue;
@@ -120,7 +118,7 @@ export function writeGuide(site: string): string {
   const g = (name: string) => graphics.get(name);
   lines.push(`# ${manifest.site}: install guide`);
   lines.push("");
-  lines.push(`Built ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. Everything is in this folder (\`delivery/${site}/\`):`);
+  lines.push(`Built ${new Date().toISOString().slice(0, 16).replace("T", " ")} UTC. The page code is in this folder (\`theme/kadence-code/${site}/\`):`);
   lines.push("");
   // Menu and mega menus from the theme's data (the user adds them by hand).
   const menuData = (() => {
@@ -148,9 +146,9 @@ export function writeGuide(site: string): string {
 
   lines.push(`| What | File |`);
   lines.push(`|---|---|`);
-  lines.push(`| Theme zip (shared by every brand) | \`delivery/universal-astra-child/${zipName}\` |`);
-  if (megas.length) lines.push(`| Mega menu code | \`kadence/mega-menus/<name>.html\` |`);
-  lines.push(`| Page code, one file per page | \`kadence/<page>.html\` |`);
+  lines.push(`| Theme zip (shared by every brand) | \`theme/${zipName}\` |`);
+  if (megas.length) lines.push(`| Mega menu code | \`mega-menus/<name>.html\` |`);
+  lines.push(`| Page code, one file per page | \`<page>.html\` |`);
   lines.push("");
   lines.push("Do the steps in this order.");
   lines.push("");
@@ -158,7 +156,7 @@ export function writeGuide(site: string): string {
   h2("Upload the theme");
   lines.push("1. Plugins → Add New: install and activate **Kadence Blocks**.");
   lines.push("2. Appearance → Themes → Add New: install **Astra** (the parent theme, do not activate it).");
-  lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate** (if an older Universal Astra Child is installed, choose **Replace current with uploaded**).`);
+  lines.push(`3. Appearance → Themes → Add New → Upload Theme → \`${zipName}\` → Install → **Activate** (if **Astra Child** is already installed, choose **Replace current with uploaded**; the brand chosen in the older *Universal Astra Child* theme is kept).`);
   lines.push(`4. Appearance → Customize → **Website Brand** → **${manifest.site}** → Publish. Only ${manifest.site}'s CSS/JS, header and footer load; the ${manifest.site} Graphic and Icon blocks are available for every brand.`);
   lines.push("");
   lines.push("After the brand is selected, the next wp-admin page you open fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
@@ -183,7 +181,7 @@ export function writeGuide(site: string): string {
     lines.push("");
     lines.push("| # | Title | File |");
     lines.push("|---|---|---|");
-    megas.forEach(([k, m], i) => lines.push(`| ${i + 1} | **${m.title}** | \`kadence/mega-menus/${k}.html\` |`));
+    megas.forEach(([k, m], i) => lines.push(`| ${i + 1} | **${m.title}** | \`mega-menus/${k}.html\` |`));
     lines.push("");
   }
 

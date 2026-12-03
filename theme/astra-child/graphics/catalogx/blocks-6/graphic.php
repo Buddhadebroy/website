@@ -3,7 +3,7 @@
  * blocks-6 (ui)
  * Used on: blocks
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

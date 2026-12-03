@@ -34,7 +34,7 @@ export const PROPS = [
   "boxShadow", "textShadow",
 ] as const;
 export type Prop = (typeof PROPS)[number];
-/** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar). */
+/** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
 export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping";
 
@@ -112,8 +112,13 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       v.markColor = ms.color;
       v.markBackground = ms.backgroundColor;
     }
-    // Header elements: their size (Astra's header height and logo width settings).
-    if (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) {
+    // Header elements: their size (Astra's header height and logo width settings). Icons and boxes that hold only
+    // an icon: their size too (the Icon block's icon and background width/height).
+    const kids = Array.from(el.children);
+    const iconOnly =
+      el.tagName.toLowerCase() === "svg" ||
+      (kids.length === 1 && kids[0].tagName.toLowerCase() === "svg" && !(el.textContent ?? "").trim());
+    if (iconOnly || (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)) {
       const r = el.getBoundingClientRect();
       if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
       if (r.width) v.boxWidth = `${Math.round(r.width)}px`;

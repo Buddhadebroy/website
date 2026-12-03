@@ -1,5 +1,5 @@
 /**
- * Icons that stand on their own → the theme's Icon block (<site>/icon, universal-astra-child/blocks/<site>-icon): its SVG code,
+ * Icons that stand on their own → the theme's Icon block (<site>/icon, theme/astra-child/blocks/icon/): its SVG code,
  * size and colour are settings in the block sidebar, and the theme prints the <svg> itself with its classes (no
  * wrapper), so the site CSS (".mm-i > svg.i", ".ico svg.i" …) styles it like on the site.
  *
@@ -9,6 +9,8 @@
 import render from "dom-serializer";
 import type { Element } from "domhandler";
 import { commentAttrs } from "../blocks.ts";
+import { iconAttrs } from "../style-map.ts";
+import { blockInfo } from "./attrs.ts";
 import { iconName, isElement } from "./classify.ts";
 import type { ConvertContext } from "./context.ts";
 
@@ -50,9 +52,33 @@ function svgCode(el: Element): string {
   return render(clean, { decodeEntities: false, xmlMode: true } as never).replace(/\s+/g, " ").replace(/>\s+</g, "><").trim();
 }
 
+const computedOf = (el: Element, ctx: ConvertContext) => (el.attribs["data-kid"] ? ctx.computed.get(el.attribs["data-kid"]) : undefined);
+
+/** An icon on its own: the Icon block with its SVG code and the icon's width/height. */
 export function iconBlock(el: Element, ctx: ConvertContext): string {
   ctx.entries.push({ type: "graphic", tag: "svg", classes: (el.attribs.class ?? "").split(/\s+/).filter(Boolean), id: el.attribs.id });
-  return `<!-- wp:${ctx.graphics.namespace}/icon${commentAttrs({ svg: svgCode(el) })} /-->`;
+  const size = iconAttrs(computedOf(el, ctx), undefined, new Set());
+  return `<!-- wp:${ctx.graphics.namespace}/icon${commentAttrs({ svg: svgCode(el), ...size })} /-->`;
+}
+
+/**
+ * A box that holds only an icon (<span class="ico"><svg class="i">…</svg></span>): ONE Icon block. The box's
+ * background colour, width, height and radius are the block's Background settings, and the box's classes, id and
+ * other attributes stay on the block (the theme prints them on the box), so no Section wraps the icon.
+ */
+export function boxedIconBlock(el: Element, ctx: ConvertContext): string {
+  const svg = el.children.find(isElement) as Element;
+  ctx.entries.push({ type: "graphic", tag: "svg", classes: (svg.attribs.class ?? "").split(/\s+/).filter(Boolean), id: svg.attribs.id });
+  const info = blockInfo(el, ctx, "column", "span");
+  const attrs = {
+    svg: svgCode(svg),
+    box: true,
+    ...iconAttrs(computedOf(svg, ctx), info.computed, info.dynamic),
+    className: info.className,
+    anchor: info.anchor,
+    kitAttrs: info.kitAttrs,
+  };
+  return `<!-- wp:${ctx.graphics.namespace}/icon${commentAttrs(attrs)} /-->`;
 }
 
 /** The sprite <symbol>s of a page. */

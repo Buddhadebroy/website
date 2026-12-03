@@ -1,12 +1,13 @@
 /**
  * The converter. Claude runs it when the user asks for a site's zip ("give me the zip", "convert theme <site>"); the
- * user does not run it. Output: the brand's files in universal-astra-child/, delivery/universal-astra-child/universal-astra-child.zip,
- * and delivery/<site>/ (kadence/<page>.html, GUIDE.md).
+ * user does not run it. Output: the brand's files in theme/astra-child/, theme/astra-child.zip,
+ * and theme/kadence-code/<site>/ (<page>.html, mega-menus/, GUIDE.md).
  *
  *   npx tsx tools/cli.ts site  <site|all> [page …]              HTML site (step 1)
  *   npx tsx tools/cli.ts theme <site|all> [--site-url URL]  theme zip + Kadence code + GUIDE.md; raises the theme
  *                                                             version (2.2.0 → 2.2.1) unless --keep-version
  *   npx tsx tools/cli.ts all   [--site-url URL]                 both, for every site
+ *   npx tsx tools/cli.ts package                                zip theme/astra-child/ as it is (no conversion)
  *   npx tsx tools/cli.ts watch <site>                           rebuild the HTML site when src/ changes
  *   npx tsx tools/cli.ts serve [port]                           preview the sites on http://localhost:8080
  *   npx tsx tools/cli.ts dev   <site>                           build, then run it in a local WordPress (localhost:8088)
@@ -18,10 +19,10 @@
 import { watch } from "node:fs";
 import { join } from "node:path";
 import { buildSite } from "./site/build-site.ts";
-import { buildTheme } from "./theme/build-theme.ts";
+import { buildTheme, packageTheme } from "./theme/build-theme.ts";
 import { buildKadence } from "./kadence/convert.ts";
 import { writeGuide } from "./guide.ts";
-import { ROOT, SITES, listSites, loadSite } from "./lib/paths.ts";
+import { SITES, listSites, loadSite } from "./lib/paths.ts";
 import { bold, dim, log } from "./lib/log.ts";
 import { serve } from "./lib/serve.ts";
 import { devDown, devUp } from "./dev/dev.ts";
@@ -47,7 +48,7 @@ async function theme(site: string) {
   const kadence = await buildKadence(site, { siteUrl });
   await buildTheme(site, kadence, { bump: !keepVersion });
   writeGuide(site);
-  log.ok(`universal-astra-child.zip + delivery/${site}/: kadence/<page>.html, GUIDE.md`);
+  log.ok(`theme/astra-child.zip + theme/kadence-code/${site}/: <page>.html, GUIDE.md`);
 }
 
 async function main() {
@@ -61,6 +62,9 @@ async function main() {
       break;
     case "all":
       for (const s of sites()) await theme(s);
+      break;
+    case "package":
+      packageTheme();
       break;
     case "watch": {
       if (!target) throw new Error("Which site? e.g. watch multivendorx");
@@ -95,7 +99,7 @@ async function main() {
     case "list":
       for (const s of listSites()) {
         const c = await loadSite(s);
-        console.log(`${bold(s.padEnd(14))} ${c.name} ${dim(`→ ${c.theme.slug} ${c.theme.version}`)}`);
+        console.log(`${bold(s.padEnd(14))} ${c.name} ${dim(`(prefix ${c.theme.prefix})`)}`);
       }
       break;
     default:
@@ -103,6 +107,7 @@ async function main() {
   site  <site|all> [page …]          build the HTML site
   theme <site|all> [--site-url URL] [--keep-version]  build the theme zip (version +1) and the Kadence code
   all   [--site-url URL]             everything
+  package                            zip theme/astra-child/ as it is
   watch <site>                       rebuild the HTML site on change
   serve [port]                       preview the sites (default 8080)
   dev   <site> | stop                build and run in a local WordPress (http://localhost:8088)

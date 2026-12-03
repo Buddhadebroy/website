@@ -3,7 +3,7 @@
  * Edit the pattern once (Appearance → Patterns) and every page changes.
  *
  * In the page code such a section is `<!-- wp:block {"kitShared":"<key>"} /-->`. The theme creates the synced pattern
- * from data/shared/<key>.html when it is activated and fills in the pattern's ID (inc/shared.php), on the site and in
+ * from data/shared/<key>.html when it is activated and fills in the pattern's ID (theme/astra-child/inc/kit.php), on the site and in
  * the editor, so the page code can be pasted as it is.
  *
  * "The same" = the same block code once the block IDs (<prefix><6 hex>_<4 hex>, different on every page) are left
@@ -63,7 +63,7 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
  * @returns the pages' code with the shared sections replaced, and the shared sections by key
  */
 export function shareSections(pages: Map<string, string>, prefix: string): { pages: Map<string, string>; shared: Record<string, SharedSection> } {
-  const ids = new RegExp(`${prefix}[0-9a-f]{6}_[0-9a-f]{4}`, "g");
+  const ids = new RegExp(`${prefix}_?[0-9a-f]{6}_[0-9a-f]{4}`, "g");
   const norm = (c: string) => c.replace(ids, "ID");
   // Normalized section → where it is.
   const where = new Map<string, { page: string; code: string }[]>();

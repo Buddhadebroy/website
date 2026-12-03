@@ -3,7 +3,7 @@
  * multivendorx-vs-dokan-6 (pk-art)
  * Used on: multivendorx-vs-dokan
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

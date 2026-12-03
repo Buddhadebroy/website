@@ -3,7 +3,7 @@
  * support-1 (sp-flow)
  * Used on: support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

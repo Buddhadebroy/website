@@ -3,7 +3,7 @@
  * b2c-marketplace-1 (bb-quote)
  * Used on: b2c-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

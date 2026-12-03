@@ -3,7 +3,7 @@
  * external-contributors-2 (art)
  * Used on: external-contributors
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

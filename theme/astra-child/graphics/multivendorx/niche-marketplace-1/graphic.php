@@ -3,7 +3,7 @@
  * niche-marketplace-1 (np-orbit)
  * Used on: niche-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

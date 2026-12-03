@@ -3,7 +3,7 @@
  * features-1 (input)
  * Used on: features
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

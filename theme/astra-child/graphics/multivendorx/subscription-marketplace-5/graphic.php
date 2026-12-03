@@ -3,7 +3,7 @@
  * subscription-marketplace-5 (rt-seasons)
  * Used on: subscription-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * auction-marketplace-1 (bk-hero)
  * Used on: auction-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

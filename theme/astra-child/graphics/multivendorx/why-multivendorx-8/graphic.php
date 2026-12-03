@@ -3,7 +3,7 @@
  * why-multivendorx-8 (wy2-vis)
  * Used on: why-multivendorx
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

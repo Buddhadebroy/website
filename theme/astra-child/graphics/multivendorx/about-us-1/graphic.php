@@ -3,7 +3,7 @@
  * about-us-1 (ash)
  * Used on: about-us
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

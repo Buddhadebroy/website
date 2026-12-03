@@ -48,12 +48,6 @@ ${ctx.read("footer.html")}
   graphics: [".zz-art", ".post-art", ".mg-mini", ".st-note", ".phone"],
 
   theme: {
-    slug: "notifima-astra-child",
     prefix: "nf",
-    name: "Notifima Astra Child",
-    version: "3.0.0",
-    textDomain: "notifima-child",
-    description: "The Notifima website as an Astra child theme. Pages are Kadence blocks from delivery/notifima/kadence.",
-    author: "Notifima",
   },
 });

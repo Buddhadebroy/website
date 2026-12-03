@@ -3,7 +3,7 @@
  * rental-marketplace-7 (input)
  * Used on: rental-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

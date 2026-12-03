@@ -3,7 +3,7 @@
  * auction-marketplace-5 (rt-seasons)
  * Used on: auction-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

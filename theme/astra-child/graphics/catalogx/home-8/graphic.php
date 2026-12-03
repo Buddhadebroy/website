@@ -3,7 +3,7 @@
  * home-8 (ticks)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

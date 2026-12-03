@@ -3,7 +3,7 @@
  * migration-5 (v)
  * Used on: migration
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

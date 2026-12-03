@@ -3,7 +3,7 @@
  * enquiry-1 (div)
  * Used on: enquiry
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

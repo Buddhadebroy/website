@@ -3,7 +3,7 @@
  * enquiry-portal-1 (div)
  * Used on: enquiry-portal
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * rental-marketplace-5 (rt-seasons)
  * Used on: rental-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

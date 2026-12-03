@@ -78,12 +78,6 @@ ${ctx.read("footer.html")}
   graphics: [".hx-stage", ".hw-vis", ".bx-vis", ".bx-stage", ".wy2-vis", ".cx-vis", ".vis", ".tv-win", ".mvh-win", ".wy2-win", ".win", ".ui", ".art", ".pk-art", ".bl-art", ".pv-art", ".mr-art"],
 
   theme: {
-    slug: "multivendorx-astra-child",
     prefix: "mvx",
-    name: "MultiVendorX Astra Child",
-    version: "2.0.19",
-    textDomain: "multivendorx-child",
-    description: "The MultiVendorX website as an Astra child theme. Pages are Kadence blocks from delivery/multivendorx/kadence.",
-    author: "MultiVendorX",
   },
 });

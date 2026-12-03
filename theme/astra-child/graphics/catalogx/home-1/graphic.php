@@ -3,7 +3,7 @@
  * home-1 (vh-mock)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

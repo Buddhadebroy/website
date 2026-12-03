@@ -87,12 +87,6 @@ ${s.scripts ?? ""}
   },
 
   theme: {
-    slug: "vuloform-astra-child",
     prefix: "vf",
-    name: "VuloForm Astra Child",
-    version: "2.2.3",
-    textDomain: "vuloform",
-    description: "The VuloForm website as an Astra child theme. Pages are Kadence blocks from delivery/vuloform/kadence.",
-    author: "VuloLabs",
   },
 });

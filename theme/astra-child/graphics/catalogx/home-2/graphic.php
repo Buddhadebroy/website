@@ -3,7 +3,7 @@
  * home-2 (vs2-mid)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

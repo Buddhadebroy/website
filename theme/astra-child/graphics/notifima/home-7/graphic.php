@@ -3,7 +3,7 @@
  * home-7 (zz-art)
  * Used on: home
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * why-multivendorx-1 (bn-v)
  * Used on: why-multivendorx
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

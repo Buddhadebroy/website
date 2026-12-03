@@ -3,7 +3,7 @@
  * booking-marketplace-4 (ui)
  * Used on: booking-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

@@ -3,7 +3,7 @@
  * subscription-marketplace-3 (rt-inv)
  * Used on: subscription-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

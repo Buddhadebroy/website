@@ -3,7 +3,7 @@
  * quotation-1 (div)
  * Used on: quotation
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

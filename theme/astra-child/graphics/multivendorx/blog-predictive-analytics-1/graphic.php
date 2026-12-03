@@ -3,7 +3,7 @@
  * blog-predictive-analytics-1 (bl-art)
  * Used on: blog-predictive-analytics, blog
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

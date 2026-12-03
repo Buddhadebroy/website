@@ -21,13 +21,13 @@
 - Hero H1 is sized with a fluid `clamp()`, not a fixed Tailwind class: `clamp(2.4rem, 5.5vw, 4.5rem)` (38.4px–72px).
 - Base body size: `16px` (no override found from the browser default).
 
-## ⚠ `websites/vuloform/` does not match the other sites' structure
+## ⚠ `website/vuloform/` does not match the other sites' structure
 Every other site in this project (`catalogx`, `multivendorx`, `notifima`) is a hand-authored static site:
 `src/header.html`, `src/pages/*.html`, its own `assets/css/<site>.css`, built by `builder/cli.ts site <name>`.
-`websites/vuloform/` is currently something different — a raw mirror of a **rendered WordPress page**
+`website/vuloform/` is currently something different — a raw mirror of a **rendered WordPress page**
 (`assets/css/inline/astra-theme-css-*.css`, `kadence-blocks-css-*.css`, `assets/plugins/kadence-blocks/...`,
 `assets/themes/vuloform-astra-child/...`). The former theme archive has been removed from this repository. The token values recorded above are a
-summary retained in this document, not a replacement for the original source files. The `websites/vuloform/`
+summary retained in this document, not a replacement for the original source files. The `website/vuloform/`
 HTML appears to be a rendered WordPress-page mirror rather than the same source structure as the other static sites;
 review it before treating it as a normal builder site.
 

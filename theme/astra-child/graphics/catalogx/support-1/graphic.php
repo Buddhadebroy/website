@@ -3,7 +3,7 @@
  * support-1 (ui)
  * Used on: support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

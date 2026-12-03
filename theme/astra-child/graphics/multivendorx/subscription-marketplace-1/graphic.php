@@ -3,7 +3,7 @@
  * subscription-marketplace-1 (bk-hero)
  * Used on: subscription-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

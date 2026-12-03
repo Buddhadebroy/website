@@ -3,7 +3,7 @@
  * booking-marketplace-9 (bk-loop)
  * Used on: booking-marketplace
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

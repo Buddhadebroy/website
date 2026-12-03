@@ -3,7 +3,7 @@
  * support-5 (input)
  * Used on: support
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;

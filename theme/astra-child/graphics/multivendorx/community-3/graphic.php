@@ -3,7 +3,7 @@
  * community-3 (cm-arrows)
  * Used on: community
  *
- * @package UniversalAstraChild
+ * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
