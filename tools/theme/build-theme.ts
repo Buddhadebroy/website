@@ -279,7 +279,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
     writeFileSync(join(stage, "data", "inline-classes.json"), JSON.stringify([...inline].sort()) + "\n");
-    const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
+    const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n") + (kadence.blockCss ? `\n${kadence.blockCss}` : "");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
     writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site" }));
     writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries));

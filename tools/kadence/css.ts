@@ -275,7 +275,8 @@ function rewriteSelector(
           if (L.has("list")) via.push(info[i].tag === "li" ? ":where(.kt-svg-icon-list-text) > " : ":where(ul.kt-svg-icon-list) > ");
           if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
-          const keepDirect = anyL || [...L].some((t) => !WRAPPED.has(t));
+          const ownWrap = info[i + 1].classes.some((c) => c === "kt-inside-inner-col" || c === "kt-row-column-wrap");
+          const keepDirect = anyL || ownWrap || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
           if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image) > `]))];

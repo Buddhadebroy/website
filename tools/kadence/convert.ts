@@ -17,7 +17,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument } from "htmlparser2";
-import { findAll, findOne, textContent } from "domutils";
+import { findAll, findOne, removeElement, textContent } from "domutils";
 import render from "dom-serializer";
 import type { ChildNode, Document, Element } from "domhandler";
 import { DIST, SITES, THEME_SLUG, buildDir, loadSite } from "../lib/paths.ts";
@@ -64,6 +64,8 @@ export interface KadenceResult {
   shared: Record<string, SharedSection>;
   /** The site's 9 main colours: Astra's global colours, used by the blocks as var(--ast-global-color-N). */
   palette: string[];
+  /** CSS of the <style> elements in the pages' body (block CSS of sites copied from WordPress), once each. */
+  blockCss: string;
 }
 
 export interface HeaderParts {
@@ -254,11 +256,19 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   let header: HeaderParts = { menu: [], megas: {} };
   const codes = new Map<string, string>();
   const cssSources = [...cssFiles].map(read);
+  const blockStyles = new Set<string>();
   for (const file of files) {
     const key = pageKey(file);
     const doc = parse(file);
     // The page's icon sprite: standalone icons become Icon blocks with the real drawing (mappers/icon.ts).
     setIconSymbols(spriteSymbols(doc.children.filter(isElement)));
+    // <style> elements in the body (Kadence prints each block's CSS there): into the brand's CSS, once each.
+    const bodyEl = findOne((e) => e.name === "body", doc.children, true);
+    for (const st of bodyEl ? findAll((e) => e.name === "style", bodyEl.children) : []) {
+      const css = st.children.map((c) => (c.type === "text" ? c.data : "")).join("").trim();
+      if (css) blockStyles.add(css);
+      removeElement(st);
+    }
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
     const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(buildDir(site), "capture-cache"));
@@ -268,7 +278,9 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const { main, before, after } = bodyParts(doc);
     const looped = main ? loopingGraphics(main, computed, s.graphics.isGraphic) : 0;
     if (looped) log.info(`${key}: ${looped} animated part${looped > 1 ? "s" : ""} → graphic blocks`);
-    const page = convertNodes(main?.children ?? [], context(`page:${key}`, s, computed, key), rw);
+    // Astra pages: the content is in <article> > .entry-content.
+    const content = main ? findOne((e) => (e.attribs.class ?? "").split(/\s+/).includes("entry-content"), main.children, true) ?? main : null;
+    const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, key), rw);
     codes.set(key, page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
@@ -317,7 +329,8 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphics/${site}/)`);
-  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette };
+  if (blockStyles.size) log.ok(`${blockStyles.size} <style> elements of the pages → the brand's block CSS (kit/inline.css)`);
+  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette, blockCss: [...blockStyles].join("\n") };
 }
 
 /**

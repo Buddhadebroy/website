@@ -27,6 +27,7 @@ import { imageBlock } from "./image.ts";
 import { ROW_TAG, rowBlock } from "./row.ts";
 import { isSimpleList, listBlock } from "./list.ts";
 import { faqBlock, isFaq } from "./faq.ts";
+import { isKadenceColumn, isKadenceRow, kadenceColumnBlock, kadenceRowBlock } from "./kadence-src.ts";
 import { isTable, tableBlock } from "./table.ts";
 import { postsBlock } from "./posts.ts";
 import { gridRowBlock, isGridRow } from "./gridrow.ts";
@@ -44,6 +45,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
     return "";
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
+  if (isKadenceRow(el) && !ctx.inRow) return kadenceRowBlock(el, ctx);
+  if (isKadenceColumn(el)) return kadenceColumnBlock(el, ctx);
   if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
   if (isTable(el)) return tableBlock(el, ctx);
   if (isFaq(el)) return faqBlock(el, ctx);
