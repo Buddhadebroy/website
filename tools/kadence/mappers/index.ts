@@ -49,6 +49,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (isKadenceColumn(el)) return kadenceColumnBlock(el, ctx);
   if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
   if (isTable(el)) return tableBlock(el, ctx);
+  // A table with its own classes on the cells, and the copied site's own graphic blocks: one Graphic, as they were.
+  if (el.name === "table" || /(^|\s)wp-block-[\w-]+-graphic(\s|$)/.test(el.attribs.class ?? "")) return graphicBlock(el, ctx);
   if (isFaq(el)) return faqBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
   // An icon on its own: the theme's Icon block (SVG code, size, colour in the sidebar), mappers/icon.ts.

@@ -9,6 +9,7 @@ import type { Element } from "domhandler";
 import { decodeHTML } from "entities";
 import { column, commentAttrs, SECTION_TAGS } from "../blocks.ts";
 import { blockInfo } from "./attrs.ts";
+import { columnAttrs } from "../style-map.ts";
 import { isElement } from "./classify.ts";
 import { takePage, type ConvertContext } from "./context.ts";
 import { childBlocks, elementBlock } from "./index.ts";
@@ -35,11 +36,22 @@ export function kadenceColumnBlock(el: Element, ctx: ConvertContext): string {
       anchor: info.anchor,
       link: overlay?.attribs.href ? decodeHTML(overlay.attribs.href) : undefined,
       linkTarget: overlay?.attribs.target === "_blank",
-      // No direction setting (Kadence would print flex-wrap:wrap over the site's nowrap): its kb-section-dir-* classes stay.
-      attrs: { kitAttrs: info.kitAttrs, ...takePage(ctx) },
+      attrs: { ...layoutOf(inner, ctx, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) },
     },
     childBlocks(inner, ctx),
   );
+}
+
+/**
+ * Kadence prints a Section's direction, wrapping, alignment and gaps for every Section (flex-direction:column when
+ * none is set), and that beats the old site CSS: they are set from the layout the HTML site really has (measured
+ * on its .kt-inside-inner-col).
+ */
+const LAYOUT_KEYS = ["direction", "wrapContent", "justifyContent", "verticalAlignment", "verticalAlignmentTablet", "verticalAlignmentMobile", "gutter", "gutterVariable", "rowGap", "rowGapVariable"];
+function layoutOf(inner: Element, ctx: ConvertContext, dyn: Set<string>) {
+  const c = ctx.computed.get(inner.attribs["data-kid"] ?? "");
+  const all = columnAttrs(c, dyn) as Record<string, unknown>;
+  return Object.fromEntries(LAYOUT_KEYS.filter((k) => all[k] !== undefined).map((k) => [k, all[k]]));
 }
 
 /** Kadence's layout classes on .kt-row-column-wrap → the Row's settings. */
