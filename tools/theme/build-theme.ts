@@ -18,7 +18,7 @@
  * inc/import.php). Its settings also stay in .build/data/ for the guide.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { dirname, join, posix, relative } from "node:path";
 import { gzipSync, zipSync } from "fflate";
 import postcss from "postcss";
 import { parseDocument } from "htmlparser2";
@@ -311,6 +311,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
+    mergeVendorCss(site, stage, pages, shared);
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
@@ -360,6 +361,57 @@ export function writeImport(site: string, dataDir: string) {
   writeFileSync(file, gzipSync(new TextEncoder().encode(json), { level: 9 }));
   log.ok(`${relative(ROOT, file)} (${(statSync(file).size / 1024).toFixed(0)} KB: settings + ${pages.length} pages) → Customize → Website Brand → Import`);
   return file;
+}
+
+/**
+ * Sites copied from a WordPress site load CSS from that site's assets/themes/, assets/plugins/ and assets/wp-includes/
+ * (Astra, Kadence, plugins, the old child theme). They become one file, assets/css/<site>-bundle.css (and its
+ * .editor.css copy), in the order the pages load them; url(…) inside is rewritten to still point at the same files.
+ * The cascade stays as it was: the frameworks (Astra, Kadence, WordPress) load before everything else of the old site,
+ * so their part of the bundle is in the nested layer site.vendor, which the rest of the site layer always beats; the
+ * old site's own theme and plugin CSS keep their place: each page loads the bundle where it loaded the first of those.
+ */
+function mergeVendorCss(site: string, stage: string, pages: Record<string, PageAssets>, shared: { css: string[] }) {
+  const isVendor = (f: string) => !isExternal(f) && /^assets\/(themes|plugins|wp-includes)\/.+\.css$/.test(f) && existsSync(join(stage, f));
+  const order: string[] = [];
+  for (const list of [shared.css, ...Object.values(pages).map((p) => p.css)]) for (const f of list) if (isVendor(f) && !order.includes(f)) order.push(f);
+  if (!order.length) return;
+  const bundle = `assets/css/${site}-bundle.css`;
+  const framework = (f: string) => /^assets\/(themes\/astra|plugins\/kadence-blocks|wp-includes)\//.test(f);
+  const rebase = (css: string, from: string) =>
+    css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#|%23)([^"')]+)\1\s*\)/g, (_m, q: string, u: string) => `url(${q}${posix.relative(posix.dirname(bundle), posix.normalize(posix.join(posix.dirname(from), u)))}${q})`);
+  for (const ext of [".css", ".editor.css"]) {
+    const parts = order.map((f) => {
+      const file = join(stage, f.replace(/\.css$/, ext));
+      if (!existsSync(file)) return "";
+      let css = rebase(readFileSync(file, "utf8"), f).replace(/@charset\s+["'][^"']*["'];?/gi, "");
+      if (framework(f)) css = css.replace(/@layer site\s*\{/g, "@layer site.vendor {");
+      return `/* ${f.replace(/^assets\//, "")} */\n${css}`;
+    });
+    mkdirSync(join(stage, "assets", "css"), { recursive: true });
+    writeFileSync(join(stage, bundle.replace(/\.css$/, ext)), parts.filter(Boolean).join("\n"));
+  }
+  for (const f of order) for (const ext of [".css", ".editor.css"]) rmSync(join(stage, f.replace(/\.css$/, ext)), { force: true });
+  const swap = (list: string[]) => {
+    const own = list.findIndex((f) => order.includes(f) && !framework(f));
+    const i = own >= 0 ? own : list.findIndex((f) => order.includes(f));
+    if (i < 0) return list;
+    const out = list.filter((f) => !order.includes(f));
+    out.splice(list.slice(0, i).filter((f) => !order.includes(f)).length, 0, bundle);
+    return out;
+  };
+  shared.css = swap(shared.css);
+  for (const p of Object.values(pages)) p.css = swap(p.css);
+  writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
+  // Folders the merge emptied.
+  for (const f of order) {
+    let d = dirname(join(stage, f));
+    while (d.startsWith(join(stage, "assets") + "/") && existsSync(d) && !readdirSync(d).length) {
+      rmSync(d, { recursive: true });
+      d = dirname(d);
+    }
+  }
+  log.ok(`${order.length} CSS files of themes/, plugins/, wp-includes/ → ${bundle}`);
 }
 
 /** theme/astra-child.zip: the complete theme. */
