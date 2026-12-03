@@ -31,7 +31,7 @@ export const PROPS = [
   "borderTopColor", "borderRightColor", "borderBottomColor", "borderLeftColor",
   "borderTopLeftRadius", "borderTopRightRadius", "borderBottomRightRadius", "borderBottomLeftRadius",
   "fontSize", "lineHeight", "fontWeight", "fontStyle", "letterSpacing", "textTransform", "textAlign", "maxWidth",
-  "boxShadow", "textShadow",
+  "boxShadow", "textShadow", "gridTemplateColumns",
 ] as const;
 export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
@@ -55,7 +55,7 @@ export const DEFAULTS: Partial<Record<Prop, string>> = {
   borderTopStyle: "none", borderRightStyle: "none", borderBottomStyle: "none", borderLeftStyle: "none",
   borderTopLeftRadius: "0px", borderTopRightRadius: "0px", borderBottomRightRadius: "0px", borderBottomLeftRadius: "0px",
   fontStyle: "normal", letterSpacing: "normal", textTransform: "none", textAlign: "start", maxWidth: "none",
-  boxShadow: "none", textShadow: "none",
+  boxShadow: "none", textShadow: "none", gridTemplateColumns: "none",
 };
 
 /** Stored values → full values (missing ones read as DEFAULTS). */

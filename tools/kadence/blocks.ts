@@ -134,20 +134,33 @@ export function row(uid: string, o: RowOptions, columns: string[]) {
   return `<!-- wp:kadence/rowlayout${commentAttrs(attrs)} -->\n${columns.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`;
 }
 
-/** Kadence Icon List. icon "" = no icon (the site CSS draws its own bullets). */
+/** Kadence Icon List. icon "" = no icon (the site CSS draws its own bullets); else the items' default icon. */
 export function iconList(uid: string, className: string | undefined, attrs: Attrs, items: string[]) {
   const c = cls("kit-list", className);
+  const a = attrs as Record<string, unknown>;
+  const cols = [
+    `kt-svg-icon-list-columns-${a.columns ?? 1}`,
+    "alignnone",
+    a.iconAlign && a.iconAlign !== "middle" ? `kt-list-icon-align${a.iconAlign}` : "",
+    a.tabletColumns ? `kt-tablet-svg-icon-list-columns-${a.tabletColumns}` : "",
+    a.mobileColumns ? `kt-mobile-svg-icon-list-columns-${a.mobileColumns}` : "",
+  ].filter(Boolean).join(" ");
   return (
     `<!-- wp:kadence/iconlist${commentAttrs({ uniqueID: uid, icon: "", ...attrs, className: c }, ["icon"])} -->\n` +
-    `<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items${uid} kt-svg-icon-list-columns-1 alignnone ${c}"><ul class="kt-svg-icon-list">${items.join("\n\n")}</ul></div>\n` +
+    `<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items${uid} ${cols} ${c}"><ul class="kt-svg-icon-list">${items.join("\n\n")}</ul></div>\n` +
     `<!-- /wp:kadence/iconlist -->`
   );
 }
 
+/** One Icon List item. attrs.icon: its own icon (else the list's); attrs.style "stacked": an icon in a box. */
 export function listItem(uid: string, content: string, attrs: Attrs = {}) {
+  const a = attrs as Record<string, unknown>;
+  const icon = (a.icon as string) || "USE_PARENT_DEFAULT_ICON";
+  const stroke = a.icon && a.width ? String(a.width) : "USE_PARENT_DEFAULT_WIDTH";
+  const classes = ["wp-block-kadence-listitem", "kt-svg-icon-list-item-wrap", `kt-svg-icon-list-item-${uid}`, a.style ? `kt-svg-icon-list-style-${a.style}` : "", a.className as string].filter(Boolean).join(" ");
   return (
     `<!-- wp:kadence/listitem${commentAttrs({ uniqueID: uid, ...attrs })} -->\n` +
-    `<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-${uid}"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">${content}</span></li>\n` +
+    `<li class="${classes}"><span data-name="${icon}" data-stroke="${stroke}" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">${content}</span></li>\n` +
     `<!-- /wp:kadence/listitem -->`
   );
 }

@@ -85,6 +85,23 @@ function responsiveSpacing(c: Computed | undefined) {
   return { desktop: c ? spacing(c.desktop) : empty, tablet: empty, mobile: empty, "desktop-unit": "px", "tablet-unit": "px", "mobile-unit": "px" };
 }
 
+/**
+ * Astra's header button padding. Astra's button has no height setting and a 1em line height, so a site button
+ * sized by height (height:42px; padding:0 20px) gets its top/bottom padding from that height instead:
+ * (height − borders − font size) / 2. Otherwise Astra's button shrinks to the text.
+ */
+function buttonSpacing(c: Computed | undefined) {
+  const out = responsiveSpacing(c);
+  const d = c?.desktop as Record<string, string> | undefined;
+  const h = num(d?.boxHeight);
+  const fs = num(d?.fontSize);
+  if (d && h && fs && !num(d.paddingTop) && !num(d.paddingBottom)) {
+    const pad = String(Math.max(0, Math.round((h - 2 * (num(d.borderTopWidth) ?? 0) - fs) / 2)));
+    out.desktop = { ...out.desktop, top: pad, bottom: pad };
+  }
+  return out;
+}
+
 function radius(c: Computed | undefined) {
   const r = (k: string) => (c ? String(num((c.desktop as Record<string, string>)[k]) ?? "") : "");
   const empty = { top: "", right: "", bottom: "", left: "" };
@@ -252,7 +269,7 @@ export function astraHeader(
     s["header-button1-back-h-color"] = resp(hover.bg ?? brand ?? "");
     s["header-button1-font-size"] = fontSize(btn);
     s["header-button1-font-weight"] = btn?.desktop.fontWeight ?? "inherit";
-    s["section-hb-button-1-padding"] = responsiveSpacing(btn);
+    s["section-hb-button-1-padding"] = buttonSpacing(btn);
     s["header-button1-border-radius-fields"] = radius(btn);
     const bw = num(btn?.desktop.borderTopWidth) ?? 0;
     s["header-button1-border-size"] = { top: String(bw), right: String(bw), bottom: String(bw), left: String(bw) };
@@ -292,6 +309,22 @@ export function astraHeader(
     const rule = (v: unknown) => `#page #masthead{top:-${v}px}`;
     const extra = [h.desktop !== "" ? rule(h.desktop) : "", h.tablet !== "" ? `@media (max-width:1024px){${rule(h.tablet)}}` : "", h.mobile !== "" ? `@media (max-width:767px){${rule(h.mobile)}}` : ""];
     css += extra.filter(Boolean).join("\n") + "\n";
+  }
+
+  // A floating header (its bar sits in the site's container, e.g. .wrap, and is narrower than the page) with no top
+  // bar: Astra's desktop header is fixed and centred, as wide as the site's grid (the container's max-width and
+  // side padding), and #masthead keeps its height so the page does not move under it.
+  const box = bar !== hdr && bar.parent && bar.parent !== hdr ? c(bar.parent as Element) : undefined;
+  const maxW = box?.desktop.maxWidth;
+  if (!topbar && css && box && maxW && /px$/.test(maxW)) {
+    const pad = box.desktop.paddingLeft ?? "0px";
+    const tall = num((c(hdr)?.desktop as Record<string, string> | undefined)?.boxHeight);
+    css +=
+      "@media (min-width:922px){" +
+      `#page #ast-desktop-header{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:${maxW};padding-left:${pad};padding-right:${pad};box-sizing:border-box;z-index:99}` +
+      (tall ? `#page #masthead{min-height:${tall}px}` : "") +
+      "body.admin-bar #page #ast-desktop-header{top:32px}" +
+      "}\n";
   }
 
   return { settings: s, logo: logoImg ? { src: (logoImg.attribs.src ?? "").replace(/^\.\//, ""), alt: logoImg.attribs.alt ?? "" } : undefined, css };
