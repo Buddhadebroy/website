@@ -27,7 +27,7 @@ export interface ConvertContext {
   entries: Entry[];
   /** Inside a Row Layout (rows are not nested). */
   inRow?: boolean;
-  /** kit-s-<hash> class → the inline style it replaces. */
+  /** Readable class (mvx-hero-title …) → the inline style it replaces (mappers/attrs.ts styleClass). */
   inlineCss: Map<string, string>;
 }
 

@@ -38,3 +38,22 @@ patterns/<slug>/       generated block code: footer, mega menus, shared sections
 - A new brand needs no PHP: the converter writes `brands/<slug>/brand.json` and its generated files.
 - Everything WordPress stores keeps the brand's prefix (`<prefix>_mega` post type, `_<prefix>_*` meta,
   `<prefix>_*_done` options), so existing sites keep working.
+
+## Colours, fonts, buttons, patterns (Customizer)
+
+No colour or font is hardcoded in a brand's CSS or block code (`tools/kadence/tokens.ts`, `buttons.ts`):
+
+| What | Where to change it | CSS |
+|---|---|---|
+| The 9 main colours, and shades of them | Customize → Global → Colors | `var(--ast-global-color-N)`, `color-mix(…)` |
+| Other brand colours | Customize → *Brand* colours & fonts | `var(--kit-color-N)` |
+| Body / heading font | Customize → Global → Typography (wins when set), else *Brand* colours & fonts | `var(--kit-font-body)`, `var(--kit-font-heading)` |
+| Code and other fonts | Customize → *Brand* colours & fonts | `var(--kit-font-mono)`, `var(--kit-font-N)` |
+| Primary button (`.btn-primary`, `.btn-p` …) | Customize → Global → Buttons | `var(--kit-btn-bg)`, `--kit-btn-color`, `--kit-btn-radius` … |
+
+`brands/<slug>/data/tokens.json` and `buttons.json` hold the site's own values (the defaults). The button values are
+written into Astra's button settings once (`<prefix>_buttons_done`). Every other button style is a class rule written
+once in the site CSS (`.btn-ghost`, `.btn-o` …): button blocks carry only the class.
+
+Sections with the same design on several pages (a pricing table on the home and pricing pages, the band before the
+footer) are one synced pattern, "*Brand*: *title*", with the first page's text: edit it once in Appearance → Patterns.

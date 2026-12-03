@@ -244,6 +244,153 @@ final class Astra_Child_Brand {
 		return $created;
 	}
 
+	/* ------------------------------------------------ Colours, fonts, buttons (Customizer) */
+
+	/** An Astra setting, or $default when Astra (or the setting) is missing. */
+	private static function astra( $key, $default = '' ) {
+		$value = function_exists( 'astra_get_option' ) ? astra_get_option( $key, $default ) : $default;
+		return is_string( $value ) && '' !== $value ? $value : $default;
+	}
+
+	/** A colour or font value safe inside a CSS declaration. */
+	public static function css_value( $value ) {
+		return trim( (string) preg_replace( '/[;{}<>]/', '', (string) $value ) );
+	}
+
+	/**
+	 * The site CSS has no hardcoded colours or fonts (tools/kadence/tokens.ts, buttons.ts): it uses
+	 *   --ast-global-color-N          Customize → Global → Colors (Astra prints these)
+	 *   --kit-color-N                 Customize → <Brand> colours & fonts (brand colours outside the palette)
+	 *   --kit-font-body | heading     Customize → Global → Typography when set there, else the brand section
+	 *   --kit-font-mono | font-N      Customize → <Brand> colours & fonts
+	 *   --kit-btn-*                   Customize → Global → Buttons (the site's primary button)
+	 * This prints their values.
+	 */
+	public function tokens_css() {
+		$tokens = $this->data( 'tokens' );
+		$p      = $this->prefix;
+		$out    = array();
+		foreach ( (array) ( $tokens['colors'] ?? array() ) as $name => $default ) {
+			$value = sanitize_hex_color( (string) get_theme_mod( $p . '_' . $name, $default ) );
+			$out[] = '--' . $name . ':' . ( $value ? $value : $default );
+		}
+		$astra_font = array(
+			'body'    => 'body-font-family',
+			'heading' => 'headings-font-family',
+		);
+		foreach ( (array) ( $tokens['fonts'] ?? array() ) as $name => $default ) {
+			$value = (string) get_theme_mod( $p . '_font_' . $name, $default );
+			if ( isset( $astra_font[ $name ] ) ) {
+				$astra = self::astra( $astra_font[ $name ], 'inherit' );
+				$value = 'inherit' === $astra ? $value : $astra;
+			}
+			$value = self::css_value( $value );
+			$out[] = '--kit-font-' . $name . ':' . ( '' !== $value ? $value : $default );
+		}
+		$button = $this->data( 'buttons' );
+		if ( ! empty( $button['primary'] ) ) {
+			$vars = array(
+				'bg'          => array( 'button-bg-color', $button['bg'] ?? '' ),
+				'bg-hover'    => array( 'button-bg-h-color', $button['bgHover'] ?? '' ),
+				'color'       => array( 'button-color', $button['color'] ?? '' ),
+				'color-hover' => array( 'button-h-color', $button['colorHover'] ?? '' ),
+			);
+			foreach ( $vars as $name => $v ) {
+				$value = self::css_value( self::astra( $v[0], (string) $v[1] ) );
+				if ( '' !== $value ) {
+					$out[] = '--kit-btn-' . $name . ':' . $value;
+				}
+			}
+			if ( isset( $button['radius'] ) ) {
+				$radius = function_exists( 'astra_get_option' ) ? astra_get_option( 'button-radius-fields' ) : null;
+				$top    = is_array( $radius ) && isset( $radius['desktop']['top'] ) && '' !== $radius['desktop']['top'] ? $radius['desktop']['top'] : $button['radius'];
+				$unit   = is_array( $radius ) && ! empty( $radius['desktop-unit'] ) ? $radius['desktop-unit'] : 'px';
+				$out[]  = '--kit-btn-radius:' . (float) $top . ( in_array( $unit, array( 'px', 'em', 'rem', '%' ), true ) ? $unit : 'px' );
+			}
+		}
+		return $out ? ':root{' . implode( ';', $out ) . '}' : '';
+	}
+
+	/** Customize → "<Brand> colours & fonts": the brand colours and fonts that are not Astra global settings. */
+	private function register_tokens() {
+		add_action(
+			'wp_head',
+			function () {
+				$css = $this->tokens_css();
+				if ( $css ) {
+					echo '<style id="astra-child-tokens">' . $css . '</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- built from sanitized values.
+				}
+			},
+			2
+		);
+		add_action(
+			'customize_register',
+			function ( $wp_customize ) {
+				$tokens = $this->data( 'tokens' );
+				if ( empty( $tokens['colors'] ) && empty( $tokens['fonts'] ) ) {
+					return;
+				}
+				$p       = $this->prefix;
+				$section = $p . '_tokens';
+				$wp_customize->add_section(
+					$section,
+					array(
+						/* translators: %s: brand name */
+						'title'       => sprintf( __( '%s colours & fonts', 'astra-child' ), $this->label ),
+						'priority'    => 2,
+						'description' => esc_html__( 'Main colours: Global → Colors. Buttons: Global → Buttons. Body and heading fonts: Global → Typography (when set there, it wins over the fonts below). Here: the brand\'s other colours and fonts.', 'astra-child' ),
+					)
+				);
+				$i = 0;
+				foreach ( (array) ( $tokens['colors'] ?? array() ) as $name => $default ) {
+					++$i;
+					$wp_customize->add_setting(
+						$p . '_' . $name,
+						array(
+							'default'           => $default,
+							'sanitize_callback' => 'sanitize_hex_color',
+						)
+					);
+					$wp_customize->add_control(
+						new WP_Customize_Color_Control(
+							$wp_customize,
+							$p . '_' . $name,
+							array(
+								/* translators: %d: number */
+								'label'   => sprintf( __( 'Brand colour %d', 'astra-child' ), $i ),
+								'section' => $section,
+							)
+						)
+					);
+				}
+				$labels = array(
+					'body'    => __( 'Body font', 'astra-child' ),
+					'heading' => __( 'Heading font', 'astra-child' ),
+					'mono'    => __( 'Code font', 'astra-child' ),
+				);
+				foreach ( (array) ( $tokens['fonts'] ?? array() ) as $name => $default ) {
+					$wp_customize->add_setting(
+						$p . '_font_' . $name,
+						array(
+							'default'           => $default,
+							'sanitize_callback' => array( __CLASS__, 'css_value' ),
+						)
+					);
+					$wp_customize->add_control(
+						$p . '_font_' . $name,
+						array(
+							/* translators: %s: token name */
+							'label'       => $labels[ $name ] ?? sprintf( __( 'Font %s', 'astra-child' ), $name ),
+							'description' => esc_html__( 'A CSS font stack, e.g. "Inter", sans-serif', 'astra-child' ),
+							'section'     => $section,
+							'type'        => 'text',
+						)
+					);
+				}
+			}
+		);
+	}
+
 	/* ------------------------------------------------ Always, for every brand */
 
 	public function register_always() {
@@ -290,6 +437,7 @@ final class Astra_Child_Brand {
 
 	public function register_active() {
 		$this->register_assets();
+		$this->register_tokens();
 		$this->register_editor();
 		$this->register_layout();
 		$this->register_header();
@@ -441,6 +589,7 @@ final class Astra_Child_Brand {
 				);
 				$this->enqueue( array( 'css' => $css ) );
 				wp_enqueue_style( 'astra-child-kit-inline', $this->uri . '/assets/kit/inline.editor.css', array(), $this->ver( 'assets/kit/inline.editor.css' ) );
+				wp_add_inline_style( 'astra-child-kit-inline', $this->tokens_css() );
 				wp_enqueue_style( 'astra-child-kit', astra_child_kit_url( 'bridge.css' ), array(), astra_child_kit_ver( 'bridge.css' ) );
 				wp_enqueue_style( 'astra-child-kit-editor', astra_child_kit_url( 'editor.css' ), array(), astra_child_kit_ver( 'editor.css' ) );
 				// The icon sprite in the canvas, for graphics and icons (<use href="#name">), and the classes the site
@@ -688,6 +837,46 @@ final class Astra_Child_Brand {
 		return (int) $id;
 	}
 
+	/** The site's primary button as Astra's button settings (Customize → Global → Buttons, once), see tokens_css(). */
+	private function setup_buttons() {
+		$button = $this->data( 'buttons' );
+		if ( empty( $button['primary'] ) || get_option( $this->prefix . '_buttons_done' ) ) {
+			return false;
+		}
+		$astra = (array) get_option( 'astra-settings', array() );
+		$map   = array(
+			'button-bg-color'   => $button['bg'] ?? '',
+			'button-bg-h-color' => $button['bgHover'] ?? '',
+			'button-color'      => $button['color'] ?? '',
+			'button-h-color'    => $button['colorHover'] ?? '',
+		);
+		foreach ( $map as $key => $value ) {
+			if ( '' !== (string) $value ) {
+				$astra[ $key ] = self::css_value( $value );
+			}
+		}
+		if ( isset( $button['radius'] ) ) {
+			$r                             = (string) (float) $button['radius'];
+			$side                          = array(
+				'top'    => $r,
+				'right'  => $r,
+				'bottom' => $r,
+				'left'   => $r,
+			);
+			$astra['button-radius-fields'] = array(
+				'desktop'      => $side,
+				'tablet'       => $side,
+				'mobile'       => $side,
+				'desktop-unit' => 'px',
+				'tablet-unit'  => 'px',
+				'mobile-unit'  => 'px',
+			);
+		}
+		update_option( 'astra-settings', $astra );
+		update_option( $this->prefix . '_buttons_done', 1, false );
+		return true;
+	}
+
 	/** Astra's Customizer settings, colours and the logo from the site (once). */
 	private function setup_astra() {
 		$data = $this->data( 'header/astra' );
@@ -788,9 +977,12 @@ final class Astra_Child_Brand {
 			}
 		}
 
-		// 3. Astra's header settings and logo (once).
+		// 3. Astra's header settings and logo, and the primary button's settings (once).
 		if ( $this->setup_astra() ) {
 			$created[] = __( 'Astra header settings', 'astra-child' );
+		}
+		if ( $this->setup_buttons() ) {
+			$created[] = __( 'Astra button settings', 'astra-child' );
 		}
 
 		// 4. Footer pattern.

@@ -20,10 +20,13 @@ import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
 import type { Element } from "domhandler";
-import { ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite } from "../lib/paths.ts";
+import { DIST, ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
+import { iconSprite } from "../kadence/svg-store.ts";
+import { Tokenizer } from "../kadence/tokens.ts";
+import { baseClass, primaryButton, primaryClass } from "../kadence/buttons.ts";
 import { editorMainCss, editorRevealCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const isExternal = (u: string) => /^(?:https?:)?\/\//.test(u);
@@ -86,39 +89,39 @@ function walk(dir: string): string[] {
 }
 
 
-/**
- * Icons and small drawings inside text are images in the editor (svg-store.ts): write those image files, and
- * data/svgs.json so the theme prints the real inline SVG on the site.
- */
-function writeSvgs(stage: string, kadence: KadenceResult, sprite: string) {
-  const icons = join(stage, "assets", "kit", "icons");
-  const drawings = join(stage, "assets", "kit", "svg");
-  mkdirSync(icons, { recursive: true });
-  mkdirSync(drawings, { recursive: true });
-  const doc = parseDocument(sprite, { decodeEntities: false });
-  for (const name of kadence.svgs.icons) {
-    const symbol = findOne((e) => e.name === "symbol" && e.attribs.id === name, doc.children, true);
-    if (!symbol) continue;
-    const inner = render(symbol.children, { decodeEntities: false } as never);
-    const view = symbol.attribs.viewBox ?? "0 0 24 24";
-    writeFileSync(join(icons, `${name}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937">${inner.replace(/currentColor/g, "#1f2937")}</svg>\n`);
-  }
-  const svgs: Record<string, string> = {};
-  for (const [hash, svg] of kadence.svgs.drawings) {
-    svgs[hash] = svg;
-    const file = /xmlns=/.test(svg) ? svg : svg.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
-    writeFileSync(join(drawings, `${hash}.svg`), file.replace(/currentColor/g, "#1f2937") + "\n");
-  }
-  writeFileSync(join(stage, "data", "svgs.json"), JSON.stringify(svgs) + "\n");
+/** Drawings inside text: data/svgs.json, so the theme prints the real inline SVG on the site (svg-store.ts). */
+function writeSvgs(stage: string, kadence: KadenceResult) {
+  writeFileSync(join(stage, "data", "svgs.json"), JSON.stringify(Object.fromEntries(kadence.svgs.drawings)) + "\n");
 }
 
-/** The icon sprite: src/icons.html, or the first hidden SVG with <symbol>s in a built page. */
-function iconSprite(site: string, firstPage: string): string {
-  const src = join(SITES, site, "src", "icons.html");
-  if (existsSync(src)) return readFileSync(src, "utf8");
-  const doc = parseDocument(readFileSync(join(SITES, site, firstPage), "utf8"), { decodeEntities: false });
-  const svg = findOne((e) => e.name === "svg" && !!findOne((s) => s.name === "symbol", e.children, true), doc.children, true);
-  return svg ? render(svg, { decodeEntities: false } as never) : '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
+/**
+ * No hardcoded colours or fonts (kadence/tokens.ts): in every CSS file of the brand and in the block code (pages,
+ * mega menus, footer, shared sections) each colour becomes an Astra global colour, a mix of them, or a brand colour,
+ * and each font stack a font setting. data/tokens.json holds the brand colours and fonts the Customizer edits.
+ */
+function tokenize(site: string, stage: string, pdir: string, palette: string[], configuredPrimary?: string) {
+  const tok = new Tokenizer(palette);
+  const css = walk(join(stage, "assets")).filter((f) => f.endsWith(".css"));
+  const html = [pdir, join(DIST, site)].filter(existsSync).flatMap((d) => walk(d)).filter((f) => f.endsWith(".html") && !f.includes("/.build/"));
+  const sources = new Map(css.map((f) => [f, readFileSync(f, "utf8")]));
+  for (const text of sources.values()) tok.collect(text);
+  tok.resolve();
+  for (const [f, text] of sources) sources.set(f, tok.css(text));
+  const codes = new Map(html.map((f) => [f, tok.markup(readFileSync(f, "utf8"))]));
+  for (const [f, code] of codes) writeFileSync(f, code);
+  // The primary button follows Customize → Global → Buttons (kadence/buttons.ts).
+  const primary = primaryClass([...sources.values()], configuredPrimary);
+  if (primary) {
+    const files = [...sources.keys()];
+    const { texts, defaults } = primaryButton([...sources.values()], primary, baseClass([...codes.values()], primary));
+    files.forEach((f, i) => sources.set(f, texts[i]));
+    writeFileSync(join(stage, "data", "buttons.json"), JSON.stringify(defaults, null, 1) + "\n");
+    log.ok(`primary button .${primary}${defaults.base ? ` (base .${defaults.base})` : ""}: Customize → Global → Buttons`);
+  }
+  for (const [f, text] of sources) writeFileSync(f, text);
+  const tokens = tok.tokens();
+  writeFileSync(join(stage, "data", "tokens.json"), JSON.stringify(tokens, null, 1) + "\n");
+  log.ok(`tokens: ${Object.keys(tokens.colors).length} brand colours, fonts ${Object.keys(tokens.fonts).join(", ") || "none"}`);
 }
 
 /**
@@ -206,7 +209,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
     writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site" }));
     writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries));
-    writeSvgs(stage, kadence, iconSprite(site, files[0]));
+    writeSvgs(stage, kadence);
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
     // Block code (footer, mega menus, shared sections): theme/astra-child/patterns/<site>/, no .html in brands/.
@@ -234,6 +237,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
+    tokenize(site, stage, pdir, kadence.palette, config.theme.primaryButton);
   }
 
   // 4. Into the theme: replace only this brand's generated files (assets/ and data/ are all generated).

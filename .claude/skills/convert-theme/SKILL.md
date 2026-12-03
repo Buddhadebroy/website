@@ -35,6 +35,9 @@ Use existing tools where useful, but adapt them as needed so the canonical theme
 - Keep graphic-specific implementation and CSS/JS together in `graphics/<brand>/<graphic-name>/`.
 - Keep shared PHP in `inc/` (every brand uses the one runtime in `inc/class-brand.php`; never add per-brand PHP copies). A new brand needs only `brands/<brand>/brand.json`, which the converter writes.
 - Avoid duplicated CSS/JS; use narrow class scopes.
+- No hardcoded colours or fonts: the build turns every colour into an Astra global colour (or a mix), or a brand colour (`--kit-color-N`), and every font stack into `--kit-font-*`, all editable in the Customizer (`data/tokens.json`). Check the build log line "tokens: …" and that no colour literals remain.
+- The primary button class follows Customize → Global → Buttons (`data/buttons.json`; set `theme.primaryButton` in `site.config.ts` when it is not btn-primary/btn-p). Other buttons are styled once by their class; button blocks carry only the class.
+- Same-design sections on several pages become one synced pattern "<Brand>: <title>" with the first page's text (`tools/kadence/shared.ts`).
 - Keep JavaScript only for interactions not already provided by Kadence, WordPress, or Astra.
 
 ## 5. Brand selector
@@ -46,8 +49,8 @@ The Customizer brand selector must list registered brands and persist the select
 - Run available PHP syntax checks and relevant converter/build checks.
 - Verify brand assets, global block registration, and the selected-brand loading logic.
 - Test in local WordPress if configured. Report only tests that actually ran.
-- Build `theme/delivery/astra-child/astra-child.zip` from the complete theme source.
-- Deliver the updated ZIP, all Kadence page files for the integrated site, and `theme/delivery/<site>/GUIDE.md`.
+- Build `theme/astra-child.zip` from the complete theme source.
+- Deliver the updated ZIP, all Kadence page files for the integrated site, in `theme/kadence-code/<site>/` (with its `GUIDE.md`).
 - Summarize added/changed brand assets, blocks, graphics, page count, and validation outcomes.
 
 Do not delete old theme ZIPs, alter source website files, or claim the theme is fully tested when only static checks were performed.

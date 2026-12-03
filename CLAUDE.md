@@ -1,6 +1,6 @@
 # Working in this repository
 
-The repository has three folders: `CompanyAssets/` (brand source files), `website/<site>/` (the static websites) and `theme/` (the WordPress theme `theme/astra-child/` and the generated hand-over files in `theme/delivery/`). `tools/` holds the build tools.
+The repository has three folders: `CompanyAssets/` (brand source files), `website/<site>/` (the static websites) and `theme/` (the WordPress theme source `theme/astra-child/`, the generated `theme/astra-child.zip`, and the generated Kadence page code in `theme/kadence-code/<site>/`). `tools/` holds the build tools.
 
 ## User's normal workflow
 
@@ -49,10 +49,10 @@ When the user says “Update theme”:
 5. Preserve existing brands and global blocks.
 6. Verify the Customizer registry and enqueue logic: only the selected brand assets load, all blocks remain available.
 7. Run PHP/JS/CSS checks and available WordPress validation. Never claim a test passed unless it ran.
-8. Package the complete theme as `theme/delivery/astra-child/astra-child.zip`.
+8. Package the complete theme as `theme/astra-child.zip`.
 9. Provide the updated theme ZIP, every page file for the newly integrated website, and its guide. Include a concise change summary and actual validation results.
 
-There is one theme and no per-site theme. `npx tsx tools/cli.ts theme <site>` builds the site, converts the pages into `theme/delivery/<site>/`, writes only that brand's generated files (`brands/<site>/assets`, `brands/<site>/data`, `brands/<site>/brand.json` when new, `patterns/<site>/`, `graphics/<site>/`) into `theme/astra-child/`, raises the theme version, and packages `theme/delivery/astra-child/astra-child.zip`. `tools/cli.ts package` only re-zips the theme. Theme runtime code (`inc/`, `blocks/`, `assets/kit/`) is edited directly in `theme/astra-child/`. Every update ends by delivering the ZIP. `tools/cli.ts dev <site>` runs the local WordPress (http://localhost:8088, admin/admin) with that ZIP and the brand selected.
+There is one theme and no per-site theme. `npx tsx tools/cli.ts theme <site>` builds the site, converts the pages into `theme/kadence-code/<site>/` (`<page>.html`, `mega-menus/`, `GUIDE.md`), writes only that brand's generated files (`brands/<site>/assets`, `brands/<site>/data`, `brands/<site>/brand.json` when new, `patterns/<site>/`, `graphics/<site>/`) into `theme/astra-child/`, raises the theme version, and packages `theme/astra-child.zip`. `tools/cli.ts package` only re-zips the theme. Theme runtime code (`inc/`, `blocks/`, `assets/kit/`) is edited directly in `theme/astra-child/`. Every update ends by delivering the ZIP. `tools/cli.ts dev <site>` runs the local WordPress (http://localhost:8088, admin/admin) with that ZIP and the brand selected.
 
 ## Before changing files
 

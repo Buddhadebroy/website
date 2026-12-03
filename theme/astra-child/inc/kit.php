@@ -49,6 +49,11 @@ if ( Astra_Child_Brand::active() ) {
 function astra_child_layer_of( $handle, $href = '' ) {
 	// Kadence's navigation/header CSS: the site CSS has no rules for that markup, but its resets (* { padding:0 } …)
 	// would win over a layer, so it stays unlayered.
+	// WordPress's own toolbar (admin bar) and its icon font are not page content: unlayered, so Astra's and the site's
+	// rules for ul, li, input … (in a layer) can never restyle the admin bar.
+	if ( in_array( $handle, array( 'admin-bar', 'dashicons' ), true ) ) {
+		return '';
+	}
 	if ( 0 === strpos( $handle, 'astra-child-' ) || 'kadence_blocks_css' === $handle || 0 === strpos( $handle, 'kadence-blocks-global-variables' ) || preg_match( '/^kadence-blocks-(navigation|header)/', $handle ) ) {
 		return '';
 	}
@@ -126,8 +131,10 @@ function astra_child_astra_header_rules( $css ) {
 /* ---------------------------------------------------- Kadence blocks of the converter */
 
 /**
- * <img class="kit-i" src=".../icons/arrow.svg"> → the sprite icon; <img class="kit-svg" src=".../svg/<hash>.svg"> →
- * the drawing (the editor shows them as images; the site prints the real SVG).
+ * Icons and drawings inside text are images in the editor; the site prints the real SVG:
+ *   <img class="kit-i" data-i="arrow" …>     → the sprite icon
+ *   <img class="kit-svg" data-svg="<hash>" …> → the drawing from the brand's data/svgs.json
+ * Older builds pointed src at brands/<slug>/assets/kit/(icons|svg)/<name>.svg instead: still understood.
  */
 function astra_child_swap_svgs( $html ) {
 	if ( false === strpos( $html, 'kit-i' ) && false === strpos( $html, 'kit-svg' ) ) {
@@ -136,15 +143,29 @@ function astra_child_swap_svgs( $html ) {
 	return (string) preg_replace_callback(
 		'#<img\b[^>]*\bclass="[^"]*\bkit-(i|svg)\b[^"]*"[^>]*>#',
 		static function ( $m ) {
-			if ( ! preg_match( '#/brands/([a-z0-9-]+)/assets/kit/(icons|svg)/([\w-]+)\.svg#', $m[0], $f ) ) {
+			$brand = null;
+			if ( preg_match( '#\bdata-(i|svg)="([\w-]+)"#', $m[0], $d ) ) {
+				$kind = 'i' === $d[1] ? 'icons' : 'svg';
+				$name = $d[2];
+			} elseif ( preg_match( '#/brands/([a-z0-9-]+)/assets/kit/(icons|svg)/([\w-]+)\.svg#', $m[0], $f ) ) {
+				$kind  = $f[2];
+				$name  = $f[3];
+				$brand = Astra_Child_Brand::all()[ $f[1] ] ?? null;
+			} else {
 				return $m[0];
 			}
-			if ( 'icons' === $f[2] ) {
-				return astra_child_sprite_icon( $f[3] );
+			if ( 'icons' === $kind ) {
+				return astra_child_sprite_icon( $name );
 			}
-			$brand = Astra_Child_Brand::all()[ $f[1] ] ?? null;
-			$svg   = $brand ? $brand->svg( $f[3] ) : '';
-			return '' !== $svg ? $svg : $m[0];
+			// A drawing: the active brand's first, then any brand that has it.
+			$brands = array_filter( array_merge( array( $brand, Astra_Child_Brand::active() ), array_values( Astra_Child_Brand::all() ) ) );
+			foreach ( $brands as $b ) {
+				$svg = $b->svg( $name );
+				if ( '' !== $svg ) {
+					return $svg;
+				}
+			}
+			return $m[0];
 		},
 		$html
 	);

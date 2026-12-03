@@ -31,6 +31,8 @@ export interface ThemeOptions {
   prefix: string;
   /** Page files that should not get Kadence code (default: none). */
   skipPages?: string[];
+  /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
+  primaryButton?: string;
 }
 
 export interface SiteConfig {

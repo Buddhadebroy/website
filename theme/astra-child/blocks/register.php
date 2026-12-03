@@ -15,6 +15,42 @@ defined( 'ABSPATH' ) || exit;
 
 require_once __DIR__ . '/icon/icon.php';
 
+/**
+ * Every icon of every brand's sprite (brands/<slug>/assets/img/icons.svg), as full SVG code for the Icon block's
+ * picker: [ { brand: label, icons: { name: svg } } ]. An icon that another brand already lists with the same
+ * drawing is left out, so the picker shows each icon once.
+ */
+function astra_child_icon_library() {
+	$out  = array();
+	$seen = array();
+	foreach ( astra_child_brands() as $slug => $brand ) {
+		$file = get_stylesheet_directory() . '/brands/' . $slug . '/assets/img/icons.svg';
+		if ( ! is_readable( $file ) || ! preg_match_all( '#<symbol\b([^>]*)>(.*?)</symbol>#s', (string) file_get_contents( $file ), $all, PREG_SET_ORDER ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+			continue;
+		}
+		$icons = array();
+		foreach ( $all as $m ) {
+			if ( ! preg_match( '/\bid="([\w-]+)"/', $m[1], $id ) ) {
+				continue;
+			}
+			$view  = preg_match( '/\bviewBox="([^"]+)"/i', $m[1], $v ) ? $v[1] : '0 0 24 24';
+			$inner = trim( $m[2] );
+			if ( isset( $seen[ $inner ] ) ) {
+				continue;
+			}
+			$seen[ $inner ]   = true;
+			$icons[ $id[1] ] = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="' . esc_attr( $view ) . '" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">' . $inner . '</svg>';
+		}
+		if ( $icons ) {
+			$out[] = array(
+				'brand' => $brand['label'],
+				'icons' => $icons,
+			);
+		}
+	}
+	return $out;
+}
+
 /** blocks/<block>/block.json as an array. */
 function astra_child_block_meta( $block ) {
 	static $cache = array();
@@ -101,7 +137,7 @@ add_action(
 	}
 );
 
-/* One block category per brand. */
+/* One block category per brand, after WordPress's own (Text, Media, Design …) so the inserter starts with those. */
 add_filter(
 	'block_categories_all',
 	static function ( $categories ) {
@@ -130,6 +166,7 @@ add_action(
 			);
 		};
 		wp_add_inline_script( 'astra-child-icon-block', 'window.ASTRA_CHILD_ICON_BLOCKS=' . wp_json_encode( $names( 'icon' ) ) . ';', 'before' );
+		wp_add_inline_script( 'astra-child-icon-block', 'window.ASTRA_CHILD_ICON_LIBRARY=' . wp_json_encode( astra_child_icon_library() ) . ';', 'before' );
 		$graphics = array();
 		foreach ( astra_child_block_brands()['graphic'] as $brand ) {
 			$runtime                                   = Astra_Child_Brand::all()[ $brand['slug'] ] ?? null;

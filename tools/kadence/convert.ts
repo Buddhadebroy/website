@@ -29,7 +29,7 @@ import { topBlocks } from "./mappers/index.ts";
 import type { ConvertContext } from "./mappers/context.ts";
 import { GraphicRegistry } from "../graphics/registry.ts";
 import { matcher } from "../graphics/selector.ts";
-import { SvgStore } from "./svg-store.ts";
+import { SvgStore, iconSprite } from "./svg-store.ts";
 import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
 import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
@@ -56,7 +56,7 @@ export interface KadenceResult {
   scripts: Record<string, string[]>;
   /** Every converted element (for the CSS rewrite). */
   entries: Entry[];
-  /** kit-s-<hash> class → inline style. */
+  /** Readable class (mvx-hero-title …) → the inline style it replaces. */
   inlineCss: Map<string, string>;
   /** Header and footer block code for the theme (data/header/). */
   header: HeaderParts;
@@ -201,7 +201,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
   mkdirSync(out, { recursive: true });
@@ -230,7 +230,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     prefix,
     rw,
     graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(site, opts.siteUrl)),
-    svgs: new SvgStore(themeUrl(site, opts.siteUrl)),
+    svgs: new SvgStore(iconSprite(site, files[0])),
     dynamic,
     entries: [],
     inlineCss: new Map(),

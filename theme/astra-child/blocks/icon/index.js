@@ -4,7 +4,8 @@
  * and the preview here matches it.
  *
  * Sidebar
- *   Icon:       SVG code, width, height, colour
+ *   Icon:       pick an icon from every brand's icon set (search by name), or paste your own SVG code;
+ *               width, height, colour
  *   Background: colour, width, height, corner radius — the box is part of this block (no Section around it).
  */
 ( function ( wp ) {
@@ -75,6 +76,61 @@
 		);
 	}
 
+	/** Icon picker: every brand's icons (window.ASTRA_CHILD_ICON_LIBRARY, blocks/register.php), searchable. */
+	function IconPicker( props ) {
+		var state = wp.element.useState( '' );
+		var q = state[ 0 ].trim().toLowerCase();
+		var library = window.ASTRA_CHILD_ICON_LIBRARY || [];
+		var current = String( props.value || '' ).trim();
+		var groups = library
+			.map( function ( group ) {
+				var names = Object.keys( group.icons ).filter( function ( n ) {
+					return ! q || -1 !== n.toLowerCase().indexOf( q );
+				} );
+				if ( ! names.length ) {
+					return null;
+				}
+				return el(
+					'div',
+					{ key: group.brand, style: { marginBottom: '12px' } },
+					el( 'div', { style: { fontSize: '11px', fontWeight: 600, textTransform: 'uppercase', margin: '0 0 6px' } }, group.brand ),
+					el(
+						'div',
+						{ style: { display: 'grid', gridTemplateColumns: 'repeat(6, 1fr)', gap: '4px' } },
+						names.map( function ( n ) {
+							var svg = group.icons[ n ];
+							var on = svg === current;
+							return el(
+								c.Button,
+								{
+									key: n,
+									label: n,
+									showTooltip: true,
+									isPressed: on,
+									onClick: function () {
+										props.onChange( svg );
+									},
+									style: { height: '36px', justifyContent: 'center', padding: '6px', border: '1px solid ' + ( on ? 'var(--wp-admin-theme-color)' : '#ddd' ) },
+								},
+								el( 'span', { style: { width: '20px', height: '20px', display: 'block', lineHeight: 0 }, dangerouslySetInnerHTML: { __html: svg.replace( '<svg ', '<svg width="20" height="20" ' ) } } )
+							);
+						} )
+					)
+				);
+			} )
+			.filter( Boolean );
+		return el(
+			c.BaseControl,
+			{ label: 'Choose an icon', id: 'kit-icon-pick' },
+			el( c.SearchControl, { value: state[ 0 ], onChange: state[ 1 ], placeholder: 'Search icons (arrow, check, cart …)' } ),
+			el(
+				'div',
+				{ style: { maxHeight: '260px', overflowY: 'auto', marginTop: '8px' } },
+				groups.length ? groups : el( 'p', null, library.length ? 'No icon with that name.' : 'No icon sets in the theme.' )
+			)
+		);
+	}
+
 	( window.ASTRA_CHILD_ICON_BLOCKS || [] ).forEach( function ( name ) {
 		wp.blocks.registerBlockType( name, {
 			edit: function ( props ) {
@@ -106,6 +162,12 @@
 						el(
 							c.PanelBody,
 							{ title: 'Icon' },
+							el( IconPicker, {
+								value: a.svg,
+								onChange: function ( v ) {
+									set( { svg: v } );
+								},
+							} ),
 							px( 'Icon width (px, 0 = as the site sets it)', a.iconWidth || a.size, 200, function ( v ) {
 								set( { iconWidth: v, size: 0, iconHeight: a.iconHeight || a.size } );
 							} ),
@@ -116,8 +178,8 @@
 								set( { color: v } );
 							} ),
 							el( c.TextareaControl, {
-								label: 'SVG code',
-								help: 'Paste any <svg>…</svg>. Use stroke="currentColor" or fill="currentColor" so the colour above applies.',
+								label: 'Custom SVG code',
+								help: 'Or paste your own <svg>…</svg> (a chosen icon shows its code here too). Use stroke="currentColor" or fill="currentColor" so the colour above applies.',
 								value: a.svg,
 								rows: 8,
 								onChange: function ( v ) {
@@ -160,7 +222,7 @@
 					),
 					html
 						? el( wp.element.RawHTML, null, html )
-						: el( 'span', { style: { color: '#c00', lineHeight: 1.4 } }, 'Add SVG code in the block sidebar' )
+						: el( 'span', { style: { color: '#c00', lineHeight: 1.4 } }, 'Choose an icon or add SVG code in the block sidebar' )
 				);
 			},
 			save: function () {
