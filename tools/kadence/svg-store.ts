@@ -51,9 +51,11 @@ export class SvgStore {
       this.icons.add(what.icon);
       return new Element("img", { class: "kit-i", "data-i": what.icon, alt: "", src: dataUrl(this.iconSvg(what.icon) || "<svg xmlns='http://www.w3.org/2000/svg'/>") });
     }
-    const hash = createHash("md5").update(what.svg).digest("hex").slice(0, 10);
-    this.drawings.set(hash, what.svg);
-    const file = /xmlns=/.test(what.svg) ? what.svg : what.svg.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
+    // The capture's data-kid marks differ between builds: without them the hash stays the same for the same drawing.
+    const svg = what.svg.replace(/\sdata-kid=(?:"[^"]*"|'[^']*')/g, "");
+    const hash = createHash("md5").update(svg).digest("hex").slice(0, 10);
+    this.drawings.set(hash, svg);
+    const file = /xmlns=/.test(svg) ? svg : svg.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
     return new Element("img", { class: "kit-svg", "data-svg": hash, alt: "", src: dataUrl(file) });
   }
 }

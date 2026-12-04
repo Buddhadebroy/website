@@ -189,10 +189,44 @@ function astra_child_swap_svgs( $html ) {
 					return $svg;
 				}
 			}
-			return $m[0];
+			// Not in the imported settings (block code copied from another build): the drawing in the image itself.
+			$svg = astra_child_svg_from_img( $m[0] );
+			return '' !== $svg ? $svg : $m[0];
 		},
 		$html
 	);
+}
+
+/**
+ * The SVG inside an image's data: URL (<img class="kit-svg" src="data:image/svg+xml,…">), as inline code that takes the
+ * text colour. Only drawing elements and attributes are kept (no scripts, events, links or foreign content); '' when
+ * there is none.
+ */
+function astra_child_svg_from_img( $img ) {
+	if ( ! preg_match( '#\bsrc="data:image/svg\+xml(;base64)?,([^"]+)"#', $img, $m ) ) {
+		return '';
+	}
+	$svg = $m[1] ? (string) base64_decode( $m[2], true ) : rawurldecode( html_entity_decode( $m[2], ENT_QUOTES ) ); // phpcs:ignore WordPress.PHP.DiscouragedPHPFunctions
+	if ( false === stripos( $svg, '<svg' ) ) {
+		return '';
+	}
+	static $allowed = null;
+	if ( null === $allowed ) {
+		$attrs   = array_fill_keys(
+			array( 'xmlns', 'viewbox', 'width', 'height', 'fill', 'fill-rule', 'clip-rule', 'fill-opacity', 'stroke', 'stroke-width', 'stroke-linecap', 'stroke-linejoin', 'stroke-dasharray', 'stroke-opacity', 'opacity', 'transform', 'd', 'x', 'y', 'x1', 'y1', 'x2', 'y2', 'cx', 'cy', 'r', 'rx', 'ry', 'points', 'class', 'aria-hidden', 'role', 'focusable', 'preserveaspectratio', 'offset', 'stop-color', 'stop-opacity', 'gradientunits', 'gradienttransform', 'id', 'font-size', 'font-weight', 'text-anchor', 'dominant-baseline' ),
+			true
+		);
+		$allowed = array_fill_keys( array( 'svg', 'g', 'path', 'circle', 'ellipse', 'rect', 'line', 'polyline', 'polygon', 'defs', 'lineargradient', 'radialgradient', 'stop', 'title', 'text', 'tspan' ), $attrs );
+	}
+	// The editor preview's grey (tools/kadence/svg-store.ts INK) was the text colour on the site.
+	$svg = str_ireplace( array( "'#1f2937'", '"#1f2937"' ), array( "'currentColor'", '"currentColor"' ), $svg );
+	$svg = (string) preg_replace( '#^.*?(<svg\b)#is', '$1', $svg );
+	$svg = (string) preg_replace( '#<(script|style|foreignObject)\b.*?</\1\s*>#is', '', $svg );
+	$svg = wp_kses( $svg, $allowed );
+	if ( false === stripos( $svg, '<svg' ) ) {
+		return '';
+	}
+	return false === stripos( $svg, 'aria-hidden' ) ? (string) preg_replace( '#<svg\b#i', '<svg aria-hidden="true"', $svg, 1 ) : $svg;
 }
 
 /**
