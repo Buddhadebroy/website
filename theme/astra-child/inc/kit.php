@@ -229,14 +229,8 @@ function astra_child_svg_from_img( $img ) {
 	return false === stripos( $svg, 'aria-hidden' ) ? (string) preg_replace( '#<svg\b#i', '<svg aria-hidden="true"', $svg, 1 ) : $svg;
 }
 
-/**
- * Kadence prints a few values for every block even when no setting asks for them, and that CSS beats the site CSS:
- * position:relative on every Section (breaks fixed/absolute/sticky elements), display on headings, centring on
- * tablet/mobile, and margin, padding and box-shadow resets on buttons. Removed for the converter's blocks (IDs
- * <prefix>_<6 hex>_<4 hex>, older builds <prefix><6 hex>_<4 hex>); a value set in the Kadence sidebar is printed
- * separately and stays.
- */
-function astra_child_clean_kadence_css( $css ) {
+/** Regex (no delimiters) of the converter's block IDs: <prefix>_<6 hex>_<4 hex> (older builds <prefix><6 hex>_<4 hex>). */
+function astra_child_kit_id_pattern() {
 	static $id = null;
 	if ( null === $id ) {
 		$prefixes = array_map(
@@ -247,8 +241,58 @@ function astra_child_clean_kadence_css( $css ) {
 		);
 		$id       = $prefixes ? '(?:' . implode( '|', $prefixes ) . ')_?[0-9a-f]{6}_[0-9a-f]{4}' : '';
 	}
+	return $id;
+}
+
+/**
+ * A converter block that Kadence gave a new ID in the editor (it does so for duplicated, pasted or inserted copies:
+ * "<post ID>_<hex>-<hex>"): a Kadence block whose ID is not the converter's but which carries the converter's classes
+ * or attributes. WordPress even adds inner-column-1 to the classes of such a column, which a new column never has.
+ */
+function astra_child_is_renamed_kit_block( $block ) {
+	$attrs = (array) ( $block['attrs'] ?? array() );
+	$uid   = (string) ( $attrs['uniqueID'] ?? '' );
+	if ( '' === $uid || 0 !== strpos( (string) ( $block['blockName'] ?? '' ), 'kadence/' ) ) {
+		return false;
+	}
+	$pattern = astra_child_kit_id_pattern();
+	if ( '' !== $pattern && preg_match( '/^' . $pattern . '$/', $uid ) ) {
+		return false;
+	}
+	return '' !== trim( (string) ( $attrs['className'] ?? '' ) ) || ! empty( $attrs['kitAttrs'] );
+}
+
+/** The renamed converter blocks (astra_child_is_renamed_kit_block) of some block content: their IDs. */
+function astra_child_renamed_kit_ids( $content ) {
+	$ids  = array();
+	$walk = static function ( $blocks ) use ( &$walk, &$ids ) {
+		foreach ( $blocks as $block ) {
+			if ( astra_child_is_renamed_kit_block( $block ) ) {
+				$ids[] = (string) $block['attrs']['uniqueID'];
+			}
+			if ( ! empty( $block['innerBlocks'] ) ) {
+				$walk( $block['innerBlocks'] );
+			}
+		}
+	};
+	$walk( parse_blocks( (string) $content ) );
+	return array_values( array_unique( $ids ) );
+}
+
+/**
+ * Kadence prints a few values for every block even when no setting asks for them, and that CSS beats the site CSS:
+ * position:relative on every Section (breaks fixed/absolute/sticky elements), display on headings, centring on
+ * tablet/mobile, and margin, padding and box-shadow resets on buttons. Removed for the converter's blocks (IDs
+ * <prefix>_<6 hex>_<4 hex>, older builds <prefix><6 hex>_<4 hex>), and for converter blocks Kadence gave a new ID
+ * ($extra: see astra_child_renamed_kit_ids()); a value set in the Kadence sidebar is printed separately and stays.
+ */
+function astra_child_clean_kadence_css( $css, $extra = array() ) {
+	$id = astra_child_kit_id_pattern();
 	if ( '' === $id ) {
 		return $css;
+	}
+	if ( $extra ) {
+		$id = '(?:' . $id . '|' . implode( '|', array_map( 'preg_quote', $extra, array_fill( 0, count( $extra ), '/' ) ) ) . ')';
 	}
 	$css = (string) preg_replace( '/\.kadence-column' . $id . '\{position:relative;\}/', '', $css );
 	$css = (string) preg_replace_callback(
@@ -304,7 +348,13 @@ add_action(
 	static function () {
 		$style = wp_styles()->registered['kadence_blocks_css'] ?? null;
 		if ( ! is_admin() && $style && ! empty( $style->extra['after'] ) ) {
-			$style->extra['after'] = array_map( 'astra_child_clean_kadence_css', array_filter( (array) $style->extra['after'], 'is_string' ) );
+			$extra                 = is_singular() ? astra_child_renamed_kit_ids( (string) get_post_field( 'post_content', get_queried_object_id(), 'raw' ) ) : array();
+			$style->extra['after'] = array_map(
+				static function ( $css ) use ( $extra ) {
+					return astra_child_clean_kadence_css( $css, $extra );
+				},
+				array_filter( (array) $style->extra['after'], 'is_string' )
+			);
 		}
 	},
 	998
@@ -318,10 +368,11 @@ add_filter(
 		}
 		// Kadence's CSS printed next to a block (header and footer patterns …).
 		if ( false !== strpos( $html, '<style' ) ) {
-			$html = (string) preg_replace_callback(
+			$extra = astra_child_is_renamed_kit_block( $block ) ? array( (string) $block['attrs']['uniqueID'] ) : array();
+			$html  = (string) preg_replace_callback(
 				'#(<style[^>]*>)(.*?)(</style>)#s',
-				static function ( $m ) {
-					return $m[1] . astra_child_clean_kadence_css( $m[2] ) . $m[3];
+				static function ( $m ) use ( $extra ) {
+					return $m[1] . astra_child_clean_kadence_css( $m[2], $extra ) . $m[3];
 				},
 				$html
 			);
@@ -488,7 +539,7 @@ add_filter(
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
-		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks' ), astra_child_kit_ver( 'editor.js' ), false );
+		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks', 'wp-data' ), astra_child_kit_ver( 'editor.js' ), false );
 		wp_add_inline_script( 'astra-child-kit-editor', 'window.KIT_SHARED=' . wp_json_encode( (object) astra_child_shared_ids() ) . ';', 'before' );
 	}
 );
