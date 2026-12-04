@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Browser, Page } from "puppeteer-core";
-import { SITES, buildDir } from "../lib/paths.ts";
+import { SITES, THEME, THEME_SLUG, buildDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { chromePath } from "../kadence/capture.ts";
 import { DEV_URL } from "./dev.ts";
@@ -107,7 +107,21 @@ async function editor(b: Browser, slug: string, file: string) {
   return res;
 }
 
+/**
+ * The test site must run the current theme: the installed style.css version must be the one in theme/astra-child/.
+ * An older install (or single files copied into the container) would make the comparison meaningless.
+ */
+async function assertCurrentTheme() {
+  const want = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1];
+  const res = await fetch(`${DEV_URL}/wp-content/themes/${THEME_SLUG}/style.css`).catch(() => null);
+  const have = res && res.ok ? /^Version:\s*(\S+)/m.exec(await res.text())?.[1] : undefined;
+  if (want && have !== want) {
+    throw new Error(`${DEV_URL} runs Astra Child ${have ?? "(none)"}, the theme is ${want}: install the current theme first (tools/cli.ts dev <site>).`);
+  }
+}
+
 export async function devCheck(site: string, only: string[], width = 1440, withEditor = true) {
+  await assertCurrentTheme();
   const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8"));
   const out = join(buildDir(site), "dev-check");
   mkdirSync(out, { recursive: true });
