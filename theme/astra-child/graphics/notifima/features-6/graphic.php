@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="zz-art" aria-hidden="true" style="background:#fff">
+<div class="zz-art" aria-hidden="true" style="background:var(--ast-global-color-4)">
         <span class="float-tag ft-tr"><svg class="i" aria-hidden="true"><use href="#download"/></svg> Download CSV</span>
         <div class="card">
           <table class="tbl">

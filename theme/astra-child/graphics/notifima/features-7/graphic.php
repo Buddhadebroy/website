@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="zz-art" aria-hidden="true" style="background:#fff">
+<div class="zz-art" aria-hidden="true" style="background:var(--ast-global-color-4)">
         <span class="float-tag ft-bl"><svg class="i" aria-hidden="true"><use href="#refresh"/></svg> Synced just now</span>
         <div class="card">
           <div class="mailbox"><svg class="i" aria-hidden="true"><use href="#send"/></svg><b>Out of stock subscribers</b><span style="margin-left:auto">Mailchimp audience</span></div>

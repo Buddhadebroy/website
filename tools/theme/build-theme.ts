@@ -311,7 +311,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
-    mergeVendorCss(site, stage, pages, shared);
+    normalizeAssets(site, stage, pages, shared);
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
@@ -364,55 +364,149 @@ export function writeImport(site: string, dataDir: string) {
 }
 
 /**
- * Sites copied from a WordPress site load CSS from that site's assets/themes/, assets/plugins/ and assets/wp-includes/
- * (Astra, Kadence, plugins, the old child theme). They become one file, assets/css/<site>-bundle.css (and its
- * .editor.css copy), in the order the pages load them; url(…) inside is rewritten to still point at the same files.
- * The cascade stays as it was: the frameworks (Astra, Kadence, WordPress) load before everything else of the old site,
- * so their part of the bundle is in the nested layer site.vendor, which the rest of the site layer always beats; the
- * old site's own theme and plugin CSS keep their place: each page loads the bundle where it loaded the first of those.
+ * One file structure for every site (brands/<site>/assets/):
+ *
+ *   css/site.css            every stylesheet all pages load, merged in their order (+ site.editor.css)
+ *   css/<name>.css          stylesheets that the same several pages load (not all), merged, named after the first
+ *   css/pages/<page>.css    the stylesheets only that page loads, merged (+ .editor.css)
+ *   js/site.js, js/<name>.js, js/pages/<page>.js   the same for scripts
+ *   kit/                    inline.css, inline.editor.css, header-site.css (converter output)
+ *   icons.svg               the icon sprite
+ *
+ * Whatever folders the site's own HTML used (assets/css/inline/, themes/, plugins/, wp-includes/, vendor/ …) are
+ * merged into these files and removed; data/pages.json is rewritten to load them. url(…) inside the CSS is rewritten
+ * so it still points at the same file. External files (Google Fonts …) stay links.
+ *
+ * The cascade stays as it was:
+ *   - CSS of the frameworks the old site ran on (Astra, Kadence, WordPress) loaded before everything else: its part of
+ *     site.css is in the nested layer site.vendor, which the rest of the site layer always beats;
+ *   - a page's own stylesheets that loaded before the shared ones go into the nested layer site.page of its page file
+ *     (above site.vendor, below the shared CSS); the ones after the shared ones stay unnested, so they win as before.
+ * Astra's own script (assets/themes/astra/…js) is dropped: Astra loads it, and twice would bind its menu twice.
  */
-function mergeVendorCss(site: string, stage: string, pages: Record<string, PageAssets>, shared: { css: string[] }) {
-  const isVendor = (f: string) => !isExternal(f) && /^assets\/(themes|plugins|wp-includes)\/.+\.css$/.test(f) && existsSync(join(stage, f));
-  const order: string[] = [];
-  for (const list of [shared.css, ...Object.values(pages).map((p) => p.css)]) for (const f of list) if (isVendor(f) && !order.includes(f)) order.push(f);
-  if (!order.length) return;
-  const bundle = `assets/css/${site}-bundle.css`;
+function normalizeAssets(site: string, stage: string, pages: Record<string, PageAssets>, shared: PageAssets | { css: string[]; js: string[] }) {
+  const local = (f: string) => !isExternal(f) && existsSync(join(stage, f));
   const framework = (f: string) => /^assets\/(themes\/astra|plugins\/kadence-blocks|wp-includes)\//.test(f);
-  const rebase = (css: string, from: string) =>
-    css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#|%23)([^"')]+)\1\s*\)/g, (_m, q: string, u: string) => `url(${q}${posix.relative(posix.dirname(bundle), posix.normalize(posix.join(posix.dirname(from), u)))}${q})`);
-  for (const ext of [".css", ".editor.css"]) {
-    const parts = order.map((f) => {
-      const file = join(stage, f.replace(/\.css$/, ext));
-      if (!existsSync(file)) return "";
-      let css = rebase(readFileSync(file, "utf8"), f).replace(/@charset\s+["'][^"']*["'];?/gi, "");
-      if (framework(f)) css = css.replace(/@layer site\s*\{/g, "@layer site.vendor {");
-      return `/* ${f.replace(/^assets\//, "")} */\n${css}`;
-    });
-    mkdirSync(join(stage, "assets", "css"), { recursive: true });
-    writeFileSync(join(stage, bundle.replace(/\.css$/, ext)), parts.filter(Boolean).join("\n"));
-  }
-  for (const f of order) for (const ext of [".css", ".editor.css"]) rmSync(join(stage, f.replace(/\.css$/, ext)), { force: true });
-  const swap = (list: string[]) => {
-    const own = list.findIndex((f) => order.includes(f) && !framework(f));
-    const i = own >= 0 ? own : list.findIndex((f) => order.includes(f));
-    if (i < 0) return list;
-    const out = list.filter((f) => !order.includes(f));
-    out.splice(list.slice(0, i).filter((f) => !order.includes(f)).length, 0, bundle);
-    return out;
+  const dropped = (f: string) => /^assets\/themes\/astra\/.+\.js$/.test(f);
+  const all = new Set<string>();
+  const rebase = (css: string, from: string, to: string) =>
+    css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#|%23)([^"')]+)\1\s*\)/g, (_m, q: string, u: string) => `url(${q}${posix.relative(posix.dirname(to), posix.normalize(posix.join(posix.dirname(from), u)))}${q})`);
+  const writeCss = (to: string, files: string[], layerOf: (f: string) => string) => {
+    for (const ext of [".css", ".editor.css"]) {
+      const parts = files.map((f) => {
+        const file = join(stage, f.replace(/\.css$/, ext));
+        if (!existsSync(file)) return "";
+        let css = rebase(readFileSync(file, "utf8"), f, to).replace(/@charset\s+["'][^"']*["'];?/gi, "");
+        const layer = ext === ".css" ? layerOf(f) : "";
+        if (layer) css = css.replace(/@layer site\s*\{/g, `@layer site.${layer} {`);
+        return `/* ${f.replace(/^assets\//, "")} */\n${css}`;
+      });
+      mkdirSync(dirname(join(stage, to)), { recursive: true });
+      writeFileSync(join(stage, to.replace(/\.css$/, ext)), parts.filter(Boolean).join("\n"));
+    }
   };
-  shared.css = swap(shared.css);
-  for (const p of Object.values(pages)) p.css = swap(p.css);
-  writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
-  // Folders the merge emptied.
-  for (const f of order) {
-    let d = dirname(join(stage, f));
-    while (d.startsWith(join(stage, "assets") + "/") && existsSync(d) && !readdirSync(d).length) {
-      rmSync(d, { recursive: true });
-      d = dirname(d);
+  const writeJs = (to: string, files: string[]) => {
+    mkdirSync(dirname(join(stage, to)), { recursive: true });
+    writeFileSync(join(stage, to), files.map((f) => `/* ${f.replace(/^assets\//, "")} */\n${readFileSync(join(stage, f), "utf8").replace(/\n?\/\/# sourceMappingURL=\S+\s*$/, "")}\n;`).join("\n"));
+  };
+  const SITE_CSS = "assets/css/site.css";
+  const SITE_JS = "assets/js/site.js";
+  const commonCss = shared.css.filter(local);
+  const commonJs = shared.js.filter((f) => local(f) && !dropped(f));
+  // The merged files must not overwrite a source of the same name before it is read.
+  const temp = (f: string) => f.replace(/^assets\//, "assets/.merge/");
+  const lists = [shared, ...Object.values(pages)];
+  for (const l of lists) for (const f of [...l.css, ...l.js]) if (local(f)) all.add(f);
+  if (commonCss.length) writeCss(temp(SITE_CSS), commonCss, (f) => (framework(f) ? "vendor" : ""));
+  if (commonJs.length) writeJs(temp(SITE_JS), commonJs);
+  // The others: a page's own file when one page loads them; files loaded by the same several pages share one file,
+  // named after the first of them (without the hash some copied sites have: astra-theme-css-2a22b6e3 → astra-theme-css).
+  const entries = Object.entries(pages);
+  const target = new Map<string, string>();
+  const groups = new Map<string, string[]>();
+  const usedNames = new Set<string>();
+  for (const kind of ["css", "js"] as const) {
+    const common = kind === "css" ? commonCss : commonJs;
+    const seen: string[] = [];
+    for (const [, p] of entries) for (const f of p[kind]) if (local(f) && !common.includes(f) && !dropped(f) && !seen.includes(f)) seen.push(f);
+    for (const f of seen) {
+      const users = entries.filter(([, p]) => p[kind].includes(f)).map(([k]) => k);
+      let to: string;
+      if (users.length === 1) to = `assets/${kind}/pages/${sanitizeName(users[0])}.${kind}`;
+      else {
+        const key = kind + ":" + users.join("|");
+        const existing = [...target.entries()].find(([g]) => groups.get(target.get(g) ?? "")?.[0] === key);
+        if (existing) to = existing[1];
+        else {
+          const base = sanitizeName(posix.basename(f).replace(/\.(css|js)$/, "").replace(/(\.min)?$/, "").replace(/-[0-9a-f]{6,}$/, ""));
+          let name = base;
+          for (let i = 2; usedNames.has(kind + name) || name === "site"; i++) name = `${base}-${i}`;
+          usedNames.add(kind + name);
+          to = `assets/${kind}/${name}.${kind}`;
+        }
+      }
+      target.set(f, to);
+      groups.set(to, [...(groups.get(to) ?? [kind + ":" + users.join("|")]), f]);
     }
   }
-  log.ok(`${order.length} CSS files of themes/, plugins/, wp-includes/ → ${bundle}`);
+  // Layer of a non-shared stylesheet: Astra/Kadence/WordPress → site.vendor; loaded before the shared ones on its first
+  // page → site.page; else unnested.
+  const layerOf = (f: string) => {
+    if (framework(f)) return "vendor";
+    const p = entries.find(([, x]) => x.css.includes(f))?.[1];
+    const first = p ? p.css.findIndex((x) => commonCss.includes(x)) : -1;
+    return p && first >= 0 && p.css.indexOf(f) < first ? "page" : "";
+  };
+  const pageFiles: [string, string][] = [];
+  for (const [to, [, ...files]] of groups) {
+    if (to.endsWith(".css")) writeCss(temp(to), files, layerOf);
+    else writeJs(temp(to), files);
+    pageFiles.push([temp(to), to]);
+  }
+  for (const [, p] of entries) {
+    const css = p.css.filter((f) => !local(f));
+    if (commonCss.length) css.push(SITE_CSS);
+    for (const f of p.css) if (target.has(f) && !css.includes(target.get(f)!)) css.push(target.get(f)!);
+    const js = p.js.filter((f) => !local(f));
+    if (commonJs.length) js.push(SITE_JS);
+    for (const f of p.js) if (target.has(f) && !js.includes(target.get(f)!)) js.push(target.get(f)!);
+    p.css = css;
+    p.js = js;
+  }
+  shared.css = [...shared.css.filter((f) => !local(f)), ...(commonCss.length ? [SITE_CSS] : [])];
+  shared.js = [...shared.js.filter((f) => !local(f)), ...(commonJs.length ? [SITE_JS] : [])];
+  // Remove every original file (and its editor copy), then move the merged files into place.
+  for (const f of all) for (const x of [f, f.replace(/\.css$/, ".editor.css")]) rmSync(join(stage, x), { force: true });
+  for (const [a, b] of [[temp(SITE_CSS), SITE_CSS], [temp(SITE_JS), SITE_JS], ...pageFiles]) {
+    for (const ext of b.endsWith(".css") ? [".css", ".editor.css"] : [".js"]) {
+      const from = join(stage, a.replace(/\.(css|js)$/, ext));
+      if (!existsSync(from)) continue;
+      mkdirSync(dirname(join(stage, b)), { recursive: true });
+      cpSync(from, join(stage, b.replace(/\.(css|js)$/, ext)));
+    }
+  }
+  rmSync(join(stage, "assets", ".merge"), { recursive: true, force: true });
+  // Anything else the site's HTML did not load (source maps, leftovers) and the folders left empty.
+  const keep = (rel: string) => /^(css|js)\/(pages\/)?[\w-]+(\.editor)?\.(css|js)$/.test(rel) || /^kit\//.test(rel) || rel === "icons.svg";
+  for (const file of walk(join(stage, "assets"))) {
+    const rel = relative(join(stage, "assets"), file).split("\\").join("/");
+    if (!keep(rel)) rmSync(file, { force: true });
+  }
+  const prune = (dir: string): boolean => {
+    for (const e of readdirSync(dir)) {
+      const p = join(dir, e);
+      if (statSync(p).isDirectory() && prune(p)) rmSync(p, { recursive: true });
+    }
+    return !readdirSync(dir).length;
+  };
+  prune(join(stage, "assets"));
+  writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
+  const n = (dir: string) => (existsSync(join(stage, "assets", dir)) ? walk(join(stage, "assets", dir)).filter((f) => !f.endsWith(".editor.css")).length : 0);
+  log.ok(`assets: ${all.size} CSS/JS files → css/ (${n("css")}), js/ (${n("js")}): site, shared by some pages, one file per page that needs its own`);
 }
+
+/** A page key as a file name. */
+const sanitizeName = (key: string) => key.replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "page";
 
 /** theme/astra-child.zip: the complete theme. */
 export function packageTheme() {

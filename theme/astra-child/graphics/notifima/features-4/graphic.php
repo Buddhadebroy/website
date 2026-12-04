@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="zz-art" aria-hidden="true" style="background:#fff">
+<div class="zz-art" aria-hidden="true" style="background:var(--ast-global-color-4)">
         <div class="card">
           <h4 style="font-size:15px;font-weight:500;margin-bottom:6px">My subscribed products</h4>
           <div class="sub-row2"><span class="pimg"><svg class="i" aria-hidden="true"><use href="#headphones"/></svg></span><b>Studio Headphones</b><span class="ghost">Unsubscribe</span></div>

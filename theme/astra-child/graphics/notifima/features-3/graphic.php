@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="zz-art" aria-hidden="true" style="background:#fff">
+<div class="zz-art" aria-hidden="true" style="background:var(--ast-global-color-4)">
         <div class="card">
           <h4 style="font-size:15px;font-weight:500">Blocklist</h4>
           <div class="blk-btns"><span class="chip-x">@tempmail.com <svg class="i" aria-hidden="true"><use href="#x"/></svg></span><span class="chip-x">@spam.io <svg class="i" aria-hidden="true"><use href="#x"/></svg></span><span class="chip-x">bot@mail.ru <svg class="i" aria-hidden="true"><use href="#x"/></svg></span><span class="chip-x">@fake.org <svg class="i" aria-hidden="true"><use href="#x"/></svg></span></div>
