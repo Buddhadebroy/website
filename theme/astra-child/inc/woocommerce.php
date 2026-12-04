@@ -1,0 +1,222 @@
+<?php
+/**
+ * WooCommerce: checkout, cart and My Account changes, the same for every brand.
+ * Loaded by functions.php only when WooCommerce is active. Its CSS: assets/woocommerce/woocommerce.css.
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+/* ---------------------------------------------------------------- Checkout */
+
+// 1. First name & Last name inside the Contact (Personal details) section of the block checkout.
+add_action(
+	'woocommerce_init',
+	static function () {
+		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
+			return;
+		}
+		woocommerce_register_additional_checkout_field(
+			array(
+				'id'       => 'custom/personal-first-name',
+				'label'    => __( 'First name', 'astra-child' ),
+				'location' => 'contact',
+				'required' => true,
+				'type'     => 'text',
+			)
+		);
+		woocommerce_register_additional_checkout_field(
+			array(
+				'id'       => 'custom/personal-last-name',
+				'label'    => __( 'Last name', 'astra-child' ),
+				'location' => 'contact',
+				'required' => true,
+				'type'     => 'text',
+			)
+		);
+	}
+);
+
+// 2. Those names become the order's billing first & last name.
+add_action(
+	'woocommerce_set_additional_field_value',
+	static function ( $key, $value, $group, $wc_object ) {
+		if ( 'custom/personal-first-name' === $key && is_callable( array( $wc_object, 'set_billing_first_name' ) ) ) {
+			$wc_object->set_billing_first_name( sanitize_text_field( $value ) );
+		}
+		if ( 'custom/personal-last-name' === $key && is_callable( array( $wc_object, 'set_billing_last_name' ) ) ) {
+			$wc_object->set_billing_last_name( sanitize_text_field( $value ) );
+		}
+	},
+	10,
+	4
+);
+
+// 3. The billing address name fields are optional, so checkout does not block the order.
+add_filter(
+	'woocommerce_default_address_fields',
+	static function ( $fields ) {
+		foreach ( array( 'first_name', 'last_name' ) as $name ) {
+			if ( isset( $fields[ $name ] ) ) {
+				$fields[ $name ]['required'] = false;
+			}
+		}
+		return $fields;
+	},
+	999
+);
+
+// Checkout opens with the United States selected.
+add_filter(
+	'default_checkout_billing_country',
+	static function () {
+		return 'US';
+	}
+);
+
+// Payment methods by billing country: India → bank transfer only; everywhere else → PayPal / Stripe, no bank transfer.
+add_filter(
+	'woocommerce_available_payment_gateways',
+	static function ( $gateways ) {
+		if ( is_admin() || ! WC()->customer ) {
+			return $gateways;
+		}
+		$country = WC()->customer->get_billing_country();
+		if ( 'IN' === ( $country ? $country : 'US' ) ) {
+			unset( $gateways['ppcp-gateway'], $gateways['paypal'], $gateways['stripe'] );
+		} else {
+			unset( $gateways['bacs'] );
+		}
+		return $gateways;
+	}
+);
+
+/* -------------------------------------------------------------------- Cart */
+
+// No cart page: to checkout, or to the shop when the cart is empty.
+add_action(
+	'template_redirect',
+	static function () {
+		if ( ! is_cart() || ! WC()->cart ) {
+			return;
+		}
+		wp_safe_redirect( WC()->cart->is_empty() ? wc_get_page_permalink( 'shop' ) : wc_get_checkout_url() );
+		exit;
+	}
+);
+
+// One product per order: adding a product empties the cart first.
+add_filter(
+	'woocommerce_add_to_cart_validation',
+	static function ( $passed ) {
+		if ( WC()->cart && ! WC()->cart->is_empty() ) {
+			WC()->cart->empty_cart();
+		}
+		return $passed;
+	},
+	20
+);
+
+// Mini cart: no "View cart" button, no quantity.
+remove_action( 'woocommerce_widget_shopping_cart_buttons', 'woocommerce_widget_shopping_cart_button_view_cart', 10 );
+add_filter( 'woocommerce_widget_cart_item_quantity', '__return_empty_string' );
+
+/* -------------------------------------------------------------- My Account */
+
+/**
+ * Links of the My Account page. Filter astra_child_account_links to change them for a brand.
+ *
+ * @return array{support:string,affiliate:string,email:string,logout_to:string}
+ */
+function astra_child_account_links() {
+	$pricing = get_page_by_path( 'pricing' );
+	return apply_filters(
+		'astra_child_account_links',
+		array(
+			'support'   => home_url( '/support/' ),
+			'affiliate' => home_url( '/affiliate-dashboard/' ),
+			'email'     => 'contact@' . wp_parse_url( home_url(), PHP_URL_HOST ),
+			'logout_to' => $pricing ? get_permalink( $pricing ) : home_url( '/' ),
+		)
+	);
+}
+
+// Header above the account menu: the customer's profile and the support box.
+add_action(
+	'woocommerce_before_account_navigation',
+	static function () {
+		$user  = wp_get_current_user();
+		$links = astra_child_account_links();
+		?>
+		<div class="enable-customer-support">
+			<div class="support-profile">
+				<?php echo get_avatar( $user->user_email, 160 ); ?>
+				<div class="shape-text">
+					<h3><span><?php esc_html_e( 'Hello', 'astra-child' ); ?></span> <?php echo esc_html( $user->user_firstname ); ?></h3>
+					<p><?php /* translators: %s: display name */ printf( esc_html__( 'Not %s?', 'astra-child' ), esc_html( $user->display_name ) ); ?></p>
+					<a class="sign-out" href="<?php echo esc_url( wp_logout_url( $links['logout_to'] ) ); ?>"><?php esc_html_e( '... Sign Out', 'astra-child' ); ?></a>
+				</div>
+			</div>
+			<div class="customer-support-img">
+				<div class="support-team">
+					<p><?php esc_html_e( 'If you need help', 'astra-child' ); ?></p>
+					<a href="<?php echo esc_url( $links['support'] ); ?>" class="ticket"><?php esc_html_e( 'Create Support ticket', 'astra-child' ); ?><span class="arrow-account"></span></a>
+					<section>
+						<div class="icon-container"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true"><path d="M20,4H4C2.895,4,2,4.895,2,6v12c0,1.105,0.895,2,2,2h16c1.105,0,2-0.895,2-2V6C22,4.895,21.105,4,20,4z M20,8.236l-8,4.882 L4,8.236V6h16V8.236z"></path></svg></div>
+						<a href="<?php echo esc_url( 'mailto:' . $links['email'] . '?subject=' . rawurlencode( 'Support Request: - ' . $user->display_name . ' - ' ) ); ?>" target="_top"><?php echo esc_html( $links['email'] ); ?></a>
+					</section>
+				</div>
+			</div>
+		</div>
+		<?php
+	}
+);
+
+// Account menu: no Downloads; Affiliate Dashboard and Support Ticket before Logout.
+add_filter(
+	'woocommerce_account_menu_items',
+	static function ( $items ) {
+		unset( $items['downloads'] );
+		$logout = $items['customer-logout'] ?? null;
+		unset( $items['customer-logout'] );
+		$items['affiliate-dashboard'] = __( 'Affiliate Dashboard', 'astra-child' );
+		$items['topics']              = __( 'Support Ticket', 'astra-child' );
+		if ( null !== $logout ) {
+			$items['customer-logout'] = $logout;
+		}
+		return $items;
+	},
+	999
+);
+
+// Affiliate Dashboard opens its own page.
+add_filter(
+	'woocommerce_get_endpoint_url',
+	static function ( $url, $endpoint ) {
+		return 'affiliate-dashboard' === $endpoint ? astra_child_account_links()['affiliate'] : $url;
+	},
+	10,
+	2
+);
+
+/* ------------------------------------------------------------------ Assets */
+
+// On WooCommerce pages only, before the brand's style.css (priority 30), so a brand can still override it.
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
+			return;
+		}
+		$file = get_stylesheet_directory() . '/assets/woocommerce/woocommerce.css';
+		wp_enqueue_style( 'astra-child-woocommerce', get_stylesheet_directory_uri() . '/assets/woocommerce/woocommerce.css', array(), (string) filemtime( $file ) );
+		// WooCommerce's icon font (account menu, show password): Astra replaces WooCommerce's CSS, which declares it.
+		$fonts = plugins_url( 'assets/fonts/', WC_PLUGIN_FILE );
+		wp_add_inline_style(
+			'astra-child-woocommerce',
+			'@font-face{font-family:"WooCommerce";src:url("' . esc_url( $fonts . 'WooCommerce.woff2' ) . '") format("woff2"),url("' . esc_url( $fonts . 'WooCommerce.woff' ) . '") format("woff");font-weight:400;font-style:normal;font-display:block}'
+		);
+	},
+	25
+);

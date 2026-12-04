@@ -10,7 +10,7 @@ defined( 'ABSPATH' ) || exit;
 require_once __DIR__ . '/inc/blog.php';        // Single post banner, author box, reading time.
 require_once __DIR__ . '/inc/shortcodes.php';  // [api_meta], [variation_display], [variable_product_variations].
 if ( class_exists( 'WooCommerce' ) ) {
-	require_once __DIR__ . '/inc/woocommerce.php'; // Cart, checkout, payment gateways, My Account.
+	require_once __DIR__ . '/inc/woocommerce.php'; // Its links in the shared My Account header.
 }
 
 /* Home page flag for script.js (runs after inc/setup.php enqueues it at 30). */
