@@ -132,7 +132,23 @@ final class Astra_Child_Brand {
 	public function page() {
 		$pages = $this->data( 'pages' );
 		$key   = $this->page_key();
+		if ( ! $key && $this->is_single_design() ) {
+			return $pages['_single'];
+		}
 		return $key ? $pages[ $key ] : ( $pages['_default'] ?? array() );
+	}
+
+	/** The single-post layout (templates/single-post.php) for blog posts of a brand with a single-post design. */
+	public function single_template( $template ) {
+		return $this->is_single_design() && file_exists( get_stylesheet_directory() . '/templates/single-post.php' ) ? get_stylesheet_directory() . '/templates/single-post.php' : $template;
+	}
+
+	/**
+	 * A blog post of a brand that has a single-post design (site.config.ts theme.singlePost → data/pages.json
+	 * "_single"): it loads that design's CSS/JS (css/single.css, js/single.js) and uses templates/single-post.php.
+	 */
+	public function is_single_design() {
+		return is_singular( 'post' ) && ! empty( $this->data( 'pages' )['_single'] );
 	}
 
 	/** Is this page built from the converter's Kadence code? */
@@ -629,7 +645,7 @@ final class Astra_Child_Brand {
 				// "reset" holds the site's universal reset (* { margin:0; padding:0 }, tools/kadence/css.ts). Converted pages:
 				// just under the site's CSS, as on the website. Other pages (written in WordPress): under everything, so
 				// Astra's container, paragraph and list spacing stay.
-				$order = $this->is_kit_page() ? 'wp,astra,kadence,kit,reset,site' : 'reset,wp,astra,kadence,kit,site';
+				$order = $this->is_kit_page() || $this->is_single_design() ? 'wp,astra,kadence,kit,reset,site' : 'reset,wp,astra,kadence,kit,site';
 				echo '<style id="astra-child-layers">@layer ' . $order . ';</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed names.
 				foreach ( (array) ( $this->page()['head'] ?? array() ) as $tag ) {
 					echo str_replace( '{theme}', esc_url( $this->uri ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
@@ -684,6 +700,11 @@ final class Astra_Child_Brand {
 				if ( $this->is_kit_page() ) {
 					$classes   = array_merge( $classes, (array) ( $this->page()['body'] ?? array() ) );
 					$classes[] = 'kit-page';
+				} elseif ( $this->is_single_design() ) {
+					// The single-post design's body classes (pg-blogpost …), and kit-page: full width like a converted page.
+					$classes   = array_merge( $classes, (array) ( $this->page()['body'] ?? array() ) );
+					$classes[] = 'kit-page';
+					$classes[] = 'kit-single';
 				}
 				return array_values( array_unique( $classes ) );
 			}
@@ -798,6 +819,7 @@ final class Astra_Child_Brand {
 	 * Kit pages: full width, no Astra title, sidebar or featured image.
 	 */
 	private function register_layout() {
+		add_filter( 'template_include', array( $this, 'single_template' ), 99 );
 		add_action(
 			'wp',
 			function () {
@@ -829,13 +851,13 @@ final class Astra_Child_Brand {
 		add_filter(
 			'astra_page_layout',
 			function ( $layout ) {
-				return $this->is_kit_page() ? 'no-sidebar' : $layout;
+				return $this->is_kit_page() || $this->is_single_design() ? 'no-sidebar' : $layout;
 			}
 		);
 		add_filter(
 			'astra_get_content_layout',
 			function ( $layout ) {
-				return $this->is_kit_page() ? 'page-builder' : $layout;
+				return $this->is_kit_page() || $this->is_single_design() ? 'page-builder' : $layout;
 			}
 		);
 		foreach ( array( 'astra_the_title_enabled', 'astra_featured_image_enabled', 'astra_single_post_navigation_enabled' ) as $hook ) {

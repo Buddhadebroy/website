@@ -78,9 +78,11 @@ ${ctx.read("footer.html")}
   graphics: [".hx-stage", ".hw-vis", ".bx-vis", ".bx-stage", ".wy2-vis", ".cx-vis", ".vis", ".tv-win", ".mvh-win", ".wy2-win", ".win", ".ui", ".art", ".pk-art", ".bl-art", ".pv-art", ".mr-art"],
 
   // Blog cards → Kadence Posts. Per page: third-party-themes.html uses .bl-grid for theme cards.
-  posts: { home: [".bl-grid"], blog: [".bl-grid"], "blog-predictive-analytics": [".bl-grid"] },
+  posts: { home: [".bl-grid"], blog: [".bl-grid"] },
 
   theme: {
     prefix: "mvx",
+    // blog-predictive-analytics.html is the design of a single blog post, not a page: WordPress posts get its layout.
+    singlePost: { page: "blog-predictive-analytics.html", content: ".bp-wrap" },
   },
 });

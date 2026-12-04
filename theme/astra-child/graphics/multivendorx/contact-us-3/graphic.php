@@ -1,11 +1,11 @@
 <?php
 /**
- * contact-us-3 (input)
- * Used on: contact-us, custom-development, migration, support
+ * contact-us-3 (label)
+ * Used on: contact-us, custom-development, support
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="email" required placeholder="you@example.com">
+<label><span>Email <em>*</em></span><input type="email" required placeholder="you@example.com"></label>

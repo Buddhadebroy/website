@@ -33,6 +33,12 @@ export interface ThemeOptions {
   skipPages?: string[];
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
+  /**
+   * The page that shows the design of a single blog post (not a page): only its article (the `content` element) is
+   * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body; its CSS and JS become the brand's
+   * single.css / single.js, which the theme loads on every blog post, with the post layout (templates/single-post.php).
+   */
+  singlePost?: { page: string; content: string };
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
 }

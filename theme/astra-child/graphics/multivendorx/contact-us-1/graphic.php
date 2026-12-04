@@ -1,6 +1,6 @@
 <?php
 /**
- * contact-us-1 (input)
+ * contact-us-1 (label)
  * Used on: contact-us, migration, support
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="text" required placeholder="Jane">
+<label><span>First name</span><input type="text" required placeholder="Jane"></label>

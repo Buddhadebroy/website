@@ -1,6 +1,6 @@
 <?php
 /**
- * support-3 (textarea)
+ * support-3 (label)
  * Used on: support
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<textarea rows="5" placeholder="Tell us what's happening..."></textarea>
+<label><input type="checkbox"><span>Installation or activation</span></label>

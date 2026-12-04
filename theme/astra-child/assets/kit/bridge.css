@@ -90,6 +90,14 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
 .kit-page .entry-content > :where(*) { margin-block: 0; }
 .kit-page #primary article > .entry-header:not(.loop-entry *) { display: none; }
 
+/* Converted lists: the bullets a <ul>/<ol> has by default (Kadence's list has none); a site rule list-style:none wins. */
+@layer kit {
+  .wp-block-kadence-iconlist.kit-ul:not(.kit-ilist) { list-style: disc outside; }
+  .wp-block-kadence-iconlist.kit-ol:not(.kit-ilist) { list-style: decimal outside; }
+  .wp-block-kadence-iconlist.kit-list:not(.kit-ilist) > ul.kt-svg-icon-list,
+  .wp-block-kadence-iconlist.kit-list:not(.kit-ilist) .kt-svg-icon-list-item-wrap { list-style: inherit; }
+}
+
 /* Converted lists: the site CSS sets the space under a list, not Kadence (its default is 24px). */
 @layer kit { .wp-block-kadence-iconlist.kit-list { margin: 0; } }
 

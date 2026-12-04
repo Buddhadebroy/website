@@ -258,6 +258,10 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const pages: Record<string, unknown>[] = [];
   let header: HeaderParts = { menu: [], megas: {} };
   const codes = new Map<string, string>();
+  const postCodes = new Map<string, string>();
+  const posts: Record<string, unknown>[] = [];
+  const singleKey = config.theme.singlePost ? pageKey(config.theme.singlePost.page) : "";
+  let singleEnd = "";
   const cssSources = [...cssFiles].map(read);
   const blockStyles = new Set<string>();
   for (const file of files) {
@@ -286,8 +290,32 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const article = main?.children.find((e): e is Element => isElement(e) && e.name === "article");
     const entry = article?.children.find((e): e is Element => isElement(e) && (e.attribs.class ?? "").split(/\s+/).includes("entry-content"));
     const onlyArticle = !!article && main!.children.filter(isElement).length === 1;
-    const content = onlyArticle && entry ? entry : main;
-    const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, key), rw);
+    // The single blog post design: only its article is converted, as a post's body (no kitPage marker: a post).
+    const isPost = key === singleKey;
+    const postBody = isPost && main ? findOne((e) => matcher([config.theme.singlePost!.content])(e), main.children, true) : null;
+    const content = postBody ?? (onlyArticle && entry ? entry : main);
+    const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, isPost ? undefined : key), rw);
+    if (isPost) {
+      const text = (cls: string) => {
+        const el = main ? findOne((e) => (e.attribs.class ?? "").split(/\s+/).includes(cls), main.children, true) : null;
+        return el ? textContent(el).replace(/\s+/g, " ").trim() : "";
+      };
+      const h1 = main ? findOne((e) => e.name === "h1", main.children, true) : null;
+      postCodes.set(key, page.code);
+      // What follows the article and the related posts (a call-to-action band …): the same on every post, so one
+      // synced pattern the post template prints ("<Brand>: Blog post end").
+      const tops = main ? main.children.filter(isElement) : [];
+      const holder = postBody ? tops.find((t) => t === postBody || findOne((e) => e === postBody, t.children, true)) : undefined;
+      const rest = holder ? tops.slice(tops.indexOf(holder) + 1).filter((t) => !(t.attribs.class ?? "").split(/\s+/).includes("bp-related")) : [];
+      if (rest.length) {
+        const end = convertNodes(rest, context(`page:${key}-end`, s, computed), rw);
+        singleEnd = end.code;
+        count(end);
+      }
+      posts.push({ key, title: h1 ? textContent(h1).replace(/\s+/g, " ").trim() : title, file: `posts/${key}.html`, category: text("bp-cat"), excerpt: text("bp-dek") });
+      count(page);
+      continue;
+    }
     codes.set(key, page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
@@ -311,9 +339,16 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   await closeBrowser();
   // Sections that are the same on several pages: one synced pattern each (shared.ts).
   const { pages: finalCodes, shared } = shareSections(codes, prefix);
+  if (singleEnd) shared["single-post-end"] = { title: "Blog post end", pages: [singleKey], code: singleEnd };
   // Colours that are the site's main colours: Astra's global colours (palette.ts), like the demo pages.
   const palette = sitePalette(cssSources);
   for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), withPalette(code, palette));
+  rmSync(join(out, "posts"), { recursive: true, force: true });
+  if (postCodes.size) {
+    mkdirSync(join(out, "posts"), { recursive: true });
+    for (const [key, code] of postCodes) writeFileSync(join(out, "posts", `${key}.html`), withPalette(code, palette));
+    log.ok(`${postCodes.size} blog post body → theme/kadence-code/${site}/posts/ (the post layout is the theme's)`);
+  }
   for (const x of Object.values(shared)) x.code = withPalette(x.code, palette);
   for (const m of Object.values(header.megas)) m.code = withPalette(m.code, palette);
   log.ok(`global colours: ${palette.join(" ")}`);
@@ -331,7 +366,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   writeFileSync(
     join(buildDir(site), "manifest.json"),
-    JSON.stringify({ site: config.name, theme: THEME_SLUG, prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
+    JSON.stringify({ site: config.name, theme: THEME_SLUG, prefix, siteUrl: opts.siteUrl ?? "", pages, posts, menu: header.menu }, null, 2) + "\n",
   );
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);

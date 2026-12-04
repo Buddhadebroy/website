@@ -293,7 +293,8 @@ function rewriteSelector(
           if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
           const ownWrap = info[i + 1].classes.some((c) => c === "kt-inside-inner-col" || c === "kt-row-column-wrap");
-          const keepDirect = anyL || ownWrap || [...L].some((t) => !WRAPPED.has(t));
+          // <main>: also the plain form (main > section), for templates that print HTML, not blocks (templates/single-post.php).
+          const keepDirect = anyL || ownWrap || info[i].tag === "main" || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
           if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image, figure.wp-block-kadence-image) > `]))];

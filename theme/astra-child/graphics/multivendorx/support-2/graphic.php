@@ -1,6 +1,6 @@
 <?php
 /**
- * support-2 (input)
+ * support-2 (label)
  * Used on: support
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="text" required placeholder="e.g. 102345">
+<label><span>Order Number <em>*</em></span><input type="text" required placeholder="e.g. 102345"></label>

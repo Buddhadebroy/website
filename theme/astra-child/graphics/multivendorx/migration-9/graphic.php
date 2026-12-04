@@ -1,6 +1,6 @@
 <?php
 /**
- * migration-9 (input)
+ * migration-9 (label)
  * Used on: migration
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="url" placeholder="https://yourmarketplace.com">
+<label><span>Email</span><input type="email" required placeholder="you@example.com"></label>

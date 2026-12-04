@@ -1,6 +1,6 @@
 <?php
 /**
- * custom-development-6 (textarea)
+ * custom-development-6 (label)
  * Used on: custom-development
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<textarea rows="5" placeholder="Tell us about your project..."></textarea>
+<label><input type="radio" name="budget"><span>$5000+</span></label>

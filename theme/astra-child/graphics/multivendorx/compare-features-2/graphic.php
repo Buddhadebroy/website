@@ -1,6 +1,6 @@
 <?php
 /**
- * compare-features-2 (input)
+ * compare-features-2 (nc-tg)
  * Used on: compare-features
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="checkbox" data-nc-diff>
+<label class="nc-tg"><input type="checkbox" data-nc-diff><span></span>Differences only</label>

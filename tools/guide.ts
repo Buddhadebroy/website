@@ -29,7 +29,7 @@ export function writeGuide(site: string): string {
   const out = join(DIST, site);
   const manifestFile = join(buildDir(site), "manifest.json");
   if (!existsSync(manifestFile)) throw new Error(`No build for ${site}: ${relative(ROOT, manifestFile)} is missing.`);
-  const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[] };
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[]; posts?: { key: string; title: string; file: string; category: string }[] };
 
   // The brand's files in the theme.
   const zipName = `${THEME_SLUG}.zip`;
@@ -222,6 +222,18 @@ export function writeGuide(site: string): string {
     }
     lines.push("");
     if (megas.length) lines.push("On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.");
+    lines.push("");
+  }
+
+  if (manifest.posts?.length) {
+    h2("Blog posts");
+    lines.push("Blog posts are not pages: the theme gives every post the blog post design (hero with category, date, reading time and author; a table of contents made from the post's H2 headings; related posts; the **" + manifest.site + ": Blog post end** pattern). Its CSS is the brand's `css/single.css`, its JS `js/single.js`, loaded only on blog posts.");
+    lines.push("");
+    lines.push("For each row: Posts → Add New → **title** → ⋮ menu → **Code editor** → paste the file (the article only) → set the **category**, an **excerpt** (shown under the title) and a featured image (shown in related posts) → **Publish**.");
+    lines.push("");
+    lines.push("| Post | Category | Code |");
+    lines.push("|---|---|---|");
+    for (const p of manifest.posts) lines.push(`| ${p.title} | ${p.category} | \`${p.file}\` |`);
     lines.push("");
   }
 

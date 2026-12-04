@@ -314,6 +314,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
     normalizeAssets(site, stage, pages, shared);
+    singlePostAssets(site, stage, config.theme.singlePost ? pageKey(config.theme.singlePost.page) : "");
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
@@ -505,6 +506,38 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
   writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
   const n = (dir: string) => (existsSync(join(stage, "assets", dir)) ? walk(join(stage, "assets", dir)).filter((f) => !f.endsWith(".editor.css")).length : 0);
   log.ok(`assets: ${all.size} CSS/JS files → css/ (${n("css")}), js/ (${n("js")}): site, shared by some pages, one file per page that needs its own`);
+}
+
+/**
+ * The single blog post design (site.config.ts theme.singlePost): its own CSS and JS (css/pages/<key>.css …) become
+ * css/single.css and js/single.js, and its entry in data/pages.json becomes "_single", which the theme uses on
+ * every blog post (inc/class-brand.php, templates/single-post.php). It is not a page.
+ */
+function singlePostAssets(site: string, stage: string, key: string) {
+  const file = join(stage, "data", "pages.json");
+  if (!key || !existsSync(file)) return;
+  const pages = JSON.parse(readFileSync(file, "utf8")) as Record<string, PageAssets>;
+  const p = pages[key];
+  if (!p) return;
+  const own = sanitizeName(key);
+  const move = (list: string[], kind: "css" | "js") =>
+    list.map((f) => {
+      if (f !== `assets/${kind}/pages/${own}.${kind}`) return f;
+      for (const ext of kind === "css" ? [".css", ".editor.css"] : [".js"]) {
+        const from = join(stage, f.replace(/\.(css|js)$/, ext));
+        if (existsSync(from)) {
+          cpSync(from, join(stage, "assets", kind, `single${ext}`));
+          rmSync(from);
+        }
+      }
+      return `assets/${kind}/single.${kind}`;
+    });
+  p.css = move(p.css, "css");
+  p.js = move(p.js, "js");
+  delete pages[key];
+  pages._single = p;
+  writeFileSync(file, JSON.stringify(pages, null, 1) + "\n");
+  log.ok(`single blog post: ${key} → css/single.css, js/single.js (loaded on every blog post)`);
 }
 
 /** A page key as a file name. */

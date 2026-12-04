@@ -52,6 +52,18 @@ while IFS=$'\t' read -r slug title file front; do
   fi
   if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
 done
+# Blog posts in the site's single-post design (manifest "posts": the article body from theme/kadence-code/<site>/posts/).
+php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach(($m["posts"]??array()) as $p) echo $p["key"],"\t",$p["title"],"\t",$p["file"],"\t",($p["category"]?:"Uncategorized"),"\t",$p["excerpt"],"\n";' |
+while IFS=$'\t' read -r key title file cat excerpt; do
+  catid=$(wp term list category --name="$cat" --field=term_id | head -1)
+  [ -z "$catid" ] && catid=$(wp term create category "$cat" --porcelain)
+  id=$(wp post list --post_type=post --name="$key" --field=ID --post_status=any | head -1)
+  if [ -n "$id" ]; then
+    wp post update "$id" "$K/$file" --post_title="$title" --post_excerpt="$excerpt" --post_category="$catid" --post_status=publish --post_author=1 >/dev/null
+  else
+    wp post create "$K/$file" --post_type=post --post_status=publish --post_name="$key" --post_title="$title" --post_excerpt="$excerpt" --post_category="$catid" --post_author=1 >/dev/null
+  fi
+done
 # Header (Astra settings), menu, mega menus and footer: made fresh from the theme on every run (throwaway dev site).
 wp eval '
 $b = Astra_Child_Brand::all()["'"${SITE}"'"];

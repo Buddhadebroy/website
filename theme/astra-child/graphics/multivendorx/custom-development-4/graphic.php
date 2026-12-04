@@ -1,6 +1,6 @@
 <?php
 /**
- * custom-development-4 (input)
+ * custom-development-4 (label)
  * Used on: custom-development
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="radio" name="budget" required>
+<label><input type="radio" name="budget" required><span>$1000+</span></label>

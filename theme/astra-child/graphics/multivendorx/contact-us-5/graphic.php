@@ -1,11 +1,11 @@
 <?php
 /**
- * contact-us-5 (input)
- * Used on: contact-us, support
+ * contact-us-5 (label)
+ * Used on: contact-us
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<input type="checkbox">
+<label><input type="checkbox"><span>Sales question</span></label>
