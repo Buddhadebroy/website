@@ -12,7 +12,7 @@
  *   4. when the Customizer reloads: creates what is missing — Astra header settings, colours, fonts, buttons, logo,
  *      footer, shared sections, mega menus and the menu.
  *
- * Importing again updates the settings and pages; Customizer changes are kept unless "Reset" is ticked.
+ * Importing again updates the settings and pages; Customizer, menu and mega menu changes are kept unless "Reset" is ticked.
  * The file carries page code and scripts, so only users who may add any HTML (unfiltered_html) can import.
  *
  * @package AstraChild
@@ -41,7 +41,7 @@ function astra_child_imported_data( $slug ) {
  *
  * @param string $raw  File contents.
  * @param array  $args pages (bool, create/update pages), select (bool, select the website), reset (bool, write the
- *                     Astra header, colours, fonts and buttons again).
+ *                     Astra header, colours, fonts, buttons, the menu's sub items and the mega menus again).
  * @return array|WP_Error array( slug, label, pages => list of titles ).
  */
 function astra_child_import( $raw, $args = array() ) {
@@ -133,7 +133,7 @@ function astra_child_import( $raw, $args = array() ) {
 	}
 	// The rest needs the website's runtime with the new settings: on the next admin page (setup_pending()).
 	$pending          = (array) get_option( 'astra_child_setup_pending', array() );
-	$pending[ $slug ] = 1;
+	$pending[ $slug ] = $args['reset'] ? 2 : max( 1, (int) ( $pending[ $slug ] ?? 0 ) ); // 2: also reset the menu and mega menus.
 	update_option( 'astra_child_setup_pending', $pending, false );
 
 	return array(
@@ -154,7 +154,8 @@ function astra_child_setup_pending() {
 	if ( ! $active || empty( $pending[ $active->slug ] ) ) {
 		return;
 	}
-	$created = array_merge( $active->setup_header( true ), $active->setup_shared() );
+	$reset   = 2 === (int) $pending[ $active->slug ];
+	$created = array_merge( $active->setup_header( true, $reset ), $active->setup_shared( $reset ) );
 	update_option( $active->prefix . '_header_done', 1, false );
 	update_option( $active->prefix . '_shared_done', 1, false );
 	unset( $pending[ $active->slug ] );
@@ -251,7 +252,7 @@ add_action(
 				'imported' => $imported ? __( 'Imported: ', 'astra-child' ) . implode( ', ', $imported ) : __( 'No website imported yet.', 'astra-child' ),
 				'created'  => is_array( $created ) && $created ? __( 'Created: ', 'astra-child' ) . implode( ', ', $created ) : '',
 				'pages'    => __( 'Also create or update the pages (same slug = replaced)', 'astra-child' ),
-				'reset'    => __( 'Reset the Astra header, colours, fonts and buttons to the website\'s', 'astra-child' ),
+				'reset'    => __( 'Reset the Astra header, colours, fonts, buttons, menu and mega menus to the website\'s', 'astra-child' ),
 				'button'   => __( 'Import', 'astra-child' ),
 				'busy'     => __( 'Importing…', 'astra-child' ),
 			)

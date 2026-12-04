@@ -66,6 +66,30 @@ function astra_child_layer_of( $handle, $href = '' ) {
 	return 'wp';
 }
 
+/**
+ * The CSS of a stylesheet on this server (WordPress, a plugin or a theme), ready to print inline: relative url()s
+ * made absolute, @charset removed. Null when it is external, missing, uses @import, or is larger than 64 KB (a big
+ * file is better cached as its own request).
+ */
+function astra_child_local_css( $href ) {
+	$url  = strtok( (string) $href, '?' );
+	$home = set_url_scheme( site_url( '/' ) );
+	$url  = set_url_scheme( 0 === strpos( $url, '//' ) ? 'https:' . $url : $url );
+	if ( 0 !== strpos( $url, $home ) ) {
+		return null;
+	}
+	$path = wp_normalize_path( ABSPATH . substr( $url, strlen( $home ) ) );
+	if ( '.css' !== substr( $path, -4 ) || false !== strpos( $path, '..' ) || ! is_readable( $path ) || filesize( $path ) > 64 * 1024 ) {
+		return null;
+	}
+	$css = (string) file_get_contents( $path ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+	if ( false !== stripos( $css, '@import' ) ) {
+		return null;
+	}
+	$css = (string) preg_replace( '/@charset\s+["\'][^"\']*["\'];?/i', '', $css );
+	return function_exists( '_wp_normalize_relative_css_links' ) ? _wp_normalize_relative_css_links( $css, $url ) : $css;
+}
+
 /** Inline CSS of layered stylesheets (global styles, block library, Astra's dynamic CSS …): wrapped in their layer. */
 function astra_child_layer_inline() {
 	if ( is_admin() ) {

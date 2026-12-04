@@ -43,6 +43,7 @@ function astra_child_brand_file( $name ) {
 	return array(
 		'handle' => 'astra-child-brand-' . $brand['slug'],
 		'url'    => $brand['uri'] . '/' . $name,
+		'path'   => $path,
 		'ver'    => (string) filemtime( $path ),
 	);
 }
@@ -53,6 +54,8 @@ add_action(
 		$css = astra_child_brand_file( 'style.css' );
 		if ( $css ) {
 			wp_enqueue_style( $css['handle'], $css['url'], array(), $css['ver'] );
+			// A small file: WordPress prints it inline (no extra render-blocking request).
+			wp_style_add_data( $css['handle'], 'path', $css['path'] );
 		}
 		$js = astra_child_brand_file( 'script.js' );
 		if ( $js ) {

@@ -228,11 +228,16 @@ final class Astra_Child_Brand {
 	}
 
 	/** Create the missing synced patterns (patterns/<slug>/shared/<key>.html, never changed after that). */
-	public function setup_shared() {
+	public function setup_shared( $reset = false ) {
 		$created = array();
 		foreach ( $this->data( 'shared' ) as $key => $section ) {
 			$code = $this->pattern_file( 'shared/' . $key );
-			if ( '' === $code || $this->shared_post( $key ) ) {
+			$post = '' !== $code ? $this->shared_post( $key ) : null;
+			if ( $post && $this->refresh_post( $post, $code, $reset ) ) {
+				/* translators: %s: pattern name */
+				$created[] = sprintf( __( '%s updated', 'astra-child' ), $post->post_title );
+			}
+			if ( '' === $code || $post ) {
 				continue;
 			}
 			$title = $this->label . ': ' . $section['title'];
@@ -246,6 +251,7 @@ final class Astra_Child_Brand {
 			);
 			if ( $id && ! is_wp_error( $id ) ) {
 				update_post_meta( $id, '_' . $this->prefix . '_shared_key', $key );
+				$this->remember_code( $id );
 				$created[] = $title;
 			}
 		}
@@ -473,9 +479,9 @@ final class Astra_Child_Brand {
 		foreach ( (array) ( $page['js'] ?? array() ) as $i => $js ) {
 			$handle = 'astra-child-js-' . sanitize_title( basename( $js ) ) . '-' . $i;
 			if ( preg_match( '#^(https?:)?//#', $js ) ) {
-				wp_enqueue_script( $handle, $js, array( 'jquery' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
+				wp_enqueue_script( $handle, $js, array( 'jquery', 'astra-child-kit-compat' ), null, true ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
 			} else {
-				wp_enqueue_script( $handle, $this->uri . '/' . $js, array( 'jquery' ), $this->ver( $js ), true );
+				wp_enqueue_script( $handle, $this->uri . '/' . $js, array( 'jquery', 'astra-child-kit-compat' ), $this->ver( $js ), true );
 			}
 		}
 	}
@@ -491,12 +497,49 @@ final class Astra_Child_Brand {
 		add_action(
 			'wp_enqueue_scripts',
 			function () {
+				// compat.js first (in the footer, so it never blocks the first paint): the page scripts depend on it.
+				wp_register_script( 'astra-child-kit-compat', astra_child_kit_url( 'compat.js' ), array( 'jquery' ), astra_child_kit_ver( 'compat.js' ), true );
 				$this->enqueue( $this->page() );
 				// The site's scripts use jQuery as $ (WordPress loads jQuery in no-conflict mode).
 				wp_add_inline_script( 'jquery-core', 'window.$=window.$||window.jQuery;' );
-				wp_enqueue_script( 'astra-child-kit-compat', astra_child_kit_url( 'compat.js' ), array( 'jquery' ), astra_child_kit_ver( 'compat.js' ), false );
+				wp_enqueue_script( 'astra-child-kit-compat' );
 				wp_enqueue_style( 'astra-child-kit-inline', $this->uri . '/assets/kit/inline.css', array(), $this->ver( 'assets/kit/inline.css' ) );
 				wp_enqueue_style( 'astra-child-kit', astra_child_kit_url( 'bridge.css' ), array(), astra_child_kit_ver( 'bridge.css' ) );
+				// Small theme files: WordPress prints them inline in <head> (no extra render-blocking request).
+				wp_style_add_data( 'astra-child-kit', 'path', get_stylesheet_directory() . '/assets/kit/bridge.css' );
+			},
+			20
+		);
+
+		/*
+		 * Google Fonts stylesheets of the page: loaded without blocking the first paint (display=swap shows the text
+		 * at once in a fallback font). <noscript> keeps them for browsers without JavaScript.
+		 */
+		add_filter(
+			'style_loader_tag',
+			static function ( $tag, $handle, $href ) {
+				if ( is_admin() || 0 !== strpos( $handle, 'astra-child-css-' ) || false === strpos( (string) $href, 'fonts.googleapis.com' ) ) {
+					return $tag;
+				}
+				$async = str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
+				return $async === $tag ? $tag : $async . '<noscript>' . trim( $tag ) . '</noscript>' . "\n";
+			},
+			20,
+			3
+		);
+
+		/*
+		 * WooCommerce's stylesheets (Astra's shop grid and layout) only where there is shop content: not on converted
+		 * pages without WooCommerce blocks or shortcodes. Shop, product, cart, checkout and account pages keep them.
+		 */
+		add_filter(
+			'woocommerce_enqueue_styles',
+			function ( $styles ) {
+				if ( ! $this->is_kit_page() || ( function_exists( 'is_woocommerce' ) && ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) ) {
+					return $styles;
+				}
+				$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+				return preg_match( '/wp:woocommerce\/|\[(woocommerce_|product|add_to_cart)/', $content ) ? $styles : array();
 			},
 			20
 		);
@@ -513,7 +556,11 @@ final class Astra_Child_Brand {
 			1
 		);
 
-		/* Stylesheet links of WordPress, Astra and Kadence: imported into their layer. */
+		/*
+		 * Stylesheet links of WordPress, Astra and Kadence: into their layer. A small file on this server is printed
+		 * inline (@layer x{…}): an @import is discovered only after the HTML and blocks the first paint as an extra
+		 * request. Larger or external files keep the @import.
+		 */
 		add_filter(
 			'style_loader_tag',
 			static function ( $tag, $handle, $href ) {
@@ -523,6 +570,10 @@ final class Astra_Child_Brand {
 				$layer = astra_child_layer_of( $handle, $href );
 				if ( '' === $layer ) {
 					return $tag;
+				}
+				$css = astra_child_local_css( $href );
+				if ( null !== $css ) {
+					return '<style id="' . esc_attr( $handle ) . '-layer">@layer ' . $layer . '{' . $css . '}</style>' . "\n";
 				}
 				return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(' . $layer . ');</style>' . "\n";
 			},
@@ -803,6 +854,37 @@ final class Astra_Child_Brand {
 		return $args;
 	}
 
+	/** Saves the hash of a generated post's content, so a later import can tell whether anybody edited it. */
+	private function remember_code( $id ) {
+		update_post_meta( $id, '_' . $this->prefix . '_code_hash', md5( (string) get_post_field( 'post_content', $id, 'raw' ) ) );
+	}
+
+	/**
+	 * A post the theme generated (mega menu, shared section, footer) gets the website's current code when the import is
+	 * a "Reset", or when nobody edited it since it was made (its content still matches the saved hash). Edited ones stay.
+	 *
+	 * @return bool Updated.
+	 */
+	private function refresh_post( $post, $code, $reset ) {
+		$hash   = (string) get_post_meta( $post->ID, '_' . $this->prefix . '_code_hash', true );
+		$hash   = '' !== $hash ? $hash : (string) get_post_meta( $post->ID, '_' . $this->prefix . '_mega_hash', true ); // 3.0.24 name.
+		$intact = '' !== $hash && md5( $post->post_content ) === $hash;
+		if ( '' === $code || $code === $post->post_content || ! ( $reset || $intact ) ) {
+			return false;
+		}
+		$id = wp_update_post(
+			array(
+				'ID'           => $post->ID,
+				'post_content' => wp_slash( $code ),
+			)
+		);
+		if ( ! $id || is_wp_error( $id ) ) {
+			return false;
+		}
+		$this->remember_code( $post->ID );
+		return true;
+	}
+
 	/** The footer pattern, when it is not created yet: list of names. */
 	private function header_missing() {
 		$footer = (string) ( $this->data( 'theme' )['footerPattern'] ?? '' );
@@ -940,7 +1022,7 @@ final class Astra_Child_Brand {
 	 * Create what is missing: Astra's header settings and logo, the footer pattern, and (local dev site only,
 	 * $with_menu) the mega menus and the menu. Returns the names created.
 	 */
-	public function setup_header( $with_menu = false ) {
+	public function setup_header( $with_menu = false, $reset = false ) {
 		$data    = $this->data( 'header/menu' );
 		$created = array();
 
@@ -950,6 +1032,11 @@ final class Astra_Child_Brand {
 			$post = $this->mega_post( $key );
 			if ( $post ) {
 				$mega_ids[ $key ] = $post->ID;
+				update_post_meta( $post->ID, '_' . $this->prefix . '_mega_class', (string) ( $mega['className'] ?? 'mega' ) );
+				if ( $this->refresh_post( $post, $this->pattern_file( 'mega/' . $key ), $reset ) ) {
+					/* translators: %s: menu item title */
+					$created[] = sprintf( __( '%s mega menu updated', 'astra-child' ), $mega['title'] );
+				}
 				continue;
 			}
 			$id = wp_insert_post(
@@ -963,6 +1050,7 @@ final class Astra_Child_Brand {
 			if ( $id && ! is_wp_error( $id ) ) {
 				update_post_meta( $id, '_' . $this->prefix . '_mega_key', $key );
 				update_post_meta( $id, '_' . $this->prefix . '_mega_class', (string) ( $mega['className'] ?? 'mega' ) );
+				$this->remember_code( $id );
 				$mega_ids[ $key ] = $id;
 				/* translators: %s: menu item title */
 				$created[] = sprintf( __( '%s mega menu', 'astra-child' ), $mega['title'] );
@@ -1006,27 +1094,56 @@ final class Astra_Child_Brand {
 			}
 		}
 
-		// 2b. The menu was already there (made by an earlier version, or by hand): its top-level items that should open a
-		// mega menu but have none get theirs, matched by title. Items that already have one are left alone.
-		$menu = $with_menu ? wp_get_nav_menu_object( $menu_name ) : false;
-		if ( $menu && $mega_ids ) {
+		// 2b. The menu was already there (made by an earlier version, or by hand). Its top-level items, matched by title:
+		//     - an item that should open a mega menu but has none gets its own;
+		//     - import with "Reset": every matched item gets the website's mega menu and sub items (the phone menu's
+		//       links) again. Items that are not in the website's menu are left alone.
+		$menu = $with_menu && ! empty( $data['menu'] ) ? wp_get_nav_menu_object( $menu_name ) : false;
+		if ( $menu ) {
 			$by_title = array();
 			foreach ( (array) $data['menu'] as $item ) {
-				if ( ! empty( $item['mega'] ) && ! empty( $mega_ids[ $item['mega'] ] ) ) {
-					$by_title[ strtolower( trim( (string) $item['title'] ) ) ] = (int) $mega_ids[ $item['mega'] ];
-				}
+				$by_title[ strtolower( trim( (string) $item['title'] ) ) ] = $item;
 			}
-			$linked = 0;
-			foreach ( (array) wp_get_nav_menu_items( $menu->term_id ) as $menu_item ) {
+			$items    = (array) wp_get_nav_menu_items( $menu->term_id );
+			$linked   = 0;
+			$replaced = 0;
+			foreach ( $items as $menu_item ) {
 				$key = strtolower( trim( wp_strip_all_tags( (string) $menu_item->title ) ) );
-				if ( ! $menu_item->menu_item_parent && isset( $by_title[ $key ] ) && ! get_post_meta( $menu_item->ID, '_' . $this->prefix . '_mega', true ) ) {
-					update_post_meta( $menu_item->ID, '_' . $this->prefix . '_mega', $by_title[ $key ] );
+				if ( $menu_item->menu_item_parent || ! isset( $by_title[ $key ] ) ) {
+					continue;
+				}
+				$item = $by_title[ $key ];
+				$mega = ! empty( $item['mega'] ) && ! empty( $mega_ids[ $item['mega'] ] ) ? (int) $mega_ids[ $item['mega'] ] : 0;
+				$meta = '_' . $this->prefix . '_mega';
+				if ( $mega && ( $reset || ! get_post_meta( $menu_item->ID, $meta, true ) ) && (int) get_post_meta( $menu_item->ID, $meta, true ) !== $mega ) {
+					update_post_meta( $menu_item->ID, $meta, $mega );
 					++$linked;
 				}
+				if ( ! $reset ) {
+					continue;
+				}
+				foreach ( $items as $child ) {
+					if ( (int) $child->menu_item_parent === (int) $menu_item->ID ) {
+						wp_delete_post( $child->ID, true );
+					}
+				}
+				foreach ( (array) ( $item['children'] ?? array() ) as $child ) {
+					$child_args                        = $this->menu_item_args( (string) $child['title'], (string) $child['url'] );
+					$child_args['menu-item-parent-id'] = $menu_item->ID;
+					if ( '_blank' === ( $child['target'] ?? '' ) ) {
+						$child_args['menu-item-target'] = '_blank';
+					}
+					wp_update_nav_menu_item( $menu->term_id, 0, $child_args );
+				}
+				++$replaced;
 			}
 			if ( $linked ) {
 				/* translators: %d: number of menu items */
 				$created[] = sprintf( _n( '%d mega menu linked to the menu', '%d mega menus linked to the menu', $linked, 'astra-child' ), $linked );
+			}
+			if ( $replaced ) {
+				/* translators: %d: number of menu items */
+				$created[] = sprintf( _n( 'sub items of %d menu item updated', 'sub items of %d menu items updated', $replaced, 'astra-child' ), $replaced );
 			}
 		}
 
@@ -1057,7 +1174,21 @@ final class Astra_Child_Brand {
 				)
 			);
 			if ( $id && ! is_wp_error( $id ) ) {
+				$this->remember_code( $id );
 				$created[] = $footer;
+			}
+		} elseif ( $with_menu && '' !== $footer && '' !== $code ) {
+			$found = get_posts(
+				array(
+					'post_type'      => 'wp_block',
+					'title'          => $footer,
+					'post_status'    => array( 'publish', 'draft', 'private' ),
+					'posts_per_page' => 1,
+				)
+			);
+			if ( $found && $this->refresh_post( $found[0], $code, $reset ) ) {
+				/* translators: %s: pattern name */
+				$created[] = sprintf( __( '%s updated', 'astra-child' ), $footer );
 			}
 		}
 		return $created;
@@ -1237,9 +1368,11 @@ final class Astra_Child_Brand {
 				$deps = array( 'astra-child-kit-astra-header' );
 				if ( file_exists( $this->dir . '/assets/kit/header-site.css' ) ) {
 					wp_enqueue_style( 'astra-child-kit-header-site', $this->uri . '/assets/kit/header-site.css', $deps, $this->ver( 'assets/kit/header-site.css' ) );
+					wp_style_add_data( 'astra-child-kit-header-site', 'path', $this->dir . '/assets/kit/header-site.css' );
 					$deps = array( 'astra-child-kit-header-site' );
 				}
 				wp_enqueue_style( 'astra-child-kit-header', astra_child_kit_url( 'header.css' ), $deps, astra_child_kit_ver( 'header.css' ) );
+				wp_style_add_data( 'astra-child-kit-header', 'path', get_stylesheet_directory() . '/assets/kit/header.css' );
 				wp_enqueue_script( 'astra-child-kit-header', astra_child_kit_url( 'header.js' ), array(), astra_child_kit_ver( 'header.js' ), true );
 			},
 			21

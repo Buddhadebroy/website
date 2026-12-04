@@ -84,6 +84,8 @@ add_action(
 		$ver = astra_child_version();
 		wp_register_script( 'astra-child-icon-block', $dir . '/icon/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element' ), $ver, true );
 		wp_register_style( 'astra-child-icon-block', $dir . '/icon/style.css', array(), $ver );
+		// Tiny: printed inline by WordPress instead of a render-blocking request.
+		wp_style_add_data( 'astra-child-icon-block', 'path', get_stylesheet_directory() . '/blocks/icon/style.css' );
 		wp_register_script( 'astra-child-graphic-block', $dir . '/graphic/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render' ), $ver, true );
 
 		wp_register_script( 'astra-child-release-notes-block', $dir . '/release-notes/index.js', array( 'wp-blocks', 'wp-block-editor', 'wp-components', 'wp-element', 'wp-server-side-render', 'wp-api-fetch' ), $ver, true );
