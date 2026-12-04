@@ -26,7 +26,13 @@ function iconTextBlock(el: Element, ctx: ConvertContext): string | null {
   const tag = SECTION_TAGS.has(el.name) ? el.name : "div";
   const info = blockInfo(el, ctx, "column", tag);
   const uid = ctx.nextId();
-  const attrs = { ...columnAttrs(info.computed, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) };
+  const attrs: Record<string, unknown> = { ...columnAttrs(info.computed, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) };
+  // The gap between icon and text is always a setting: without one Kadence puts its default 16px gap there, which
+  // beats the site CSS (a 6px gap) and can push the text onto a second line.
+  const gap = (v?: string) => (v && /^[\d.]+px$/.test(v) ? Math.round(parseFloat(v) * 100) / 100 : 0);
+  const d = info.computed?.desktop;
+  if (attrs.gutter === undefined) Object.assign(attrs, { gutter: [gap(d?.columnGap), "", ""], gutterVariable: ["custom", "", ""] });
+  if (attrs.rowGap === undefined) Object.assign(attrs, { rowGap: [gap(d?.rowGap), "", ""], rowGapVariable: ["custom", "", ""] });
   const inner: string[] = [];
   let run: ChildNode[] = [];
   const flush = () => {

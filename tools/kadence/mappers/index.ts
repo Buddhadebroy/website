@@ -17,6 +17,7 @@
  *   7. anything else                                    → Column; loose text inside it becomes text-only headings
  */
 import type { ChildNode, Element } from "domhandler";
+import { findOne } from "domutils";
 import { hasText, holdsLinks, inlineOnly, INLINE_TAGS, isElement, isEmpty, isGraphicTag, outerHTML, VOID_TAGS } from "./classify.ts";
 import type { ConvertContext } from "./context.ts";
 import { buttonGroup } from "./button.ts";
@@ -46,6 +47,9 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
     return "";
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
+  // A <label> around a form control (a toggle: <input> + the switch <span> + text) works only as one piece: the site
+  // CSS styles its parts by their order (input:checked + span), so it stays one Graphic, never split into blocks.
+  if (el.name === "label" && findOne((e) => ["input", "select", "textarea"].includes(e.name), el.children, true)) return graphicBlock(el, ctx);
   if (isKadenceRow(el) && !ctx.inRow) return kadenceRowBlock(el, ctx);
   if (isKadenceColumn(el)) return kadenceColumnBlock(el, ctx);
   if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
