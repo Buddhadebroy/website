@@ -296,7 +296,7 @@ function rewriteSelector(
           const keepDirect = anyL || ownWrap || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
-          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image) > `]))];
+          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image, figure.wp-block-kadence-image) > `]))];
           if (steps.length > 1 || steps[0] !== "") changed = true;
         }
         const glue = comb === " " ? " " : ` ${comb} `;

@@ -27,6 +27,7 @@ import { imageBlock } from "./image.ts";
 import { ROW_TAG, rowBlock } from "./row.ts";
 import { isSimpleList, listBlock } from "./list.ts";
 import { faqBlock, isFaq } from "./faq.ts";
+import { isSocialRow, socialBlock } from "./social.ts";
 import { isKadenceColumn, isKadenceRow, kadenceColumnBlock, kadenceRowBlock } from "./kadence-src.ts";
 import { isTable, tableBlock } from "./table.ts";
 import { postsBlock } from "./posts.ts";
@@ -63,6 +64,7 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (VOID_TAGS.has(el.name) || isEmpty(el)) return columnBlock(el, ctx);
   // A Kadence Advanced Heading of a copied Kadence site stays one, links in its text (not buttons).
   if (inlineOnly(el) && (el.attribs.class ?? "").split(/\s+/).includes("wp-block-kadence-advancedheading")) return headingBlock(el, ctx);
+  if (isSocialRow(el)) return socialBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
   // A box that holds only an icon (<span class="ico"><svg class="i">): ONE Icon block with its background settings.
   if (holdsOnlyIcon(el)) return boxedIconBlock(el, ctx);

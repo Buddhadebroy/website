@@ -94,6 +94,30 @@ export function button(uid: string, attrs: Attrs) {
   return `<!-- wp:kadence/singlebtn${commentAttrs({ uniqueID: uid, ...attrs })} /-->`;
 }
 
+/**
+ * Kadence Image block, as the Kadence editor saves it (url and alt live in the HTML). Its classes are on the
+ * <figure> (display: contents, bridge.css); the site CSS goes to the <img>.
+ */
+export function kadenceImage(uid: string, o: { url: string; alt: string; width?: number; height?: number; className?: string; anchor?: string; attrs?: Attrs }) {
+  const c = cls("kit-img", o.className);
+  const sized = o.width !== undefined || o.height !== undefined;
+  const attrs: Attrs = { width: o.width, height: o.height, uniqueID: uid, anchor: o.anchor, ...o.attrs, className: c };
+  const wh = `${o.width !== undefined ? ` width="${o.width}"` : ""}${o.height !== undefined ? ` height="${o.height}"` : ""}`;
+  return (
+    `<!-- wp:kadence/image${commentAttrs(attrs)} -->\n` +
+    `<figure class="${cls("wp-block-kadence-image", `kb-image${uid}`, sized && "is-resized", c)}"${idAttr(o.anchor)}><img src="${escAttr(o.url)}" alt="${escAttr(o.alt)}" class="kb-img"${wh}/></figure>\n` +
+    `<!-- /wp:kadence/image -->`
+  );
+}
+
+/** WordPress Social Icons: one social link per network (core/social-link prints the network's icon). */
+export function socialLinks(o: { className?: string; color?: string; background?: string; links: { url: string; service: string; label?: string }[] }) {
+  const attrs: Attrs = { iconColor: o.color ? "" : undefined, iconColorValue: o.color, iconBackgroundColorValue: o.background, size: "has-normal-icon-size", className: o.className };
+  const classes = cls("wp-block-social-links", "has-normal-icon-size", o.color && "has-icon-color", o.background && "has-icon-background-color", o.className);
+  const inner = o.links.map((l) => `<!-- wp:social-link${commentAttrs({ url: l.url, service: l.service, label: l.label })} /-->`);
+  return `<!-- wp:social-links${commentAttrs(attrs, o.color ? ["iconColor"] : [])} -->\n<ul class="${classes}">${inner.join("\n\n")}</ul>\n<!-- /wp:social-links -->`;
+}
+
 /** Core Image block. Its classes are on the <figure> (display: contents), the site CSS goes to the <img>. */
 export function image(attrs: Attrs & { url: string; alt: string; className?: string; anchor?: string }) {
   const { url, alt, className, anchor, ...rest } = attrs;

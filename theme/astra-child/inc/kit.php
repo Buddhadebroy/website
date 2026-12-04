@@ -337,7 +337,7 @@ add_filter(
 	'register_block_type_args',
 	static function ( $args, $name ) {
 		$extra = array();
-		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'rank-math/faq-block' ), true ) ) {
+		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'rank-math/faq-block', 'core/social-links' ), true ) ) {
 			$extra = array(
 				'kitAttrs' => array( 'type' => 'object' ),
 				'kitPage'  => array( 'type' => 'string' ),
