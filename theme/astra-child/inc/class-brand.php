@@ -464,6 +464,76 @@ final class Astra_Child_Brand {
 		$this->register_editor();
 		$this->register_layout();
 		$this->register_header();
+		$this->register_insert_patterns();
+		$this->register_page_hero();
+	}
+
+	/**
+	 * Block patterns made by hand for this website: patterns/<slug>/insert/<name>.html, in the inserter under
+	 * Patterns → <Label>. Not synced: every page gets its own copy to edit. The file starts with a comment holding
+	 * "Title:", and optionally "Description:" and "Keywords:" lines. The build keeps this folder.
+	 */
+	private function register_insert_patterns() {
+		add_action(
+			'init',
+			function () {
+				$files = glob( $this->patterns_dir . '/insert/*.html' ) ?: array();
+				if ( ! $files || ! function_exists( 'register_block_pattern' ) ) {
+					return;
+				}
+				register_block_pattern_category( $this->slug, array( 'label' => $this->label ) );
+				foreach ( $files as $file ) {
+					$code = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+					$head = preg_match( '/^\s*<!--(.*?)-->/s', $code, $m ) ? $m[1] : '';
+					$code = trim( (string) preg_replace( '/^\s*<!--.*?-->/s', '', $code ) );
+					$meta = array();
+					foreach ( array( 'Title', 'Description', 'Keywords' ) as $key ) {
+						$meta[ $key ] = preg_match( '/^\s*' . $key . ':\s*(.+)$/mi', $head, $v ) ? trim( $v[1] ) : '';
+					}
+					$name = basename( $file, '.html' );
+					register_block_pattern(
+						$this->slug . '/' . $name,
+						array(
+							'title'       => $this->label . ': ' . ( '' !== $meta['Title'] ? $meta['Title'] : $name ),
+							'description' => $meta['Description'],
+							'keywords'    => array_filter( array_map( 'trim', explode( ',', $meta['Keywords'] ) ) ),
+							'categories'  => array( $this->slug ),
+							'content'     => $code,
+						)
+					);
+				}
+			}
+		);
+	}
+
+	/** Pages with their own hero: body class kit-has-hero, which drops Astra's space above the content. */
+	private function register_page_hero() {
+		add_filter(
+			'body_class',
+			function ( $classes ) {
+				if ( ! $this->is_kit_page() && $this->has_page_hero() ) {
+					$classes[] = 'kit-has-hero';
+				}
+				return $classes;
+			}
+		);
+		add_action(
+			'wp_head',
+			function () {
+				if ( ! $this->is_kit_page() && $this->has_page_hero() ) {
+					echo '<style id="astra-child-page-hero">@layer kit{.kit-has-hero #primary{margin-top:0;padding-top:0}}</style>' . "\n";
+				}
+			},
+			20
+		);
+	}
+
+	/** Does the current page start with its own hero (the "Page hero" pattern, class kit-page-hero)? */
+	private function has_page_hero() {
+		if ( ! is_singular() ) {
+			return false;
+		}
+		return false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'kit-page-hero' );
 	}
 
 	/** Enqueue CSS and JS entries from data/pages.json. */
@@ -548,7 +618,11 @@ final class Astra_Child_Brand {
 		add_action(
 			'wp_head',
 			function () {
-				echo '<style id="astra-child-layers">@layer wp,astra,kadence,kit,site;</style>' . "\n";
+				// "reset" holds the site's universal reset (* { margin:0; padding:0 }, tools/kadence/css.ts). Converted pages:
+				// just under the site's CSS, as on the website. Other pages (written in WordPress): under everything, so
+				// Astra's container, paragraph and list spacing stay.
+				$order = $this->is_kit_page() ? 'wp,astra,kadence,kit,reset,site' : 'reset,wp,astra,kadence,kit,site';
+				echo '<style id="astra-child-layers">@layer ' . $order . ';</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed names.
 				foreach ( (array) ( $this->page()['head'] ?? array() ) as $tag ) {
 					echo str_replace( '{theme}', esc_url( $this->uri ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.
 				}
@@ -760,7 +834,8 @@ final class Astra_Child_Brand {
 			add_filter(
 				$hook,
 				function ( $on ) {
-					return $this->is_kit_page() ? false : $on;
+					// A page with its own hero (Page hero pattern) does not need Astra's title above it either.
+					return $this->is_kit_page() || ( 'astra_the_title_enabled' === current_filter() && $this->has_page_hero() ) ? false : $on;
 				}
 			);
 		}

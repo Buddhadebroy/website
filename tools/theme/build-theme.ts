@@ -288,7 +288,9 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const hdir = join(stage, "data", "header");
     // Block code (footer, mega menus, shared sections): theme/astra-child/patterns/<site>/, no .html in brands/.
     const pdir = join(THEME, "patterns", site);
-    rmSync(pdir, { recursive: true, force: true });
+    // Everything here is generated, except insert/: block patterns made by hand (inc/class-brand.php
+    // register_insert_patterns()), kept.
+    if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (f !== "insert") rmSync(join(pdir, f), { recursive: true, force: true });
     mkdirSync(pdir, { recursive: true });
     mkdirSync(hdir, { recursive: true });
     const h = kadence.header;

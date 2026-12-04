@@ -227,12 +227,28 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     if (!rule.nodes.length) rule.remove();
   });
 
+  // The site's universal reset (* { margin:0; padding:0 } …): layer "reset". The theme puts that layer just under
+  // "site" on converted pages (same result as before) and under everything on other pages, so WordPress/Astra content
+  // there (a plain Refund Policy page …) keeps Astra's container and spacing (inc/class-brand.php, wp_head).
+  let reset = "";
+  if (opts.layer) {
+    const universal = /^\*?(::?(before|after|backdrop|marker))?$/;
+    root.each((node) => {
+      if (node.type !== "rule") return;
+      const sels = (node as Rule).selectors.map((x) => x.trim().replace(/\s+/g, ""));
+      if (sels.length && sels.every((x) => x !== "" && universal.test(x))) {
+        reset += node.toString() + "\n";
+        node.remove();
+      }
+    });
+  }
+
   let out = root.toString();
   if (opts.layer) {
     // @charset / @import must stay first, outside the layer.
     const head: string[] = [];
     out = out.replace(/@(charset|import)\s[^;]+;\s*/g, (m) => (head.push(m.trim()), ""));
-    out = `${head.join("\n")}${head.length ? "\n" : ""}@layer ${opts.layer} {\n${out}\n}\n`;
+    out = `${head.join("\n")}${head.length ? "\n" : ""}${reset ? `@layer reset {\n${reset}}\n` : ""}@layer ${opts.layer} {\n${out}\n}\n`;
   }
   return out;
 }
