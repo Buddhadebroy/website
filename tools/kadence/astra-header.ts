@@ -188,7 +188,7 @@ export function astraHeader(
   // Not shown on the site: hidden (a phone menu the JS opens), aria-hidden, toggles.
   const hidden = (e: Element) => e.attribs.hidden != null || e.attribs["aria-hidden"] === "true" || e.name === "button" || classList(e).some((x) => /drawer|burger|toggle/.test(x));
 
-  const bar = (nav.parent as Element) ?? hdr;
+  let bar = (nav.parent as Element) ?? hdr;
   const topbar = before.find((e) => e !== hdr && !hidden(e) && !isInside(hdr, e));
   const logoLink = findOne((e) => e.name === "a" && !!findOne((i) => i.name === "img", e.children, true) && !isInside(e, nav), hdr.children, true);
   const logoImg = logoLink ? findOne((e) => e.name === "img", logoLink.children, true) : null;
@@ -206,6 +206,13 @@ export function astraHeader(
   // A row that spreads logo, menu and buttons apart (justify-content: space-between) has the menu in the middle:
   // Astra's centre section. Otherwise the menu follows the logo.
   const menuCentered = !!after.length && c(menuBox.parent as Element)?.desktop.justifyContent === "space-between";
+  // The bar is the row that holds the menu and the actions (for a nav in a wrapper of its own, that wrapper's row;
+  // a Kadence Section's inner box stands for the Section), so its rules (height, background, pointer-events …) go
+  // to Astra's header row.
+  if (menuBox !== nav && menuBox.parent && menuBox.parent !== hdr) {
+    const row = menuBox.parent as Element;
+    bar = classList(row).includes("kt-inside-inner-col") && row.parent && row.parent !== hdr ? (row.parent as Element) : row;
+  }
   const actionBox = after.length === 1 && !["a", "button"].includes(after[0].name) ? after[0] : null;
   const actions = (actionBox ? actionBox.children.filter(isElement) : after).filter((e) => !hidden(e));
   const buttons = actions.filter((e) => e.name === "a" && classList(e).some((x) => /^btn\b|^button\b/.test(x)));

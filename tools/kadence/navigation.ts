@@ -15,6 +15,8 @@ import type { Rewriter } from "./rewrite.ts";
 export interface MenuLink {
   title: string;
   url: string;
+  /** "_blank": opens in a new tab, like the site's link. */
+  target?: string;
 }
 
 export interface MenuItem extends MenuLink {
@@ -58,19 +60,23 @@ function href(el: Element, rw: Rewriter) {
   return h && h !== "#" ? rw.url(decodeHTML(h)) : "#";
 }
 
-/** The panel's links that have a bold title: the item's sub items (one per URL). */
+/**
+ * The panel's links: the item's sub items (one per URL), for phones. A link with a bold title gives that title; a
+ * short text-only link (an icon + "Documentation") gives its text.
+ */
 function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
   const out: MenuLink[] = [];
   const seen = new Set<string>();
   for (const a of findAll((e) => e.name === "a", panel.children)) {
     const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true);
-    if (!b) continue;
-    const title = label(b);
+    const text = label(a);
+    if (!b && (!text || text.length > 40 || findOne((e) => ["div", "p", "img"].includes(e.name), a.children, true))) continue;
+    const title = b ? label(b) : text;
     const url = href(a, rw);
     const key = url === "#" ? `#${title}` : url;
     if (!title || seen.has(key)) continue;
     seen.add(key);
-    out.push({ title, url });
+    out.push({ title, url, ...(a.attribs.target === "_blank" ? { target: "_blank" } : {}) });
   }
   return out;
 }

@@ -671,7 +671,20 @@ final class Astra_Child_Brand {
 				if ( '' === $this->pattern_by_title( (string) ( $this->data( 'theme' )['footerPattern'] ?? '' ) ) ) {
 					return;
 				}
-				remove_all_actions( 'astra_footer' );
+				// Astra's footer goes, but not its phone menu: Astra prints the off-canvas menu from the same hook
+				// (Astra_Builder_Header::mobile_popup), and without it the menu button opens nothing.
+				global $wp_filter;
+				if ( isset( $wp_filter['astra_footer'] ) ) {
+					foreach ( $wp_filter['astra_footer']->callbacks as $priority => $callbacks ) {
+						foreach ( $callbacks as $callback ) {
+							$fn = $callback['function'];
+							if ( is_array( $fn ) && 'mobile_popup' === $fn[1] ) {
+								continue;
+							}
+							remove_action( 'astra_footer', $fn, $priority );
+						}
+					}
+				}
 				add_action(
 					'astra_footer',
 					function () {
@@ -976,6 +989,9 @@ final class Astra_Child_Brand {
 					foreach ( (array) ( $item['children'] ?? array() ) as $child ) {
 						$child_args                        = $this->menu_item_args( (string) $child['title'], (string) $child['url'] );
 						$child_args['menu-item-parent-id'] = $item_id;
+						if ( '_blank' === ( $child['target'] ?? '' ) ) {
+							$child_args['menu-item-target'] = '_blank';
+						}
 						wp_update_nav_menu_item( $menu_id, 0, $child_args );
 					}
 				}
@@ -987,6 +1003,30 @@ final class Astra_Child_Brand {
 				}
 				set_theme_mod( 'nav_menu_locations', $locations );
 				$created[] = $menu_name;
+			}
+		}
+
+		// 2b. The menu was already there (made by an earlier version, or by hand): its top-level items that should open a
+		// mega menu but have none get theirs, matched by title. Items that already have one are left alone.
+		$menu = $with_menu ? wp_get_nav_menu_object( $menu_name ) : false;
+		if ( $menu && $mega_ids ) {
+			$by_title = array();
+			foreach ( (array) $data['menu'] as $item ) {
+				if ( ! empty( $item['mega'] ) && ! empty( $mega_ids[ $item['mega'] ] ) ) {
+					$by_title[ strtolower( trim( (string) $item['title'] ) ) ] = (int) $mega_ids[ $item['mega'] ];
+				}
+			}
+			$linked = 0;
+			foreach ( (array) wp_get_nav_menu_items( $menu->term_id ) as $menu_item ) {
+				$key = strtolower( trim( wp_strip_all_tags( (string) $menu_item->title ) ) );
+				if ( ! $menu_item->menu_item_parent && isset( $by_title[ $key ] ) && ! get_post_meta( $menu_item->ID, '_' . $this->prefix . '_mega', true ) ) {
+					update_post_meta( $menu_item->ID, '_' . $this->prefix . '_mega', $by_title[ $key ] );
+					++$linked;
+				}
+			}
+			if ( $linked ) {
+				/* translators: %d: number of menu items */
+				$created[] = sprintf( _n( '%d mega menu linked to the menu', '%d mega menus linked to the menu', $linked, 'astra-child' ), $linked );
 			}
 		}
 
