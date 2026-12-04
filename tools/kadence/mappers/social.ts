@@ -13,14 +13,15 @@ import { takePage, type ConvertContext } from "./context.ts";
 /** Network of a link, from its address or its label (WordPress's social-link "service" names). */
 const SERVICES: [RegExp, string][] = [
   [/facebook|fb\.com/i, "facebook"], [/instagram/i, "instagram"], [/twitter|(^|\W)x\.com|^x$/i, "x"], [/linkedin/i, "linkedin"],
-  [/github/i, "github"], [/wordpress/i, "wordpress"], [/youtube|youtu\.be/i, "youtube"], [/dev\.to/i, "dev"],
+  [/github/i, "github"], [/wordpress/i, "wordpress"], [/youtube|youtu\.be/i, "youtube"],
   [/tiktok/i, "tiktok"], [/pinterest/i, "pinterest"], [/discord/i, "discord"], [/reddit/i, "reddit"], [/whatsapp/i, "whatsapp"],
   [/telegram|t\.me/i, "telegram"], [/mailto:|e-?mail/i, "mail"], [/medium\.com/i, "medium"], [/dribbble/i, "dribbble"], [/behance/i, "behance"],
 ];
 const service = (a: Element) => {
   const href = decodeHTML(a.attribs.href ?? "");
   const label = a.attribs["aria-label"] ?? "";
-  return SERVICES.find(([re]) => re.test(href) || re.test(label))?.[1];
+  // Any other page (a website, dev.to …): WordPress's link icon.
+  return SERVICES.find(([re]) => re.test(href) || re.test(label))?.[1] ?? (/^(https?:|\/|#)/.test(href) ? "chain" : undefined);
 };
 const kids = (el: Element) => el.children.filter(isElement);
 /** A link that shows only an icon: no text, one <svg>. */
@@ -29,7 +30,8 @@ const iconLink = (a: Element) =>
 
 export function isSocialRow(el: Element) {
   const links = kids(el);
-  return links.length >= 1 && links.every((a) => iconLink(a) && !!service(a)) && el.name !== "a";
+  // At least one link to a known network, so a row of other icon links (arrows, carousel dots) stays as it is.
+  return links.length >= 1 && links.every((a) => iconLink(a) && !!service(a)) && links.some((a) => service(a) !== "chain") && el.name !== "a";
 }
 
 export function socialBlock(el: Element, ctx: ConvertContext): string {

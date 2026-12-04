@@ -114,7 +114,12 @@ final class Astra_Child_Brand {
 			$id      = get_queried_object_id();
 			$content = (string) get_post_field( 'post_content', $id );
 			$slug    = (string) get_post_field( 'post_name', $id );
-			if ( preg_match( '/"kitPage":"([a-z0-9_-]+)"/', $content, $m ) && isset( $pages[ $m[1] ] ) ) {
+			// The marker of a converted page's first section. A section copied into a page written in WordPress (its
+			// own paragraphs, headings, lists, which converted pages never have) brings the marker along: that page
+			// stays a normal Astra page, with its container and spacing.
+			$copied = preg_match( '/"kitPage":"([a-z0-9_-]+)"/', $content, $m ) && $m[1] !== $slug
+				&& preg_match( '/<!-- wp:(paragraph|heading|list|table|quote)[\s{>]/', $content );
+			if ( $m && ! $copied && isset( $pages[ $m[1] ] ) ) {
 				$this->page_key = $m[1];
 			} elseif ( isset( $pages[ $slug ] ) && false !== strpos( $content, 'wp:kadence/' ) ) {
 				$this->page_key = $slug;
@@ -528,12 +533,15 @@ final class Astra_Child_Brand {
 		);
 	}
 
-	/** Does the current page start with its own hero (the "Page hero" pattern, class kit-page-hero)? */
+	/** Does the current page start with its own hero (the "Page hero" pattern, or a full-width Kadence section)? */
 	private function has_page_hero() {
 		if ( ! is_singular() ) {
 			return false;
 		}
-		return false !== strpos( (string) get_post_field( 'post_content', get_queried_object_id() ), 'kit-page-hero' );
+		$content = ltrim( (string) get_post_field( 'post_content', get_queried_object_id() ) );
+		// The Page hero pattern, or a full-width Kadence section first (a hero copied from a converted page).
+		return false !== strpos( $content, 'kit-page-hero' )
+			|| (bool) preg_match( '/^<!-- wp:kadence\/rowlayout \{[^\n]*"align":"full"/', $content );
 	}
 
 	/** Enqueue CSS and JS entries from data/pages.json. */
