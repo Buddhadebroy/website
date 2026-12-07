@@ -1,4 +1,8 @@
-/** Editor side of the Release Notes block (astra-child/release-notes). The preview is the real PHP output. */
+/**
+ * Editor side of the Release Notes block (astra-child/release-notes). The preview is the real PHP output.
+ * Source: a Git / wordpress.org link, or release notes written in the block (Pro versions, whose changelog is not
+ * public). The "Pro Release Notes" block in the inserter is this block with the second source.
+ */
 ( function ( wp ) {
 	var el = wp.element.createElement;
 	var be = wp.blockEditor;
@@ -31,6 +35,7 @@
 				live = false;
 			};
 		}, [ a.url ] );
+		var written = a.source === 'text';
 		var known = plugins[ 0 ].indexOf( a.plugin ) < 0 && a.plugin ? plugins[ 0 ].concat( a.plugin ) : plugins[ 0 ];
 		var set = function ( key ) {
 			return function ( v ) {
@@ -63,7 +68,26 @@
 				el(
 					c.PanelBody,
 					{ title: 'Release source' },
-					el( c.TextControl, {
+					el( c.SelectControl, {
+						label: 'Source',
+						value: written ? 'text' : 'link',
+						options: [
+							{ value: 'link', label: 'Git or wordpress.org link (free version)' },
+							{ value: 'text', label: 'Written here (Pro version)' },
+						],
+						onChange: set( 'source' ),
+					} ),
+					written
+						? el( c.TextareaControl, {
+								label: 'Release notes',
+								rows: 16,
+								value: a.notes,
+								onChange: set( 'notes' ),
+								help: 'One version per heading, newest first, then one line per change:\n= 4.3.0 - 2026-12-02 =\n* New - Vendor subscriptions\n* Fix - Commission totals\nTypes: New, Tweak, Fix, Security, Removed.',
+								style: { fontFamily: 'monospace', fontSize: '12px' },
+						  } )
+						: null,
+					written ? null : el( c.TextControl, {
 						label: 'Git link',
 						type: 'url',
 						placeholder: 'https://github.com/owner/repo',
@@ -72,7 +96,7 @@
 						onChange: draft[ 1 ],
 						onBlur: apply,
 					} ),
-					known.length
+					! written && known.length
 						? el( c.SelectControl, {
 								label: 'Plugin',
 								value: a.plugin,
@@ -85,8 +109,8 @@
 						  } )
 						: null,
 					el( c.RangeControl, { label: 'Versions to show', value: a.limit, min: 1, max: 50, onChange: set( 'limit' ) } ),
-					el( c.RangeControl, { label: 'Check for updates every (hours)', value: a.cacheHours, min: 1, max: 48, onChange: set( 'cacheHours' ) } ),
-					el( c.Button, { variant: 'secondary', onClick: refresh }, 'Check for new releases now' )
+					written ? null : el( c.RangeControl, { label: 'Check for updates every (hours)', value: a.cacheHours, min: 1, max: 48, onChange: set( 'cacheHours' ) } ),
+					written ? null : el( c.Button, { variant: 'secondary', onClick: refresh }, 'Check for new releases now' )
 				),
 				el(
 					c.PanelBody,
@@ -103,12 +127,31 @@
 		);
 	}
 
-	( window.ASTRA_CHILD_RELEASE_BLOCKS || [] ).forEach( function ( name ) {
+	( window.ASTRA_CHILD_RELEASE_BLOCKS || [] ).forEach( function ( name, i ) {
 		wp.blocks.registerBlockType( name, {
 			edit: Edit,
 			save: function () {
 				return null;
 			},
+			// The inserter also offers the block with the Pro Releases source.
+			variations:
+				0 === i
+					? [
+							{
+								name: 'pro-release-notes',
+								title: 'Pro Release Notes',
+								description: 'Release notes of the Pro version, written in the block settings.',
+								icon: 'awards',
+								keywords: [ 'pro', 'release', 'changelog' ],
+								attributes: {
+									source: 'text',
+									notes: '= 1.0.0 - ' + new Date().toISOString().slice( 0, 10 ) + ' =\n* New - Your first Pro feature\n* Fix - A bug that is fixed',
+								},
+								scope: [ 'inserter' ],
+								isActive: [ 'source' ],
+							},
+					  ]
+					: [],
 		} );
 	} );
 } )( window.wp );

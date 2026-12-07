@@ -42,7 +42,7 @@ function phpLink(v: string, base: string, phpLinks: Record<string, string>): str
   return fn ? phpLinks[fn[1]] : undefined;
 }
 
-export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Record<string, string> = {}): Rewriter {
+export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Record<string, string> = {}, slugs: Record<string, string> = {}): Rewriter {
   const base = home.endsWith("/") ? home : home + "/";
   const url = (v: string) => {
     const php = phpLink(v, base, phpLinks);
@@ -53,7 +53,7 @@ export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Rec
     if (brand && isMediaImage(path)) return `${base}wp-content/uploads/${mediaName(brand, path)}${rest}`;
     if (clean.startsWith("assets/")) return `${themeUrl}/${clean}`;
     const m = /^([\w-]+)\.html((?:[?#].*)?)$/.exec(clean);
-    if (m) return (m[1] === "index" ? base : `${base}${m[1]}/`) + m[2];
+    if (m) return (m[1] === "index" ? base : `${base}${slugs[m[1]] ?? m[1]}/`) + m[2];
     return v;
   };
   const style = (v: string) => v.replace(/url\((['"]?)(.*?)\1\)/g, (_, q, u) => `url(${q}${url(u)}${q})`);

@@ -4,9 +4,9 @@
  * the brand's Astra global colours), in the style chosen in Customize → Website Brand → Blog post style
  * (sp-style-<style> on <body>: sidebar, centered, magazine).
  *
- *   hero      breadcrumb, category, date, reading time, title, excerpt, author, share links
- *   cover     the featured image, when the post has one
- *   body      table of contents (made from the post's <h2> headings, the FAQ heading included) + the article
+ *   hero      the title, centred, and "By <author> / <date>"
+ *   body      the article (the featured image, when the post has one, then the post and the share links) + on its
+ *             right the table of contents "On this page" (made from the post's <h2> headings, the FAQ heading included)
  *   related   three related posts
  *   end       the synced pattern "<Brand>: Blog post end", when the brand has one
  *
@@ -26,14 +26,8 @@ while ( have_posts() ) :
 	the_post();
 
 	$astra_child_post_id = get_the_ID();
-	$astra_child_cats    = get_the_category();
-	$astra_child_cat     = $astra_child_cats ? $astra_child_cats[0] : null;
-	$astra_child_blog    = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/blog/' );
-	$astra_child_minutes = astra_child_reading_minutes();
 	$astra_child_author  = get_the_author();
 	list( $astra_child_content, $astra_child_toc ) = astra_child_post_content_toc();
-	/* translators: %d: minutes */
-	$astra_child_read = sprintf( _n( '%d min read', '%d min read', $astra_child_minutes, 'astra-child' ), $astra_child_minutes );
 
 	$astra_child_share = static function () {
 		foreach ( astra_child_share_links() as $l ) {
@@ -42,48 +36,28 @@ while ( have_posts() ) :
 	};
 	?>
 	<header class="sp-hero"><div class="sp-container">
-		<nav class="sp-crumb" aria-label="<?php esc_attr_e( 'Breadcrumb', 'astra-child' ); ?>">
-			<a href="<?php echo esc_url( home_url( '/' ) ); ?>"><?php esc_html_e( 'Home', 'astra-child' ); ?></a><span aria-hidden="true">/</span>
-			<a href="<?php echo esc_url( $astra_child_blog ); ?>"><?php esc_html_e( 'Blog', 'astra-child' ); ?></a>
-			<?php if ( $astra_child_cat ) : ?>
-				<span aria-hidden="true">/</span><a href="<?php echo esc_url( get_category_link( $astra_child_cat ) ); ?>"><?php echo esc_html( $astra_child_cat->name ); ?></a>
-			<?php endif; ?>
-		</nav>
-		<div class="sp-info">
-			<?php if ( $astra_child_cat ) : ?>
-				<a class="sp-cat" href="<?php echo esc_url( get_category_link( $astra_child_cat ) ); ?>"><?php echo esc_html( $astra_child_cat->name ); ?></a>
-			<?php endif; ?>
-			<span><?php echo astra_child_post_icon( 'calendar' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time></span>
-			<span><?php echo astra_child_post_icon( 'clock' ); // phpcs:ignore WordPress.Security.EscapeOutput ?><?php echo esc_html( $astra_child_read ); ?></span>
-		</div>
 		<h1 class="sp-title"><?php the_title(); ?></h1>
-		<?php if ( has_excerpt() ) : ?>
-			<p class="sp-excerpt"><?php echo esc_html( get_the_excerpt() ); ?></p>
-		<?php endif; ?>
-		<div class="sp-byline">
-			<div class="sp-author">
-				<?php echo get_avatar( get_the_author_meta( 'ID' ), 44, '', '', array( 'class' => 'sp-avatar' ) ); ?>
-				<div><b><?php echo esc_html( $astra_child_author ); ?></b>
-					<?php if ( get_the_author_meta( 'description' ) ) : ?>
-						<span><?php echo esc_html( wp_trim_words( get_the_author_meta( 'description' ), 8 ) ); ?></span>
-					<?php endif; ?>
-				</div>
-			</div>
-			<div class="sp-share" aria-label="<?php esc_attr_e( 'Share this article', 'astra-child' ); ?>"><small><?php esc_html_e( 'Share', 'astra-child' ); ?></small><?php $astra_child_share(); ?></div>
-		</div>
+		<p class="sp-byline">
+			<?php esc_html_e( 'By', 'astra-child' ); ?> <a href="<?php echo esc_url( get_author_posts_url( (int) get_the_author_meta( 'ID' ) ) ); ?>"><?php echo esc_html( $astra_child_author ); ?></a>
+			<span aria-hidden="true">/</span>
+			<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+		</p>
 	</div></header>
 
-	<?php if ( has_post_thumbnail() ) : ?>
-		<figure class="sp-cover sp-container"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?></figure>
-	<?php endif; ?>
-
 	<div class="sp-body sp-container">
+		<article id="post-<?php the_ID(); ?>" <?php post_class( 'sp-content entry-content' ); ?>>
+			<?php if ( has_post_thumbnail() ) : ?>
+				<figure class="sp-cover"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?></figure>
+			<?php endif; ?>
+			<?php echo $astra_child_content; // phpcs:ignore WordPress.Security.EscapeOutput -- the post content, filtered by the_content. ?>
+			<div class="sp-share sp-share-end" aria-label="<?php esc_attr_e( 'Share this article', 'astra-child' ); ?>"><small><?php esc_html_e( 'Share this article', 'astra-child' ); ?></small><?php $astra_child_share(); ?></div>
+		</article>
 		<?php if ( $astra_child_toc ) : ?>
 			<aside class="sp-toc">
 				<div class="sp-progress" aria-hidden="true"><i></i></div>
 				<details class="sp-toc-box" open>
-					<summary><?php esc_html_e( 'Table of contents', 'astra-child' ); ?></summary>
-					<nav aria-label="<?php esc_attr_e( 'Table of contents', 'astra-child' ); ?>"><ol>
+					<summary><?php esc_html_e( 'On this page', 'astra-child' ); ?></summary>
+					<nav aria-label="<?php esc_attr_e( 'On this page', 'astra-child' ); ?>"><ol>
 						<?php foreach ( $astra_child_toc as $astra_child_item ) : ?>
 							<li><a href="#<?php echo esc_attr( $astra_child_item[0] ); ?>"><?php echo esc_html( $astra_child_item[1] ); ?></a></li>
 						<?php endforeach; ?>
@@ -91,10 +65,6 @@ while ( have_posts() ) :
 				</details>
 			</aside>
 		<?php endif; ?>
-		<article id="post-<?php the_ID(); ?>" <?php post_class( 'sp-content entry-content' ); ?>>
-			<?php echo $astra_child_content; // phpcs:ignore WordPress.Security.EscapeOutput -- the post content, filtered by the_content. ?>
-			<div class="sp-share sp-share-end" aria-label="<?php esc_attr_e( 'Share this article', 'astra-child' ); ?>"><small><?php esc_html_e( 'Share this article', 'astra-child' ); ?></small><?php $astra_child_share(); ?></div>
-		</article>
 	</div>
 
 	<?php

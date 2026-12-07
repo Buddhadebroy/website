@@ -8,6 +8,9 @@
  * Private repositories: define( 'ASTRA_CHILD_GITHUB_TOKEN', '…' ) in wp-config.php. It is sent to GitHub only, and only
  * someone who may edit pages can choose the link.
  *
+ * Source "Written here": the changelog typed in the block's settings (Pro release notes, which are not public), in
+ * readme.txt format: "= 4.3.0 - 2026-12-02 =" then lines "* New - …", "* Fix - …".
+ *
  * Add a design: templates/<name>.css, starting with a "Template: Name" comment. Only the chosen one is loaded.
  *
  * @package AstraChild
@@ -273,13 +276,18 @@ function astra_child_release_styles( $template ) {
 function astra_child_release_render( $a ) {
 	$template = astra_child_release_template( $a['template'] ?? '' );
 	$limit    = max( 1, (int) ( $a['limit'] ?? 10 ) );
-	$all      = astra_child_releases( (string) ( $a['url'] ?? '' ), trim( (string) ( $a['plugin'] ?? '' ) ), $a['cacheHours'] ?? 6 );
+	$written  = 'text' === ( $a['source'] ?? 'link' );
+	$all      = $written ? astra_child_release_parse( (string) ( $a['notes'] ?? '' ) ) : astra_child_releases( (string) ( $a['url'] ?? '' ), trim( (string) ( $a['plugin'] ?? '' ) ), $a['cacheHours'] ?? 6 );
 	$list     = array_slice( $all, 0, $limit );
 	if ( ! $list ) {
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			return '';
 		}
-		$msg = empty( $a['url'] ) ? 'Add the GitHub or wordpress.org link in the block settings.' : 'No release notes found at this link. Check that it is public and has a changelog. (Only editors see this message.)';
+		if ( $written ) {
+			$msg = 'Write the release notes in the block settings: "= 4.3.0 - 2026-12-02 =", then one line per change: "* New - …", "* Fix - …". (Only editors see this message.)';
+		} else {
+			$msg = empty( $a['url'] ) ? 'Add the GitHub or wordpress.org link in the block settings.' : 'No release notes found at this link. Check that it is public and has a changelog. (Only editors see this message.)';
+		}
 		return '<div ' . get_block_wrapper_attributes( array( 'class' => 'acr-empty' ) ) . '>' . esc_html( $msg ) . '</div>';
 	}
 	astra_child_release_styles( $template );

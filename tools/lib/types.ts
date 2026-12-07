@@ -49,6 +49,11 @@ export interface ThemeOptions {
     /** The related-posts section (the theme prints its own): not part of the "Blog post end" pattern. */
     related?: string;
   };
+  /**
+   * WordPress addresses that differ from the file name: { changelog: "release-notes" } makes changelog.html the
+   * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
+   */
+  slugs?: Record<string, string>;
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
 }

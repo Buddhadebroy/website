@@ -52,5 +52,7 @@ ${ctx.read("footer.html")}
 
   theme: {
     prefix: "nf",
+    // The live site's addresses (the old Notifima theme): /release-notes/ and /about-us/.
+    slugs: { changelog: "release-notes", about: "about-us" },
   },
 });

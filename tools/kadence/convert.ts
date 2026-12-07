@@ -206,7 +206,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks);
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
   mkdirSync(out, { recursive: true });
@@ -345,7 +345,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     pages.push({
       key,
       title: title.split(" | ")[0].split(": ")[0],
-      slug: key,
+      slug: config.theme.slugs?.[key] ?? key,
       frontPage: key === "home" || undefined,
       file: `${key}.html`,
       nav: navOf.get(file) || undefined,

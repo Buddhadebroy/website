@@ -24,7 +24,8 @@ inc/kit.php            brand bootstrap, Kadence filters, CSS layers (registered 
 assets/kit/            shared CSS/JS for converted pages (bridge, editor, header, sprite …)
 blocks/register.php    registers every block for every brand (<slug>/icon, <slug>/graphic; one astra-child/release-notes for all)
 blocks/icon/           Icon block: SVG + icon width/height/colour + background colour/width/height/radius
-blocks/release-notes/  Release Notes block: changelog from a Git link; templates/<name>.css are the designs
+blocks/release-notes/  Release Notes block: changelog from a Git link, or written in the block itself (the
+                       "Pro Release Notes" block); templates/<name>.css are the designs
 blocks/graphic/        Graphic block: one of the brand's graphics (graphics/<slug>/)
 brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js
                        (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
