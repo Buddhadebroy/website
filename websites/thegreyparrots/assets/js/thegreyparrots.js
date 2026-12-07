@@ -9,6 +9,18 @@
   m.addEventListener('click',function(e){if(e.target.closest('a'))closeM()});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&m.classList.contains('open')){closeM();b.focus()}});
 
+  /* nav dropdowns: hover on desktop, click/tap everywhere, Esc or outside click closes */
+  var desk=matchMedia('(min-width:981px) and (hover:hover)');
+  $$('.dd',m).forEach(function(dd){var btn=$('.dd-btn',dd),t;
+    function set(o){dd.classList.toggle('open',o);btn.setAttribute('aria-expanded',o)}
+    btn.addEventListener('click',function(){set(desk.matches&&dd.matches(':hover')?true:!dd.classList.contains('open'))});
+    dd.addEventListener('mouseenter',function(){if(desk.matches){clearTimeout(t);set(true)}});
+    dd.addEventListener('mouseleave',function(){if(desk.matches)t=setTimeout(function(){set(false)},180)});
+    dd.addEventListener('focusout',function(e){if(desk.matches&&!dd.contains(e.relatedTarget))set(false)});
+    document.addEventListener('click',function(e){if(!dd.contains(e.target))set(false)});
+    addEventListener('keydown',function(e){if(e.key==='Escape'&&dd.classList.contains('open')){set(false);btn.focus()}});
+  });
+
   /* ---------- flight path: the parrot leads the story ---------- */
   var main=$('#main'),svg=$('#flight'),trail=$('#trail'),pilot=$('#pilot'),hero=$('#birdHero'),land=$('#landing');
   var samples=[],L=0,ticking=false,lastX=null;
@@ -53,7 +65,8 @@
     pilot.style.transform='translate('+(p[1]-37)+'px,'+(p[2]-40)+'px)';
     if(nx[1]-p[1]>1)pilot.classList.add('flip');else if(nx[1]-p[1]<-1)pilot.classList.remove('flip');
   }
-  if(!RM&&innerWidth>=1240){
+  var hasFlight=svg&&trail&&pilot&&hero&&land&&['#problem','#how','#industries','#offer','#trust','#faq','#contact'].every(function(s){return $(s)});
+  if(!RM&&innerWidth>=1240&&hasFlight){
     var ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs'),cp=document.createElementNS(ns,'clipPath'),rc=document.createElementNS(ns,'rect');
     cp.setAttribute('id','trailClip');rc.setAttribute('id','clipRect');rc.setAttribute('x','-50');rc.setAttribute('y','0');rc.setAttribute('width','99999');rc.setAttribute('height','0');
     cp.appendChild(rc);defs.appendChild(cp);svg.insertBefore(defs,trail);trail.setAttribute('clip-path','url(#trailClip)');
@@ -159,7 +172,7 @@
   $$('.qp').forEach(function(x){x.addEventListener('click',function(){q(-1)})});$$('.qn').forEach(function(x){x.addEventListener('click',function(){q(1)})});
 
   /* form: connect to your real endpoint */
-  var f=$('#enq');f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}$('#ok').style.display='block';f.querySelector('button[type=submit]').disabled=true});
+  var f=$('#enq');if(f)f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}$('#ok').style.display='block';f.querySelector('button[type=submit]').disabled=true});
 
   /* sticky nav */
   addEventListener('scroll',function(){hdr.classList.toggle('stuck',scrollY>40)},{passive:true});

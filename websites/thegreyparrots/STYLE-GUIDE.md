@@ -1,0 +1,99 @@
+# The Grey Parrots: style guide
+
+Every new page must look and behave like the homepage (`index.html`, v5). This file is the rulebook. The code lives in:
+
+- `assets/css/thegreyparrots.css`: all styles (shared by every page)
+- `assets/js/thegreyparrots.js`: all interactions (every block checks that its elements exist, so it is safe on any page)
+- `assets/img/parrot.png`: the mascot (used for the hero bird, flight-path pilot and landing parrot)
+- `src/header.html`, `src/footer.html`: shared header (with the Industries menu) and footer
+- `src/pages/<page>.html`: page body; `src/pages/<page>.head.html`: canonical, Open Graph and JSON-LD for that page
+- `src/pages/_starter.html`: a copy-ready page built only from the shared components below
+
+## Adding a page
+
+1. Copy `src/pages/_starter.html` to `src/pages/<name>.html` and `home.head.html` to `<name>.head.html` (update URL, titles, JSON-LD).
+2. Add the page to `PAGES` in `site.config.ts` (file, src, title under 60 chars, description under 160 chars).
+3. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder.
+4. Do not add page-only `<style>` blocks. Add new components to the CSS file, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
+
+## Brand
+
+| Token | Value | Use |
+|---|---|---|
+| `--g` / `--leaf` | `#117D11` | Primary green: buttons, links on hover, active states, highlights |
+| `--g2` / `--leaf-d` | `#0B630B` | Hover/pressed green |
+| `--gl` / `--leaf-l` | `#E4F3E1` | Green tint: icon tiles, hover backgrounds, CTA panels |
+| `--bg` / `--sky` | `#F2F6F7` | Page background (cool grey-blue) |
+| `--paper` | `#FFFDF9` (inside `.v3`) | Cards, navbar, panels |
+| `--ink` | `#0F1A14` | Headings |
+| `--text` | `#434D47` | Body copy |
+| `--mute` | `#5A645D` | Secondary copy, captions |
+| `--line` | `#E8E3D8` | Borders and dividers |
+| `--coral` | `#EF5A3C` | Problems, leaks, warnings (never for primary actions) |
+| `--amber` | `#E9A514` | Occasional accent |
+| Stage colours | `--diag #0F1A14`, `--attr #EF5A3C`, `--conv #148A14`, `--ret #6D3FD1`, `--scale #1D64D8` | Diagnose / Attract / Convert / Retain / Scale only |
+
+Two token sets exist: `:root` (`--leaf`, `--slate`, `--sky`…) used by the lower homepage sections, and `.v3` (`--g`, `--ink`, `--bg`…) used by the header, hero and newer sections. **New sections go inside `<div class="v3">` and use the `.v3` tokens.**
+
+Highlight/placeholder text that still needs real content: wrap in `<span class="ph">…</span>` (yellow marker).
+
+## Type
+
+- Font: **Plus Jakarta Sans** (400–800). Mono labels: **JetBrains Mono** (500–600). Loaded from Google Fonts in every page head.
+- H1 (hero only): `clamp(42px,6vw,76px)`, 800, letter-spacing −0.04em. One per page.
+- H2 (section titles): `clamp(34px,4.6vw,58px)`, 800, letter-spacing −0.035em, line-height ~1.05. Usually two short lines split with `<br>`.
+- H3: 22–24px, 700.
+- Body 16–17px, line-height 1.6–1.65. Lead paragraphs 18–18.5px in `--text`/`--mute`.
+- Labels/eyebrows: mono, 12px, uppercase, letter-spacing .08em (the `.pill`).
+- Heading accents: `<span class="g">` (green) and `<span class="m">` (muted grey) inside `.head h2`.
+
+## Layout
+
+- Container: `.w` (max 1200px, 24px side padding).
+- Sections: `<section>` inside `.v3` gets 110px vertical padding. Backgrounds: default `--bg`, `.paper` (light), `.dark` (deep green-black, for one contrast moment per page at most).
+- Section header: `.head` (centered, max 760px) or `.head.left`.
+- Grids: `.grid.g2|.g3|.g4` (gap 18px; collapse to 2 then 1 column at 1000px / 640px).
+- Breakpoints used across the site: 1240 (flight path off), 980 (mobile nav), 900, 700, 640, 480.
+- Radii: pills/buttons 50px, cards 18px (`--r`), panels 24–36px, icon tiles 12–14px.
+- Shadow: `--sh` (soft, two layers). Hover lift: translateY(−2 to −4px) with a larger shadow.
+
+## Components
+
+| Component | Markup | Notes |
+|---|---|---|
+| Eyebrow pill | `<span class="pill"><i></i>Label</span>` | Pulsing dot; set `style="--c:var(--coral)"` for a problem/negative section |
+| Primary button | `<a class="btn" href="…">Text <svg><use href="#i-arr"/></svg></a>` | Green, pill, arrow nudges right on hover. One primary per view |
+| Secondary button | `class="btn light"` | Paper with hairline border |
+| Small button | add `sm` | Navbar, panels |
+| Text link | `<a class="link">` | Underline bar turns green on hover |
+| Card | `<div class="card"><h3>…</h3><p>…</p></div>` | Paper, border, soft shadow, lifts on hover |
+| Icon tile | `<span class="dd-ic"><svg><use href="#i-…"/></svg></span>` | 40px green-tint square; turns solid green on hover |
+| Stats bar | `.stats > .stat > b[data-count][data-suf] + strong` | Numbers count up when scrolled into view |
+| Tag marquee | `.marquee .row .track .tg.t1…t4` | Scrolling capability chips |
+| FAQ | `<details><summary>Q</summary><p>A</p></details>` inside `.faq-grid` | Plus icon rotates to ×. Mirror the Q&As in FAQPage JSON-LD |
+| Closing CTA + form | `section.final .final-box` with `form.enq` | Chip radios, two inputs, consent, button; success message `.ok` |
+| Nav dropdown | `.dd > button.dd-btn + .dd-panel > .dd-grid > a.dd-i` + `.dd-cta` | Hover/click on desktop, accordion inside the mobile menu, Esc closes |
+
+Icons: use the sprite in `src/header.html` (`#i-arr`, `#i-ck`, `#i-x`, `#i-warn`, `#i-search`, `#i-target`, `#i-mega`, `#i-cursor`, `#i-loop`, `#i-chart`, `#i-bot`, `#i-cap`, `#i-fac`, `#i-cart`, `#i-mail`, `#i-shield`, `#i-form`, `#i-user`, `#i-play`, `#i-l`, `#i-r`, and 48px `#p-*` pictograms). Line icons, 2px stroke, round caps. Add new ones to the same sprite in that style.
+
+## Motion
+
+- Scroll reveal: add `rv` (plus `d1`–`d4` for 80ms staggers) to blocks; they fade up and unblur once. Text and cards only reveal; they never loop.
+- Only illustrations animate continuously (hero bird, flywheel, funnel particles, marquee, pill dot).
+- The parrot is the guide: it flies along the page on wide screens and lands on the closing CTA. Keep `#flight`, `#pilot` and `#landing` on long pages if you want the flight; omit them on short pages.
+- Everything respects `prefers-reduced-motion` (animations and transitions off, reveals shown).
+
+## Voice and copy
+
+- Short, confident, plain. Two-beat headlines: "Find it. Fix it. Prove it.", "Start with an audit. Stay for the results."
+- Talk about business outcomes (leads, enquiries, repeat sales, revenue), not deliverables. Prove with numbers.
+- Second person ("your business"), no jargon without a plain explanation, no hype words, no exclamation marks.
+- CTAs: "Book a Strategy Call" (primary), "See how we work", "Let's Work Together".
+- Use curly apostrophes (’) in copy. Audience: B2B, education and eCommerce in India, the UK, the US and the UAE.
+
+## Accessibility and SEO checklist (every page)
+
+- One H1, logical H2/H3 order, `aria-labelledby` on sections pointing at their H2 id.
+- Skip link, visible focus ring (3px green), 44px touch targets, decorative SVGs `aria-hidden="true"`.
+- Unique title and meta description, canonical, Open Graph, JSON-LD (Organization + page type; FAQPage when there is an FAQ).
+- Images: width/height set, meaningful `alt` or `alt=""` for decoration.
