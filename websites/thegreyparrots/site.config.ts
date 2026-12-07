@@ -1,0 +1,72 @@
+import { existsSync } from "node:fs";
+import { join } from "node:path";
+import { defineSite, type Page, type SiteContext } from "../../tools/lib/types.ts";
+
+/**
+ * The Grey Parrots. Every page shares src/header.html, src/footer.html, assets/css/thegreyparrots.css and
+ * assets/js/thegreyparrots.js. A page's body is src/pages/<src>.html; its extra <head> tags (canonical, Open Graph,
+ * JSON-LD) go in src/pages/<src>.head.html, its title and description in src/pages/<src>.page.json, and any
+ * page-only styles in assets/css/pages/<src>.css (loaded only on that page). Read STYLE-GUIDE.md before adding a page.
+ */
+/** Every src/pages/<name>.page.json is a page ({ order, title, desc }), built to <name>.html (home → index.html). */
+function pages(ctx: SiteContext): Page[] {
+  return ctx
+    .list("pages")
+    .filter((f) => f.endsWith(".page.json"))
+    .map((f) => {
+      const src = f.replace(/\.page\.json$/, "");
+      const meta = JSON.parse(ctx.read(`pages/${f}`)) as { order: number; title: string; desc: string };
+      return { order: meta.order, page: { file: src === "home" ? "index.html" : `${src}.html`, src, title: meta.title, desc: meta.desc, nav: "" } };
+    })
+    .sort((a, b) => a.order - b.order)
+    .map((p) => p.page);
+}
+
+export default defineSite({
+  name: "The Grey Parrots",
+  navKeys: [],
+  pages,
+
+  render(page, ctx) {
+    const css = `assets/css/pages/${page.src}.css`;
+    const pageCss = existsSync(join(ctx.dir, css)) ? `<link rel="stylesheet" href="${css}?v=${ctx.ver(css)}">\n` : "";
+    const head = ctx.exists(`pages/${page.src}.head.html`) ? ctx.read(`pages/${page.src}.head.html`) : "";
+    return `<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>${page.title}</title>
+<meta name="description" content="${page.desc}">
+<meta name="theme-color" content="#F2F6F7">
+${head}<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/thegreyparrots.css?v=${ctx.ver("assets/css/thegreyparrots.css")}">
+${pageCss}
+</head>
+<body class="pg-${page.src}">
+${ctx.header(page.nav)}
+<main id="main">
+${ctx.read(`pages/${page.src}.html`)}</main>
+
+${ctx.read("footer.html")}
+<script src="assets/js/thegreyparrots.js?v=${ctx.ver("assets/js/thegreyparrots.js")}"></script>
+</body>
+</html>
+`;
+  },
+
+  // Illustrations that become their own block when the theme is built.
+  graphics: [".stage-wrap", ".fw", ".bird-m", ".landing"],
+
+  theme: {
+    slug: "thegreyparrots-astra-child",
+    prefix: "tgp",
+    name: "The Grey Parrots Astra Child",
+    version: "1.0.0",
+    textDomain: "thegreyparrots-child",
+    description: "The Grey Parrots website as an Astra child theme. Pages are Kadence blocks from delivery/thegreyparrots/kadence.",
+    author: "The Grey Parrots",
+  },
+});
