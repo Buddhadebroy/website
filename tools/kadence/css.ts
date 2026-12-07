@@ -20,6 +20,13 @@
  */
 import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
+import { INLINE_TAGS } from "./mappers/classify.ts";
+
+/**
+ * Elements Kadence prints as <span> that were another tag on the website (a card title <b> → an Advanced Heading
+ * <span class="kit-b">, mappers/attrs.ts): a site rule for "span" (".ab-life .t span", the icon box) is not for them.
+ */
+const NOT_SPAN = [...INLINE_TAGS].filter((t) => t !== "span").map((t) => `.kit-${t}`).join(", ");
 
 /** "kadence": a block copied from a Kadence site (mappers/kadence-src.ts): its CSS already fits the markup. */
 export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence" | "form";
@@ -260,7 +267,7 @@ const FORM_CONTROLS = new Set(["input", "select", "textarea", "button", "label",
 /**
  * Every form is a VuloForm block (mappers/form.ts): the site's own rules for the controls of its forms would style the
  * VuloForm fields too (".sp-form input", ".news button:hover"), so they go; the one form design is
- * assets/vuloform/vuloform.css. A selector goes when its subject is a control tag and one of its compounds is a
+ * assets/vuloform/vuloform.css. A selector goes when it names a control tag (or something inside one) and one of its compounds is a
  * <form> (the tag, or a class only <form> elements carry). Controls outside forms (a pricing toggle's <input>,
  * a menu <button>) keep their rules.
  */
@@ -274,8 +281,8 @@ function dropFormControlRules(root: postcss.Root, entries: Entry[]) {
     selectorParser((s) => {
       s.each((one) => {
         const { parts } = compounds(one);
-        const subject = describe(parts[parts.length - 1]);
-        if (!subject.tag || !FORM_CONTROLS.has(subject.tag)) return;
+        // A control, or anything inside one (".sp-form label em").
+        if (!parts.some((p) => FORM_CONTROLS.has(describe(p).tag ?? ""))) return;
         drop = parts.some((p) => {
           const c = describe(p);
           return c.tag === "form" || c.classes.some((x) => formOnly.has(x));
@@ -416,7 +423,7 @@ function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () =
         // the site had there, "li span{color:…}", would colour the item's text). Nor are the spans only the block
         // editor has around a heading's text and a button. Same specificity as before.
         // Likewise a rule for <div> must not style the wrapper <div>s Kadence adds (double padding, lost grids).
-        const notKadence = t === "div" ? ":not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list)" : t === "span" ? ":not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap)" : "";
+        const notKadence = t === "div" ? ":not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list)" : t === "span" ? `:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, ${NOT_SPAN})` : "";
         if (changedTags.has(t)) {
           onChange();
           return `:where(${t}${notKadence}, .kit-${t})`;
