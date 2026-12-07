@@ -17,3 +17,17 @@
 .kit-posts .entry-title { margin-top: 8px; }
 .kit-posts .entry-title a { color: var(--ast-global-color-2); text-decoration: none; }
 .kit-posts .entry-summary { color: var(--ast-global-color-3); font-size: 15px; }
+
+/* Header: always the white floating bar, as on the other brands (MultiVendorX, Notifima). The website draws the bar
+   only after scrolling (#masthead.is-scrolled, assets/kit/header-site.css); here it is there from the top. */
+#page #masthead#masthead .ast-primary-header-bar {
+	background: color-mix(in srgb, var(--ast-global-color-4) 92%, transparent);
+	border-color: color-mix(in srgb, var(--line) 80%, transparent);
+	box-shadow: 0 10px 40px -20px color-mix(in srgb, var(--ink) 35%, transparent);
+	-webkit-backdrop-filter: saturate(1.6) blur(24px);
+	backdrop-filter: saturate(1.6) blur(24px);
+	margin-top: 14px;
+}
+@media (max-width: 720px) {
+	#page #masthead#masthead .ast-primary-header-bar { width: auto; margin: 10px 12px 0; }
+}

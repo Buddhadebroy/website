@@ -29,6 +29,7 @@ import { imageBlock } from "./image.ts";
 import { ROW_TAG, rowBlock } from "./row.ts";
 import { isSimpleList, listBlock } from "./list.ts";
 import { faqBlock, isFaq } from "./faq.ts";
+import { detailsBlock, isDetails } from "./details.ts";
 import { isSocialRow, socialBlock } from "./social.ts";
 import { isKadenceColumn, isKadenceRow, kadenceColumnBlock, kadenceRowBlock } from "./kadence-src.ts";
 import { isTable, tableBlock } from "./table.ts";
@@ -65,6 +66,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   // A table with its own classes on the cells, and the copied site's own graphic blocks: one Graphic, as they were.
   if (el.name === "table" || /(^|\s)wp-block-[\w-]+-graphic(\s|$)/.test(el.attribs.class ?? "")) return graphicBlock(el, ctx);
   if (isFaq(el)) return faqBlock(el, ctx);
+  // <details> + <summary>: WordPress's Details block (opens and closes by itself), mappers/details.ts.
+  if (isDetails(el)) return detailsBlock(el, ctx);
   if (el.name === "img") return imageBlock(el, ctx);
   // An icon on its own: the theme's Icon block (SVG code, size, colour in the sidebar), mappers/icon.ts.
   if (isIcon(el)) return iconBlock(el, ctx);
