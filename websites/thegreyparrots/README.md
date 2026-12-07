@@ -7,6 +7,7 @@ Live preview: https://buddhadebroy.github.io/website/thegreyparrots/
 
 ## Pages
 - `index.html` Home (v5)
+- `integration-and-automation.html` Integration & Automation service page
 
 ## Files
 - `assets/css/thegreyparrots.css` all styles (tokens, header + Industries menu, sections, footer)
@@ -24,5 +25,5 @@ The build writes the page files into this folder and adds `?v=<hash>` to the CSS
 
 ## Notes
 - eCommerce Services, Fractional CMO and Care & Growth in the Industries menu link to `#` until those pages exist.
-- Header links (How we work, Pricing, FAQ) are homepage anchors. When other pages exist, change them to `index.html#…` or real pages.
+- Header links (How we work, Pricing, FAQ) point to homepage sections (`./#…`), so they work from every page.
 - The enquiry form is front-end only; connect it to your form endpoint in `assets/js/thegreyparrots.js`.

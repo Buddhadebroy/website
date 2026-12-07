@@ -83,6 +83,7 @@
   var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);rio.unobserve(e.target)})},{threshold:.15});
   $$('.v3 .rv').forEach(function(el){rio.observe(el)});
   var toast=$('#toast'),tT=$('#toastT'),tm=[['New qualified enquiry','B2B · just now'],['Enrolment booked','Education · 2 min ago'],['Order #1042 · repeat buyer','eCommerce · 5 min ago'],['Lead routed to sales','WhatsApp · just now']],ti=0;
+  if(toast&&toast.dataset.msgs)tm=toast.dataset.msgs.split(';;').map(function(x){return x.split('|')});
   if(toast&&!RM)setInterval(function(){toast.classList.add('hide');setTimeout(function(){ti=(ti+1)%tm.length;tT.innerHTML=tm[ti][0]+'<small>'+tm[ti][1]+'</small>';toast.classList.remove('hide')},450)},3200);
   var lcards=$$('.leak-card'),lks=$$('.fz .lk').concat($$('.lchip')),li=0,lHold=false;
   function lhot(n){lcards.forEach(function(c){c.classList.toggle('hot',c.dataset.leak==n)});lks.forEach(function(g){g.classList.toggle('hot',g.dataset.leak==n)})}

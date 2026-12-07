@@ -50,7 +50,7 @@ Highlight/placeholder text that still needs real content: wrap in `<span class="
 ## Layout
 
 - Container: `.w` (max 1200px, 24px side padding).
-- Sections: `<section>` inside `.v3` gets 110px vertical padding. Backgrounds: default `--bg`, `.paper` (light), `.dark` (deep green-black, for one contrast moment per page at most).
+- Sections: `<section>` inside `.v3` gets 110px vertical padding. Backgrounds: default `--bg`, `.paper` (light), `.dark` (despite the name, a soft green gradient band; use once per page).
 - Section header: `.head` (centered, max 760px) or `.head.left`.
 - Grids: `.grid.g2|.g3|.g4` (gap 18px; collapse to 2 then 1 column at 1000px / 640px).
 - Breakpoints used across the site: 1240 (flight path off), 980 (mobile nav), 900, 700, 640, 480.
@@ -73,6 +73,21 @@ Highlight/placeholder text that still needs real content: wrap in `<span class="
 | FAQ | `<details><summary>Q</summary><p>A</p></details>` inside `.faq-grid` | Plus icon rotates to ×. Mirror the Q&As in FAQPage JSON-LD |
 | Closing CTA + form | `section.final .final-box` with `form.enq` | Chip radios, two inputs, consent, button; success message `.ok` |
 | Nav dropdown | `.dd > button.dd-btn + .dd-panel > .dd-grid > a.dd-i` + `.dd-cta` | Hover/click on desktop, accordion inside the mobile menu, Esc closes |
+
+### Service-page components
+
+Shared by every service page (built first for `integration-and-automation.html`; reuse them for the other Industries pages):
+
+| Component | Markup | Notes |
+|---|---|---|
+| Systems hub (hero graphic) | `.hero-grid.sx-grid > .sx` with `.sx-lines`, `.sx-hub`, `.sx-n` nodes (`--x`, `--y`, `--t`, `--tc`), `.sx-pk` packets, `.sx-toast#toast[data-msgs]` | Nodes sit on a circle of radius 36%; toast messages are `Title|Sub;;Title|Sub` |
+| Leak cards | `.sv-leaks > .sv-leak` with `.ic`, `.tag`, `h3`, `p` | Coral = the problem. Six cards, "Leak 0X · Topic" labels |
+| Bridge line | `p.sv-bridge` + small button | Moves the reader from problem to fix |
+| Process track | `.sv-steps.rv > .sv-step` (`.n`, `small`, `h3`, `p`), `style="--n:4"` for 4 steps | Line draws and numbers turn green on scroll; vertical on mobile |
+| Grouped services | `.sv-groups > .sv-group` (`small > i`, `h3`, `.sv-item`) + optional `.sv-audit` | Three groups: Connect / Automate / Build & see style |
+| Before / after | `.sv-ba > .bef + .aft` with `ul > li > svg` | Coral crosses vs green checks |
+| Who we build for | `.sv-who > div` with `.ic` (`--t`, `--tc`) and `small` | Six audience tiles |
+| Proof numbers | `section.dark` + `.sv-why > div > b + span` | `.dark` is a soft green band on this site, not a dark section |
 
 Icons: use the sprite in `src/header.html` (`#i-arr`, `#i-ck`, `#i-x`, `#i-warn`, `#i-search`, `#i-target`, `#i-mega`, `#i-cursor`, `#i-loop`, `#i-chart`, `#i-bot`, `#i-cap`, `#i-fac`, `#i-cart`, `#i-mail`, `#i-shield`, `#i-form`, `#i-user`, `#i-play`, `#i-l`, `#i-r`, and 48px `#p-*` pictograms). Line icons, 2px stroke, round caps. Add new ones to the same sprite in that style.
 
