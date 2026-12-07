@@ -141,20 +141,21 @@ final class Astra_Child_Brand {
 	}
 
 	/**
-	 * Every blog post of every brand: the shared templates/single-post.php (one structure; its look is
-	 * assets/single-post/single-post.css in the style chosen in the Customizer, inc/single-post.php).
+	 * Every blog post and blog archive of every brand: the shared templates/single-post.php and
+	 * templates/archive-post.php (one structure each; their look is assets/single-post/single-post.css,
+	 * inc/single-post.php).
 	 */
 	public function single_template( $template ) {
 		if ( ! $this->is_single_design() ) {
 			return $template;
 		}
-		$file = get_stylesheet_directory() . '/templates/single-post.php';
+		$file = get_stylesheet_directory() . ( is_singular( 'post' ) ? '/templates/single-post.php' : '/templates/archive-post.php' );
 		return file_exists( $file ) ? $file : $template;
 	}
 
-	/** A blog post: the shared blog post design (templates/single-post.php), for every brand. */
+	/** A blog post or a list of blog posts: the shared blog design, for every brand (astra_child_is_blog_view()). */
 	public function is_single_design() {
-		return is_singular( 'post' );
+		return astra_child_is_blog_view();
 	}
 
 	/** Is this page built from the converter's Kadence code? */

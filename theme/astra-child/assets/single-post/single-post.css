@@ -148,6 +148,35 @@
 .sp-style-magazine .sp-content h2 { padding-top: 14px; border-top: 3px solid var(--sp-accent); }
 .sp-style-magazine .sp-related { background: var(--sp-bg); border-top: 1px solid var(--sp-line); }
 
+
+/* ==== Blog lists (templates/archive-post.php): posts page, category, tag, author and date archives ============== */
+.sp-archive .sp-hero { padding-bottom: 56px; }
+.sp-lead { max-width: 680px; margin: 0 auto; color: var(--sp-muted); font-size: 18px; line-height: 1.6; }
+.sp-chips { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 28px; }
+.sp-chips a { padding: 8px 16px; border: 1px solid var(--sp-line); border-radius: 99px; background: var(--sp-bg); color: var(--sp-head); font-size: 14px; font-weight: 600; line-height: 1.4; text-decoration: none; transition: background-color .2s, color .2s, border-color .2s; }
+.sp-chips a:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+.sp-chips a[aria-current] { border-color: var(--sp-accent); background: var(--sp-accent); color: var(--sp-bg); }
+.sp-list { padding: 8px 0 88px; }
+.sp-archive .sp-card { position: relative; }
+.sp-archive .sp-card-img { overflow: hidden; }
+.sp-archive .sp-card-img img { transition: transform .4s; }
+.sp-archive .sp-card:hover .sp-card-img img { transform: scale(1.04); }
+.sp-archive .sp-card-title { margin: 0; font-size: 19px; font-weight: 700; line-height: 1.35; }
+.sp-archive .sp-card-title a { color: var(--sp-head); text-decoration: none; }
+/* The whole card is the post's link. */
+.sp-archive .sp-card-title a::after { content: ""; position: absolute; inset: 0; z-index: 1; }
+.sp-archive .sp-card:hover .sp-card-title a { color: var(--sp-accent); }
+.sp-archive .sp-card .sp-cat { position: relative; z-index: 2; }
+.sp-card-meta { display: flex; align-items: center; gap: 10px; }
+.sp-card-meta .sp-avatar { width: 28px; height: 28px; border-radius: 50%; }
+.sp-pages { margin-top: 56px; }
+.sp-pages .nav-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+.sp-pages .page-numbers { display: inline-grid; place-items: center; min-width: 42px; height: 42px; padding: 0 14px; border: 1px solid var(--sp-line); border-radius: 99px; color: var(--sp-head); font-size: 15px; font-weight: 600; text-decoration: none; }
+.sp-pages a.page-numbers:hover { border-color: var(--sp-accent); color: var(--sp-accent); }
+.sp-pages .page-numbers.current { border-color: var(--sp-accent); background: var(--sp-accent); color: var(--sp-bg); }
+.sp-pages .screen-reader-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.sp-empty { padding: 48px 0; color: var(--sp-muted); text-align: center; }
+
 /* ---- Tablet and phone -------------------------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
 	.sp-body, .sp-style-magazine .sp-body { grid-template-columns: minmax(0, var(--sp-read)); justify-content: center; gap: 28px; }
@@ -169,6 +198,8 @@
 	.sp-content h2 { margin-top: 44px; }
 	.sp-cards { grid-template-columns: minmax(0, 1fr); }
 	.sp-related { padding: 52px 0; }
+	.sp-list { padding-bottom: 60px; }
+	.sp-archive .sp-hero { padding-bottom: 40px; }
 	.sp-content .vulopilot-faq__question { padding: 16px 18px; font-size: 16px; }
 	.sp-content .vulopilot-faq__answer { padding: 0 18px 18px; }
 }

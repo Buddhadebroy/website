@@ -7,6 +7,8 @@ const PAGES: Page[] = [
   { file: "blog.html", src: "blog", title: "Blog | Notifima", desc: "News, tips and tutorials on WooCommerce back in stock alerts, waitlists and demand tracking.", nav: "res" },
   { file: "changelog.html", src: "changelog", title: "Release Notes | Notifima", desc: "Every Notifima release, from 1.0.0 to today: new features, fixes and compatibility updates.", nav: "res" },
   { file: "contact.html", src: "contact", title: "Contact Us | Notifima", desc: "Questions about plans, partnerships or a problem on your store? Reach the Notifima team: sales, support or documentation.", nav: "res" },
+  { file: "privacy.html", src: "privacy", title: "Privacy Policy | Notifima", desc: "How Notifima collects, uses and protects your personal data, and the rights you have over it.", nav: "res" },
+  { file: "refund.html", src: "refund", title: "Refund Policy | Notifima", desc: "Notifima's 15-day refund policy: who is eligible, how to request a refund and the cases refunds do not cover.", nav: "res" },
   { file: "about.html", src: "about", title: "About Us | Notifima", desc: "Our vision, mission and plans: Notifima helps WooCommerce stores turn stockouts into revenue opportunities.", nav: "res" },
 ];
 
@@ -54,6 +56,6 @@ ${ctx.read("footer.html")}
   theme: {
     prefix: "nf",
     // The live site's addresses (the old Notifima theme): /release-notes/, /about-us/ and /contact-us/.
-    slugs: { changelog: "release-notes", about: "about-us", contact: "contact-us" },
+    slugs: { changelog: "release-notes", about: "about-us", contact: "contact-us", privacy: "privacy-policy", refund: "refund-policy" },
   },
 });

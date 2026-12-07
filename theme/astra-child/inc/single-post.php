@@ -9,6 +9,38 @@
 
 defined( 'ABSPATH' ) || exit;
 
+/**
+ * A blog post, or a list of blog posts (the posts page, a category, tag, author or date archive, not the front page
+ * and not WooCommerce or other post types): the shared blog design.
+ */
+function astra_child_is_blog_view() {
+	if ( is_singular( 'post' ) ) {
+		return true;
+	}
+	if ( is_front_page() || is_search() || is_post_type_archive() ) {
+		return false;
+	}
+	return ( is_home() || is_category() || is_tag() || is_author() || is_date() );
+}
+
+/** The title and the description of the blog list being shown. */
+function astra_child_archive_heading() {
+	if ( is_home() ) {
+		$page = (int) get_option( 'page_for_posts' );
+		return array( $page ? get_the_title( $page ) : __( 'Blog', 'astra-child' ), '' );
+	}
+	if ( is_author() ) {
+		return array( get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ), get_the_author_meta( 'description', (int) get_query_var( 'author' ) ) );
+	}
+	return array( wp_strip_all_tags( get_the_archive_title() ), wp_strip_all_tags( get_the_archive_description() ) );
+}
+
+/* Archive titles without the "Category:" / "Tag:" prefix. */
+add_filter(
+	'get_the_archive_title_prefix',
+	static fn( $prefix ) => astra_child_is_blog_view() ? '' : $prefix
+);
+
 /** Reading time of a post in minutes (200 words a minute, at least 1). */
 function astra_child_reading_minutes( $post_id = 0 ) {
 	$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() ) ) );
@@ -154,7 +186,7 @@ add_action(
 add_action(
 	'wp_enqueue_scripts',
 	static function () {
-		if ( ! is_singular( 'post' ) ) {
+		if ( ! astra_child_is_blog_view() ) {
 			return;
 		}
 		$dir = get_stylesheet_directory() . '/assets/single-post/';
@@ -168,7 +200,7 @@ add_action(
 add_filter(
 	'body_class',
 	static function ( $classes ) {
-		if ( is_singular( 'post' ) ) {
+		if ( astra_child_is_blog_view() ) {
 			$classes[] = 'sp-style-' . astra_child_post_style();
 		}
 		return $classes;
