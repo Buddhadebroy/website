@@ -30,7 +30,7 @@
     var W=main.clientWidth,H=main.scrollHeight;svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
     var gut=(W-1200)/2, L1=Math.max(18,gut*.55), R1=W-L1;
     var hb=off(hero),start={x:hb.x+hb.w*.78,y:hb.y+hb.h*.8};
-    var secs=['#problem','#how','#industries','#offer','#trust','#faq','#contact'];
+    var secs=['#problem','#how','#industries','#trust','#contact'];
     var d='M'+start.x+' '+start.y, cx=start.x, cy=start.y, side=R1;
     // leave the hero: drop to the right gutter just above the first section
     var f0=off($(secs[0])).y+40;
@@ -65,7 +65,7 @@
     pilot.style.transform='translate('+(p[1]-37)+'px,'+(p[2]-40)+'px)';
     if(nx[1]-p[1]>1)pilot.classList.add('flip');else if(nx[1]-p[1]<-1)pilot.classList.remove('flip');
   }
-  var hasFlight=svg&&trail&&pilot&&hero&&land&&['#problem','#how','#industries','#offer','#trust','#faq','#contact'].every(function(s){return $(s)});
+  var hasFlight=svg&&trail&&pilot&&hero&&land&&['#problem','#how','#industries','#trust','#contact'].every(function(s){return $(s)});
   if(!RM&&innerWidth>=1240&&hasFlight){
     var ns='http://www.w3.org/2000/svg',defs=document.createElementNS(ns,'defs'),cp=document.createElementNS(ns,'clipPath'),rc=document.createElementNS(ns,'rect');
     cp.setAttribute('id','trailClip');rc.setAttribute('id','clipRect');rc.setAttribute('x','-50');rc.setAttribute('y','0');rc.setAttribute('width','99999');rc.setAttribute('height','0');
