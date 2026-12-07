@@ -140,6 +140,12 @@ ${ctx.read("footer.html")}
   graphics: [".ui", ".ms-art", ".cta-art", ".vs2-mid", ".post-art", ".bc-art"],
 
   theme: {
+    slug: "catalogx-astra-child",
     prefix: "cx",
+    name: "CatalogX Astra Child",
+    version: "1.0.0",
+    textDomain: "catalogx-child",
+    description: "The CatalogX website as an Astra child theme. Pages are Kadence blocks from delivery/catalogx/kadence.",
+    author: "CatalogX",
   },
 });
