@@ -90,8 +90,9 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
 /* WordPress's own spacing between blocks: none (in the kit layer, so a margin from the site CSS still applies, e.g. a
    hero pulled up under the header with margin-top: -96px). */
 @layer kit { .kit-page .entry-content > :where(*) { margin-block: 0; } }
-/* A row that is not full width (a copied site's "alignnone" row): the content width, as on a normal page. */
-@layer kit { .kit-page .entry-content > .wp-block-kadence-rowlayout:not(.alignfull, .alignwide) { max-width: var(--ast-normal-container-width, 1200px); margin-inline: auto; } }
+/* A row that is not full width (a copied site's "alignnone" row): the content width, as on a normal page. Unlayered:
+   Astra's page-builder rule (max-width: none for every block), also copied into some sites' CSS, would win otherwise. */
+.kit-page .entry-content > .wp-block-kadence-rowlayout:not(.alignfull, .alignwide) { max-width: var(--ast-normal-container-width, 1200px); margin-inline: auto; }
 .kit-page #primary article > .entry-header:not(.loop-entry *) { display: none; }
 
 /* Converted lists: the bullets a <ul>/<ol> has by default (Kadence's list has none); a site rule list-style:none wins. */
