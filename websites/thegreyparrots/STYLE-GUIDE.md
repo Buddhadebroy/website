@@ -81,6 +81,7 @@ Shared by every service page (built first for `integration-and-automation.html`;
 | Component | Markup | Notes |
 |---|---|---|
 | Systems hub (hero graphic) | `.hero-grid.sx-grid > .sx` with `.sx-lines`, `.sx-hub`, `.sx-n` nodes (`--x`, `--y`, `--t`, `--tc`), `.sx-pk` packets, `.sx-toast#toast[data-msgs]` | Nodes sit on a circle of radius 36%; toast messages are `Title|Sub;;Title|Sub` |
+| Website mockup (hero graphic) | `.wx` with `.wx-win` (browser), `.wx-phone`, `.wx-speed` score ring, `.wx-cur` cursor and `.sx-toast` | Used on Website Design & Development |
 | Leak cards | `.sv-leaks > .sv-leak` with `.ic`, `.tag`, `h3`, `p` | Coral = the problem. Six cards, "Leak 0X · Topic" labels |
 | Bridge line | `p.sv-bridge` + small button | Moves the reader from problem to fix |
 | Process track | `.sv-steps.rv > .sv-step` (`.n`, `small`, `h3`, `p`), `style="--n:4"` for 4 steps | Line draws and numbers turn green on scroll; vertical on mobile |

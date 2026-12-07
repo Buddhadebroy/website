@@ -8,6 +8,7 @@ import { defineSite, type Page } from "../../tools/lib/types.ts";
 const PAGES: Page[] = [
   { file: "index.html", src: "home", title: "The Grey Parrots | Growth Marketing Agency for B2B, Education & eCommerce", desc: "The Grey Parrots finds what’s holding your business back, fixes it across brand, search, ads, conversion and retention, and proves it in numbers. India, UK, US and UAE.", nav: "" },
   { file: "integration-and-automation.html", src: "integration-and-automation", title: "Integration & Automation Services | The Grey Parrots", desc: "Connect your CRM, ERP, payments, website and accounting, and automate the busywork between them. Fixed proposal after a free systems audit.", nav: "" },
+  { file: "website-design-development.html", src: "website-design-development", title: "Website Design & Development | The Grey Parrots", desc: "Custom, mobile-first websites that load fast, earn trust and turn visitors into enquiries. Fixed quote, training and 30 days of support included.", nav: "" },
 ];
 
 export default defineSite({

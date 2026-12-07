@@ -8,6 +8,7 @@ Live preview: https://buddhadebroy.github.io/website/thegreyparrots/
 ## Pages
 - `index.html` Home (v5)
 - `integration-and-automation.html` Integration & Automation service page
+- `website-design-development.html` Website Design & Development service page
 
 ## Files
 - `assets/css/thegreyparrots.css` all styles (tokens, header + Industries menu, sections, footer)
