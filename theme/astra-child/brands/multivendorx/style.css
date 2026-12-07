@@ -54,3 +54,39 @@
 .kit-posts .entry-title a:hover { color: var(--ast-global-color-0); }
 .kit-posts .entry-summary { color: var(--ast-global-color-8); font-size: 15px; }
 
+
+
+/* Home: a closing call-to-action section copied from another page (.cta-band / .cta-box, e.g. Pricing's
+   "Your marketplace vision…"). Its look is in pages-gen.css as body:not(.pg-home) rules, which the home page does not
+   load: the same rules for the home page. */
+.pg-home main .cta-box h2 { font-weight:600!important; }
+.pg-home main .cta-box:where(:not(.wp-block-kadence-column)),
+.pg-home main .cta-box > :where(.kt-inside-inner-col) { border-radius:8px!important; }
+.pg-home .cta-band { padding:96px 0!important;background:var(--ast-global-color-4)!important;border-top:1px solid color-mix(in srgb, var(--ast-global-color-5) 96%, var(--ast-global-color-6)); }
+.pg-home .cta-band > :where(.kt-row-column-wrap) { padding:96px 0!important; }
+.pg-home .cta-box { text-align:center;max-width:860px;margin:0 auto; }
+.pg-home .cta-box:where(:not(.wp-block-kadence-column)),
+.pg-home .cta-box > :where(.kt-inside-inner-col) { grid-template-columns:1fr!important;justify-items:center;padding:60px 40px!important;border-radius:8px!important;background:radial-gradient(120% 120% at 50% 0%,color-mix(in srgb, var(--ast-global-color-0) 8%, var(--ast-global-color-4)) 0%,var(--ast-global-color-4) 60%)!important;border:1px solid color-mix(in srgb, var(--ast-global-color-1) 1%, var(--ast-global-color-7))!important;box-shadow:none!important;gap:28px!important; }
+.pg-home .cta-box::before,
+.pg-home .cta-box::after { display:none!important; }
+.pg-home .cta-box h2 { font-size:40px!important;line-height:1.1;max-width:680px;margin-left:auto;margin-right:auto; }
+.pg-home .cta-box :where(p,
+.kit-p) { margin-left:auto;margin-right:auto;max-width:560px; }
+.pg-home .cta-box .acts { display:flex; }
+.pg-home .cta-box .acts:where(:not(.wp-block-kadence-column)),
+.pg-home .cta-box .acts > :where(.kt-inside-inner-col) { display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;align-items:center;gap:12px; }
+.pg-home .cta-box { max-width:none!important;width:100%;box-sizing:border-box; }
+@media (max-width: 760px) {
+	.pg-home .cta-box h2 { font-size:28px!important; }
+	.pg-home .cta-box:where(:not(.wp-block-kadence-column)),
+	.pg-home .cta-box > :where(.kt-inside-inner-col) { padding:40px 20px!important; }
+}
+
+/* Social icons (core Social Icons block, footer and pages): as on the website (v2.css .social a). WordPress's own
+   style scales the item 1.1 on hover and paints each item in its network's colour (Facebook blue) behind the link:
+   the item stays plain, only the link lifts 3px and turns brand purple. */
+.wp-block-social-links .wp-social-link { background: none !important; transition: none; }
+.wp-block-social-links .wp-social-link:hover { transform: none; }
+.wp-block-social-links .wp-social-link a { transition: background-color .25s, border-color .25s, color .25s, transform .25s; }
+.wp-block-social-links .wp-social-link a:hover,
+.wp-block-social-links .wp-social-link a:focus-visible { transform: translateY(-3px); }

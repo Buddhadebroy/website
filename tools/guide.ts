@@ -227,7 +227,7 @@ export function writeGuide(site: string): string {
 
   if (manifest.posts?.length) {
     h2("Blog posts");
-    lines.push("Blog posts are not pages: the theme gives every post the blog post design (hero with category, date, reading time and author; a table of contents made from the post's H2 headings; related posts; the **" + manifest.site + ": Blog post end** pattern). Its CSS is the brand's `css/single.css`, its JS `js/single.js`, loaded only on blog posts.");
+    lines.push("Blog posts are not pages: the theme gives every post the blog post design (hero with category, date, reading time and author; a table of contents made from the post's H2 headings; related posts; the **" + manifest.site + ": Blog post end** pattern). Its CSS and JS are the theme's shared `assets/single-post/` (the same for every brand, in the style chosen in Customize → Website Brand), loaded only on blog posts.");
     lines.push("");
     lines.push("For each row: Posts → Add New → **title** → ⋮ menu → **Code editor** → paste the file (the article only) → set the **category**, an **excerpt** (shown under the title) and a featured image (shown in related posts) → **Publish**.");
     lines.push("");

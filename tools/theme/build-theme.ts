@@ -510,37 +510,29 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
 }
 
 /**
- * The single blog post design (site.config.ts theme.singlePost): its own CSS and JS (css/pages/<key>.css …) become
- * css/single.css and js/single.js, and its entry in data/pages.json becomes "_single", which the theme uses on
- * every blog post (inc/class-brand.php, templates/single-post.php). It is not a page.
+ * The single blog post design (site.config.ts theme.singlePost) is not a page: its page entry and its own CSS/JS
+ * (css/pages/<key>.css, .editor.css, js/pages/<key>.js) are dropped. Every blog post of every brand uses the theme's
+ * shared design instead (templates/single-post.php, assets/single-post/, inc/single-post.php), so no brand has a
+ * css/single.css or js/single.js.
  */
 function singlePostAssets(site: string, stage: string, key: string, more: string[] = []) {
   const file = join(stage, "data", "pages.json");
   if (!key || !existsSync(file)) return;
   const pages = JSON.parse(readFileSync(file, "utf8")) as Record<string, PageAssets>;
-  const p = pages[key];
-  if (!p) return;
-  const own = sanitizeName(key);
-  const move = (list: string[], kind: "css" | "js") =>
-    list.map((f) => {
-      if (f !== `assets/${kind}/pages/${own}.${kind}`) return f;
+  for (const k of [key, ...more]) {
+    const p = pages[k];
+    if (!p) continue;
+    const own = sanitizeName(k);
+    for (const kind of ["css", "js"] as const) {
       for (const ext of kind === "css" ? [".css", ".editor.css"] : [".js"]) {
-        const from = join(stage, f.replace(/\.(css|js)$/, ext));
-        if (existsSync(from)) {
-          cpSync(from, join(stage, "assets", kind, `single${ext}`));
-          rmSync(from);
-        }
+        const f = join(stage, "assets", kind, "pages", `${own}${ext}`);
+        if (existsSync(f)) rmSync(f);
       }
-      return `assets/${kind}/single.${kind}`;
-    });
-  p.css = move(p.css, "css");
-  p.js = move(p.js, "js");
-  delete pages[key];
-  // The other posts in the same design are not pages either.
-  for (const k of more) delete pages[k];
-  pages._single = p;
+    }
+    delete pages[k];
+  }
   writeFileSync(file, JSON.stringify(pages, null, 1) + "\n");
-  log.ok(`single blog post: ${key} → css/single.css, js/single.js (loaded on every blog post)`);
+  log.ok(`single blog post: ${key} is not a page (every post uses the theme's shared design, assets/single-post/)`);
 }
 
 /** A page key as a file name. */

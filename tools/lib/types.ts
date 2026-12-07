@@ -35,8 +35,8 @@ export interface ThemeOptions {
   primaryButton?: string;
   /**
    * The page that shows the design of a single blog post (not a page): only its article (the `content` element) is
-   * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body; its CSS and JS become the brand's
-   * single.css / single.js, which the theme loads on every blog post, with the post layout (templates/single-post.php).
+   * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body. Its CSS and JS are not kept: every
+   * blog post uses the theme's shared design (templates/single-post.php, assets/single-post/).
    */
   singlePost?: {
     page: string;

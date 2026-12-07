@@ -164,6 +164,31 @@ function astra_child_setup_pending() {
 }
 add_action( 'admin_init', 'astra_child_setup_pending', 20 );
 
+/*
+ * A new theme version (the zip uploaded again): the selected website's footer, mega menus and shared sections get the
+ * code of the new version (patterns/<slug>/), once, on the next admin page. They live in the database (made by the
+ * import), so uploading the theme alone would leave them as they were. Only the ones nobody edited in WordPress are
+ * updated (Astra_Child_Brand::refresh_post); an edited one stays as it is until an import with "Reset".
+ * Menus, Customizer settings and pages are not touched.
+ */
+function astra_child_refresh_patterns() {
+	$active = Astra_Child_Brand::active();
+	if ( ! $active || ! current_user_can( 'edit_theme_options' ) || wp_doing_ajax() ) {
+		return;
+	}
+	$version = (string) wp_get_theme( get_stylesheet() )->get( 'Version' );
+	$option  = $active->prefix . '_patterns_version';
+	if ( get_option( $option ) === $version ) {
+		return;
+	}
+	update_option( $option, $version, false );
+	$updated = array_merge( $active->setup_header( true, false ), $active->setup_shared( false ) );
+	if ( $updated ) {
+		set_transient( 'astra_child_import_created', $updated, 300 );
+	}
+}
+add_action( 'admin_init', 'astra_child_refresh_patterns', 30 );
+
 /* The import, called by the Customizer control (POST, the file as "import"). */
 add_action(
 	'rest_api_init',

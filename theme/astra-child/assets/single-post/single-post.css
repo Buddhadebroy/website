@@ -3,7 +3,8 @@
  * brand: Astra's global colours (Customize → Global → Colors, set per brand by its import file):
  *   0 brand · 1 brand darker · 2 headings · 3 text · 4 white · 5 light background · 6 dark · 7 border · 8 muted
  * Fonts are the brand's (Astra typography). The layout is the style chosen in Customize → Website Brand →
- * Blog post style: body.sp-style-sidebar (default), .sp-style-centered, .sp-style-magazine.
+ * Blog post style: the layout (body.sp-style-sidebar, .sp-style-centered, .sp-style-magazine) and the website's look
+ * (body.sp-look-<style>, see "Website looks"; the default is the selected website's own).
  *
  * Sections: .sp-hero · .sp-cover · .sp-body (.sp-toc + .sp-content) · .sp-related. Inside .sp-content: the
  * post's blocks (headings, text, lists, tables, images, quotes, code, Kadence blocks) and the FAQ
@@ -32,33 +33,50 @@
 .sp *, .sp *::before, .sp *::after { box-sizing: border-box; }
 .sp-container { width: 100%; max-width: calc(var(--sp-width) + 48px); margin-inline: auto; padding-inline: 24px; }
 
-/* ---- Hero ---------------------------------------------------------------------------------------------------- */
-.sp-hero { padding: 56px 0 40px; }
-.sp-hero .sp-container { max-width: calc(var(--sp-read) + 48px); }
-.sp-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 20px; font-size: 14px; color: var(--sp-muted); }
+/* ---- Hero: a tinted panel as wide as the body below, so title, cover and article line up ------------------- */
+.sp-hero { padding: 40px 0 0; text-align: left; }
+.sp-hero .sp-container, .sp-cover { max-width: calc(260px + 56px + var(--sp-read) + 48px); }
+.sp-hero .sp-container > * { position: relative; z-index: 1; }
+.sp-hero .sp-container { position: relative; }
+.sp-hero .sp-container::before {
+	content: "";
+	position: absolute;
+	inset: 0 24px;
+	z-index: 0;
+	border-radius: var(--sp-hero-radius, 24px);
+	background: var(--sp-hero-bg,
+		radial-gradient(520px 260px at 100% 0%, color-mix(in srgb, var(--sp-accent) 16%, transparent), transparent 70%),
+		linear-gradient(160deg, var(--sp-tint), var(--sp-soft)));
+	border: 1px solid var(--sp-hero-border, color-mix(in srgb, var(--sp-accent) 12%, var(--sp-line)));
+	box-shadow: var(--sp-hero-shadow, none);
+}
+.sp-hero .sp-container { padding: 52px calc(24px + 56px) 40px; }
+.sp-crumb { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin: 0 0 22px; font-size: 14px; color: var(--sp-muted); }
 .sp-crumb a { color: var(--sp-muted); text-decoration: none; }
 .sp-crumb a:hover { color: var(--sp-accent); }
 .sp-crumb span { opacity: .5; }
-.sp-info { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 16px; font-size: 14px; color: var(--sp-muted); }
+.sp-info { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin: 0 0 18px; font-size: 14px; color: var(--sp-muted); }
 .sp-info > span { display: inline-flex; align-items: center; gap: 6px; }
-.sp-cat { display: inline-flex; align-items: center; padding: 4px 12px; border-radius: 99px; background: var(--sp-tint); color: var(--sp-accent); font-size: 13px; font-weight: 700; line-height: 1.5; text-decoration: none; }
-a.sp-cat:hover { background: var(--sp-accent); color: var(--sp-bg); }
-.sp .sp-title { margin: 0 0 16px; color: var(--sp-head); font-size: clamp(30px, 4.2vw, 46px); line-height: 1.15; letter-spacing: -.02em; }
-.sp-excerpt { margin: 0 0 28px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--sp-text); }
-.sp-byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid var(--sp-line); }
-.sp-author { display: flex; align-items: center; gap: 12px; }
-.sp-author .sp-avatar { width: 44px; height: 44px; border-radius: 50%; }
-.sp-author b { display: block; color: var(--sp-head); font-size: 15px; }
-.sp-author span { display: block; color: var(--sp-muted); font-size: 13px; }
+.sp-cat { display: inline-flex; align-items: center; padding: 5px 13px; border-radius: var(--sp-pill, 99px); background: var(--sp-accent); color: var(--sp-bg); font-size: 13px; font-weight: 700; line-height: 1.4; text-decoration: none; }
+a.sp-cat:hover { background: var(--sp-accent-2); color: var(--sp-bg); }
+.sp .sp-title { max-width: 880px; margin: 0 0 18px; color: var(--sp-head); font-size: clamp(30px, 4.2vw, 50px); font-weight: 800; line-height: 1.12; letter-spacing: -.025em; text-align: left; }
+.sp-excerpt { max-width: 760px; margin: 0 0 30px; font-size: clamp(17px, 1.6vw, 20px); line-height: 1.6; color: var(--sp-text); }
+.sp-byline { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, var(--sp-accent) 14%, var(--sp-line)); }
+.sp-author { display: flex; align-items: center; gap: 12px; text-align: left; }
+.sp-author > div { display: flex; flex-direction: column; align-items: flex-start; text-align: left; }
+.sp-author .sp-avatar { width: 46px; height: 46px; border-radius: 50%; box-shadow: 0 0 0 3px var(--sp-bg); }
+.sp-author b { display: block; color: var(--sp-head); font-size: 15px; font-weight: 700; text-align: left; }
+.sp-author span { display: block; max-width: 420px; color: var(--sp-muted); font-size: 13px; text-align: left; }
 .sp-share { display: flex; align-items: center; gap: 8px; }
 .sp-share small { margin-right: 4px; color: var(--sp-muted); font-size: 13px; font-weight: 600; }
-.sp-share a { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--sp-line); border-radius: 50%; color: var(--sp-head); transition: background-color .2s, color .2s, border-color .2s; }
+.sp-share a { display: inline-grid; place-items: center; width: 36px; height: 36px; border: 1px solid var(--sp-line); border-radius: 50%; background: var(--sp-bg); color: var(--sp-head); transition: background-color .2s, color .2s, border-color .2s; }
 .sp-share a:hover { border-color: var(--sp-accent); background: var(--sp-accent); color: var(--sp-bg); }
 .sp-i { flex: none; }
 
-/* ---- Cover --------------------------------------------------------------------------------------------------- */
-.sp-cover { margin: 0 auto 48px; }
-.sp-cover img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: var(--sp-radius); }
+/* ---- Cover: the featured image, as wide as the hero --------------------------------------------------------- */
+.sp-cover { margin: 28px auto 56px; }
+.sp-cover img { display: block; width: 100%; height: auto; max-height: 560px; object-fit: cover; border-radius: var(--sp-hero-radius, 20px); box-shadow: 0 24px 50px -28px color-mix(in srgb, var(--sp-head) 35%, transparent); }
+.sp-hero + .sp-body { padding-top: 56px; }
 
 /* ---- Body: table of contents + article ------------------------------------------------------------------------ */
 .sp-body { display: grid; grid-template-columns: 260px minmax(0, var(--sp-read)); justify-content: center; gap: 56px; padding-bottom: 72px; }
@@ -138,10 +156,11 @@ a.sp-cat:hover { background: var(--sp-accent); color: var(--sp-bg); }
 .sp-card small { margin-top: auto; color: var(--sp-muted); font-size: 13px; }
 
 /* ==== Style: Centered ============================================================================================ */
-.sp-style-centered .sp-hero { text-align: center; }
-.sp-style-centered :is(.sp-crumb, .sp-info, .sp-byline) { justify-content: center; }
-.sp-style-centered .sp-byline { flex-direction: column; }
-.sp-style-centered .sp-cover { max-width: calc(var(--sp-read) + 248px); }
+.sp-style-centered .sp-hero .sp-container, .sp-style-centered .sp-cover { max-width: calc(var(--sp-read) + 248px); }
+.sp-style-centered .sp-hero .sp-container { text-align: center; }
+.sp-style-centered :is(.sp-title, .sp-excerpt) { margin-inline: auto; text-align: center; }
+.sp-style-centered :is(.sp-crumb, .sp-info) { justify-content: center; }
+.sp-style-centered .sp-byline { flex-direction: column; justify-content: center; }
 .sp-style-centered .sp-body { grid-template-columns: minmax(0, var(--sp-read)); gap: 32px; }
 .sp-style-centered .sp-toc { position: static; max-height: none; overflow: visible; padding: 22px 26px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-style-centered .sp-progress { position: fixed; z-index: 99; top: 0; left: 0; right: 0; height: 3px; margin: 0; border-radius: 0; background: transparent; }
@@ -151,23 +170,61 @@ a.sp-cat:hover { background: var(--sp-accent); color: var(--sp-bg); }
 .sp-style-centered .sp-toc a { margin: 0; padding: 5px 0; border: 0; }
 .sp-style-centered .sp-toc a::before { content: counter(sp-toc) ". "; color: var(--sp-accent); font-weight: 700; }
 
-/* ==== Style: Magazine ============================================================================================ */
-.sp-style-magazine .sp-hero { padding: 72px 0 64px; background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 80%, transparent); }
-.sp-style-magazine .sp-hero .sp-container { max-width: calc(var(--sp-width) * .75 + 48px); }
+/* ==== Style: Magazine: a dark hero panel, table of contents on the right ========================================== */
+.sp-style-magazine .sp { --sp-hero-bg: radial-gradient(600px 300px at 100% 0%, color-mix(in srgb, var(--sp-accent) 45%, transparent), transparent 70%), var(--sp-dark); --sp-hero-border: transparent; }
+.sp-style-magazine .sp-hero .sp-container { padding-top: 64px; padding-bottom: 48px; }
 .sp-style-magazine .sp-title { color: var(--sp-bg); font-size: clamp(32px, 5vw, 56px); }
 .sp-style-magazine :is(.sp-excerpt, .sp-author b) { color: var(--sp-bg); }
 .sp-style-magazine :is(.sp-crumb, .sp-crumb a, .sp-info, .sp-author span, .sp-hero .sp-share small) { color: color-mix(in srgb, var(--sp-bg) 70%, transparent); }
-.sp-style-magazine .sp-hero .sp-cat { background: var(--sp-accent); color: var(--sp-bg); }
 .sp-style-magazine .sp-byline { border-top-color: color-mix(in srgb, var(--sp-bg) 18%, transparent); }
-.sp-style-magazine .sp-hero .sp-share a { border-color: color-mix(in srgb, var(--sp-bg) 30%, transparent); color: var(--sp-bg); }
-.sp-style-magazine .sp-cover { margin-top: -32px; }
-.sp-style-magazine .sp-body { grid-template-columns: minmax(0, var(--sp-read)) 260px; padding-top: 24px; }
+.sp-style-magazine .sp-hero .sp-share a { border-color: color-mix(in srgb, var(--sp-bg) 30%, transparent); background: transparent; color: var(--sp-bg); }
+.sp-style-magazine .sp-body { grid-template-columns: minmax(0, var(--sp-read)) 260px; }
 .sp-style-magazine .sp-toc { order: 2; padding: 22px; border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-style-magazine .sp-toc ol { border: 0; }
 .sp-style-magazine .sp-toc a { margin: 0; padding: 7px 0; border: 0; }
 .sp-style-magazine .sp-toc a.is-active { padding-left: 10px; box-shadow: inset 3px 0 0 var(--sp-accent); }
 .sp-style-magazine .sp-content h2 { padding-top: 14px; border-top: 3px solid var(--sp-accent); }
 .sp-style-magazine .sp-related { background: var(--sp-bg); border-top: 1px solid var(--sp-line); }
+
+
+/* ==== Website looks (sp-look-<style>): each website's shapes and hero, on top of its layout. Colours stay the brand's. */
+/* MultiVendorX: 8px corners, tinted hero with a fine border, heavy tight titles (website: mvx.css, v2.css). */
+.sp-look-multivendorx .sp { --sp-radius: 8px; --sp-hero-radius: 12px; }
+.sp-look-multivendorx .sp-title { font-weight: 850; letter-spacing: -.035em; }
+.sp-look-multivendorx .sp-cat { background: var(--sp-bg); color: var(--sp-accent); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--sp-accent) 25%, transparent); }
+.sp-look-multivendorx .sp-share a { border-radius: 8px; }
+
+/* CatalogX: a white card hero with a soft shadow, 14px corners (website: .form-card, --r). */
+.sp-look-catalogx .sp { --sp-radius: 14px; --sp-hero-radius: 20px; --sp-hero-bg: var(--sp-bg); --sp-hero-border: var(--sp-line); --sp-hero-shadow: 0 20px 50px -30px color-mix(in srgb, var(--sp-head) 30%, transparent); }
+.sp-look-catalogx .sp-hero { padding-top: 48px; background: linear-gradient(180deg, var(--sp-soft), transparent 70%); }
+.sp-look-catalogx .sp-related { background: var(--sp-bg); }
+.sp-look-catalogx .sp-card { box-shadow: 0 10px 30px -22px color-mix(in srgb, var(--sp-head) 40%, transparent); }
+
+/* Notifima: 16px corners, 24px big shapes, round pills (website: --r 16px, --r-l 24px, --pill). */
+.sp-look-notifima .sp { --sp-radius: 16px; --sp-hero-radius: 24px; }
+.sp-look-notifima .sp-card { border-radius: 24px; }
+.sp-look-notifima .sp-content .vulopilot-faq__item { border-radius: 16px; }
+
+/* VuloForm: soft pastel, round 20px shapes, centered. */
+.sp-look-vuloform .sp { --sp-radius: 16px; --sp-hero-radius: 28px; --sp-hero-bg: radial-gradient(500px 240px at 50% 0%, color-mix(in srgb, var(--sp-accent) 14%, transparent), transparent 70%), var(--sp-soft); --sp-hero-border: transparent; }
+.sp-look-vuloform .sp-card { border-radius: 20px; }
+.sp-look-vuloform .sp-toc { border-radius: 20px; }
+
+/* DualCube: clean white hero with a line under it, pill buttons and category. */
+.sp-look-dualcube .sp { --sp-radius: 10px; --sp-hero-radius: 0; --sp-hero-bg: transparent; --sp-hero-border: transparent; }
+.sp-look-dualcube .sp-hero .sp-container { padding-top: 24px; padding-bottom: 32px; border-bottom: 1px solid var(--sp-line); }
+.sp-look-dualcube .sp-cat { padding: 6px 16px; border: 1px solid var(--sp-accent); background: transparent; color: var(--sp-accent); }
+.sp-look-dualcube .sp-cover img { border-radius: 10px; }
+
+/* Purnendu Dash: minimal, no panel, a narrow reading column. */
+.sp-look-purnendudash .sp { --sp-read: 700px; --sp-radius: 6px; --sp-hero-radius: 0; --sp-hero-bg: transparent; --sp-hero-border: transparent; }
+.sp-look-purnendudash .sp-hero .sp-container { padding-bottom: 16px; }
+.sp-look-purnendudash .sp-title { font-weight: 700; }
+.sp-look-purnendudash .sp-related { background: var(--sp-bg); border-top: 1px solid var(--sp-line); }
+
+/* VuloLabs: a bold dark hero (the magazine layout) with 12px corners. */
+.sp-look-vulolabs .sp { --sp-radius: 12px; --sp-hero-radius: 16px; }
+.sp-look-vulolabs .sp-title { font-weight: 850; letter-spacing: -.03em; }
 
 /* ---- Tablet and phone -------------------------------------------------------------------------------------------- */
 @media (max-width: 1024px) {
@@ -183,9 +240,11 @@ a.sp-cat:hover { background: var(--sp-accent); color: var(--sp-bg); }
 }
 @media (max-width: 640px) {
 	.sp-container { padding-inline: 18px; }
-	.sp-hero { padding: 36px 0 28px; }
-	.sp-style-magazine .sp-hero { padding: 44px 0 48px; }
-	.sp-cover { margin-bottom: 32px; }
+	.sp-hero { padding-top: 20px; }
+	.sp-hero .sp-container::before { inset: 0 12px; border-radius: 18px; }
+	.sp-hero .sp-container, .sp-style-magazine .sp-hero .sp-container { padding: 32px 34px 28px; }
+	.sp-cover { margin: 20px auto 32px; }
+	.sp-hero + .sp-body { padding-top: 32px; }
 	.sp-content { font-size: 17px; }
 	.sp-content h2 { margin-top: 44px; }
 	.sp-byline { flex-direction: column; align-items: flex-start; }
