@@ -27,18 +27,35 @@ export interface SiteContext {
 }
 
 export interface ThemeOptions {
-  /** Theme folder and zip name, e.g. "multivendorx-astra-child". */
-  slug: string;
-  /** Short prefix for PHP functions, CSS classes and block attributes, e.g. "mvx". */
+  /** Short prefix for the brand's shortcodes, Kadence block IDs and stored WordPress data, e.g. "mvx". */
   prefix: string;
-  /** Theme name shown in WordPress. */
-  name: string;
-  version: string;
-  textDomain: string;
-  description?: string;
-  author?: string;
   /** Page files that should not get Kadence code (default: none). */
   skipPages?: string[];
+  /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
+  primaryButton?: string;
+  /**
+   * The page that shows the design of a single blog post (not a page): only its article (the `content` element) is
+   * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body; its CSS and JS become the brand's
+   * single.css / single.js, which the theme loads on every blog post, with the post layout (templates/single-post.php).
+   */
+  singlePost?: {
+    page: string;
+    content: string;
+    /** More pages that are blog posts in the same design: only their article is converted (posts/<key>.html). */
+    more?: string[];
+    /** Element whose text is the post's category (a breadcrumb: the text after the last "/"), and its excerpt. */
+    category?: string;
+    excerpt?: string;
+    /** The related-posts section (the theme prints its own): not part of the "Blog post end" pattern. */
+    related?: string;
+  };
+  /**
+   * WordPress addresses that differ from the file name: { changelog: "release-notes" } makes changelog.html the
+   * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
+   */
+  slugs?: Record<string, string>;
+  /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
+  phpLinks?: Record<string, string>;
 }
 
 export interface SiteConfig {
@@ -50,7 +67,7 @@ export interface SiteConfig {
   pages(ctx: SiteContext): Page[];
   /** Full HTML of one page. {i:name} icons are turned into SVG afterwards. */
   render(page: Page, ctx: SiteContext): string;
-  /** Child theme settings. */
+  /** Theme settings for this brand (theme/astra-child/brands/<site>/). */
   theme: ThemeOptions;
   /**
    * Which elements are graphics (UI mockups, dashboards, drawings). Each becomes its own Gutenberg block
@@ -58,6 +75,8 @@ export interface SiteConfig {
    * like "div.ui[aria-hidden]". Elements with data-graphic="name" are always graphics (and get that name).
    */
   graphics?: string[];
+  /** Lists of blog cards: each becomes a Kadence Posts block showing the newest posts (selectors as in graphics), per page key. */
+  posts?: Record<string, string[]>;
 }
 
 export const defineSite = (config: SiteConfig): SiteConfig => config;

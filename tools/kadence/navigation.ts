@@ -15,6 +15,8 @@ import type { Rewriter } from "./rewrite.ts";
 export interface MenuLink {
   title: string;
   url: string;
+  /** "_blank": opens in a new tab, like the site's link. */
+  target?: string;
 }
 
 export interface MenuItem extends MenuLink {
@@ -40,6 +42,8 @@ export interface Navigation {
   linkClass: string;
   /** The site's first menu link (its computed style becomes the Astra menu settings). */
   firstLink?: Element;
+  /** firstLink is the active (current page) link: replaced by the first link that is not. */
+  firstLinkActive?: boolean;
 }
 
 const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
@@ -58,19 +62,23 @@ function href(el: Element, rw: Rewriter) {
   return h && h !== "#" ? rw.url(decodeHTML(h)) : "#";
 }
 
-/** The panel's links that have a bold title: the item's sub items (one per URL). */
+/**
+ * The panel's links: the item's sub items (one per URL), for phones. A link with a bold title gives that title; a
+ * short text-only link (an icon + "Documentation") gives its text.
+ */
 function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
   const out: MenuLink[] = [];
   const seen = new Set<string>();
   for (const a of findAll((e) => e.name === "a", panel.children)) {
     const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true);
-    if (!b) continue;
-    const title = label(b);
+    const text = label(a);
+    if (!b && (!text || text.length > 40 || findOne((e) => ["div", "p", "img"].includes(e.name), a.children, true))) continue;
+    const title = b ? label(b) : text;
     const url = href(a, rw);
     const key = url === "#" ? `#${title}` : url;
     if (!title || seen.has(key)) continue;
     seen.add(key);
-    out.push({ title, url });
+    out.push({ title, url, ...(a.attribs.target === "_blank" ? { target: "_blank" } : {}) });
   }
   return out;
 }
@@ -82,8 +90,12 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
     const inPanel = (e: Element) => !!panel && isInside(e, panel);
     const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
     if (!link) continue;
-    if (!out.firstLink) {
+    // The link whose look becomes the menu's normal look: the first one that is not the current page's (Notifima's
+    // home page marks "Home" active with class "on"); the active one only when every link is active.
+    const active = classList(link).some((c) => /^(on|active|current|is-active)$/.test(c)) || link.attribs["aria-current"] != null;
+    if (!out.firstLink || (!active && out.firstLinkActive)) {
       out.firstLink = link;
+      out.firstLinkActive = active;
       out.linkClass = classList(link).join(" ");
     }
     const title = label(link);

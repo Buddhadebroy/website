@@ -150,7 +150,8 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
     return { row: "horizontal", "row-reverse": "horizontal-reverse", column: "vertical", "column-reverse": "vertical-reverse" }[v.flexDirection ?? ""];
   });
   const horizontal = dir.some((x) => /^horizontal/.test(String(x)));
-  if (!has(dyn, "display", "flex-direction") && dir.some((x) => x !== "" && x !== "vertical")) a.direction = dir;
+  // A rule that shows/hides the element (display) is kept on the block itself, so the direction is still a setting.
+  if (!has(dyn, "flex-direction") && dir.some((x) => x !== "" && x !== "vertical")) a.direction = dir;
   const isRow = (i: number) => /^horizontal/.test(String(dir.slice(0, i + 1).filter((x) => x !== "").pop() ?? ""));
   const valign = (v?: string) =>
     ({ normal: "stretch", stretch: "stretch", "flex-start": "top", start: "top", center: "center", "flex-end": "bottom", end: "bottom" })[v ?? ""];
@@ -306,3 +307,47 @@ export function buttonAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
   if (typed) a.typography = [typo];
   return a;
 }
+
+/** One px value that is the same on every device (tablet and mobile inherit), else undefined. */
+function sameEverywhere(c: Computed, f: (v: Values) => string | undefined): number | undefined {
+  const v = per(c, (x) => px(f(x)));
+  return typeof v[0] === "number" && v[1] === "" && v[2] === "" ? v[0] : undefined;
+}
+
+/**
+ * The theme's Icon block: the icon's width/height and, for a box that holds only the icon (<span class="ico">),
+ * the box's background colour, width, height and corner radius — one block, no Section around it.
+ * Sizes that change between devices, and properties the site changes on hover, stay in the site CSS.
+ */
+export function iconAttrs(icon: Computed | undefined, box: Computed | undefined, boxDyn: Dynamic): Attrs {
+  const a: Attrs = {};
+  if (icon) {
+    const w = sameEverywhere(icon, (v) => v.boxWidth);
+    const h = sameEverywhere(icon, (v) => v.boxHeight);
+    if (w) a.iconWidth = w;
+    if (h) a.iconHeight = h;
+  }
+  if (box) {
+    if (!has(boxDyn, "background")) {
+      const bg = BG(box.desktop);
+      if (bg && bg !== "transparent") a.background = bg;
+    }
+    if (!has(boxDyn, "width")) {
+      const w = sameEverywhere(box, (v) => v.boxWidth);
+      if (w) a.boxWidth = w;
+    }
+    if (!has(boxDyn, "height")) {
+      const h = sameEverywhere(box, (v) => v.boxHeight);
+      if (h) a.boxHeight = h;
+    }
+    if (!has(boxDyn, "border-radius")) {
+      const r = per(box, (v) => {
+        const b = box4(v);
+        return b && b.every((n) => n === b[0]) ? b[0] : undefined;
+      });
+      if (typeof r[0] === "number" && r[1] === "" && r[2] === "") a.boxRadius = r[0];
+    }
+  }
+  return a;
+}
+const box4 = (v: Values) => box(v, [...RADII] as never);

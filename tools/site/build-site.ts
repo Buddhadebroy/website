@@ -45,6 +45,6 @@ export async function buildSite(site: string, only: string[] = []): Promise<stri
     writeFileSync(join(ctx.dir, page.file), icon(config.render(page, ctx)));
     built.push(page.file);
   }
-  log.ok(`${built.length} pages → websites/${site}/`);
+  log.ok(`${built.length} pages → website/${site}/`);
   return built;
 }

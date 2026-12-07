@@ -7,19 +7,25 @@ import type { SiteConfig } from "./types.ts";
 export const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..", "..");
 /** The converter (this folder). */
 export const KIT = join(ROOT, "tools");
+/** The theme source (theme/astra-child/): one Astra child theme for every brand. */
+export const THEME = join(ROOT, "theme", "astra-child");
+/** The theme's folder and zip name in WordPress (wp-content/themes/astra-child/). */
+export const THEME_SLUG = "astra-child";
+/** The installable theme zip: theme/astra-child.zip. */
+export const THEME_ZIP = join(ROOT, "theme", `${THEME_SLUG}.zip`);
 /**
- * What the user gets, one folder per site: delivery/<site>/<slug>-<version>.zip, kadence/<page>.html, GUIDE.md.
- * Internal build files (manifest, capture cache, theme staging, dev checks) are in delivery/<site>/.build/.
+ * The Kadence code, one folder per brand: theme/kadence-code/<site>/<page>.html, mega-menus/<name>.html, GUIDE.md.
+ * Internal build files (manifest, capture cache, dev checks) are in theme/kadence-code/<site>/.build/.
  */
-export const DIST = join(ROOT, "delivery");
+export const DIST = join(ROOT, "theme", "kadence-code");
 /** Internal build files of a site. */
 export const buildDir = (site: string) => join(DIST, site, ".build");
 /** The websites (GitHub Pages publishes this folder). */
-export const SITES = join(ROOT, "websites");
+export const SITES = join(ROOT, "website");
 /** Brand source files (logos, website images, design-token notes) — see tools/lib/brands.ts. */
 export const COMPANY_ASSETS = join(ROOT, "CompanyAssets");
 
-/** Folders in websites/ that have a site.config.ts. */
+/** Folders in website/ that have a site.config.ts. */
 export function listSites(): string[] {
   return readdirSync(SITES, { withFileTypes: true })
     .filter((d) => d.isDirectory() && existsSync(join(SITES, d.name, "site.config.ts")))

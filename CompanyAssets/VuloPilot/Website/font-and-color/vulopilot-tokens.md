@@ -21,10 +21,10 @@
   this project uses a multi-step radius scale (8–24px); VuloPilot deliberately uses sharp, barely-rounded corners.
 
 ## No live website yet
-There's no `websites/vulopilot/` in the builder pipeline — this theme hasn't been turned into a static HTML
+There's no `website/vulopilot/` in the builder pipeline — this theme hasn't been turned into a static HTML
 site in this project, so there's nothing to wire a logo into yet. The former theme archive has been removed. The values above are a retained summary, not the original source files.
 
 ## Logo
 Consolidated from a flat pile of loose files into `Logo/`: `vulopilot-logo.png` (+ `-ink`, `-reverse`, `-white` variants), `vulopilot-mark.png`/`.svg` (+ `-ink`, `-reverse`, `-white` variants). The whole previous `old logo/` set (black/white full-logo svgs, two Vectorizer.io exports) was kept, moved to `Logo/source/old-logo/` rather than deleted — unclear which of those predates the current `vulopilot-logo*`/`vulopilot-mark*` set, flagging rather than guessing. `.psd` source files (`bannerrss.psd`, `brand-icon.psd`, `brand-logo.psd`) moved to `Logo/source/`.
 
-No live `websites/vulopilot/` site exists yet in the builder pipeline, so there is nothing to wire a logo into.
+No live `website/vulopilot/` site exists yet in the builder pipeline, so there is nothing to wire a logo into.

@@ -1,12 +1,11 @@
-# Publishes websites/ as the GitHub Pages site, so the URLs stay
-# https://buddhadebroy.github.io/website/multivendorx/ (not …/websites/multivendorx/).
+# Publishes website/ as the GitHub Pages site: https://buddhadebroy.github.io/website/multivendorx/
 # One-time setting: Settings → Pages → Source → GitHub Actions.
 name: Pages
 
 on:
   push:
     branches: [main]
-    paths: ["websites/**", ".github/workflows/pages.yml"]
+    paths: ["website/**", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -29,6 +28,6 @@ jobs:
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: websites
+          path: website
       - id: deployment
         uses: actions/deploy-pages@v4

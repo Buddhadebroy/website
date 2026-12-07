@@ -1,6 +1,6 @@
 # MultivendorX — design tokens
 
-Source: `websites/multivendorx/assets/css/mvx.css` `:root` (the file every page loads — this is the real,
+Source: `website/multivendorx/assets/css/mvx.css` `:root` (the file every page loads — this is the real,
 active color/type system), plus `v2.css` for the two decorative gradients.
 
 ## Colors

@@ -1,6 +1,6 @@
 # Notifima — design tokens
 
-Source: `websites/notifima/assets/css/notifima.css` `:root` (the file every page loads).
+Source: `website/notifima/assets/css/notifima.css` `:root` (the file every page loads).
 
 ## Colors
 

@@ -1,0 +1,36 @@
+/* VuloForm: the Rank Math FAQ block (class kit-faq), drawn like the site's FAQ cards. */
+.kit-faq .rank-math-list { display: flex; flex-direction: column; gap: .5rem; }
+.kit-faq .rank-math-list-item, .kit-faq .rank-math-faq-item { margin: 0; background: var(--ast-global-color-4); border: 1px solid var(--ast-global-color-7); border-radius: .75rem; overflow: hidden; }
+.kit-faq .active { border-color: var(--ast-global-color-0); }
+.kit-faq .rank-math-question { display: flex; justify-content: space-between; align-items: center; gap: .5rem; margin: 0; padding: 1.25rem; font-size: 1rem; line-height: 1.5; font-weight: 700; color: var(--ast-global-color-2); cursor: pointer; }
+.kit-faq .rank-math-question::after { content: "+"; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .4375rem; display: grid; place-items: center; margin-left: .813rem; background: var(--ast-global-color-5); color: var(--ast-global-color-0); font-size: 1.1rem; }
+.kit-faq .active > .rank-math-question { color: var(--ast-global-color-0); }
+.kit-faq .active > .rank-math-question::after { content: "\2212"; background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
+.kit-faq .rank-math-answer { padding: 1.25rem; border-top: 1px solid var(--ast-global-color-7); color: var(--ast-global-color-3); }
+
+/* Blog list (Kadence Posts, class kit-posts): the website's post cards. */
+.kit-posts.wp-block-kadence-posts { gap: 20px; margin: 48px 0 0; padding: 0; list-style: none; }
+.kit-posts .loop-entry { display: flex; flex-direction: column; overflow: hidden; background: var(--ast-global-color-4); border: 1px solid var(--ast-global-color-7); border-radius: 24px; box-shadow: none; transition: transform .2s, box-shadow .2s; }
+.kit-posts .loop-entry:hover { transform: translateY(-2px); box-shadow: 0 12px 30px -18px rgba(15, 23, 42, .35); }
+.kit-posts .entry-content-wrap { padding: 24px; }
+.kit-posts .entry-taxonomies a { font-size: 12px; font-weight: 600; letter-spacing: .04em; text-transform: uppercase; color: var(--ast-global-color-0); background: none; padding: 0; }
+.kit-posts .entry-title { margin-top: 8px; }
+.kit-posts .entry-title a { color: var(--ast-global-color-2); text-decoration: none; }
+.kit-posts .entry-summary { color: var(--ast-global-color-3); font-size: 15px; }
+
+/* Header, as on the website: transparent and full width at the top; once scrolled (header.js adds .scrolled) or
+   with the mobile menu open, the white floating pill. Same size as the website's pill (16px from the top, 62px tall). */
+#page #masthead#masthead .ast-primary-header-bar { margin-top: 16px; background: transparent; }
+#page #masthead#masthead:is(.scrolled, .is-scrolled, .is-open) .ast-primary-header-bar {
+	background: color-mix(in srgb, var(--ast-global-color-4) 75%, transparent);
+	border-color: color-mix(in srgb, var(--line) 80%, transparent);
+	box-shadow: 0 10px 40px -20px color-mix(in srgb, var(--ink) 35%, transparent);
+	-webkit-backdrop-filter: blur(24px);
+	backdrop-filter: blur(24px);
+}
+#page #masthead#masthead .site-primary-header-wrap { min-height: 40px; padding-left: 0; padding-right: 0; }
+#page #masthead#masthead .ast-builder-grid-row { min-height: 40px; }
+#page #masthead#masthead .site-branding { padding-top: 0; padding-bottom: 0; }
+@media (max-width: 720px) {
+	#page #masthead#masthead .ast-primary-header-bar { width: auto; margin: 10px 12px 0; }
+}

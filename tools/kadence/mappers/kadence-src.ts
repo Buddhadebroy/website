@@ -1,0 +1,102 @@
+/**
+ * Pages copied from a WordPress site that already uses Kadence (website/vuloform): their HTML is Kadence's own
+ * markup. A Row Layout (.kb-row-layout-wrap > .kt-row-column-wrap > columns) becomes a Row Layout again and a
+ * Section (.wp-block-kadence-column > .kt-inside-inner-col) a Section, each ONE block with its original classes
+ * (kadence-column16_…, kb-row-layout-id16_…), so the old site's block CSS still matches. Kadence's own wrappers are
+ * not converted a second time, and these blocks get no settings from computed styles: the old CSS styles them.
+ */
+import type { Element } from "domhandler";
+import { decodeHTML } from "entities";
+import { column, commentAttrs, SECTION_TAGS } from "../blocks.ts";
+import { blockInfo } from "./attrs.ts";
+import { columnAttrs } from "../style-map.ts";
+import { isElement } from "./classify.ts";
+import { takePage, type ConvertContext } from "./context.ts";
+import { childBlocks, elementBlock } from "./index.ts";
+
+const kids = (el: Element) => el.children.filter(isElement);
+const has = (el: Element, c: string) => (el.attribs.class ?? "").split(/\s+/).includes(c);
+const OWN = /^(wp-block-kadence-column|wp-block-kadence-rowlayout|kb-row-layout-wrap|inner-column-\d+|kb-section-has-link)$/;
+const keep = (cls?: string) => (cls ?? "").split(/\s+/).filter((c) => c && !OWN.test(c)).join(" ") || undefined;
+
+export const isKadenceColumn = (el: Element) => has(el, "wp-block-kadence-column") && kids(el).some((k) => has(k, "kt-inside-inner-col"));
+export const isKadenceRow = (el: Element) => has(el, "kb-row-layout-wrap") && kids(el).some((k) => has(k, "kt-row-column-wrap"));
+
+export function kadenceColumnBlock(el: Element, ctx: ConvertContext): string {
+  ctx.stats.blocks++;
+  const inner = kids(el).find((k) => has(k, "kt-inside-inner-col"))!;
+  const overlay = kids(el).find((k) => k.name === "a" && has(k, "kb-section-link-overlay"));
+  const info = blockInfo(el, ctx, "kadence", el.name);
+  const tag = SECTION_TAGS.has(el.name) ? el.name : "div";
+  return column(
+    ctx.nextId(),
+    {
+      tag,
+      className: keep(info.className),
+      anchor: info.anchor,
+      link: overlay?.attribs.href ? decodeHTML(overlay.attribs.href) : undefined,
+      linkTarget: overlay?.attribs.target === "_blank",
+      attrs: { ...layoutOf(inner, ctx, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) },
+    },
+    childBlocks(inner, ctx),
+  );
+}
+
+/**
+ * Kadence prints a Section's direction, wrapping, alignment and gaps for every Section (flex-direction:column when
+ * none is set), and that beats the old site CSS: they are set from the layout the HTML site really has (measured
+ * on its .kt-inside-inner-col).
+ */
+const LAYOUT_KEYS = ["direction", "wrapContent", "justifyContent", "verticalAlignment", "verticalAlignmentTablet", "verticalAlignmentMobile", "gutter", "gutterVariable", "rowGap", "rowGapVariable"];
+function layoutOf(inner: Element, ctx: ConvertContext, dyn: Set<string>) {
+  const c = ctx.computed.get(inner.attribs["data-kid"] ?? "");
+  const all = columnAttrs(c, dyn) as Record<string, unknown>;
+  return Object.fromEntries(LAYOUT_KEYS.filter((k) => all[k] !== undefined).map((k) => [k, all[k]]));
+}
+
+/** Kadence's layout classes on .kt-row-column-wrap → the Row's settings. */
+function layout(wrap: Element) {
+  const c = wrap.attribs.class ?? "";
+  const get = (re: RegExp) => re.exec(c)?.[1];
+  return {
+    columns: Number(get(/\bkt-has-(\d)-columns\b/) ?? 1),
+    colLayout: get(/\bkt-row-layout-(\S+)/) ?? "equal",
+    tabletLayout: get(/\bkt-tab-layout-(\S+)/),
+    mobileLayout: get(/\bkt-mobile-layout-(\S+)/),
+    verticalAlignment: get(/\bkt-row-valign-(\S+)/),
+    inheritMaxWidth: /\bkb-theme-content-width\b/.test(c) || undefined,
+  };
+}
+
+export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
+  ctx.stats.blocks++;
+  const wrap = kids(el).find((k) => has(k, "kt-row-column-wrap"))!;
+  const info = blockInfo(el, ctx, "kadence", el.name);
+  const uid = ctx.nextId();
+  const wasRow = ctx.inRow;
+  ctx.inRow = true;
+  const before: string[] = [];
+  const cols = kids(wrap).map((k) => {
+    if (isKadenceColumn(k)) return kadenceColumnBlock(k, ctx);
+    // Anything else in the row (rare): its own Section.
+    return column(ctx.nextId(), { tag: "div", attrs: {} }, [elementBlock(k, ctx)].filter(Boolean));
+  });
+  ctx.inRow = wasRow;
+  const l = layout(wrap);
+  const attrs = {
+    uniqueID: uid,
+    ...l,
+    tabletLayout: l.tabletLayout === "inherit" ? undefined : l.tabletLayout,
+    columns: Math.max(1, cols.length),
+    align: has(el, "alignfull") ? "full" : undefined,
+    htmlTag: el.name !== "div" ? el.name : undefined,
+    // No Kadence padding: the old block CSS sets it on .kt-row-column-wrap.
+    padding: ["", "", "", ""],
+    kbVersion: 2,
+    kitAttrs: info.kitAttrs,
+    ...takePage(ctx),
+    className: keep(info.className)?.replace(/\balignfull\b/, "").trim() || undefined,
+    anchor: info.anchor,
+  };
+  return [...before, `<!-- wp:kadence/rowlayout${commentAttrs(attrs)} -->\n${cols.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`].join("\n\n");
+}

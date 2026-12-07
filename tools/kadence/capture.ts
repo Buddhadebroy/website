@@ -34,9 +34,10 @@ export const PROPS = [
   "boxShadow", "textShadow",
 ] as const;
 export type Prop = (typeof PROPS)[number];
-/** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar). */
+/** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping";
+/** "gridCols": the number of columns of a grid (the same at every width of a breakpoint, unlike their sizes). */
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth" | "strokeColor";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -106,16 +107,28 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       const x = (cs as unknown as Record<string, string>)[p];
       if (x !== defaults[p]) v[p] = x;
     }
+    if (cs.display.indexOf("grid") !== -1 && cs.gridTemplateColumns !== "none") v.gridCols = String(cs.gridTemplateColumns.trim().split(/\s+/).length);
+    if (v.gridCols) {
+      const t = cs.gridTemplateColumns.trim().split(/\s+/).map(parseFloat);
+      v.gridEq = t.every((x) => Math.abs(x - t[0]) < 1.5) ? "1" : "0";
+    }
+    if ([cs.gridColumnStart, cs.gridColumnEnd, cs.gridRowStart, cs.gridRowEnd, cs.order].some((x) => x !== "auto" && x !== "0")) v.gridPlaced = "1";
     const mark = el.querySelector("mark");
     if (mark) {
       const ms = getComputedStyle(mark);
       v.markColor = ms.color;
       v.markBackground = ms.backgroundColor;
     }
-    // Header elements: their size (Astra's header height and logo width settings).
-    if (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING) {
+    // Header elements: their size (Astra's header height and logo width settings). Icons and boxes that hold only
+    // an icon: their size too (the Icon block's icon and background width/height).
+    const kids = Array.from(el.children);
+    const iconOnly =
+      el.tagName.toLowerCase() === "svg" ||
+      (kids.length === 1 && kids[0].tagName.toLowerCase() === "svg" && !(el.textContent ?? "").trim());
+    if (iconOnly || (main && main.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_PRECEDING)) {
       const r = el.getBoundingClientRect();
       if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
+      if (el.tagName.toLowerCase() === "svg") (v.strokeWidth = cs.strokeWidth), (v.strokeColor = cs.stroke);
       if (r.width) v.boxWidth = `${Math.round(r.width)}px`;
     }
     out[el.dataset.kid!] = v;

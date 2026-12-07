@@ -20,8 +20,16 @@
  */
 import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
+import { INLINE_TAGS } from "./mappers/classify.ts";
 
-export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list";
+/**
+ * Elements Kadence prints as <span> that were another tag on the website (a card title <b> → an Advanced Heading
+ * <span class="kit-b">, mappers/attrs.ts): a site rule for "span" (".ab-life .t span", the icon box) is not for them.
+ */
+const NOT_SPAN = [...INLINE_TAGS].filter((t) => t !== "span").map((t) => `.kit-${t}`).join(", ");
+
+/** "kadence": a block copied from a Kadence site (mappers/kadence-src.ts): its CSS already fits the markup. */
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence" | "form";
 
 /** One converted element: what it became and how CSS can select it. */
 export interface Entry {
@@ -169,7 +177,7 @@ const INNER_COL = ":where(.kt-inside-inner-col)";
 const ROW_WRAP = ":where(.kt-row-column-wrap)";
 const ROW_COL = `${ROW_WRAP} > :where(.kit-row-col) > ${INNER_COL}`;
 /** Block types that put wrappers between an element and its children. */
-const WRAPPED = new Set<string>(["column", "row", "list"]);
+const WRAPPED = new Set<string>(["column", "row", "list", "grid"]);
 const ROW_PAD = /^padding.*$/;
 const ROW_LAYOUT = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*)$/;
 const MAX_VARIANTS = 16;
@@ -187,6 +195,7 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
   };
 
+  dropFormControlRules(root, entries);
   const added = new WeakSet<Rule>();
   root.walkRules((rule) => {
     if (isKeyframes(rule) || added.has(rule)) return;
@@ -226,14 +235,81 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     if (!rule.nodes.length) rule.remove();
   });
 
+  // The site's universal reset (* { margin:0; padding:0 } …): layer "reset". The theme puts that layer just under
+  // "site" on converted pages (same result as before) and under everything on other pages, so WordPress/Astra content
+  // there (a plain Refund Policy page …) keeps Astra's container and spacing (inc/class-brand.php, wp_head).
+  let reset = "";
+  if (opts.layer) {
+    const universal = /^\*?(::?(before|after|backdrop|marker))?$/;
+    root.each((node) => {
+      if (node.type !== "rule") return;
+      const sels = (node as Rule).selectors.map((x) => x.trim().replace(/\s+/g, ""));
+      if (sels.length && sels.every((x) => x !== "" && universal.test(x))) {
+        reset += node.toString() + "\n";
+        node.remove();
+      }
+    });
+  }
+
   let out = root.toString();
   if (opts.layer) {
     // @charset / @import must stay first, outside the layer.
     const head: string[] = [];
     out = out.replace(/@(charset|import)\s[^;]+;\s*/g, (m) => (head.push(m.trim()), ""));
-    out = `${head.join("\n")}${head.length ? "\n" : ""}@layer ${opts.layer} {\n${out}\n}\n`;
+    out = `${head.join("\n")}${head.length ? "\n" : ""}${reset ? `@layer reset {\n${reset}}\n` : ""}@layer ${opts.layer} {\n${out}\n}\n`;
   }
   return out;
+}
+
+/** Tags of a form's controls: VuloForm prints them now (mappers/form.ts), styled by assets/vuloform/vuloform.css. */
+const FORM_CONTROLS = new Set(["input", "select", "textarea", "button", "label", "fieldset", "legend", "option"]);
+
+/**
+ * Every form is a VuloForm block (mappers/form.ts): the site's own rules for the controls of its forms would style the
+ * VuloForm fields too (".sp-form input", ".news button:hover"), so they go; the one form design is
+ * assets/vuloform/vuloform.css. A selector goes when it names a control tag (or something inside one) and one of its compounds is a
+ * <form> (the tag, or a class only <form> elements carry). Controls outside forms (a pricing toggle's <input>,
+ * a menu <button>) keep their rules.
+ */
+function dropFormControlRules(root: postcss.Root, entries: Entry[]) {
+  const formOnly = new Set(entries.filter((e) => e.tag === "form").flatMap((e) => e.classes));
+  for (const e of entries) if (e.tag !== "form" && e.type !== "form") for (const c of e.classes) formOnly.delete(c);
+  // The boxes around a form that hold no other control (".news" around "<label><form>"): mappers/form.ts.
+  for (const e of entries) if (e.type === "form") for (const c of e.classes) formOnly.add(c);
+  const inForm = (sel: string): boolean => {
+    let drop = false;
+    selectorParser((s) => {
+      s.each((one) => {
+        const { parts } = compounds(one);
+        // A control, or anything inside one (".sp-form label em").
+        if (!parts.some((p) => FORM_CONTROLS.has(describe(p).tag ?? ""))) return;
+        drop = parts.some((p) => {
+          const c = describe(p);
+          return c.tag === "form" || c.classes.some((x) => formOnly.has(x));
+        });
+      });
+    }).processSync(sel);
+    return drop;
+  };
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    let sels: string[];
+    try {
+      sels = rule.selectors;
+    } catch {
+      return;
+    }
+    const keep = sels.filter((s) => {
+      try {
+        return !inForm(s);
+      } catch {
+        return true;
+      }
+    });
+    if (keep.length === sels.length) return;
+    if (keep.length) rule.selectors = keep;
+    else rule.remove();
+  });
 }
 
 /**
@@ -271,13 +347,18 @@ function rewriteSelector(
           const anyL = L.has("any");
           if (L.has("column") || anyL) via.push(`${INNER_COL} > `);
           if (L.has("row")) via.push(`${ROW_WRAP} > `, `${ROW_COL} > `);
+          if (L.has("grid")) via.push(`${ROW_WRAP} > `);
           if (L.has("list")) via.push(info[i].tag === "li" ? ":where(.kt-svg-icon-list-text) > " : ":where(ul.kt-svg-icon-list) > ");
           if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
-          const keepDirect = anyL || [...L].some((t) => !WRAPPED.has(t));
+          const ownWrap = info[i + 1].classes.some((c) => c === "kt-inside-inner-col" || c === "kt-row-column-wrap");
+          // <main>: also the plain form (main > section), for templates that print HTML, not blocks (templates/single-post.php).
+          // A left side that matches no converted element (Kadence's own wrappers, a graphic's inner parts …) keeps the
+          // rule as written: without a direct step the whole selector would be dropped.
+          const keepDirect = anyL || ownWrap || L.size === 0 || info[i].tag === "main" || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
-          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image) > `]))];
+          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image, figure.wp-block-kadence-image) > `]))];
           if (steps.length > 1 || steps[0] !== "") changed = true;
         }
         const glue = comb === " " ? " " : ` ${comb} `;
@@ -316,6 +397,14 @@ function rewriteSelector(
         }
         changed = true;
       }
+      // Grid row (gridrow.ts): padding and grid go to the wrap that holds its columns.
+      if (subject.has("grid") && !hasPseudoElement) {
+        for (const v of variants) {
+          rowPad.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+          rowLayout.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+        }
+        changed = true;
+      }
       outer.push(...variants);
     });
   }).processSync(selector);
@@ -330,9 +419,18 @@ function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () =
       if (n.type === "tag" && n.value !== "*") {
         const t = n.value.toLowerCase();
         if (asFigure && t === "img") return ":where(figure)";
+        // Kadence's own text span in an Icon List item is not one of the site's <span>s (a rule for the icon box
+        // the site had there, "li span{color:…}", would colour the item's text). Nor are the spans only the block
+        // editor has around a heading's text and a button. Same specificity as before.
+        // Likewise a rule for <div> must not style the wrapper <div>s Kadence adds (double padding, lost grids).
+        const notKadence = t === "div" ? ":not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list)" : t === "span" ? `:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, ${NOT_SPAN})` : "";
         if (changedTags.has(t)) {
           onChange();
-          return `:where(${t}, .kit-${t})`;
+          return `:where(${t}${notKadence}, .kit-${t})`;
+        }
+        if (notKadence) {
+          onChange();
+          return `${n.toString()}:where(${notKadence})`;
         }
       }
       return n.toString();

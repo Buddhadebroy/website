@@ -1,0 +1,63 @@
+# Astra Child
+
+One Astra child theme for every brand website. Pages are Kadence blocks (theme/kadence-code/<site>/).
+
+## Install
+
+1. Install and activate **Kadence Blocks** and **Rank Math SEO** (its FAQ block); install **Astra** (the parent theme).
+2. Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → Activate.
+3. Appearance → Customize → **Website Brand** → choose the brand → Publish.
+
+Only the selected brand's CSS, JS, header and footer load. Every brand's blocks stay available in the editor.
+Coming from the earlier *Universal Astra Child* theme: the brand chosen there is kept, and block names, shortcodes
+and everything stored in WordPress (mega menus, synced patterns, Astra settings) still work.
+
+## Folders
+
+```
+functions.php          loads the files below
+style.css              theme header (Version is raised on every build)
+inc/brands.php         brand registry (brands/<slug>/brand.json) and the Website Brand selector
+inc/setup.php          theme supports; the selected brand's optional style.css / script.js
+inc/class-brand.php    the runtime every brand shares (one Astra_Child_Brand per brand)
+inc/kit.php            brand bootstrap, Kadence filters, CSS layers (registered once for all brands)
+assets/kit/            shared CSS/JS for converted pages (bridge, editor, header, sprite …)
+blocks/register.php    registers every block for every brand (<slug>/icon, <slug>/graphic; one astra-child/release-notes for all)
+blocks/icon/           Icon block: SVG + icon width/height/colour + background colour/width/height/radius
+blocks/release-notes/  Release Notes block: changelog from a Git link, or written in the block itself (the
+                       "Pro Release Notes" block); templates/<name>.css are the designs
+blocks/graphic/        Graphic block: one of the brand's graphics (graphics/<slug>/)
+brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js
+                       (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
+                       optional: functions.php (PHP only for that brand, loaded when it is selected; DualCube uses it)
+graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
+patterns/<slug>/       generated block code: footer, mega menus, shared sections
+```
+
+## Rules
+
+- Kadence block settings first. Add a class only when Kadence has no setting for it; its CSS/JS goes in
+  `brands/<slug>/style.css` / `script.js`.
+- Code that is the same for every brand lives once, in `inc/`, `assets/kit/` or `blocks/` — never per brand.
+- A new brand needs no PHP: the converter writes `brands/<slug>/brand.json` and its generated files.
+- Everything WordPress stores keeps the brand's prefix (`<prefix>_mega` post type, `_<prefix>_*` meta,
+  `<prefix>_*_done` options), so existing sites keep working.
+
+## Colours, fonts, buttons, patterns (Customizer)
+
+No colour or font is hardcoded in a brand's CSS or block code (`tools/kadence/tokens.ts`, `buttons.ts`):
+
+| What | Where to change it | CSS |
+|---|---|---|
+| The 9 main colours, and shades of them | Customize → Global → Colors | `var(--ast-global-color-N)`, `color-mix(…)` |
+| Other brand colours | Customize → *Brand* colours & fonts | `var(--kit-color-N)` |
+| Body / heading font | Customize → Global → Typography (wins when set), else *Brand* colours & fonts | `var(--kit-font-body)`, `var(--kit-font-heading)` |
+| Code and other fonts | Customize → *Brand* colours & fonts | `var(--kit-font-mono)`, `var(--kit-font-N)` |
+| Primary button (`.btn-primary`, `.btn-p` …) | Customize → Global → Buttons | `var(--kit-btn-bg)`, `--kit-btn-color`, `--kit-btn-radius` … |
+
+The import file's `tokens` and `buttons` hold the site's own values (the defaults). The button values are
+written into Astra's button settings once (`<prefix>_buttons_done`). Every other button style is a class rule written
+once in the site CSS (`.btn-ghost`, `.btn-o` …): button blocks carry only the class.
+
+Sections with the same design on several pages (a pricing table on the home and pricing pages, the band before the
+footer) are one synced pattern, "*Brand*: *title*", with the first page's text: edit it once in Appearance → Patterns.

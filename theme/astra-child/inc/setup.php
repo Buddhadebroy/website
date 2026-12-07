@@ -1,0 +1,93 @@
+<?php
+/**
+ * Theme setup and the selected brand's hand-written style.css / script.js (brands/<brand>/, optional).
+ *
+ * Astra loads its own CSS, and this theme's style.css holds only the theme header, so neither is enqueued here.
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action(
+	'after_setup_theme',
+	static function () {
+		add_theme_support( 'title-tag' );
+		add_theme_support( 'post-thumbnails' );
+		add_theme_support( 'responsive-embeds' );
+	}
+);
+
+/* The selected brand's own PHP (brands/<brand>/functions.php, optional). Never another brand's. */
+add_action(
+	'after_setup_theme',
+	static function () {
+		$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+		if ( $brand && is_readable( $brand['dir'] . '/functions.php' ) ) {
+			require_once $brand['dir'] . '/functions.php';
+		}
+	},
+	20
+);
+
+/** The selected brand's hand-written file (style.css, script.js), or null when it is missing or empty. */
+function astra_child_brand_file( $name ) {
+	$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+	if ( ! $brand ) {
+		return null;
+	}
+	$path = $brand['dir'] . '/' . $name;
+	if ( ! is_readable( $path ) || ! filesize( $path ) ) {
+		return null;
+	}
+	return array(
+		'handle' => 'astra-child-brand-' . $brand['slug'],
+		'url'    => $brand['uri'] . '/' . $name,
+		'path'   => $path,
+		'ver'    => (string) filemtime( $path ),
+	);
+}
+
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		$css = astra_child_brand_file( 'style.css' );
+		if ( $css ) {
+			wp_enqueue_style( $css['handle'], $css['url'], array(), $css['ver'] );
+			// A small file: WordPress prints it inline (no extra render-blocking request).
+			wp_style_add_data( $css['handle'], 'path', $css['path'] );
+		}
+		$js = astra_child_brand_file( 'script.js' );
+		if ( $js ) {
+			wp_enqueue_script( $js['handle'], $js['url'], array( 'jquery' ), $js['ver'], true );
+		}
+	},
+	30
+);
+
+/* The same CSS in the editor, so the editor looks like the site. */
+add_action(
+	'enqueue_block_editor_assets',
+	static function () {
+		$css = astra_child_brand_file( 'style.css' );
+		if ( $css ) {
+			wp_enqueue_style( $css['handle'] . '-editor', $css['url'], array(), $css['ver'] );
+		}
+	}
+);
+
+/*
+ * VuloForm: every website's form design (assets/vuloform/vuloform.css, one section per brand). Every form on every
+ * site is a VuloForm form, so the file loads only when the VuloForm plugin is active (its VuloForm() accessor or [vuloform] shortcode is
+ * registered), on the site and in the editor. It will move into the VuloForm plugin as its design templates.
+ */
+function astra_child_vuloform_css( $handle ) {
+	if ( ! function_exists( 'VuloForm' ) && ! shortcode_exists( 'vuloform' ) ) {
+		return;
+	}
+	$path = get_stylesheet_directory() . '/assets/vuloform/vuloform.css';
+	wp_enqueue_style( $handle, get_stylesheet_directory_uri() . '/assets/vuloform/vuloform.css', array(), (string) filemtime( $path ) );
+	wp_style_add_data( $handle, 'path', $path );
+}
+add_action( 'wp_enqueue_scripts', static fn() => astra_child_vuloform_css( 'astra-child-vuloform' ), 31 );
+add_action( 'enqueue_block_editor_assets', static fn() => astra_child_vuloform_css( 'astra-child-vuloform-editor' ) );

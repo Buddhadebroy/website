@@ -3,13 +3,13 @@
  *   - the site CSS must stay inside the editor canvas (none on WordPress's own editor screen)
  *   - no block hidden in the editor that shows on the site (reveal-on-scroll classes …)
  *   - no invalid blocks ("unexpected content")
- *   - a side-by-side picture: site | editor, in delivery/<site>/.build/editor-check/<page>.png
+ *   - a side-by-side picture: site | editor, in theme/kadence-code/<site>/.build/editor-check/<page>.png
  *
  *   npx tsx tools/dev/editor-check.ts <site> [page …]
  */
 import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import puppeteer, { type Page } from "puppeteer-core";
+import puppeteer from "puppeteer-core";
 import { buildDir } from "../lib/paths.ts";
 import { chromePath } from "../kadence/capture.ts";
 import { DEV_URL } from "./dev.ts";

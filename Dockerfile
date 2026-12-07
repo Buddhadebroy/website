@@ -1,6 +1,6 @@
-# Build tools for the websites: HTML sites, child themes and Kadence page code.
+# Build tools: HTML sites (website/), the Astra Child theme and Kadence page code (theme/).
 #   docker compose build            (once, and after package.json changes)
-#   docker compose run --rm kit theme multivendorx
+#   docker compose run --rm builder theme multivendorx
 FROM node:22-alpine
 WORKDIR /work
 COPY package.json package-lock.json ./

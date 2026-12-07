@@ -1,9 +1,9 @@
 #!/usr/bin/env bash
 # Runs in the wp-cli container: installs WordPress (once), Astra, Kadence Blocks, the site's child theme and
-# every page from /kit/<site>/.build/manifest.json (/kit = delivery/). Pages are updated in place (by slug), never duplicated.
+# every page from /kit/kadence-code/<site>/.build/manifest.json (/kit = theme/). Pages are updated in place (by slug), never duplicated.
 set -euo pipefail
 SITE=$1 URL=$2
-K=/kit/$SITE
+K=/kit/kadence-code/$SITE
 M=$K/.build/manifest.json
 for i in $(seq 60); do wp db check >/dev/null 2>&1 && break; sleep 2; done
 if ! wp core is-installed 2>/dev/null; then
@@ -15,9 +15,32 @@ wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPAT
 wp theme is-installed astra || wp theme install astra
 wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
 wp plugin activate kadence-blocks >/dev/null
-# The canonical Universal Astra Child theme, with this site's brand selected (Customize → Website Brand).
-wp theme install /kit/universal-astra-child/universal-astra-child.zip --force --activate
-wp theme mod set uac_active_brand "$SITE" >/dev/null
+# FAQ blocks (the converter's faq.ts) are Rank Math's.
+wp plugin is-installed seo-by-rank-math || wp plugin install seo-by-rank-math
+wp plugin activate seo-by-rank-math >/dev/null
+# Sample posts, so Kadence Posts has something to show.
+if [ "$(wp post list --post_type=post --format=count)" -lt 9 ]; then
+  for i in 1 2 3 4 5 6 7 8 9; do wp post create --post_type=post --post_status=publish --post_title="Sample article $i: choosing a marketplace model" --post_content='Products, bookings or services: how the biggest marketplace models work, and which one fits your idea best when you start.' >/dev/null; done
+fi
+# The Astra Child theme, with this site's brand selected (Customize → Website Brand).
+wp theme install /kit/astra-child.zip --force --activate
+wp theme mod set astra_child_brand "$SITE" >/dev/null
+# The theme's earlier name.
+wp theme is-installed universal-astra-child && wp theme delete universal-astra-child >/dev/null || true
+# The site's images into the Media Library (the user uploads theme/kadence-code/<site>/images/ the same way): each
+# file once, by name. As admin, so SVG logos are accepted (inc/media.php).
+if [ -d "$K/images" ]; then
+  for f in "$K"/images/*; do
+    [ -f "$f" ] || continue
+    n=$(basename "$f")
+    have=$(wp db query "SELECT COUNT(*) FROM $(wp db prefix)postmeta WHERE meta_key='_wp_attached_file' AND (meta_value='$n' OR meta_value LIKE '%/$n')" --skip-column-names 2>/dev/null || echo 0)
+    [ "$have" = 0 ] && wp media import "$f" --user=admin --porcelain >/dev/null
+  done
+  echo "media: $(ls "$K"/images | wc -l) images"
+fi
+# The site's settings, as the user imports them (Customize → Website Brand → Import): the import file, without its pages
+# (created below, as before).
+wp eval '$r = astra_child_import( (string) file_get_contents( "'"$K/$SITE-import.json.gz"'" ), array( "pages" => false, "select" => true ) ); echo is_wp_error( $r ) ? "import: " . $r->get_error_message() . "\n" : "import: settings of " . $r["label"] . "\n";'
 # Pages from the manifest.
 php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
 while IFS=$'\t' read -r slug title file front; do
@@ -29,22 +52,32 @@ while IFS=$'\t' read -r slug title file front; do
   fi
   if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
 done
+# Blog posts in the site's single-post design (manifest "posts": the article body from theme/kadence-code/<site>/posts/).
+php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach(($m["posts"]??array()) as $p) echo $p["key"],"\t",$p["title"],"\t",$p["file"],"\t",($p["category"]?:"Uncategorized"),"\t",$p["excerpt"],"\n";' |
+while IFS=$'\t' read -r key title file cat excerpt; do
+  catid=$(wp term list category --name="$cat" --field=term_id | head -1)
+  [ -z "$catid" ] && catid=$(wp term create category "$cat" --porcelain)
+  # A page left with the same address (the article pasted as a page before) would be shown instead of the post.
+  for old in $(wp post list --post_type=page --name="$key" --field=ID --post_status=any); do wp post delete "$old" --force >/dev/null; done
+  id=$(wp post list --post_type=post --name="$key" --field=ID --post_status=any | head -1)
+  if [ -n "$id" ]; then
+    wp post update "$id" "$K/$file" --post_title="$title" --post_excerpt="$excerpt" --post_category="$catid" --post_status=publish --post_author=1 >/dev/null
+  else
+    wp post create "$K/$file" --post_type=post --post_status=publish --post_name="$key" --post_title="$title" --post_excerpt="$excerpt" --post_category="$catid" --post_author=1 >/dev/null
+  fi
+done
 # Header (Astra settings), menu, mega menus and footer: made fresh from the theme on every run (throwaway dev site).
-PREFIX=$(php -r 'echo json_decode(file_get_contents("'$M'"),true)["prefix"];')
 wp eval '
-$p = "'"${PREFIX}"'";
-$t = $p . "_data";
-$t = $t( "theme" );
-$site = json_decode( file_get_contents( "'$M'" ), true )["site"];
+$b = Astra_Child_Brand::all()["'"${SITE}"'"];
+$p = $b->prefix;
+$footer = $b->data( "theme" )["footerPattern"] ?? "";
 // Also the header pattern and Kadence navigation of older builds.
 foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kadence_navigation" ), "numberposts" => -1, "post_status" => "any" ) ) as $post ) {
-  if ( "wp_block" !== $post->post_type || get_post_meta( $post->ID, "_" . $p . "_shared_key", true ) || in_array( $post->post_title, array( $t["footerPattern"] ?? "", $site . " Header" ), true ) ) wp_delete_post( $post->ID, true );
+  if ( "wp_block" !== $post->post_type || get_post_meta( $post->ID, "_" . $p . "_shared_key", true ) || in_array( $post->post_title, array( $footer, $b->label . " Header" ), true ) ) wp_delete_post( $post->ID, true );
 }
-$menu = wp_get_nav_menu_object( $site . " Menu" );
+$menu = wp_get_nav_menu_object( $b->label . " Menu" );
 if ( $menu ) wp_delete_nav_menu( $menu->term_id );
-delete_option( $p . "_astra_done" );
+delete_option( $p . "_astra_done" ); delete_option( $p . "_fonts_done" ); remove_theme_mod( "custom_logo" );
 update_option( $p . "_header_done", 1, false );
-$setup = $p . "_setup_header";
-$shared = $p . "_setup_shared";
-echo "created: " . implode( ", ", array_merge( $setup( true ), $shared() ) ) . "\n";'
+echo "created: " . implode( ", ", array_merge( $b->setup_header( true ), $b->setup_shared() ) ) . "\n";'
 echo "pages: $(wp post list --post_type=page --format=count)"

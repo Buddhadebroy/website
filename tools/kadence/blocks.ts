@@ -46,7 +46,9 @@ export interface ColumnOptions {
 /** Kadence Section (kadence/column): <tag class="… kadence-column{uid} …"><div class="kt-inside-inner-col">…</div></tag> */
 export function column(uid: string, o: ColumnOptions, inner: string[]) {
   const dir = (o.attrs.direction as string[] | undefined) ?? [];
-  const attrs: Attrs = { uniqueID: uid, htmlTag: o.tag !== "div" ? o.tag : undefined, ...o.attrs, className: o.className, anchor: o.anchor };
+  // kbVersion 2 and an empty borderWidth: otherwise Kadence migrates every Section when the editor opens (slow on
+  // big pages), and its borderWidth default [0,0,0,0] wipes the widths in borderStyle.
+  const attrs: Attrs = { uniqueID: uid, htmlTag: o.tag !== "div" ? o.tag : undefined, kbVersion: 2, borderWidth: ["", "", "", ""], ...o.attrs, className: o.className, anchor: o.anchor };
   if (o.link) Object.assign(attrs, { link: o.link, linkTarget: o.linkTarget || undefined });
   const classes = cls(
     "wp-block-kadence-column",
@@ -92,6 +94,30 @@ export function button(uid: string, attrs: Attrs) {
   return `<!-- wp:kadence/singlebtn${commentAttrs({ uniqueID: uid, ...attrs })} /-->`;
 }
 
+/**
+ * Kadence Image block, as the Kadence editor saves it (url and alt live in the HTML). Its classes are on the
+ * <figure> (display: contents, bridge.css); the site CSS goes to the <img>.
+ */
+export function kadenceImage(uid: string, o: { url: string; alt: string; width?: number; height?: number; className?: string; anchor?: string; attrs?: Attrs }) {
+  const c = cls("kit-img", o.className);
+  const sized = o.width !== undefined || o.height !== undefined;
+  const attrs: Attrs = { width: o.width, height: o.height, uniqueID: uid, anchor: o.anchor, ...o.attrs, className: c };
+  const wh = `${o.width !== undefined ? ` width="${o.width}"` : ""}${o.height !== undefined ? ` height="${o.height}"` : ""}`;
+  return (
+    `<!-- wp:kadence/image${commentAttrs(attrs)} -->\n` +
+    `<figure class="${cls("wp-block-kadence-image", `kb-image${uid}`, sized && "is-resized", c)}"${idAttr(o.anchor)}><img src="${escAttr(o.url)}" alt="${escAttr(o.alt)}" class="kb-img"${wh}/></figure>\n` +
+    `<!-- /wp:kadence/image -->`
+  );
+}
+
+/** WordPress Social Icons: one social link per network (core/social-link prints the network's icon). */
+export function socialLinks(o: { className?: string; color?: string; background?: string; links: { url: string; service: string; label?: string }[] }) {
+  const attrs: Attrs = { iconColor: o.color ? "" : undefined, iconColorValue: o.color, iconBackgroundColorValue: o.background, size: "has-normal-icon-size", className: o.className };
+  const classes = cls("wp-block-social-links", "has-normal-icon-size", o.color && "has-icon-color", o.background && "has-icon-background-color", o.className);
+  const inner = o.links.map((l) => `<!-- wp:social-link${commentAttrs({ url: l.url, service: l.service, label: l.label })} /-->`);
+  return `<!-- wp:social-links${commentAttrs(attrs, o.color ? ["iconColor"] : [])} -->\n<ul class="${classes}">${inner.join("\n\n")}</ul>\n<!-- /wp:social-links -->`;
+}
+
 /** Core Image block. Its classes are on the <figure> (display: contents), the site CSS goes to the <img>. */
 export function image(attrs: Attrs & { url: string; alt: string; className?: string; anchor?: string }) {
   const { url, alt, className, anchor, ...rest } = attrs;
@@ -132,20 +158,33 @@ export function row(uid: string, o: RowOptions, columns: string[]) {
   return `<!-- wp:kadence/rowlayout${commentAttrs(attrs)} -->\n${columns.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`;
 }
 
-/** Kadence Icon List. icon "" = no icon (the site CSS draws its own bullets). */
+/** Kadence Icon List. icon "" = no icon (the site CSS draws its own bullets); else the items' default icon. */
 export function iconList(uid: string, className: string | undefined, attrs: Attrs, items: string[]) {
   const c = cls("kit-list", className);
+  const a = attrs as Record<string, unknown>;
+  const cols = [
+    `kt-svg-icon-list-columns-${a.columns ?? 1}`,
+    "alignnone",
+    a.iconAlign && a.iconAlign !== "middle" ? `kt-list-icon-align${a.iconAlign}` : "",
+    a.tabletColumns ? `kt-tablet-svg-icon-list-columns-${a.tabletColumns}` : "",
+    a.mobileColumns ? `kt-mobile-svg-icon-list-columns-${a.mobileColumns}` : "",
+  ].filter(Boolean).join(" ");
   return (
     `<!-- wp:kadence/iconlist${commentAttrs({ uniqueID: uid, icon: "", ...attrs, className: c }, ["icon"])} -->\n` +
-    `<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items${uid} kt-svg-icon-list-columns-1 alignnone ${c}"><ul class="kt-svg-icon-list">${items.join("\n\n")}</ul></div>\n` +
+    `<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items${uid} ${cols} ${c}"><ul class="kt-svg-icon-list">${items.join("\n\n")}</ul></div>\n` +
     `<!-- /wp:kadence/iconlist -->`
   );
 }
 
+/** One Icon List item. attrs.icon: its own icon (else the list's); attrs.style "stacked": an icon in a box. */
 export function listItem(uid: string, content: string, attrs: Attrs = {}) {
+  const a = attrs as Record<string, unknown>;
+  const icon = (a.icon as string) || "USE_PARENT_DEFAULT_ICON";
+  const stroke = a.icon && a.width ? String(a.width) : "USE_PARENT_DEFAULT_WIDTH";
+  const classes = ["wp-block-kadence-listitem", "kt-svg-icon-list-item-wrap", `kt-svg-icon-list-item-${uid}`, a.style ? `kt-svg-icon-list-style-${a.style}` : "", a.className as string].filter(Boolean).join(" ");
   return (
     `<!-- wp:kadence/listitem${commentAttrs({ uniqueID: uid, ...attrs })} -->\n` +
-    `<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-${uid}"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">${content}</span></li>\n` +
+    `<li class="${classes}"><span data-name="${icon}" data-stroke="${stroke}" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">${content}</span></li>\n` +
     `<!-- /wp:kadence/listitem -->`
   );
 }

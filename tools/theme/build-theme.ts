@@ -1,36 +1,40 @@
 /**
- * Writes a converted site's brand files straight into the canonical Universal Astra Child theme and packages it.
- * There is no separate per-site theme: universal-astra-child/ is the only theme source.
+ * Writes a converted site's brand files into the theme (theme/astra-child/) and packages it.
+ * There is one theme for every brand; each brand's runtime is the shared inc/class-brand.php.
  *
  * Generated here (replaced on every run, only for this brand):
- *   brands/<site>/assets/{css,js,fonts,img}, brands/<site>/assets/kit/{inline*.css,header-site.css,icons,svg}
- *   brands/<site>/data/                     page and header settings (JSON)
+ *   brands/<site>/assets/                   the site's css and js, icons.svg (icon sprite) + kit/{inline*.css,header-site.css}
+ *                                           No fonts (Astra's Customizer typography serves them, data/fonts.json) and no
+ *                                           images (Media Library: theme/kadence-code/<site>/images/, inc/media.php).
+ *   brands/<site>/brand.json                created once (label, prefix) when the brand is new
  *   patterns/<site>/                        footer, mega menu and shared-section block code (.html)
  *   graphics/<site>/<graphic>/graphic.php   one folder per graphic
- * Hand-maintained in universal-astra-child/ (never overwritten): inc/, blocks/, brands/<site>/style.css + script.js,
- * and the brand's runtime kit files (brands/<site>/assets/kit/bridge.css, compat.js, editor.*, header.*, sprite.js).
- * No page content goes in the theme: that is in delivery/<site>/kadence (kadence/convert.ts).
+ * Hand-maintained in theme/astra-child/ (never overwritten): inc/, blocks/, assets/kit/, brands/<site>/style.css +
+ * script.js (optional). No page content goes in the theme: that is in theme/kadence-code/<site>/ (kadence/convert.ts).
  *
- *   delivery/universal-astra-child/universal-astra-child.zip
+ *   theme/astra-child.zip
+ * Not in the theme: the site's settings (which CSS/JS each page loads, header, menu, colours, fonts, drawings …) and
+ * its pages go into one import file, theme/kadence-code/<site>/<site>-import.json.gz (Customize → Website Brand → Import,
+ * inc/import.php). Its settings also stay in .build/data/ for the guide.
  */
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
-import { zipSync } from "fflate";
+import { dirname, join, posix, relative } from "node:path";
+import { gzipSync, zipSync } from "fflate";
+import postcss from "postcss";
 import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
 import type { Element } from "domhandler";
-import { DIST, ROOT, SITES, buildDir, loadSite } from "../lib/paths.ts";
+import { DIST, ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
-import type { SiteConfig } from "../lib/types.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
+import { iconSprite } from "../kadence/svg-store.ts";
+import { isMediaImage, mediaName } from "../kadence/rewrite.ts";
+import { Tokenizer } from "../kadence/tokens.ts";
+import { baseClass, primaryButton, primaryClass } from "../kadence/buttons.ts";
 import { editorMainCss, editorRevealCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
 
-const UAC = join(ROOT, "universal-astra-child");
-/** Kit files that are generated per build; every other file in brands/<site>/assets/kit/ is hand-maintained. */
-const GENERATED_KIT = ["inline.css", "inline.editor.css", "header-site.css", "icons", "svg"];
-const TEXT = /\.(php|css|js|json|md|txt|svg|html)$/;
 const isExternal = (u: string) => /^(?:https?:)?\/\//.test(u);
 /** WordPress ships jQuery, so the site's own copy is not needed. */
 const isJquery = (u: string) => /(^|\/)jquery[-.\d]*(\.min)?\.js$/.test(u.split("?")[0]);
@@ -44,6 +48,13 @@ interface PageAssets {
   body: string[];
   nav?: string;
 }
+
+/**
+ * <head> links the theme no longer serves: the site's fonts (Astra loads them), its favicon and other images
+ * (WordPress's Site Icon and the Media Library), and the Google Fonts preconnects (Astra adds its own).
+ */
+const notInTheme = (href: string) =>
+  /fonts\.(googleapis|gstatic)\.com/.test(href) || (!isExternal(href) && /(^|\/)assets\/(fonts|img|uploads)\//.test(localPath(href)) && !/icons\.svg$/.test(href));
 
 /** What a built HTML page loads: stylesheets, scripts, <head> extras and body classes. */
 function readPage(html: string): PageAssets {
@@ -61,7 +72,7 @@ function readPage(html: string): PageAssets {
   const extras = head
     ? head.children.filter(
         (e): e is Element =>
-          (e.type === "tag" && e.name === "link" && /\b(preconnect|preload|dns-prefetch|icon)\b/.test(e.attribs.rel ?? "")) ||
+          (e.type === "tag" && e.name === "link" && /\b(preconnect|preload|dns-prefetch|icon)\b/.test(e.attribs.rel ?? "") && !notInTheme(e.attribs.href ?? "")) ||
           (e.type === "tag" && e.name === "meta" && e.attribs.name === "theme-color") ||
           (e.type === "script" && !e.attribs.src),
       )
@@ -83,22 +94,6 @@ function readPage(html: string): PageAssets {
 /** Items every page has, in the order of the first page. */
 const common = (lists: string[][]) => (lists[0] ?? []).filter((x) => lists.every((l) => l.includes(x)));
 
-function tokens(config: SiteConfig, site: string): Record<string, string> {
-  const t = config.theme;
-  return {
-    name: t.name,
-    description: t.description ?? `${config.name} website as an Astra child theme.`,
-    author: t.author ?? config.name,
-    version: t.version,
-    text_domain: t.textDomain,
-    site,
-    site_name: config.name,
-    package: t.name.replace(/[^A-Za-z0-9]+/g, "_"),
-    prefix: t.prefix,
-    PREFIX: t.prefix.toUpperCase(),
-  };
-}
-
 function walk(dir: string): string[] {
   return readdirSync(dir).flatMap((f) => {
     const p = join(dir, f);
@@ -107,83 +102,145 @@ function walk(dir: string): string[] {
 }
 
 
-/**
- * Icons and small drawings inside text are images in the editor (svg-store.ts): write those image files, and
- * data/svgs.json so the theme prints the real inline SVG on the site.
- */
-function writeSvgs(stage: string, kadence: KadenceResult, sprite: string) {
-  const icons = join(stage, "assets", "kit", "icons");
-  const drawings = join(stage, "assets", "kit", "svg");
-  mkdirSync(icons, { recursive: true });
-  mkdirSync(drawings, { recursive: true });
-  const doc = parseDocument(sprite, { decodeEntities: false });
-  for (const name of kadence.svgs.icons) {
-    const symbol = findOne((e) => e.name === "symbol" && e.attribs.id === name, doc.children, true);
-    if (!symbol) continue;
-    const inner = render(symbol.children, { decodeEntities: false } as never);
-    const view = symbol.attribs.viewBox ?? "0 0 24 24";
-    writeFileSync(join(icons, `${name}.svg`), `<svg xmlns="http://www.w3.org/2000/svg" viewBox="${view}" fill="none" stroke="#1f2937" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" color="#1f2937">${inner.replace(/currentColor/g, "#1f2937")}</svg>\n`);
-  }
-  const svgs: Record<string, string> = {};
-  for (const [hash, svg] of kadence.svgs.drawings) {
-    svgs[hash] = svg;
-    const file = /xmlns=/.test(svg) ? svg : svg.replace(/^<svg\b/, '<svg xmlns="http://www.w3.org/2000/svg"');
-    writeFileSync(join(drawings, `${hash}.svg`), file.replace(/currentColor/g, "#1f2937") + "\n");
-  }
-  writeFileSync(join(stage, "data", "svgs.json"), JSON.stringify(svgs) + "\n");
-}
-
-/** The icon sprite: src/icons.html, or the first hidden SVG with <symbol>s in a built page. */
-function iconSprite(site: string, firstPage: string): string {
-  const src = join(SITES, site, "src", "icons.html");
-  if (existsSync(src)) return readFileSync(src, "utf8");
-  const doc = parseDocument(readFileSync(join(SITES, site, firstPage), "utf8"), { decodeEntities: false });
-  const svg = findOne((e) => e.name === "svg" && !!findOne((s) => s.name === "symbol", e.children, true), doc.children, true);
-  return svg ? render(svg, { decodeEntities: false } as never) : '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
+/** Drawings inside text: data/svgs.json, so the theme prints the real inline SVG on the site (svg-store.ts). */
+function writeSvgs(stage: string, kadence: KadenceResult) {
+  writeFileSync(join(stage, "data", "svgs.json"), JSON.stringify(Object.fromEntries(kadence.svgs.drawings)) + "\n");
 }
 
 /**
- * Raise the last number of theme.version (2.2.0 → 2.2.1) and save it in websites/<site>/site.config.ts,
- * so every zip built gets a new version and WordPress sees it as an update.
+ * No hardcoded colours or fonts (kadence/tokens.ts): in every CSS file of the brand and in the block code (pages,
+ * mega menus, footer, shared sections) each colour becomes an Astra global colour, a mix of them, or a brand colour,
+ * and each font stack a font setting. data/tokens.json holds the brand colours and fonts the Customizer edits.
  */
-function bumpVersion(site: string, current: string): string {
-  const file = join(SITES, site, "site.config.ts");
+function tokenize(site: string, stage: string, pdir: string, palette: string[], fontFiles: Map<string, string>, configuredPrimary?: string, graphics: { html: string }[] = []) {
+  const tok = new Tokenizer(palette);
+  const css = walk(join(stage, "assets")).filter((f) => f.endsWith(".css"));
+  const html = [pdir, join(DIST, site)].filter(existsSync).flatMap((d) => walk(d)).filter((f) => f.endsWith(".html") && !f.includes("/.build/"));
+  const sources = new Map(css.map((f) => [f, readFileSync(f, "utf8")]));
+  for (const text of sources.values()) tok.collect(text);
+  tok.resolve();
+  for (const [f, text] of sources) sources.set(f, tok.css(text));
+  const codes = new Map(html.map((f) => [f, tok.markup(readFileSync(f, "utf8"))]));
+  for (const [f, code] of codes) writeFileSync(f, code);
+  // The primary button follows Customize → Global → Buttons (kadence/buttons.ts).
+  const primary = primaryClass([...sources.values()], configuredPrimary);
+  if (primary) {
+    const files = [...sources.keys()];
+    const { texts, defaults } = primaryButton([...sources.values()], primary, baseClass([...codes.values()], primary));
+    files.forEach((f, i) => sources.set(f, texts[i]));
+    writeFileSync(join(stage, "data", "buttons.json"), JSON.stringify(defaults, null, 1) + "\n");
+    log.ok(`primary button .${primary}${defaults.base ? ` (base .${defaults.base})` : ""}: Customize → Global → Buttons`);
+  }
+  for (const [f, text] of sources) writeFileSync(f, text);
+  // Graphics, and the drawings inside text (data/svgs.json).
+  for (const g of graphics) g.html = tok.drawing(g.html);
+  const svgFile = join(stage, "data", "svgs.json");
+  const svgs = JSON.parse(readFileSync(svgFile, "utf8")) as Record<string, string>;
+  for (const k of Object.keys(svgs)) if (typeof svgs[k] === "string") svgs[k] = tok.drawing(svgs[k]);
+  writeFileSync(svgFile, JSON.stringify(svgs) + "\n");
+  const tokens = tok.tokens();
+  writeFileSync(join(stage, "data", "tokens.json"), JSON.stringify(tokens, null, 1) + "\n");
+  // The body and heading fonts as Google Fonts names, for Astra's typography settings (inc/class-brand.php).
+  const google = (stack?: string) => {
+    const fam = (stack ?? "").split(",")[0].trim().replace(/^["']|["']$/g, "");
+    return fam ? (fontFiles.get(fam.toLowerCase()) ?? fam) : "";
+  };
+  writeFileSync(join(stage, "data", "fonts.json"), JSON.stringify({ body: google(tokens.fonts.body), heading: google(tokens.fonts.heading ?? tokens.fonts.body) }, null, 1) + "\n");
+  log.ok(`tokens: ${Object.keys(tokens.colors).length} brand colours, fonts ${Object.keys(tokens.fonts).join(", ") || "none"}`);
+}
+
+/**
+ * Removes the @font-face rules from the brand CSS (no font files in the theme: Astra's Customizer typography loads
+ * the font). Returns each declared family (lower case) → its Google Fonts name, read from the font file's name
+ * (plus-jakarta-sans-latin-wght-normal.woff2 → Plus Jakarta Sans), so an alias like "Jakarta" maps to the real font.
+ */
+function stripFontFaces(dir: string): Map<string, string> {
+  const out = new Map<string, string>();
+  for (const file of walk(dir).filter((f) => f.endsWith(".css"))) {
+    const src = readFileSync(file, "utf8");
+    if (!src.includes("@font-face")) continue;
+    const root = postcss.parse(src);
+    root.walkAtRules("font-face", (r) => {
+      let fam = "";
+      let url = "";
+      r.walkDecls((d) => {
+        if (d.prop === "font-family") fam = d.value.trim().replace(/^["']|["']$/g, "");
+        if (d.prop === "src") url = /url\(\s*["']?([^"')]+)/.exec(d.value)?.[1] ?? "";
+      });
+      const base = (url.split("/").pop() ?? "").replace(/\.\w+$/, "").replace(/-(latin|cyrillic|greek|vietnamese|ext|wght|normal|italic|variable|\d+).*$/i, "");
+      if (fam && base) out.set(fam.toLowerCase(), base.split("-").map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(" "));
+      r.remove();
+    });
+    writeFileSync(file, root.toString());
+  }
+  return out;
+}
+
+/**
+ * The site's images, for the Media Library: theme/kadence-code/<site>/images/<brand>-<path>.png (rewrite.ts
+ * mediaName, the names the Kadence code links to). The user uploads this folder in Media → Add New.
+ */
+function copyImages(site: string) {
+  const out = join(DIST, site, "images");
+  rmSync(out, { recursive: true, force: true });
+  // assets/img/ (built sites) and assets/uploads/ (sites copied from WordPress).
+  const files = ["img", "uploads"].flatMap((d) => (existsSync(join(SITES, site, "assets", d)) ? walk(join(SITES, site, "assets", d)) : []));
+  if (!files.length) return;
+  mkdirSync(out, { recursive: true });
+  let n = 0;
+  for (const file of files) {
+    const rel = relative(join(SITES, site), file).split("\\").join("/");
+    if (!isMediaImage(rel)) continue;
+    cpSync(file, join(out, mediaName(site, rel)));
+    n++;
+  }
+  log.ok(`${n} images → theme/kadence-code/${site}/images/ (upload in Media → Add New)`);
+}
+
+/**
+ * Raise the last number of the theme's version (style.css "Version: 3.0.0" → 3.0.1), so every zip built gets a new
+ * version and WordPress sees it as an update.
+ */
+function bumpVersion(): string {
+  const file = join(THEME, "style.css");
   const src = readFileSync(file, "utf8");
-  const parts = current.split(".");
-  const last = Number(parts[parts.length - 1]);
-  if (!Number.isInteger(last)) throw new Error(`Theme version "${current}" in ${relative(ROOT, file)} must end in a number`);
-  parts[parts.length - 1] = String(last + 1);
+  const m = /^(Version:\s*)([\d.]+)$/m.exec(src);
+  if (!m) throw new Error(`No "Version:" line in ${relative(ROOT, file)}`);
+  const parts = m[2].split(".");
+  parts[parts.length - 1] = String(Number(parts[parts.length - 1]) + 1);
   const next = parts.join(".");
-  const re = new RegExp(`(\\bversion:\\s*["'])${current.replace(/\./g, "\\.")}(["'])`);
-  if (!re.test(src)) throw new Error(`Could not find version: "${current}" in ${relative(ROOT, file)}`);
-  writeFileSync(file, src.replace(re, `$1${next}$2`));
-  log.info(`theme version ${current} → ${next}`);
+  writeFileSync(file, src.replace(m[0], `${m[1]}${next}`));
+  log.info(`theme version ${m[2]} → ${next}`);
   return next;
 }
 
 export async function buildTheme(site: string, kadence?: KadenceResult, { bump = true } = {}) {
   const graphics = kadence?.graphics;
   const config = await loadSite(site);
-  if (bump) config.theme.version = bumpVersion(site, config.theme.version);
-  const { slug, version } = config.theme;
+  if (bump) bumpVersion();
   log.step(`Theme · ${config.name}`);
 
   const stage = join(buildDir(site), "theme", site);
   rmSync(join(buildDir(site), "theme"), { recursive: true, force: true });
   mkdirSync(stage, { recursive: true });
-  const vars = tokens(config, site);
-  const brandDir = join(UAC, "brands", site);
-  if (!existsSync(join(UAC, "inc", "brands", site, "bootstrap.php")))
-    throw new Error(`universal-astra-child/inc/brands/${site}/ is missing: add the brand runtime (copy an integrated brand's inc/brands/<brand>/ and brands/<brand>/assets/kit/ runtime files, rename the prefix) before converting.`);
+  const brandDir = join(THEME, "brands", site);
+  // A new brand: its registry entry (inc/brands.php). The runtime is shared, so nothing else is needed.
+  mkdirSync(brandDir, { recursive: true });
+  const brandJson = join(brandDir, "brand.json");
+  const brand = existsSync(brandJson) ? (JSON.parse(readFileSync(brandJson, "utf8")) as { label?: string; prefix?: string }) : {};
+  if (brand.prefix !== config.theme.prefix || !brand.label) {
+    writeFileSync(brandJson, JSON.stringify({ label: brand.label ?? config.name, prefix: config.theme.prefix }, null, 1) + "\n");
+  }
 
-  // 2. The site's assets, unchanged (minus its own jQuery copy).
+  // 2. The site's CSS and JS (minus its own jQuery copy). Not its fonts and images: see the header comment.
   const assets = join(SITES, site, "assets");
   if (existsSync(assets)) {
-    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) });
+    cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) && !/^(fonts|img|uploads)(\/|$)/.test(relative(assets, p).split("\\").join("/")) });
   }
+  const fontFiles = stripFontFaces(join(stage, "assets"));
   const files = sitePages(site, config.theme.skipPages);
-  mkdirSync(join(stage, "assets", "img"), { recursive: true });
-  writeFileSync(join(stage, "assets", "img", "icons.svg"), iconSprite(site, files[0]));
+  writeFileSync(join(stage, "assets", "icons.svg"), iconSprite(site, files[0]));
+  copyImages(site);
 
   // 3. Page settings: what each HTML page loads.
   const navOf = new Map(config.pages({ dir: "", read: () => "", exists: () => true, list: () => [], ver: () => "", header: () => "" }).map((p) => [p.file, p.nav]));
@@ -216,26 +273,28 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       const source = readFileSync(file, "utf8");
       inlineClasses(source).forEach((c) => inline.add(c));
       writeFileSync(file, rewriteCss(source, kadence.entries, { layer: "site" }));
-      // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/assets.php).
+      // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/class-brand.php).
       const editorCss = editorMainCss(rewriteCss(source, kadence.entries));
       const reveal = editorRevealCss(editorCss, toggled, present);
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
     writeFileSync(join(stage, "data", "inline-classes.json"), JSON.stringify([...inline].sort()) + "\n");
-    const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n");
+    const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n") + (kadence.blockCss ? `\n${kadence.blockCss}` : "");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
     writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site" }));
     writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries));
-    writeSvgs(stage, kadence, iconSprite(site, files[0]));
+    writeSvgs(stage, kadence);
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
-    // Block code (footer, mega menus, shared sections): universal-astra-child/patterns/<site>/, no .html in brands/.
-    const pdir = join(UAC, "patterns", site);
-    rmSync(pdir, { recursive: true, force: true });
+    // Block code (footer, mega menus, shared sections): theme/astra-child/patterns/<site>/, no .html in brands/.
+    const pdir = join(THEME, "patterns", site);
+    // Everything here is generated, except insert/: block patterns made by hand (inc/class-brand.php
+    // register_insert_patterns()), kept.
+    if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (f !== "insert") rmSync(join(pdir, f), { recursive: true, force: true });
     mkdirSync(pdir, { recursive: true });
     mkdirSync(hdir, { recursive: true });
     const h = kadence.header;
-    // Astra header (inc/header.php): menu + mega menus, Customizer settings, logo, and the site's header CSS.
+    // Astra header (inc/class-brand.php): menu + mega menus, Customizer settings, logo, and the site's header CSS.
     if (h.menu.length) {
       const megas = Object.fromEntries(Object.entries(h.megas).map(([k, m]) => [k, { title: m.title, className: m.className }]));
       writeFileSync(join(hdir, "menu.json"), JSON.stringify({ menu: h.menu, megas, linkClass: h.linkClass ?? "", activeClass: "on" }, null, 1) + "\n");
@@ -247,45 +306,251 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       writeFileSync(join(stage, "assets", "kit", "header-site.css"), h.astra.css);
     }
     if (h.footer) writeFileSync(join(pdir, "footer.html"), h.footer);
-    // Sections shared by several pages: the theme makes each a synced pattern (inc/shared.php).
+    // Sections shared by several pages: the theme makes each a synced pattern (inc/class-brand.php).
     if (Object.keys(kadence.shared).length) {
       const sdir = join(pdir, "shared");
       mkdirSync(sdir, { recursive: true });
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
+    normalizeAssets(site, stage, pages, shared);
+    const sp = config.theme.singlePost;
+    singlePostAssets(site, stage, sp ? pageKey(sp.page) : "", (sp?.more ?? []).map(pageKey));
+    tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
-  // 4. Into the universal theme: replace only this brand's generated files.
-  for (const d of ["css", "js", "fonts", "img"]) rmSync(join(brandDir, "assets", d), { recursive: true, force: true });
-  for (const f of GENERATED_KIT) rmSync(join(brandDir, "assets", "kit", f), { recursive: true, force: true });
+  // 4. Into the theme: replace only this brand's generated files (assets/ is all generated). Its settings (data/)
+  // are not part of the theme: they go into the import file, with the pages.
+  rmSync(join(brandDir, "assets"), { recursive: true, force: true });
   rmSync(join(brandDir, "data"), { recursive: true, force: true });
   cpSync(join(stage, "assets"), join(brandDir, "assets"), { recursive: true });
-  cpSync(join(stage, "data"), join(brandDir, "data"), { recursive: true });
+  rmSync(join(buildDir(site), "data"), { recursive: true, force: true });
+  cpSync(join(stage, "data"), join(buildDir(site), "data"), { recursive: true });
+  writeImport(site, join(buildDir(site), "data"));
   rmSync(stage, { recursive: true, force: true });
 
-  // 5. Graphics: graphics/<site>/<name>/graphic.php, rendered by the global "<Site> Graphic" block
-  // (blocks/<site>-graphic/). The block's list comes from these files' doc comments (inc/brands/<site>/graphics.php).
-  const gdir = join(UAC, "graphics", site);
+  // 5. Graphics: graphics/<site>/<name>/graphic.php, rendered by the "<Site> Graphic" block (blocks/graphic/).
+  // The block's list comes from these files' doc comments (Astra_Child_Brand::graphics()).
+  const gdir = join(THEME, "graphics", site);
   if (existsSync(gdir)) for (const f of readdirSync(gdir)) if (existsSync(join(gdir, f, "graphic.php"))) rmSync(join(gdir, f), { recursive: true });
   const list2 = [...(graphics?.defs.values() ?? [])].sort((a, b) => a.name.localeCompare(b.name));
   for (const g of list2) {
-    const doc = `/**\n * ${g.title}\n * Used on: ${g.pages.join(", ")}\n *\n * @package UniversalAstraChild\n */`;
+    const doc = `/**\n * ${g.title}\n * Used on: ${g.pages.join(", ")}\n *\n * @package AstraChild\n */`;
     mkdirSync(join(gdir, g.name), { recursive: true });
     writeFileSync(join(gdir, g.name, "graphic.php"), `<?php\n${doc}\n\ndefined( 'ABSPATH' ) || exit;\n?>\n${g.html}\n`);
   }
-  log.ok(`universal-astra-child: brands/${site}/ (${list.length} pages), graphics/${site}/ (${list2.length} graphics)`);
-  void vars; void version; void slug;
-  return packageUniversal();
+  log.ok(`theme/astra-child: brands/${site}/ (${list.length} pages), graphics/${site}/ (${list2.length} graphics)`);
+  return packageTheme();
 }
 
-/** delivery/universal-astra-child/universal-astra-child.zip: the complete canonical theme. */
-export function packageUniversal() {
-  const out = join(DIST, "universal-astra-child");
-  mkdirSync(out, { recursive: true });
+/**
+ * theme/kadence-code/<site>/<site>-import.json.gz: the site's settings (every data/*.json, by name without .json)
+ * and its pages (slug, title, front page, Kadence code), for Customize → Website Brand → Import (inc/import.php).
+ */
+export function writeImport(site: string, dataDir: string) {
+  const data: Record<string, unknown> = {};
+  for (const f of walk(dataDir).filter((x) => x.endsWith(".json"))) {
+    data[relative(dataDir, f).split("\\").join("/").replace(/\.json$/, "")] = JSON.parse(readFileSync(f, "utf8"));
+  }
+  const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8")) as {
+    site: string;
+    pages: { slug: string; title: string; file: string; frontPage?: boolean }[];
+  };
+  const pages = manifest.pages
+    .filter((p) => existsSync(join(DIST, site, p.file)))
+    .map((p) => ({ slug: p.slug, title: p.title, ...(p.frontPage ? { front: true } : {}), content: readFileSync(join(DIST, site, p.file), "utf8") }));
+  const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1] ?? "";
+  const file = join(DIST, site, `${site}-import.json.gz`);
+  const json = JSON.stringify({ format: "astra-child-import", site, label: manifest.site, version, data, pages });
+  writeFileSync(file, gzipSync(new TextEncoder().encode(json), { level: 9 }));
+  log.ok(`${relative(ROOT, file)} (${(statSync(file).size / 1024).toFixed(0)} KB: settings + ${pages.length} pages) → Customize → Website Brand → Import`);
+  return file;
+}
+
+/**
+ * One file structure for every site (brands/<site>/assets/):
+ *
+ *   css/site.css            every stylesheet all pages load, merged in their order (+ site.editor.css)
+ *   css/<name>.css          stylesheets that the same several pages load (not all), merged, named after the first
+ *   css/pages/<page>.css    the stylesheets only that page loads, merged (+ .editor.css)
+ *   js/site.js, js/<name>.js, js/pages/<page>.js   the same for scripts
+ *   kit/                    inline.css, inline.editor.css, header-site.css (converter output)
+ *   icons.svg               the icon sprite
+ *
+ * Whatever folders the site's own HTML used (assets/css/inline/, themes/, plugins/, wp-includes/, vendor/ …) are
+ * merged into these files and removed; data/pages.json is rewritten to load them. url(…) inside the CSS is rewritten
+ * so it still points at the same file. External files (Google Fonts …) stay links.
+ *
+ * The cascade stays as it was:
+ *   - CSS of the frameworks the old site ran on (Astra, Kadence, WordPress) loaded before everything else: its part of
+ *     site.css is in the nested layer site.vendor, which the rest of the site layer always beats;
+ *   - a page's own stylesheets that loaded before the shared ones go into the nested layer site.page of its page file
+ *     (above site.vendor, below the shared CSS); the ones after the shared ones stay unnested, so they win as before.
+ * Astra's own script (assets/themes/astra/…js) is dropped: Astra loads it, and twice would bind its menu twice.
+ */
+function normalizeAssets(site: string, stage: string, pages: Record<string, PageAssets>, shared: PageAssets | { css: string[]; js: string[] }) {
+  const local = (f: string) => !isExternal(f) && existsSync(join(stage, f));
+  const framework = (f: string) => /^assets\/(themes\/astra|plugins\/kadence-blocks|wp-includes)\//.test(f);
+  const dropped = (f: string) => /^assets\/themes\/astra\/.+\.js$/.test(f);
+  const all = new Set<string>();
+  const rebase = (css: string, from: string, to: string) =>
+    css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#|%23)([^"')]+)\1\s*\)/g, (_m, q: string, u: string) => `url(${q}${posix.relative(posix.dirname(to), posix.normalize(posix.join(posix.dirname(from), u)))}${q})`);
+  const writeCss = (to: string, files: string[], layerOf: (f: string) => string) => {
+    for (const ext of [".css", ".editor.css"]) {
+      const parts = files.map((f) => {
+        const file = join(stage, f.replace(/\.css$/, ext));
+        if (!existsSync(file)) return "";
+        let css = rebase(readFileSync(file, "utf8"), f, to).replace(/@charset\s+["'][^"']*["'];?/gi, "");
+        const layer = ext === ".css" ? layerOf(f) : "";
+        if (layer) css = css.replace(/@layer site\s*\{/g, `@layer site.${layer} {`);
+        return `/* ${f.replace(/^assets\//, "")} */\n${css}`;
+      });
+      mkdirSync(dirname(join(stage, to)), { recursive: true });
+      writeFileSync(join(stage, to.replace(/\.css$/, ext)), parts.filter(Boolean).join("\n"));
+    }
+  };
+  const writeJs = (to: string, files: string[]) => {
+    mkdirSync(dirname(join(stage, to)), { recursive: true });
+    writeFileSync(join(stage, to), files.map((f) => `/* ${f.replace(/^assets\//, "")} */\n${readFileSync(join(stage, f), "utf8").replace(/\n?\/\/# sourceMappingURL=\S+\s*$/, "")}\n;`).join("\n"));
+  };
+  const SITE_CSS = "assets/css/site.css";
+  const SITE_JS = "assets/js/site.js";
+  const commonCss = shared.css.filter(local);
+  const commonJs = shared.js.filter((f) => local(f) && !dropped(f));
+  // The merged files must not overwrite a source of the same name before it is read.
+  const temp = (f: string) => f.replace(/^assets\//, "assets/.merge/");
+  const lists = [shared, ...Object.values(pages)];
+  for (const l of lists) for (const f of [...l.css, ...l.js]) if (local(f)) all.add(f);
+  if (commonCss.length) writeCss(temp(SITE_CSS), commonCss, (f) => (framework(f) ? "vendor" : ""));
+  if (commonJs.length) writeJs(temp(SITE_JS), commonJs);
+  // The others: a page's own file when one page loads them; files loaded by the same several pages share one file,
+  // named after the first of them (without the hash some copied sites have: astra-theme-css-2a22b6e3 → astra-theme-css).
+  const entries = Object.entries(pages);
+  const target = new Map<string, string>();
+  const groups = new Map<string, string[]>();
+  const usedNames = new Set<string>();
+  for (const kind of ["css", "js"] as const) {
+    const common = kind === "css" ? commonCss : commonJs;
+    const seen: string[] = [];
+    for (const [, p] of entries) for (const f of p[kind]) if (local(f) && !common.includes(f) && !dropped(f) && !seen.includes(f)) seen.push(f);
+    for (const f of seen) {
+      const users = entries.filter(([, p]) => p[kind].includes(f)).map(([k]) => k);
+      let to: string;
+      if (users.length === 1) to = `assets/${kind}/pages/${sanitizeName(users[0])}.${kind}`;
+      else {
+        const key = kind + ":" + users.join("|");
+        const existing = [...target.entries()].find(([g]) => groups.get(target.get(g) ?? "")?.[0] === key);
+        if (existing) to = existing[1];
+        else {
+          const base = sanitizeName(posix.basename(f).replace(/\.(css|js)$/, "").replace(/(\.min)?$/, "").replace(/-[0-9a-f]{6,}$/, ""));
+          let name = base;
+          for (let i = 2; usedNames.has(kind + name) || name === "site"; i++) name = `${base}-${i}`;
+          usedNames.add(kind + name);
+          to = `assets/${kind}/${name}.${kind}`;
+        }
+      }
+      target.set(f, to);
+      groups.set(to, [...(groups.get(to) ?? [kind + ":" + users.join("|")]), f]);
+    }
+  }
+  // Layer of a non-shared stylesheet: Astra/Kadence/WordPress → site.vendor; loaded before the shared ones on its first
+  // page → site.page; else unnested.
+  const layerOf = (f: string) => {
+    if (framework(f)) return "vendor";
+    const p = entries.find(([, x]) => x.css.includes(f))?.[1];
+    const first = p ? p.css.findIndex((x) => commonCss.includes(x)) : -1;
+    return p && first >= 0 && p.css.indexOf(f) < first ? "page" : "";
+  };
+  const pageFiles: [string, string][] = [];
+  for (const [to, [, ...files]] of groups) {
+    if (to.endsWith(".css")) writeCss(temp(to), files, layerOf);
+    else writeJs(temp(to), files);
+    pageFiles.push([temp(to), to]);
+  }
+  for (const [, p] of entries) {
+    const css = p.css.filter((f) => !local(f));
+    if (commonCss.length) css.push(SITE_CSS);
+    for (const f of p.css) if (target.has(f) && !css.includes(target.get(f)!)) css.push(target.get(f)!);
+    const js = p.js.filter((f) => !local(f));
+    if (commonJs.length) js.push(SITE_JS);
+    for (const f of p.js) if (target.has(f) && !js.includes(target.get(f)!)) js.push(target.get(f)!);
+    p.css = css;
+    p.js = js;
+  }
+  shared.css = [...shared.css.filter((f) => !local(f)), ...(commonCss.length ? [SITE_CSS] : [])];
+  shared.js = [...shared.js.filter((f) => !local(f)), ...(commonJs.length ? [SITE_JS] : [])];
+  // Remove every original file (and its editor copy), then move the merged files into place.
+  for (const f of all) for (const x of [f, f.replace(/\.css$/, ".editor.css")]) rmSync(join(stage, x), { force: true });
+  for (const [a, b] of [[temp(SITE_CSS), SITE_CSS], [temp(SITE_JS), SITE_JS], ...pageFiles]) {
+    for (const ext of b.endsWith(".css") ? [".css", ".editor.css"] : [".js"]) {
+      const from = join(stage, a.replace(/\.(css|js)$/, ext));
+      if (!existsSync(from)) continue;
+      mkdirSync(dirname(join(stage, b)), { recursive: true });
+      cpSync(from, join(stage, b.replace(/\.(css|js)$/, ext)));
+    }
+  }
+  rmSync(join(stage, "assets", ".merge"), { recursive: true, force: true });
+  // Anything else the site's HTML did not load (source maps, leftovers) and the folders left empty.
+  const keep = (rel: string) => /^(css|js)\/(pages\/)?[\w-]+(\.editor)?\.(css|js)$/.test(rel) || /^kit\//.test(rel) || rel === "icons.svg";
+  for (const file of walk(join(stage, "assets"))) {
+    const rel = relative(join(stage, "assets"), file).split("\\").join("/");
+    if (!keep(rel)) rmSync(file, { force: true });
+  }
+  const prune = (dir: string): boolean => {
+    for (const e of readdirSync(dir)) {
+      const p = join(dir, e);
+      if (statSync(p).isDirectory() && prune(p)) rmSync(p, { recursive: true });
+    }
+    return !readdirSync(dir).length;
+  };
+  prune(join(stage, "assets"));
+  writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
+  const n = (dir: string) => (existsSync(join(stage, "assets", dir)) ? walk(join(stage, "assets", dir)).filter((f) => !f.endsWith(".editor.css")).length : 0);
+  log.ok(`assets: ${all.size} CSS/JS files → css/ (${n("css")}), js/ (${n("js")}): site, shared by some pages, one file per page that needs its own`);
+}
+
+/**
+ * The single blog post design (site.config.ts theme.singlePost): its own CSS and JS (css/pages/<key>.css …) become
+ * css/single.css and js/single.js, and its entry in data/pages.json becomes "_single", which the theme uses on
+ * every blog post (inc/class-brand.php, templates/single-post.php). It is not a page.
+ */
+function singlePostAssets(site: string, stage: string, key: string, more: string[] = []) {
+  const file = join(stage, "data", "pages.json");
+  if (!key || !existsSync(file)) return;
+  const pages = JSON.parse(readFileSync(file, "utf8")) as Record<string, PageAssets>;
+  const p = pages[key];
+  if (!p) return;
+  const own = sanitizeName(key);
+  const move = (list: string[], kind: "css" | "js") =>
+    list.map((f) => {
+      if (f !== `assets/${kind}/pages/${own}.${kind}`) return f;
+      for (const ext of kind === "css" ? [".css", ".editor.css"] : [".js"]) {
+        const from = join(stage, f.replace(/\.(css|js)$/, ext));
+        if (existsSync(from)) {
+          cpSync(from, join(stage, "assets", kind, `single${ext}`));
+          rmSync(from);
+        }
+      }
+      return `assets/${kind}/single.${kind}`;
+    });
+  p.css = move(p.css, "css");
+  p.js = move(p.js, "js");
+  delete pages[key];
+  // The other posts in the same design are not pages either.
+  for (const k of more) delete pages[k];
+  pages._single = p;
+  writeFileSync(file, JSON.stringify(pages, null, 1) + "\n");
+  log.ok(`single blog post: ${key} → css/single.css, js/single.js (loaded on every blog post)`);
+}
+
+/** A page key as a file name. */
+const sanitizeName = (key: string) => key.replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "page";
+
+/** theme/astra-child.zip: the complete theme. */
+export function packageTheme() {
   const entries: Record<string, Uint8Array> = {};
-  for (const file of walk(UAC)) entries[`universal-astra-child/${relative(UAC, file).split("\\").join("/")}`] = readFileSync(file);
-  const zip = join(out, "universal-astra-child.zip");
+  for (const file of walk(THEME)) entries[`${THEME_SLUG}/${relative(THEME, file).split("\\").join("/")}`] = readFileSync(file);
+  const zip = THEME_ZIP;
   writeFileSync(zip, zipSync(entries, { level: 9 }));
   log.ok(`${relative(ROOT, zip)} (${(statSync(zip).size / 1024).toFixed(0)} KB, ${Object.keys(entries).length} files)`);
   return zip;

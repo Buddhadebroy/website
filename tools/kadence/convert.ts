@@ -2,12 +2,12 @@
  * Static HTML → Kadence block code (no Custom HTML blocks). Kadence prints the blocks, in the editor and on the
  * site, so the editor looks like the site.
  *
- *   delivery/<site>/kadence/<page>.html        paste into the page (Code editor)
- *   delivery/<site>/.build/manifest.json       pages and menu (internal)
+ *   theme/kadence-code/<site>/<page>.html            paste into the page (Code editor)
+ *   theme/kadence-code/<site>/.build/manifest.json   pages and menu (internal)
  *
  * The header becomes Astra's own header: Customizer settings, a WordPress menu and "Mega Menu" posts
  * (astra-header.ts, navigation.ts). The footer is a synced pattern. All of it goes into the theme (data/header/),
- * which creates them in WordPress (see universal-astra-child/inc/brands/<site>/header.php).
+ * which creates them in WordPress (see theme/astra-child/inc/class-brand.php).
  *
  * Every element is read in headless Chrome first (capture.ts): its computed padding, margin, colours, fonts,
  * gaps and flex layout become the block's Kadence settings (style-map.ts). The rest (hover, animation, grid,
@@ -17,10 +17,11 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument } from "htmlparser2";
-import { findAll, findOne, textContent } from "domutils";
+import { decodeHTML } from "entities";
+import { findAll, findOne, removeElement, textContent } from "domutils";
 import render from "dom-serializer";
 import type { ChildNode, Document, Element } from "domhandler";
-import { DIST, SITES, buildDir, loadSite } from "../lib/paths.ts";
+import { DIST, SITES, THEME_SLUG, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { idMaker } from "./ids.ts";
 import { rewriter, rewriteTree, type Rewriter } from "./rewrite.ts";
@@ -29,7 +30,7 @@ import { topBlocks } from "./mappers/index.ts";
 import type { ConvertContext } from "./mappers/context.ts";
 import { GraphicRegistry } from "../graphics/registry.ts";
 import { matcher } from "../graphics/selector.ts";
-import { SvgStore } from "./svg-store.ts";
+import { SvgStore, iconSprite } from "./svg-store.ts";
 import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
 import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
@@ -56,7 +57,7 @@ export interface KadenceResult {
   scripts: Record<string, string[]>;
   /** Every converted element (for the CSS rewrite). */
   entries: Entry[];
-  /** kit-s-<hash> class → inline style. */
+  /** Readable class (mvx-hero-title …) → the inline style it replaces. */
   inlineCss: Map<string, string>;
   /** Header and footer block code for the theme (data/header/). */
   header: HeaderParts;
@@ -64,6 +65,8 @@ export interface KadenceResult {
   shared: Record<string, SharedSection>;
   /** The site's 9 main colours: Astra's global colours, used by the blocks as var(--ast-global-color-N). */
   palette: string[];
+  /** CSS of the <style> elements in the pages' body (block CSS of sites copied from WordPress), once each. */
+  blockCss: string;
 }
 
 export interface HeaderParts {
@@ -90,6 +93,7 @@ interface Shared {
   dynamic: DynamicRule[];
   entries: Entry[];
   inlineCss: Map<string, string>;
+  posts: Map<string, (el: Element) => boolean>;
 }
 
 function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
@@ -107,6 +111,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     dynamic: s.dynamic,
     entries: s.entries,
     inlineCss: s.inlineCss,
+    isPosts: page ? s.posts.get(page) : undefined,
   };
 }
 
@@ -159,8 +164,8 @@ function hasAncestor(el: Element, stop: Element, test: (a: Element) => boolean) 
   return false;
 }
 
-/** The brand's folder in the Universal Astra Child theme (universal-astra-child/brands/<site>/). */
-export const themeUrl = (site: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/universal-astra-child/brands/${site}`;
+/** The brand's folder in the theme (theme/astra-child/brands/<site>/), as WordPress serves it. */
+export const themeUrl = (site: string, siteUrl?: string) => `${(siteUrl ?? "").replace(/\/$/, "")}/wp-content/themes/${THEME_SLUG}/brands/${site}`;
 
 /** Static pages of a site folder (every .html file in it, except 404 pages). */
 export function sitePages(site: string, skip: string[] = []) {
@@ -201,16 +206,22 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/");
-  const out = join(DIST, site, "kadence");
-  rmSync(out, { recursive: true, force: true });
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs);
+  // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
+  const out = join(DIST, site);
   mkdirSync(out, { recursive: true });
+  for (const f of readdirSync(out)) if (f.endsWith(".html")) rmSync(join(out, f));
+  rmSync(join(out, "mega-menus"), { recursive: true, force: true });
+  rmSync(join(out, "kadence"), { recursive: true, force: true });
   mkdirSync(buildDir(site), { recursive: true });
   log.step(`Kadence · ${config.name}`);
   if (!chromePath()) log.warn("Chrome not found (set CHROME_PATH): blocks get no Kadence style settings, the CSS does all the styling.");
 
   const files = sitePages(site, config.theme.skipPages);
-  const parse = (f: string) => parseDocument(readFileSync(join(dir, f), "utf8"), { decodeEntities: false });
+  // A link written as PHP that a copied site printed as text, closed with a curly quote (href="<?php … ?>“>): the
+  // quote is repaired so the link ends there (rewrite.ts phpLink turns the PHP into the address).
+  const repair = (html: string) => html.replace(/(href="<\?php [^"]*?\?>)(?:&#822[01];|[“”])>/g, '$1">');
+  const parse = (f: string) => parseDocument(repair(readFileSync(join(dir, f), "utf8")), { decodeEntities: false });
 
   // Hover/JS rules of every CSS file the site uses.
   const cssFiles = new Set<string>();
@@ -227,10 +238,22 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     prefix,
     rw,
     graphics: new GraphicRegistry(site, matcher(config.graphics), themeUrl(site, opts.siteUrl)),
-    svgs: new SvgStore(themeUrl(site, opts.siteUrl)),
+    svgs: new SvgStore(iconSprite(site, files[0])),
     dynamic,
     entries: [],
     inlineCss: new Map(),
+    // Only the listed selectors (not data-graphic or aria-hidden, which matcher() also accepts).
+    // Also a wrapper whose only element is the list (a copied site's graphic block around its blog list).
+    posts: new Map(
+      Object.entries(config.posts ?? {}).map(([k, sel]) => {
+        const m = matcher(sel);
+        const own = (el: Element) => el.attribs["data-graphic"] == null && el.attribs["aria-hidden"] !== "true" && m(el);
+        return [k, (el: Element) => {
+          const kids = el.children.filter(isElement);
+          return own(el) || (kids.length === 1 && own(kids[0]));
+        }];
+      }),
+    ),
   };
   const scripts: Record<string, string[]> = {};
   let blocks = 0;
@@ -246,31 +269,85 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const pages: Record<string, unknown>[] = [];
   let header: HeaderParts = { menu: [], megas: {} };
   const codes = new Map<string, string>();
+  const postCodes = new Map<string, string>();
+  const posts: Record<string, unknown>[] = [];
+  const sp = config.theme.singlePost;
+  const singleKey = sp ? pageKey(sp.page) : "";
+  const postKeys = new Set(sp ? [sp.page, ...(sp.more ?? [])].map(pageKey) : []);
+  let singleEnd = "";
   const cssSources = [...cssFiles].map(read);
+  const blockStyles = new Set<string>();
   for (const file of files) {
     const key = pageKey(file);
     const doc = parse(file);
     // The page's icon sprite: standalone icons become Icon blocks with the real drawing (mappers/icon.ts).
     setIconSymbols(spriteSymbols(doc.children.filter(isElement)));
+    // <style> elements in the body (Kadence prints each block's CSS there): into the brand's CSS, once each. They are
+    // taken out only after the page is measured (capture), so the measured styles include them.
+    const bodyEl = findOne((e) => e.name === "body", doc.children, true);
+    const bodyStyles = bodyEl ? findAll((e) => e.name === "style", bodyEl.children) : [];
+    for (const st of bodyStyles) {
+      const css = st.children.map((c) => (c.type === "text" ? c.data : "")).join("").trim();
+      if (css) blockStyles.add(css);
+    }
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
     const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(buildDir(site), "capture-cache"));
+    for (const st of bodyStyles) removeElement(st);
     styled += computed.size;
     const titleEl = findOne((e) => e.name === "title", doc.children, true);
     const title = titleEl ? textContent(titleEl).trim() : key;
     const { main, before, after } = bodyParts(doc);
     const looped = main ? loopingGraphics(main, computed, s.graphics.isGraphic) : 0;
     if (looped) log.info(`${key}: ${looped} animated part${looped > 1 ? "s" : ""} → graphic blocks`);
-    const page = convertNodes(main?.children ?? [], context(`page:${key}`, s, computed, key), rw);
+    // Astra pages: the content is in <main> > <article> > .entry-content (only that exact layout: a template that
+    // has its own title, table of contents … around an .entry-content keeps all of it).
+    const article = main?.children.find((e): e is Element => isElement(e) && e.name === "article");
+    const entry = article?.children.find((e): e is Element => isElement(e) && (e.attribs.class ?? "").split(/\s+/).includes("entry-content"));
+    const onlyArticle = !!article && main!.children.filter(isElement).length === 1;
+    // The single blog post design: only its article is converted, as a post's body (no kitPage marker: a post).
+    const isPost = postKeys.has(key);
+    const postBody = isPost && main ? findOne((e) => matcher([config.theme.singlePost!.content])(e), main.children, true) : null;
+    const content = postBody ?? (onlyArticle && entry ? entry : main);
+    const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, isPost ? undefined : key), rw);
+    if (isPost) {
+      const text = (sel?: string) => {
+        const el = sel && main ? findOne((e) => matcher([sel])(e), main.children, true) : null;
+        return el ? decodeHTML(textContent(el)).replace(/\s+/g, " ").trim() : "";
+      };
+      // A breadcrumb (Blog / Category): the text after its last "/".
+      const category = text(sp!.category).split("/").pop()!.trim();
+      const desc = findOne((e) => e.name === "meta" && e.attribs.name === "description", doc.children, true);
+      const h1 = main ? findOne((e) => e.name === "h1", main.children, true) : null;
+      postCodes.set(key, page.code);
+      // What follows the article and the related posts (a call-to-action band …): the same on every post, so one
+      // synced pattern the post template prints ("<Brand>: Blog post end").
+      // Found going up from the article: the first level that has something after it.
+      const isRelated = sp!.related ? matcher([sp!.related]) : () => false;
+      let rest: Element[] = [];
+      for (let el: Element | null = postBody; key === singleKey && el && el !== main && !rest.length; el = el.parent as Element | null) {
+        const sibs = ((el.parent as Element | null)?.children ?? []).filter(isElement);
+        rest = sibs.slice(sibs.indexOf(el) + 1).filter((t) => !isRelated(t) && t.name !== "script");
+      }
+      if (rest.length) {
+        const end = convertNodes(rest, context(`page:${key}-end`, s, computed), rw);
+        singleEnd = end.code;
+        count(end);
+      }
+      const excerpt = text(sp!.excerpt) || (desc ? decodeHTML(desc.attribs.content ?? "") : "");
+      posts.push({ key, title: h1 ? decodeHTML(textContent(h1)).replace(/\s+/g, " ").trim() : title, file: `posts/${key}.html`, category, excerpt });
+      count(page);
+      continue;
+    }
     codes.set(key, page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
     pages.push({
       key,
       title: title.split(" | ")[0].split(": ")[0],
-      slug: key,
+      slug: config.theme.slugs?.[key] ?? key,
       frontPage: key === "home" || undefined,
-      file: `kadence/${key}.html`,
+      file: `${key}.html`,
       nav: navOf.get(file) || undefined,
       blocks: page.stats.blocks,
       graphics: page.stats.graphics,
@@ -285,16 +362,23 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   await closeBrowser();
   // Sections that are the same on several pages: one synced pattern each (shared.ts).
   const { pages: finalCodes, shared } = shareSections(codes, prefix);
+  if (singleEnd) shared["single-post-end"] = { title: "Blog post end", pages: [singleKey], code: singleEnd };
   // Colours that are the site's main colours: Astra's global colours (palette.ts), like the demo pages.
   const palette = sitePalette(cssSources);
   for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), withPalette(code, palette));
+  rmSync(join(out, "posts"), { recursive: true, force: true });
+  if (postCodes.size) {
+    mkdirSync(join(out, "posts"), { recursive: true });
+    for (const [key, code] of postCodes) writeFileSync(join(out, "posts", `${key}.html`), withPalette(code, palette));
+    log.ok(`${postCodes.size} blog post body → theme/kadence-code/${site}/posts/ (the post layout is the theme's)`);
+  }
   for (const x of Object.values(shared)) x.code = withPalette(x.code, palette);
   for (const m of Object.values(header.megas)) m.code = withPalette(m.code, palette);
   log.ok(`global colours: ${palette.join(" ")}`);
   if (Object.keys(shared).length) {
     log.ok(`${Object.keys(shared).length} sections shared by several pages → synced patterns: ${Object.values(shared).map((x) => `${x.title} (${x.pages.length} pages)`).join(", ")}`);
   }
-  log.ok(`${pages.length} pages → delivery/${site}/kadence/`);
+  log.ok(`${pages.length} pages → theme/kadence-code/${site}/`);
   if (styled) log.info(`computed styles of ${styled} elements → Kadence settings`);
   // Mega menus: pasted by the user into Appearance → Mega Menus (see GUIDE.md).
   if (Object.keys(header.megas).length) {
@@ -305,12 +389,13 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
 
   writeFileSync(
     join(buildDir(site), "manifest.json"),
-    JSON.stringify({ site: config.name, theme: "universal-astra-child", prefix, siteUrl: opts.siteUrl ?? "", pages, menu: header.menu }, null, 2) + "\n",
+    JSON.stringify({ site: config.name, theme: THEME_SLUG, prefix, siteUrl: opts.siteUrl ?? "", pages, posts, menu: header.menu }, null, 2) + "\n",
   );
 
   log.info(`${blocks} Kadence blocks, 0 Custom HTML blocks`);
   log.ok(`${s.graphics.defs.size} graphics, used ${graphicUses} times (theme: graphics/${site}/)`);
-  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette };
+  if (blockStyles.size) log.ok(`${blockStyles.size} <style> elements of the pages → the brand's block CSS (kit/inline.css)`);
+  return { graphics: s.graphics, svgs: s.svgs, scripts, entries: s.entries, inlineCss: s.inlineCss, header, shared, palette, blockCss: [...blockStyles].join("\n") };
 }
 
 /**
@@ -347,11 +432,11 @@ function headerParts(
 }
 
 /**
- * capture() is slow (Chrome, 8 widths): its result is kept in delivery/<site>/.build/capture-cache/ and reused while
+ * capture() is slow (Chrome, 8 widths): its result is kept in theme/kadence-code/<site>/.build/capture-cache/ and reused while
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v3").update(html); // v3: shadows and animations
+  const hash = createHash("md5").update("v10").update(html); // v10: stroke colour of icons
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

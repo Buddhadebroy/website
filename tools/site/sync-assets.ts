@@ -1,9 +1,9 @@
 /**
  * Copies a site's images in from CompanyAssets before each build, so CompanyAssets/<Brand>/ is the only place
- * logos and website images are hand-maintained — websites/<site>/assets/img/ is build output, not a second copy.
+ * logos and website images are hand-maintained — website/<site>/assets/img/ is build output, not a second copy.
  *
- *   CompanyAssets/<Brand>/Logo/*            (except Logo/source/) → websites/<site>/assets/img/logo/
- *   CompanyAssets/<Brand>/Website/*         (except Website/font-and-color/) → websites/<site>/assets/img/
+ *   CompanyAssets/<Brand>/Logo/*            (except Logo/source/) → website/<site>/assets/img/logo/
+ *   CompanyAssets/<Brand>/Website/*         (except Website/font-and-color/) → website/<site>/assets/img/
  */
 import { cpSync, existsSync, mkdirSync, readdirSync } from "node:fs";
 import { join } from "node:path";
@@ -30,5 +30,5 @@ export function syncBrandAssets(site: string): void {
 
   copyExcept(join(brandDir, "Logo"), join(siteDir, "assets", "img", "logo"), ["source"]);
   copyExcept(join(brandDir, "Website"), join(siteDir, "assets", "img"), ["font-and-color"]);
-  log.ok(`Assets · ${brand} → websites/${site}/assets/img/`);
+  log.ok(`Assets · ${brand} → website/${site}/assets/img/`);
 }

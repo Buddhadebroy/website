@@ -22,7 +22,7 @@
 - Hero H1 is `text-5xl` (48px) by default, stepping up to `text-6xl` (60px) at larger breakpoints.
 
 ## No live website yet
-There's no `websites/vulomail/` in the builder pipeline — this theme hasn't been turned into a static HTML
+There's no `website/vulomail/` in the builder pipeline — this theme hasn't been turned into a static HTML
 site in this project, so there's nothing to wire a logo into yet. The former theme archive has been removed. The values above are a retained summary, not the original source files.
 
 ## Logo
