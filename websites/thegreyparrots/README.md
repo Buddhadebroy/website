@@ -26,5 +26,5 @@ The build writes the page files into this folder and adds `?v=<hash>` to the CSS
 
 ## Notes
 - eCommerce Services, Fractional CMO and Care & Growth in the Industries menu link to `#` until those pages exist.
-- Header links (How we work, Pricing, FAQ) point to homepage sections (`./#…`), so they work from every page.
+- Header links (How we work) point to homepage sections (`./#…`), so they work from every page.
 - The enquiry form is front-end only; connect it to your form endpoint in `assets/js/thegreyparrots.js`.
