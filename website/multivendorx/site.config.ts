@@ -14,6 +14,7 @@ const PAGES: Page[] = [
   { file: "support.html", src: "support", title: "Support | MultiVendorX", desc: "Free community help for the plugin, or a direct line to our Pro support team.", nav: "res" },
   { file: "migration.html", src: "migration", title: "Migrate to MultiVendorX from Dokan, WCFM or WC Vendors", desc: "Move from Dokan, WCFM or WC Vendors and keep your vendors, products and orders. Free migration help.", nav: "res" },
   { file: "pricing.html", src: "pricing", title: "Pricing | MultiVendorX", desc: "Every Pro feature in every plan, from $149/year. Plans differ only by number of sites.", nav: "pricing" },
+  { file: "affiliates.html", src: "affiliates", title: "Affiliate Program: Earn 20% Commission | MultiVendorX", desc: "Join the MultiVendorX affiliate program: a flat 20% commission on every sale, a $50 payout threshold and a 30-day cookie.", nav: "res" },
   { file: "about-us.html", src: "about", title: "About Us | MultiVendorX", desc: "Meet the Kolkata team behind MultiVendorX, the WooCommerce plugin for running multi-vendor marketplaces.", nav: "res" },
   { file: "features.html", src: "features", title: "All Features | MultiVendorX", desc: "Every MultiVendorX feature in one place: stores, products, orders, commissions and payouts. Start free, add Pro when you grow.", nav: "features" },
   { file: "blog.html", src: "blog", title: "Blog | MultiVendorX", desc: "Marketplace insights, strategies and guides from the MultiVendorX team.", nav: "res" },
@@ -47,6 +48,7 @@ export default defineSite({
           '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98"><link rel="stylesheet" href="assets/css/testimonials.css?v=r98">\n';
     const pb = src === "wcfm" ? " pg-dokan" : src === "b2b" ? " pg-playbook" : ["booking", "rental", "subscription", "auction"].includes(src) ? " pg-niche" : "";
     if (pb === " pg-playbook") extra += '<link rel="stylesheet" href="assets/css/mkt.css?v=r98">\n';
+    if (src === "affiliates") extra += '<link rel="stylesheet" href="assets/css/affiliates.css?v=r98">\n';
 
     return `<!doctype html>
 <html lang="en">
