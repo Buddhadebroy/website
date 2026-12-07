@@ -86,12 +86,24 @@ ${s.scripts ?? ""}
 `;
   },
 
+  // Blog list → Kadence Posts (the newest posts).
+  posts: { blog: [".vf-graphic-blog-posts"] },
+
   theme: {
     prefix: "vf",
     // The copied compare pages have PHP printed as text in some links: these are the addresses meant.
     phpLinks: {
       vf_download_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform",
       vf_docs_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs",
+    },
+    // The how-to pages are blog posts in the website's post design (brands/vuloform/single-post.php): only their article
+    // is converted (posts/), their CSS/JS become single.css / single.js; the blog list is the newest posts (Kadence Posts).
+    singlePost: {
+      page: "how-to-generate-more-leads-through-wordpress.html",
+      more: ["how-to-create-better-wordpress-forms-with-great-ux.html", "how-to-create-customize-and-manage-better-forms.html", "building-better-forms-in-wordpress.html", "blog-compare.html"],
+      content: ".vf-prose",
+      category: "nav[aria-label=Breadcrumb]",
+      related: "section.mt-16",
     },
     // Category pages are WordPress category archives (Astra prints them from the posts), not pages.
     skipPages: ["category-form-design-ux.html", "category-lead-generation.html", "category-wordpress-form-building.html", "category-wordpress-forms.html"],

@@ -21,39 +21,12 @@ while ( have_posts() ) :
 	$astra_child_cats    = get_the_category();
 	$astra_child_cat     = $astra_child_cats ? $astra_child_cats[0] : null;
 	$astra_child_blog    = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/blog/' );
-	$astra_child_words   = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $astra_child_post_id ) ) );
-	$astra_child_minutes = max( 1, (int) ceil( $astra_child_words / 200 ) );
+	$astra_child_minutes = astra_child_reading_minutes();
 	$astra_child_author  = get_the_author();
-	$astra_child_url     = rawurlencode( get_permalink() );
-	$astra_child_title   = rawurlencode( get_the_title() );
+	list( $astra_child_content, $astra_child_toc ) = astra_child_post_content_toc();
 
-	// The article, with an id on every <h2> (the table of contents links to them).
-	$astra_child_content = (string) apply_filters( 'the_content', get_the_content() );
-	$astra_child_toc     = array();
-	$astra_child_content = (string) preg_replace_callback(
-		'#<h2\b([^>]*)>(.*?)</h2>#is',
-		static function ( $m ) use ( &$astra_child_toc ) {
-			$text = trim( wp_strip_all_tags( $m[2] ) );
-			if ( preg_match( '/\bid="([^"]+)"/', $m[1], $id ) ) {
-				$anchor = $id[1];
-				$attrs  = $m[1];
-			} else {
-				$anchor = sanitize_title( $text );
-				$attrs  = $m[1] . ' id="' . esc_attr( $anchor ) . '"';
-			}
-			$astra_child_toc[] = array( $anchor, $text );
-			return '<h2' . $attrs . '>' . $m[2] . '</h2>';
-		},
-		$astra_child_content
-	);
-
-	$astra_child_share = static function () use ( $astra_child_url, $astra_child_title ) {
-		$links = array(
-			array( 'https://twitter.com/intent/tweet?url=' . $astra_child_url . '&text=' . $astra_child_title, __( 'Share on X', 'astra-child' ), 'xlogo' ),
-			array( 'https://www.facebook.com/sharer/sharer.php?u=' . $astra_child_url, __( 'Share on Facebook', 'astra-child' ), 'fb' ),
-			array( 'mailto:?subject=' . $astra_child_title . '&body=' . $astra_child_url, __( 'Share by email', 'astra-child' ), 'mail' ),
-		);
-		foreach ( $links as $l ) {
+	$astra_child_share = static function () {
+		foreach ( astra_child_share_links() as $l ) {
 			echo '<a href="' . esc_url( $l[0] ) . '" target="_blank" rel="noopener" aria-label="' . esc_attr( $l[1] ) . '">' . astra_child_sprite_icon( $l[2] ) . '</a>'; // phpcs:ignore WordPress.Security.EscapeOutput -- sprite icon markup.
 		}
 	};
@@ -110,29 +83,7 @@ while ( have_posts() ) :
 	</div></div></section>
 
 	<?php
-	// Three related posts: the same category first, then the latest posts.
-	$astra_child_args = array(
-		'post_type'           => 'post',
-		'posts_per_page'      => 3,
-		'post__not_in'        => array( $astra_child_post_id ),
-		'ignore_sticky_posts' => true,
-		'no_found_rows'       => true,
-		'fields'              => 'ids',
-	);
-	$astra_child_ids = $astra_child_cat ? get_posts( $astra_child_args + array( 'category__in' => array( $astra_child_cat->term_id ) ) ) : array();
-	if ( count( $astra_child_ids ) < 3 ) {
-		$astra_child_args['post__not_in'] = array_merge( array( $astra_child_post_id ), $astra_child_ids );
-		$astra_child_ids                  = array_merge( $astra_child_ids, get_posts( array_merge( $astra_child_args, array( 'posts_per_page' => 3 - count( $astra_child_ids ) ) ) ) );
-	}
-	$astra_child_related = new WP_Query(
-		array(
-			'post_type'           => 'post',
-			'post__in'            => $astra_child_ids ? $astra_child_ids : array( 0 ),
-			'orderby'             => 'post__in',
-			'ignore_sticky_posts' => true,
-			'no_found_rows'       => true,
-		)
-	);
+	$astra_child_related = astra_child_related_posts( $astra_child_post_id );
 	if ( $astra_child_related->have_posts() ) :
 		?>
 		<section class="sec bp-related"><div class="wrap">
@@ -142,7 +93,7 @@ while ( have_posts() ) :
 				while ( $astra_child_related->have_posts() ) :
 					$astra_child_related->the_post();
 					$astra_child_rc  = get_the_category();
-					$astra_child_rm  = max( 1, (int) ceil( str_word_count( wp_strip_all_tags( (string) get_the_content() ) ) / 200 ) );
+					$astra_child_rm  = astra_child_reading_minutes( get_the_ID() );
 					?>
 					<a class="bl-card" href="<?php the_permalink(); ?>">
 						<div class="bl-art"><?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?></div>
@@ -162,12 +113,8 @@ while ( have_posts() ) :
 		wp_reset_postdata();
 	endif;
 
-	// The end of every post (call-to-action band …): the synced pattern "<Brand>: Blog post end".
-	$astra_child_brand = Astra_Child_Brand::active();
-	$astra_child_end   = $astra_child_brand ? (int) ( $astra_child_brand->shared_ids()['single-post-end'] ?? 0 ) : 0;
-	if ( $astra_child_end ) {
-		echo do_blocks( '<!-- wp:block {"ref":' . $astra_child_end . '} /-->' ); // phpcs:ignore WordPress.Security.EscapeOutput -- block markup.
-	}
+	// The end of every post: the synced pattern "<Brand>: Blog post end".
+	echo astra_child_post_end(); // phpcs:ignore WordPress.Security.EscapeOutput -- block markup.
 
 endwhile;
 ?>

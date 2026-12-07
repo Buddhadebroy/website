@@ -294,7 +294,9 @@ function rewriteSelector(
           if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
           const ownWrap = info[i + 1].classes.some((c) => c === "kt-inside-inner-col" || c === "kt-row-column-wrap");
           // <main>: also the plain form (main > section), for templates that print HTML, not blocks (templates/single-post.php).
-          const keepDirect = anyL || ownWrap || info[i].tag === "main" || [...L].some((t) => !WRAPPED.has(t));
+          // A left side that matches no converted element (Kadence's own wrappers, a graphic's inner parts …) keeps the
+          // rule as written: without a direct step the whole selector would be dropped.
+          const keepDirect = anyL || ownWrap || L.size === 0 || info[i].tag === "main" || [...L].some((t) => !WRAPPED.has(t));
           steps = [...(keepDirect ? [""] : []), ...via];
           if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
           if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image, figure.wp-block-kadence-image) > `]))];

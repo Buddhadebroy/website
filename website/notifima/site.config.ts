@@ -47,6 +47,9 @@ ${ctx.read("footer.html")}
   // Add data-graphic="name" to any element in src/ to make it a graphic with that block name.
   graphics: [".zz-art", ".post-art", ".mg-mini", ".st-note", ".phone"],
 
+  // Blog list → Kadence Posts (the newest posts).
+  posts: { blog: [".feat-post"] },
+
   theme: {
     prefix: "nf",
   },

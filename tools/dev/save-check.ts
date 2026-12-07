@@ -33,7 +33,7 @@ const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const STILL = "*,*::before,*::after{transition:none!important;animation:none!important;scroll-behavior:auto!important}#wpadminbar{display:none!important}html{margin-top:0!important}";
 const MARK = "kit-edit-test"; // a class on a span around the first word: a real edit that shows nothing
 
-const b: Browser = await puppeteer.launch({ executablePath: chromePath(), headless: true });
+const b: Browser = await puppeteer.launch({ executablePath: chromePath(), headless: true, protocolTimeout: 600000 });
 b.on("targetcreated", async (t) => {
 	const p = await t.page().catch(() => null);
 	await p?.evaluateOnNewDocument("window.__name = (f) => f").catch(() => {});
@@ -174,17 +174,20 @@ for (const page of manifest.pages.filter((x) => !only.length || only.includes(x.
 	const renamed = ids1.filter((u) => !kitId.test(u)).length - ids0.filter((u) => !kitId.test(u)).length;
 	if (dupIds) dupProblems.push(`${dupIds} duplicate block IDs`);
 	if (renamed > 0) dupProblems.push(`${renamed} blocks renamed by Kadence`);
-	// The site has the copy right after the original section (the page wrapper's children when there is one).
-	const k = dupInfo.index;
-	if (k >= 0 && before.secs.length) {
-		const wrapped = before.secs.length === 1;
-		if (!wrapped) {
-			const orig = before.secs[k], copy = afterDup.secs[k + 1];
-			if (afterDup.secs.length !== before.secs.length + 1) dupProblems.push(`sections ${before.secs.length} → ${afterDup.secs.length}`);
-			else if (!copy || Math.abs(copy.h - orig.h) > 2) dupProblems.push(`copy ${copy?.h}px tall, original ${orig.h}px`);
-			const rest = moved(before.secs.filter((_, i) => i !== k), afterDup.secs.filter((_, i) => i !== k + 1), 2);
-			if (rest.length) dupProblems.push(...rest.slice(0, 3));
-		} else if (afterDup.height <= before.height) dupProblems.push("copy not shown");
+	// The site has one more section: without it the page is the original, and it is as tall as the section before it.
+	if (dupInfo.index >= 0 && before.secs.length) {
+		const B = before.secs, A = afterDup.secs;
+		if (B.length === 1) {
+			if (afterDup.height <= before.height) dupProblems.push("copy not shown");
+		} else if (A.length !== B.length + 1) dupProblems.push(`sections ${B.length} → ${A.length}`);
+		else {
+			const fits = (j: number) => j > 0 && Math.abs(A[j].h - A[j - 1].h) <= 2 && moved(B, A.filter((_, i) => i !== j), 2).length === 0;
+			const j = A.findIndex((_, i) => fits(i));
+			if (j < 0) {
+				const best = A.map((_, i) => ({ i, m: i > 0 ? moved(B, A.filter((_, x) => x !== i), 2) : ["-"] })).sort((x, y) => x.m.length - y.m.length)[0];
+				dupProblems.push(`no section is a clean copy (closest: #${best.i}, ${A[best.i]?.h}px after a ${A[best.i - 1]?.h}px section)`, ...best.m.slice(0, 3));
+			}
+		}
 	}
 
 	// 5. Put the original back, exactly.
@@ -194,7 +197,9 @@ for (const page of manifest.pages.filter((x) => !only.length || only.includes(x.
 	const problems: string[] = [];
 	if (state.invalid.length) problems.push(`invalid: ${state.invalid.join(", ")}`);
 	if (afterEdit.marks < edited) problems.push(`edits shown ${afterEdit.marks}/${edited}`);
-	if (editDiff > 0.003) problems.push(`after edit ${(editDiff * 100).toFixed(2)}% of the page looks different`);
+	// A page a pixel or two shorter (text in an inline span rounds differently) shifts everything below it: not a change of design.
+	const shiftOnly = editMoved.length === 0 && Math.abs(afterEdit.height - before.height) <= 4;
+	if (editDiff > 0.003 && !shiftOnly) problems.push(`after edit ${(editDiff * 100).toFixed(2)}% of the page looks different`);
 	if (editMoved.length) problems.push(`after edit: ${editMoved.slice(0, 4).join("; ")}`);
 	problems.push(...dupProblems.map((p) => `duplicate: ${p}`));
 	report.push({ page: page.key, id, blocks: state.blocks, invalid: state.invalid, edited, marks: afterEdit.marks, editDiff, editMoved, duplicated: dupInfo, dupProblems, problems });

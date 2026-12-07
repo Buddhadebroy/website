@@ -314,7 +314,8 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
     normalizeAssets(site, stage, pages, shared);
-    singlePostAssets(site, stage, config.theme.singlePost ? pageKey(config.theme.singlePost.page) : "");
+    const sp = config.theme.singlePost;
+    singlePostAssets(site, stage, sp ? pageKey(sp.page) : "", (sp?.more ?? []).map(pageKey));
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
   }
 
@@ -513,7 +514,7 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
  * css/single.css and js/single.js, and its entry in data/pages.json becomes "_single", which the theme uses on
  * every blog post (inc/class-brand.php, templates/single-post.php). It is not a page.
  */
-function singlePostAssets(site: string, stage: string, key: string) {
+function singlePostAssets(site: string, stage: string, key: string, more: string[] = []) {
   const file = join(stage, "data", "pages.json");
   if (!key || !existsSync(file)) return;
   const pages = JSON.parse(readFileSync(file, "utf8")) as Record<string, PageAssets>;
@@ -535,6 +536,8 @@ function singlePostAssets(site: string, stage: string, key: string) {
   p.css = move(p.css, "css");
   p.js = move(p.js, "js");
   delete pages[key];
+  // The other posts in the same design are not pages either.
+  for (const k of more) delete pages[k];
   pages._single = p;
   writeFileSync(file, JSON.stringify(pages, null, 1) + "\n");
   log.ok(`single blog post: ${key} → css/single.css, js/single.js (loaded on every blog post)`);

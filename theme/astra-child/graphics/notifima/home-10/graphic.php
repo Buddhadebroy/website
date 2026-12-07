@@ -1,7 +1,7 @@
 <?php
 /**
  * home-10 (post-art)
- * Used on: home, blog
+ * Used on: home
  *
  * @package AstraChild
  */

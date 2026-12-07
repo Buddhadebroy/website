@@ -1,0 +1,20 @@
+import puppeteer from "puppeteer-core";
+import { readFileSync } from "node:fs";
+const css = process.argv[2] ? readFileSync(process.argv[2], "utf8") : "";
+const out = process.argv[3] || "/tmp/claude-1000/s/818271943860/scratchpad/bx/shot.png";
+const w = +(process.argv[4] || 1440);
+const b = await puppeteer.launch({ executablePath: process.env.HOME + "/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome", headless: true });
+const p = await b.newPage(); await p.setViewport({ width: w, height: 900 });
+await p.goto("http://localhost:8088/?nocache=" + Date.now(), { waitUntil: "networkidle2", timeout: 120000 });
+if (css) await p.addStyleTag({ content: css });
+await new Promise((r) => setTimeout(r, 800));
+const info = await p.evaluate(() => {
+	const g = document.querySelector(".bxc") as HTMLElement; g.scrollIntoView();
+	const boxes = [...document.querySelectorAll(".bxc .bx")].map((bx) => { const r = bx.getBoundingClientRect(); const a = bx.querySelector(".bx-a") as HTMLElement | null; const ar = a?.getBoundingClientRect();
+		return { cls: bx.className.split(" ").filter((c) => /^bx/.test(c)).join("."), box: [Math.round(r.right), Math.round(r.bottom), Math.round(r.width)], btn: ar ? [Math.round(ar.right), Math.round(ar.bottom), Math.round(ar.width), Math.round(ar.height)] : null, chain: a ? (() => { const c: string[] = []; let e: HTMLElement | null = a; while (e && e !== bx) { c.push(e.tagName + "." + [...e.classList].filter((x) => !/^(kb-|kt-btn|wp-block|kadence-column|kb-buttons)/.test(x)).slice(0, 3).join(".") + " " + getComputedStyle(e).display); e = e.parentElement; } return c; })() : [] };
+	});
+	const r = g.getBoundingClientRect(); return { boxes, top: r.top + scrollY, h: r.height };
+});
+console.log(JSON.stringify(info, null, 1));
+await p.screenshot({ path: out, clip: { x: 0, y: info.top, width: w, height: Math.min(info.h, 4000) }, captureBeyondViewport: true });
+await b.close();

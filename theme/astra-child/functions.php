@@ -8,21 +8,24 @@
  *   inc/kit.php          brand bootstrap, Kadence/converter filters, CSS layers (registered once)
  *   inc/icons.php       the brands' icons in Kadence's blocks and icon picker
  *   inc/import.php       Customize → Website Brand → Import: a website's settings and pages from its import file
+ *   inc/single-post.php  data for the blog post templates (table of contents, related posts, end pattern)
  *   inc/media.php        site images from the Media Library (links of the Kadence code → uploaded files)
- *   inc/woocommerce.php  WooCommerce checkout, cart and My Account (only when WooCommerce is active)
  *   blocks/register.php  shared blocks (Icon, Graphic), registered for every brand
+ *
+ * Plugin add-ons, for every brand: each one is a folder in assets/ plus one line at the end of this file.
+ * To remove one, delete its line below and its folder.
+ *   assets/woocommerce/  WooCommerce checkout, cart and My Account
+ *   assets/betterdocs/   BetterDocs documentation pages
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'blocks/register.php' ) as $astra_child_file ) {
+foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'inc/single-post.php', 'blocks/register.php' ) as $astra_child_file ) {
 	require_once __DIR__ . '/' . $astra_child_file;
 }
 
-// WooCommerce checkout, cart and My Account (inc/woocommerce.php), for every brand, when WooCommerce is active.
-// Plugins are loaded before the theme, so the check is direct.
-if ( class_exists( 'WooCommerce' ) ) {
-	require_once __DIR__ . '/inc/woocommerce.php';
-}
+// Plugin add-ons (plugins load before the theme, so each file checks its plugin directly).
+require_once __DIR__ . '/assets/woocommerce/woocommerce.php';
+require_once __DIR__ . '/assets/betterdocs/betterdocs.php';

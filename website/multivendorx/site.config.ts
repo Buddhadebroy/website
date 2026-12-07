@@ -83,6 +83,6 @@ ${ctx.read("footer.html")}
   theme: {
     prefix: "mvx",
     // blog-predictive-analytics.html is the design of a single blog post, not a page: WordPress posts get its layout.
-    singlePost: { page: "blog-predictive-analytics.html", content: ".bp-wrap" },
+    singlePost: { page: "blog-predictive-analytics.html", content: ".bp-wrap", category: ".bp-cat", excerpt: ".bp-dek", related: ".bp-related" },
   },
 });

@@ -1,7 +1,7 @@
 <?php
 /**
  * DualCube: its own links in the shared My Account header. The cart, checkout, payment and My Account code is the
- * theme's, for every brand (inc/woocommerce.php).
+ * theme's, for every brand (assets/woocommerce/woocommerce.php).
  *
  * @package AstraChild
  */

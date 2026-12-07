@@ -1,0 +1,30 @@
+/* Home, marketplace cards (.bxc): every card's "Explore …" link sits at the card's bottom right. */
+.bxc .bx { position: relative; }
+.bxc .bx .bx-tx, .bxc .bx .bx-tx > .kt-inside-inner-col { position: static; }
+/* Above the card's picture, which the button may cross (the wide card). */
+.bxc .bx .bx-tx { z-index: 3; }
+.bxc .bx .bx-a {
+	position: absolute;
+	right: 28px;
+	bottom: 24px;
+	z-index: 3;
+	margin: 0 !important;
+	padding: 0 !important;
+	gap: 8px;
+	white-space: nowrap;
+}
+/* The text column keeps room for it. */
+.bxc .bx:has(.bx-a) .bx-tx > .kt-inside-inner-col::after { content: ""; flex: 0 0 44px; }
+/* Only the arrow is the round badge: Kadence wraps the whole text in .kt-btn-inner-text, which the site's
+   "span of the link" rule would turn into a 24px circle as well. */
+.bxc .bx .bx-a .kt-btn-inner-text {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	width: auto;
+	height: auto;
+	border-radius: 0;
+	background: none !important;
+	color: inherit !important;
+	transform: none !important;
+}

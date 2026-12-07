@@ -17,6 +17,7 @@ import { createHash } from "node:crypto";
 import { existsSync, mkdirSync, readFileSync, rmSync, readdirSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { parseDocument } from "htmlparser2";
+import { decodeHTML } from "entities";
 import { findAll, findOne, removeElement, textContent } from "domutils";
 import render from "dom-serializer";
 import type { ChildNode, Document, Element } from "domhandler";
@@ -242,7 +243,17 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     entries: [],
     inlineCss: new Map(),
     // Only the listed selectors (not data-graphic or aria-hidden, which matcher() also accepts).
-    posts: new Map(Object.entries(config.posts ?? {}).map(([k, sel]) => [k, (el: Element) => el.attribs["data-graphic"] == null && el.attribs["aria-hidden"] !== "true" && matcher(sel)(el)])),
+    // Also a wrapper whose only element is the list (a copied site's graphic block around its blog list).
+    posts: new Map(
+      Object.entries(config.posts ?? {}).map(([k, sel]) => {
+        const m = matcher(sel);
+        const own = (el: Element) => el.attribs["data-graphic"] == null && el.attribs["aria-hidden"] !== "true" && m(el);
+        return [k, (el: Element) => {
+          const kids = el.children.filter(isElement);
+          return own(el) || (kids.length === 1 && own(kids[0]));
+        }];
+      }),
+    ),
   };
   const scripts: Record<string, string[]> = {};
   let blocks = 0;
@@ -260,7 +271,9 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const codes = new Map<string, string>();
   const postCodes = new Map<string, string>();
   const posts: Record<string, unknown>[] = [];
-  const singleKey = config.theme.singlePost ? pageKey(config.theme.singlePost.page) : "";
+  const sp = config.theme.singlePost;
+  const singleKey = sp ? pageKey(sp.page) : "";
+  const postKeys = new Set(sp ? [sp.page, ...(sp.more ?? [])].map(pageKey) : []);
   let singleEnd = "";
   const cssSources = [...cssFiles].map(read);
   const blockStyles = new Set<string>();
@@ -269,16 +282,18 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const doc = parse(file);
     // The page's icon sprite: standalone icons become Icon blocks with the real drawing (mappers/icon.ts).
     setIconSymbols(spriteSymbols(doc.children.filter(isElement)));
-    // <style> elements in the body (Kadence prints each block's CSS there): into the brand's CSS, once each.
+    // <style> elements in the body (Kadence prints each block's CSS there): into the brand's CSS, once each. They are
+    // taken out only after the page is measured (capture), so the measured styles include them.
     const bodyEl = findOne((e) => e.name === "body", doc.children, true);
-    for (const st of bodyEl ? findAll((e) => e.name === "style", bodyEl.children) : []) {
+    const bodyStyles = bodyEl ? findAll((e) => e.name === "style", bodyEl.children) : [];
+    for (const st of bodyStyles) {
       const css = st.children.map((c) => (c.type === "text" ? c.data : "")).join("").trim();
       if (css) blockStyles.add(css);
-      removeElement(st);
     }
     mark(doc);
     const marked = render(doc, { decodeEntities: false } as never);
     const computed = await cachedCapture(marked, pageFiles(doc), dir, key, join(buildDir(site), "capture-cache"));
+    for (const st of bodyStyles) removeElement(st);
     styled += computed.size;
     const titleEl = findOne((e) => e.name === "title", doc.children, true);
     const title = titleEl ? textContent(titleEl).trim() : key;
@@ -291,28 +306,36 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     const entry = article?.children.find((e): e is Element => isElement(e) && (e.attribs.class ?? "").split(/\s+/).includes("entry-content"));
     const onlyArticle = !!article && main!.children.filter(isElement).length === 1;
     // The single blog post design: only its article is converted, as a post's body (no kitPage marker: a post).
-    const isPost = key === singleKey;
+    const isPost = postKeys.has(key);
     const postBody = isPost && main ? findOne((e) => matcher([config.theme.singlePost!.content])(e), main.children, true) : null;
     const content = postBody ?? (onlyArticle && entry ? entry : main);
     const page = convertNodes(content?.children ?? [], context(`page:${key}`, s, computed, isPost ? undefined : key), rw);
     if (isPost) {
-      const text = (cls: string) => {
-        const el = main ? findOne((e) => (e.attribs.class ?? "").split(/\s+/).includes(cls), main.children, true) : null;
-        return el ? textContent(el).replace(/\s+/g, " ").trim() : "";
+      const text = (sel?: string) => {
+        const el = sel && main ? findOne((e) => matcher([sel])(e), main.children, true) : null;
+        return el ? decodeHTML(textContent(el)).replace(/\s+/g, " ").trim() : "";
       };
+      // A breadcrumb (Blog / Category): the text after its last "/".
+      const category = text(sp!.category).split("/").pop()!.trim();
+      const desc = findOne((e) => e.name === "meta" && e.attribs.name === "description", doc.children, true);
       const h1 = main ? findOne((e) => e.name === "h1", main.children, true) : null;
       postCodes.set(key, page.code);
       // What follows the article and the related posts (a call-to-action band …): the same on every post, so one
       // synced pattern the post template prints ("<Brand>: Blog post end").
-      const tops = main ? main.children.filter(isElement) : [];
-      const holder = postBody ? tops.find((t) => t === postBody || findOne((e) => e === postBody, t.children, true)) : undefined;
-      const rest = holder ? tops.slice(tops.indexOf(holder) + 1).filter((t) => !(t.attribs.class ?? "").split(/\s+/).includes("bp-related")) : [];
+      // Found going up from the article: the first level that has something after it.
+      const isRelated = sp!.related ? matcher([sp!.related]) : () => false;
+      let rest: Element[] = [];
+      for (let el: Element | null = postBody; key === singleKey && el && el !== main && !rest.length; el = el.parent as Element | null) {
+        const sibs = ((el.parent as Element | null)?.children ?? []).filter(isElement);
+        rest = sibs.slice(sibs.indexOf(el) + 1).filter((t) => !isRelated(t) && t.name !== "script");
+      }
       if (rest.length) {
         const end = convertNodes(rest, context(`page:${key}-end`, s, computed), rw);
         singleEnd = end.code;
         count(end);
       }
-      posts.push({ key, title: h1 ? textContent(h1).replace(/\s+/g, " ").trim() : title, file: `posts/${key}.html`, category: text("bp-cat"), excerpt: text("bp-dek") });
+      const excerpt = text(sp!.excerpt) || (desc ? decodeHTML(desc.attribs.content ?? "") : "");
+      posts.push({ key, title: h1 ? decodeHTML(textContent(h1)).replace(/\s+/g, " ").trim() : title, file: `posts/${key}.html`, category, excerpt });
       count(page);
       continue;
     }

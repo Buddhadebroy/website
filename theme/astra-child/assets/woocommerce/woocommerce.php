@@ -1,12 +1,17 @@
 <?php
 /**
  * WooCommerce: checkout, cart and My Account changes, the same for every brand.
- * Loaded by functions.php only when WooCommerce is active. Its CSS: assets/woocommerce/woocommerce.css.
+ * Everything for WooCommerce is in this folder (assets/woocommerce/): this file, woocommerce.css and fonts/.
+ * Loaded by one line in functions.php, only when WooCommerce is active. To remove it: delete that line and this folder.
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
+
+if ( ! class_exists( 'WooCommerce' ) ) {
+	return;
+}
 
 /* ---------------------------------------------------------------- Checkout */
 
@@ -209,8 +214,7 @@ add_action(
 		if ( ! ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) ) {
 			return;
 		}
-		$file = get_stylesheet_directory() . '/assets/woocommerce/woocommerce.css';
-		wp_enqueue_style( 'astra-child-woocommerce', get_stylesheet_directory_uri() . '/assets/woocommerce/woocommerce.css', array(), (string) filemtime( $file ) );
+		wp_enqueue_style( 'astra-child-woocommerce', get_stylesheet_directory_uri() . '/assets/woocommerce/woocommerce.css', array(), (string) filemtime( __DIR__ . '/woocommerce.css' ) );
 		// WooCommerce's icon font (account menu, show password): Astra replaces WooCommerce's CSS, which declares it.
 		$fonts = plugins_url( 'assets/fonts/', WC_PLUGIN_FILE );
 		wp_add_inline_style(

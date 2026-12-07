@@ -138,9 +138,20 @@ final class Astra_Child_Brand {
 		return $key ? $pages[ $key ] : ( $pages['_default'] ?? array() );
 	}
 
-	/** The single-post layout (templates/single-post.php) for blog posts of a brand with a single-post design. */
+	/**
+	 * The single-post layout for blog posts of a brand with a single-post design: the brand's own
+	 * brands/<slug>/single-post.php when its design has other markup, else the shared templates/single-post.php.
+	 */
 	public function single_template( $template ) {
-		return $this->is_single_design() && file_exists( get_stylesheet_directory() . '/templates/single-post.php' ) ? get_stylesheet_directory() . '/templates/single-post.php' : $template;
+		if ( ! $this->is_single_design() ) {
+			return $template;
+		}
+		foreach ( array( $this->dir . '/single-post.php', get_stylesheet_directory() . '/templates/single-post.php' ) as $file ) {
+			if ( file_exists( $file ) ) {
+				return $file;
+			}
+		}
+		return $template;
 	}
 
 	/**
