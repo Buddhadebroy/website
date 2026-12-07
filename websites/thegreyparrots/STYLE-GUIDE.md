@@ -12,9 +12,9 @@ Every new page must look and behave like the homepage (`index.html`, v5). This f
 ## Adding a page
 
 1. Copy `src/pages/_starter.html` to `src/pages/<name>.html` and `home.head.html` to `<name>.head.html` (update URL, titles, JSON-LD).
-2. Add the page to `PAGES` in `site.config.ts` (file, src, title under 60 chars, description under 160 chars).
-3. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder.
-4. Do not add page-only `<style>` blocks. Add new components to the CSS file, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
+2. Add `src/pages/<name>.page.json` with `order`, `title` (under 60 chars) and `desc` (under 160 chars). Any file with a `.page.json` is built to `<name>.html`.
+3. Styles only that page needs (its hero graphic, for example) go in `assets/css/pages/<name>.css`, which loads only on that page. Shared components go in `assets/css/thegreyparrots.css`, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
+4. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder or add page-only `<style>` blocks.
 
 ## Brand
 
