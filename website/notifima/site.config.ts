@@ -6,6 +6,7 @@ const PAGES: Page[] = [
   { file: "pricing.html", src: "pricing", title: "Pricing | Notifima", desc: "Notifima plans from $49 a year. Every plan includes all Pro features, priority support and a 15-day money back guarantee.", nav: "pricing" },
   { file: "blog.html", src: "blog", title: "Blog | Notifima", desc: "News, tips and tutorials on WooCommerce back in stock alerts, waitlists and demand tracking.", nav: "res" },
   { file: "changelog.html", src: "changelog", title: "Release Notes | Notifima", desc: "Every Notifima release, from 1.0.0 to today: new features, fixes and compatibility updates.", nav: "res" },
+  { file: "contact.html", src: "contact", title: "Contact Us | Notifima", desc: "Questions about plans, partnerships or a problem on your store? Reach the Notifima team: sales, support or documentation.", nav: "res" },
   { file: "about.html", src: "about", title: "About Us | Notifima", desc: "Our vision, mission and plans: Notifima helps WooCommerce stores turn stockouts into revenue opportunities.", nav: "res" },
 ];
 
@@ -52,7 +53,7 @@ ${ctx.read("footer.html")}
 
   theme: {
     prefix: "nf",
-    // The live site's addresses (the old Notifima theme): /release-notes/ and /about-us/.
-    slugs: { changelog: "release-notes", about: "about-us" },
+    // The live site's addresses (the old Notifima theme): /release-notes/, /about-us/ and /contact-us/.
+    slugs: { changelog: "release-notes", about: "about-us", contact: "contact-us" },
   },
 });
