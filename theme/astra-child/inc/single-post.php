@@ -106,38 +106,19 @@ function astra_child_post_icon( $name ) {
 	return isset( $paths[ $name ] ) ? '<svg class="sp-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[ $name ] . '</svg>' : '';
 }
 
-/**
- * The blog post styles (Customize → Website Brand → Blog post style). Every style has the same sections; it sets the
- * layout (sidebar, centered, magazine: sp-style-<layout> on <body>) and the look (sp-look-<style>: shapes, hero,
- * cards). One style per website, made after its design, and three plain layouts. Colours always come from the
- * selected brand's global colours. The default is the selected website's own style.
- *
- * @return array<string,array{0:string,1:string}> style => [ layout, label ].
- */
+/** The blog post styles (Customize → Website Brand → Blog post style). Same structure, other layout and look. */
 function astra_child_post_styles() {
 	return array(
-		'multivendorx' => array( 'sidebar', __( 'MultiVendorX: tinted hero, contents beside the article', 'astra-child' ) ),
-		'catalogx'     => array( 'sidebar', __( 'CatalogX: white card hero, soft shadows', 'astra-child' ) ),
-		'notifima'     => array( 'magazine', __( 'Notifima: dark hero, round cards, contents on the right', 'astra-child' ) ),
-		'vuloform'     => array( 'centered', __( 'VuloForm: centered, soft pastel, round shapes', 'astra-child' ) ),
-		'dualcube'     => array( 'centered', __( 'DualCube: clean white, centered, pill buttons', 'astra-child' ) ),
-		'purnendudash' => array( 'centered', __( 'Purnendu Dash: minimal, narrow reading column', 'astra-child' ) ),
-		'vulolabs'     => array( 'magazine', __( 'VuloLabs: bold dark hero, contents on the right', 'astra-child' ) ),
-		'sidebar'      => array( 'sidebar', __( 'Plain: table of contents beside the article', 'astra-child' ) ),
-		'centered'     => array( 'centered', __( 'Plain: one narrow column, table of contents on top', 'astra-child' ) ),
-		'magazine'     => array( 'magazine', __( 'Plain: dark hero, table of contents on the right', 'astra-child' ) ),
+		'sidebar'  => __( 'Sidebar: table of contents beside the article', 'astra-child' ),
+		'centered' => __( 'Centered: one narrow column, table of contents on top', 'astra-child' ),
+		'magazine' => __( 'Magazine: coloured hero band, table of contents on the right', 'astra-child' ),
 	);
 }
 
-/** The chosen blog post style: the Customizer's choice, else the selected website's own style, else "sidebar". */
+/** The chosen blog post style. */
 function astra_child_post_style() {
-	$styles = astra_child_post_styles();
-	$style  = (string) get_theme_mod( 'astra_child_post_style', '' );
-	if ( isset( $styles[ $style ] ) ) {
-		return $style;
-	}
-	$brand = function_exists( 'astra_child_active_brand' ) ? (string) astra_child_active_brand() : '';
-	return isset( $styles[ $brand ] ) ? $brand : 'sidebar';
+	$style = (string) get_theme_mod( 'astra_child_post_style', 'sidebar' );
+	return isset( astra_child_post_styles()[ $style ] ) ? $style : 'sidebar';
 }
 
 add_action(
@@ -149,8 +130,8 @@ add_action(
 		$wp_customize->add_setting(
 			'astra_child_post_style',
 			array(
-				'default'           => '',
-				'sanitize_callback' => static fn( $v ) => isset( astra_child_post_styles()[ $v ] ) ? $v : '',
+				'default'           => 'sidebar',
+				'sanitize_callback' => static fn( $v ) => isset( astra_child_post_styles()[ $v ] ) ? $v : 'sidebar',
 				'transport'         => 'refresh',
 			)
 		);
@@ -160,8 +141,8 @@ add_action(
 				'type'        => 'select',
 				'section'     => 'astra_child_brand_section',
 				'label'       => __( 'Blog post style', 'astra-child' ),
-				'description' => __( 'Every blog post has the same sections (hero, table of contents, article with its FAQ, related posts). This chooses their layout and look; the colours are the brand\'s global colours.', 'astra-child' ),
-				'choices'     => array( '' => __( 'The selected website\'s own style', 'astra-child' ) ) + wp_list_pluck( astra_child_post_styles(), 1 ),
+				'description' => __( 'Every blog post has the same sections (hero, table of contents, article with its FAQ, related posts). This chooses their layout; the colours are the brand\'s global colours.', 'astra-child' ),
+				'choices'     => astra_child_post_styles(),
 				'priority'    => 20,
 			)
 		);
@@ -188,9 +169,7 @@ add_filter(
 	'body_class',
 	static function ( $classes ) {
 		if ( is_singular( 'post' ) ) {
-			$style     = astra_child_post_style();
-			$classes[] = 'sp-style-' . astra_child_post_styles()[ $style ][0];
-			$classes[] = 'sp-look-' . $style;
+			$classes[] = 'sp-style-' . astra_child_post_style();
 		}
 		return $classes;
 	}
