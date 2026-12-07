@@ -96,7 +96,7 @@ ${s.scripts ?? ""}
       vf_download_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform",
       vf_docs_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs",
     },
-    // The how-to pages are blog posts in the website's post design (brands/vuloform/single-post.php): only their article
+    // The how-to pages are blog posts in the theme's shared post design (templates/single-post.php): only their article
     // is converted (posts/), their CSS/JS become single.css / single.js; the blog list is the newest posts (Kadence Posts).
     singlePost: {
       page: "how-to-generate-more-leads-through-wordpress.html",

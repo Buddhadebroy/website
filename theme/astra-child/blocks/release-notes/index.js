@@ -123,7 +123,8 @@
 				),
 				el( c.PanelBody, { title: 'Help box', initialOpen: false }, text( 'helpTitle', 'Title', 'Empty: no help box.' ), text( 'helpText', 'Text' ), text( 'helpLabel', 'Link text' ), text( 'helpUrl', 'Link' ) )
 			),
-			el( 'div', { style: { pointerEvents: 'none' } }, el( SSR, { block: props.name, attributes: a, urlQueryArgs: { refresh: tick[ 0 ] } } ) )
+			// POST: a long changelog in the settings would make the preview's address too long for the server (414).
+			el( 'div', { style: { pointerEvents: 'none' } }, el( SSR, { block: props.name, attributes: a, httpMethod: 'POST', urlQueryArgs: { refresh: tick[ 0 ] } } ) )
 		);
 	}
 
