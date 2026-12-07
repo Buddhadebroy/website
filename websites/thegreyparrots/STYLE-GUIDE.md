@@ -12,9 +12,9 @@ Every new page must look and behave like the homepage (`index.html`, v5). This f
 ## Adding a page
 
 1. Copy `src/pages/_starter.html` to `src/pages/<name>.html` and `home.head.html` to `<name>.head.html` (update URL, titles, JSON-LD).
-2. Add the page to `PAGES` in `site.config.ts` (file, src, title under 60 chars, description under 160 chars).
-3. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder.
-4. Do not add page-only `<style>` blocks. Add new components to the CSS file, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
+2. Add `src/pages/<name>.page.json` with `order`, `title` (under 60 chars) and `desc` (under 160 chars). Any file with a `.page.json` is built to `<name>.html`.
+3. Styles only that page needs (its hero graphic, for example) go in `assets/css/pages/<name>.css`, which loads only on that page. Shared components go in `assets/css/thegreyparrots.css`, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
+4. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder or add page-only `<style>` blocks.
 
 ## Brand
 
@@ -81,6 +81,7 @@ Shared by every service page (built first for `integration-and-automation.html`;
 | Component | Markup | Notes |
 |---|---|---|
 | Systems hub (hero graphic) | `.hero-grid.sx-grid > .sx` with `.sx-lines`, `.sx-hub`, `.sx-n` nodes (`--x`, `--y`, `--t`, `--tc`), `.sx-pk` packets, `.sx-toast#toast[data-msgs]` | Nodes sit on a circle of radius 36%; toast messages are `Title|Sub;;Title|Sub` |
+| Website mockup (hero graphic) | `.wx` with `.wx-win` (browser), `.wx-phone`, `.wx-speed` score ring, `.wx-cur` cursor and `.sx-toast` | Used on Website Design & Development |
 | Leak cards | `.sv-leaks > .sv-leak` with `.ic`, `.tag`, `h3`, `p` | Coral = the problem. Six cards, "Leak 0X · Topic" labels |
 | Bridge line | `p.sv-bridge` + small button | Moves the reader from problem to fix |
 | Process track | `.sv-steps.rv > .sv-step` (`.n`, `small`, `h3`, `p`), `style="--n:4"` for 4 steps | Line draws and numbers turn green on scroll; vertical on mobile |
