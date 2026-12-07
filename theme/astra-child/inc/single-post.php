@@ -1,8 +1,8 @@
 <?php
 /**
- * Data for the single-post templates (templates/single-post.php and a brand's brands/<slug>/single-post.php): the
- * post's content with an id on every <h2> and the table of contents made from them, the reading time, related posts
- * and the "<Brand>: Blog post end" pattern. Shared by every brand's post design, so it exists once.
+ * The blog post design shared by every brand (templates/single-post.php, assets/single-post/): the post's content with
+ * an id on every <h2> and the table of contents made from them, the reading time, related posts, the
+ * "<Brand>: Blog post end" pattern, share links and icons, the style chosen in the Customizer and the CSS/JS loading.
  *
  * @package AstraChild
  */
@@ -76,13 +76,101 @@ function astra_child_post_end() {
 	return $id ? do_blocks( '<!-- wp:block {"ref":' . $id . '} /-->' ) : '';
 }
 
-/** Share links of the current post: [ url, label, sprite icon ]. */
+/** Share links of the current post: [ url, label, icon ] (astra_child_post_icon()). */
 function astra_child_share_links() {
 	$url   = rawurlencode( get_permalink() );
 	$title = rawurlencode( get_the_title() );
 	return array(
-		array( 'https://twitter.com/intent/tweet?url=' . $url . '&text=' . $title, __( 'Share on X', 'astra-child' ), 'xlogo' ),
-		array( 'https://www.facebook.com/sharer/sharer.php?u=' . $url, __( 'Share on Facebook', 'astra-child' ), 'fb' ),
+		array( 'https://twitter.com/intent/tweet?url=' . $url . '&text=' . $title, __( 'Share on X', 'astra-child' ), 'x' ),
+		array( 'https://www.linkedin.com/sharing/share-offsite/?url=' . $url, __( 'Share on LinkedIn', 'astra-child' ), 'linkedin' ),
+		array( 'https://www.facebook.com/sharer/sharer.php?u=' . $url, __( 'Share on Facebook', 'astra-child' ), 'facebook' ),
 		array( 'mailto:?subject=' . $title . '&body=' . $url, __( 'Share by email', 'astra-child' ), 'mail' ),
 	);
 }
+
+/** The post design's small icons (inline SVG, currentColor): the same for every brand, no brand sprite needed. */
+function astra_child_post_icon( $name ) {
+	$paths = array(
+		'calendar' => '<rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/>',
+		'clock'    => '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+		'mail'     => '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/>',
+	);
+	$fills = array(
+		'x'        => '<path d="M17.8 3h3.1l-6.8 7.7 8 10.3h-6.2l-4.9-6.3L5.4 21H2.3l7.2-8.3L1.8 3h6.4l4.4 5.8L17.8 3Zm-1.1 16.2h1.7L7.3 4.7H5.5l11.2 14.5Z"/>',
+		'linkedin' => '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5ZM3 9.75h4V21H3V9.75Zm6.5 0h3.8v1.6h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4V9.75Z"/>',
+		'facebook' => '<path d="M14 8.5V6.8c0-.8.5-1 1-1h2.5V2h-3.4C10.6 2 10 4.6 10 6.3v2.2H7.5V12H10v10h4V12h3.1l.4-3.5H14Z"/>',
+	);
+	if ( isset( $fills[ $name ] ) ) {
+		return '<svg class="sp-i" viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">' . $fills[ $name ] . '</svg>';
+	}
+	return isset( $paths[ $name ] ) ? '<svg class="sp-i" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' . $paths[ $name ] . '</svg>' : '';
+}
+
+/** The blog post styles (Customize → Website Brand → Blog post style). Same structure, other layout and look. */
+function astra_child_post_styles() {
+	return array(
+		'sidebar'  => __( 'Sidebar: table of contents beside the article', 'astra-child' ),
+		'centered' => __( 'Centered: one narrow column, table of contents on top', 'astra-child' ),
+		'magazine' => __( 'Magazine: coloured hero band, table of contents on the right', 'astra-child' ),
+	);
+}
+
+/** The chosen blog post style. */
+function astra_child_post_style() {
+	$style = (string) get_theme_mod( 'astra_child_post_style', 'sidebar' );
+	return isset( astra_child_post_styles()[ $style ] ) ? $style : 'sidebar';
+}
+
+add_action(
+	'customize_register',
+	static function ( $wp_customize ) {
+		if ( ! $wp_customize->get_section( 'astra_child_brand_section' ) ) {
+			return;
+		}
+		$wp_customize->add_setting(
+			'astra_child_post_style',
+			array(
+				'default'           => 'sidebar',
+				'sanitize_callback' => static fn( $v ) => isset( astra_child_post_styles()[ $v ] ) ? $v : 'sidebar',
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'astra_child_post_style',
+			array(
+				'type'        => 'select',
+				'section'     => 'astra_child_brand_section',
+				'label'       => __( 'Blog post style', 'astra-child' ),
+				'description' => __( 'Every blog post has the same sections (hero, table of contents, article with its FAQ, related posts). This chooses their layout; the colours are the brand\'s global colours.', 'astra-child' ),
+				'choices'     => astra_child_post_styles(),
+				'priority'    => 20,
+			)
+		);
+	},
+	20
+);
+
+/* Blog posts: the shared design's CSS and JS (one file each, every brand), and the style class on <body>. */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! is_singular( 'post' ) ) {
+			return;
+		}
+		$dir = get_stylesheet_directory() . '/assets/single-post/';
+		$uri = get_stylesheet_directory_uri() . '/assets/single-post/';
+		wp_enqueue_style( 'astra-child-single-post', $uri . 'single-post.css', array(), (string) filemtime( $dir . 'single-post.css' ) );
+		wp_style_add_data( 'astra-child-single-post', 'path', $dir . 'single-post.css' );
+		wp_enqueue_script( 'astra-child-single-post', $uri . 'single-post.js', array(), (string) filemtime( $dir . 'single-post.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
+	},
+	32
+);
+add_filter(
+	'body_class',
+	static function ( $classes ) {
+		if ( is_singular( 'post' ) ) {
+			$classes[] = 'sp-style-' . astra_child_post_style();
+		}
+		return $classes;
+	}
+);

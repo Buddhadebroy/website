@@ -1,0 +1,220 @@
+/*
+ * VuloForm: every website's form design, in one file.
+ *
+ * All forms on every website are VuloForm plugin forms (the vuloform/form block or the [vuloform] shortcode); no
+ * other form plugin and no form CSS anywhere else in the theme. This file is meant to move into the VuloForm plugin
+ * later as its form design templates, so it is built like one:
+ *
+ *   1. Base: the layout every design shares (fields, name parts, choices, actions, messages). Only structure.
+ *   2. One section per website, scoped by the body class the theme adds (<brand>-site). Each sets the --vf-*
+ *      design values (colours from the brand's Astra global colours, so they follow Customize → Global → Colors)
+ *      and, where needed, a few rules of its own.
+ *
+ * Markup (VuloForm Frontend\Renderer): .vuloform-wrap > form.vuloform > .vuloform-page > .vuloform-fields >
+ * .vuloform-field(.vuloform-field--<type> .vuloform-w-<width>) > label.vuloform-label | fieldset.vuloform-fieldset,
+ * .vuloform-input, .vuloform-parts > .vuloform-part, .vuloform-choice, .vuloform-error; then .vuloform-actions >
+ * .vuloform-button(.vuloform-submit|.vuloform-next|.vuloform-prev). Loaded only when the VuloForm plugin is active
+ * (inc/setup.php).
+ */
+
+/* ==========================================================================
+   1. BASE (shared by every website)
+   ========================================================================== */
+.vuloform-wrap {
+	--vf-gap: 20px;
+	--vf-font-size: 15px;
+	--vf-label: var(--ast-global-color-2, #1e293b);
+	--vf-label-size: 14px;
+	--vf-label-weight: 600;
+	--vf-text: var(--ast-global-color-2, #1e293b);
+	--vf-muted: var(--ast-global-color-8, #64748b);
+	--vf-bg: var(--ast-global-color-4, #fff);
+	--vf-border: var(--ast-global-color-7, #d1d5db);
+	--vf-radius: 8px;
+	--vf-pad: 12px 14px;
+	--vf-focus: var(--ast-global-color-0, #046bd2);
+	--vf-focus-ring: color-mix(in srgb, var(--vf-focus) 15%, transparent);
+	--vf-accent: var(--ast-global-color-0, #046bd2);
+	--vf-accent-hover: var(--ast-global-color-1, #045cb4);
+	--vf-on-accent: #fff;
+	--vf-btn-radius: 8px;
+	--vf-btn-pad: 12px 24px;
+	--vf-required: #e5484d;
+	--vf-error: #dc3232;
+	color: var(--vf-text);
+	font-size: var(--vf-font-size);
+}
+.vuloform-wrap form.vuloform { margin: 0; }
+.vuloform-wrap .vuloform-fields { display: flex; flex-wrap: wrap; gap: var(--vf-gap); width: 100%; }
+.vuloform-wrap .vuloform-field { flex: 1 1 100%; min-width: 0; margin: 0; }
+@media (min-width: 600px) {
+	.vuloform-wrap .vuloform-w-50 { flex: 0 0 calc(50% - var(--vf-gap) / 2); }
+	.vuloform-wrap .vuloform-w-33 { flex: 0 0 calc(33.333% - var(--vf-gap) * 2 / 3); }
+}
+.vuloform-wrap .vuloform-fieldset { min-width: 0; margin: 0; padding: 0; border: 0; }
+.vuloform-wrap .vuloform-label {
+	display: block;
+	margin: 0 0 8px;
+	padding: 0;
+	color: var(--vf-label);
+	font-size: var(--vf-label-size);
+	font-weight: var(--vf-label-weight);
+	line-height: 1.4;
+}
+.vuloform-wrap .vuloform-required { color: var(--vf-required); }
+.vuloform-wrap .vuloform-parts { display: flex; gap: var(--vf-gap); width: 100%; }
+.vuloform-wrap .vuloform-part { flex: 1; min-width: 0; }
+.vuloform-wrap .vuloform-sublabel { display: block; margin: 0 0 6px; color: var(--vf-muted); font-size: 12px; font-weight: 400; }
+.vuloform-wrap .vuloform-input {
+	display: block;
+	box-sizing: border-box;
+	width: 100%;
+	margin: 0;
+	padding: var(--vf-pad);
+	border: 1px solid var(--vf-border);
+	border-radius: var(--vf-radius);
+	outline: 0;
+	background: var(--vf-bg);
+	color: var(--vf-text);
+	font: inherit;
+	font-size: var(--vf-font-size);
+	line-height: 1.5;
+	box-shadow: none;
+	transition: border-color .2s, box-shadow .2s, background-color .2s;
+}
+.vuloform-wrap .vuloform-input:focus { border-color: var(--vf-focus); box-shadow: 0 0 0 4px var(--vf-focus-ring); }
+.vuloform-wrap .vuloform-input::placeholder { color: var(--vf-muted); opacity: 1; }
+.vuloform-wrap select.vuloform-input { appearance: auto; cursor: pointer; }
+.vuloform-wrap textarea.vuloform-input { min-height: 120px; resize: vertical; }
+.vuloform-wrap .vuloform-choices { display: flex; flex-wrap: wrap; gap: 10px 16px; }
+.vuloform-wrap .vuloform-choice { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--vf-text); font-size: var(--vf-font-size); font-weight: 500; cursor: pointer; }
+.vuloform-wrap .vuloform-choice input { width: auto; margin: 0; accent-color: var(--vf-accent); }
+.vuloform-wrap .vuloform-description { margin: 6px 0 0; color: var(--vf-muted); font-size: 13px; line-height: 1.5; }
+.vuloform-wrap .vuloform-error { margin: 6px 0 0; color: var(--vf-error); font-size: 13px; }
+.vuloform-wrap .vuloform-message:not([hidden]) { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--vf-radius); background: color-mix(in srgb, var(--vf-error) 8%, transparent); color: var(--vf-error); }
+.vuloform-wrap .vuloform-message--success:not([hidden]) { background: color-mix(in srgb, var(--vf-accent) 8%, transparent); color: var(--vf-text); }
+/* Honeypot: never seen. */
+.vuloform-wrap .vuloform-hp { position: absolute !important; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.vuloform-wrap .vuloform-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--vf-gap); }
+.vuloform--button-center .vuloform-actions { justify-content: center; }
+.vuloform--button-right .vuloform-actions { justify-content: flex-end; }
+.vuloform-wrap .vuloform-button {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 46px;
+	padding: var(--vf-btn-pad);
+	border: 1px solid var(--vf-accent);
+	border-radius: var(--vf-btn-radius);
+	background: var(--vf-accent);
+	color: var(--vf-on-accent);
+	font: inherit;
+	font-size: 15px;
+	font-weight: 700;
+	line-height: 1.2;
+	cursor: pointer;
+	transition: background-color .2s, border-color .2s, transform .2s;
+}
+.vuloform-wrap .vuloform-button:hover { border-color: var(--vf-accent-hover); background: var(--vf-accent-hover); color: var(--vf-on-accent); }
+.vuloform-wrap .vuloform-button--secondary { background: transparent; color: var(--vf-accent); }
+.vuloform-wrap .vuloform-button[hidden] { display: none; }
+.vuloform-wrap .vuloform-progress-bar { height: 6px; border-radius: 99px; background: var(--vf-border); overflow: hidden; }
+.vuloform-wrap .vuloform-progress-bar > span { display: block; height: 100%; background: var(--vf-accent); }
+@media (max-width: 380px) {
+	.vuloform-wrap .vuloform-parts { flex-direction: column; gap: 12px; }
+}
+
+/* ==========================================================================
+   2. WEBSITES
+   ========================================================================== */
+
+/* ---- MultiVendorX: soft 8px fields, lavender focus ring, coral required star (.sp-form / .mg-form / .cd-form). */
+.multivendorx-site .vuloform-wrap {
+	--vf-gap: 16px;
+	--vf-label-size: 14px;
+	--vf-label: var(--ast-global-color-3);
+	--vf-focus-ring: rgba(80, 7, 170, .1);
+	--vf-required: #ff6b5c;
+	--vf-radius: 8px;
+	--vf-btn-radius: 8px;
+}
+
+/* ---- Notifima: dark fields on dark bands, light elsewhere (.news). */
+.notifima-site .vuloform-wrap {
+	--vf-radius: 10px;
+	--vf-btn-radius: 10px;
+	--vf-muted: #71717a;
+}
+
+/* ---- CatalogX: compact 13.5px bold labels, 10px 12px fields (.form-card / .sub). */
+.catalogx-site .vuloform-wrap {
+	--vf-gap: 14px;
+	--vf-label-size: 13.5px;
+	--vf-label-weight: 700;
+	--vf-pad: 10px 12px;
+	--vf-focus-ring: color-mix(in srgb, var(--vf-focus) 12%, transparent);
+}
+.catalogx-site .vuloform-wrap .vuloform-label { margin-bottom: 6px; }
+.catalogx-site .vuloform-wrap .vuloform-actions { justify-content: flex-start; }
+
+/* ---- VuloForm: the product's own look. */
+.vuloform-site .vuloform-wrap {
+	--vf-radius: 10px;
+	--vf-btn-radius: 10px;
+}
+
+/* ---- DualCube: pill fields on a lavender fill, orange accent, radio choices as pills. */
+.dualcube-site .vuloform-wrap {
+	--vf-gap: 20px;
+	--vf-label: #222;
+	--vf-label-size: 15px;
+	--vf-text: #222;
+	--vf-muted: #999;
+	--vf-font-size: 14px;
+	--vf-bg: #f3f3fd;
+	--vf-border: #d0d1ef;
+	--vf-radius: 22px;
+	--vf-pad: 9px 14px;
+	--vf-focus: #9999d9;
+	--vf-focus-ring: transparent;
+	--vf-accent: #fa7818;
+	--vf-accent-hover: #e9670b;
+	--vf-btn-radius: 30px;
+	--vf-btn-pad: 11px 25px;
+	--vf-required: #ed3333;
+}
+.dualcube-site .vuloform-wrap .vuloform-fields { row-gap: 22px; }
+.dualcube-site .vuloform-wrap .vuloform-label { margin-bottom: 10px; }
+.dualcube-site .vuloform-wrap .vuloform-sublabel { margin: 5px 0 0; color: #666; }
+.dualcube-site .vuloform-wrap .vuloform-part { display: flex; flex-direction: column-reverse; }
+.dualcube-site .vuloform-wrap .vuloform-input { min-height: 40px; }
+.dualcube-site .vuloform-wrap .vuloform-input:focus { background-color: #fff; }
+.dualcube-site .vuloform-wrap .vuloform-description { display: none; }
+.dualcube-site .vuloform-wrap .vuloform-field--radio .vuloform-fieldset,
+.dualcube-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-fieldset { display: flex; flex-wrap: wrap; gap: 10px 12px; }
+.dualcube-site .vuloform-wrap .vuloform-field--radio .vuloform-label,
+.dualcube-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-label { width: 100%; }
+.dualcube-site .vuloform-wrap .vuloform-choice {
+	justify-content: center;
+	min-height: 32px;
+	margin: 0;
+	padding: 5px 16px;
+	border: 1px solid #d0d1ef;
+	border-radius: 22px;
+	background: #fff;
+	color: #606060;
+	font-size: 14px;
+	transition: all .2s ease;
+}
+.dualcube-site .vuloform-wrap .vuloform-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.dualcube-site .vuloform-wrap .vuloform-choice:hover { border-color: #fa7818; }
+.dualcube-site .vuloform-wrap .vuloform-choice:has(input:checked) { border-color: #fa7818; background: #fff3e9; color: #e9680d; }
+.dualcube-site .vuloform-wrap .vuloform-choice:has(input:focus-visible) { outline: 2px solid #fa7818; outline-offset: 3px; }
+.dualcube-site .vuloform-wrap .vuloform-submit { min-width: 102px; font-size: 14px; font-weight: 600; border: 0; }
+.dualcube-site .vuloform-wrap .vuloform-submit:hover { transform: translateY(-1px); }
+@media (max-width: 600px) {
+	.dualcube-site .vuloform-wrap { --vf-gap: 20px; }
+	.dualcube-site .vuloform-wrap .vuloform-parts { gap: 12px; }
+	.dualcube-site .vuloform-wrap .vuloform-choice { padding: 6px 13px; font-size: 13px; }
+	.dualcube-site .vuloform-wrap textarea.vuloform-input { min-height: 110px; }
+}

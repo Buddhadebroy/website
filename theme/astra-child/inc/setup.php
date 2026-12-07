@@ -75,3 +75,19 @@ add_action(
 		}
 	}
 );
+
+/*
+ * VuloForm: every website's form design (assets/vuloform/vuloform.css, one section per brand). Every form on every
+ * site is a VuloForm form, so the file loads only when the VuloForm plugin is active (its VuloForm() accessor or [vuloform] shortcode is
+ * registered), on the site and in the editor. It will move into the VuloForm plugin as its design templates.
+ */
+function astra_child_vuloform_css( $handle ) {
+	if ( ! function_exists( 'VuloForm' ) && ! shortcode_exists( 'vuloform' ) ) {
+		return;
+	}
+	$path = get_stylesheet_directory() . '/assets/vuloform/vuloform.css';
+	wp_enqueue_style( $handle, get_stylesheet_directory_uri() . '/assets/vuloform/vuloform.css', array(), (string) filemtime( $path ) );
+	wp_style_add_data( $handle, 'path', $path );
+}
+add_action( 'wp_enqueue_scripts', static fn() => astra_child_vuloform_css( 'astra-child-vuloform' ), 31 );
+add_action( 'enqueue_block_editor_assets', static fn() => astra_child_vuloform_css( 'astra-child-vuloform-editor' ) );

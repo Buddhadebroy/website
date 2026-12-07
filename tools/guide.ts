@@ -237,6 +237,20 @@ export function writeGuide(site: string): string {
     lines.push("");
   }
 
+  // Forms: every <form> of the website is a VuloForm block (tools/kadence/mappers/form.ts).
+  const withForms = [...manifest.pages.map((p) => ({ title: p.title, path: join(out, p.file) })), { title: "Footer", path: join(THEME, "patterns", site, "footer.html") }]
+    .map((p) => ({ ...p, n: existsSync(p.path) ? (readFileSync(p.path, "utf8").match(/<!-- wp:vuloform\/form /g) ?? []).length : 0 }))
+    .filter((p) => p.n);
+  if (withForms.length) {
+    h2("Forms (VuloForm)");
+    lines.push("Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form. The form design is the theme's `assets/vuloform/vuloform.css`, section **" + site + "** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).");
+    lines.push("");
+    lines.push("| Where | VuloForm blocks |");
+    lines.push("|---|---|");
+    for (const p of withForms) lines.push(`| ${p.title} | ${p.n} |`);
+    lines.push("");
+  }
+
   h2("Pages, one by one");
   lines.push("For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.");
   lines.push("");

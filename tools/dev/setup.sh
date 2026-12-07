@@ -57,6 +57,8 @@ php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach(($m["posts"]??ar
 while IFS=$'\t' read -r key title file cat excerpt; do
   catid=$(wp term list category --name="$cat" --field=term_id | head -1)
   [ -z "$catid" ] && catid=$(wp term create category "$cat" --porcelain)
+  # A page left with the same address (the article pasted as a page before) would be shown instead of the post.
+  for old in $(wp post list --post_type=page --name="$key" --field=ID --post_status=any); do wp post delete "$old" --force >/dev/null; done
   id=$(wp post list --post_type=post --name="$key" --field=ID --post_status=any | head -1)
   if [ -n "$id" ]; then
     wp post update "$id" "$K/$file" --post_title="$title" --post_excerpt="$excerpt" --post_category="$catid" --post_status=publish --post_author=1 >/dev/null

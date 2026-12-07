@@ -22,7 +22,7 @@ import postcss, { type Declaration, type Root, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
 
 /** "kadence": a block copied from a Kadence site (mappers/kadence-src.ts): its CSS already fits the markup. */
-export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence";
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence" | "form";
 
 /** One converted element: what it became and how CSS can select it. */
 export interface Entry {
@@ -188,6 +188,7 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
   };
 
+  dropFormControlRules(root, entries);
   const added = new WeakSet<Rule>();
   root.walkRules((rule) => {
     if (isKeyframes(rule) || added.has(rule)) return;
@@ -251,6 +252,57 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     out = `${head.join("\n")}${head.length ? "\n" : ""}${reset ? `@layer reset {\n${reset}}\n` : ""}@layer ${opts.layer} {\n${out}\n}\n`;
   }
   return out;
+}
+
+/** Tags of a form's controls: VuloForm prints them now (mappers/form.ts), styled by assets/vuloform/vuloform.css. */
+const FORM_CONTROLS = new Set(["input", "select", "textarea", "button", "label", "fieldset", "legend", "option"]);
+
+/**
+ * Every form is a VuloForm block (mappers/form.ts): the site's own rules for the controls of its forms would style the
+ * VuloForm fields too (".sp-form input", ".news button:hover"), so they go; the one form design is
+ * assets/vuloform/vuloform.css. A selector goes when its subject is a control tag and one of its compounds is a
+ * <form> (the tag, or a class only <form> elements carry). Controls outside forms (a pricing toggle's <input>,
+ * a menu <button>) keep their rules.
+ */
+function dropFormControlRules(root: postcss.Root, entries: Entry[]) {
+  const formOnly = new Set(entries.filter((e) => e.tag === "form").flatMap((e) => e.classes));
+  for (const e of entries) if (e.tag !== "form" && e.type !== "form") for (const c of e.classes) formOnly.delete(c);
+  // The boxes around a form that hold no other control (".news" around "<label><form>"): mappers/form.ts.
+  for (const e of entries) if (e.type === "form") for (const c of e.classes) formOnly.add(c);
+  const inForm = (sel: string): boolean => {
+    let drop = false;
+    selectorParser((s) => {
+      s.each((one) => {
+        const { parts } = compounds(one);
+        const subject = describe(parts[parts.length - 1]);
+        if (!subject.tag || !FORM_CONTROLS.has(subject.tag)) return;
+        drop = parts.some((p) => {
+          const c = describe(p);
+          return c.tag === "form" || c.classes.some((x) => formOnly.has(x));
+        });
+      });
+    }).processSync(sel);
+    return drop;
+  };
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    let sels: string[];
+    try {
+      sels = rule.selectors;
+    } catch {
+      return;
+    }
+    const keep = sels.filter((s) => {
+      try {
+        return !inForm(s);
+      } catch {
+        return true;
+      }
+    });
+    if (keep.length === sels.length) return;
+    if (keep.length) rule.selectors = keep;
+    else rule.remove();
+  });
 }
 
 /**

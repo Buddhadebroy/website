@@ -1,6 +1,7 @@
 /**
  * Element → block rules, checked in this order (no Custom HTML blocks are made):
  *   0. <script>                                         → kept for the page, printed by the theme
+ *   0'. <form>                                           → Section with ONE VuloForm block for its controls (form.ts)
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
  *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
@@ -34,6 +35,7 @@ import { isTable, tableBlock } from "./table.ts";
 import { postsBlock } from "./posts.ts";
 import { gridRowBlock, isGridRow } from "./gridrow.ts";
 import { boxedIconBlock, holdsOnlyIcon, iconBlock, isIcon } from "./icon.ts";
+import { isVuloformMark, prepareForm, vuloformBlock } from "./form.ts";
 
 const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
 const isInlineNode = (n: ChildNode) =>
@@ -45,6 +47,12 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
     delete el.attribs["data-kid"];
     ctx.scripts.push(outerHTML(el));
     return "";
+  }
+  // A <form>: its box stays a Section, its controls become ONE VuloForm block (mappers/form.ts).
+  if (isVuloformMark(el)) return vuloformBlock(ctx);
+  if (el.name === "form" && !ctx.graphics.isGraphic(el)) {
+    prepareForm(el, ctx);
+    return columnBlock(el, ctx);
   }
   if (ctx.graphics.isGraphic(el) || isGraphicTag(el)) return graphicBlock(el, ctx);
   // A <label> around a form control (a toggle: <input> + the switch <span> + text) works only as one piece: the site

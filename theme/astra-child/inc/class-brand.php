@@ -132,34 +132,29 @@ final class Astra_Child_Brand {
 	public function page() {
 		$pages = $this->data( 'pages' );
 		$key   = $this->page_key();
+		// A blog post: the site's own CSS/JS (fonts, header, footer); its design is the shared
+		// assets/single-post/ (inc/single-post.php), not a per-site file.
 		if ( ! $key && $this->is_single_design() ) {
-			return $pages['_single'];
+			return $pages['_default'] ?? array();
 		}
 		return $key ? $pages[ $key ] : ( $pages['_default'] ?? array() );
 	}
 
 	/**
-	 * The single-post layout for blog posts of a brand with a single-post design: the brand's own
-	 * brands/<slug>/single-post.php when its design has other markup, else the shared templates/single-post.php.
+	 * Every blog post of every brand: the shared templates/single-post.php (one structure; its look is
+	 * assets/single-post/single-post.css in the style chosen in the Customizer, inc/single-post.php).
 	 */
 	public function single_template( $template ) {
 		if ( ! $this->is_single_design() ) {
 			return $template;
 		}
-		foreach ( array( $this->dir . '/single-post.php', get_stylesheet_directory() . '/templates/single-post.php' ) as $file ) {
-			if ( file_exists( $file ) ) {
-				return $file;
-			}
-		}
-		return $template;
+		$file = get_stylesheet_directory() . '/templates/single-post.php';
+		return file_exists( $file ) ? $file : $template;
 	}
 
-	/**
-	 * A blog post of a brand that has a single-post design (site.config.ts theme.singlePost → data/pages.json
-	 * "_single"): it loads that design's CSS/JS (css/single.css, js/single.js) and uses templates/single-post.php.
-	 */
+	/** A blog post: the shared blog post design (templates/single-post.php), for every brand. */
 	public function is_single_design() {
-		return is_singular( 'post' ) && ! empty( $this->data( 'pages' )['_single'] );
+		return is_singular( 'post' );
 	}
 
 	/** Is this page built from the converter's Kadence code? */
@@ -712,8 +707,7 @@ final class Astra_Child_Brand {
 					$classes   = array_merge( $classes, (array) ( $this->page()['body'] ?? array() ) );
 					$classes[] = 'kit-page';
 				} elseif ( $this->is_single_design() ) {
-					// The single-post design's body classes (pg-blogpost …), and kit-page: full width like a converted page.
-					$classes   = array_merge( $classes, (array) ( $this->page()['body'] ?? array() ) );
+					// The shared blog post design: kit-page, full width like a converted page.
 					$classes[] = 'kit-page';
 					$classes[] = 'kit-single';
 				}

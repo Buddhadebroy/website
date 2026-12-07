@@ -11,6 +11,8 @@ export interface ConvertContext {
   /** Page key, written on the first block only. */
   page?: string;
   stats: { blocks: number; graphics: number };
+  /** VuloForm blocks made from the page's <form>s (mappers/form.ts). */
+  forms?: number;
   /** Graphics become Graphic blocks (tools/graphics). */
   graphics: GraphicRegistry;
   /** Icons and inline drawings inside text. */
