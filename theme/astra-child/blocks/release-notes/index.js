@@ -83,7 +83,7 @@
 								rows: 16,
 								value: a.notes,
 								onChange: set( 'notes' ),
-								help: 'One version per heading, newest first, then one line per change:\n= 4.3.0 - 2026-12-02 =\n* New - Vendor subscriptions\n* Fix - Commission totals\nTypes: New, Tweak, Fix, Security, Removed.',
+								help: 'Newest version first. A version line, then one line per change, e.g. "= 4.3.0 - 2026-12-02 =" then "* New - …", "* Fix - …". Types: New, Tweak, Fix, Security, Removed.',
 								style: { fontFamily: 'monospace', fontSize: '12px' },
 						  } )
 						: null,

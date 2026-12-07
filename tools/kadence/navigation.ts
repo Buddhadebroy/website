@@ -42,6 +42,8 @@ export interface Navigation {
   linkClass: string;
   /** The site's first menu link (its computed style becomes the Astra menu settings). */
   firstLink?: Element;
+  /** firstLink is the active (current page) link: replaced by the first link that is not. */
+  firstLinkActive?: boolean;
 }
 
 const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
@@ -88,8 +90,12 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
     const inPanel = (e: Element) => !!panel && isInside(e, panel);
     const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
     if (!link) continue;
-    if (!out.firstLink) {
+    // The link whose look becomes the menu's normal look: the first one that is not the current page's (Notifima's
+    // home page marks "Home" active with class "on"); the active one only when every link is active.
+    const active = classList(link).some((c) => /^(on|active|current|is-active)$/.test(c)) || link.attribs["aria-current"] != null;
+    if (!out.firstLink || (!active && out.firstLinkActive)) {
       out.firstLink = link;
+      out.firstLinkActive = active;
       out.linkClass = classList(link).join(" ");
     }
     const title = label(link);
