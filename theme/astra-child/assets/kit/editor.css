@@ -121,3 +121,23 @@
 :where(.editor-styles-wrapper) sub { position: relative; }
 :where(.editor-styles-wrapper) sup { top: -0.5em; }
 :where(.editor-styles-wrapper) sub { bottom: -0.25em; }
+
+/*
+ * Graphics: the preview is not interactive (blocks/graphic/index.js), but the graphic itself takes the click, so the
+ * block is selected (its wrapper takes no space here, see the top of this file), and shows that it is.
+ */
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic {
+	pointer-events: auto !important;
+	cursor: pointer;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic * {
+	pointer-events: none !important;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic:hover {
+	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"].is-selected .kit-graphic {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}

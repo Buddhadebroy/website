@@ -371,8 +371,9 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     }, rw, prefix, computed, cssSources);
   }
   await closeBrowser();
-  // Sections that are the same on several pages: one synced pattern each (shared.ts).
-  const { pages: finalCodes, shared } = shareSections(codes, prefix);
+  // Sections that are the same on several pages: one synced pattern each (shared.ts), unless the site keeps them as
+  // normal blocks in every page (theme.shareSections: false), so their text is edited in the page itself.
+  const { pages: finalCodes, shared } = config.theme.shareSections === false ? { pages: new Map(codes), shared: {} as ReturnType<typeof shareSections>["shared"] } : shareSections(codes, prefix);
   if (singleEnd) shared["single-post-end"] = { title: "Blog post end", pages: [singleKey], code: singleEnd };
   // Colours that are the site's main colours: Astra's global colours (palette.ts), like the demo pages.
   const palette = sitePalette(cssSources);

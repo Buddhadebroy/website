@@ -14,6 +14,39 @@ if ( ! defined( 'BETTERDOCS_VERSION' ) && ! class_exists( 'WPDeveloper\BetterDoc
 	return;
 }
 
+/*
+ * BetterDocs prints its Customizer CSS (about 200 KB of colours and sizes, long selectors) as a plain <style> in
+ * wp_head at priority 10, outside the CSS layers. Put it in the plugins' layer ("wp", inc/kit.php) like the rest of
+ * BetterDocs' CSS, so the one docs design in betterdocs.css (brand colours only) wins on every website. Only that
+ * <style> is changed; anything else printed at the same time passes through as it is.
+ */
+add_action(
+	'wp_head',
+	static function () {
+		if ( ! is_admin() && ! is_customize_preview() ) {
+			ob_start();
+		}
+	},
+	9
+);
+add_action(
+	'wp_head',
+	static function () {
+		if ( is_admin() || is_customize_preview() || ! ob_get_level() ) {
+			return;
+		}
+		$html = (string) ob_get_clean();
+		echo preg_replace_callback( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- the head's own output, only re-wrapped.
+			'#<style type="text/css">(\s*\.betterdocs.*?)</style>#s',
+			static function ( $m ) {
+				return '<style id="betterdocs-customizer-layer">@layer wp{' . $m[1] . '}</style>';
+			},
+			$html
+		);
+	},
+	11
+);
+
 // On the site (not wp-admin), after the brand's style.css (priority 30), so these rules win over the plugin's own.
 add_action(
 	'wp_enqueue_scripts',

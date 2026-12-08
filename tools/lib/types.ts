@@ -50,6 +50,11 @@ export interface ThemeOptions {
     related?: string;
   };
   /**
+   * Sections that are the same on several pages become one synced pattern each (edited once, for every page). false:
+   * they stay normal blocks in every page, so all their text is edited right in the page (default true).
+   */
+  shareSections?: boolean;
+  /**
    * WordPress addresses that differ from the file name: { changelog: "release-notes" } makes changelog.html the
    * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
    */

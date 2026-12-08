@@ -1,14 +1,19 @@
 /*
- * WooCommerce: checkout, mini cart, login and My Account. The same for every brand, loaded on WooCommerce pages only
- * (inc/woocommerce.php), before the brand's style.css. Colours come from the brand (Astra global colours).
+ * WooCommerce: notices, mini cart, login, My Account and the Checkout block. The same for every brand, loaded on
+ * WooCommerce pages only (inc/woocommerce.php), before the brand's style.css. Colours come from the brand (Astra
+ * global colours). The theme uses the block checkout and has no cart page, so there are no classic checkout rules.
  */
 :root {
 	--wc-accent: var(--ast-global-color-0);
 	--wc-accent-dark: var(--ast-global-color-1);
 	--wc-soft: color-mix(in srgb, var(--ast-global-color-0) 7%, transparent);
 	--wc-softer: color-mix(in srgb, var(--ast-global-color-0) 4%, #fff);
-	--wc-muted: #5e5d60;
-	--wc-line: #0000001a;
+	/* Astra's global colours, the same slots on every brand: 2 headings · 5 light background · 7 border · 8 muted. */
+	--wc-ink: var(--ast-global-color-2, #1e293b);
+	--wc-muted: var(--ast-global-color-8, #64748b);
+	--wc-line: var(--ast-global-color-7, #e5e7eb);
+	--wc-bg: var(--ast-global-color-5, #f8fafc);
+	--wc-shadow: color-mix(in srgb, var(--wc-ink) 6%, transparent);
 }
 
 /* Icons of the account menu entries that WooCommerce's font does not have. */
@@ -20,35 +25,7 @@
 	font-display: block;
 }
 
-/* ---------------------------------------------------------------- Checkout */
-
-.woocommerce-billing-fields h3,
-#order_review_heading {
-	font-size: 1.8rem;
-	font-weight: 800;
-	border: none !important;
-}
-
-#order_review_heading {
-	padding: 1rem 0 0 !important;
-}
-
-.woocommerce-billing-fields__field-wrapper {
-	padding-right: 4%;
-}
-
-.woocommerce-billing-fields__field-wrapper input,
-.woocommerce-billing-fields__field-wrapper .select2-selection,
-#coupon_code {
-	border-color: #fff;
-	background: var(--wc-softer) !important;
-	border-radius: 0.313rem !important;
-}
-
-.woocommerce-billing-fields__field-wrapper label {
-	margin-bottom: 0.7rem;
-	margin-top: 0.6rem;
-}
+/* ------------------------------------------------- Shop pages and notices */
 
 .woocommerce-breadcrumb,
 .woocommerce-result-count,
@@ -62,42 +39,6 @@
 	font-size: 1rem;
 }
 
-.form-row.place-order .woocommerce-terms-and-conditions-wrapper {
-	margin-bottom: 1rem !important;
-}
-
-.payment_box.payment_method_bacs,
-.payment_method_ppcp-gateway,
-.payment_method_stripe {
-	background: transparent !important;
-}
-
-#wc-stripe-upe-form {
-	padding: 0;
-	border: none;
-}
-
-.payment_method_ppcp-gateway p {
-	font-weight: 600 !important;
-}
-
-.wc_payment_methods.payment_methods li {
-	border-bottom: 0.125rem solid #eae7f0;
-	padding: 0.6rem 0;
-}
-
-.wc_payment_methods.payment_methods li label {
-	font-size: 1rem;
-}
-
-.wc_payment_methods.payment_methods li .payment_box {
-	padding: 0 !important;
-}
-
-#customer_details {
-	border-right: 0.063rem solid var(--wc-line);
-}
-
 .woocommerce-info {
 	border-top: none;
 	border-left: 0.188rem solid var(--wc-accent) !important;
@@ -109,24 +50,9 @@
 	top: 0.6rem !important;
 }
 
-.checkout-wrapper input,
+/* Country box (select2) in My Account → Addresses. */
 .select2-selection.select2-selection--single {
 	border: none !important;
-}
-
-.checkout-wrapper #order_review {
-	border: none !important;
-	padding: 1.5rem 0 0 0 !important;
-}
-
-.woocommerce-page.woocommerce-checkout #payment div.payment_box,
-.woocommerce.woocommerce-checkout #payment div.payment_box {
-	background: transparent;
-}
-
-.woocommerce-page.woocommerce-checkout #payment div.payment_box::before,
-.woocommerce.woocommerce-checkout #payment div.payment_box::before {
-	border-color: transparent;
 }
 
 .woocommerce-notices-wrapper .woocommerce-message {
@@ -140,7 +66,7 @@
 /* --------------------------------------------------------------- Mini cart */
 
 .woocommerce-mini-cart__total.total {
-	border-color: #0000000f !important;
+	border-color: var(--wc-line) !important;
 }
 
 .ast-site-header-cart .widget_shopping_cart {
@@ -209,7 +135,7 @@
 	top: 50%;
 	transform: translate(-50%, -50%);
 	background: none;
-	color: #000;
+	color: var(--wc-ink);
 	padding: 0;
 }
 
@@ -446,10 +372,6 @@
 	margin-bottom: 2rem;
 }
 
-.woocommerce-js table.my_account_orders td {
-	vertical-align: sub;
-}
-
 .woocommerce table.shop_table,
 .woocommerce table.shop_table tr th,
 .woocommerce table.shop_table tr td {
@@ -467,50 +389,350 @@
 	padding: 0.563rem 1rem !important;
 }
 
-#product-order-api-key-header {
-	background: #f9f8fb;
-	font-size: 0.87rem;
-	font-weight: 500;
-	color: var(--wc-muted);
-	padding: 5px 10px;
-}
-
-.my_account_api_manager tr th {
-	font-size: 0.9rem !important;
-}
-
-.woocommerce-MyAccount-orders .api-manager-domains td {
-	padding: 1rem !important;
-}
-
-.api-manager-download a {
-	padding: 0.4rem 0.875rem !important;
-	background: var(--wc-accent);
-	color: #fff;
-	border-radius: 0.313rem;
-}
-
-.woocommerce-MyAccount-orders.my_account_api_manager .api-manager-product-order-api-key {
-	word-wrap: anywhere;
-}
-
-.api-manager-expire {
-	display: flex;
-	gap: 0.5rem;
-}
-
-.woocommerce-MyAccount-orders.my_account_api_manager .api-manager-expire {
-	white-space: wrap;
-}
-
-.woocommerce-MyAccount-orders.my_account_api_manager .api-manager-expire hr {
+/*
+ * Account tables (Orders, Subscriptions, License keys and Downloads of WooCommerce API Manager): a white card with a
+ * soft header row, the number as a bold link, the status as a pill, the actions as small buttons on one line. On a
+ * phone every row is a card of label/value lines (WooCommerce's shop_table_responsive data-title labels).
+ */
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table {
+	--at-ink: var(--wc-ink);
+	--at-line: color-mix(in srgb, var(--wc-accent) 8%, var(--wc-line));
+	--at-head: color-mix(in srgb, var(--wc-accent) 4%, var(--wc-bg));
+	width: 100%;
+	margin: 0 0 2rem;
+	padding: 0 !important;
+	border: 1px solid var(--at-line) !important;
+	border-collapse: separate;
+	border-spacing: 0;
+	border-radius: 16px;
+	overflow: hidden;
 	background: #fff;
+	box-shadow: 0 1px 2px var(--wc-shadow), 0 8px 24px var(--wc-shadow);
+	font-size: 0.95rem;
+	line-height: 1.5;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table thead th {
+	padding: 0.95rem 1.1rem !important;
+	border: 0 !important;
+	border-bottom: 1px solid var(--at-line) !important;
+	background: var(--at-head) !important;
+	color: var(--wc-muted);
+	font-size: 0.75rem !important;
+	font-weight: 700;
+	letter-spacing: 0.06em;
+	text-transform: uppercase;
+	white-space: nowrap;
+	text-align: left;
+	vertical-align: middle;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody th,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody td {
+	padding: 1rem 1.1rem !important;
+	border: 0 !important;
+	border-top: 1px solid var(--at-line) !important;
+	background: transparent;
+	color: var(--at-ink);
+	vertical-align: middle !important;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:first-child > th,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:first-child > td {
+	border-top: 0 !important;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:hover > th,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody tr:hover > td {
+	background: color-mix(in srgb, var(--wc-accent) 3%, #fff);
 }
 
-.api-manager-key,
-.api-manager-product-order-api-key {
-	width: 2%;
-	padding: 0 0.5rem !important;
+/* The number (order, subscription) and the product title: bold links. */
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-number a,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-id a,
+.woocommerce-account .woocommerce-MyAccount-content .my_account_api_manager td:first-child > a,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table td[class*="product"] > a:not(.button) {
+	color: var(--wc-accent);
+	font-weight: 700;
+	text-decoration: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table a:not(.button):not(.woocommerce-button) {
+	color: var(--wc-accent);
+	text-decoration: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table a:not(.button):not(.woocommerce-button):hover {
+	text-decoration: underline;
+}
+
+/* Dates and the "for 1 item" after a total: quieter. */
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-date,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-next-payment,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-total,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-total {
+	color: var(--wc-muted) !important;
+	white-space: nowrap;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .amount {
+	color: var(--at-ink);
+	font-weight: 700;
+}
+
+/* Status: a pill, coloured by the row's status class. */
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-status,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-status {
+	white-space: nowrap;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-status::before {
+	content: "";
+	display: inline-block;
+	width: 0.5rem;
+	height: 0.5rem;
+	margin-right: 0.5rem;
+	border-radius: 50%;
+	background: var(--wc-muted);
+	vertical-align: 0.05em;
+}
+.woocommerce-account .woocommerce-orders-table__row--status-completed .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-active .woocommerce-orders-table__cell-subscription-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-active .woocommerce-orders-table__cell-order-status::before {
+	background: #16a34a;
+	box-shadow: 0 0 0 3px #dcfce7;
+}
+.woocommerce-account .woocommerce-orders-table__row--status-processing .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-on-hold .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-on-hold .woocommerce-orders-table__cell-subscription-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-pending .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-pending-cancel .woocommerce-orders-table__cell-subscription-status::before {
+	background: #d97706;
+	box-shadow: 0 0 0 3px #fef3c7;
+}
+.woocommerce-account .woocommerce-orders-table__row--status-cancelled .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-cancelled .woocommerce-orders-table__cell-subscription-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-failed .woocommerce-orders-table__cell-order-status::before,
+.woocommerce-account .woocommerce-orders-table__row--status-expired .woocommerce-orders-table__cell-subscription-status::before {
+	background: #dc2626;
+	box-shadow: 0 0 0 3px #fee2e2;
+}
+
+/* Actions: small buttons side by side, at the end of the row (and their heading with them). */
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table thead .woocommerce-orders-table__header-order-actions {
+	text-align: right;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-actions,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-actions,
+.woocommerce-account .woocommerce-MyAccount-content .order-actions {
+	text-align: right;
+	white-space: nowrap;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .button,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table button,
+.woocommerce-account .woocommerce-MyAccount-content .api-manager-download a {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 0.4rem;
+	min-height: 2.25rem;
+	margin: 0.15rem 0 0.15rem 0.35rem !important;
+	padding: 0.45rem 1rem !important;
+	border: 1px solid var(--wc-accent) !important;
+	border-radius: 999px !important;
+	background: var(--wc-accent) !important;
+	color: #fff !important;
+	font-size: 0.85rem !important;
+	font-weight: 600 !important;
+	line-height: 1.2 !important;
+	text-decoration: none !important;
+	white-space: nowrap;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .button:hover,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button:hover,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table button:hover,
+.woocommerce-account .woocommerce-MyAccount-content .api-manager-download a:hover {
+	border-color: var(--wc-accent-dark) !important;
+	background: var(--wc-accent-dark) !important;
+	box-shadow: 0 4px 12px color-mix(in srgb, var(--wc-accent) 30%, transparent);
+}
+/* A second action (Invoice, Cancel …): outlined. */
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .button ~ .button,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button ~ .woocommerce-button {
+	background: #fff !important;
+	color: var(--wc-accent) !important;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .button ~ .button:hover,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button ~ .woocommerce-button:hover {
+	background: var(--wc-soft) !important;
+	color: var(--wc-accent-dark) !important;
+	box-shadow: none;
+}
+
+/* ---- License keys (WooCommerce API Manager) ---- */
+.woocommerce-account .my_account_api_manager td {
+	font-variant-numeric: tabular-nums;
+}
+#product-order-api-key-header {
+	background: var(--at-head, var(--wc-bg));
+	font-size: 0.75rem;
+	font-weight: 700;
+	color: var(--wc-muted);
+	padding: 0.95rem 1.1rem;
+}
+/* The key: a monospace chip that breaks anywhere instead of making a tall narrow column. */
+.woocommerce-account .my_account_api_manager .api-manager-key,
+.woocommerce-account .my_account_api_manager td.api-manager-product-order-api-key {
+	min-width: 12rem;
+	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+	font-size: 0.8rem;
+	line-height: 1.45;
+	word-break: break-all;
+	color: var(--at-ink);
+}
+/* The date and its View button in one row. */
+.woocommerce-account .my_account_api_manager .api-manager-expire {
+	white-space: nowrap;
+}
+.woocommerce-account .my_account_api_manager td.api-manager-expire .button {
+	margin-left: 0.75rem !important;
+}
+/* The sites a key is activated on: one light row each under the product, the site first, the date under it in
+   grey, Delete (outlined, red) at the end. */
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains tbody {
+	width: 100%;
+	margin: 0;
+	border: 0 !important;
+	border-radius: 0;
+	box-shadow: none;
+	background: transparent;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td {
+	padding: 0.75rem 1.1rem 0.75rem 2.25rem !important;
+	border-top: 1px dashed var(--at-line) !important;
+	background: color-mix(in srgb, var(--wc-accent) 3%, #fff) !important;
+	color: var(--wc-muted);
+	font-size: 0.85rem;
+	line-height: 1.55;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td::first-line {
+	color: var(--at-ink);
+	font-weight: 600;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form {
+	float: right;
+	margin: 0 0 0 1rem;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form .button,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form button,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form input[type="submit"] {
+	min-height: 2rem;
+	margin: 0 !important;
+	padding: 0.35rem 0.85rem !important;
+	border: 1px solid #fecaca !important;
+	background: #fff !important;
+	color: #dc2626 !important;
+	font-size: 0.8rem !important;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form .button:hover,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form button:hover,
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form input[type="submit"]:hover {
+	border-color: #dc2626 !important;
+	background: #dc2626 !important;
+	color: #fff !important;
+	box-shadow: none;
+}
+
+/* ---- Downloads ---- */
+.woocommerce-account .woocommerce-MyAccount-content .api-manager-download,
+.woocommerce-account .woocommerce-MyAccount-content .download-file {
+	text-align: right;
+	white-space: nowrap;
+}
+.woocommerce-account .woocommerce-MyAccount-content .api-manager-download a::before,
+.woocommerce-account .woocommerce-MyAccount-content .download-file a::before {
+	content: "";
+	width: 0.95rem;
+	height: 0.95rem;
+	background: currentColor;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+
+/* ---- Phones: every row a card ---- */
+@media (max-width: 768px) {
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive {
+		border: 0 !important;
+		background: transparent;
+		box-shadow: none;
+		overflow: visible;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive thead {
+		display: none;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr {
+		display: block;
+		margin-bottom: 0.9rem;
+		border: 1px solid var(--at-line);
+		border-radius: 14px;
+		background: #fff;
+		box-shadow: 0 1px 2px var(--wc-shadow);
+		overflow: hidden;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody th,
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody td {
+		display: flex !important;
+		justify-content: space-between;
+		align-items: center;
+		gap: 0.3rem;
+		padding: 0.7rem 1rem !important;
+		border-top: 1px solid var(--at-line) !important;
+		text-align: right !important;
+		white-space: normal;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr:nth-child(n) > td:not(:first-child),
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr:nth-child(n) > th:not(:first-child) {
+		border-top: 1px solid var(--at-line) !important;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr > :first-child {
+		border-top: 0 !important;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody [data-title]::before {
+		content: attr(data-title);
+		float: none !important;
+		margin-right: auto;
+		padding-right: 1rem;
+		color: var(--wc-muted);
+		font-size: 0.75rem;
+		font-weight: 700;
+		letter-spacing: 0.05em;
+		text-transform: uppercase;
+		text-align: left;
+	}
+	/* The status cell's ::before is its label here (on wider screens it is the status dot). */
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr .woocommerce-orders-table__cell-order-status::before,
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr .woocommerce-orders-table__cell-subscription-status::before {
+		display: inline;
+		width: auto;
+		height: auto;
+		border-radius: 0;
+		background: none;
+		box-shadow: none;
+		vertical-align: baseline;
+	}
+	/* The nested rows of the sites a key is activated on: part of the key's card, not cards of their own. */
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains tr {
+		margin: 0;
+		border: 0;
+		border-radius: 0;
+		box-shadow: none;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-actions,
+	.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-actions {
+		justify-content: flex-end !important;
+		flex-wrap: wrap;
+	}
+	.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td {
+		display: block !important;
+		padding-left: 1rem !important;
+		text-align: left !important;
+	}
 }
 
 .woocommerce-account .woocommerce-MyAccount-content {
@@ -558,21 +780,9 @@ form.edit-account label {
 	padding-bottom: 0.6rem !important;
 }
 
-.my-account-form-wrapper {
-	box-shadow: none !important;
-}
-
-.my-account-form-wrapper p {
-	font-size: 1rem;
-}
-
 /* ------------------------------------------------------------------ Phone */
 
 @media only screen and (max-width: 600px) {
-	#customer_details {
-		border: none;
-	}
-
 	.enable-customer-support {
 		flex-direction: column;
 		padding: 1rem 0;
@@ -597,9 +807,9 @@ form.edit-account label {
  * WooCommerce's own CSS and over old checkout rules left in Customize → Additional CSS (which use !important).
  */
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout {
-	--co-ink: var(--ast-global-color-2, #120c34);
-	--co-muted: #6b6880;
-	--co-line: color-mix(in srgb, var(--wc-accent) 10%, #e6e3ee);
+	--co-ink: var(--wc-ink);
+	--co-muted: var(--wc-muted);
+	--co-line: color-mix(in srgb, var(--wc-accent) 8%, var(--wc-line));
 	--co-field: #fff;
 	--co-radius: 14px;
 	--co-ring: color-mix(in srgb, var(--wc-accent) 16%, transparent);
@@ -642,7 +852,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	border: 1px solid var(--co-line);
 	border-radius: var(--co-radius);
 	padding: 0.5rem 2rem 2rem;
-	box-shadow: 0 1px 2px rgba(18, 12, 52, 0.04), 0 12px 32px -20px rgba(18, 12, 52, 0.12);
+	box-shadow: 0 1px 2px var(--wc-shadow), 0 12px 32px -20px color-mix(in srgb, var(--wc-ink) 14%, transparent);
 }
 
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-checkout__form>.wc-block-components-checkout-step {
@@ -821,7 +1031,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-text-input input:hover,
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-blocks-components-select__select:hover {
-	border-color: color-mix(in srgb, var(--wc-accent) 35%, #e6e3ee) !important;
+	border-color: color-mix(in srgb, var(--wc-accent) 35%, var(--wc-line)) !important;
 }
 
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-text-input input:focus,
@@ -911,7 +1121,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	min-height: 1.125rem !important;
 	margin: 0 !important;
 	padding: 0 !important;
-	border: 1.5px solid #b9b5c9 !important;
+	border: 1.5px solid color-mix(in srgb, var(--wc-muted) 55%, #fff) !important;
 	border-radius: 5px !important;
 	background: #fff !important;
 	box-shadow: none !important;
@@ -946,7 +1156,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	min-height: 1.125rem !important;
 	margin: 0 !important;
 	padding: 0 !important;
-	border: 1.5px solid #b9b5c9 !important;
+	border: 1.5px solid color-mix(in srgb, var(--wc-muted) 55%, #fff) !important;
 	border-radius: 50% !important;
 	background: #fff !important;
 	box-shadow: none !important;
@@ -1089,7 +1299,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	background: #fff;
 	border: 1px solid var(--co-line) !important;
 	border-radius: var(--co-radius);
-	box-shadow: 0 1px 2px rgba(18, 12, 52, 0.04), 0 12px 32px -20px rgba(18, 12, 52, 0.12);
+	box-shadow: 0 1px 2px var(--wc-shadow), 0 12px 32px -20px color-mix(in srgb, var(--wc-ink) 14%, transparent);
 	overflow: hidden;
 }
 

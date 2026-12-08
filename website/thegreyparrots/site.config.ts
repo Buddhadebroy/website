@@ -72,6 +72,9 @@ ${ctx.read("footer.html")}
     // blog-perfect-social-media-channel.html is the design of a single blog post, not a page: its article is a post's
     // body (theme/kadence-code/thegreyparrots/posts/), the rest the shared post layout.
     singlePost: { page: "blog-perfect-social-media-channel.html", content: ".bp-body", category: ".bp-cat", excerpt: ".bp-dek", related: ".bp-related" },
+    // Repeated sections (What clients say, Questions answered) stay normal blocks in every page: all text is edited in
+    // the page itself, not in a synced pattern.
+    shareSections: false,
     // The live site's addresses: the blog list is /blogs/.
     slugs: { blog: "blogs" },
     // The old single-file draft kept in the folder; not a page of the site.
