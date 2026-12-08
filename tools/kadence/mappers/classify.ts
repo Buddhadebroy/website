@@ -1,5 +1,5 @@
 /** Decides which Kadence block an HTML element becomes. */
-import { cloneNode, type ChildNode, type Element } from "domhandler";
+import { cloneNode, Text, type ChildNode, type Element } from "domhandler";
 import render from "dom-serializer";
 import type { SvgStore } from "../svg-store.ts";
 
@@ -58,17 +58,29 @@ export const isEmpty = (el: Element) => el.children.every((c) => c.type === "com
  * Rich text of a list of nodes. Icons become <img class="kit-i" data-i="name">, other inline SVG drawings
  * <img class="kit-svg" data-svg="hash">. The editor shows them as images; the theme prints the original SVG.
  */
+/** Elements that have no content by definition. */
+const VOID = new Set(["area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr", "textarea", "select", "iframe", "video", "audio", "canvas", "object"]);
+
 export function richNodes(nodes: ChildNode[], svgs: SvgStore): string {
   const copies = nodes.map((n) => cloneNode(n, true));
   const swap = (list: ChildNode[]) => {
     list.forEach((n, i) => {
       if (!isElement(n)) return;
+      const kid = n.attribs["data-kid"];
       delete n.attribs["data-kid"];
       if (n.name === "svg") {
         const name = iconName(n);
-        const img = svgs.image(name ? { icon: name } : { svg: render(n, { decodeEntities: false } as never) });
+        const img = svgs.image(name ? { icon: name } : { svg: render(n, { decodeEntities: false } as never) }, kid);
         img.parent = n.parent;
         list[i] = img;
+        return;
+      }
+      // An empty element (a dot, a slider's knob: <i></i>, <span class="sw-k"></span>): the editor's text field drops
+      // empty elements, so it gets an invisible character (zero-width space) that keeps it.
+      if (!n.children.length && !VOID.has(n.name)) {
+        const t = new Text("\u200B");
+        t.parent = n;
+        n.children.push(t);
         return;
       }
       swap(n.children);

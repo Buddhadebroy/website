@@ -224,6 +224,48 @@ final class Astra_Child_Brand {
 		return $p->get_updated_html();
 	}
 
+	/** The pages a graphic was made for ("Used on:" in its graphic.php): there their page CSS styles it. */
+	public function graphic_pages( $name ) {
+		$file = $this->graphics_dir . '/' . sanitize_key( $name ) . '/graphic.php';
+		$head = file_exists( $file ) ? (string) file_get_contents( $file, false, null, 0, 400 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return preg_match( '/Used on:\s*([^\n]*)/', $head, $m ) ? array_filter( array_map( 'trim', explode( ',', $m[1] ) ) ) : array();
+	}
+
+	/**
+	 * A graphic's own CSS (graphics/<slug>/<name>/style.css, its rules from its page's CSS, made by the build) for
+	 * every graphic of this brand used in $content on a page it was not made for, so it looks the same on any page.
+	 * Graphics in synced patterns count too. $editor: the editor copies (style.editor.css) of every graphic.
+	 */
+	public function enqueue_graphics( $content, $editor = false ) {
+		$names = array();
+		if ( $editor ) {
+			$names = array_keys( $this->graphics() );
+		} else {
+			$content = (string) $content;
+			if ( preg_match_all( '/<!-- wp:block \{"ref":(\d+)/', $content, $refs ) ) {
+				foreach ( array_unique( $refs[1] ) as $ref ) {
+					$content .= (string) get_post_field( 'post_content', (int) $ref );
+				}
+			}
+			if ( ! preg_match_all( '#<!-- wp:' . preg_quote( $this->slug, '#' ) . '/graphic \{[^}]*"name":"([a-z0-9_-]+)"#', $content, $m ) ) {
+				return;
+			}
+			$key = $this->page_key();
+			foreach ( array_unique( $m[1] ) as $name ) {
+				if ( '' === $key || ! in_array( $key, $this->graphic_pages( $name ), true ) ) {
+					$names[] = $name;
+				}
+			}
+		}
+		$file = $editor ? 'style.editor.css' : 'style.css';
+		foreach ( $names as $name ) {
+			$path = $this->graphics_dir . '/' . $name . '/' . $file;
+			if ( file_exists( $path ) ) {
+				wp_enqueue_style( 'astra-child-graphic-' . $this->slug . '-' . $name, get_stylesheet_directory_uri() . '/graphics/' . $this->slug . '/' . $name . '/' . $file, array(), (string) filemtime( $path ) );
+			}
+		}
+	}
+
 	/* ------------------------------------------------ Shared sections (patterns) */
 
 	/** The synced pattern made for a shared section, or null. */
@@ -601,6 +643,9 @@ final class Astra_Child_Brand {
 				// compat.js first (in the footer, so it never blocks the first paint): the page scripts depend on it.
 				wp_register_script( 'astra-child-kit-compat', astra_child_kit_url( 'compat.js' ), array( 'jquery' ), astra_child_kit_ver( 'compat.js' ), true );
 				$this->enqueue( $this->page() );
+				if ( is_singular() ) {
+					$this->enqueue_graphics( get_post_field( 'post_content', get_queried_object_id() ) );
+				}
 				// The site's scripts use jQuery as $ (WordPress loads jQuery in no-conflict mode).
 				wp_add_inline_script( 'jquery-core', 'window.$=window.$||window.jQuery;' );
 				wp_enqueue_script( 'astra-child-kit-compat' );
@@ -765,6 +810,7 @@ final class Astra_Child_Brand {
 					(array) ( ( $pages[ $key ] ?? $pages['_default'] ?? array() )['css'] ?? array() )
 				);
 				$this->enqueue( array( 'css' => $css ) );
+				$this->enqueue_graphics( '', true );
 				wp_enqueue_style( 'astra-child-kit-inline', $this->uri . '/assets/kit/inline.editor.css', array(), $this->ver( 'assets/kit/inline.editor.css' ) );
 				wp_add_inline_style( 'astra-child-kit-inline', $this->tokens_css() );
 				wp_enqueue_style( 'astra-child-kit', astra_child_kit_url( 'bridge.css' ), array(), astra_child_kit_ver( 'bridge.css' ) );

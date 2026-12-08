@@ -79,7 +79,7 @@
   }
 
   /* ---------- v3 fold: reveal, counters, toast, leak sync, progress ---------- */
-  function countUp(el){var to=parseFloat(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=+(el.dataset.dec||0),fmt=el.dataset.fmt;
+  function countUp(el){/* the number in the text (edited in WordPress), else data-count */var m=(el.textContent||'').replace(/,/g,'').match(/\d*\.?\d+/),to=m?parseFloat(m[0]):parseFloat(el.dataset.count),pre=el.dataset.pre||'',suf=el.dataset.suf||'',dec=+(el.dataset.dec||0),fmt=el.dataset.fmt;
     function out(v){v=v.toFixed(dec);if(fmt)v=Number(v).toLocaleString('en-US');el.textContent=pre+v+suf}
     if(RM){out(to);return}var t0=null;(function f(t){if(!t0)t0=t;var p=Math.min((t-t0)/1600,1);out(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f)})(performance.now())}
   var rio=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;e.target.classList.add('in');$$('[data-count]',e.target).forEach(countUp);rio.unobserve(e.target)})},{threshold:.15});

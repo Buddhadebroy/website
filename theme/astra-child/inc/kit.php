@@ -377,6 +377,10 @@ add_filter(
 				$html
 			);
 		}
+		// An empty element the converter kept with a zero-width space (the editor drops empty elements): empty again.
+		if ( false !== strpos( $html, "\u{200B}<" ) ) {
+			$html = (string) preg_replace( '#(<([a-z][a-z0-9]*)\b[^>]*>)\x{200B}(</\2>)#u', '$1$3', $html );
+		}
 		return astra_child_swap_svgs( astra_child_add_attrs( $html, $block['attrs']['kitAttrs'] ?? array() ) );
 	},
 	20,
@@ -580,7 +584,7 @@ add_filter(
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
-		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks', 'wp-data' ), astra_child_kit_ver( 'editor.js' ), false );
+		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks', 'wp-data', 'wp-compose', 'wp-element' ), astra_child_kit_ver( 'editor.js' ), false );
 		wp_add_inline_script( 'astra-child-kit-editor', 'window.KIT_SHARED=' . wp_json_encode( (object) astra_child_shared_ids() ) . ';', 'before' );
 	}
 );

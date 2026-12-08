@@ -64,8 +64,16 @@ ${ctx.read("footer.html")}
     ".abt", ".cgx", ".dg", ".ec", ".sx", ".pmx", ".so", ".wx",
   ],
 
+  // Blog cards → Kadence Posts (the site's posts, newest first).
+  posts: { blog: [".bl-grid"] },
+
   theme: {
     prefix: "tgp",
+    // blog-perfect-social-media-channel.html is the design of a single blog post, not a page: its article is a post's
+    // body (theme/kadence-code/thegreyparrots/posts/), the rest the shared post layout.
+    singlePost: { page: "blog-perfect-social-media-channel.html", content: ".bp-body", category: ".bp-cat", excerpt: ".bp-dek", related: ".bp-related" },
+    // The live site's addresses: the blog list is /blogs/.
+    slugs: { blog: "blogs" },
     // The old single-file draft kept in the folder; not a page of the site.
     skipPages: ["The Grey Parrots - Growth Marketing Agency v5 (1).html"],
     // Main button: .btn (Customize → Global → Buttons).

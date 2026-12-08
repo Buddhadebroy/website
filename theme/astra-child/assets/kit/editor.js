@@ -34,6 +34,26 @@
 	} );
 
 	/*
+	 * Blocks the site shows only after a click (kitAttrs.hidden: the other texts of a tab, see the site's JS): hidden in
+	 * the editor too, so the page looks as on the site. Selected (List View), the block shows and can be edited.
+	 */
+	if ( wp.compose && wp.element ) {
+		wp.hooks.addFilter(
+			'editor.BlockListBlock',
+			'kit/hidden',
+			wp.compose.createHigherOrderComponent( function ( BlockListBlock ) {
+				return function ( props ) {
+					var a = props.attributes && props.attributes.kitAttrs;
+					if ( ! a || 'object' !== typeof a || ! Object.prototype.hasOwnProperty.call( a, 'hidden' ) ) {
+						return wp.element.createElement( BlockListBlock, props );
+					}
+					return wp.element.createElement( BlockListBlock, Object.assign( {}, props, { className: ( ( props.className || '' ) + ' kit-hidden' ).trim() } ) );
+				};
+			}, 'kitHidden' )
+		);
+	}
+
+	/*
 	 * Duplicated, pasted or inserted copies of a converter block keep the same Kadence ID (uniqueID) as the original.
 	 * Kadence then gives one of them a new ID of its own ("<post>_<hex>-<hex>") the next time the page is opened, and
 	 * the site CSS fixes in inc/kit.php (astra_child_clean_kadence_css) no longer recognise that block. So a second

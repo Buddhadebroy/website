@@ -33,7 +33,7 @@ import { iconSprite } from "../kadence/svg-store.ts";
 import { isMediaImage, mediaName } from "../kadence/rewrite.ts";
 import { Tokenizer } from "../kadence/tokens.ts";
 import { baseClass, primaryButton, primaryClass } from "../kadence/buttons.ts";
-import { editorMainCss, editorRevealCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
+import { editorMainCss, editorRevealCss, graphicCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const isExternal = (u: string) => /^(?:https?:)?\/\//.test(u);
 /** WordPress ships jQuery, so the site's own copy is not needed. */
@@ -266,6 +266,13 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const toggled = jsClasses(jsFiles.map((j) => (existsSync(join(stage, j)) ? readFileSync(join(stage, j), "utf8") : "")));
     // Classes the blocks carry that the JS never adds: kept in the editor reveal rules (see editorRevealCss).
     const present = new Set(kadence.entries.flatMap((e) => e.classes).filter((c) => !toggled.has(c)));
+    // A class the JS toggles that an element already carries in the page markup (the first tab ".hub-p.on"): that
+    // element's state is the initial one, so the editor keeps it ("hub-p.on" pairs, see editorRevealCss).
+    for (const file of files)
+      for (const m of readFileSync(join(SITES, site, file), "utf8").matchAll(/\sclass="([^"]+)"/g)) {
+        const cls = m[1].split(/\s+/).filter(Boolean);
+        for (const t of cls) if (toggled.has(t)) for (const c of cls) if (c !== t) present.add(`${c}.${t}`);
+      }
     const inline = new Set<string>();
     for (const css of cssFiles) {
       const file = join(stage, css);
@@ -334,11 +341,29 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   const gdir = join(THEME, "graphics", site);
   if (existsSync(gdir)) for (const f of readdirSync(gdir)) if (existsSync(join(gdir, f, "graphic.php"))) rmSync(join(gdir, f), { recursive: true });
   const list2 = [...(graphics?.defs.values() ?? [])].sort((a, b) => a.name.localeCompare(b.name));
+  // Classes of the blocks (not graphics): a graphic's own classes are the others of its HTML.
+  const blockClasses = new Set((kadence?.entries ?? []).filter((e) => e.type !== "graphic").flatMap((e) => e.classes));
+  let movable = 0;
   for (const g of list2) {
     const doc = `/**\n * ${g.title}\n * Used on: ${g.pages.join(", ")}\n *\n * @package AstraChild\n */`;
     mkdirSync(join(gdir, g.name), { recursive: true });
     writeFileSync(join(gdir, g.name, "graphic.php"), `<?php\n${doc}\n\ndefined( 'ABSPATH' ) || exit;\n?>\n${g.html}\n`);
+    // Its CSS from its pages' own CSS files (not the site-wide ones, which every page loads): style.css and the
+    // editor copy style.editor.css, loaded where the graphic is used on another page (inc/class-brand.php).
+    const own = new Set([...g.html.matchAll(/\sclass="([^"]*)"/g)].flatMap((m) => m[1].split(/\s+/)).filter((c) => c && !c.startsWith("kit-") && !blockClasses.has(c)));
+    const files = [...new Set(g.pages.flatMap((p) => pages[p]?.css ?? []))].filter((f) => !isExternal(f) && !shared.css.includes(f));
+    for (const [suffix, out] of [["", "style.css"], [".editor", "style.editor.css"]] as const) {
+      const css = files
+        .map((f) => join(brandDir, f.replace(/\.css$/, `${suffix}.css`)))
+        .filter((f) => existsSync(f))
+        .map((f) => graphicCss(readFileSync(f, "utf8"), own))
+        .filter(Boolean)
+        .join("\n");
+      if (css) writeFileSync(join(gdir, g.name, out), css + "\n");
+    }
+    if (existsSync(join(gdir, g.name, "style.css"))) movable++;
   }
+  if (movable) log.info(`${movable} graphics with page CSS of their own: graphics/${site}/<name>/style.css (for use on other pages)`);
   log.ok(`theme/astra-child: brands/${site}/ (${list.length} pages), graphics/${site}/ (${list2.length} graphics)`);
   return packageTheme();
 }

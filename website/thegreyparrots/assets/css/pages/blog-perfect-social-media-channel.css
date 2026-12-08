@@ -1,0 +1,46 @@
+/* A blog post (the design WordPress posts get): hero, article + "On this page", related posts. */
+.v3 .bp-hero{position:relative;padding:150px 0 56px;overflow:hidden}
+.v3 .bp-hw{position:relative;z-index:2}
+.v3 .bp-hw > *{max-width:900px}
+.v3 .bp-crumb{display:flex;align-items:center;gap:10px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.v3 .bp-crumb a{color:var(--mute);text-decoration:none}
+.v3 .bp-crumb a:hover{color:var(--g)}
+.v3 .bp-cat{padding:7px 12px;border-radius:50px;background:var(--gl);color:var(--g)}
+.v3 .bp-hero h1{margin:22px 0 0;font-size:clamp(34px,4.6vw,56px);font-weight:800;line-height:1.08;letter-spacing:-.035em;color:var(--ink);text-wrap:balance}
+.v3 .bp-dek{margin:20px 0 0;max-width:640px;font-size:18.5px;line-height:1.6;color:var(--mute)}
+.v3 .bp-by{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:28px;font-size:15px;color:var(--mute)}
+.v3 .bp-by b{color:var(--ink)}
+.v3 .bp-av{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--gl);overflow:hidden}
+.v3 .bp-av img{width:34px;height:auto}
+.v3 .bp-dot{width:4px;height:4px;border-radius:50%;background:var(--line)}
+.v3 .bp-main{padding-top:0}
+.v3 .bp-grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:64px;align-items:start}
+.v3 .bp-body{grid-column:1;grid-row:1;max-width:740px;font-size:17px;line-height:1.75;color:var(--text)}
+.v3 .bp-cover{margin:0 0 40px;border-radius:24px;overflow:hidden;box-shadow:var(--sh)}
+.v3 .bp-cover img{display:block;width:100%;height:auto}
+.v3 .bp-intro{font-size:19px;line-height:1.7;color:var(--ink)}
+.v3 .bp-body h2{margin:52px 0 16px;font-size:clamp(26px,3vw,34px);line-height:1.15;font-weight:800;letter-spacing:-.025em;scroll-margin-top:110px}
+.v3 .bp-body p{margin:0 0 18px}
+.v3 .bp-list,.v3 .bp-steps{margin:0 0 22px;padding:0;list-style:none;display:grid;gap:12px}
+.v3 .bp-list li{position:relative;padding:14px 18px 14px 44px;background:var(--paper);border:1px solid var(--line);border-radius:14px}
+.v3 .bp-list li:before{content:"";position:absolute;left:18px;top:24px;width:10px;height:10px;border-radius:50%;background:var(--g);box-shadow:0 0 0 4px var(--gl)}
+.v3 .bp-steps{counter-reset:st}
+.v3 .bp-steps li{position:relative;padding:16px 18px 16px 64px;background:var(--paper);border:1px solid var(--line);border-radius:14px;counter-increment:st}
+.v3 .bp-steps li:before{content:counter(st,decimal-leading-zero);position:absolute;left:16px;top:14px;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--g);color:#fff;font:600 13px/1 var(--mono)}
+.v3 .bp-body b{color:var(--ink)}
+.v3 .bp-quote{margin:28px 0;padding:24px 28px;border-left:4px solid var(--g);border-radius:0 18px 18px 0;background:var(--gl)}
+.v3 .bp-quote p{margin:0;font-size:21px;line-height:1.45;font-weight:700;color:var(--ink);letter-spacing:-.01em}
+.v3 .bp-note{display:flex;gap:18px;margin-top:44px;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.v3 .bp-note p{margin:6px 0 10px;font-size:15.5px;color:var(--mute)}
+.v3 .bp-side{grid-column:2;grid-row:1;position:sticky;top:110px;display:grid;gap:18px}
+.v3 .bp-toc{padding:22px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.v3 .bp-toc small{display:block;margin-bottom:14px;font:500 12px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.v3 .bp-toc ol{margin:0;padding:0;list-style:none;display:grid;gap:4px;border-left:2px solid var(--line)}
+.v3 .bp-toc a{display:block;margin-left:-2px;padding:6px 0 6px 14px;border-left:2px solid transparent;font-size:14px;line-height:1.4;color:var(--mute);text-decoration:none;transition:color .2s,border-color .2s}
+.v3 .bp-toc a:hover{color:var(--g);border-color:var(--g)}
+.v3 .bp-cta{padding:24px;border-radius:var(--r);background:linear-gradient(160deg,var(--gl),#f6fbf4)}
+.v3 .bp-cta b{display:block;font-size:18px;color:var(--ink)}
+.v3 .bp-cta p{margin:8px 0 16px;font-size:14.5px;color:var(--mute)}
+.v3 .bp-related{padding-top:40px}
+@media(max-width:1000px){.v3 .bp-grid{grid-template-columns:1fr;gap:40px}.v3 .bp-side{position:static;grid-column:1;grid-row:2}.v3 .bp-hero{padding-top:120px}}
+@media(max-width:640px){.v3 .bp-body{font-size:16.5px}.v3 .bp-note{flex-direction:column}}

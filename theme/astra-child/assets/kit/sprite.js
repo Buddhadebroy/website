@@ -73,7 +73,12 @@
 				continue;
 			}
 			var bs = getComputedStyle( block );
+			// A grid text block's inner wrapper spans its own grid (editor.css), not the parent's.
+			var own = wrap.classList.contains( 'kit-grid-text' );
 			PLACE.forEach( function ( prop ) {
+				if ( own && 0 === prop.indexOf( 'grid' ) ) {
+					return;
+				}
 				var v = bs[ prop ];
 				if ( v && v !== DEFAULT[ prop ] && wrap.style[ prop ] !== v ) {
 					later( wrap, prop, v );
@@ -193,6 +198,11 @@
 		var list = document.querySelectorAll( '.wp-block-kadence-advancedheading.block-editor-block-list__block' );
 		for ( var i = 0; i < list.length; i++ ) {
 			var wrap = list[ i ];
+			// A text the site lays out as a grid (cards in one text block): editor.css lets its inner wrappers span it.
+			var grid = -1 !== getComputedStyle( wrap ).display.indexOf( 'grid' );
+			if ( grid !== wrap.classList.contains( 'kit-grid-text' ) ) {
+				wrap.classList.toggle( 'kit-grid-text', grid );
+			}
 			var inner = wrap.querySelector( ':scope > .kadence-advancedheading-text, :scope > [class*="kt-adv-heading"]' );
 			if ( ! inner ) {
 				continue;
@@ -217,13 +227,14 @@
 	};
 	/*
 	 * Some of Kadence's editor rules win over the site CSS, which they do not do on the site: no top margin on an Icon
-	 * List, no maximum width or centring inside a Row or Section. They stay, but the site CSS comes first.
+	 * List, no maximum width or centring inside a Row or Section, full width for every block of a full-height column,
+	 * a button's default fill (a plain link button, see editor.css). They stay, but the site CSS comes first.
 	 */
-	var KADENCE = /^\.block-editor-block-list__block\[data-type="?kadence\/iconlist"?\]$|^\.wp-block-kadence-rowlayout \.block-editor-block-list__layout \.block-editor-block-list__block$/;
+	var KADENCE = /^\.block-editor-block-list__block\[data-type="?kadence\/iconlist"?\]$|^\.wp-block-kadence-rowlayout \.block-editor-block-list__layout \.block-editor-block-list__block$|^\.wp-block-kadence-rowlayout\.kt-row-valign-\w+\.kt-inner-column-height-full > \.innerblocks-wrap > \.wp-block-kadence-column > \.kadence-inner-column-inner[^,]* > \*$|^\.kt-button\.kb-btn-global-fill$/;
 	var weakRules = function () {
 		for ( var k = 0; k < document.styleSheets.length; k++ ) {
 			var sheet = document.styleSheets[ k ];
-			if ( ! sheet.href || ! /blocks-(iconlist|rowlayout|column)/.test( sheet.href ) ) {
+			if ( ! sheet.href || ! /blocks-(iconlist|rowlayout|column|advancedbtn)/.test( sheet.href ) ) {
 				continue;
 			}
 			try {

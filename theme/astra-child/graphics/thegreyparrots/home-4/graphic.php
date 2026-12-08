@@ -55,11 +55,11 @@ defined( 'ABSPATH' ) || exit;
 <div class="lchip" data-leak="3" style="right:0;top:56%"><span class="li-ic"><svg viewBox="0 0 24 24"><use href="#i-user"/></svg></span><div><small>Leak 03 · Follow-up</small><b>Leads go cold</b></div></div>
 </div>
 <div class="pipe-stats">
-<div><b data-count="1000" data-fmt="1">0</b><span>visitors in</span></div>
+<div><b data-count="1000" data-fmt="1">1,000</b><span>visitors in</span></div>
 <div class="arrow-r"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-arr"/></svg></div>
-<div><b class="lost" data-count="991" data-fmt="1">0</b><span>quietly lost</span></div>
+<div><b class="lost" data-count="991" data-fmt="1">991</b><span>quietly lost</span></div>
 <div class="arrow-r"><svg viewBox="0 0 24 24" width="18" height="18"><use href="#i-arr"/></svg></div>
-<div><b class="won" data-count="9">0</b><span>customers</span></div>
+<div><b class="won" data-count="9">9</b><span>customers</span></div>
 </div>
 <div class="fz-bar"><span></span></div>
 </div>

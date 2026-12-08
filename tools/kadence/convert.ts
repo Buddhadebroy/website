@@ -98,6 +98,7 @@ interface Shared {
 }
 
 function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
+  s.svgs.computed = computed;
   return {
     prefix: s.prefix,
     nextId: idMaker(s.prefix, scope),

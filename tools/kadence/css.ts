@@ -450,8 +450,21 @@ const REVEAL = /^(opacity|transform|translate|scale|rotate|visibility|filter|cli
  * would stay invisible. For every rule that only reveals (opacity, transform, visibility …) through a class the JS
  * adds, the same rule without that class: the editor shows the final state.
  */
+/** A declaration that shows the element or only times it (not one that hides, turns or moves it). */
+function showing(d: Declaration): boolean {
+  const p = d.prop.toLowerCase();
+  const v = d.value.trim().toLowerCase();
+  if (p === "opacity") return parseFloat(v) > 0;
+  if (p === "visibility") return v === "visible";
+  // none, or the rest position: translate(0) / translateY(0,0) / scale(1)
+  if (/^(transform|translate|scale|rotate|filter)$/.test(p)) return v === "none" || v === "0" || /^((translate[xyz3d]*\(\s*0(px|%|rem|em)?(\s*,\s*0(px|%|rem|em)?)*\s*\)|scale[xy3d]*\(\s*1(\s*,\s*1)*\s*\))\s*)+$/.test(v);
+  if (p === "clip-path") return v === "none" || /^inset\(0/.test(v);
+  return true;
+}
+
 /**
- * @param present classes the blocks always carry: never removed.
+ * @param present classes the blocks always carry: never removed; "a.b": class b the markup already puts on an
+ *   element with class a (its initial state, kept for that element).
  */
 export function editorRevealCss(css: string, toggled: Set<string>, present: Set<string> = new Set()): string {
   const out: string[] = [];
@@ -461,10 +474,27 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
   } catch {
     return "";
   }
+  // Decorations the JS moves around the page (a bird that follows the scroll: ".pilot{position:absolute;
+  // pointer-events:none}"): no final state, they stay as the markup starts (hidden).
+  const decor = new Set<string>();
+  root.walkRules((rule) => {
+    const m = /^\.([\w-]+)$/.exec(rule.selector.trim());
+    if (!m) return;
+    let pos = false;
+    let events = false;
+    rule.walkDecls((d) => {
+      if (d.prop === "position" && /^(absolute|fixed)$/.test(d.value.trim())) pos = true;
+      if (d.prop === "pointer-events" && d.value.trim() === "none") events = true;
+    });
+    if (pos && events) decor.add(`.${m[1]}`);
+  });
   root.walkRules((rule) => {
     if (isKeyframes(rule)) return;
     const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
     if (!decls.length || !decls.every((d) => REVEAL.test(d.prop.toLowerCase()))) return;
+    // Only a reveal (opacity 1, transform none …): a state the JS sets on click or by direction (a flipped card
+    // "transform:rotateY(180deg)", a hidden toast "opacity:0", a mirrored image) stays as the markup starts.
+    if (!decls.every(showing)) return;
     let found = false;
     let selector = "";
     try {
@@ -473,6 +503,7 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
         // the JS may add it too. The other classes the JS adds are removed, unless the blocks carry them already.
         sels.each((sel) => {
           let first = true;
+          let name = "";
           for (const n of [...sel.nodes]) {
             if (n.type === "combinator") {
               first = true;
@@ -481,9 +512,10 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
             if (n.type !== "class") continue;
             if (first) {
               first = false;
+              name = n.value;
               continue;
             }
-            if (toggled.has(n.value) && !present.has(n.value)) {
+            if (toggled.has(n.value) && !present.has(n.value) && !present.has(`${name}.${n.value}`)) {
               found = true;
               n.remove();
             }
@@ -493,7 +525,7 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
     } catch {
       return;
     }
-    if (!found || !selector.trim()) return;
+    if (!found || !selector.trim() || selector.split(",").every((sel) => decor.has(sel.trim()))) return;
     out.push(`${selector}{${decls.map((d) => `${d.prop}:${d.value}${d.important ? " !important" : ""}`).join(";")}}`);
   });
   return out.join("\n");
@@ -506,6 +538,17 @@ export function editorRevealCss(css: string, toggled: Set<string>, present: Set<
  *   - a Section's inner box is .kadence-inner-column-inner in the editor (.kt-inside-inner-col on the site), and the
  *     Section has .kadence-column instead of .wp-block-kadence-column.
  */
+/** A selector whose last compound is a bare "svg" (pseudo-classes allowed): before it, the combinator, the pseudos. */
+const SVG_END = /^(.*?)(^|[\s>+~]\s*)svg((?::[\w-]+(?:\([^)]*\))?)*)$/i;
+
+/** A selector whose subject is a heading element (h2, .x h2, h2:hover; not h2 span). */
+const HEADING_END = /(^|[\s>+~])h[1-6](?![\w-])[^\s>+~]*$/i;
+
+/** A selector of element names only, its specificity under a class (h2, main h2, :where(…) h2). */
+function plainTypes(sel: string): boolean {
+  return !/[.#[]|:(?!where\()/.test(sel.replace(/:where\([^)]*\)/g, ""));
+}
+
 export function editorMainCss(css: string): string {
   let root: Root;
   try {
@@ -533,6 +576,24 @@ export function editorMainCss(css: string): string {
     // A Row Layout's inner wrapper: .innerblocks-wrap in the editor, .kt-row-column-wrap on the site.
     if (rule.selector.includes("kt-row-column-wrap")) rule.selector = rule.selector.replace(/\.kt-row-column-wrap\b/g, ":is(.kt-row-column-wrap, .innerblocks-wrap)");
     if (rule.selector.includes(":not(.wp-block-kadence-column)")) rule.selector = rule.selector.split(":not(.wp-block-kadence-column)").join(":not(.wp-block-kadence-column, .kadence-column)");
+    // Rules for the site's photos ("… img"): not for the editor images of SVG drawings (img.kit-svg, img.kit-i), which
+    // are SVGs on the site.
+    if (/\bimg\b/i.test(rule.selector) && !isKeyframes(rule)) rule.selectors = rule.selectors.map((sel) => sel.replace(/(^|[\s>+~])img((?::[\w-]+(?:\([^)]*\))?)*)\s*$/i, "$1img:where(:not(.kit-svg, .kit-i))$2"));
+    // An inline SVG drawing in text is an image in the editor (<img class="kit-svg|kit-i">, svg-store.ts): the rules
+    // that size and place "… svg" place that image too.
+    if (/\bsvg\b/i.test(rule.selector)) {
+      const extra = rule.selectors.map((sel) => SVG_END.exec(sel.trim())).filter((m): m is RegExpExecArray => !!m).map((m) => `${m[1]}${m[2]}img:is(.kit-svg, .kit-i)${m[3]}`);
+      if (extra.length) rule.selectors = [...rule.selectors, ...extra];
+    }
+    // Headings: Astra's editor styles size them with ".editor-styles-wrapper h2" (0,1,1), after this file. A site rule
+    // for headings gets just enough more to win (0,1,2 for "h2", +0,0,1 for ".x h2"), still under Kadence's own
+    // heading settings (0,2,0).
+    // The page's body: the editor canvas's body is .editor-styles-wrapper, which WordPress and Astra colour (0,1,0)
+    // after this file. The site's own "body" rule wins there, as it does on the site.
+    if (rule.selectors.some((sel) => /^body$/i.test(sel.trim()))) rule.selectors = rule.selectors.map((sel) => (/^body$/i.test(sel.trim()) ? "html body.editor-styles-wrapper" : sel));
+    if (/\bh[1-6]\b/i.test(rule.selector) && !isKeyframes(rule)) {
+      rule.selectors = rule.selectors.map((sel) => (HEADING_END.test(sel.trim()) && !/^html\b/i.test(sel.trim()) ? (plainTypes(sel) ? (/^body\b/i.test(sel.trim()) ? `html ${sel.trim().replace(/^body\b/i, "body.editor-styles-wrapper")}` : `html .editor-styles-wrapper ${sel.trim()}`) : `html ${sel.trim()}`) : sel));
+    }
     if (!/\bmain\b/i.test(rule.selector)) return;
     try {
       rule.selector = fix.processSync(rule.selector);
@@ -569,4 +630,56 @@ export function inlineClasses(css: string): string[] {
     }
   });
   return [...out];
+}
+
+/**
+ * A graphic's own CSS, out of a page's CSS: the rules whose selectors name one of its own classes (classes only its
+ * HTML has, no block's), with the @media/@layer around them and the @keyframes they animate with. The theme loads it
+ * where the graphic is used on another page than its own (inc/class-brand.php), so it shows the same there.
+ */
+export function graphicCss(css: string, own: Set<string>): string {
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return "";
+  }
+  const names = new Set<string>();
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    const sels = rule.selectors.filter((sel) => [...sel.matchAll(/\.([\w-]+)/g)].some((m) => own.has(m[1])));
+    if (!sels.length) {
+      rule.remove();
+      return;
+    }
+    // The page's wrappers before the graphic (".v3 .abt-card"): another page may not have them, so the rule starts at
+    // the graphic's own class (".abt-card"). Only plain class ancestors; states (":hover", ".on") stay.
+    rule.selectors = [
+      ...new Set(
+        sels.map((sel) => {
+          const parts = sel.trim().split(/\s+/);
+          const i = parts.findIndex((p) => [...p.matchAll(/\.([\w-]+)/g)].some((m) => own.has(m[1])));
+          return i > 0 && parts.slice(0, i).every((p) => /^\.[\w-]+$/.test(p)) ? parts.slice(i).join(" ") : sel;
+        }),
+      ),
+    ];
+    rule.walkDecls(/^animation(-name)?$/i, (d) => d.value.split(/[\s,]+/).forEach((w) => names.add(w)));
+  });
+  root.walkAtRules((a) => {
+    if (/keyframes$/i.test(a.name) ? !names.has(a.params.trim()) : /^(font-face|import|charset|property|namespace)$/i.test(a.name)) a.remove();
+  });
+  root.walkComments((c) => {
+    c.remove();
+  });
+  // Blocks left empty (@media, @layer, @supports without rules).
+  for (let again = true; again; ) {
+    again = false;
+    root.walkAtRules((a) => {
+      if (a.nodes && !a.nodes.some((n) => n.type !== "comment")) {
+        a.remove();
+        again = true;
+      }
+    });
+  }
+  return root.toString().trim();
 }

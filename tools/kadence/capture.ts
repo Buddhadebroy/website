@@ -37,7 +37,9 @@ export type Prop = (typeof PROPS)[number];
 /** Extra values: the first <mark> inside the element; the size of elements before <main> (header, top bar) and of icons. */
 /** "looping": the element (or its ::before/::after) runs an endless CSS animation. */
 /** "gridCols": the number of columns of a grid (the same at every width of a breakpoint, unlike their sizes). */
-export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth" | "strokeColor";
+/** "shape…": how the first shape of an <svg> is painted (its fill and stroke often come from the site CSS, which an
+ *  image of the drawing does not get, see svg-store.ts). */
+export type Extra = "markColor" | "markBackground" | "boxHeight" | "boxWidth" | "looping" | "gridCols" | "gridEq" | "gridPlaced" | "strokeWidth" | "strokeColor" | "shapeFill" | "shapeStroke" | "shapeStrokeWidth" | "shapeLinecap";
 
 /** Values per breakpoint; "" = differs inside the breakpoint. */
 export type Computed = Record<Device, Partial<Record<Prop | Extra, string>>>;
@@ -130,6 +132,13 @@ function readAll(props: readonly string[], defaults: Record<string, string>) {
       if (r.height) v.boxHeight = `${Math.round(r.height)}px`;
       if (el.tagName.toLowerCase() === "svg") (v.strokeWidth = cs.strokeWidth), (v.strokeColor = cs.stroke);
       if (r.width) v.boxWidth = `${Math.round(r.width)}px`;
+    }
+    if (el.tagName.toLowerCase() === "svg") {
+      const shape = el.querySelector("path, circle, rect, line, polyline, polygon, ellipse");
+      if (shape) {
+        const ss = getComputedStyle(shape);
+        Object.assign(v, { shapeFill: ss.fill, shapeStroke: ss.stroke, shapeStrokeWidth: ss.strokeWidth, shapeLinecap: ss.strokeLinecap });
+      }
     }
     out[el.dataset.kid!] = v;
   }
