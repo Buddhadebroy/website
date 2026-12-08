@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="fz-stage">
 <svg class="fz" viewBox="0 0 440 500" aria-hidden="true">
 <defs>
-<linearGradient id="fzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb, var(--kit-color-38) 18%, var(--ast-global-color-4))"/><stop offset="1" stop-color="color-mix(in srgb, var(--kit-color-38) 41%, var(--ast-global-color-4))"/></linearGradient>
+<linearGradient id="fzG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="color-mix(in srgb, var(--kit-color-39) 18%, var(--ast-global-color-4))"/><stop offset="1" stop-color="color-mix(in srgb, var(--kit-color-39) 41%, var(--ast-global-color-4))"/></linearGradient>
 <linearGradient id="fzS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="color-mix(in srgb, var(--kit-color-4) 13%, var(--ast-global-color-0))" stop-opacity=".75"/><stop offset=".5" stop-color="color-mix(in srgb, var(--kit-color-4) 13%, var(--ast-global-color-0))" stop-opacity=".2"/><stop offset="1" stop-color="color-mix(in srgb, var(--kit-color-4) 13%, var(--ast-global-color-0))" stop-opacity=".75"/></linearGradient>
 <linearGradient id="fzShine" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="var(--ast-global-color-4)" stop-opacity="0"/><stop offset=".5" stop-color="var(--ast-global-color-4)" stop-opacity=".7"/><stop offset="1" stop-color="var(--ast-global-color-4)" stop-opacity="0"/></linearGradient>
 <radialGradient id="fzLeak"><stop offset="0" stop-color="var(--kit-color-10)" stop-opacity=".9"/><stop offset="1" stop-color="var(--kit-color-10)" stop-opacity="0"/></radialGradient>

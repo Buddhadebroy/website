@@ -1,0 +1,21 @@
+/*
+ * The Grey Parrots: only what the generated CSS cannot say.
+ *
+ * Header, as on the website: fixed at the top, transparent over the hero; once the page scrolls (assets/kit/header.js
+ * adds .scrolled to #masthead) or the phone menu is open, the frosted pill. The website marks that state with .stuck on
+ * its own bar, which Astra's header does not have.
+ */
+#page #masthead#masthead .ast-primary-header-bar {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+#page #masthead#masthead:is(.scrolled, .is-scrolled, .is-open) .ast-primary-header-bar,
+.ast-main-header-nav-open #page #masthead#masthead .ast-primary-header-bar {
+	background: color-mix(in srgb, var(--ast-global-color-4) 82%, transparent);
+	border-color: color-mix(in srgb, var(--ast-global-color-7) 90%, transparent);
+	box-shadow: 0 10px 30px color-mix(in srgb, var(--ast-global-color-2) 7%, transparent);
+	-webkit-backdrop-filter: blur(14px) saturate(1.4);
+	backdrop-filter: blur(14px) saturate(1.4);
+}

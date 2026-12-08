@@ -12,7 +12,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="pmx-card" aria-hidden="true">
 <div class="pmx-top"><div><small>Cost per customer</small><b>Falling</b></div><span class="pmx-tag"><svg viewBox="0 0 24 24"><path d="M6 8l6 8 6-8"/></svg>Month on month</span></div>
 <div class="pmx-bars"><i style="--h:92%"></i><i style="--h:80%"></i><i style="--h:71%"></i><i style="--h:58%"></i><i style="--h:49%"></i><i class="on" style="--h:40%"></i></div>
-<div class="pmx-ch"><span class="dot" style="--c:color-mix(in srgb, var(--kit-color-36) 75%, var(--ast-global-color-4))"></span>Google Ads<em style="--w:78%"></em><b>Customers</b></div>
+<div class="pmx-ch"><span class="dot" style="--c:color-mix(in srgb, var(--kit-color-37) 75%, var(--ast-global-color-4))"></span>Google Ads<em style="--w:78%"></em><b>Customers</b></div>
 <div class="pmx-ch"><span class="dot" style="--c:var(--kit-color-29)"></span>Meta<em style="--w:56%"></em><b>Leads</b></div>
 <div class="pmx-ch"><span class="dot" style="--c:color-mix(in srgb, var(--kit-color-13) 89%, var(--ast-global-color-0))"></span>LinkedIn<em style="--w:34%"></em><b>B2B</b></div>
 </div>

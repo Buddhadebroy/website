@@ -178,5 +178,5 @@
   var f=$('#enq');if(f)f.addEventListener('submit',function(e){e.preventDefault();if(!f.checkValidity()){f.reportValidity();return}$('#ok').style.display='block';f.querySelector('button[type=submit]').disabled=true});
 
   /* sticky nav */
-  if(hdr)addEventListener('scroll',function(){hdr.classList.toggle('stuck',scrollY>40)},{passive:true});
+  if(hdr){var stick=function(){hdr.classList.toggle('stuck',scrollY>40)};addEventListener('scroll',stick,{passive:true});stick()}
 })();
