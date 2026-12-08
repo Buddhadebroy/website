@@ -31,3 +31,20 @@ function countPosts(el: Element): number {
   walk(el);
   return n || el.children.filter(isElement).length;
 }
+
+/**
+ * A section the theme draws from its own data (site.config.ts "blocks") → that theme block (blocks/<name>/), e.g.
+ * the feature list → <ns>/features. Its markup is printed by the block as it was on the website, so every element
+ * inside is recorded as printed unchanged (type "graphic") for the CSS rewrite.
+ */
+export function themeBlockCode(el: Element, name: string, ctx: ConvertContext): string {
+  ctx.stats.blocks++;
+  const walk = (e: Element): void => {
+    ctx.entries.push({ type: "graphic", tag: e.name, classes: (e.attribs.class ?? "").split(/\s+/).filter(Boolean), id: e.attribs.id, attrs: Object.keys(e.attribs).filter((k) => k !== "data-kid") });
+    for (const c of e.children) if (isElement(c)) walk(c);
+  };
+  walk(el);
+  const attrs: Record<string, unknown> = {};
+  if (el.attribs.id) attrs.anchor = el.attribs.id;
+  return `<!-- wp:${ctx.graphics.namespace}/${name}${commentAttrs(attrs)} /-->`;
+}

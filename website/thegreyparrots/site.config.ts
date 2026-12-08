@@ -57,16 +57,18 @@ ${ctx.read("footer.html")}
 `;
   },
 
-  // Illustrations that become their own block when the theme is built.
-  graphics: [".stage-wrap", ".fw", ".bird-m", ".landing"],
+  // Illustrations that become their own block when the theme is built: the home hero parrot, mobile bird,
+  // leak-detector funnel, engine wheel, industry before/after visuals and closing parrot, and every page's hero visual.
+  graphics: [
+    ".stage-wrap", ".bird-m", ".pipe-card", ".fw", ".bxv", ".landing",
+    ".abt", ".cgx", ".dg", ".ec", ".sx", ".pmx", ".so", ".wx",
+  ],
 
   theme: {
-    slug: "thegreyparrots-astra-child",
     prefix: "tgp",
-    name: "The Grey Parrots Astra Child",
-    version: "1.0.0",
-    textDomain: "thegreyparrots-child",
-    description: "The Grey Parrots website as an Astra child theme. Pages are Kadence blocks from delivery/thegreyparrots/kadence.",
-    author: "The Grey Parrots",
+    // The old single-file draft kept in the folder; not a page of the site.
+    skipPages: ["The Grey Parrots - Growth Marketing Agency v5 (1).html"],
+    // Main button: .btn (Customize → Global → Buttons).
+    primaryButton: "btn",
   },
 });

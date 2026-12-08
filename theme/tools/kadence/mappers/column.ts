@@ -1,0 +1,31 @@
+/** Elements that hold other elements (div, section, ul, li, a card link …) → Kadence Section (kadence/column). */
+import type { Element } from "domhandler";
+import { decodeHTML } from "entities";
+import { column, SECTION_TAGS } from "../blocks.ts";
+import { columnAttrs } from "../style-map.ts";
+import { isEmpty, VOID_TAGS } from "./classify.ts";
+import { blockInfo } from "./attrs.ts";
+import { takePage, type ConvertContext } from "./context.ts";
+import { childBlocks } from "./index.ts";
+
+export function columnBlock(el: Element, ctx: ConvertContext): string {
+  ctx.stats.blocks++;
+  const tag = SECTION_TAGS.has(el.name) ? el.name : "div";
+  // A link that holds blocks (a card) → the Section's own link setting.
+  const isLink = el.name === "a" && el.attribs.href != null;
+  const info = blockInfo(el, ctx, "column", tag, isLink ? ["href", "target", "rel"] : []);
+  const uid = ctx.nextId();
+  const attrs = { ...columnAttrs(info.computed, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) };
+  return column(
+    uid,
+    {
+      tag,
+      className: info.className,
+      anchor: info.anchor,
+      link: isLink ? decodeHTML(el.attribs.href) : undefined,
+      linkTarget: isLink && el.attribs.target === "_blank",
+      attrs,
+    },
+    VOID_TAGS.has(el.name) || isEmpty(el) ? [] : childBlocks(el, ctx),
+  );
+}

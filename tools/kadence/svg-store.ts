@@ -11,7 +11,7 @@ import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { Element } from "domhandler";
 import { parseDocument } from "htmlparser2";
-import { findOne } from "domutils";
+import { findAll } from "domutils";
 import render from "dom-serializer";
 import { SITES } from "../lib/paths.ts";
 
@@ -60,11 +60,19 @@ export class SvgStore {
   }
 }
 
-/** The brand's icon sprite: src/icons.html, or the first hidden SVG with <symbol>s in a built page. */
+/**
+ * The brand's icon sprite: src/icons.html, or the hidden SVGs with <symbol>s in a built page, as one sprite (a page can
+ * split its sprite over several <svg>s: every symbol is kept, the first <svg> holds them).
+ */
 export function iconSprite(site: string, firstPage: string): string {
   const src = join(SITES, site, "src", "icons.html");
   if (existsSync(src)) return readFileSync(src, "utf8");
   const doc = parseDocument(readFileSync(join(SITES, site, firstPage), "utf8"), { decodeEntities: false });
-  const svg = findOne((e) => e.name === "svg" && !!findOne((s) => s.name === "symbol", e.children, true), doc.children, true);
-  return svg ? render(svg, { decodeEntities: false } as never) : '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
+  const sprites = findAll((e) => e.name === "svg" && e.children.some((s) => s.type === "tag" && (s as Element).name === "symbol"), doc.children);
+  if (!sprites.length) return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
+  const [first, ...rest] = sprites;
+  const extra = rest.map((s) => render(s.children, { decodeEntities: false } as never)).join("");
+  const own = render(first.children, { decodeEntities: false } as never);
+  const open = render(first, { decodeEntities: false } as never).replace(/>[^]*$/, ">");
+  return `${open}${own}${extra}</svg>`;
 }

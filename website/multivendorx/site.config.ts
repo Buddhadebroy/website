@@ -81,6 +81,8 @@ ${ctx.read("footer.html")}
 
   // Blog cards → Kadence Posts. Per page: third-party-themes.html uses .bl-grid for theme cards.
   posts: { home: [".bl-grid"], blog: [".bl-grid"] },
+  // The feature list → the theme's Feature List block, filled from theme/astra-child/brands/multivendorx/features.json.
+  blocks: { features: { ".flx": "features" } },
 
   theme: {
     prefix: "mvx",

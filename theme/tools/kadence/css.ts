@@ -1,0 +1,572 @@
+/**
+ * The site CSS and the Kadence markup.
+ *
+ * 1. dynamicProps(): which properties the CSS changes on hover/focus or after JS adds a class. Those never become
+ *    Kadence settings (a Kadence setting would win over the hover rule), they stay in the CSS.
+ *
+ * 2. rewriteCss(): the site CSS made to fit the HTML Kadence prints, in the "site" CSS layer so a Kadence setting
+ *    (unlayered CSS) always wins over it:
+ *      - A Section (column) is two elements: the block (classes, margin, width, position …) and its inner
+ *        .kt-inside-inner-col (padding, background, border, display/flex/grid, gap …). Box properties of a rule
+ *        for a Section go to the inner element.
+ *      - a > b: Kadence adds wrappers (.kt-inside-inner-col, .kb-buttons-wrap, the image <figure>), so the
+ *        selector also gets those steps, inside :where() so the specificity stays the same.
+ *      - Tags Kadence cannot print (li saved as div …) get a class: li → :where(li, .kit-li).
+ *      - Images: the block's classes are on the <figure> (display: contents), the rules go to its <img>.
+ *      - A Row Layout (a page's <section>): its padding also goes to .kt-row-column-wrap (where Kadence puts the
+ *        row's padding; bridge.css clears it on the row itself), its flex/grid layout to the plain column that
+ *        holds the section's elements.
+ *      - Icon List (ul of text items): ul > li steps through ul.kt-svg-icon-list, li > x through the text span.
+ */
+import postcss, { type Declaration, type Root, type Rule } from "postcss";
+import selectorParser from "postcss-selector-parser";
+import { INLINE_TAGS } from "./mappers/classify.ts";
+
+/**
+ * Elements Kadence prints as <span> that were another tag on the website (a card title <b> → an Advanced Heading
+ * <span class="kit-b">, mappers/attrs.ts): a site rule for "span" (".ab-life .t span", the icon box) is not for them.
+ */
+const NOT_SPAN = [...INLINE_TAGS].filter((t) => t !== "span").map((t) => `.kit-${t}`).join(", ");
+
+/** "kadence": a block copied from a Kadence site (mappers/kadence-src.ts): its CSS already fits the markup. */
+export type BlockType = "column" | "heading" | "button" | "image" | "graphic" | "row" | "list" | "grid" | "kadence" | "form";
+
+/** One converted element: what it became and how CSS can select it. */
+export interface Entry {
+  type: BlockType;
+  tag: string;
+  classes: string[];
+  id?: string;
+  /** The element's attribute names (data-panel …), when known: attribute selectors are matched against them. */
+  attrs?: string[];
+}
+
+interface Compound {
+  tag?: string;
+  classes: string[];
+  ids: string[];
+  /** Attribute names the compound requires ([data-panel], [aria-expanded="true"] …). */
+  attrs: string[];
+}
+
+type SelNode = selectorParser.Node;
+type Sel = selectorParser.Selector;
+
+/** Split a complex selector into compounds and the combinators between them. */
+function compounds(sel: Sel): { parts: SelNode[][]; combinators: string[] } {
+  const parts: SelNode[][] = [[]];
+  const combinators: string[] = [];
+  for (const n of sel.nodes) {
+    if (n.type === "combinator") {
+      combinators.push(n.value.trim() || " ");
+      parts.push([]);
+    } else if (n.type !== "comment") parts[parts.length - 1].push(n);
+  }
+  return { parts, combinators };
+}
+
+function describe(nodes: SelNode[]): Compound {
+  const c: Compound = { classes: [], ids: [], attrs: [] };
+  for (const n of nodes) {
+    if (n.type === "tag" && n.value !== "*") c.tag = n.value.toLowerCase();
+    else if (n.type === "class") c.classes.push(n.value);
+    else if (n.type === "id") c.ids.push(n.value);
+    else if (n.type === "attribute") c.attrs.push((n as selectorParser.Attribute).attribute.toLowerCase());
+  }
+  return c;
+}
+
+/**
+ * Does a compound select this element? Attribute selectors count when the element's attribute names are known
+ * ([data-panel].on is not every .on element); without them the rule is assumed to match (the cautious side).
+ */
+const matches = (c: Compound, e: Pick<Entry, "tag" | "classes" | "id" | "attrs">) =>
+  (!c.tag || c.tag === e.tag) &&
+  c.classes.every((x) => e.classes.includes(x)) &&
+  c.ids.every((x) => x === e.id) &&
+  (!e.attrs || c.attrs.every((a) => a === "class" || a === "id" || e.attrs!.includes(a)));
+
+// ---------------------------------------------------------------------------------------------------------------
+// 1. Dynamic properties
+// ---------------------------------------------------------------------------------------------------------------
+
+const STATE_PSEUDO = /^:(hover|focus|focus-visible|focus-within|active|checked|target|visited|open|popover-open)$/;
+const STATE_ATTR = /^(aria-(expanded|selected|current|pressed|checked|hidden)|open|data-state|data-active|data-open)$/;
+
+/** Classes the site JS adds or removes (classList.add/remove/toggle, jQuery addClass …). */
+export function jsClasses(js: string[]): Set<string> {
+  const out = new Set<string>();
+  for (const src of js) {
+    for (const m of src.matchAll(/classList\.(?:add|remove|toggle|replace)\(([^)]*)\)/g)) {
+      for (const s of m[1].matchAll(/['"`]([\w-]+)['"`]/g)) out.add(s[1]);
+    }
+    for (const m of src.matchAll(/(?:add|remove|toggle)Class\(\s*['"`]([\w\s-]+)['"`]/g)) for (const c of m[1].split(/\s+/)) if (c) out.add(c);
+  }
+  return out;
+}
+
+export interface DynamicRule {
+  subject: Compound;
+  props: string[];
+}
+
+/** Rules that change something on hover/focus/JS state. */
+export function dynamicRules(css: string[], toggled: Set<string>): DynamicRule[] {
+  const out: DynamicRule[] = [];
+  for (const text of css) {
+    let root: Root;
+    try {
+      root = postcss.parse(text);
+    } catch {
+      continue;
+    }
+    root.walkRules((rule) => {
+      if (isKeyframes(rule)) return;
+      const props = rule.nodes.filter((n): n is Declaration => n.type === "decl").map((d) => d.prop.toLowerCase());
+      if (!props.length) return;
+      try {
+        selectorParser((sels) => {
+          sels.each((sel) => {
+            let state = false;
+            sel.walk((n) => {
+              if (n.type === "pseudo" && STATE_PSEUDO.test(n.value)) state = true;
+              if (n.type === "class" && toggled.has(n.value)) state = true;
+              if (n.type === "attribute" && STATE_ATTR.test(n.attribute)) state = true;
+            });
+            if (!state) return;
+            const { parts } = compounds(sel);
+            out.push({ subject: describe(parts[parts.length - 1]), props });
+          });
+        }).processSync(rule.selector);
+      } catch {
+        /* selectors the parser cannot read stay as they are */
+      }
+    });
+  }
+  return out;
+}
+
+/** Properties some dynamic rule changes on this element. */
+export function dynamicProps(rules: DynamicRule[], el: Pick<Entry, "tag" | "classes" | "id" | "attrs">): Set<string> {
+  const out = new Set<string>();
+  for (const r of rules) {
+    if (!r.subject.tag && !r.subject.classes.length && !r.subject.ids.length) continue;
+    if (matches(r.subject, el)) for (const p of r.props) out.add(p);
+  }
+  return out;
+}
+
+const isKeyframes = (rule: Rule) => {
+  for (let p: postcss.Node | undefined = rule.parent as postcss.Node | undefined; p; p = p.parent as postcss.Node | undefined) {
+    if (p.type === "atrule" && /keyframes$/i.test((p as postcss.AtRule).name)) return true;
+  }
+  return false;
+};
+
+// ---------------------------------------------------------------------------------------------------------------
+// 2. Rewrite
+// ---------------------------------------------------------------------------------------------------------------
+
+/** Properties that belong to the inner .kt-inside-inner-col of a Section. Everything else stays on the block. */
+const INNER = /^(flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*|padding.*|background.*|border.*|box-shadow|backdrop-filter|column-count|column-width|columns|column-rule.*|list-style.*|counter-reset)$/;
+/* On both: display (hide/show a block, and its inner box lays out the children), overflow (a height set on the
+   block still clips), transitions. */
+const BOTH = /^(display|overflow.*|transition.*|will-change)$/;
+
+const INNER_COL = ":where(.kt-inside-inner-col)";
+const ROW_WRAP = ":where(.kt-row-column-wrap)";
+const ROW_COL = `${ROW_WRAP} > :where(.kit-row-col) > ${INNER_COL}`;
+/** Block types that put wrappers between an element and its children. */
+const WRAPPED = new Set<string>(["column", "row", "list", "grid"]);
+const ROW_PAD = /^padding.*$/;
+const ROW_LAYOUT = /^(display|flex-direction|flex-wrap|flex-flow|justify-content|justify-items|align-items|align-content|place-content|place-items|gap|row-gap|column-gap|grid|grid-template.*|grid-auto.*)$/;
+const MAX_VARIANTS = 16;
+
+export interface RewriteOptions {
+  /** CSS layer for the rewritten rules. */
+  layer?: string;
+}
+
+export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
+  const root = postcss.parse(css);
+  const changedTags = new Set(entries.filter((e) => e.classes.includes(`kit-${e.tag}`)).map((e) => e.tag));
+  const typesOf = (c: Compound): Set<BlockType | "any"> => {
+    if (!c.tag && !c.classes.length && !c.ids.length) return new Set(["any"]);
+    return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
+  };
+
+  dropFormControlRules(root, entries);
+  const added = new WeakSet<Rule>();
+  root.walkRules((rule) => {
+    if (isKeyframes(rule) || added.has(rule)) return;
+    let result: ReturnType<typeof rewriteSelector> = null;
+    try {
+      result = rewriteSelector(rule.selector, typesOf, changedTags);
+    } catch {
+      return;
+    }
+    if (!result) return;
+    const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
+    const toInner = (d: Declaration) => INNER.test(d.prop.toLowerCase()) || BOTH.test(d.prop.toLowerCase());
+    const innerDecls = result.inner.length ? decls.filter(toInner) : [];
+    if (innerDecls.length) {
+      // Also the list's other selectors (text, buttons …): they have no inner box, the properties stay on them.
+      const inner = rule.clone({ selector: [...result.inner, ...result.plain].join(", ") });
+      inner.removeAll();
+      for (const d of innerDecls) inner.append(d.clone());
+      for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
+      added.add(inner);
+      rule.after(inner);
+    }
+    // Row Layout: padding → the row's inner wrap, flex/grid → the column holding the section's elements.
+    for (const [sels, re] of [
+      [result.rowPad, ROW_PAD],
+      [result.rowLayout, ROW_LAYOUT],
+    ] as const) {
+      const moved = sels.length ? decls.filter((d) => d.parent && re.test(d.prop.toLowerCase())) : [];
+      if (!moved.length) continue;
+      const r = rule.clone({ selector: sels.join(", ") });
+      r.removeAll();
+      for (const d of moved) r.append(d.clone());
+      added.add(r);
+      rule.after(r);
+    }
+    rule.selector = result.outer.join(", ");
+    if (!rule.nodes.length) rule.remove();
+  });
+
+  // The site's universal reset (* { margin:0; padding:0 } …): layer "reset". The theme puts that layer just under
+  // "site" on converted pages (same result as before) and under everything on other pages, so WordPress/Astra content
+  // there (a plain Refund Policy page …) keeps Astra's container and spacing (inc/class-brand.php, wp_head).
+  let reset = "";
+  if (opts.layer) {
+    const universal = /^\*?(::?(before|after|backdrop|marker))?$/;
+    root.each((node) => {
+      if (node.type !== "rule") return;
+      const sels = (node as Rule).selectors.map((x) => x.trim().replace(/\s+/g, ""));
+      if (sels.length && sels.every((x) => x !== "" && universal.test(x))) {
+        reset += node.toString() + "\n";
+        node.remove();
+      }
+    });
+  }
+
+  let out = root.toString();
+  if (opts.layer) {
+    // @charset / @import must stay first, outside the layer.
+    const head: string[] = [];
+    out = out.replace(/@(charset|import)\s[^;]+;\s*/g, (m) => (head.push(m.trim()), ""));
+    out = `${head.join("\n")}${head.length ? "\n" : ""}${reset ? `@layer reset {\n${reset}}\n` : ""}@layer ${opts.layer} {\n${out}\n}\n`;
+  }
+  return out;
+}
+
+/** Tags of a form's controls: VuloForm prints them now (mappers/form.ts), styled by assets/vuloform/vuloform.css. */
+const FORM_CONTROLS = new Set(["input", "select", "textarea", "button", "label", "fieldset", "legend", "option"]);
+
+/**
+ * Every form is a VuloForm block (mappers/form.ts): the site's own rules for the controls of its forms would style the
+ * VuloForm fields too (".sp-form input", ".news button:hover"), so they go; the one form design is
+ * assets/vuloform/vuloform.css. A selector goes when it names a control tag (or something inside one) and one of its compounds is a
+ * <form> (the tag, or a class only <form> elements carry). Controls outside forms (a pricing toggle's <input>,
+ * a menu <button>) keep their rules.
+ */
+function dropFormControlRules(root: postcss.Root, entries: Entry[]) {
+  const formOnly = new Set(entries.filter((e) => e.tag === "form").flatMap((e) => e.classes));
+  for (const e of entries) if (e.tag !== "form" && e.type !== "form") for (const c of e.classes) formOnly.delete(c);
+  // The boxes around a form that hold no other control (".news" around "<label><form>"): mappers/form.ts.
+  for (const e of entries) if (e.type === "form") for (const c of e.classes) formOnly.add(c);
+  const inForm = (sel: string): boolean => {
+    let drop = false;
+    selectorParser((s) => {
+      s.each((one) => {
+        const { parts } = compounds(one);
+        // A control, or anything inside one (".sp-form label em").
+        if (!parts.some((p) => FORM_CONTROLS.has(describe(p).tag ?? ""))) return;
+        drop = parts.some((p) => {
+          const c = describe(p);
+          return c.tag === "form" || c.classes.some((x) => formOnly.has(x));
+        });
+      });
+    }).processSync(sel);
+    return drop;
+  };
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    let sels: string[];
+    try {
+      sels = rule.selectors;
+    } catch {
+      return;
+    }
+    const keep = sels.filter((s) => {
+      try {
+        return !inForm(s);
+      } catch {
+        return true;
+      }
+    });
+    if (keep.length === sels.length) return;
+    if (keep.length) rule.selectors = keep;
+    else rule.remove();
+  });
+}
+
+/**
+ * New selectors for one rule: `outer` for the block itself, `inner` (only when the rule may style a Section)
+ * for box properties.
+ */
+function rewriteSelector(
+  selector: string,
+  typesOf: (c: Compound) => Set<BlockType | "any">,
+  changedTags: Set<string>,
+): { outer: string[]; inner: string[]; rowPad: string[]; rowLayout: string[]; plain: string[] } | null {
+  const outer: string[] = [];
+  /** Selectors of the list that cannot style a Section: they keep the box properties themselves. */
+  const plain: string[] = [];
+  const inner: string[] = [];
+  const rowPad: string[] = [];
+  const rowLayout: string[] = [];
+  let changed = false;
+  selectorParser((sels) => {
+    sels.each((sel) => {
+      const { parts, combinators } = compounds(sel);
+      const info = parts.map((p) => describe(p));
+      const types = info.map(typesOf);
+      const text = parts.map((p, i) => compoundText(p, changedTags, () => (changed = true), i === parts.length - 1 && types[i].has("image")));
+
+      // Variants for each ">" step.
+      let variants = [text[0]];
+      for (let i = 0; i < combinators.length; i++) {
+        const comb = combinators[i];
+        const L = types[i];
+        const R = types[i + 1];
+        let steps = [""];
+        if (comb === ">") {
+          const via: string[] = [];
+          const anyL = L.has("any");
+          if (L.has("column") || anyL) via.push(`${INNER_COL} > `);
+          if (L.has("row")) via.push(`${ROW_WRAP} > `, `${ROW_COL} > `);
+          if (L.has("grid")) via.push(`${ROW_WRAP} > `);
+          if (L.has("list")) via.push(info[i].tag === "li" ? ":where(.kt-svg-icon-list-text) > " : ":where(ul.kt-svg-icon-list) > ");
+          if (L.has("button")) via.push(":where(.kt-btn-inner-text) > ");
+          if (info[i].tag === "main") via.push(":where(article) > :where(.entry-content) > ");
+          const ownWrap = info[i + 1].classes.some((c) => c === "kt-inside-inner-col" || c === "kt-row-column-wrap");
+          // <main>: also the plain form (main > section), for templates that print HTML, not blocks (templates/single-post.php).
+          // A left side that matches no converted element (Kadence's own wrappers, a graphic's inner parts …) keeps the
+          // rule as written: without a direct step the whole selector would be dropped.
+          const keepDirect = anyL || ownWrap || L.size === 0 || info[i].tag === "main" || [...L].some((t) => !WRAPPED.has(t));
+          steps = [...(keepDirect ? [""] : []), ...via];
+          if (R.has("button")) steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(.kb-buttons-wrap) > `]))];
+          if (R.has("image") || info[i + 1].tag === "img") steps = [...new Set(steps.flatMap((s) => [s, `${s}:where(figure.wp-block-image, figure.wp-block-kadence-image) > `]))];
+          if (steps.length > 1 || steps[0] !== "") changed = true;
+        }
+        const glue = comb === " " ? " " : ` ${comb} `;
+        const next: string[] = [];
+        for (const v of variants) for (const s of steps) next.push(`${v}${glue}${s}${text[i + 1]}`);
+        variants = next;
+        if (variants.length > MAX_VARIANTS) {
+          // Too many combinations: loosen this ">" to a descendant step instead.
+          variants = variants.slice(0, 1).map(() => text.slice(0, i + 2).join(" "));
+          changed = true;
+        }
+      }
+
+      // Images: the block's classes are on the <figure>, the rules go to its <img>.
+      const subject = types[types.length - 1];
+      const last = parts[parts.length - 1];
+      const hasPseudoElement = last.some((n) => n.type === "pseudo" && (n.value.startsWith("::") || /^:(before|after)$/.test(n.value)));
+      if (subject.has("image") && !hasPseudoElement) {
+        const figureText = compoundText(last, changedTags, () => {}, false, true);
+        const prefix = variants.map((v) => v.slice(0, v.length - text[text.length - 1].length));
+        for (const p of prefix) outer.push(`${p}${figureText} > img`);
+        changed = true;
+      }
+
+      if ((subject.has("column") || (subject.has("any") && combinators.length)) && !hasPseudoElement) {
+        for (const v of variants) {
+          inner.push(`${v}:where(:not(.wp-block-kadence-column))`);
+          inner.push(`${v} > ${INNER_COL}`);
+        }
+        changed = true;
+      } else plain.push(...variants);
+      if (subject.has("row") && !hasPseudoElement) {
+        for (const v of variants) {
+          rowPad.push(`${v} > ${ROW_WRAP}`);
+          rowLayout.push(`${v} > ${ROW_COL}`);
+        }
+        changed = true;
+      }
+      // Grid row (gridrow.ts): padding and grid go to the wrap that holds its columns.
+      if (subject.has("grid") && !hasPseudoElement) {
+        for (const v of variants) {
+          rowPad.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+          rowLayout.push(`${v}:where(.kit-grid) > ${ROW_WRAP}`);
+        }
+        changed = true;
+      }
+      outer.push(...variants);
+    });
+  }).processSync(selector);
+  if (!changed) return null;
+  return { outer: [...new Set(outer)], inner: [...new Set(inner)], rowPad: [...new Set(rowPad)], rowLayout: [...new Set(rowLayout)], plain: [...new Set(plain)] };
+}
+
+/** One compound as text, with tags Kadence cannot print widened to their kit-<tag> class. */
+function compoundText(nodes: SelNode[], changedTags: Set<string>, onChange: () => void, _isImage = false, asFigure = false): string {
+  return nodes
+    .map((n) => {
+      if (n.type === "tag" && n.value !== "*") {
+        const t = n.value.toLowerCase();
+        if (asFigure && t === "img") return ":where(figure)";
+        // Kadence's own text span in an Icon List item is not one of the site's <span>s (a rule for the icon box
+        // the site had there, "li span{color:…}", would colour the item's text). Nor are the spans only the block
+        // editor has around a heading's text and a button. Same specificity as before.
+        // Likewise a rule for <div> must not style the wrapper <div>s Kadence adds (double padding, lost grids).
+        const notKadence = t === "div" ? ":not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list)" : t === "span" ? `:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, ${NOT_SPAN})` : "";
+        if (changedTags.has(t)) {
+          onChange();
+          return `:where(${t}${notKadence}, .kit-${t})`;
+        }
+        if (notKadence) {
+          onChange();
+          return `${n.toString()}:where(${notKadence})`;
+        }
+      }
+      return n.toString();
+    })
+    .join("")
+    .trim();
+}
+
+// ---------------------------------------------------------------------------------------------------------------
+// 3. Editor: elements the site's JS reveals
+// ---------------------------------------------------------------------------------------------------------------
+
+const REVEAL = /^(opacity|transform|translate|scale|rotate|visibility|filter|clip-path|transition.*|animation.*)$/;
+
+/**
+ * In the editor the site's JS does not run, so elements it reveals on scroll (opacity 0 until it adds "is-in" …)
+ * would stay invisible. For every rule that only reveals (opacity, transform, visibility …) through a class the JS
+ * adds, the same rule without that class: the editor shows the final state.
+ */
+/**
+ * @param present classes the blocks always carry: never removed.
+ */
+export function editorRevealCss(css: string, toggled: Set<string>, present: Set<string> = new Set()): string {
+  const out: string[] = [];
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return "";
+  }
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    const decls = rule.nodes.filter((n): n is Declaration => n.type === "decl");
+    if (!decls.length || !decls.every((d) => REVEAL.test(d.prop.toLowerCase()))) return;
+    let found = false;
+    let selector = "";
+    try {
+      selector = selectorParser((sels) => {
+        // The first class of each compound stays (".rv.in" → ".rv", ".rv.l.in" → ".rv.l"): it names the element, and
+        // the JS may add it too. The other classes the JS adds are removed, unless the blocks carry them already.
+        sels.each((sel) => {
+          let first = true;
+          for (const n of [...sel.nodes]) {
+            if (n.type === "combinator") {
+              first = true;
+              continue;
+            }
+            if (n.type !== "class") continue;
+            if (first) {
+              first = false;
+              continue;
+            }
+            if (toggled.has(n.value) && !present.has(n.value)) {
+              found = true;
+              n.remove();
+            }
+          }
+        });
+      }).processSync(rule.selector);
+    } catch {
+      return;
+    }
+    if (!found || !selector.trim()) return;
+    out.push(`${selector}{${decls.map((d) => `${d.prop}:${d.value}${d.important ? " !important" : ""}`).join(";")}}`);
+  });
+  return out.join("\n");
+}
+
+/**
+ * Editor copy of the site CSS, for Kadence's editor markup:
+ *   - rules written for <main> also match the editor canvas (.is-root-container holds the page's blocks there; the
+ *     editor has no <main>). :where() keeps the rule's specificity a little under the original.
+ *   - a Section's inner box is .kadence-inner-column-inner in the editor (.kt-inside-inner-col on the site), and the
+ *     Section has .kadence-column instead of .wp-block-kadence-column.
+ */
+export function editorMainCss(css: string): string {
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return css;
+  }
+  const fix = selectorParser((sels) => {
+    sels.walkTags((t) => {
+      if (t.value.toLowerCase() === "main") t.replaceWith(selectorParser.string({ value: ":where(main, .is-root-container)" }));
+    });
+  });
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    // Kadence's editor markup: a Section's inner box is .kadence-inner-column-inner (.kt-inside-inner-col on the
+    // site), and the Section itself has .kadence-column instead of .wp-block-kadence-column.
+    if (rule.selector.includes("kt-inside-inner-col")) {
+      rule.selector = rule.selector.replace(/\.kt-inside-inner-col\b/g, ":is(.kt-inside-inner-col, .kadence-inner-column-inner)");
+      // Kadence's editor makes that box a flex column with a stronger selector; the site's own display (grid, block,
+      // flex) is what the site shows, so it wins here.
+      rule.walkDecls("display", (d) => {
+        d.important = true;
+      });
+    }
+    // A Row Layout's inner wrapper: .innerblocks-wrap in the editor, .kt-row-column-wrap on the site.
+    if (rule.selector.includes("kt-row-column-wrap")) rule.selector = rule.selector.replace(/\.kt-row-column-wrap\b/g, ":is(.kt-row-column-wrap, .innerblocks-wrap)");
+    if (rule.selector.includes(":not(.wp-block-kadence-column)")) rule.selector = rule.selector.split(":not(.wp-block-kadence-column)").join(":not(.wp-block-kadence-column, .kadence-column)");
+    if (!/\bmain\b/i.test(rule.selector)) return;
+    try {
+      rule.selector = fix.processSync(rule.selector);
+    } catch {
+      /* a selector postcss-selector-parser cannot read: left as it is */
+    }
+  });
+  return root.toString();
+}
+
+/**
+ * Classes the site CSS makes inline-level (display: inline, inline-flex, inline-block, inline-grid) on their own,
+ * e.g. ".eyebrow{display:inline-flex}". The editor needs them: Kadence's editor lays Sections out as flex columns,
+ * which turns every child into a block (assets/kit/sprite.js puts these back in place).
+ */
+export function inlineClasses(css: string): string[] {
+  const out = new Set<string>();
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return [];
+  }
+  root.walkRules((rule) => {
+    if (isKeyframes(rule) || rule.parent?.type === "atrule") return;
+    let inline = false;
+    rule.walkDecls("display", (d) => {
+      inline = /^inline/.test(d.value.trim());
+    });
+    if (!inline) return;
+    for (const sel of rule.selectors) {
+      const m = /(?:^|[\s>+~])\.([\w-]+)$/.exec(sel.trim());
+      if (m) out.add(m[1]);
+    }
+  });
+  return [...out];
+}

@@ -1,0 +1,84 @@
+/* css/pages/about-us.css */
+@layer site {
+/* About Us page. Prefix .abt (shared tokens from .v3). */
+
+/* Hero graphic: journey timeline card */
+.v3 .abt{position:relative;width:100%;max-width:500px;aspect-ratio:1;justify-self:center}
+.v3 .abt-card{position:absolute;left:4%;top:8%;width:88%;padding:22px 24px 14px;background:var(--paper);border:1px solid var(--line);border-radius:22px;box-shadow:0 30px 60px color-mix(in srgb, var(--ast-global-color-2) 12%, transparent)}
+.v3 .abt-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px dashed var(--line)}
+.v3 .abt-top :where(figure) > img, .v3 .abt-top img{width:58px;height:auto;flex:none;border-radius:14px;background:var(--gl);padding:4px}
+.v3 .abt-top :where(small, .kit-small){display:block;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.v3 .abt-top :where(b, .kit-b){display:block;margin-top:8px;font-size:24px;font-weight:800;letter-spacing:-.03em;color:var(--ink)}
+.v3 .abt-tl{list-style:none;margin:0;padding:6px 0 0;position:relative}
+.v3 .abt-tl:before{content:"";position:absolute;left:17px;top:26px;bottom:30px;width:2px;background:var(--line)}
+.v3 .abt-tl li{position:relative;display:flex;opacity:0;animation:abtIn .6s ease-out forwards}
+.v3 .abt-tl li:where(:not(.wp-block-kadence-column)), .v3 .abt-tl li > :where(.kt-inside-inner-col){display:flex;align-items:center;gap:14px;padding:11px 0}
+.v3 .abt-tl li:nth-child(2){animation-delay:.25s}.v3 .abt-tl li:nth-child(3){animation-delay:.5s}.v3 .abt-tl li:nth-child(4){animation-delay:.75s}
+@keyframes abtIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.v3 .abt-tl .ic{position:relative;z-index:1;flex:none;width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--bg);border:1px solid var(--line);color:var(--mute)}
+.v3 .abt-tl .ic svg{width:17px;height:17px}
+.v3 .abt-tl :where(small, .kit-small){display:block;font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.v3 .abt-tl :where(b, .kit-b){display:block;margin-top:5px;font-size:15px;font-weight:700;color:var(--ink)}
+.v3 .abt-tl li.now .ic{background:var(--g);border-color:var(--g);color:var(--ast-global-color-4)}
+.v3 .abt-tl li.now :where(b, .kit-b){color:var(--g2)}
+.v3 .abt-chip{position:absolute;right:0;bottom:6%;z-index:3;display:flex;align-items:center;gap:10px;padding:8px 14px 8px 8px;background:var(--paper);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 28px color-mix(in srgb, var(--ast-global-color-2) 10%, transparent);animation:sxBob 6s ease-in-out infinite}
+.v3 .abt-chip .ic{width:32px;height:32px;border-radius:10px;display:grid;place-items:center;background:var(--kit-color-5);color:var(--ret)}
+.v3 .abt-chip .ic svg{width:17px;height:17px}
+.v3 .abt-chip :where(b, .kit-b){display:block;font-size:13px;color:var(--ink)}
+.v3 .abt-chip :where(small, .kit-small){display:block;font-size:11.5px;color:var(--mute)}
+
+/* Name meaning */
+.v3 .abt-name{display:grid;max-width:980px;margin:0 auto}
+.v3 .abt-name:where(:not(.wp-block-kadence-column)), .v3 .abt-name > :where(.kt-inside-inner-col){display:grid;grid-template-columns:minmax(180px,300px) 1fr;gap:56px;align-items:center}
+.v3 .abt-name :where(figure) > img, .v3 .abt-name img{width:100%;height:auto;border-radius:28px;background:var(--gl);padding:18px}
+.v3 .abt-name h2{font-size:clamp(34px,4.6vw,58px);font-weight:800;letter-spacing:-.035em;margin:18px 0 0}
+.v3 .abt-name p{margin:18px 0 0;font-size:18px;color:var(--text);max-width:30em}
+
+/* What we do */
+.v3 .abt-do{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v3 .abt-do:where(.kit-grid) > :where(.kt-row-column-wrap){display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v3 .abt-do :where(a, .kit-a){display:flex;color:inherit;text-decoration:none;transition:transform .3s,box-shadow .3s}
+.v3 .abt-do :where(a, .kit-a):where(:not(.wp-block-kadence-column)), .v3 .abt-do :where(a, .kit-a) > :where(.kt-inside-inner-col){display:flex;flex-direction:column;padding:28px 26px 24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);transition:transform .3s,box-shadow .3s}
+.v3 .abt-do :where(a, .kit-a):hover{transform:translateY(-4px)}
+.v3 .abt-do :where(a, .kit-a):hover:where(:not(.wp-block-kadence-column)), .v3 .abt-do :where(a, .kit-a):hover > :where(.kt-inside-inner-col){box-shadow:var(--sh)}
+.v3 .abt-do .ic,.v3 .abt-join .ic{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:var(--t);color:var(--tc)}
+.v3 .abt-do .ic svg,.v3 .abt-join .ic svg{width:22px;height:22px}
+.v3 .abt-do h3{margin:20px 0 0;font-size:22px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.v3 .abt-do p{margin:8px 0 18px;color:var(--text);font-size:15.5px}
+.v3 .abt-go{margin-top:auto;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:14.5px;color:var(--g)}
+.v3 .abt-go svg{width:16px;height:16px}
+
+/* Team */
+.v3 .abt-team{display:grid}
+.v3 .abt-team:where(:not(.wp-block-kadence-column)), .v3 .abt-team > :where(.kt-inside-inner-col){display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.v3 .abt-p, .v3 .abt-join{display:flex}
+.v3 .abt-p:where(:not(.wp-block-kadence-column)), .v3 .abt-p > :where(.kt-inside-inner-col), .v3 .abt-join{display:flex;flex-direction:column;align-items:flex-start;padding:24px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r)}
+.v3 .abt-p :where(figure) > img, .v3 .abt-p img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:var(--gl);margin-bottom:18px}
+.v3 .abt-p :where(b, .kit-b), .v3 .abt-join :where(b, .kit-b){font-size:20px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+.v3 .abt-p .role,.v3 .abt-join .sub{margin-top:6px;color:var(--mute);font-size:15px}
+.v3 .abt-p :where(a, .kit-a){margin-top:14px;display:inline-flex;font-size:14px;font-weight:600;color:var(--g)}
+.v3 .abt-p :where(a, .kit-a):where(:not(.wp-block-kadence-column)), .v3 .abt-p :where(a, .kit-a) > :where(.kt-inside-inner-col){display:inline-flex;align-items:center;gap:6px}
+.v3 .abt-p :where(a, .kit-a) svg{width:15px;height:15px}
+.v3 .abt-join{--t:var(--gl);--tc:var(--g);justify-content:center;gap:4px;border:2px dashed var(--line);background:transparent;text-decoration:none;color:inherit;transition:border-color .3s,background .3s}
+.v3 .abt-join:hover{border-color:var(--g);background:var(--paper)}
+.v3 .abt-join .ic{margin-bottom:14px}
+.v3 .abt-join .abt-go{margin-top:16px}
+
+@media(max-width:980px){
+.v3 .abt{max-width:440px;margin-top:10px}
+.v3 .abt-team:where(:not(.wp-block-kadence-column)), .v3 .abt-team > :where(.kt-inside-inner-col), .v3 .abt-do{grid-template-columns:1fr 1fr}
+.v3 .abt-join{grid-column:1/-1}
+.v3 .abt-name{text-align:center}
+.v3 .abt-name:where(:not(.wp-block-kadence-column)), .v3 .abt-name > :where(.kt-inside-inner-col){grid-template-columns:1fr;gap:28px}
+.v3 .abt-name :where(figure) > img, .v3 .abt-name img{max-width:220px;margin:0 auto}
+.v3 .abt-name p{margin-left:auto;margin-right:auto}
+}
+@media(max-width:620px){
+.v3 .abt{aspect-ratio:auto}
+.v3 .abt-card{position:relative;left:0;top:0;width:100%;padding:18px 18px 10px}
+.v3 .abt-chip{position:relative;right:auto;bottom:auto;margin:12px 0 0 auto;width:max-content}
+.v3 .abt-team:where(:not(.wp-block-kadence-column)), .v3 .abt-team > :where(.kt-inside-inner-col), .v3 .abt-do{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){.v3 .abt-tl li{animation:none;opacity:1}}
+
+}

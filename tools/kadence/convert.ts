@@ -94,6 +94,7 @@ interface Shared {
   entries: Entry[];
   inlineCss: Map<string, string>;
   posts: Map<string, (el: Element) => boolean>;
+  themeBlocks: Map<string, (el: Element) => string | undefined>;
 }
 
 function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
@@ -112,6 +113,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     entries: s.entries,
     inlineCss: s.inlineCss,
     isPosts: page ? s.posts.get(page) : undefined,
+    themeBlock: page ? s.themeBlocks.get(page) : undefined,
   };
 }
 
@@ -252,6 +254,12 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
           const kids = el.children.filter(isElement);
           return own(el) || (kids.length === 1 && own(kids[0]));
         }];
+      }),
+    ),
+    themeBlocks: new Map(
+      Object.entries(config.blocks ?? {}).map(([k, map]) => {
+        const list = Object.entries(map).map(([sel, name]) => [matcher([sel]), name] as const);
+        return [k, (el: Element) => list.find(([m]) => el.attribs["data-graphic"] == null && m(el))?.[1]];
       }),
     ),
   };

@@ -33,7 +33,7 @@ import { detailsBlock, isDetails } from "./details.ts";
 import { isSocialRow, socialBlock } from "./social.ts";
 import { isKadenceColumn, isKadenceRow, kadenceColumnBlock, kadenceRowBlock } from "./kadence-src.ts";
 import { isTable, tableBlock } from "./table.ts";
-import { postsBlock } from "./posts.ts";
+import { postsBlock, themeBlockCode } from "./posts.ts";
 import { gridRowBlock, isGridRow } from "./gridrow.ts";
 import { boxedIconBlock, holdsOnlyIcon, iconBlock, isIcon } from "./icon.ts";
 import { isVuloformMark, prepareForm, vuloformBlock } from "./form.ts";
@@ -62,6 +62,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   if (isKadenceRow(el) && !ctx.inRow) return kadenceRowBlock(el, ctx);
   if (isKadenceColumn(el)) return kadenceColumnBlock(el, ctx);
   if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
+  const themeBlock = ctx.themeBlock?.(el);
+  if (themeBlock) return themeBlockCode(el, themeBlock, ctx);
   if (isTable(el)) return tableBlock(el, ctx);
   // A table with its own classes on the cells, and the copied site's own graphic blocks: one Graphic, as they were.
   if (el.name === "table" || /(^|\s)wp-block-[\w-]+-graphic(\s|$)/.test(el.attribs.class ?? "")) return graphicBlock(el, ctx);

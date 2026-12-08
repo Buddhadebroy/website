@@ -1,0 +1,88 @@
+/** One page of a static site. */
+export interface Page {
+  /** Output file in the site folder, e.g. "pricing.html". */
+  file: string;
+  /** Source name: src/pages/<src>.html (or a generated page). */
+  src: string;
+  title: string;
+  desc: string;
+  /** Header nav item to mark as active ("" for none). */
+  nav: string;
+}
+
+/** Helpers every site config gets while building. */
+export interface SiteContext {
+  /** Absolute path of the site folder (e.g. /work/multivendorx). */
+  dir: string;
+  /** Read a file inside the site's src/ folder. */
+  read(path: string): string;
+  /** Does a file exist inside src/? */
+  exists(path: string): boolean;
+  /** Files (sorted) inside a src/ sub-folder. */
+  list(folder: string): string[];
+  /** First 8 hex chars of the md5 of a file in the site folder (cache busting). */
+  ver(path: string): string;
+  /** src/header.html with {ON_key} set for the active nav item. */
+  header(nav: string): string;
+}
+
+export interface ThemeOptions {
+  /** Short prefix for the brand's shortcodes, Kadence block IDs and stored WordPress data, e.g. "mvx". */
+  prefix: string;
+  /** Page files that should not get Kadence code (default: none). */
+  skipPages?: string[];
+  /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
+  primaryButton?: string;
+  /**
+   * The page that shows the design of a single blog post (not a page): only its article (the `content` element) is
+   * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body; its CSS and JS become the brand's
+   * single.css / single.js, which the theme loads on every blog post, with the post layout (templates/single-post.php).
+   */
+  singlePost?: {
+    page: string;
+    content: string;
+    /** More pages that are blog posts in the same design: only their article is converted (posts/<key>.html). */
+    more?: string[];
+    /** Element whose text is the post's category (a breadcrumb: the text after the last "/"), and its excerpt. */
+    category?: string;
+    excerpt?: string;
+    /** The related-posts section (the theme prints its own): not part of the "Blog post end" pattern. */
+    related?: string;
+  };
+  /**
+   * WordPress addresses that differ from the file name: { changelog: "release-notes" } makes changelog.html the
+   * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
+   */
+  slugs?: Record<string, string>;
+  /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
+  phpLinks?: Record<string, string>;
+}
+
+export interface SiteConfig {
+  /** Site name, e.g. "MultiVendorX". */
+  name: string;
+  /** Names used in src/header.html as {ON_name}. */
+  navKeys: string[];
+  /** Pages built from src/. Pages in the site folder that are not listed here are kept as they are. */
+  pages(ctx: SiteContext): Page[];
+  /** Full HTML of one page. {i:name} icons are turned into SVG afterwards. */
+  render(page: Page, ctx: SiteContext): string;
+  /** Theme settings for this brand (theme/astra-child/brands/<site>/). */
+  theme: ThemeOptions;
+  /**
+   * Which elements are graphics (UI mockups, dashboards, drawings). Each becomes its own Gutenberg block
+   * with editable texts and colours. Simple selectors: ".class", "tag", "[attr]", "[attr=value]", combined
+   * like "div.ui[aria-hidden]". Elements with data-graphic="name" are always graphics (and get that name).
+   */
+  graphics?: string[];
+  /** Lists of blog cards: each becomes a Kadence Posts block showing the newest posts (selectors as in graphics), per page key. */
+  posts?: Record<string, string[]>;
+  /**
+   * Sections the theme draws itself from its own data, per page key: selector → theme block (blocks/<name>/), e.g.
+   * { features: { ".flx": "features" } } makes the feature list the brand's Feature List block
+   * (brands/<site>/features.json). The section's id and classes are kept on the block.
+   */
+  blocks?: Record<string, Record<string, string>>;
+}
+
+export const defineSite = (config: SiteConfig): SiteConfig => config;

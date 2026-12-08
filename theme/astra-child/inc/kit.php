@@ -436,6 +436,47 @@ add_filter(
 	2
 );
 
+/*
+ * Converted social icons (kit-social): the site's icon and background colours. They are Customizer colours or mixes of
+ * them (color-mix(…)), which WordPress's style filter removes from each link (style=""), so the links showed each
+ * network's own colours. A link whose style came out empty gets the block's colours back.
+ */
+add_filter(
+	'render_block_core/social-links',
+	static function ( $html, $block ) {
+		$attrs = (array) ( $block['attrs'] ?? array() );
+		if ( is_admin() || ! preg_match( '/\bkit-social\b/', (string) ( $attrs['className'] ?? '' ) ) ) {
+			return $html;
+		}
+		// Only colour values: names, #hex, var(), color-mix(), rgb() … (no ; { } or quotes).
+		$clean = static function ( $v ) {
+			$v = trim( (string) $v );
+			return preg_match( '/^[#\w\s(),.%-]+$/', $v ) ? $v : '';
+		};
+		$style = array();
+		$fg    = $clean( $attrs['iconColorValue'] ?? '' );
+		$bg    = $clean( $attrs['iconBackgroundColorValue'] ?? '' );
+		if ( '' !== $fg ) {
+			$style[] = 'color:' . $fg;
+		}
+		if ( '' !== $bg ) {
+			$style[] = 'background-color:' . $bg;
+		}
+		if ( ! $style ) {
+			return $html;
+		}
+		$p = new WP_HTML_Tag_Processor( $html );
+		while ( $p->next_tag( array( 'tag_name' => 'li' ) ) ) {
+			if ( $p->has_class( 'wp-social-link' ) && '' === trim( (string) $p->get_attribute( 'style' ) ) ) {
+				$p->set_attribute( 'style', implode( ';', $style ) );
+			}
+		}
+		return $p->get_updated_html();
+	},
+	10,
+	2
+);
+
 /* FAQ blocks (Rank Math) open and close with one shared script, loaded only where there is one. */
 add_filter(
 	'render_block_rank-math/faq-block',

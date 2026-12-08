@@ -78,6 +78,9 @@ foreach ( get_posts( array( "post_type" => array( "wp_block", $p . "_mega", "kad
 $menu = wp_get_nav_menu_object( $b->label . " Menu" );
 if ( $menu ) wp_delete_nav_menu( $menu->term_id );
 delete_option( $p . "_astra_done" ); delete_option( $p . "_fonts_done" ); remove_theme_mod( "custom_logo" );
+// The menu locations and logo too: the brand used before would stay in them (setup_header fills only empty ones;
+// WordPress reads the logo from the site_logo option when it is set).
+remove_theme_mod( "nav_menu_locations" ); delete_option( "site_logo" );
 update_option( $p . "_header_done", 1, false );
 echo "created: " . implode( ", ", array_merge( $b->setup_header( true ), $b->setup_shared() ) ) . "\n";'
 echo "pages: $(wp post list --post_type=page --format=count)"

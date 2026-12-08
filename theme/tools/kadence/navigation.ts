@@ -1,0 +1,120 @@
+/**
+ * The site's <nav> → a WordPress menu (Appearance → Menus) and its mega menus.
+ *
+ * Every nav item becomes a menu item. An item with a panel whose class starts with "mega" gets a mega menu: the
+ * panel's content is converted to Kadence blocks and saved by the theme as a "Mega Menu" post (Appearance → Mega
+ * Menus), which the menu item points to. The panel's links (those with a bold title) also become the item's sub
+ * items, so the phone menu (Astra's) still lists them.
+ */
+import type { ChildNode, Element } from "domhandler";
+import { findAll, findOne, textContent } from "domutils";
+import { decodeHTML } from "entities";
+import { isElement } from "./mappers/classify.ts";
+import type { Rewriter } from "./rewrite.ts";
+
+export interface MenuLink {
+  title: string;
+  url: string;
+  /** "_blank": opens in a new tab, like the site's link. */
+  target?: string;
+}
+
+export interface MenuItem extends MenuLink {
+  /** CSS classes of the site's nav item (Appearance → Menus → CSS Classes). */
+  classes?: string;
+  /** Key of its mega menu (data/header/mega/<key>.html). */
+  mega?: string;
+  children?: MenuLink[];
+}
+
+export interface MegaMenu {
+  title: string;
+  /** Classes of the site's panel element, printed around the mega menu's blocks. */
+  className: string;
+  /** Kadence block code. */
+  code: string;
+}
+
+export interface Navigation {
+  menu: MenuItem[];
+  megas: Record<string, MegaMenu>;
+  /** Classes of the site's menu links, added to the WordPress menu links so the site CSS styles them. */
+  linkClass: string;
+  /** The site's first menu link (its computed style becomes the Astra menu settings). */
+  firstLink?: Element;
+  /** firstLink is the active (current page) link: replaced by the first link that is not. */
+  firstLinkActive?: boolean;
+}
+
+const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
+const hasClass = (el: Element, re: RegExp) => classList(el).some((c) => re.test(c));
+const label = (el: ChildNode) => textContent(el).replace(/\s+/g, " ").trim();
+const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "") || "menu";
+
+/** The items of a <nav>: its element children, or the <li>s of its list. Decorations (aria-hidden) are skipped. */
+function items(nav: Element): Element[] {
+  const list = findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false);
+  return (list ?? nav).children.filter(isElement).filter((e) => e.attribs["aria-hidden"] !== "true");
+}
+
+function href(el: Element, rw: Rewriter) {
+  const h = el.attribs.href;
+  return h && h !== "#" ? rw.url(decodeHTML(h)) : "#";
+}
+
+/**
+ * The panel's links: the item's sub items (one per URL), for phones. A link with a bold title gives that title; a
+ * short text-only link (an icon + "Documentation") gives its text.
+ */
+function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
+  const out: MenuLink[] = [];
+  const seen = new Set<string>();
+  for (const a of findAll((e) => e.name === "a", panel.children)) {
+    const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true);
+    const text = label(a);
+    if (!b && (!text || text.length > 40 || findOne((e) => ["div", "p", "img"].includes(e.name), a.children, true))) continue;
+    const title = b ? label(b) : text;
+    const url = href(a, rw);
+    const key = url === "#" ? `#${title}` : url;
+    if (!title || seen.has(key)) continue;
+    seen.add(key);
+    out.push({ title, url, ...(a.attribs.target === "_blank" ? { target: "_blank" } : {}) });
+  }
+  return out;
+}
+
+export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, nodes: ChildNode[]) => string): Navigation {
+  const out: Navigation = { menu: [], megas: {}, linkClass: "" };
+  for (const item of items(nav)) {
+    const panel = findOne((e) => hasClass(e, /^mega/), item.children, true);
+    const inPanel = (e: Element) => !!panel && isInside(e, panel);
+    const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
+    if (!link) continue;
+    // The link whose look becomes the menu's normal look: the first one that is not the current page's (Notifima's
+    // home page marks "Home" active with class "on"); the active one only when every link is active.
+    const active = classList(link).some((c) => /^(on|active|current|is-active)$/.test(c)) || link.attribs["aria-current"] != null;
+    if (!out.firstLink || (!active && out.firstLinkActive)) {
+      out.firstLink = link;
+      out.firstLinkActive = active;
+      out.linkClass = classList(link).join(" ");
+    }
+    const title = label(link);
+    const entry: MenuItem = { title, url: href(link, rw) };
+    if (item !== link && classList(item).length) entry.classes = classList(item).join(" ");
+    if (panel) {
+      let key = slug(title);
+      while (out.megas[key]) key += "-2";
+      out.megas[key] = { title, className: classList(panel).join(" ") || "mega", code: convert(`mega:${key}`, panel.children) };
+      entry.mega = key;
+      const children = panelLinks(panel, rw);
+      if (children.length) entry.children = children;
+    }
+    out.menu.push(entry);
+  }
+  return out;
+}
+
+function isInside(el: Element, root: Element) {
+  for (let p: Element | null = el; p; p = p.parent as Element | null) if (p === root) return true;
+  return false;
+}

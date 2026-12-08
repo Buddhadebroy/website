@@ -77,6 +77,12 @@ export interface SiteConfig {
   graphics?: string[];
   /** Lists of blog cards: each becomes a Kadence Posts block showing the newest posts (selectors as in graphics), per page key. */
   posts?: Record<string, string[]>;
+  /**
+   * Sections the theme draws itself from its own data, per page key: selector → theme block (blocks/<name>/), e.g.
+   * { features: { ".flx": "features" } } makes the feature list the brand's Feature List block
+   * (brands/<site>/features.json). The section's id and classes are kept on the block.
+   */
+  blocks?: Record<string, Record<string, string>>;
 }
 
 export const defineSite = (config: SiteConfig): SiteConfig => config;

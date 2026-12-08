@@ -27,6 +27,8 @@ blocks/icon/           Icon block: SVG + icon width/height/colour + background c
 blocks/release-notes/  Release Notes block: changelog from a Git link, or written in the block itself (the
                        "Pro Release Notes" block); templates/<name>.css are the designs
 blocks/graphic/        Graphic block: one of the brand's graphics (graphics/<slug>/)
+blocks/features/       Feature List block (<slug>/features): the brand's features from brands/<slug>/features.json,
+                       with area menu and filters; [<prefix>_features_count of="all|free|premium|areas"] for page text
 brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js
                        (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
                        optional: functions.php (PHP only for that brand, loaded when it is selected; DualCube uses it)

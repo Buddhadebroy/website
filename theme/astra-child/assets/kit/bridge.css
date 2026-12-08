@@ -93,6 +93,10 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
 /* A row that is not full width (a copied site's "alignnone" row): the content width, as on a normal page. Unlayered:
    Astra's page-builder rule (max-width: none for every block), also copied into some sites' CSS, would win otherwise. */
 .kit-page .entry-content > .wp-block-kadence-rowlayout:not(.alignfull, .alignwide) { max-width: var(--ast-normal-container-width, 1200px); margin-inline: auto; }
+/* A Kadence column placed straight on the page (a site's page wrapper, e.g. <div class="v3">): its inner box fills it.
+   Astra's page-builder rule gives the children of every top-level block margin-inline: auto, which in the column's
+   flex box shrinks the inner box to its content (a wide marquee then widened the whole page). Unlayered, as above. */
+.kit-page .entry-content > .wp-block-kadence-column.wp-block-kadence-column > .kt-inside-inner-col { margin-inline: 0; }
 .kit-page #primary article > .entry-header:not(.loop-entry *) { display: none; }
 
 /* Converted lists: the bullets a <ul>/<ol> has by default (Kadence's list has none); a site rule list-style:none wins. */

@@ -1,0 +1,34 @@
+# Local WordPress for checking a built theme and its Kadence pages (npm run env:dev <site>).
+#   http://localhost:8088   admin / admin   (local only; delete with: docker compose -p website-dev down -v)
+name: website-dev
+services:
+  db:
+    image: mariadb:11
+    environment: { MARIADB_DATABASE: wp, MARIADB_USER: wp, MARIADB_PASSWORD: wp, MARIADB_ROOT_PASSWORD: root }
+    volumes: [db:/var/lib/mysql]
+  wordpress:
+    image: wordpress:php8.2-apache
+    depends_on: [db]
+    ports: ["127.0.0.1:${DEV_PORT:-8088}:80"]
+    environment:
+      WORDPRESS_DB_HOST: db
+      WORDPRESS_DB_USER: wp
+      WORDPRESS_DB_PASSWORD: wp
+      WORDPRESS_DB_NAME: wp
+      WORDPRESS_DEBUG: 1
+      WORDPRESS_CONFIG_EXTRA: "define('WP_DEBUG_LOG', true); define('WP_DEBUG_DISPLAY', false);"
+    volumes:
+      - wp:/var/www/html
+      - ../../theme:/kit:ro
+  cli:
+    image: wordpress:cli-php8.2
+    user: "33:33"
+    depends_on: [db]
+    environment: { WORDPRESS_DB_HOST: db, WORDPRESS_DB_USER: wp, WORDPRESS_DB_PASSWORD: wp, WORDPRESS_DB_NAME: wp }
+    volumes:
+      - wp:/var/www/html
+      - ../../theme:/kit:ro
+      - ./setup.sh:/setup.sh:ro
+    entrypoint: ["bash", "/setup.sh"]
+    profiles: [tools]
+volumes: { db: {}, wp: {} }
