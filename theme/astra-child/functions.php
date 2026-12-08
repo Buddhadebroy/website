@@ -12,8 +12,8 @@
  *   inc/media.php        site images from the Media Library (links of the Kadence code → uploaded files)
  *   blocks/register.php  shared blocks (Icon, Graphic), registered for every brand
  *
- * Plugin add-ons, for every brand: each one is a folder in assets/ plus one line at the end of this file.
- * To remove one, delete its line below and its folder.
+ * Plugin add-ons, for every brand: each one is a folder in assets/, loaded at the end of this file only when its
+ * plugin is active. To remove one, delete its lines below and its folder.
  *   assets/woocommerce/  WooCommerce checkout, cart and My Account
  *   assets/betterdocs/   BetterDocs documentation pages
  *
@@ -26,6 +26,10 @@ foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/
 	require_once __DIR__ . '/' . $astra_child_file;
 }
 
-// Plugin add-ons (plugins load before the theme, so each file checks its plugin directly).
-require_once __DIR__ . '/assets/woocommerce/woocommerce.php';
-require_once __DIR__ . '/assets/betterdocs/betterdocs.php';
+// Plugin add-ons: loaded only on a site that has the plugin active (plugins load before the theme).
+if ( class_exists( 'WooCommerce' ) ) {
+	require_once __DIR__ . '/assets/woocommerce/woocommerce.php';
+}
+if ( defined( 'BETTERDOCS_VERSION' ) || class_exists( 'WPDeveloper\BetterDocs\Plugin' ) ) {
+	require_once __DIR__ . '/assets/betterdocs/betterdocs.php';
+}

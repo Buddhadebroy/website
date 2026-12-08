@@ -2,17 +2,13 @@
 /**
  * BetterDocs: the documentation pages' style and script, the same for every brand.
  * Everything for BetterDocs is in this folder (assets/betterdocs/): this file, betterdocs.css and betterdocs.js.
- * Loaded by one line in functions.php; it does nothing when BetterDocs is not active.
+ * Loaded by functions.php only when BetterDocs is active.
  * To remove it: delete that line and this folder.
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
-
-if ( ! defined( 'BETTERDOCS_VERSION' ) && ! class_exists( 'WPDeveloper\BetterDocs\Plugin' ) ) {
-	return;
-}
 
 /*
  * BetterDocs prints its Customizer CSS (about 200 KB of colours and sizes, long selectors) as a plain <style> in

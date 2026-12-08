@@ -1,0 +1,60 @@
+/* css/pages/work.css */
+/* Our Work: hero stack of site screenshots, website cards, social media gallery, what to expect. */
+
+/* Hero: three browser windows fanned out, a "launched" badge. */
+.v3 .wk-stack{position:relative;width:100%;max-width:520px;aspect-ratio:1.05;justify-self:center}
+.v3 .wk-win{position:absolute;width:78%;border-radius:16px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:0 30px 60px color-mix(in srgb, var(--ast-global-color-2) 14%, transparent);transition:transform .5s cubic-bezier(.2,.8,.2,1)}
+.v3 .wk-win :where(figure) > img:where(:not(.kit-svg, .kit-i)), .v3 .wk-win img:where(:not(.kit-svg, .kit-i)){display:block;width:100%;height:auto;aspect-ratio:16/11;object-fit:cover;object-position:top}
+.v3 .wk-win.w1{left:0;top:26%;transform:rotate(-4deg);z-index:3}
+.v3 .wk-win.w2{left:18%;top:10%;transform:rotate(3deg);z-index:2}
+.v3 .wk-win.w3{right:0;top:0;transform:rotate(8deg);z-index:1;opacity:.92}
+.v3 .wk-stack:hover .wk-win.w1{transform:rotate(-6deg) translateY(-6px)}
+.v3 .wk-stack:hover .wk-win.w3{transform:rotate(10deg) translateX(8px)}
+.v3 .wk-bar{display:flex;align-items:center;gap:6px;height:30px;padding:0 12px;background:color-mix(in srgb, var(--ast-global-color-4) 46%, var(--ast-global-color-7));border-bottom:1px solid var(--line)}
+.v3 .wk-bar i{width:9px;height:9px;border-radius:50%;background:color-mix(in srgb, var(--ast-global-color-2) 3%, var(--ast-global-color-7))}
+.v3 .wk-bar i:first-child{background:color-mix(in srgb, var(--kit-color-10) 78%, var(--ast-global-color-4))}.v3 .wk-bar i:nth-child(2){background:color-mix(in srgb, var(--kit-color-16) 98%, var(--ast-global-color-4))}.v3 .wk-bar i:nth-child(3){background:color-mix(in srgb, var(--kit-color-4) 82%, var(--ast-global-color-8))}
+.v3 .wk-bar span:where(:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button)){margin-left:10px;font:500 11px/1 var(--mono);color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v3 .wk-badge{position:absolute;right:2%;bottom:6%;z-index:4;display:flex;align-items:center;gap:12px;padding:12px 16px;border-radius:16px;background:var(--ink);color:var(--ast-global-color-4);box-shadow:0 20px 40px color-mix(in srgb, var(--ast-global-color-2) 25%, transparent);animation:float 6s ease-in-out infinite}
+.v3 .wk-badge :is(.ic, .abt-join :is(.kb-svg-icon-wrap, .kt-btn-svg-icon)){display:grid;place-items:center;width:34px;height:34px;border-radius:10px;background:var(--g);color:var(--ast-global-color-4)}
+.v3 .wk-badge :is(.ic, .abt-join :is(.kb-svg-icon-wrap, .kt-btn-svg-icon)) svg, .v3 .wk-badge :is(.ic, .abt-join :is(.kb-svg-icon-wrap, .kt-btn-svg-icon)) img:is(.kit-svg, .kit-i){width:18px;height:18px}
+.v3 .wk-badge :where(b, .kit-b){display:block;font-size:14px}.v3 .wk-badge :where(small, .kit-small){display:block;font-size:12px;color:color-mix(in srgb, var(--kit-color-15) 63%, var(--ast-global-color-4))}
+
+/* Websites: two-column cards, a browser frame around each screenshot. */
+.v3 .wk-grid{display:grid}
+.v3 .wk-grid:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-grid > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){display:grid !important;grid-template-columns:repeat(2,1fr);gap:28px}
+.v3 .wk-card{display:flex;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.v3 .wk-card:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-card > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){display:flex !important;flex-direction:column;background:var(--paper);border:1px solid var(--line);border-radius:24px;overflow:hidden;box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;flex-shrink:0}
+.v3 .wk-card:hover{transform:translateY(-4px)}
+.v3 .wk-card:hover:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-card:hover > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){box-shadow:0 2px 4px color-mix(in srgb, var(--ast-global-color-2) 4%, transparent),0 24px 48px color-mix(in srgb, var(--ast-global-color-2) 10%, transparent)}
+.v3 .wk-shot{position:relative;display:block;margin:18px 18px 0;overflow:hidden}
+.v3 .wk-shot:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-shot > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){display:block !important;padding-top:30px;border:1px solid var(--line);border-bottom:0;border-radius:14px 14px 0 0;overflow:hidden;background:color-mix(in srgb, var(--ast-global-color-4) 46%, var(--ast-global-color-7));flex-shrink:0}
+/* The browser bar: three dots, drawn by CSS (no markup to edit). */
+.v3 .wk-shot::before{content:"";position:absolute;left:12px;top:10px;width:39px;height:9px;background:radial-gradient(circle at 4.5px 4.5px,color-mix(in srgb, var(--kit-color-10) 78%, var(--ast-global-color-4)) 4.5px,transparent 5px),radial-gradient(circle at 19.5px 4.5px,color-mix(in srgb, var(--kit-color-16) 98%, var(--ast-global-color-4)) 4.5px,transparent 5px),radial-gradient(circle at 34.5px 4.5px,color-mix(in srgb, var(--kit-color-4) 82%, var(--ast-global-color-8)) 4.5px,transparent 5px)}
+.v3 .wk-shot :where(figure) > img:where(:not(.kit-svg, .kit-i)), .v3 .wk-shot img:where(:not(.kit-svg, .kit-i)){display:block;width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;object-position:top;transition:transform .6s}
+.v3 .wk-card:hover .wk-shot :where(figure) > img:where(:not(.kit-svg, .kit-i)), .v3 .wk-card:hover .wk-shot img:where(:not(.kit-svg, .kit-i)){transform:scale(1.03)}
+.v3 .wk-b:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-b > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){padding:24px 26px 26px;border-top:1px solid var(--line)}
+.v3 .wk-tag{display:inline-flex;padding:6px 10px;border-radius:50px;background:var(--gl);color:var(--g);font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase}
+html .v3 .wk-b h3{margin:14px 0 8px;font-size:24px;font-weight:800;letter-spacing:-.02em}
+.v3 .wk-b p{margin:0 0 16px;color:var(--mute);font-size:15.5px}
+
+/* Social media: a masonry gallery (posts keep their own shape). */
+.v3 .wk-gal:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-gal > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){columns:3 260px;column-gap:20px}
+.v3 .wk-post{margin:0 0 20px;break-inside:avoid;overflow:hidden;transition:transform .3s,box-shadow .3s}
+.v3 .wk-post:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-post > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){border-radius:18px;overflow:hidden;background:var(--paper);border:1px solid var(--line);box-shadow:var(--sh);transition:transform .3s,box-shadow .3s;flex-shrink:0}
+.v3 .wk-post:hover{transform:translateY(-4px)}
+.v3 .wk-post:hover:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-post:hover > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){box-shadow:0 2px 4px color-mix(in srgb, var(--ast-global-color-2) 4%, transparent),0 22px 44px color-mix(in srgb, var(--ast-global-color-2) 10%, transparent)}
+.v3 .wk-post :where(figure) > img:where(:not(.kit-svg, .kit-i)), .v3 .wk-post img:where(:not(.kit-svg, .kit-i)){display:block;width:100%;height:auto}
+
+/* What to expect: three promises, three numbers. */
+.v3 .wk-exs{display:grid}
+.v3 .wk-exs:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-exs > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){display:grid !important;grid-template-columns:repeat(3,1fr);gap:18px}
+.v3 .wk-ex:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-ex > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){padding:28px;background:var(--paper);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--sh)}
+.v3 .wk-n{display:inline-grid;place-items:center;min-width:46px;height:46px;padding:0 10px;border-radius:14px;background:var(--gl);color:var(--g);font:600 15px/1 var(--mono)}
+.v3 .wk-ex.is-stat .wk-n{min-width:0;height:auto;padding:0;background:none;font:800 40px/1 var(--body,inherit);letter-spacing:-.03em;color:var(--g)}
+html .v3 .wk-ex h3{margin:18px 0 8px;font-size:20px;font-weight:700;letter-spacing:-.015em}
+.v3 .wk-ex p{margin:0;color:var(--mute);font-size:15.5px}
+
+@media(max-width:980px){.v3 .wk-stack{max-width:440px;margin-top:20px}}
+@media(max-width:860px){.v3 .wk-grid:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-grid > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){grid-template-columns:1fr}.v3 .wk-exs:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-exs > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){grid-template-columns:1fr 1fr}}
+@media(max-width:560px){.v3 .wk-exs:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-exs > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){grid-template-columns:1fr}.v3 .wk-gal:where(:not(.wp-block-kadence-column, .kadence-column)), .v3 .wk-gal > :where(:is(.kt-inside-inner-col, .kadence-inner-column-inner)){columns:2 140px;column-gap:12px}.v3 .wk-post{margin-bottom:12px}}
+@media (prefers-reduced-motion:reduce){.v3 .wk-badge{animation:none}}

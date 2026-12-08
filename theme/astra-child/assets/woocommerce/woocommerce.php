@@ -2,16 +2,12 @@
 /**
  * WooCommerce: checkout, cart and My Account changes, the same for every brand.
  * Everything for WooCommerce is in this folder (assets/woocommerce/): this file, woocommerce.css and fonts/.
- * Loaded by one line in functions.php, only when WooCommerce is active. To remove it: delete that line and this folder.
+ * Loaded by functions.php only when WooCommerce is active. To remove it: delete that line and this folder.
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
-
-if ( ! class_exists( 'WooCommerce' ) ) {
-	return;
-}
 
 /* ---------------------------------------------------------------- Checkout */
 
@@ -203,6 +199,57 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/* ----------------------------------------------- Shop page that is a converted page */
+
+/** The Shop page's ID when it is a converted page, else 0. */
+function astra_child_kit_shop_page() {
+	$shop = (int) wc_get_page_id( 'shop' );
+	return astra_child_is_kit_post( $shop ) ? $shop : 0;
+}
+
+/*
+ * A converted page set as WooCommerce's Shop page (Pricing as the shop): WooCommerce turns its address into the
+ * product archive, so the page's blocks end up in the archive description, without the page's own CSS and layout,
+ * above a product grid. When the Shop page is a converted page, its address shows the page itself, like any page;
+ * WooCommerce still uses it as the Shop page for its links. Product search and category/tag archives stay archives.
+ */
+add_action(
+	'pre_get_posts',
+	static function ( $q ) {
+		if ( is_admin() || ! $q->is_main_query() || '' !== (string) $q->get( 's' ) || ! $q->is_post_type_archive( 'product' ) || $q->is_tax() ) {
+			return;
+		}
+		$shop = astra_child_kit_shop_page();
+		if ( ! $shop ) {
+			return;
+		}
+		$q->set( 'post_type', 'page' );
+		$q->set( 'page_id', $shop );
+		$q->set( 'tax_query', array() );
+		$q->set( 'meta_query', array() );
+		$q->set( 'wc_query', '' );
+		$q->is_post_type_archive = false;
+		$q->is_archive           = false;
+		$q->is_page              = true;
+		$q->is_singular          = true;
+	},
+	20
+);
+
+/* That page: WordPress's page template (WooCommerce would load its product archive template for the Shop page). */
+add_filter(
+	'template_include',
+	static function ( $template ) {
+		$shop = astra_child_kit_shop_page();
+		if ( $shop && is_page( $shop ) ) {
+			$page = get_page_template();
+			return $page ? $page : ( get_singular_template() ? get_singular_template() : $template );
+		}
+		return $template;
+	},
+	100
 );
 
 /* ------------------------------------------------------------------ Assets */

@@ -61,7 +61,7 @@ ${ctx.read("footer.html")}
   // leak-detector funnel, engine wheel, industry before/after visuals and closing parrot, and every page's hero visual.
   graphics: [
     ".stage-wrap", ".bird-m", ".pipe-card", ".fw", ".bxv", ".landing",
-    ".abt", ".cgx", ".dg", ".ec", ".sx", ".pmx", ".so", ".wx",
+    ".abt", ".cgx", ".dg", ".ec", ".sx", ".pmx", ".so", ".wx", ".wk-stack",
   ],
 
   // Blog cards → Kadence Posts (the site's posts, newest first).
@@ -78,7 +78,7 @@ ${ctx.read("footer.html")}
     // Images already in the live site's Media Library: used from there, not uploaded again.
     media: { "assets/img/parrot.png": "https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" },
     // The live site's addresses: the blog list is /blogs/.
-    slugs: { blog: "blogs" },
+    slugs: { blog: "blogs", work: "works" },
     // The old single-file draft kept in the folder; not a page of the site.
     skipPages: ["The Grey Parrots - Growth Marketing Agency v5 (1).html"],
     // Main button: .btn (Customize → Global → Buttons).
