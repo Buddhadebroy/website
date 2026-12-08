@@ -47,6 +47,40 @@ add_action(
 	11
 );
 
+/*
+ * BetterDocs' stylesheets and their inline CSS in the "wp" layer too, whatever the brand: the theme's layers
+ * (inc/class-brand.php) already do it once a brand's settings are imported; this keeps the docs design right before
+ * that as well. A tag the theme already turned into a layer (<style …-layer>) is left as it is.
+ */
+add_filter(
+	'style_loader_tag',
+	static function ( $tag, $handle, $href, $media = 'all' ) {
+		if ( is_admin() || ! $href || 0 !== strpos( $handle, 'betterdocs' ) || false === strpos( $tag, '<link' ) ) {
+			return $tag;
+		}
+		$media = trim( (string) $media );
+		$media = ( '' === $media || 'all' === strtolower( $media ) ) ? '' : ' ' . wp_strip_all_tags( $media );
+		return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(wp)' . $media . ';</style>' . "\n";
+	},
+	11,
+	4
+);
+$astra_child_betterdocs_inline = static function () {
+	if ( is_admin() ) {
+		return;
+	}
+	foreach ( wp_styles()->registered as $handle => $style ) {
+		if ( 0 !== strpos( $handle, 'betterdocs' ) || empty( $style->extra['after'] ) || ! empty( $style->extra['astra_child_layered'] ) ) {
+			continue;
+		}
+		$css                                 = implode( "\n", array_filter( (array) $style->extra['after'], 'is_string' ) );
+		$style->extra['after']               = array( '@layer wp{' . $css . '}' );
+		$style->extra['astra_child_layered'] = true;
+	}
+};
+add_action( 'wp_print_styles', $astra_child_betterdocs_inline, 1000 );
+add_action( 'wp_print_footer_scripts', $astra_child_betterdocs_inline, 2 );
+
 // On the site (not wp-admin), after the brand's style.css (priority 30), so these rules win over the plugin's own.
 add_action(
 	'wp_enqueue_scripts',

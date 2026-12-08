@@ -214,6 +214,9 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
       const inner = rule.clone({ selector: [...result.inner, ...result.plain].join(", ") });
       inner.removeAll();
       for (const d of innerDecls) inner.append(d.clone());
+      // An inner box that clips (overflow) loses its content-based min-height in the column's flex layout, so it
+      // shrinks with the block: a block opened from height:0 (.pr-full "show more") would measure and stay 0 tall.
+      if (innerDecls.some((d) => /^overflow/i.test(d.prop))) inner.append(postcss.decl({ prop: "flex-shrink", value: "0" }));
       for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
       added.add(inner);
       rule.after(inner);

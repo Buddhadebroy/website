@@ -710,10 +710,12 @@ final class Astra_Child_Brand {
 		 * Stylesheet links of WordPress, Astra and Kadence: into their layer. A small file on this server is printed
 		 * inline (@layer x{…}): an @import is discovered only after the HTML and blocks the first paint as an extra
 		 * request. Larger or external files keep the @import.
+		 * The link's media stays a condition: WooCommerce's phone stylesheet (media="only screen and (max-width: …)")
+		 * must not apply on a wide screen, where it turned every account table into stacked rows.
 		 */
 		add_filter(
 			'style_loader_tag',
-			static function ( $tag, $handle, $href ) {
+			static function ( $tag, $handle, $href, $media = 'all' ) {
 				if ( is_admin() || ! $href ) {
 					return $tag;
 				}
@@ -721,14 +723,17 @@ final class Astra_Child_Brand {
 				if ( '' === $layer ) {
 					return $tag;
 				}
-				$css = astra_child_local_css( $href );
+				$media = trim( (string) $media );
+				$media = ( '' === $media || 'all' === strtolower( $media ) ) ? '' : wp_strip_all_tags( $media );
+				$css   = astra_child_local_css( $href );
 				if ( null !== $css ) {
-					return '<style id="' . esc_attr( $handle ) . '-layer">@layer ' . $layer . '{' . $css . '}</style>' . "\n";
+					$css = '@layer ' . $layer . '{' . $css . '}';
+					return '<style id="' . esc_attr( $handle ) . '-layer">' . ( '' !== $media ? '@media ' . $media . '{' . $css . '}' : $css ) . '</style>' . "\n";
 				}
-				return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(' . $layer . ');</style>' . "\n";
+				return '<style id="' . esc_attr( $handle ) . '-layer">@import url("' . esc_url_raw( $href ) . '") layer(' . $layer . ')' . ( '' !== $media ? ' ' . $media : '' ) . ';</style>' . "\n";
 			},
 			10,
-			3
+			4
 		);
 		/* Their inline CSS (global styles, block library, Astra's dynamic CSS …): wrapped in the same layer. */
 		add_action( 'wp_print_styles', 'astra_child_layer_inline', 999 );
