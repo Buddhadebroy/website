@@ -414,7 +414,10 @@ form.enq .btn{justify-content:center}
 .v3 .chip.toast small{color:#a9b6ad}
 .v3 .chip.toast .ic{background:#1f3327;color:#7fe27f}
 .v3 .chip.toast.hide{opacity:0;transform:translateY(10px)}
-.v3 .stamp{position:absolute;right:-6px;top:-4px;width:124px;height:124px;z-index:4;animation:spin 22s linear infinite}
+.v3 .stamp{position:absolute;right:-6px;top:-4px;width:124px;height:124px;z-index:4}
+/* Only the ring of words turns, around the stamp's centre; the green check in the middle stays still. */
+.v3 .stamp .stamp-ring{transform-box:view-box;transform-origin:60px 60px;animation:spin 22s linear infinite}
+@media (prefers-reduced-motion:reduce){.v3 .stamp .stamp-ring{animation:none}}
 .v3 .stamp text{font:600 9.6px var(--mono);letter-spacing:.17em;fill:var(--ink)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .v3 .parrot{position:absolute;right:50px;top:-58px;width:150px;z-index:5;transform-origin:bottom center;animation:peek 6s ease-in-out infinite}
