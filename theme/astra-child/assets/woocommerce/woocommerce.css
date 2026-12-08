@@ -167,130 +167,164 @@
 	margin-right: 0.5rem;
 }
 
-/* ---------------------------------------------- My Account: header (PHP) */
+/* =============================================================== My Account
+ * One compact design for every brand. Colours: the brand's (Astra global colours). Corners: the theme's button radius
+ * (Customize → Global → Buttons, --wc-radius from inc/woocommerce.php); boxes use it up to 10px.
+ */
+.woocommerce-account {
+	--wc-box-radius: min(var(--wc-radius, 6px), 10px);
+	--wc-btn-radius: var(--wc-radius, 6px);
+	--at-ink: var(--wc-ink);
+	--at-line: color-mix(in srgb, var(--wc-accent) 8%, var(--wc-line));
+	--at-head: color-mix(in srgb, var(--wc-accent) 4%, var(--wc-bg));
+}
 
 .ast-header-account {
 	padding-bottom: 0.5rem;
 }
 
+/* ---------------------------------------------------------------- Frame */
+
 .woocommerce:has(.enable-customer-support) {
 	display: flex;
 	flex-wrap: wrap;
-	padding: 1rem;
-	margin: 4rem 3rem;
-	border: 0.063rem solid var(--wc-line);
-	border-radius: 0.25rem;
+	align-items: flex-start;
+	margin: 2.5rem 0;
+	padding: 1.25rem;
+	border: 1px solid var(--at-line);
+	border-radius: var(--wc-box-radius);
+	background: #fff;
 }
+
+/* ---------------------------------------------------- Header (PHP): profile · help */
 
 .enable-customer-support {
-	margin: 0 0 2rem;
+	display: flex;
 	width: 100%;
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: space-between;
-	gap: 0;
-	background: var(--wc-softer);
+	margin: 0 0 1.25rem;
+	border: 1px solid var(--at-line);
+	border-radius: var(--wc-box-radius);
+	background: var(--at-head);
+	overflow: hidden;
 }
-
 .enable-customer-support .support-profile {
-	width: 30%;
 	display: flex;
+	align-items: center;
 	gap: 0.75rem;
-	padding: 1rem 1.875rem 1rem 1rem;
-	border-right: 0.063rem solid var(--wc-line);
+	width: 32%;
+	padding: 0.9rem 1rem;
+	border-right: 1px solid var(--at-line);
 }
-
 .enable-customer-support .support-profile img {
-	height: 4rem;
-	width: 4rem;
-	border-radius: 0.25rem;
-	margin: 0 0 1rem;
+	flex: none;
+	width: 3rem;
+	height: 3rem;
+	margin: 0;
+	border-radius: var(--wc-box-radius);
+	object-fit: cover;
 }
-
 .enable-customer-support .shape-text {
 	flex: 1;
-	margin-top: 0.5rem;
+	min-width: 0;
 }
-
 .enable-customer-support .support-profile .shape-text h3 {
-	font-size: 1.25rem;
-	margin: 0 0 0.5rem;
-}
-
-.enable-customer-support .support-profile .shape-text p {
-	font-size: 1.125rem !important;
-	margin: 0 0 1.5rem;
-	color: var(--wc-muted);
-}
-
-.enable-customer-support .support-profile .shape-text a.sign-out {
-	color: var(--wc-accent-dark);
-	float: right;
-}
-
-.enable-customer-support .customer-support-img {
-	width: 70%;
-	border-radius: 0.25rem;
-	overflow: hidden;
-	padding: 0 1rem;
-	position: relative;
-	margin-top: 1rem;
-}
-
-.customer-support-img .support-team p:first-child {
-	margin: 0 0 0.5rem;
-	font-size: 1.5rem !important;
-	font-weight: 600;
-	color: var(--wc-muted);
-}
-
-.customer-support-img .support-team a {
+	margin: 0;
 	font-size: 1rem;
-	font-weight: 400;
+	line-height: 1.3;
 }
-
+.enable-customer-support .support-profile .shape-text p {
+	margin: 0.1rem 0 0;
+	color: var(--wc-muted);
+	font-size: 0.85rem !important;
+	line-height: 1.4;
+}
+.enable-customer-support .support-profile .shape-text a.sign-out {
+	display: inline-block;
+	margin-top: 0.2rem;
+	color: var(--wc-accent);
+	font-size: 0.8rem;
+	text-decoration: none;
+}
+.enable-customer-support .customer-support-img {
+	display: flex;
+	flex-direction: column;
+	justify-content: center;
+	width: 68%;
+	padding: 0.9rem 1.25rem;
+}
+.customer-support-img .support-team p:first-child {
+	margin: 0 0 0.25rem;
+	color: var(--wc-ink);
+	font-size: 1rem !important;
+	font-weight: 700;
+}
+.customer-support-img .support-team a {
+	color: var(--wc-accent);
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+.customer-support-img .support-team a:hover {
+	text-decoration: underline;
+}
 .customer-support-img .support-team section {
 	display: flex;
 }
-
 .customer-support-img .support-team section .icon-container {
 	display: none;
 }
 
-/* ----------------------------------------------------- My Account: menu */
+/* ----------------------------------------------------------------- Menu */
 
-.woocommerce-MyAccount-navigation {
-	padding-right: 1.875rem;
-	width: 25%;
+.woocommerce-account .woocommerce-MyAccount-navigation,
+.woocommerce-account .woocommerce-MyAccount-content {
+	box-sizing: border-box;
 }
-
+.woocommerce-account .woocommerce-MyAccount-navigation {
+	width: 22%;
+	padding-right: 1.25rem;
+}
+.woocommerce-account .woocommerce-MyAccount-navigation ul {
+	margin: 0;
+	padding: 0 !important;
+	list-style: none;
+}
 .woocommerce-MyAccount-navigation ul li {
 	position: relative;
+	margin: 0 0 2px;
 	border: none;
 }
-
-.woocommerce-MyAccount-navigation ul li a {
-	padding-left: 2.4rem !important;
+.woocommerce-account .woocommerce-MyAccount-navigation ul li a {
+	display: block;
+	padding: 0.5rem 0.75rem 0.5rem 2.3rem !important;
+	border-radius: var(--wc-box-radius);
+	color: var(--wc-ink);
+	font-size: 0.92rem;
+	line-height: 1.4;
+	text-decoration: none;
 }
-
-.woocommerce-MyAccount-navigation ul li.is-active a,
-.woocommerce-MyAccount-navigation ul li a:hover {
+.woocommerce-account .woocommerce-MyAccount-navigation ul li a:hover {
+	background: var(--wc-soft);
+	color: var(--wc-accent);
+}
+.woocommerce-account .woocommerce-MyAccount-navigation ul li.is-active a {
 	background: var(--wc-accent);
 	color: #fff;
-	border-radius: 0.188rem;
 }
-
 .woocommerce-MyAccount-navigation ul li::after {
-	font-family: WooCommerce;
-	display: inline-block;
 	position: absolute;
 	top: 50%;
 	left: 0.75rem;
+	display: inline-block;
+	color: var(--wc-muted);
+	font-family: WooCommerce;
+	font-size: 0.9rem;
 	transform: translateY(-50%);
+	pointer-events: none;
 }
-
-.woocommerce-MyAccount-navigation ul li.is-active::after,
 .woocommerce-MyAccount-navigation ul li:hover::after {
+	color: var(--wc-accent);
+}
+.woocommerce-MyAccount-navigation ul li.is-active::after {
 	color: #fff;
 }
 
@@ -357,19 +391,49 @@
 	content: "\ea46";
 }
 
-/* -------------------------------------------------- My Account: content */
+/* -------------------------------------------------------------- Content */
 
-.woocommerce-MyAccount-content h3 {
-	font-size: 1.4rem;
+.woocommerce-account .woocommerce-MyAccount-content {
+	width: 78%;
+	min-width: 0;
+	font-size: 0.95rem;
 }
-
+.woocommerce-account .woocommerce-MyAccount-content > p:first-child {
+	margin-top: 0;
+}
+.woocommerce-MyAccount-content h3 {
+	font-size: 1.15rem;
+}
 .woocommerce-MyAccount-content hr,
 .api-manager-download br {
 	display: none;
 }
 
-.woocommerce-Message--info.woocommerce-info {
-	margin-bottom: 2rem;
+/* Notices ("A product license key is used to …"): a slim line with the brand colour at its start. */
+.woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message, .woocommerce-Message) {
+	margin: 0 0 1rem;
+	padding: 0.65rem 1rem 0.65rem 2.6rem !important;
+	border: 1px solid var(--at-line) !important;
+	border-left: 3px solid var(--wc-accent) !important;
+	border-radius: var(--wc-box-radius);
+	background: var(--at-head);
+	box-shadow: none;
+	color: var(--wc-ink);
+	font-size: 0.88rem;
+	line-height: 1.5;
+}
+.woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message, .woocommerce-Message)::before {
+	top: 50% !important;
+	left: 0.9rem;
+	color: var(--wc-accent);
+	transform: translateY(-50%);
+}
+.woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message) .button {
+	float: right;
+	margin: -0.2rem 0 0 1rem;
+	padding: 0.3rem 0.8rem;
+	border-radius: var(--wc-btn-radius);
+	font-size: 0.8rem;
 }
 
 .woocommerce table.shop_table,
@@ -378,56 +442,51 @@
 	border: none;
 	padding: 0.5rem;
 }
-
 .woocommerce table.shop_table thead th {
 	font-size: 1rem;
 	background: #fff;
 	border: none;
 }
-
 .woocommerce table.shop_table .woocommerce-button {
 	padding: 0.563rem 1rem !important;
 }
 
 /*
- * Account tables (Orders, Subscriptions, License keys and Downloads of WooCommerce API Manager): a white card with a
- * soft header row, the number as a bold link, the status as a pill, the actions as small buttons on one line. On a
- * phone every row is a card of label/value lines (WooCommerce's shop_table_responsive data-title labels).
+ * Tables (Orders, Subscriptions, License keys and Downloads of WooCommerce API Manager): a bordered box with a soft
+ * header row, the number as a bold link, the status with a coloured dot, the actions as small buttons on one line.
+ * Below 921px every row is a box of label/value lines (WooCommerce's data-title labels).
  */
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table {
-	--at-ink: var(--wc-ink);
-	--at-line: color-mix(in srgb, var(--wc-accent) 8%, var(--wc-line));
-	--at-head: color-mix(in srgb, var(--wc-accent) 4%, var(--wc-bg));
 	width: 100%;
-	margin: 0 0 2rem;
+	max-width: 100%;
+	margin: 0 0 1.5rem;
 	padding: 0 !important;
 	border: 1px solid var(--at-line) !important;
 	border-collapse: separate;
 	border-spacing: 0;
-	border-radius: 16px;
+	border-radius: var(--wc-box-radius);
 	overflow: hidden;
 	background: #fff;
-	box-shadow: 0 1px 2px var(--wc-shadow), 0 8px 24px var(--wc-shadow);
-	font-size: 0.95rem;
-	line-height: 1.5;
+	font-size: 0.9rem;
+	line-height: 1.45;
 }
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table thead th {
-	padding: 0.95rem 1.1rem !important;
+	padding: 0.6rem 0.85rem !important;
 	border: 0 !important;
 	border-bottom: 1px solid var(--at-line) !important;
 	background: var(--at-head) !important;
 	color: var(--wc-muted);
-	font-size: 0.75rem !important;
+	font-size: 0.72rem !important;
 	font-weight: 700;
-	letter-spacing: 0.06em;
+	letter-spacing: 0.05em;
+	text-align: left;
 	text-transform: uppercase;
 	white-space: nowrap;
-	text-align: left;
 	vertical-align: middle;
 }
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody th,
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table tbody td {
-	padding: 1rem 1.1rem !important;
+	padding: 0.65rem 0.85rem !important;
 	border: 0 !important;
 	border-top: 1px solid var(--at-line) !important;
 	background: transparent;
@@ -473,7 +532,7 @@
 	font-weight: 700;
 }
 
-/* Status: a pill, coloured by the row's status class. */
+/* Status: a coloured dot by the row's status class. */
 .woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-status,
 .woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-status {
 	white-space: nowrap;
@@ -482,12 +541,12 @@
 .woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-status::before {
 	content: "";
 	display: inline-block;
-	width: 0.5rem;
-	height: 0.5rem;
-	margin-right: 0.5rem;
+	width: 0.45rem;
+	height: 0.45rem;
+	margin-right: 0.45rem;
 	border-radius: 50%;
 	background: var(--wc-muted);
-	vertical-align: 0.05em;
+	vertical-align: 0.08em;
 }
 .woocommerce-account .woocommerce-orders-table__row--status-completed .woocommerce-orders-table__cell-order-status::before,
 .woocommerce-account .woocommerce-orders-table__row--status-active .woocommerce-orders-table__cell-subscription-status::before,
@@ -528,20 +587,20 @@
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.4rem;
-	min-height: 2.25rem;
-	margin: 0.15rem 0 0.15rem 0.35rem !important;
-	padding: 0.45rem 1rem !important;
+	gap: 0.35rem;
+	min-height: 0;
+	margin: 0.1rem 0 0.1rem 0.3rem !important;
+	padding: 0.35rem 0.8rem !important;
 	border: 1px solid var(--wc-accent) !important;
-	border-radius: 999px !important;
+	border-radius: var(--wc-btn-radius) !important;
 	background: var(--wc-accent) !important;
 	color: #fff !important;
-	font-size: 0.85rem !important;
+	font-size: 0.8rem !important;
 	font-weight: 600 !important;
-	line-height: 1.2 !important;
+	line-height: 1.25 !important;
 	text-decoration: none !important;
 	white-space: nowrap;
-	transition: background-color 0.2s, border-color 0.2s, color 0.2s, box-shadow 0.2s;
+	transition: background-color 0.2s, border-color 0.2s, color 0.2s;
 }
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .button:hover,
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button:hover,
@@ -549,7 +608,6 @@
 .woocommerce-account .woocommerce-MyAccount-content .api-manager-download a:hover {
 	border-color: var(--wc-accent-dark) !important;
 	background: var(--wc-accent-dark) !important;
-	box-shadow: 0 4px 12px color-mix(in srgb, var(--wc-accent) 30%, transparent);
 }
 /* A second action (Invoice, Cancel …): outlined. */
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .button ~ .button,
@@ -561,7 +619,6 @@
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .woocommerce-button ~ .woocommerce-button:hover {
 	background: var(--wc-soft) !important;
 	color: var(--wc-accent-dark) !important;
-	box-shadow: none;
 }
 
 /* ---- License keys (WooCommerce API Manager) ---- */
@@ -569,31 +626,28 @@
 	font-variant-numeric: tabular-nums;
 }
 #product-order-api-key-header {
-	background: var(--at-head, var(--wc-bg));
-	font-size: 0.75rem;
+	background: var(--at-head);
+	font-family: inherit;
+	font-size: 0.72rem;
 	font-weight: 700;
+	letter-spacing: 0.05em;
 	color: var(--wc-muted);
-	padding: 0.95rem 1.1rem;
+	padding: 0.6rem 0.85rem;
 }
-/* The key: a monospace chip that breaks anywhere instead of making a tall narrow column. */
+/* The key: monospace, broken anywhere so it never widens the table. */
 .woocommerce-account .my_account_api_manager .api-manager-key,
 .woocommerce-account .my_account_api_manager td.api-manager-product-order-api-key {
-	min-width: 12rem;
 	font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-	font-size: 0.8rem;
+	font-size: 0.75rem;
 	line-height: 1.45;
 	word-break: break-all;
 	color: var(--at-ink);
 }
-/* The date and its View button in one row. */
-.woocommerce-account .my_account_api_manager .api-manager-expire {
-	white-space: nowrap;
-}
 .woocommerce-account .my_account_api_manager td.api-manager-expire .button {
-	margin-left: 0.75rem !important;
+	margin-left: 0.5rem !important;
 }
-/* The sites a key is activated on: one light row each under the product, the site first, the date under it in
-   grey, Delete (outlined, red) at the end. */
+/* The sites a key is activated on: one row each under the product, the site and its date, Delete (red outline) at
+   the end. Plain white, a dashed line between them. */
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains,
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains tbody {
 	width: 100%;
@@ -603,40 +657,39 @@
 	box-shadow: none;
 	background: transparent;
 }
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td {
-	padding: 0.75rem 1.1rem 0.75rem 2.25rem !important;
-	border-top: 1px dashed var(--at-line) !important;
-	background: color-mix(in srgb, var(--wc-accent) 3%, #fff) !important;
-	color: var(--wc-muted);
-	font-size: 0.85rem;
-	line-height: 1.55;
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table tr:has(.api-manager-domains) > td {
+	padding: 0 !important;
 }
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td::first-line {
-	color: var(--at-ink);
-	font-weight: 600;
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td {
+	padding: 0.5rem 0.85rem 0.5rem 1.6rem !important;
+	border-top: 1px dashed var(--at-line) !important;
+	background: transparent !important;
+	color: var(--wc-muted);
+	font-size: 0.82rem;
+	line-height: 1.5;
 }
 .woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form {
-	float: right;
-	margin: 0 0 0 1rem;
+	display: inline;
+	margin: 0;
 }
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form .button,
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form button,
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form input[type="submit"] {
-	min-height: 2rem;
-	margin: 0 !important;
-	padding: 0.35rem 0.85rem !important;
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains :is(form, .button, button, input[type="submit"]) {
+	float: right;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains :is(.button, button, input[type="submit"]) {
+	margin: 0 0 0 0.75rem !important;
+	padding: 0.25rem 0.7rem !important;
 	border: 1px solid #fecaca !important;
 	background: #fff !important;
 	color: #dc2626 !important;
-	font-size: 0.8rem !important;
+	font-size: 0.75rem !important;
 }
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form .button:hover,
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form button:hover,
-.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains form input[type="submit"]:hover {
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains :is(form, .button, button, input[type="submit"]) :is(.button, button, input[type="submit"]) {
+	float: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains :is(.button, button, input[type="submit"]):hover {
 	border-color: #dc2626 !important;
 	background: #dc2626 !important;
 	color: #fff !important;
-	box-shadow: none;
 }
 
 /* ---- Downloads ---- */
@@ -648,20 +701,125 @@
 .woocommerce-account .woocommerce-MyAccount-content .api-manager-download a::before,
 .woocommerce-account .woocommerce-MyAccount-content .download-file a::before {
 	content: "";
-	width: 0.95rem;
-	height: 0.95rem;
+	width: 0.85rem;
+	height: 0.85rem;
 	background: currentColor;
 	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
 	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 20h14'/%3E%3C/svg%3E") center / contain no-repeat;
 }
 
-/* ---- Phones and tablets: every row a card. 921px is where WooCommerce's own phone table starts on Astra
-   (woocommerce-smallscreen.css: Astra's tablet breakpoint), so the cards and its labels change together. ---- */
+/* ---- Addresses: a box each, the title and its Edit button on one line ---- */
+.woocommerce-account .woocommerce-Addresses {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+	gap: 1rem;
+	margin-top: 0.75rem;
+}
+.woocommerce-account .woocommerce-Addresses::before,
+.woocommerce-account .woocommerce-Addresses::after {
+	content: none;
+}
+.woocommerce-account .woocommerce-Addresses .woocommerce-Address {
+	float: none;
+	width: auto !important;
+	max-width: none;
+	margin: 0;
+	padding: 0;
+	border: 1px solid var(--at-line);
+	border-radius: var(--wc-box-radius);
+	background: #fff;
+	overflow: hidden;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.75rem;
+	margin: 0;
+	padding: 0.6rem 0.85rem;
+	border: 0;
+	border-bottom: 1px solid var(--at-line);
+	background: var(--at-head);
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title::before,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title::after {
+	content: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title h2,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title h3 {
+	margin: 0;
+	font-size: 1rem;
+	line-height: 1.3;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title a.edit,
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title a {
+	float: none;
+	flex: none;
+	padding: 0.3rem 0.75rem;
+	border: 1px solid var(--wc-accent);
+	border-radius: var(--wc-btn-radius);
+	color: var(--wc-accent);
+	font-size: 0.8rem;
+	font-weight: 600;
+	line-height: 1.25;
+	text-decoration: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title a:hover {
+	background: var(--wc-accent);
+	color: #fff;
+}
+.woocommerce-account .woocommerce-MyAccount-content address {
+	margin: 0;
+	padding: 0.75rem 0.85rem !important;
+	border: 0;
+	background: #fff;
+	color: var(--wc-ink);
+	font-size: 0.9rem;
+	font-style: normal;
+	line-height: 1.6;
+}
+.woocommerce-customer-details .woocommerce-column__title {
+	border: none !important;
+}
+
+/* ---- Account details and address forms ---- */
+.woocommerce-EditAccountForm.edit-account p:not(.form-row) {
+	text-align: right;
+}
+.woocommerce-account .woocommerce-MyAccount-content form :is(input.input-text, input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select, textarea) {
+	padding: 0.55rem 0.75rem;
+	border: 1px solid var(--at-line) !important;
+	border-radius: var(--wc-box-radius);
+	background: #fff !important;
+	font-size: 0.92rem;
+	box-shadow: none;
+}
+.woocommerce-account .woocommerce-MyAccount-content form :is(input, select, textarea):focus {
+	border-color: var(--wc-accent) !important;
+	outline: 0;
+	box-shadow: 0 0 0 3px color-mix(in srgb, var(--wc-accent) 15%, transparent);
+}
+.woocommerce-account .woocommerce-MyAccount-content form label {
+	padding-bottom: 0.3rem !important;
+	font-size: 0.88rem;
+	font-weight: 600;
+}
+.woocommerce-account .woocommerce-MyAccount-content form fieldset {
+	margin: 1rem 0;
+	padding: 0.85rem 1rem 0.25rem;
+	border: 1px solid var(--at-line);
+	border-radius: var(--wc-box-radius);
+}
+.woocommerce-account .woocommerce-MyAccount-content form .button {
+	padding: 0.55rem 1.25rem;
+	border-radius: var(--wc-btn-radius);
+}
+
+/* ---- Below 921px (Astra's tablet width, where WooCommerce's own phone table starts): every row a box ---- */
 @media (max-width: 921px) {
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive {
 		border: 0 !important;
 		background: transparent;
-		box-shadow: none;
 		overflow: visible;
 	}
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive thead {
@@ -669,11 +827,10 @@
 	}
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody tr {
 		display: block;
-		margin-bottom: 0.9rem;
+		margin-bottom: 0.6rem;
 		border: 1px solid var(--at-line);
-		border-radius: 14px;
+		border-radius: var(--wc-box-radius);
 		background: #fff;
-		box-shadow: 0 1px 2px var(--wc-shadow);
 		overflow: hidden;
 	}
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table_responsive tbody th,
@@ -682,7 +839,7 @@
 		justify-content: space-between;
 		align-items: center;
 		gap: 0.3rem;
-		padding: 0.7rem 1rem !important;
+		padding: 0.5rem 0.85rem !important;
 		border-top: 1px solid var(--at-line) !important;
 		text-align: right !important;
 		white-space: normal;
@@ -700,7 +857,7 @@
 		margin-right: auto;
 		padding-right: 1rem;
 		color: var(--wc-muted);
-		font-size: 0.75rem;
+		font-size: 0.72rem;
 		font-weight: 700;
 		letter-spacing: 0.05em;
 		text-transform: uppercase;
@@ -717,12 +874,11 @@
 		box-shadow: none;
 		vertical-align: baseline;
 	}
-	/* The nested rows of the sites a key is activated on: part of the key's card, not cards of their own. */
+	/* The nested rows of the sites a key is activated on: part of the key's box, not boxes of their own. */
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains tr {
 		margin: 0;
 		border: 0;
 		border-radius: 0;
-		box-shadow: none;
 	}
 	.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-order-actions,
 	.woocommerce-account .woocommerce-MyAccount-content .woocommerce-orders-table__cell-subscription-actions {
@@ -731,72 +887,35 @@
 	}
 	.woocommerce-account .woocommerce-MyAccount-content table.shop_table .api-manager-domains td {
 		display: block !important;
-		padding-left: 1rem !important;
+		padding-left: 0.85rem !important;
 		text-align: left !important;
 	}
+	/* The menu above the content, full width. */
+	.woocommerce-account .woocommerce-MyAccount-navigation,
+	.woocommerce-account .woocommerce-MyAccount-content {
+		width: 100%;
+		padding-right: 0;
+	}
+	.woocommerce-account .woocommerce-MyAccount-navigation {
+		margin-bottom: 1rem;
+	}
 }
 
-.woocommerce-account .woocommerce-MyAccount-content {
-	width: 70%;
-}
-
-.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title,
-.woocommerce-account .woocommerce-MyAccount-content address {
-	background: #fff;
-	border: none;
-}
-
-.woocommerce-account .woocommerce-MyAccount-content .woocommerce-Address-title a {
-	border: 0.063rem solid;
-	border-radius: 0.313rem;
-	padding: 0.313rem 0.938em;
-	font-size: 1rem;
-}
-
-.woocommerce .addresses .title .edit,
-.woocommerce-account .addresses .title .edit {
-	float: left;
-	padding: 0 0.625rem;
-}
-
-.woocommerce-account address {
-	padding-top: 0.313rem !important;
-}
-
-.woocommerce-customer-details .woocommerce-column__title {
-	border: none !important;
-}
-
-.woocommerce-EditAccountForm.edit-account p:not(.form-row) {
-	text-align: right;
-}
-
-form.edit-account input {
-	border: none;
-	background: var(--wc-soft) !important;
-	border-radius: 0.313rem;
-}
-
-form.edit-account label {
-	padding-bottom: 0.6rem !important;
-}
-
-/* ------------------------------------------------------------------ Phone */
-
-@media only screen and (max-width: 600px) {
+@media (max-width: 600px) {
+	.woocommerce:has(.enable-customer-support) {
+		margin: 1.25rem 0;
+		padding: 0.75rem;
+	}
 	.enable-customer-support {
 		flex-direction: column;
-		padding: 1rem 0;
 	}
-
 	.enable-customer-support .support-profile,
 	.enable-customer-support .customer-support-img {
 		width: 100% !important;
 	}
-
-	.woocommerce-MyAccount-navigation ul,
-	.woocommerce-MyAccount-navigation {
-		padding: 0 !important;
+	.enable-customer-support .support-profile {
+		border-right: 0;
+		border-bottom: 1px solid var(--at-line);
 	}
 }
 

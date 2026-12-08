@@ -207,6 +207,17 @@ add_filter(
 
 /* ------------------------------------------------------------------ Assets */
 
+/**
+ * The theme's corner radius for WooCommerce pages: the button radius of Customize → Global → Buttons (Astra), the
+ * same on the site's buttons. woocommerce.css uses it for buttons, and up to 10px for boxes (--wc-radius).
+ */
+function astra_child_wc_radius() {
+	$fields = function_exists( 'astra_get_option' ) ? astra_get_option( 'button-radius-fields' ) : null;
+	$top    = is_array( $fields ) && isset( $fields['desktop']['top'] ) && '' !== $fields['desktop']['top'] ? (float) $fields['desktop']['top'] : 6;
+	$unit   = is_array( $fields ) && ! empty( $fields['desktop-unit'] ) && in_array( $fields['desktop-unit'], array( 'px', 'em', 'rem', '%' ), true ) ? $fields['desktop-unit'] : 'px';
+	return $top . $unit;
+}
+
 // On WooCommerce pages only, before the brand's style.css (priority 30), so a brand can still override it.
 add_action(
 	'wp_enqueue_scripts',
@@ -220,6 +231,7 @@ add_action(
 		wp_add_inline_style(
 			'astra-child-woocommerce',
 			'@font-face{font-family:"WooCommerce";src:url("' . esc_url( $fonts . 'WooCommerce.woff2' ) . '") format("woff2"),url("' . esc_url( $fonts . 'WooCommerce.woff' ) . '") format("woff");font-weight:400;font-style:normal;font-display:block}'
+			. ':root{--wc-radius:' . astra_child_wc_radius() . '}'
 		);
 	},
 	25

@@ -25,3 +25,40 @@
 	window.addEventListener( 'resize', update );
 	window.addEventListener( 'load', update );
 } )();
+
+/*
+ * A category icon whose image does not load (an address from an old domain, a deleted file, an SVG the server does
+ * not serve): a folder icon in the brand colour instead of the browser's broken-image box, on every brand.
+ */
+( function () {
+	'use strict';
+
+	var FOLDER = '<svg class="betterdocs-folder-icon" viewBox="0 0 24 24" aria-hidden="true" style="fill:none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4.4l2 2.2h8.6A1.5 1.5 0 0 1 21 9.7v8.8a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 18.5z"/></svg>';
+
+	function replace( img ) {
+		if ( ! img.parentNode ) {
+			return;
+		}
+		var box = document.createElement( 'span' );
+		box.innerHTML = FOLDER;
+		img.parentNode.replaceChild( box.firstChild, img );
+	}
+
+	function check() {
+		var imgs = document.querySelectorAll( '.betterdocs-wrapper .betterdocs-category-icon img, .betterdocs-category-grid-wrapper .betterdocs-category-icon img' );
+		for ( var i = 0; i < imgs.length; i++ ) {
+			var img = imgs[ i ];
+			if ( ! img.getAttribute( 'src' ) || ( img.complete && 0 === img.naturalWidth ) ) {
+				replace( img );
+			} else if ( ! img.complete ) {
+				img.addEventListener( 'error', replace.bind( null, img ), { once: true } );
+			}
+		}
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', check );
+	} else {
+		check();
+	}
+} )();
