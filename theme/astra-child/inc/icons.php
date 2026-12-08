@@ -28,23 +28,34 @@ function astra_child_kadence_icons( $slug, $prefix ) {
 	if ( ! $ok ) {
 		return array();
 	}
-	foreach ( $doc->getElementsByTagName( 'symbol' ) as $symbol ) {
-		$shapes = array();
-		foreach ( $symbol->childNodes as $node ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+	// The shapes of a node, groups (<g fill="none" stroke="currentColor">) flattened: Kadence draws one level of
+	// shapes, so a group's attributes go onto each of its shapes (a shape's own attributes win).
+	$flatten = static function ( $parent, $inherited ) use ( &$flatten ) {
+		$out = array();
+		foreach ( $parent->childNodes as $node ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 			if ( XML_ELEMENT_NODE !== $node->nodeType ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 				continue;
 			}
-			$attrs = array();
+			$attrs = $inherited;
 			foreach ( $node->attributes as $attr ) {
 				$attrs[ $attr->name ] = $attr->value;
 			}
-			$shapes[] = array(
+			if ( 'g' === $node->localName ) { // phpcs:ignore WordPress.NamingConventions.ValidVariableName
+				unset( $attrs['transform'], $attrs['id'], $attrs['class'] );
+				$out = array_merge( $out, $flatten( $node, $attrs ) );
+				continue;
+			}
+			$out[] = array(
 				'nE'  => $node->localName, // phpcs:ignore WordPress.NamingConventions.ValidVariableName
 				'aBs' => $attrs,
 			);
 		}
+		return $out;
+	};
+	foreach ( $doc->getElementsByTagName( 'symbol' ) as $symbol ) {
+		$shapes = $flatten( $symbol, array() );
 		if ( $shapes ) {
-			$box = $symbol->getAttribute( 'viewBox' );
+			$box = $symbol->getAttribute( 'viewBox' ) ? $symbol->getAttribute( 'viewBox' ) : $symbol->getAttribute( 'viewbox' );
 
 			$cache[ $slug ][ 'fe_kit-' . $prefix . '-' . $symbol->getAttribute( 'id' ) ] = array(
 				'vB' => $box ? $box : '0 0 24 24',

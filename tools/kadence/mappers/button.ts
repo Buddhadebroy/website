@@ -1,5 +1,5 @@
 /** Links with text only (a.btn, text links, menu links) → Kadence Buttons + Single Button. */
-import type { Element } from "domhandler";
+import type { ChildNode, Element } from "domhandler";
 import { decodeHTML } from "entities";
 import { button, buttons } from "../blocks.ts";
 import { buttonAttrs } from "../style-map.ts";
@@ -17,15 +17,36 @@ const innerText = (a: Element): Element => {
  * A sprite icon at the start or end of the button's text → Kadence's own button icon (the brand's icons are
  * registered with Kadence as fe_kit-<prefix>-<name>, inc/icons.php), not an icon inside the text.
  */
-function buttonIcon(a: Element, ctx: ConvertContext): { icon?: string; iconSide?: string; nodes: Element["children"] } {
+/** A sprite icon in a box: <svg><use href="#name"/></svg>, with or without the "i" class iconName() asks for. */
+function spriteIcon(el: Element): string | null {
+  if (el.name !== "svg") return null;
+  const kids = el.children.filter(isElement);
+  const href = kids.length === 1 && kids[0].name === "use" ? (kids[0].attribs.href ?? kids[0].attribs["xlink:href"] ?? "") : "";
+  return href.startsWith("#") ? href.slice(1) : null;
+}
+
+function buttonIcon(a: Element, ctx: ConvertContext, buttonClass?: string): { icon?: string; iconSide?: string; nodes: Element["children"] } {
   const nodes = a.children.filter((c) => !(c.type === "text" && !c.data.trim()));
-  const icons = nodes.filter((c) => isElement(c) && !!iconName(c as Element));
+  // An icon alone in a box (<span class="dd-ic"><svg><use href="#i-loop"/></svg></span>): the box's look goes with it
+  // (its CSS is copied to Kadence's icon wrapper, see SvgStore.iconWraps), only for a button with a class of its own.
+  const boxed = (c: ChildNode): Element | undefined => {
+    if (!isElement(c) || !buttonClass || !c.attribs.class) return undefined;
+    const kids = c.children.filter((k) => !(k.type === "text" && !k.data.trim()));
+    return kids.length === 1 && isElement(kids[0]) && spriteIcon(kids[0]) ? kids[0] : undefined;
+  };
+  const icons = nodes.filter((c) => (isElement(c) && !!iconName(c as Element)) || !!boxed(c));
   if (icons.length !== 1 || nodes.length < 2) return { nodes: a.children };
-  const svg = icons[0] as Element;
-  const name = iconName(svg)!;
-  const at = nodes.indexOf(svg);
+  const node = icons[0] as Element;
+  const svg = boxed(node) ?? node;
+  const name = (iconName(svg) ?? spriteIcon(svg))!;
+  const at = nodes.indexOf(node);
   if ((at !== 0 && at !== nodes.length - 1) || !ctx.svgs.iconSvg(name)) return { nodes: a.children };
-  return { icon: `fe_kit-${ctx.prefix}-${name}`, iconSide: at === 0 ? "left" : undefined, nodes: a.children.filter((c) => c !== svg) };
+  if (svg !== node) {
+    const box = node.attribs.class.split(/\s+/).filter(Boolean)[0];
+    if (!ctx.svgs.iconWraps.has(box)) ctx.svgs.iconWraps.set(box, new Set());
+    ctx.svgs.iconWraps.get(box)!.add(buttonClass!);
+  }
+  return { icon: `fe_kit-${ctx.prefix}-${name}`, iconSide: at === 0 ? "left" : undefined, nodes: a.children.filter((c) => c !== node) };
 }
 
 const styledByClass = (className?: string) => !!className && className.split(/\s+/).some((c) => c && !/^kit-/.test(c));
@@ -37,7 +58,7 @@ export function buttonGroup(links: Element[], ctx: ConvertContext): string {
     ctx.stats.blocks++;
     const info = blockInfo(a, ctx, "button", "a", ["href", "target"]);
     const inner = innerText(a);
-    const ic = buttonIcon(inner, ctx);
+    const ic = buttonIcon(inner, ctx, (info.className ?? "").split(/\s+/).find((c) => c && !/^kit-/.test(c)));
     return button(ctx.nextId(), {
       // A copied Kadence button already holds Kadence's <span class="kt-btn-inner-text">: only its content.
       text: ic.icon ? richNodes(ic.nodes, ctx.svgs) : richText(inner, ctx.svgs),

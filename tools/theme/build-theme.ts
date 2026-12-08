@@ -33,7 +33,7 @@ import { iconSprite } from "../kadence/svg-store.ts";
 import { isMediaImage, mediaName } from "../kadence/rewrite.ts";
 import { Tokenizer } from "../kadence/tokens.ts";
 import { baseClass, primaryButton, primaryClass } from "../kadence/buttons.ts";
-import { editorMainCss, editorRevealCss, graphicCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
+import { editorMainCss, editorRevealCss, graphicCss, headerBlockCss, inlineClasses, jsClasses, rewriteCss } from "../kadence/css.ts";
 
 const isExternal = (u: string) => /^(?:https?:)?\/\//.test(u);
 /** WordPress ships jQuery, so the site's own copy is not needed. */
@@ -279,9 +279,10 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       if (!existsSync(file)) continue;
       const source = readFileSync(file, "utf8");
       inlineClasses(source).forEach((c) => inline.add(c));
-      writeFileSync(file, rewriteCss(source, kadence.entries, { layer: "site" }));
+      const blocksCss = (css: string) => headerBlockCss(css, kadence.svgs.iconWraps, kadence.header.panelIds ?? []);
+      writeFileSync(file, blocksCss(rewriteCss(source, kadence.entries, { layer: "site" })));
       // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/class-brand.php).
-      const editorCss = editorMainCss(rewriteCss(source, kadence.entries));
+      const editorCss = editorMainCss(blocksCss(rewriteCss(source, kadence.entries)));
       const reveal = editorRevealCss(editorCss, toggled, present);
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
@@ -310,7 +311,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     }
     if (h.astra) {
       writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: h.astra.settings, logo: h.astra.logo ?? null, palette: kadence.palette }, null, 1) + "\n");
-      writeFileSync(join(stage, "assets", "kit", "header-site.css"), h.astra.css);
+      writeFileSync(join(stage, "assets", "kit", "header-site.css"), headerBlockCss(h.astra.css, kadence.svgs.iconWraps, []));
     }
     if (h.footer) writeFileSync(join(pdir, "footer.html"), h.footer);
     // Sections shared by several pages: the theme makes each a synced pattern (inc/class-brand.php).

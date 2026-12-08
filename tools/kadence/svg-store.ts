@@ -28,6 +28,12 @@ export class SvgStore {
   readonly icons = new Set<string>();
   readonly drawings = new Map<string, string>();
   private symbols?: Map<string, { view: string; inner: string }>;
+  /**
+   * Icon boxes that became Kadence's own button icon (<a class="dd-i"><span class="dd-ic"><svg>…): box class →
+   * classes of the buttons. The site CSS for the box is copied to Kadence's icon wrapper in those buttons
+   * (tools/theme/build-theme.ts, css.ts iconWrapCss).
+   */
+  readonly iconWraps = new Map<string, Set<string>>();
   /** The page's computed styles (capture.ts), for the size and colour each SVG had on the site. */
   computed?: Map<string, Computed>;
 

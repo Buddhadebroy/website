@@ -80,6 +80,8 @@ export interface HeaderParts {
   astra?: AstraHeader;
   /** Footer block code (synced pattern). */
   footer?: string;
+  /** Ids of the mega menu panels and the header elements around them (css.ts headerBlockCss). */
+  panelIds?: string[];
 }
 
 /** Page key: index.html → home, pricing.html → pricing. */
@@ -439,6 +441,9 @@ function headerParts(
     out.menu = built.menu;
     out.megas = built.megas;
     out.linkClass = built.linkClass || undefined;
+    const ids = new Set<string>();
+    for (const panel of built.panels) for (let p: Element | null = panel; p && p.type === "tag"; p = p.parent as Element | null) if (p.attribs.id) ids.add(p.attribs.id);
+    if (ids.size) out.panelIds = [...ids];
     // Classes only the header uses: its CSS rules are moved onto Astra's header.
     const classesOf = (nodes: ChildNode[]) => new Set(findAll(() => true, nodes).flatMap((e) => (e.attribs.class ?? "").split(/\s+/).filter(Boolean)));
     const elsewhere = classesOf([...(main ? [main] : []), ...after]);
@@ -454,7 +459,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v10").update(html); // v10: stroke colour of icons
+  const hash = createHash("md5").update("v11").update(html); // v11: paint of SVG shapes (shapeFill …)
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));

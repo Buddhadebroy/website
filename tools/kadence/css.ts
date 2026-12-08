@@ -683,3 +683,53 @@ export function graphicCss(css: string, own: Set<string>): string {
   }
   return root.toString().trim();
 }
+
+/** Kadence's wrapper around a button's own icon: kb-svg-icon-wrap on the site, the same or kt-btn-svg-icon in the editor. */
+const BUTTON_ICON = ":is(.kb-svg-icon-wrap, .kt-btn-svg-icon)";
+
+/**
+ * Site CSS for the converter's Kadence blocks, after the CSS rewrite:
+ *   - icon boxes that became Kadence's own button icon (SvgStore.iconWraps, ".dd-ic" in "a.dd-i"): every rule for the
+ *     box also styles Kadence's icon wrapper in those buttons (".dd-ic" → ":is(.dd-ic, .dd-i <icon wrapper>)");
+ *   - mega menu panels (header ids around them: "#menu .dd-i"): Astra's menu has no such element, the theme's panel
+ *     (.kit-mega-panel, also on the editor's canvas) stands in for it ("#menu" → ":is(#menu, .kit-mega-panel)"),
+ *     before a descendant only.
+ */
+export function headerBlockCss(css: string, iconWraps: Map<string, Set<string>>, panelIds: string[]): string {
+  if (!iconWraps.size && !panelIds.length) return css;
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return css;
+  }
+  const esc = (s: string) => s.replace(/[-/\\^$*+?.()|[\]{}]/g, "\\$&");
+  const boxes = [...iconWraps].map(([box, btns]) => ({ re: new RegExp(`\\.${esc(box)}(?![\\w-])`, "g"), to: `:is(.${box}, ${[...btns].map((b) => `.${b} ${BUTTON_ICON}`).join(", ")})` }));
+  const ids = panelIds.map((id) => new RegExp(`#${esc(id)}(?![\\w-])(?=\\s+(?![>+~]))`, "g"));
+  root.walkRules((rule) => {
+    if (isKeyframes(rule)) return;
+    let sel = rule.selector;
+    for (const b of boxes) sel = sel.replace(b.re, b.to);
+    // Per selector: what comes before the id ("".v3 #menu …") may be the panel itself (it carries the scope classes,
+    // "v3 dd-panel"), or around it.
+    sel = sel
+      .split(/,(?![^(]*\))/)
+      .map((one) => {
+        panelIds.forEach((id, i) => {
+          const m = ids[i].exec(one);
+          ids[i].lastIndex = 0;
+          if (!m) return;
+          const before = one.slice(0, m.index).trim();
+          const after = one.slice(m.index + m[0].length);
+          if (/[>+~]$/.test(before)) return;
+          one = before
+            ? `:is(${before} #${id}, ${before}.kit-mega-panel, ${before} .kit-mega-panel)${after}`
+            : `:is(#${id}, .kit-mega-panel)${after}`;
+        });
+        return one;
+      })
+      .join(",");
+    if (sel !== rule.selector) rule.selector = sel;
+  });
+  return root.toString();
+}
