@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 <div class="wx-bar"><i></i><i></i><i></i><span>yourbusiness.com</span></div>
 <div class="wx-body">
 <div class="wx-nav"><b></b><s></s><s></s><s></s><em></em></div>
-<div class="wx-hero"><div><div class="wx-h"></div><div class="wx-h g"></div><div class="wx-p"></div><div class="wx-p s"></div><span class="wx-cta"></span></div><div class="wx-img"><img src="/wp-content/uploads/thegreyparrots-parrot.png" alt width="350" height="300"></div></div>
+<div class="wx-hero"><div><div class="wx-h"></div><div class="wx-h g"></div><div class="wx-p"></div><div class="wx-p s"></div><span class="wx-cta"></span></div><div class="wx-img"><img src="https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" alt width="350" height="300"></div></div>
 <div class="wx-cards"><div></div><div></div><div></div></div>
 </div>
 </div>

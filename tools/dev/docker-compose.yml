@@ -29,6 +29,8 @@ services:
       - wp:/var/www/html
       - ../../theme:/kit:ro
       - ./setup.sh:/setup.sh:ro
+      # WP-CLI's default 128 MB is not enough once WooCommerce and BetterDocs are active.
+      - ./php-cli.ini:/usr/local/etc/php/conf.d/zz-memory.ini:ro
     entrypoint: ["bash", "/setup.sh"]
     profiles: [tools]
 volumes: { db: {}, wp: {} }

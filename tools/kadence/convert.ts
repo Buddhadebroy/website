@@ -211,7 +211,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = join(SITES, site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs);
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs, config.theme.media);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
   mkdirSync(out, { recursive: true });

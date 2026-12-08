@@ -42,7 +42,11 @@ function phpLink(v: string, base: string, phpLinks: Record<string, string>): str
   return fn ? phpLinks[fn[1]] : undefined;
 }
 
-export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Record<string, string> = {}, slugs: Record<string, string> = {}): Rewriter {
+/**
+ * @param media site images that already are in the Media Library under another name: their path in the site
+ *   (assets/img/parrot.png) → the uploaded file's address. Used as it is, nothing to upload for them.
+ */
+export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Record<string, string> = {}, slugs: Record<string, string> = {}, media: Record<string, string> = {}): Rewriter {
   const base = home.endsWith("/") ? home : home + "/";
   const url = (v: string) => {
     const php = phpLink(v, base, phpLinks);
@@ -50,6 +54,7 @@ export function rewriter(themeUrl: string, home = "/", brand = "", phpLinks: Rec
     if (/^(?:[a-z][a-z0-9+.-]*:|\/\/|#|\/)/i.test(v)) return v; // absolute, protocol, anchor or root path
     const clean = v.replace(/^\.\//, "");
     const [path, rest = ""] = clean.split(/(?=[?#])/);
+    if (media[path]) return media[path] + rest;
     if (brand && isMediaImage(path)) return `${base}wp-content/uploads/${mediaName(brand, path)}${rest}`;
     if (clean.startsWith("assets/")) return `${themeUrl}/${clean}`;
     const m = /^([\w-]+)\.html((?:[?#].*)?)$/.exec(clean);

@@ -75,6 +75,8 @@ ${ctx.read("footer.html")}
     // Repeated sections (What clients say, Questions answered) stay normal blocks in every page: all text is edited in
     // the page itself, not in a synced pattern.
     shareSections: false,
+    // Images already in the live site's Media Library: used from there, not uploaded again.
+    media: { "assets/img/parrot.png": "https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" },
     // The live site's addresses: the blog list is /blogs/.
     slugs: { blog: "blogs" },
     // The old single-file draft kept in the folder; not a page of the site.

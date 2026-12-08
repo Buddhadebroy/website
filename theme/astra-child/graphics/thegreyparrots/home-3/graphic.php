@@ -16,7 +16,7 @@ defined( 'ABSPATH' ) || exit;
 <path class="tr" d="M-70 330 C 30 380, 110 300, 210 380 S 400 470, 548 400"/>
 </svg>
 <svg class="leaf-end" viewBox="0 0 60 40" aria-hidden="true"><path d="M4 30 C 14 6, 44 2, 58 6 C 50 26, 28 40, 4 30Z" fill="color-mix(in srgb, var(--kit-color-31) 31%, var(--ast-global-color-0))"/><path d="M6 29 C 22 22, 38 14, 56 7" stroke="color-mix(in srgb, var(--kit-color-10) 12%, var(--ast-global-color-0))" stroke-width="2" fill="none"/></svg>
-<div class="bird-wrap" id="birdHero" role="img" aria-label="The Grey Parrots mascot, a grey parrot flying with a smartphone"><img class="bird" src="/wp-content/uploads/thegreyparrots-parrot.png" alt width="350" height="300" decoding="async" fetchpriority="high"><span class="phone-ping" aria-hidden="true"></span>
+<div class="bird-wrap" id="birdHero" role="img" aria-label="The Grey Parrots mascot, a grey parrot flying with a smartphone"><img class="bird" src="https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" alt width="350" height="300" decoding="async" fetchpriority="high"><span class="phone-ping" aria-hidden="true"></span>
 <span class="pop p1">+1 lead</span><span class="pop p2">+1 customer</span><span class="pop p3">Booked!</span>
 </div>
 <svg class="leaf l1" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12C10 0 30 0 38 12 30 24 10 24 2 12Z" fill="var(--kit-color-40)"/><path d="M4 12h32" stroke="color-mix(in srgb, var(--kit-color-23) 20%, var(--ast-global-color-0))" stroke-width="1.5"/></svg>

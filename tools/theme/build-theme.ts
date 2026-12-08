@@ -180,7 +180,8 @@ function stripFontFaces(dir: string): Map<string, string> {
  * The site's images, for the Media Library: theme/kadence-code/<site>/images/<brand>-<path>.png (rewrite.ts
  * mediaName, the names the Kadence code links to). The user uploads this folder in Media → Add New.
  */
-function copyImages(site: string) {
+/** @param inLibrary images already in the Media Library (site.config theme.media): not copied for upload. */
+function copyImages(site: string, inLibrary: Record<string, string> = {}) {
   const out = join(DIST, site, "images");
   rmSync(out, { recursive: true, force: true });
   // assets/img/ (built sites) and assets/uploads/ (sites copied from WordPress).
@@ -190,7 +191,7 @@ function copyImages(site: string) {
   let n = 0;
   for (const file of files) {
     const rel = relative(join(SITES, site), file).split("\\").join("/");
-    if (!isMediaImage(rel)) continue;
+    if (!isMediaImage(rel) || inLibrary[rel]) continue;
     cpSync(file, join(out, mediaName(site, rel)));
     n++;
   }
@@ -240,7 +241,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   const fontFiles = stripFontFaces(join(stage, "assets"));
   const files = sitePages(site, config.theme.skipPages);
   writeFileSync(join(stage, "assets", "icons.svg"), iconSprite(site, files[0]));
-  copyImages(site);
+  copyImages(site, config.theme.media);
 
   // 3. Page settings: what each HTML page loads.
   const navOf = new Map(config.pages({ dir: "", read: () => "", exists: () => true, list: () => [], ver: () => "", header: () => "" }).map((p) => [p.file, p.nav]));

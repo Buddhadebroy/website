@@ -59,6 +59,12 @@ export interface ThemeOptions {
    * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
    */
   slugs?: Record<string, string>;
+  /**
+   * Site images already in the WordPress Media Library under another name: path in the site → the file's address,
+   * e.g. { "assets/img/parrot.png": "https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" }. The
+   * pages and graphics use that address; the image is not one of the files to upload.
+   */
+  media?: Record<string, string>;
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
 }

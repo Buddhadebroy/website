@@ -9,7 +9,7 @@
 defined( 'ABSPATH' ) || exit;
 ?>
 <div class="ec rv d2" role="img" aria-label="A mobile store checkout with one product, a secure pay button and a new paid order">
-<div class="ec-card ec-prod" aria-hidden="true"><div class="ec-img"><img src="/wp-content/uploads/thegreyparrots-parrot.png" alt width="350" height="300"></div><div><b>Parrot plush</b><small>In stock · ships today</small><span class="ec-price">₹1,299</span></div></div>
+<div class="ec-card ec-prod" aria-hidden="true"><div class="ec-img"><img src="https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" alt width="350" height="300"></div><div><b>Parrot plush</b><small>In stock · ships today</small><span class="ec-price">₹1,299</span></div></div>
 <div class="ec-phone" aria-hidden="true"><div>
 <div class="ec-top"><b>Checkout</b><span>Step 1 of 1</span></div>
 <div class="ec-line"><span>Parrot plush × 1</span><b>₹1,299</b></div>

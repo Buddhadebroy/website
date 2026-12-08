@@ -15,7 +15,7 @@ defined( 'ABSPATH' ) || exit;
 </svg>
 <span class="sx-pk" style="--x:86%;--y:50%;--d:0s" aria-hidden="true"></span><span class="sx-pk" style="--x:32%;--y:81.2%;--d:-1s" aria-hidden="true"></span><span class="sx-pk" style="--x:32%;--y:18.8%;--d:-2s" aria-hidden="true"></span>
 <span class="sx-pk" style="--x:68%;--y:81.2%;--d:-.5s;background:var(--coral)" aria-hidden="true"></span><span class="sx-pk" style="--x:14%;--y:50%;--d:-1.5s;background:var(--scale)" aria-hidden="true"></span><span class="sx-pk" style="--x:68%;--y:18.8%;--d:-2.5s;background:var(--ret)" aria-hidden="true"></span>
-<div class="sx-hub" aria-hidden="true"><img src="/wp-content/uploads/thegreyparrots-parrot.png" alt width="350" height="300"><b>One owner for growth</b></div>
+<div class="sx-hub" aria-hidden="true"><img src="https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" alt width="350" height="300"><b>One owner for growth</b></div>
 <span class="sx-n" style="--x:68%;--y:18.8%;--d:-1s" aria-hidden="true"><span class="ic"><svg><use href="#i-target"/></svg></span>Strategy</span>
 <span class="sx-n" style="--x:86%;--y:50%;--d:-3s;--t:var(--kit-color-3);--tc:var(--scale)" aria-hidden="true"><span class="ic"><svg><use href="#i-mega"/></svg></span>Go-to-market</span>
 <span class="sx-n" style="--x:68%;--y:81.2%;--d:-2s;--t:var(--kit-color-2);--tc:var(--coral)" aria-hidden="true"><span class="ic"><svg><use href="#i-chart"/></svg></span>Demand</span>
