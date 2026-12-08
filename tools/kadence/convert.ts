@@ -425,7 +425,16 @@ function headerParts(
   const hdr = before.find((e) => e.name === "header") ?? before.find((e) => !!findOne((x) => x.name === "nav", e.children, true));
   const nav = hdr ? findOne((e) => e.name === "nav", hdr.children, true) : null;
   if (hdr && nav) {
-    const built = navigation(nav, rw, convert);
+    // The header's own button (outside the nav): a phone-only copy of it in the nav is not a menu item.
+    const isBtn = (e: Element) => e.name === "a" && /(^|\s)(btn|button)\b/.test(e.attribs.class ?? "");
+    const navEls = new Set(findAll(() => true, [nav]));
+    const headerBtn = findAll((e) => isBtn(e) && !navEls.has(e), hdr.children).pop();
+    const buttonUrl = headerBtn?.attribs.href && headerBtn.attribs.href !== "#" ? rw.url(decodeHTML(headerBtn.attribs.href)) : undefined;
+    const desktop = (e: Element) => {
+      const c = e.attribs["data-kid"] ? computed.get(e.attribs["data-kid"]) : undefined;
+      return !c || c.desktop.display !== "none";
+    };
+    const built = navigation(nav, rw, convert, { desktop, buttonUrl });
     out.menu = built.menu;
     out.megas = built.megas;
     out.linkClass = built.linkClass || undefined;

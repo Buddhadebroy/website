@@ -36,8 +36,23 @@ function astra_child_features_grouped( array $data ) {
 	return $out;
 }
 
-/** Icon of an area, from words in its name ("Shipping management" → truck); "layers" when none matches. */
+/**
+ * The icon of a name, the same wherever the name is shown (filter button, card tag, area menu, section heading):
+ * a role or plan by its key, an area by words in its name ("Shipping management" → truck), else "layers".
+ */
 function astra_child_features_icon( $name ) {
+	$keys = array(
+		'everyone' => 'users',
+		'admin'    => 'shield',
+		'store'    => 'store',
+		'customer' => 'user',
+		'plans'    => 'list',
+		'free'     => 'tag',
+		'premium'  => 'sparkle',
+	);
+	if ( isset( $keys[ $name ] ) ) {
+		return $keys[ $name ];
+	}
 	$icons = array(
 		'commission'   => 'percent',
 		'membership'   => 'crown',
@@ -63,6 +78,11 @@ function astra_child_features_icon( $name ) {
 		}
 	}
 	return 'layers';
+}
+
+/** The icon of a name, as SVG (the brand's sprite). */
+function astra_child_features_icon_html( $name ) {
+	return astra_child_sprite_icon( astra_child_features_icon( $name ) );
 }
 
 /** Counts: all, free, premium, areas, and one per role. */
@@ -93,7 +113,7 @@ function astra_child_features_card( array $f, $images ) {
 	$price = 'premium' === ( $f['price'] ?? '' ) ? 'premium' : 'free';
 	$roles = array_values( array_filter( array_map( 'sanitize_key', (array) ( $f['build_for'] ?? array() ) ) ) );
 	$html  = '<li class="fl-f" data-p="' . esc_attr( $price ) . '" data-r="' . esc_attr( implode( ' ', $roles ) ) . '"><div class="fl-fb">';
-	$html .= '<h3>' . esc_html( $f['title'] ?? '' ) . ' <span class="fl-tag ' . ( 'free' === $price ? 'fl-free">Free' : 'fl-pro">Pro' ) . '</span></h3>';
+	$html .= '<h3>' . esc_html( $f['title'] ?? '' ) . ' <span class="fl-tag ' . ( 'free' === $price ? 'fl-free' : 'fl-pro' ) . '">' . astra_child_features_icon_html( $price ) . ( 'free' === $price ? 'Free' : 'Pro' ) . '</span></h3>';
 	if ( ! empty( $f['description'] ) ) {
 		$html .= '<p>' . esc_html( $f['description'] ) . '</p>';
 	}
@@ -112,7 +132,7 @@ function astra_child_features_card( array $f, $images ) {
 	if ( $roles ) {
 		$html .= '<span class="fl-roles" aria-label="Used by">';
 		foreach ( $roles as $role ) {
-			$html .= '<span class="fl-r">' . esc_html( astra_child_features_role( $role ) ) . '</span>';
+			$html .= '<span class="fl-r">' . astra_child_features_icon_html( $role ) . esc_html( astra_child_features_role( $role ) ) . '</span>';
 		}
 		$html .= '</span>';
 	}
@@ -142,31 +162,26 @@ function astra_child_features_render( $slug, array $attributes, $wrapper ) {
 
 	$html = '<section ' . $wrapper . ' data-fl><div class="wrap">';
 	if ( $filters ) {
-		$roles = array(
-			'admin'    => 'shield',
-			'store'    => 'store',
-			'customer' => 'user',
-		);
 		$html .= '<div class="fl-bar"><div class="fl-grp"><span class="fl-lbl">Who uses it</span><div class="fl-seg" role="group" aria-label="Who uses it">';
-		$html .= '<button type="button" class="on" data-fl-r="all">Everyone<em>' . (int) $n['all'] . '</em></button>';
-		foreach ( $roles as $role => $icon ) {
+		$html .= '<button type="button" class="on" data-fl-r="all">' . astra_child_features_icon_html( 'everyone' ) . 'Everyone<em>' . (int) $n['all'] . '</em></button>';
+		foreach ( array( 'admin', 'store', 'customer' ) as $role ) {
 			if ( ! empty( $n[ $role ] ) ) {
-				$html .= '<button type="button" data-fl-r="' . esc_attr( $role ) . '">' . astra_child_sprite_icon( $icon ) . esc_html( astra_child_features_role( $role ) ) . '<em>' . (int) $n[ $role ] . '</em></button>';
+				$html .= '<button type="button" data-fl-r="' . esc_attr( $role ) . '">' . astra_child_features_icon_html( $role ) . esc_html( astra_child_features_role( $role ) ) . '<em>' . (int) $n[ $role ] . '</em></button>';
 			}
 		}
 		$html .= '</div></div>';
-		$html .= '<div class="fl-grp"><span class="fl-lbl">Plan</span><div class="fl-seg" role="group" aria-label="Plan"><button type="button" class="on" data-fl-p="all">All</button><button type="button" data-fl-p="free">Free</button><button type="button" data-fl-p="premium">Pro</button></div></div>';
+		$html .= '<div class="fl-grp"><span class="fl-lbl">Plan</span><div class="fl-seg" role="group" aria-label="Plan"><button type="button" class="on" data-fl-p="all">' . astra_child_features_icon_html( 'plans' ) . 'All</button><button type="button" data-fl-p="free">' . astra_child_features_icon_html( 'free' ) . 'Free</button><button type="button" data-fl-p="premium">' . astra_child_features_icon_html( 'premium' ) . 'Pro</button></div></div>';
 		$html .= '<label class="fl-q">' . astra_child_sprite_icon( 'search' ) . '<input type="search" placeholder="Search features" data-fl-q aria-label="Search features"></label></div>';
 		$html .= '<p class="fl-count" aria-live="polite">Showing <b data-fl-total>' . (int) $n['all'] . '</b> of ' . (int) $n['all'] . ' features</p>';
 	}
 	$html .= '<div class="fl-g"><nav class="fl-nav" aria-label="Feature areas"><span class="fl-lbl">Areas</span>';
 	foreach ( $groups as $name => $list ) {
-		$html .= '<a href="#' . esc_attr( $ids[ $name ] ) . '">' . esc_html( $name ) . '<em data-fl-n>' . count( $list ) . '</em></a>';
+		$html .= '<a href="#' . esc_attr( $ids[ $name ] ) . '"><span class="fl-nl">' . astra_child_features_icon_html( $name ) . esc_html( $name ) . '</span><em data-fl-n>' . count( $list ) . '</em></a>';
 	}
 	$html .= '</nav><div class="fl-main">';
 	foreach ( $groups as $name => $list ) {
 		$c     = count( $list );
-		$html .= '<section class="fl-s" id="' . esc_attr( $ids[ $name ] ) . '"><header class="fl-sh"><span class="fl-si">' . astra_child_sprite_icon( astra_child_features_icon( $name ) ) . '</span>';
+		$html .= '<section class="fl-s" id="' . esc_attr( $ids[ $name ] ) . '"><header class="fl-sh"><span class="fl-si">' . astra_child_features_icon_html( $name ) . '</span>';
 		$html .= '<div><h2>' . esc_html( $name ) . '</h2></div>';
 		$html .= '<small class="fl-sc"><b data-fl-n>' . $c . '</b> <span data-fl-w>' . ( 1 === $c ? 'feature' : 'features' ) . '</span></small></header><ol class="fl-list">';
 		foreach ( $list as $f ) {

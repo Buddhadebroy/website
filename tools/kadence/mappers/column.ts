@@ -10,7 +10,9 @@ import { childBlocks } from "./index.ts";
 
 export function columnBlock(el: Element, ctx: ConvertContext): string {
   ctx.stats.blocks++;
-  const tag = SECTION_TAGS.has(el.name) ? el.name : "div";
+  // A <form>'s box is a <div> (class kit-form, so the site's form.x rules still match): the VuloForm block inside it
+  // prints its own <form>, and a browser drops a form nested in a form (form.vuloform would never exist).
+  const tag = el.name === "form" ? "div" : SECTION_TAGS.has(el.name) ? el.name : "div";
   // A link that holds blocks (a card) → the Section's own link setting.
   const isLink = el.name === "a" && el.attribs.href != null;
   const info = blockInfo(el, ctx, "column", tag, isLink ? ["href", "target", "rel"] : []);

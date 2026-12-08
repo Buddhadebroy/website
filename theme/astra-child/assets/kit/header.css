@@ -18,7 +18,10 @@
 
 /* Desktop: the mega menu replaces the item's dropdown. */
 #ast-desktop-header .kit-has-mega>.sub-menu{display:none!important}
-#ast-desktop-header .kit-has-mega.open>.kit-mega-panel{display:block;opacity:1;visibility:visible;transform:none;pointer-events:auto}
+#ast-desktop-header .kit-has-mega.open>.kit-mega-panel{display:block;opacity:1;visibility:visible;pointer-events:auto}
+/* No transform when open, unless the site's open state has one (a panel centred with translate(-50%), as on The
+   Grey Parrots): the site's rule wins over this one. */
+:where(#ast-desktop-header .kit-has-mega.open)>.kit-mega-panel{transform:none}
 
 /* Phones: the sub items, never the panel. */
 #ast-mobile-header .kit-mega-panel,

@@ -28,11 +28,46 @@ function vuloform_stub_markup() {
 		. '</div></div><div class="vuloform-hp" aria-hidden="true"><label for="' . $id . '-hp">Leave this field empty</label><input type="text" id="' . $id . '-hp" tabindex="-1"></div><div class="vuloform-actions"><button type="button" class="vuloform-button vuloform-button--secondary vuloform-prev" hidden="">Back</button><button type="button" class="vuloform-button vuloform-next" hidden="">Next</button><button type="submit" class="vuloform-button vuloform-submit">Submit</button></div></form></div>';
 }
 
+/** The markup the plugin prints for a newsletter form: one email field and a Subscribe button. */
+function vuloform_stub_newsletter_markup() {
+	static $n = 0;
+	$id = 'vuloform-9-' . ( ++$n );
+	return '<div class="vuloform-wrap vuloform--labels-top vuloform--spacing-normal vuloform--button-left" id="' . $id . '"><form class="vuloform" method="post" action="#" novalidate><div class="vuloform-message" role="alert" aria-live="assertive" hidden=""></div><div class="vuloform-page" data-page="1"><div class="vuloform-fields">'
+		. '<div class="vuloform-field vuloform-field--email vuloform-w-100"><label class="vuloform-label" for="' . $id . '-email">Growth notes, once a month <span class="vuloform-required" aria-hidden="true">*</span></label><input class="vuloform-input" type="email" id="' . $id . '-email" placeholder="you@company.com" required=""><p class="vuloform-error" hidden=""></p></div>'
+		. '</div></div><div class="vuloform-hp" aria-hidden="true"><label for="' . $id . '-hp">Leave this field empty</label><input type="text" id="' . $id . '-hp" tabindex="-1"></div><div class="vuloform-actions"><button type="submit" class="vuloform-button vuloform-submit">Subscribe</button></div></form></div>';
+}
+
+/**
+ * A form in a newsletter box (a parent block whose class has "news", "newsletter" or "subscribe", e.g. a footer's
+ * .ftr-news) prints the newsletter form, as the site would once that form is chosen in the block.
+ */
+add_filter(
+	'render_block_data',
+	static function ( $parsed, $source, $parent = null ) {
+		if ( 'vuloform/form' === ( $parsed['blockName'] ?? '' ) && $parent instanceof WP_Block
+			&& preg_match( '/(^|[\s_-])(news|newsletter|subscribe)([\s_-]|$)/', (string) ( $parent->parsed_block['attrs']['className'] ?? '' ) ) ) {
+			$parsed['attrs']['stubNewsletter'] = true;
+		}
+		return $parsed;
+	},
+	10,
+	3
+);
+
 add_action(
 	'init',
 	static function () {
 		if ( ! WP_Block_Type_Registry::get_instance()->is_registered( 'vuloform/form' ) ) {
-			register_block_type( 'vuloform/form', array( 'render_callback' => 'vuloform_stub_markup', 'attributes' => array( 'formId' => array( 'type' => 'number', 'default' => 0 ) ) ) );
+			register_block_type(
+				'vuloform/form',
+				array(
+					'render_callback' => static fn( $attrs ) => empty( $attrs['stubNewsletter'] ) ? vuloform_stub_markup() : vuloform_stub_newsletter_markup(),
+					'attributes'      => array(
+						'formId'         => array( 'type' => 'number', 'default' => 0 ),
+						'stubNewsletter' => array( 'type' => 'boolean', 'default' => false ),
+					),
+				)
+			);
 		}
 		if ( ! shortcode_exists( 'vuloform' ) ) {
 			add_shortcode( 'vuloform', 'vuloform_stub_markup' );

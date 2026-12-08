@@ -1,10 +1,12 @@
 /**
  * The site's <nav> → a WordPress menu (Appearance → Menus) and its mega menus.
  *
- * Every nav item becomes a menu item. An item with a panel whose class starts with "mega" gets a mega menu: the
+ * Every nav item becomes a menu item. An item with a panel (a class starting with "mega", or the element its button
+ * opens: aria-controls, e.g. The Grey Parrots' .dd-panel) gets a mega menu: the
  * panel's content is converted to Kadence blocks and saved by the theme as a "Mega Menu" post (Appearance → Mega
  * Menus), which the menu item points to. The panel's links (those with a bold title) also become the item's sub
- * items, so the phone menu (Astra's) still lists them.
+ * items, so the phone menu (Astra's) still lists them. A link shown only on phones (hidden on the desktop) that
+ * repeats the header's button is left out: Astra shows that button in its phone menu instead (mobileButton).
  */
 import type { ChildNode, Element } from "domhandler";
 import { findAll, findOne, textContent } from "domutils";
@@ -44,6 +46,17 @@ export interface Navigation {
   firstLink?: Element;
   /** firstLink is the active (current page) link: replaced by the first link that is not. */
   firstLinkActive?: boolean;
+  /** A phone-only link to the header button's address was left out: the button goes into Astra's phone menu. */
+  mobileButton?: boolean;
+  /** The site's panels (the mega menus' source elements). */
+  panels: Element[];
+}
+
+export interface NavigationOptions {
+  /** Shown on the desktop (computed style): false for an item only the phone menu shows. */
+  desktop?: (el: Element) => boolean;
+  /** Address of the header's own button (outside the nav), as rewritten. */
+  buttonUrl?: string;
 }
 
 const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
@@ -83,10 +96,24 @@ function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
   return out;
 }
 
-export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, nodes: ChildNode[]) => string): Navigation {
-  const out: Navigation = { menu: [], megas: {}, linkClass: "" };
+/** The item's panel: a "mega…" element, or the element its button or link opens (aria-controls). */
+function panelOf(item: Element): Element | null {
+  const mega = findOne((e) => hasClass(e, /^mega/), item.children, true);
+  if (mega) return mega;
+  const opener = item.name === "a" ? null : findOne((e) => (e.name === "button" || e.name === "a") && !!e.attribs["aria-controls"], item.children, true);
+  const id = opener?.attribs["aria-controls"];
+  return id ? findOne((e) => e.attribs.id === id, item.children, true) : null;
+}
+
+export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, nodes: ChildNode[]) => string, opts: NavigationOptions = {}): Navigation {
+  const out: Navigation = { menu: [], megas: {}, linkClass: "", panels: [] };
   for (const item of items(nav)) {
-    const panel = findOne((e) => hasClass(e, /^mega/), item.children, true);
+    // A phone-only copy of the header button (The Grey Parrots' "a.btn.mob").
+    if (item.name === "a" && opts.desktop && !opts.desktop(item) && opts.buttonUrl && href(item, rw) === opts.buttonUrl) {
+      out.mobileButton = true;
+      continue;
+    }
+    const panel = panelOf(item);
     const inPanel = (e: Element) => !!panel && isInside(e, panel);
     const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
     if (!link) continue;
@@ -105,6 +132,7 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
       let key = slug(title);
       while (out.megas[key]) key += "-2";
       out.megas[key] = { title, className: classList(panel).join(" ") || "mega", code: convert(`mega:${key}`, panel.children) };
+      out.panels.push(panel);
       entry.mega = key;
       const children = panelLinks(panel, rw);
       if (children.length) entry.children = children;

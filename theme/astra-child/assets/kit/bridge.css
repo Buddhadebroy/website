@@ -46,6 +46,17 @@ figure.wp-block-image.kit-img, figure.wp-block-kadence-image.kit-img { display: 
 }
 
 /*
+ * Search boxes (every brand): a <label> holding an icon and an <input type="search"> is the box; the field inside it
+ * has no box of its own, wherever it is (page, block, graphic, editor), so Astra's, WordPress's or the editor's input
+ * look can never draw a second box in it. The site CSS still sets the label's look and the field's font.
+ */
+label:has(> svg.i):has(> input[type="search"]) { display: flex; align-items: center; }
+label:has(> svg.i) > input[type="search"] {
+  flex: 1; min-width: 0; width: auto; height: auto; min-height: 0; margin: 0; padding: 0;
+  border: 0; border-radius: 0; background: none; box-shadow: none; outline: 0; -webkit-appearance: none; appearance: none;
+}
+
+/*
  * Rows (a page's <section>): Kadence puts the row's padding on .kt-row-column-wrap, so the site CSS padding on the
  * row itself would count twice. The row is full width; the site CSS of its column sets the content width.
  */
@@ -97,6 +108,9 @@ img.kit-svg { display: inline-block; vertical-align: middle; }
    Astra's page-builder rule gives the children of every top-level block margin-inline: auto, which in the column's
    flex box shrinks the inner box to its content (a wide marquee then widened the whole page). Unlayered, as above. */
 .kit-page .entry-content > .wp-block-kadence-column.wp-block-kadence-column > .kt-inside-inner-col { margin-inline: 0; }
+/* Converted social icon rows (a <ul>, core/social-links): no list indent from Astra (ul { margin: 0 0 1.5em 3em });
+   the site CSS for the row's class still sets its own margins. */
+.wp-block-social-links.kit-social { margin-left: 0; margin-right: 0; padding-left: 0; }
 .kit-page #primary article > .entry-header:not(.loop-entry *) { display: none; }
 
 /* Converted lists: the bullets a <ul>/<ol> has by default (Kadence's list has none); a site rule list-style:none wins. */

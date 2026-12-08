@@ -147,6 +147,54 @@
 .multivendorx-site .ftr .vuloform-wrap .vuloform-actions { margin: 0; }
 .multivendorx-site .ftr .vuloform-wrap .vuloform-button { min-height: 38px; padding: 8px 14px; font-size: 14px; }
 
+/* ---- The Grey Parrots: 14px rounded fields on white, green border on focus, choices as pills, a full-width green pill
+   button (form.enq / .bc-form). */
+.thegreyparrots-site .vuloform-wrap {
+	--vf-gap: 14px;
+	--vf-font-size: 16px;
+	--vf-label: var(--ast-global-color-2);
+	--vf-label-size: 14px;
+	--vf-text: var(--ast-global-color-2);
+	--vf-muted: var(--ast-global-color-8);
+	--vf-bg: var(--ast-global-color-4);
+	--vf-border: var(--ast-global-color-7);
+	--vf-radius: 14px;
+	--vf-pad: 14px 16px;
+	--vf-focus: var(--ast-global-color-0);
+	--vf-focus-ring: transparent;
+	--vf-btn-radius: 50px;
+	--vf-btn-pad: 15px 26px;
+}
+.thegreyparrots-site .vuloform-wrap .vuloform-input { border-width: 1.5px; }
+.thegreyparrots-site .vuloform-wrap .vuloform-label { margin-bottom: 6px; }
+.thegreyparrots-site .vuloform-wrap .vuloform-actions .vuloform-submit { flex: 1 1 100%; box-shadow: 0 8px 20px color-mix(in srgb, var(--ast-global-color-0) 25%, transparent); }
+.thegreyparrots-site .vuloform-wrap .vuloform-submit:hover { transform: translateY(-2px); }
+.thegreyparrots-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-fieldset,
+.thegreyparrots-site .vuloform-wrap .vuloform-field--radio .vuloform-fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+.thegreyparrots-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-label,
+.thegreyparrots-site .vuloform-wrap .vuloform-field--radio .vuloform-label { width: 100%; }
+.thegreyparrots-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice,
+.thegreyparrots-site .vuloform-wrap .vuloform-field--radio .vuloform-choice { margin: 0; padding: 10px 15px; border-radius: 999px; background: var(--ast-global-color-5); font-size: 14.5px; transition: background-color .2s, color .2s; }
+.thegreyparrots-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice input,
+.thegreyparrots-site .vuloform-wrap .vuloform-field--radio .vuloform-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.thegreyparrots-site .vuloform-wrap .vuloform-choice:has(input:checked) { background: var(--ast-global-color-2); color: var(--ast-global-color-4); }
+.thegreyparrots-site .vuloform-wrap .vuloform-choice:has(input:focus-visible) { outline: 3px solid var(--ast-global-color-0); outline-offset: 2px; }
+
+/* The footer newsletter (.ftr-news, one email field): its label above, the field and the Subscribe button in one dark
+   pill below, as on the website. The pill is the form's ::before, a grid item behind the field and the button. */
+.thegreyparrots-site .ftr-news .vuloform-wrap { --vf-font-size: 15px; margin-top: 4px; }
+.thegreyparrots-site .ftr-news .vuloform-wrap form.vuloform { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; max-width: 360px; }
+.thegreyparrots-site .ftr-news .vuloform-wrap form.vuloform::before { content: ""; grid-column: 1 / -1; grid-row: 2; align-self: stretch; border: 1px solid color-mix(in srgb, var(--ast-global-color-4) 12%, transparent); border-radius: 50px; background: color-mix(in srgb, var(--ast-global-color-4) 5%, transparent); transition: border-color .2s; }
+.thegreyparrots-site .ftr-news .vuloform-wrap form.vuloform:focus-within::before { border-color: color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)); }
+.thegreyparrots-site .ftr-news .vuloform-wrap :is(.vuloform-page, .vuloform-fields, .vuloform-field) { display: contents; }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-label { grid-column: 1 / -1; grid-row: 1; margin-bottom: 10px; color: color-mix(in srgb, var(--ast-global-color-4) 85%, var(--ast-global-color-0)); font-family: var(--kit-font-mono, monospace); font-size: 12px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-required { display: none; }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-input { grid-column: 1; grid-row: 2; padding: 0 14px 0 19px; border: 0; background: transparent; color: var(--ast-global-color-4); }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-input::placeholder { color: color-mix(in srgb, var(--ast-global-color-4) 45%, transparent); }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-actions { grid-column: 2; grid-row: 2; margin: 0; padding: 5px; }
+.thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-actions .vuloform-submit { flex: 0 0 auto; min-height: 0; padding: 10px 18px; font-size: 14px; box-shadow: none; }
+.thegreyparrots-site .ftr-news .vuloform-wrap :is(.vuloform-error, .vuloform-message, .vuloform-description) { grid-column: 1 / -1; grid-row: 3; }
+
 /* ---- Notifima: dark fields on dark bands, light elsewhere (.news). */
 .notifima-site .vuloform-wrap {
 	--vf-radius: 10px;

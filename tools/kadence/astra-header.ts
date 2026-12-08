@@ -16,7 +16,7 @@
  */
 import render from "dom-serializer";
 import type { ChildNode, Element } from "domhandler";
-import { findOne, textContent } from "domutils";
+import { findAll, findOne, textContent } from "domutils";
 import { decodeHTML } from "entities";
 import postcss, { type AtRule, type Rule } from "postcss";
 import selectorParser from "postcss-selector-parser";
@@ -189,7 +189,9 @@ export function astraHeader(
   const hidden = (e: Element) => e.attribs.hidden != null || e.attribs["aria-hidden"] === "true" || e.name === "button" || classList(e).some((x) => /drawer|burger|toggle/.test(x));
 
   let bar = (nav.parent as Element) ?? hdr;
-  const topbar = before.find((e) => e !== hdr && !hidden(e) && !isInside(hdr, e));
+  // A "Skip to content" link (shown only on keyboard focus) is not a top bar: Astra prints its own.
+  const skipLink = (e: Element) => e.name === "a" && /^#/.test(e.attribs.href ?? "") && (classList(e).some((x) => /skip|screen-reader|sr-only/.test(x)) || /^skip\b/i.test(label(e)));
+  const topbar = before.find((e) => e !== hdr && !hidden(e) && !skipLink(e) && !isInside(hdr, e));
   const logoLink = findOne((e) => e.name === "a" && !!findOne((i) => i.name === "img", e.children, true) && !isInside(e, nav), hdr.children, true);
   const logoImg = logoLink ? findOne((e) => e.name === "img", logoLink.children, true) : null;
 
@@ -205,7 +207,10 @@ export function astraHeader(
   for (let box = nav.parent as Element | null; !after.length && box && box !== hdr; box = box.parent as Element | null) (after = following(box)), (menuBox = box);
   // A row that spreads logo, menu and buttons apart (justify-content: space-between) has the menu in the middle:
   // Astra's centre section. Otherwise the menu follows the logo.
-  const menuCentered = !!after.length && c(menuBox.parent as Element)?.desktop.justifyContent === "space-between";
+  // Or the menu takes the free space on both sides (margin: 0 auto in a flex row: equal used margins).
+  const mc = c(menuBox)?.desktop;
+  const autoMargins = !!mc && num(mc.marginLeft) !== undefined && (num(mc.marginLeft) ?? 0) > 8 && Math.abs((num(mc.marginLeft) ?? 0) - (num(mc.marginRight) ?? -99)) <= 1;
+  const menuCentered = !!after.length && (c(menuBox.parent as Element)?.desktop.justifyContent === "space-between" || autoMargins);
   // The bar is the row that holds the menu and the actions (for a nav in a wrapper of its own, that wrapper's row;
   // a Kadence Section's inner box stands for the Section), so its rules (height, background, pointer-events …) go
   // to Astra's header row.
@@ -225,8 +230,9 @@ export function astraHeader(
   }
 
   const s: Record<string, unknown> = {};
+  const popup = { popup_content: navData.mobileButton && button ? ["mobile-menu", "button-1"] : ["mobile-menu"] };
   const desktopItems = {
-    popup: { popup_content: ["mobile-menu"] },
+    popup,
     above: { above_left: [], above_left_center: [], above_center: topbar ? ["html-1"] : [], above_right_center: [], above_right: [] },
     primary: {
       primary_left: menuCentered ? ["logo"] : ["logo", "menu-1"],
@@ -239,7 +245,7 @@ export function astraHeader(
   };
   s["header-desktop-items"] = desktopItems;
   s["header-mobile-items"] = {
-    popup: { popup_content: ["mobile-menu"] },
+    popup,
     above: { above_left: [], above_center: topbar ? ["html-1"] : [], above_right: [] },
     primary: { primary_left: ["logo"], primary_center: [], primary_right: ["mobile-trigger"] },
     below: { below_left: [], below_center: [], below_right: [] },
@@ -320,8 +326,38 @@ export function astraHeader(
   add(topbar, ".ast-above-header-bar", /^(height|min-height|background-color|border-bottom(-.*)?)$/);
   add(nav, "#ast-desktop-header .main-header-menu");
   add(logoLink, ".custom-logo-link");
+  // The wrappers between the bar and the header element. One that is fixed (The Grey Parrots' .top-wrap: the bar
+  // floats over the page) is Astra's #masthead. The others' classes, when the page uses them too (a scope such as
+  // .v3), do not exist around Astra's header: they are taken out of the copied selectors.
+  const wrappers: Element[] = [];
+  for (let p = bar.parent as Element | null; p && p.type === "tag"; p = p.parent as Element | null) {
+    wrappers.push(p);
+    if (p === hdr) break;
+  }
+  const fixedWrap = wrappers.find((w) => w !== hdr && mine(w).length && fixedPosition(sources, mine(w)));
+  if (fixedWrap) add(fixedWrap, "#masthead");
+  const scopes = new Set(wrappers.filter((w) => w !== fixedWrap).flatMap((w) => classList(w).filter((x) => !own.has(x))));
+  // A mega menu panel keeps the scope classes (class "v3 dd-panel"): the site CSS for its content (rewritten for the
+  // Kadence blocks) and the scope's variables then apply as on the site. Its content's rules are not copied here.
+  if (scopes.size) for (const m of Object.values(navData.megas)) m.className = [...scopes, ...m.className.split(/\s+/).filter((x) => !scopes.has(x))].join(" ");
+  const inPanels = new Set(navData.panels.flatMap((p) => findAll(() => true, p.children).flatMap((e) => classList(e))));
   const linkDrop = /^(color|font-size|font-weight|font-family|padding(-.*)?)$/;
-  let css = headerCss(sources, targets, classList(navData.firstLink), linkDrop);
+  let css = headerCss(sources, targets, classList(navData.firstLink), linkDrop, scopes, own, inPanels);
+  // The scope's own rules reach the panel too (.v3{overflow-x:clip}): an overflow the panel's own rules do not set is
+  // reset, as clip on a panel inside a bar with backdrop-filter makes Chrome paint it faded and empty.
+  if (scopes.size && css) {
+    for (const m of Object.values(navData.megas)) {
+      const mine = m.className.split(/\s+/).filter((x) => x && !scopes.has(x));
+      const setsOverflow = mine.some((x) => new RegExp(`\\.${x.replace(/-/g, "\\-")}(?![\\w-])[^{}]*\\{[^}]*overflow`).test(css));
+      if (mine.length && !setsOverflow) css += `#page .kit-mega-panel.${mine[0]}{overflow:visible}\n`;
+    }
+  }
+  // A fixed header: it floats over the page, below the admin bar when one is shown.
+  const fixed = fixedWrap ? fixedPosition(sources, mine(fixedWrap)) : undefined;
+  if (fixed && css) {
+    const top = fixed.top || "0px";
+    css += `body.admin-bar #page #masthead{top:calc(${top} + 32px)}@media (max-width:782px){body.admin-bar #page #masthead{top:calc(${top} + 46px)}}\n`;
+  }
   // A sticky header with a top bar above it: only the header row sticks, the top bar scrolls away.
   if (topbar && css && /#page #masthead\{[^}]*position:sticky/.test(css)) {
     const h = perDevice(c(topbar), (v) => num((v as Record<string, string>).boxHeight));
@@ -349,8 +385,41 @@ export function astraHeader(
   return { settings: s, logo: logoImg ? { src: (logoImg.attribs.src ?? "").replace(/^\.\//, ""), alt: logoImg.attribs.alt ?? "" } : undefined, css };
 }
 
-/** The rules that style the targets, with their selectors moved to Astra's markup, in the "site" layer. */
-function headerCss(sources: string[], targets: Target[], linkClasses: string[], linkDrop: RegExp): string {
+/** position: fixed (or sticky) in a rule for one of these classes, outside media queries, and its top. */
+function fixedPosition(sources: string[], classes: string[]): { top?: string } | undefined {
+  let found: { top?: string } | undefined;
+  for (const css of sources) {
+    let root;
+    try {
+      root = postcss.parse(css);
+    } catch {
+      continue;
+    }
+    root.walkRules((rule: Rule) => {
+      if (rule.parent?.type === "atrule") return;
+      const subject = rule.selectors.some((sel) => {
+        const last = sel.trim().split(/[\s>+~]+/).pop() ?? "";
+        return classes.some((cl) => new RegExp(`\\.${cl.replace(/[-]/g, "\\-")}(?![\\w-])`).test(last)) && !/:/.test(last);
+      });
+      if (!subject) return;
+      let pos: string | undefined;
+      let top: string | undefined;
+      rule.walkDecls((d) => {
+        if (d.prop === "position") pos = d.value.trim();
+        if (d.prop === "top") top = d.value.trim();
+      });
+      if (pos === "fixed" || pos === "sticky") found = { top };
+    });
+  }
+  return found;
+}
+
+/**
+ * The rules that style the targets, with their selectors moved to Astra's markup, in the "site" layer.
+ * @param scopes classes of the header's wrappers that are not around Astra's header (taken out of selectors)
+ * @param own    classes used only in the header: a rule for them under a scope (.v3 .dd-panel) is kept, unscoped
+ */
+function headerCss(sources: string[], targets: Target[], linkClasses: string[], linkDrop: RegExp, scopes = new Set<string>(), own = new Set<string>(), inPanels = new Set<string>()): string {
   if (!targets.length) return "";
   const out: string[] = [];
   let floating = false;
@@ -376,11 +445,24 @@ function headerCss(sources: string[], targets: Target[], linkClasses: string[], 
         const result = selectorParser((root) => {
           root.each((selector) => {
             // Split into compounds.
-            const compounds: selectorParser.Node[][] = [[]];
+            let compounds: selectorParser.Node[][] = [[]];
+            const combinators: selectorParser.Node[] = [];
             for (const n of selector.nodes) {
-              if (n.type === "combinator") compounds.push([]);
+              if (n.type === "combinator") compounds.push([]), combinators.push(n);
               else compounds[compounds.length - 1].push(n);
             }
+            // Leading scope compounds (.v3 …): Astra's header has no such wrapper.
+            let k = 0;
+            while (k < compounds.length - 1 && compounds[k].length && compounds[k].every((n) => n.type === "class" && scopes.has(n.value))) k++;
+            for (let i = 0; i < k; i++) {
+              compounds[i].forEach((n) => n.remove());
+              combinators[i].remove();
+            }
+            compounds = compounds.slice(k);
+            // A header-only class under a scope (mega menu panels …): the rule stays, without the scope.
+            // Not for what is inside a mega menu panel: the panel keeps the scope, so the site CSS styles its content.
+            const subjectClasses = (compounds[compounds.length - 1] ?? []).filter((n) => n.type === "class").map((n) => n.value);
+            if (k && !subjectClasses.some((x) => inPanels.has(x)) && compounds.some((nodes) => nodes.some((n) => n.type === "class" && own.has(n.value)))) mapped = true;
             compounds.forEach((nodes, i) => {
               const classes = nodes.filter((n) => n.type === "class").map((n) => n.value);
               const t = targets.find((x) => classes.some((cl) => x.own.includes(cl)));
