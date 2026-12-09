@@ -120,7 +120,8 @@ ${s.scripts ?? ""}
     dropBodyClasses: ["vm-has-header"],
     // The header's dropdowns (Product, Resources, Company) → mega menus.
     navPanel: "vm-dropdown",
-    strongInner: true,                     // vm-kadence.css resets .vm-row .kt-inside-inner-col to display:block
+    strongInner: true,
+    siteRowGrid: true,                     // its CSS sets the grid of its Kadence Rows over Kadence's own                     // vm-kadence.css resets .vm-row .kt-inside-inner-col to display:block
     // The blog posts are WordPress posts in the theme's shared post design (templates/single-post.php): only their
     // article is converted (posts/), their CSS/JS become single.css / single.js.
     singlePost: {

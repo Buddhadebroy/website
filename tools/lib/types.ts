@@ -44,6 +44,12 @@ export interface ThemeOptions {
    * (vm:grid …) are then made strong enough to win over it.
    */
   strongInner?: boolean;
+  /**
+   * The site's CSS sets the grid of Kadence Rows it was written for (`.x.x.x > .kt-row-column-wrap
+   * {grid-template-columns: …}`), over Kadence's own CSS for each Row: those declarations stay out of the "site"
+   * layer, so they still win over Kadence's CSS for the Row's columns, as on the old site.
+   */
+  siteRowGrid?: boolean;
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
   /**
