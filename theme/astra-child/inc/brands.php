@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every brand: slug => array( label, prefix, dir, uri, integrated ).
+ * Every brand: slug => array( label, prefix, dir, uri, integrated, domains ).
  *
  * @return array<string,array>
  */
@@ -40,6 +40,7 @@ function astra_child_brands() {
 			'dir'        => $root . '/' . $slug,
 			'uri'        => get_stylesheet_directory_uri() . '/brands/' . $slug,
 			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
+			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
 		);
 	}
 	ksort( $brands );
@@ -61,7 +62,29 @@ function astra_child_active_brand() {
 		$old    = get_option( 'theme_mods_universal-astra-child' );
 		$active = is_array( $old ) ? (string) ( $old['uac_active_brand'] ?? '' ) : '';
 	}
+	if ( ! isset( $brands[ $active ] ) ) {
+		// No brand chosen yet (the theme just replaced another one): the brand of this site's domain.
+		$active = astra_child_brand_for_host( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
 	return isset( $brands[ $active ] ) ? $active : $default;
+}
+
+/**
+ * The brand of a domain: the one whose brand.json "domains" lists it, else the one whose slug is its name
+ * (dualcube.com → dualcube, www. and the ending ignored). '' when none matches (localhost, a staging domain …).
+ */
+function astra_child_brand_for_host( $host ) {
+	$host = strtolower( preg_replace( '/^www\./i', '', $host ) );
+	if ( '' === $host ) {
+		return '';
+	}
+	foreach ( astra_child_brands() as $slug => $brand ) {
+		if ( in_array( $host, $brand['domains'], true ) ) {
+			return $slug;
+		}
+	}
+	$name = strtolower( (string) strtok( $host, '.' ) );
+	return isset( astra_child_brands()[ $name ] ) ? $name : '';
 }
 
 /* Body classes: <brand>-site on every page, pg-<slug> on single pages (legacy brand CSS uses them). */
