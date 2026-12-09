@@ -265,6 +265,33 @@ function astra_child_wc_radius() {
 	return $top . $unit;
 }
 
+/**
+ * The money-back guarantee under the checkout's order summary (woocommerce.css): its title, text and the shield in
+ * the brand colour (Astra global colour 1), as CSS values. Change or remove it with the filter
+ * astra_child_checkout_guarantee (array( 'title' => …, 'text' => … ); an empty title hides it).
+ */
+function astra_child_checkout_guarantee_css() {
+	$g = (array) apply_filters(
+		'astra_child_checkout_guarantee',
+		array(
+			'title' => __( '30-Day Money-Back Guarantee', 'astra-child' ),
+			'text'  => __( 'Full refund, no questions asked.', 'astra-child' ),
+		)
+	);
+	if ( empty( $g['title'] ) ) {
+		return '';
+	}
+	$str     = static function ( $v ) {
+		return '"' . addcslashes( wp_strip_all_tags( (string) $v ), "\\\"\n\r" ) . '"';
+	};
+	$palette = function_exists( 'astra_get_option' ) ? astra_get_option( 'global-color-palette' ) : array();
+	$color   = is_array( $palette ) && ! empty( $palette['palette'][0] ) ? (string) $palette['palette'][0] : '#046bd2';
+	$color   = preg_match( '/^#[0-9a-f]{3,8}$/i', $color ) ? $color : '#046bd2';
+	$svg     = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2 4 5v6.2c0 5 3.4 9.4 8 10.8 4.6-1.4 8-5.8 8-10.8V5z' fill='" . $color . "'/><path d='m8.5 12 2.4 2.4 4.6-5' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'/></svg>";
+	$svg     = str_replace( array( '#', '<', '>' ), array( '%23', '%3C', '%3E' ), str_replace( '%23fff', '#fff', $svg ) );
+	return 'body.woocommerce-checkout{--co-guarantee-title:' . $str( $g['title'] ) . ';--co-guarantee-text:' . $str( $g['text'] ?? '' ) . ';--co-guarantee-icon:url("data:image/svg+xml,' . $svg . '")}';
+}
+
 // On WooCommerce pages only, before the brand's style.css (priority 30), so a brand can still override it.
 add_action(
 	'wp_enqueue_scripts',
@@ -280,6 +307,9 @@ add_action(
 			'@font-face{font-family:"WooCommerce";src:url("' . esc_url( $fonts . 'WooCommerce.woff2' ) . '") format("woff2"),url("' . esc_url( $fonts . 'WooCommerce.woff' ) . '") format("woff");font-weight:400;font-style:normal;font-display:block}'
 			. ':root{--wc-radius:' . astra_child_wc_radius() . '}'
 		);
+		if ( is_checkout() ) {
+			wp_add_inline_style( 'astra-child-woocommerce', astra_child_checkout_guarantee_css() );
+		}
 	},
 	25
 );

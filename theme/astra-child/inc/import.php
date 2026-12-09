@@ -7,12 +7,16 @@
  *
  *   1. saves the website's settings in the database (option astra_child_data_<site>): which CSS/JS each page loads,
  *      header, menu and mega menus, colours, fonts, buttons, drawings, shared sections;
- *   2. if ticked, creates or updates every page (by its slug) with its Kadence code, and sets the front page;
+ *   2. if ticked, creates the pages that do not exist yet (by slug) with their Kadence code. Existing pages are never
+ *      changed (their content, links and edits stay) unless "Replace existing pages" is ticked too;
  *   3. selects the website (Website Brand);
  *   4. when the Customizer reloads: creates what is missing — Astra header settings, colours, fonts, buttons, logo,
  *      footer, shared sections, mega menus and the menu.
  *
- * Importing again updates the settings and pages; Customizer, menu and mega menu changes are kept unless "Reset" is ticked.
+ * Importing again (after a theme update) updates only the settings: page content is kept; Customizer, menu and mega
+ * menu changes are kept unless "Reset" is ticked. The footer, mega menus and shared sections (patterns) that nobody
+ * edited get the theme's new code (also by themselves after a new theme ZIP is uploaded); edited ones only when
+ * "Update patterns" is ticked.
  * The file carries page code and scripts, so only users who may add any HTML (unfiltered_html) can import.
  *
  * @package AstraChild
@@ -40,7 +44,8 @@ function astra_child_imported_data( $slug ) {
  * Import a website from the text of an import file (JSON, gzip allowed).
  *
  * @param string $raw  File contents.
- * @param array  $args pages (bool, create/update pages), select (bool, select the website), reset (bool, write the
+ * @param array  $args pages (bool, create the missing pages), overwrite (bool, also replace existing pages), patterns
+ *                     (bool, update the footer, mega menus and shared sections to the theme's code, edited or not), select (bool, select the website), reset (bool, write the
  *                     Astra header, colours, fonts, buttons, the menu's sub items and the mega menus again).
  * @return array|WP_Error array( slug, label, pages => list of titles ).
  */
@@ -48,8 +53,10 @@ function astra_child_import( $raw, $args = array() ) {
 	$args = wp_parse_args(
 		$args,
 		array(
-			'pages'  => false,
-			'select' => true,
+			'pages'     => false,
+			'overwrite' => false,
+			'patterns'  => false,
+			'select'    => true,
 			'reset'  => false,
 		)
 	);
@@ -83,7 +90,8 @@ function astra_child_import( $raw, $args = array() ) {
 	$list[ $slug ] = (string) ( $file['version'] ?? '' );
 	update_option( 'astra_child_imported', $list, true );
 
-	// Pages, by slug: updated in place, never duplicated.
+	// Pages, by slug: missing ones created; existing ones kept as they are (the user's content and links), replaced
+	// only on request. Never duplicated.
 	$done = array();
 	if ( $args['pages'] && current_user_can( 'publish_pages' ) ) {
 		foreach ( (array) ( $file['pages'] ?? array() ) as $page ) {
@@ -100,6 +108,9 @@ function astra_child_import( $raw, $args = array() ) {
 					'fields'         => 'ids',
 				)
 			);
+			if ( $found && ! $args['overwrite'] ) {
+				continue;
+			}
 			$post  = array(
 				'post_type'    => 'page',
 				'post_title'   => sanitize_text_field( (string) ( $page['title'] ?? $name ) ),
@@ -132,9 +143,7 @@ function astra_child_import( $raw, $args = array() ) {
 		}
 	}
 	// The rest needs the website's runtime with the new settings: on the next admin page (setup_pending()).
-	$pending          = (array) get_option( 'astra_child_setup_pending', array() );
-	$pending[ $slug ] = $args['reset'] ? 2 : max( 1, (int) ( $pending[ $slug ] ?? 0 ) ); // 2: also reset the menu and mega menus.
-	update_option( 'astra_child_setup_pending', $pending, false );
+	astra_child_queue_setup( $slug, 1 | ( $args['reset'] ? 2 : 0 ) | ( $args['patterns'] ? 4 : 0 ) );
 
 	return array(
 		'slug'  => $slug,
@@ -142,6 +151,37 @@ function astra_child_import( $raw, $args = array() ) {
 		'pages' => $done,
 	);
 }
+
+/**
+ * Queue the setup of a website for the next admin page. Flags: 1 create what is missing and refresh the patterns
+ * nobody edited, 2 reset (Astra header, colours, fonts, buttons, menu and every pattern), 4 refresh every pattern
+ * (footer, mega menus, shared sections), edited or not. Flags of earlier requests are kept.
+ */
+function astra_child_queue_setup( $slug, $flags ) {
+	$pending          = (array) get_option( 'astra_child_setup_pending', array() );
+	$pending[ $slug ] = (int) ( $pending[ $slug ] ?? 0 ) | (int) $flags;
+	update_option( 'astra_child_setup_pending', $pending, false );
+}
+
+/*
+ * A new theme version (uploaded ZIP): its pattern files may be newer. The selected website's patterns that nobody
+ * edited get the new code on the next admin page; edited ones and every page stay as they are.
+ */
+add_action(
+	'admin_init',
+	static function () {
+		$version = astra_child_version();
+		if ( get_option( 'astra_child_theme_version' ) === $version || ! current_user_can( 'edit_theme_options' ) ) {
+			return;
+		}
+		update_option( 'astra_child_theme_version', $version, true );
+		$active = Astra_Child_Brand::active();
+		if ( $active && isset( ( (array) get_option( 'astra_child_imported', array() ) )[ $active->slug ] ) ) {
+			astra_child_queue_setup( $active->slug, 1 );
+		}
+	},
+	15
+);
 
 /** Create what an imported website still misses (header settings, footer, shared sections, menu …). */
 function astra_child_setup_pending() {
@@ -154,8 +194,10 @@ function astra_child_setup_pending() {
 	if ( ! $active || empty( $pending[ $active->slug ] ) ) {
 		return;
 	}
-	$reset   = 2 === (int) $pending[ $active->slug ];
-	$created = array_merge( $active->setup_header( true, $reset ), $active->setup_shared( $reset ) );
+	$flags    = (int) $pending[ $active->slug ];
+	$reset    = (bool) ( $flags & 2 );
+	$patterns = (bool) ( $flags & 4 );
+	$created  = array_merge( $active->setup_header( true, $reset, $patterns ), $active->setup_shared( $reset || $patterns ) );
 	update_option( $active->prefix . '_header_done', 1, false );
 	update_option( $active->prefix . '_shared_done', 1, false );
 	unset( $pending[ $active->slug ] );
@@ -184,8 +226,10 @@ add_action(
 					$result = astra_child_import(
 						(string) file_get_contents( $upload['tmp_name'] ), // phpcs:ignore WordPress.WP.AlternativeFunctions
 						array(
-							'pages'  => rest_sanitize_boolean( $request['pages'] ),
-							'select' => true,
+							'pages'     => rest_sanitize_boolean( $request['pages'] ) || rest_sanitize_boolean( $request['overwrite'] ),
+							'overwrite' => rest_sanitize_boolean( $request['overwrite'] ),
+							'patterns'  => rest_sanitize_boolean( $request['patterns'] ),
+							'select'    => true,
 							'reset'  => rest_sanitize_boolean( $request['reset'] ),
 						)
 					);
@@ -251,7 +295,9 @@ add_action(
 			array(
 				'imported' => $imported ? __( 'Imported: ', 'astra-child' ) . implode( ', ', $imported ) : __( 'No website imported yet.', 'astra-child' ),
 				'created'  => is_array( $created ) && $created ? __( 'Created: ', 'astra-child' ) . implode( ', ', $created ) : '',
-				'pages'    => __( 'Also create or update the pages (same slug = replaced)', 'astra-child' ),
+				'pages'    => __( 'Also create the pages that do not exist yet (existing pages are not changed)', 'astra-child' ),
+				'patterns' => __( 'Update the footer, mega menus and shared sections to the new theme code, even if they were edited', 'astra-child' ),
+				'overwrite' => __( 'Replace existing pages with the website\'s code (your page edits and links are lost)', 'astra-child' ),
 				'reset'    => __( 'Reset the Astra header, colours, fonts, buttons, menu and mega menus to the website\'s', 'astra-child' ),
 				'button'   => __( 'Import', 'astra-child' ),
 				'busy'     => __( 'Importing…', 'astra-child' ),

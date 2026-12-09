@@ -1184,7 +1184,7 @@ final class Astra_Child_Brand {
 	 * Create what is missing: Astra's header settings and logo, the footer pattern, and (local dev site only,
 	 * $with_menu) the mega menus and the menu. Returns the names created.
 	 */
-	public function setup_header( $with_menu = false, $reset = false ) {
+	public function setup_header( $with_menu = false, $reset = false, $patterns = false ) {
 		$data    = $this->data( 'header/menu' );
 		$created = array();
 
@@ -1195,7 +1195,7 @@ final class Astra_Child_Brand {
 			if ( $post ) {
 				$mega_ids[ $key ] = $post->ID;
 				update_post_meta( $post->ID, '_' . $this->prefix . '_mega_class', (string) ( $mega['className'] ?? 'mega' ) );
-				if ( $this->refresh_post( $post, $this->pattern_file( 'mega/' . $key ), $reset ) ) {
+				if ( $this->refresh_post( $post, $this->pattern_file( 'mega/' . $key ), $reset || $patterns ) ) {
 					/* translators: %s: menu item title */
 					$created[] = sprintf( __( '%s mega menu updated', 'astra-child' ), $mega['title'] );
 				}
@@ -1348,7 +1348,7 @@ final class Astra_Child_Brand {
 					'posts_per_page' => 1,
 				)
 			);
-			if ( $found && $this->refresh_post( $found[0], $code, $reset ) ) {
+			if ( $found && $this->refresh_post( $found[0], $code, $reset || $patterns ) ) {
 				/* translators: %s: pattern name */
 				$created[] = sprintf( __( '%s updated', 'astra-child' ), $footer );
 			}

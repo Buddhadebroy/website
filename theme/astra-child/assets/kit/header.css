@@ -54,14 +54,57 @@
 	--mc-muted: var(--ast-global-color-8, #64748b);
 	--mc-accent: var(--ast-global-color-0, #046bd2);
 }
-#masthead .ast-site-header-cart .cart-container {
+/*
+ * The header's icon buttons, Cart and Account: the same round button, a soft tint of the brand colour, the icon in the
+ * heading colour and the brand colour on hover or focus.
+ */
+#masthead .ast-site-header-cart .cart-container,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, var(--ast-global-color-0, #046bd2) 14%, transparent);
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 7%, #fff);
+	color: var(--ast-global-color-2, #1e293b);
+	line-height: 0;
+	text-decoration: none;
+	transition: background-color .2s, border-color .2s, color .2s;
+}
+#masthead .ast-site-header-cart:is(:hover, :focus-within) .cart-container,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]):is(:hover, :focus-visible) {
+	border-color: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 30%, transparent);
+	background: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 14%, #fff);
+	color: var(--ast-global-color-0, #046bd2);
+}
+#masthead .ast-site-header-cart .cart-container:focus-visible,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]):focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--ast-global-color-0, #046bd2) 45%, transparent);
+	outline-offset: 2px;
+}
+/* Their wrappers: the cart's 60px high, the account's with a hairline of bottom padding, so both icons line up. */
+.ast-site-header-cart-li {
 	display: flex;
 	align-items: center;
-	gap: 6px;
-	padding: 6px;
-	color: inherit;
-	text-decoration: none;
+	height: 60px;
 }
+.ast-builder-layout-element.site-header-focus-item.ast-header-account {
+	display: flex;
+	align-items: center;
+	padding-bottom: 0.063rem;
+}
+#masthead .ast-header-account-wrap { display: flex; align-items: center; height: auto; }
+#masthead .ast-header-account-wrap :is(.ahfb-svg-iconset, .ast-header-account-type-icon) { display: inline-flex; line-height: 0; }
+#masthead .ast-header-account-wrap svg { width: 18px; height: 18px; }
+#masthead .ast-header-account-wrap svg,
+#masthead .ast-header-account-wrap svg path:not(.ast-hf-account-unfill),
+#masthead .ast-site-header-cart .astra-icon svg,
+#masthead .ast-site-header-cart .astra-icon svg path { fill: currentColor; }
+/* A signed-in avatar (Account style "Avatar") fills the circle. */
+#masthead .ast-header-account-wrap img.avatar { width: 100%; height: 100%; margin: 0; border-radius: 50%; object-fit: cover; }
 /* With an icon (Cart icon type other than "default") Astra's count box is not shown. */
 #masthead .ast-site-header-cart .cart-container:has(.astra-icon) .ast-cart-menu-wrap { display: none; }
 #masthead .ast-site-header-cart .ast-addon-cart-wrap { display: inline-flex; align-items: center; padding: 0; border: 0; background: none; }
@@ -71,34 +114,37 @@
 	line-height: 0;
 }
 #masthead .ast-site-header-cart .astra-icon svg {
-	width: 22px;
-	height: 22px;
-	fill: currentColor;
+	width: 18px;
+	height: 18px;
 }
 #masthead .ast-site-header-cart .astra-icon[data-cart-total]::after {
 	content: attr(data-cart-total);
 	position: absolute;
-	top: -7px;
-	right: -9px;
+	top: -14px;
+	right: -15px;
 	min-width: 17px;
 	height: 17px;
 	padding: 0 4px;
 	box-sizing: border-box;
 	border-radius: 99px;
 	background: var(--mc-accent);
+	box-shadow: 0 0 0 2px #fff;
 	color: #fff;
 	font-size: 10px;
+	font-style: normal;
 	font-weight: 700;
 	line-height: 17px;
 	text-align: center;
 }
+#masthead .ast-site-header-cart .astra-icon[data-cart-total="0"]::after { display: none; }
+#masthead .ast-site-header-cart .astra-icon { font-style: normal; }
 #masthead .ast-site-header-cart .ast-woo-header-cart-info-wrap { display: none; }
 
 /* The panel: hidden until the cart is hovered or focused. */
 #masthead .ast-site-header-cart .ast-site-header-cart-data {
 	position: absolute;
-	top: 100%;
-	right: -12px;
+	top: 75%;
+	right: -8px;
 	z-index: 1000;
 	width: 320px;
 	padding-top: 10px;
