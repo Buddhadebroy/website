@@ -1,4 +1,5 @@
 /* DualCube: hand-written styles (from the dualcube.com child theme, unchanged). */
+
 /* =========================================================
    ROOT / THEME TOKENS
    ========================================================= */
@@ -11,6 +12,8 @@
    GLOBAL RESETS (headings, paragraphs, margins)
    ========================================================= */
 .archive.post-type-archive .content-area.primary,
+.betterdocs-category-grid-inner-wrapper .betterdocs-single-category-wrapper:first-child,
+.betterdocs-category-header img,
 .dualcube-blog .entry-header,
 .woocommerce-Tabs-panel,
 .woocommerce-tabs.wc-tabs-wrapper,
@@ -37,6 +40,7 @@ p {
    ========================================================= */
 .custom-product-section .related.products,
 .custom-product-section .tabs.wc-tabs,
+.forminator-radio .forminator-radio-bullet,
 .products.columns-4,
 .scrolling-section ul,
 .variations select,
@@ -44,9 +48,16 @@ p {
 .woocommerce-mini-cart .blockUI.blockOverlay,
 .woocommerce-ordering,
 .woocommerce-result-count,
-.woocommerce-variation-price:empty {
+.woocommerce-variation-price:empty,
+.wpforms-field-sublabel.after {
     display: none !important;
 }
+.betterdocs-content-area .betterdocs.reading-time,
+.betterdocs-credit,
+.betterdocs-last-update,
+.betterdocs-print-pdf,
+.betterdocs-toc.toc-list-number,
+.customer-support-img .support-team section .icon-container,
 .post-type-archive-product .woocommerce-info,
 .variation-radio input,
 .wc_payment_methods.payment_methods li img,
@@ -72,6 +83,7 @@ table {
     margin: 0;
 }
 .ast-site-header-cart .widget_shopping_cart::before,
+.betterdocs-search-form-wrapper.betterdocs-search-form-wrap,
 .checkout-wrapper input,
 .select2-selection.select2-selection--single,
 .wp-block-table .has-fixed-layout table {
@@ -82,8 +94,11 @@ table {
     box-shadow: none;
 }
 .ast-single-related-posts-container,
+.betterdocs-content-wrapper,
+.betterdocs-searchform .betterdocs-search-field,
 .wc_payment_methods.payment_methods li .payment_box,
-.woocommerce-tabs.wc-tabs-wrapper {
+.woocommerce-tabs.wc-tabs-wrapper,
+.wpforms-recaptcha-container {
     padding: 0 !important;
 }
 .post-author-avatar img,
@@ -188,10 +203,15 @@ table.kb-table th {
     margin-left: 0.5rem;
     margin-right: 0;
 }
+.docs-template-default .mega-menu-content p {
+    font-size: 15px !important;
+    line-height: 20px !important;
+}
 
 /* =========================================================
    HEADER / NAV / MENU POSITIONING
    ========================================================= */
+.betterdocs-live-search,
 .first-cold-section,
 .main-header-menu .single-section.menu-item.menu-item-type-custom {
     position: relative;
@@ -235,6 +255,8 @@ table.kb-table th {
 .footer-nav-wrap li a {
     color: #ffffff91;
 }
+.woocommerce-MyAccount-navigation ul li.is-active::after,
+.woocommerce-MyAccount-navigation ul li:hover::after,
 .wp-block-social-links .footer-nav-wrap li:hover a {
     color: #fff;
 }
@@ -324,7 +346,8 @@ table.kb-table th {
     margin-top: 6px !important;
     line-height: 1.5;
 }
-.dualcube-blog .entry-content-wrap {
+.dualcube-blog .entry-content-wrap,
+.woocommerce-MyAccount-orders .api-manager-domains td {
     padding: 1rem !important;
 }
 .dualcube-blog .ast-article-single {
@@ -332,7 +355,8 @@ table.kb-table th {
     box-shadow: none;
     border-radius: 0.313rem;
 }
-.dualcube-blog .ast-article-single a.post-thumbnail {
+.dualcube-blog .ast-article-single a.post-thumbnail,
+.woocommerce-Address {
     border-radius: 0.313rem;
 }
 .dualcube-blog .entry-meta * {
@@ -363,7 +387,8 @@ table.kb-table th {
     background: #fff;
     border-radius: 0.313rem;
 }
-.ast-author-details .ost-author-avatar {
+.ast-author-details .ost-author-avatar,
+.docs-navigation a {
     width: auto;
 }
 .post-author-bio .post-author-desc {
@@ -466,7 +491,8 @@ table.kb-table th {
     justify-content: center;
     align-items: center;
 }
-.custom-product-summary.sticky .variation-item {
+.custom-product-summary.sticky .variation-item,
+.betterdocs-toc {
     width: 100%;
 }
 .custom-variation-wrapper {
@@ -572,6 +598,7 @@ table.kb-table th {
     font-weight: 500;
     font-size: 1.063rem;
 }
+.docs-search-result li:hover,
 .rank-math-list {
     background: #fff !important;
 }
@@ -604,6 +631,11 @@ table.kb-table th {
     position: absolute;
     content: "−";
 }
+.betterdocs-sidebar.betterdocs-sidebar-layout-1
+    .betterdocs-sidebar-content
+    .betterdocs-single-category-wrapper.active
+    .betterdocs-single-category-inner
+    .betterdocs-category-header,
 .rank-math-list-item.active {
     border-color: var(--theme-color) !important;
 }
@@ -759,6 +791,7 @@ table.kb-table th {
 .wp-block-uagb-icon-list-child .uagb-icon-list__label {
     margin: 0.5rem 0;
 }
+.customer-support-img .support-team section,
 .dcub-list .icon {
     display: flex;
 }
@@ -896,11 +929,62 @@ table.kb-table th {
     border-radius: 0.313rem;
 }
 
-/* Forms (VuloForm, and the old WPForms/Forminator styles) live in assets/vuloform/vuloform.css, DualCube section. */
-
 /* =========================================================
-   BUTTONS
- ========================================================= */
+   WPFORMS (old form style – kept intact)
+   ========================================================= */
+.wpforms-field-container .choices .choices__inner,
+.wpforms-field-container input,
+.wpforms-field-container textarea {
+    border-radius: 5px !important;
+    border-color: #ccc !important;
+    background: #fff !important;
+}
+div.wpforms-container-full .wpforms-form button[type="submit"] {
+    font-size: 16px;
+    padding: 12px 20px;
+}
+.forminator-row label.forminator-radio .forminator-radio-label,
+.wpforms-field .wpforms-field-required .depth-1 label {
+    padding: 8px 35px;
+    background: #ffffff4f;
+    border: 0.063rem solid #ff6b3038;
+    border-radius: 0.313rem;
+    position: relative;
+    cursor: pointer;
+    font-size: 0.913rem !important;
+    font-weight: 600;
+    color: var(--theme-color);
+}
+div.wpforms-container-full .wpforms-form .wpforms-list-inline ul li {
+    margin: 0.4rem !important;
+}
+.wpforms-field .wpforms-field-required .depth-1 input[type="checkbox"],
+.wpforms-field .wpforms-field-required .depth-1 input[type="radio"] {
+    height: 100%;
+    left: 0;
+    position: absolute;
+    top: 0;
+    width: 0%;
+}
+.wpforms-field-medium,
+.wpforms-field-row.wpforms-field-medium {
+    max-width: 100% !important;
+}
+.wpforms-field .wpforms-field-required .depth-1 input[type="checkbox"]:checked + label,
+.wpforms-field .wpforms-field-required .depth-1 input[type="radio"]:checked + label {
+    border: 0.06rem solid #ff6c30;
+    position: relative;
+}
+.forminator-radio.forminator-is_checked .forminator-radio-label:after,
+.wpforms-field .wpforms-field-required .depth-1 input[type="checkbox"]:checked + label::after,
+.wpforms-field .wpforms-field-required .depth-1 input[type="radio"]:checked + label:after {
+    position: absolute;
+    content: "🗹";
+    font-size: 0.913rem;
+    top: 50%;
+    transform: translatey(-50%);
+    left: 14px;
+}
 .dcube-btn {
     background: #ff6c30 !important;
     color: #fff !important;
@@ -912,6 +996,53 @@ table.kb-table th {
     background: 0 0 !important;
     color: #ff6c30 !important;
 }
+.wpforms-submit-container {
+    text-align: right;
+}
+
+/* =========================================================
+   FORM FIELDS (generic forminator / inputs)
+   ========================================================= */
+.forminator-label {
+    font-size: 16px !important;
+    color: #0f172a !important;
+    margin-bottom: 0.25rem !important;
+}
+.forminator-row {
+    margin-bottom: 0.625rem !important;
+}
+.forminator-row .selection {
+    background: #fff !important;
+    border: 0.063rem solid #00000030 !important;
+}
+.forminator-row .selection,
+.forminator-row input,
+.forminator-row textarea {
+    border-radius: 0.313rem !important;
+}
+.forminator-radio.forminator-is_checked .forminator-radio-label {
+    border: 0.06rem solid #ff6c30 !important;
+    position: relative;
+}
+.forminator-field .forminator-label {
+    text-align: left;
+}
+.forminator-row:has(button) .forminator-field {
+    text-align: right;
+}
+.forminator-row:has(button) .forminator-button {
+    border-radius: 0.313rem !important;
+    font-size: 0.813rem !important;
+    line-height: 1 !important;
+    padding: 12px !important;
+    border: 0.063rem solid !important;
+}
+.forminator-row:has(button) .forminator-button:hover {
+    box-shadow: none !important;
+    border: 0.063rem solid !important;
+    background: #fff;
+}
+.forminator-radio .forminator-radio-label,
 .woocommerce-mini-cart__buttons.buttons a {
     margin: 0 !important;
 }
@@ -919,6 +1050,12 @@ table.kb-table th {
 /* =========================================================
    BETTERDOCS
    ========================================================= */
+.betterdocs-content-area .betterdocs.reading-time,
+.betterdocs-credit,
+.betterdocs-last-update,
+.betterdocs-print-pdf,
+.betterdocs-toc.toc-list-number,
+.customer-support-img .support-team section .icon-container,
 .post-type-archive-product .woocommerce-info,
 .variation-radio input,
 .wc_payment_methods.payment_methods li img,
@@ -926,6 +1063,33 @@ table.kb-table th {
 .wp-singular .scrolling-image-section {
     display: none;
 }
+.betterdocs-live-search .betterdocs-searchform-input-wrap {
+    margin: 0;
+    border: 0;
+    max-height: 2rem;
+    padding: 0.063rem;
+}
+.betterdocs-content,
+.woocommerce-MyAccount-navigation ul {
+    padding: 0.625rem !important;
+}
+.betterdocs-entry-header {
+    margin: 0 !important;
+    padding: 0 0.625rem !important;
+    background: #fff;
+    margin-bottom: 1.5rem;
+}
+.betterdocs-category-box-wrapper {
+    padding-bottom: 5rem;
+}
+.betterdocs-category-box-wrapper .betterdocs-category-title {
+    font-size: 1.3rem !important;
+    font-weight: 700 !important;
+}
+.betterdocs-category-box-wrapper .betterdocs-sub-category-items-counts,
+.betterdocs-single-category-inner .betterdocs-articles-list
+
+
 /* =========================================================
    CHECKOUT BLOCK – ADDRESS FORM FIELDS
    ========================================================= */
@@ -1029,4 +1193,227 @@ table.kb-table th {
 .wc-block-components-radio-control--highlight-checked:after,
 .wc-block-checkout__terms.wc-block-checkout__terms--with-separator {
     border: none !important;
+}
+
+/* =========================================================
+   VULOFORM – LAYOUT WRAPPER
+   ========================================================= */
+.vuloform-fields {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 22px 20px;
+    width: 100%;
+}
+
+/* Field wrapper */
+.vuloform-field {
+    width: 100%;
+    min-width: 0;
+    margin: 0;
+}
+
+/* =========================================================
+   VULOFORM – LABELS & REQUIRED INDICATOR
+   ========================================================= */
+.vuloform-label {
+    display: block;
+    margin: 0 0 10px;
+    padding: 0;
+    color: #222222;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+.vuloform-field:has(input:required) .vuloform-label::after,
+.vuloform-field:has(textarea:required) .vuloform-label::after {
+    content: " *";
+    color: #ed3333;
+}
+
+/* Fieldset reset */
+.vuloform-fieldset {
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+/* =========================================================
+   VULOFORM – NAME FIELD (first / last)
+   ========================================================= */
+.vuloform-field--name .vuloform-label {
+    margin-bottom: 10px;
+}
+.vuloform-parts {
+    display: flex;
+    gap: 20px;
+    width: 100%;
+}
+.vuloform-part {
+    flex: 1;
+    min-width: 0;
+}
+.vuloform-sublabel {
+    display: block;
+    margin-top: 5px;
+    color: #666666;
+    font-size: 12px;
+    font-weight: 400;
+}
+
+/* =========================================================
+   VULOFORM – INPUTS / SELECT / TEXTAREA
+   ========================================================= */
+.vuloform-input {
+    display: block;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 40px;
+    padding: 9px 14px;
+    border: 1px solid #d0d1ef;
+    border-radius: 22px;
+    outline: none;
+    background-color: #f3f3fd;
+    color: #222222;
+    font-family: inherit;
+    font-size: 14px;
+    line-height: 1.5;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.vuloform-input:focus {
+    border-color: #9999d9;
+    background-color: #ffffff;
+    box-shadow: none;
+}
+.vuloform-input::placeholder {
+    color: #999999;
+    opacity: 1;
+}
+select.vuloform-input {
+    cursor: pointer;
+    appearance: auto;
+}
+.vuloform-field--textarea .vuloform-input {
+    min-height: 120px;
+    padding: 12px 14px;
+    border-radius: 22px;
+    resize: vertical;
+}
+
+/* =========================================================
+   VULOFORM – RADIO PILLS
+   ========================================================= */
+.vuloform-field--radio .vuloform-fieldset {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 12px;
+}
+.vuloform-field--radio .vuloform-label {
+    width: 100%;
+    margin-bottom: 10px;
+}
+.vuloform-choice {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 32px;
+    padding: 5px 16px;
+    border: 1px solid #d0d1ef;
+    border-radius: 22px;
+    background: #ffffff;
+    color: #606060;
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.4;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+.vuloform-choice input[type="radio"] {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: 0;
+    opacity: 0;
+}
+.vuloform-choice:has(input[type="radio"]:checked) {
+    border-color: #fa7818;
+    background: #fff3e9;
+    color: #e9680d;
+}
+.vuloform-choice:hover {
+    border-color: #fa7818;
+}
+.vuloform-choice:has(input[type="radio"]:focus-visible) {
+    outline: 2px solid #fa7818;
+    outline-offset: 3px;
+}
+
+/* =========================================================
+   VULOFORM – DESCRIPTIONS & ERRORS
+   ========================================================= */
+.vuloform-description {
+    margin: 6px 0 0;
+    color: #777777;
+    font-size: 12px;
+    line-height: 1.5;
+}
+.vuloform-field .vuloform-description {
+    display: none;
+}
+.vuloform-error {
+    margin: 6px 0 0;
+    color: #dc3232;
+    font-size: 12px;
+}
+
+/* =========================================================
+   VULOFORM – SUBMIT BUTTON
+   ========================================================= */
+.vuloform-submit,
+.vuloform-fields ~ button[type="submit"],
+button.vuloform-submit,
+input[type="submit"] {
+    min-width: 102px;
+    min-height: 46px;
+    padding: 11px 25px;
+    border: 0;
+    border-radius: 30px;
+    background: #fa7818;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+}
+.vuloform-submit:hover,
+button.vuloform-submit:hover,
+input[type="submit"]:hover {
+    background: #e9670b;
+    transform: translateY(-1px);
+}
+
+/* =========================================================
+   VULOFORM – RESPONSIVE
+   ========================================================= */
+@media (max-width: 600px) {
+    .vuloform-fields {
+        gap: 20px;
+    }
+    .vuloform-parts {
+        gap: 12px;
+    }
+    .vuloform-choice {
+        padding: 6px 13px;
+        font-size: 13px;
+    }
+    .vuloform-field--textarea .vuloform-input {
+        min-height: 110px;
+    }
+}
+@media (max-width: 380px) {
+    .vuloform-parts {
+        flex-direction: column;
+        gap: 12px;
+    }
 }

@@ -1268,28 +1268,26 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-form>.wc-block-components-address-form__postcode,
 	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-form>.wc-block-components-address-form__phone,
 	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-form>.wc-block-components-address-form__first_name,
-	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-form>.wc-block-components-address-form__last_name,
-	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact>.wc-block-components-address-form__custom-personal-first-name,
-	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact>.wc-block-components-address-form__custom-personal-last-name {
+	body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-form>.wc-block-components-address-form__last_name {
 		flex: 1 1 calc(50% - 0.5rem) !important;
 		width: calc(50% - 0.5rem) !important;
 		max-width: calc(50% - 0.5rem) !important;
 	}
 }
 
-/* Contact: First name · Last name, then Email. */
-body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact>.wc-block-components-address-form__custom-personal-first-name,
-body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact>.wc-block-components-address-form__custom-personal-last-name {
+/* Billing: First name · Last name, then Email (moved here by checkout.js), then the address. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #billing>.wc-block-components-address-form__first_name,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #billing>.wc-block-components-address-form__last_name {
 	order: 1 !important;
 }
 
-body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact>.wc-block-components-address-form__email {
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #billing>.wc-block-components-address-form__email {
 	order: 2 !important;
 }
 
-/* The billing name is taken from the contact names (inc/woocommerce.php): no second copy of the fields. */
-body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #billing>.wc-block-components-address-form__first_name,
-body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #billing>.wc-block-components-address-form__last_name {
+/* No Contact information section: its Email is in the billing card (checkout.js). It shows again only when the
+ * Email goes back to it (a saved address card) or with an error message. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout #contact-fields:not(:has(.wc-block-components-address-form__email, .wc-block-components-notice-banner)) {
 	display: none !important;
 }
 
@@ -1333,8 +1331,8 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	order: 2 !important;
 	width: 100% !important;
 	max-width: 100% !important;
-	height: 2.75rem !important;
-	min-height: 2.75rem !important;
+	height: 2.5rem !important;
+	min-height: 2.5rem !important;
 	max-height: none !important;
 	margin: 0 !important;
 	padding: 0 0.875rem !important;
@@ -1378,7 +1376,7 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-blocks-components-select .wc-blocks-components-select__expand {
 	position: absolute;
 	top: auto !important;
-	bottom: 0.625rem !important;
+	bottom: 0.5rem !important;
 	right: 0.75rem !important;
 	transform: none !important;
 	width: 1.5rem;
@@ -2204,6 +2202,62 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	padding-bottom: 1.1rem;
 	font-size: 0.8rem;
 	color: var(--co-muted);
+}
+
+/* Spacing: no empty space under the payment options; the coupon form apart from its link, field and button the
+ * same height; the recurring total's "Details" in line with its text. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-checkout-step__content>.wc-block-components-notices__snackbar,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-checkout-step__content>.wc-block-components-notices {
+	margin: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-checkout-step__content>:last-child,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-checkout-step__content>:last-child>:last-child {
+	margin-bottom: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-totals-coupon .wc-block-components-panel__content {
+	margin: 0.875rem 0 0 !important;
+	padding: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-totals-coupon__form {
+	display: flex !important;
+	align-items: flex-end !important;
+	gap: 0.5rem !important;
+	margin: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__input {
+	flex: 1 1 auto;
+	margin: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-totals-coupon__form .wc-block-components-totals-coupon__button {
+	flex: none;
+	height: 2.5rem !important;
+	min-height: 2.5rem !important;
+	margin: 0 !important;
+	padding: 0 1.125rem !important;
+	font-size: 0.875rem !important;
+	border-radius: min(var(--wc-radius, 10px), 10px) !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wcs-recurring-totals-panel :is(.wc-block-components-panel, .wcs-recurring-totals-panel__details, .wc-block-components-panel__content) {
+	margin-left: 0 !important;
+	padding-left: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wcs-recurring-totals-panel .wc-block-components-panel__button {
+	display: inline-flex !important;
+	align-items: center;
+	gap: 0.25rem;
+	width: auto !important;
+	margin-left: 0 !important;
+	padding: 0 !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wcs-recurring-totals-panel .wc-block-components-panel__button-icon {
+	position: static !important;
+	width: 1rem !important;
+	height: 1rem !important;
+	margin: 0 !important;
+	transform: none !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wcs-recurring-totals-panel .wc-block-components-panel__button[aria-expanded="true"] .wc-block-components-panel__button-icon {
+	transform: rotate(180deg) !important;
 }
 
 /* ------------------------------------------------------------ Responsive */

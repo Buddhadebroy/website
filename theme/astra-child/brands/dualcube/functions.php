@@ -1,6 +1,7 @@
 <?php
 /**
- * DualCube: PHP from the dualcube.com child theme. Loaded only when DualCube is the selected brand (inc/setup.php).
+ * DualCube: the PHP of the dualcube.com child theme. Loaded only when DualCube is the selected brand (inc/setup.php),
+ * which also loads assets/css/style.css and assets/js/custom.js.
  *
  * @package AstraChild
  */
@@ -13,7 +14,7 @@ if ( class_exists( 'WooCommerce' ) ) {
 	require_once __DIR__ . '/inc/woocommerce.php'; // Its links in the shared My Account header.
 }
 
-/* Home page flag for script.js (runs after inc/setup.php enqueues it at 30). */
+/* Home page flag for assets/js/custom.js (runs after inc/setup.php enqueues it at 30). */
 add_action(
 	'wp_enqueue_scripts',
 	static function () {

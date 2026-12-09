@@ -11,61 +11,34 @@ defined( 'ABSPATH' ) || exit;
 
 /* ---------------------------------------------------------------- Checkout */
 
-// 1. First name & Last name inside the Contact (Personal details) section of the block checkout.
-add_action(
-	'woocommerce_init',
-	static function () {
-		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
-			return;
-		}
-		woocommerce_register_additional_checkout_field(
-			array(
-				'id'       => 'custom/personal-first-name',
-				'label'    => __( 'First name', 'astra-child' ),
-				'location' => 'contact',
-				'required' => true,
-				'type'     => 'text',
-			)
-		);
-		woocommerce_register_additional_checkout_field(
-			array(
-				'id'       => 'custom/personal-last-name',
-				'label'    => __( 'Last name', 'astra-child' ),
-				'location' => 'contact',
-				'required' => true,
-				'type'     => 'text',
-			)
-		);
-	}
-);
+// WooCommerce's own First name & Last name (billing address) are used; checkout.js shows Email right after them.
 
-// 2. Those names become the order's billing first & last name.
-add_action(
-	'woocommerce_set_additional_field_value',
-	static function ( $key, $value, $group, $wc_object ) {
-		if ( 'custom/personal-first-name' === $key && is_callable( array( $wc_object, 'set_billing_first_name' ) ) ) {
-			$wc_object->set_billing_first_name( sanitize_text_field( $value ) );
-		}
-		if ( 'custom/personal-last-name' === $key && is_callable( array( $wc_object, 'set_billing_last_name' ) ) ) {
-			$wc_object->set_billing_last_name( sanitize_text_field( $value ) );
-		}
-	},
-	10,
-	4
-);
-
-// 3. The billing address name fields are optional, so checkout does not block the order.
+// The billing step holds the name, email and address (checkout.js, woocommerce.css): it gets a title that says so,
+// unless the Checkout block already has its own (a title other than WooCommerce's defaults).
+// Filter: astra_child_checkout_billing_step (array( 'title' => …, 'description' => … )).
 add_filter(
-	'woocommerce_default_address_fields',
-	static function ( $fields ) {
-		foreach ( array( 'first_name', 'last_name' ) as $name ) {
-			if ( isset( $fields[ $name ] ) ) {
-				$fields[ $name ]['required'] = false;
+	'render_block_data',
+	static function ( $block ) {
+		if ( 'woocommerce/checkout-billing-address-block' !== ( $block['blockName'] ?? '' ) ) {
+			return $block;
+		}
+		$step     = apply_filters(
+			'astra_child_checkout_billing_step',
+			array(
+				'title'       => __( 'Billing address', 'astra-child' ),
+				'description' => __( 'Your name, email and address for the invoice and receipt.', 'astra-child' ),
+			)
+		);
+		$defaults = array( '', 'Billing address', 'Billing and shipping address', __( 'Billing address', 'woocommerce' ), __( 'Billing and shipping address', 'woocommerce' ) );
+		if ( in_array( $block['attrs']['title'] ?? '', $defaults, true ) ) {
+			$block['attrs']['title'] = $step['title'];
+			$texts                   = array( '', 'Enter the billing and shipping address that matches your payment method.', __( 'Enter the billing and shipping address that matches your payment method.', 'woocommerce' ) );
+			if ( in_array( $block['attrs']['description'] ?? '', $texts, true ) ) {
+				$block['attrs']['description'] = $step['description'];
 			}
 		}
-		return $fields;
-	},
-	999
+		return $block;
+	}
 );
 
 // Checkout opens with the United States selected.
@@ -309,6 +282,7 @@ add_action(
 		);
 		if ( is_checkout() ) {
 			wp_add_inline_style( 'astra-child-woocommerce', astra_child_checkout_guarantee_css() );
+			wp_enqueue_script( 'astra-child-checkout', get_stylesheet_directory_uri() . '/assets/woocommerce/checkout.js', array(), (string) filemtime( __DIR__ . '/checkout.js' ), array( 'in_footer' => true ) );
 		}
 	},
 	25

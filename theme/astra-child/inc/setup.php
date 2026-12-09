@@ -1,6 +1,7 @@
 <?php
 /**
- * Theme setup and the selected brand's hand-written style.css / script.js (brands/<brand>/, optional).
+ * Theme setup and the selected brand's hand-written style.css / script.js (brands/<brand>/, or its assets/css/style.css /
+ * assets/js/custom.js; optional).
  *
  * Astra loads its own CSS, and this theme's style.css holds only the theme header, so neither is enqueued here.
  *
@@ -30,22 +31,31 @@ add_action(
 	20
 );
 
-/** The selected brand's hand-written file (style.css, script.js), or null when it is missing or empty. */
+/**
+ * The selected brand's hand-written file, or null when it is missing or empty. style.css is brands/<brand>/style.css
+ * or brands/<brand>/assets/css/style.css; script.js is brands/<brand>/script.js or brands/<brand>/assets/js/custom.js.
+ */
 function astra_child_brand_file( $name ) {
 	$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
 	if ( ! $brand ) {
 		return null;
 	}
-	$path = $brand['dir'] . '/' . $name;
-	if ( ! is_readable( $path ) || ! filesize( $path ) ) {
-		return null;
-	}
-	return array(
-		'handle' => 'astra-child-brand-' . $brand['slug'],
-		'url'    => $brand['uri'] . '/' . $name,
-		'path'   => $path,
-		'ver'    => (string) filemtime( $path ),
+	$places = array(
+		'style.css' => array( 'style.css', 'assets/css/style.css' ),
+		'script.js' => array( 'script.js', 'assets/js/custom.js' ),
 	);
+	foreach ( $places[ $name ] ?? array( $name ) as $file ) {
+		$path = $brand['dir'] . '/' . $file;
+		if ( is_readable( $path ) && filesize( $path ) ) {
+			return array(
+				'handle' => 'astra-child-brand-' . $brand['slug'],
+				'url'    => $brand['uri'] . '/' . $file,
+				'path'   => $path,
+				'ver'    => (string) filemtime( $path ),
+			);
+		}
+	}
+	return null;
 }
 
 add_action(
