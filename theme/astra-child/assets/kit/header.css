@@ -37,3 +37,212 @@
 #ast-desktop-header .main-header-menu>.menu-item,
 #ast-desktop-header .main-header-menu>.menu-item>.menu-link,
 #ast-desktop-header .main-header-menu>.menu-item>.menu-link .dropdown-menu-toggle{line-height:inherit}
+
+/*
+ * Astra's Cart element: the WooCommerce mini cart, the same for every brand in its colours (Astra global colours).
+ * WooCommerce's stylesheets are not loaded on converted pages (inc/class-brand.php), so the whole look is here: the
+ * icon with its count, and the panel that opens under it on hover or keyboard focus. #masthead: over Astra's own
+ * rules on shop pages.
+ */
+#masthead .ast-site-header-cart {
+	position: relative;
+	display: flex;
+	align-items: center;
+	--mc-radius: min(var(--wc-radius, 8px), 12px);
+	--mc-line: var(--ast-global-color-7, #e5e7eb);
+	--mc-ink: var(--ast-global-color-2, #1e293b);
+	--mc-muted: var(--ast-global-color-8, #64748b);
+	--mc-accent: var(--ast-global-color-0, #046bd2);
+}
+#masthead .ast-site-header-cart .cart-container {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	padding: 6px;
+	color: inherit;
+	text-decoration: none;
+}
+/* With an icon (Cart icon type other than "default") Astra's count box is not shown. */
+#masthead .ast-site-header-cart .cart-container:has(.astra-icon) .ast-cart-menu-wrap { display: none; }
+#masthead .ast-site-header-cart .ast-addon-cart-wrap { display: inline-flex; align-items: center; padding: 0; border: 0; background: none; }
+#masthead .ast-site-header-cart .astra-icon {
+	position: relative;
+	display: inline-flex;
+	line-height: 0;
+}
+#masthead .ast-site-header-cart .astra-icon svg {
+	width: 22px;
+	height: 22px;
+	fill: currentColor;
+}
+#masthead .ast-site-header-cart .astra-icon[data-cart-total]::after {
+	content: attr(data-cart-total);
+	position: absolute;
+	top: -7px;
+	right: -9px;
+	min-width: 17px;
+	height: 17px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 99px;
+	background: var(--mc-accent);
+	color: #fff;
+	font-size: 10px;
+	font-weight: 700;
+	line-height: 17px;
+	text-align: center;
+}
+#masthead .ast-site-header-cart .ast-woo-header-cart-info-wrap { display: none; }
+
+/* The panel: hidden until the cart is hovered or focused. */
+#masthead .ast-site-header-cart .ast-site-header-cart-data {
+	position: absolute;
+	top: 100%;
+	right: -12px;
+	z-index: 1000;
+	width: 320px;
+	padding-top: 10px;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity .18s, transform .18s, visibility .18s;
+	pointer-events: none;
+}
+#masthead .ast-site-header-cart:is(:hover, :focus-within) .ast-site-header-cart-data {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+#masthead .ast-site-header-cart .widget_shopping_cart {
+	position: static;
+	width: auto;
+	margin: 0;
+	padding: 16px;
+	visibility: visible;
+	opacity: 1;
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+	background: #fff;
+	box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--mc-ink) 28%, transparent);
+	color: var(--mc-ink);
+	font-size: 14px;
+	line-height: 1.45;
+	text-align: left;
+}
+#masthead .ast-site-header-cart .widget_shopping_cart::before,
+#masthead .ast-site-header-cart .widget_shopping_cart::after { display: none; }
+
+/* WooCommerce's empty line and Astra's own: only Astra's, centred. */
+#masthead .ast-site-header-cart .widget_shopping_cart_content > .woocommerce-mini-cart__empty-message { display: none; }
+#masthead .ast-site-header-cart .ast-mini-cart-empty { text-align: center; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart__empty-message {
+	margin: 4px 0 14px;
+	color: var(--mc-muted);
+}
+
+/* Items: picture, name, quantity × price; remove (×) at the end. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart {
+	max-height: 300px;
+	margin: 0;
+	padding: 0;
+	overflow-y: auto;
+	list-style: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item {
+	position: relative;
+	display: block;
+	min-height: 48px;
+	margin: 0;
+	padding: 10px 26px 10px 60px;
+	border-bottom: 1px solid var(--mc-line);
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child { padding-top: 0; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child img { top: 0; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a:not(.remove) {
+	display: block;
+	color: var(--mc-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item img {
+	position: absolute;
+	top: 10px;
+	left: 0;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	object-fit: cover;
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .quantity {
+	display: block;
+	margin-top: 2px;
+	color: var(--mc-muted);
+	font-size: 13px;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .variation { margin: 2px 0 0; color: var(--mc-muted); font-size: 12px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .variation :is(dt, dd, p) { display: inline; margin: 0; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove {
+	position: absolute;
+	top: 8px;
+	right: 0;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 1px solid var(--mc-line);
+	border-radius: 50%;
+	color: var(--mc-muted);
+	font-size: 14px;
+	line-height: 1;
+	text-decoration: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove svg { width: 12px; height: 12px; fill: currentColor; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove .ast-inline-flex { display: inline-flex; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child a.remove { top: -2px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove:hover { border-color: #dc2626; background: #dc2626; color: #fff; }
+
+/* Subtotal and the two buttons. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart__total {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	padding: 12px 0;
+	border: 0;
+	font-weight: 600;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 9px 14px;
+	border: 1px solid var(--mc-accent);
+	border-radius: var(--mc-radius);
+	background: #fff;
+	color: var(--mc-accent);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color .2s, color .2s;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button:is(.checkout, :last-child),
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button:hover {
+	background: var(--mc-accent);
+	color: #fff;
+}
+#masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons { justify-content: center; }
+#masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons .button { flex: 0 1 auto; }
+/* No grey loading overlay over the panel while WooCommerce refreshes it. */
+#masthead .ast-site-header-cart .blockUI.blockOverlay { display: none !important; }

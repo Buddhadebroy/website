@@ -222,11 +222,23 @@ export function astraHeader(
   const actions = (actionBox ? actionBox.children.filter(isElement) : after).filter((e) => !hidden(e));
   const buttons = actions.filter((e) => e.name === "a" && classList(e).some((x) => /^btn\b|^button\b/.test(x)));
   const button = buttons[buttons.length - 1];
-  const rest = actions.filter((e) => e !== button);
+  // The other actions become Astra's own elements where it has one: a cart link → Cart (WooCommerce mini cart), an
+  // account link → Account. What is left (other links, more buttons: free Astra has one header button) stays HTML
+  // (HTML 2, where the first of them was). The order is the site's.
+  const linkText = (e: Element) => `${e.attribs["aria-label"] ?? ""} ${e.attribs.href ?? ""} ${classList(e).join(" ")} ${e.attribs.title ?? ""}`;
+  const isButton = (e: Element) => buttons.includes(e);
+  const cartLink = actions.find((e) => e.name === "a" && !isButton(e) && /\b(cart|basket|bag)\b/i.test(linkText(e)));
+  const accountLink = actions.find((e) => e.name === "a" && !isButton(e) && e !== cartLink && /\b(account|my-account|log-?in|sign-?in|user|profile)\b/i.test(linkText(e)));
+  const rest = actions.filter((e) => e !== button && e !== cartLink && e !== accountLink);
   let actionsHtml = "";
   if (rest.length) {
     const inner = astraHtml(rest, rw, prefix);
     actionsHtml = actionBox ? `<div class="${classList(actionBox).join(" ")}">${inner}</div>` : inner;
+  }
+  const rightItems: string[] = [];
+  for (const e of actions) {
+    const id = e === cartLink ? "woo-cart" : e === accountLink ? "account" : e === button ? "button-1" : "html-2";
+    if (!rightItems.includes(id)) rightItems.push(id);
   }
 
   const s: Record<string, unknown> = {};
@@ -239,7 +251,7 @@ export function astraHeader(
       primary_left_center: [],
       primary_center: menuCentered ? ["menu-1"] : [],
       primary_right_center: [],
-      primary_right: [...(actionsHtml ? ["html-2"] : []), ...(button ? ["button-1"] : [])],
+      primary_right: rightItems,
     },
     below: { below_left: [], below_left_center: [], below_center: [], below_right_center: [], below_right: [] },
   };
@@ -281,24 +293,50 @@ export function astraHeader(
     if (w.desktop !== "") s["ast-header-responsive-logo-width"] = w;
   }
 
-  // Button 1.
+  // Button 1: the last button.
   const btn = c(button);
   const brand = color(btn?.desktop.backgroundColor);
-  if (button) {
-    const hover = hoverColors(sources, classList(button));
-    s["header-button1-text"] = label(button);
-    s["header-button1-link-option"] = { url: rw.url(decodeHTML(button.attribs.href ?? "#")), new_tab: button.attribs.target === "_blank", link_rel: button.attribs.rel ?? "" };
-    s["header-button1-text-color"] = resp(color(btn?.desktop.color) ?? "");
-    s["header-button1-back-color"] = resp(brand ?? "");
-    s["header-button1-text-h-color"] = resp(hover.color ?? color(btn?.desktop.color) ?? "");
-    s["header-button1-back-h-color"] = resp(hover.bg ?? brand ?? "");
-    s["header-button1-font-size"] = fontSize(btn);
-    s["header-button1-font-weight"] = btn?.desktop.fontWeight ?? "inherit";
-    s["section-hb-button-1-padding"] = buttonSpacing(btn);
-    s["header-button1-border-radius-fields"] = radius(btn);
-    const bw = num(btn?.desktop.borderTopWidth) ?? 0;
-    s["header-button1-border-size"] = { top: String(bw), right: String(bw), bottom: String(bw), left: String(bw) };
-    if (bw) s["header-button1-border-color"] = resp(color(btn?.desktop.borderTopColor) ?? "");
+  const buttonSettings = (n: number, el: Element | undefined) => {
+    if (!el) return;
+    const bc = c(el);
+    const bg = color(bc?.desktop.backgroundColor);
+    const hover = hoverColors(sources, classList(el));
+    const k = `header-button${n}`;
+    s[`${k}-text`] = label(el);
+    s[`${k}-link-option`] = { url: rw.url(decodeHTML(el.attribs.href ?? "#")), new_tab: el.attribs.target === "_blank", link_rel: el.attribs.rel ?? "" };
+    s[`${k}-text-color`] = resp(color(bc?.desktop.color) ?? "");
+    s[`${k}-back-color`] = resp(bg ?? "");
+    s[`${k}-text-h-color`] = resp(hover.color ?? color(bc?.desktop.color) ?? "");
+    s[`${k}-back-h-color`] = resp(hover.bg ?? bg ?? "");
+    s[`${k}-font-size`] = fontSize(bc);
+    s[`${k}-font-weight`] = bc?.desktop.fontWeight ?? "inherit";
+    s[`section-hb-button-${n}-padding`] = buttonSpacing(bc);
+    s[`${k}-border-radius-fields`] = radius(bc);
+    const bw = num(bc?.desktop.borderTopWidth) ?? 0;
+    s[`${k}-border-size`] = { top: String(bw), right: String(bw), bottom: String(bw), left: String(bw) };
+    if (bw) s[`${k}-border-color`] = resp(color(bc?.desktop.borderTopColor) ?? "");
+  };
+  buttonSettings(1, button);
+
+  // Cart and Account: Astra's icons in the colour of the site's icon links. The cart opens WooCommerce's mini cart
+  // (assets/kit/header.css); Account goes to My Account.
+  if (cartLink) {
+    const ic = color(c(cartLink)?.desktop.color) ?? "";
+    s["woo-header-cart-icon"] = "cart";
+    s["woo-header-cart-click-action"] = "default";
+    s["woo-header-cart-badge-display"] = true;
+    s["woo-header-cart-label-display"] = "";
+    if (ic) s["header-woo-cart-icon-color"] = ic;
+  }
+  if (accountLink) {
+    const ic = color(c(accountLink)?.desktop.color) ?? "";
+    s["header-account-type"] = "default";
+    s["header-account-login-style"] = "icon";
+    s["header-account-logout-style"] = "icon";
+    s["header-account-icon-type"] = "account-1";
+    s["header-account-link-type"] = "default";
+    s["header-account-logout-action"] = "link";
+    if (ic) s["header-account-icon-color"] = ic;
   }
 
   // Menu 1: link colour, font, spacing.
@@ -321,8 +359,8 @@ export function astraHeader(
   };
   // The header's padding goes around its main row, so the top bar (Above Header, inside #masthead) stays full width.
   add(hdr, "#masthead", undefined, [/^padding/, ".ast-main-header-wrap"]);
-  // The bar's gap goes between the logo, menu and buttons (Astra's header sections).
-  if (bar !== hdr) add(bar, ".ast-primary-header-bar", new RegExp(`^(${layout}|height|min-height|background-color)$`), [/^(gap|column-gap)$/, ".site-header-section"]);
+  // The bar's own layout (gap included) is not copied: Astra spaces its header sections and elements itself.
+  if (bar !== hdr) add(bar, ".ast-primary-header-bar", new RegExp(`^(${layout}|height|min-height|background-color)$`));
   add(topbar, ".ast-above-header-bar", /^(height|min-height|background-color|border-bottom(-.*)?)$/);
   add(nav, "#ast-desktop-header .main-header-menu");
   add(logoLink, ".custom-logo-link");
