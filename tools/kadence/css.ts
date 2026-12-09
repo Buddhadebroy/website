@@ -185,6 +185,8 @@ const MAX_VARIANTS = 16;
 export interface RewriteOptions {
   /** CSS layer for the rewritten rules. */
   layer?: string;
+  /** Section inner-box rules beat the site's generic `.wrapper .kt-inside-inner-col` resets (ThemeOptions.strongInner). */
+  strongInner?: boolean;
 }
 
 export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
@@ -201,7 +203,7 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     if (isKeyframes(rule) || added.has(rule)) return;
     let result: ReturnType<typeof rewriteSelector> = null;
     try {
-      result = rewriteSelector(rule.selector, typesOf, changedTags);
+      result = rewriteSelector(rule.selector, typesOf, changedTags, opts.strongInner);
     } catch {
       return;
     }
@@ -323,6 +325,7 @@ function rewriteSelector(
   selector: string,
   typesOf: (c: Compound) => Set<BlockType | "any">,
   changedTags: Set<string>,
+  strongInner = false,
 ): { outer: string[]; inner: string[]; rowPad: string[]; rowLayout: string[]; plain: string[] } | null {
   const outer: string[] = [];
   /** Selectors of the list that cannot style a Section: they keep the box properties themselves. */
@@ -389,7 +392,7 @@ function rewriteSelector(
       if ((subject.has("column") || (subject.has("any") && combinators.length)) && !hasPseudoElement) {
         for (const v of variants) {
           inner.push(`${v}:where(:not(.wp-block-kadence-column))`);
-          inner.push(`${v} > ${INNER_COL}`);
+          inner.push(`${v} > ${strongInner ? ".kt-inside-inner-col.kt-inside-inner-col" : INNER_COL}`);
         }
         changed = true;
       } else plain.push(...variants);

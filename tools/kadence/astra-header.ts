@@ -103,7 +103,12 @@ function buttonSpacing(c: Computed | undefined) {
 }
 
 function radius(c: Computed | undefined) {
-  const r = (k: string) => (c ? String(num((c.desktop as Record<string, string>)[k]) ?? "") : "");
+  // A pill's radius is computed as a huge number (9999px → "3.35544e+07px"): 9999.
+  const r = (k: string) => {
+    const v = c ? (c.desktop as Record<string, string>)[k] : undefined;
+    const n = v && /^[\d.]+(e\+?\d+)?px$/.test(v) ? Math.round(parseFloat(v)) : undefined;
+    return n === undefined ? "" : String(Math.min(n, 9999));
+  };
   const empty = { top: "", right: "", bottom: "", left: "" };
   return {
     desktop: { top: r("borderTopLeftRadius"), right: r("borderTopRightRadius"), bottom: r("borderBottomRightRadius"), left: r("borderBottomLeftRadius") },
@@ -374,7 +379,17 @@ export function astraHeader(
   }
   const fixedWrap = wrappers.find((w) => w !== hdr && mine(w).length && fixedPosition(sources, mine(w)));
   if (fixedWrap) add(fixedWrap, "#masthead");
-  const scopes = new Set(wrappers.filter((w) => w !== fixedWrap).flatMap((w) => classList(w).filter((x) => !own.has(x))));
+  // Not scopes: Kadence's own structure classes (the copied header was a Kadence row: kt-row-column-wrap …) and a
+  // pass-through wrapper (VuloMail's .vm-layout{display:contents}); on a panel they would lay it out or remove its box.
+  const passThrough = (c: string) => {
+    const re = new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])[^{}]*\\{[^}]*display:\\s*contents`);
+    return sources.some((css) => re.test(css));
+  };
+  const scopes = new Set(
+    wrappers
+      .filter((w) => w !== fixedWrap)
+      .flatMap((w) => classList(w).filter((x) => !own.has(x) && !/^(kt-|kb-|wp-block-)/.test(x) && !passThrough(x))),
+  );
   // A mega menu panel keeps the scope classes (class "v3 dd-panel"): the site CSS for its content (rewritten for the
   // Kadence blocks) and the scope's variables then apply as on the site. Its content's rules are not copied here.
   if (scopes.size) for (const m of Object.values(navData.megas)) m.className = [...scopes, ...m.className.split(/\s+/).filter((x) => !scopes.has(x))].join(" ");

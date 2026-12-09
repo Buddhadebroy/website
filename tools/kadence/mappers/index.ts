@@ -59,7 +59,8 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   // A <label> around a form control (a toggle: <input> + the switch <span> + text) works only as one piece: the site
   // CSS styles its parts by their order (input:checked + span), so it stays one Graphic, never split into blocks.
   if (el.name === "label" && findOne((e) => ["input", "select", "textarea"].includes(e.name), el.children, true)) return graphicBlock(el, ctx);
-  if (isKadenceRow(el) && !ctx.inRow) return kadenceRowBlock(el, ctx);
+  // A copied Kadence row stays a Row Layout, also inside a Section (Kadence nests them; the old CSS expects that).
+  if (isKadenceRow(el)) return kadenceRowBlock(el, ctx);
   if (isKadenceColumn(el)) return kadenceColumnBlock(el, ctx);
   if (ctx.isPosts?.(el)) return postsBlock(el, ctx);
   const themeBlock = ctx.themeBlock?.(el);

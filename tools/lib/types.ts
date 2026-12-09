@@ -38,6 +38,12 @@ export interface ThemeOptions {
   dropBodyClasses?: string[];
   /** Class of the header's dropdown panels when it does not start with "mega" (each becomes a mega menu). */
   navPanel?: string;
+  /**
+   * The site's own CSS resets every Section's inner box under a wrapper (e.g. `.vm-row .kt-inside-inner-col
+   * {display:block}`, written for its own Kadence rows): the inner-box rules of classes on converted Sections
+   * (vm:grid …) are then made strong enough to win over it.
+   */
+  strongInner?: boolean;
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
   /**

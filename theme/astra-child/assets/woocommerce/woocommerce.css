@@ -2341,3 +2341,76 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 	justify-content: center;
 	transform: none;
 }
+/* --------------------------------------------------------------------------------------------------------------
+ * Cards: a soft light-grey edge (a real border: a shadow ring is cut off where a parent clips) and a small shadow on the
+ * checkout sections, the order summary, the My Account boxes and the order-received boxes; fields, address cards and
+ * payment options on a light tint instead of a line. No dark border on any brand, whatever its palette.
+ * -------------------------------------------------------------------------------------------------------------- */
+:root {
+	--wc-card-shadow: 0 1px 3px color-mix(in srgb, var(--wc-ink) 6%, transparent), 0 10px 28px -12px color-mix(in srgb, var(--wc-ink) 16%, transparent);
+	--wc-card-edge: color-mix(in srgb, var(--wc-ink) 9%, #fff);
+	--wc-soft-line: color-mix(in srgb, var(--wc-ink) 7%, #fff);
+	--wc-field-line: color-mix(in srgb, var(--wc-ink) 12%, #fff);
+}
+
+/* The cards. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-checkout__form>.wc-block-components-checkout-step,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-checkout__sidebar .wp-block-woocommerce-checkout-order-summary-block,
+.woocommerce:has(.enable-customer-support),
+.woocommerce-account .woocommerce-MyAccount-content table.shop_table,
+.woocommerce-account .woocommerce-Addresses .woocommerce-Address,
+.woocommerce-account .woocommerce-MyAccount-content form fieldset,
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details,
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table,
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details address {
+	border: 1px solid var(--wc-card-edge) !important;
+	background-color: #fff;
+	box-shadow: var(--wc-card-shadow) !important;
+}
+
+/* Inside a card: lines between rows and sections, light. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout {
+	--co-line: var(--wc-soft-line);
+}
+.woocommerce-account,
+body.woocommerce-order-received {
+	--at-line: var(--wc-soft-line);
+}
+
+/* Tinted boxes (help box, notices, order-received banner): the tint, no line. */
+.enable-customer-support,
+.woocommerce-account .woocommerce-MyAccount-content :is(.woocommerce-info, .woocommerce-message, .woocommerce-Message),
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-thankyou-order-received {
+	border-color: transparent !important;
+}
+
+/* Fields: a light line that turns into the brand ring on focus (the focus rules above). */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout :is(.wc-block-components-text-input input[type], .wc-block-components-text-input textarea, .wc-blocks-components-select .wc-blocks-components-select__select):not(:focus),
+.woocommerce-account .woocommerce-MyAccount-content form :is(input.input-text, input[type="text"], input[type="email"], input[type="password"], input[type="tel"], select, textarea):not(:focus) {
+	border-color: var(--wc-field-line) !important;
+}
+
+/* Address card and saved details: a tint, no line. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-address-card,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wcs-recurring-totals-panel {
+	border-color: transparent !important;
+	background: color-mix(in srgb, var(--wc-accent) 4%, #fff);
+}
+
+/* Payment options: a tint; the chosen one with a brand-colour ring. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-radio-control-accordion-option {
+	border-color: transparent !important;
+	background: color-mix(in srgb, var(--wc-ink) 3%, #fff) !important;
+	box-shadow: none !important;
+}
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-radio-control-accordion-option--checked-option-highlighted,
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-block-components-radio-control-accordion-option:has(input:checked) {
+	border-color: transparent !important;
+	background: color-mix(in srgb, var(--wc-accent) 5%, #fff) !important;
+	box-shadow: 0 0 0 1.5px var(--wc-accent), 0 4px 14px -6px color-mix(in srgb, var(--wc-accent) 35%, transparent) !important;
+}
+
+/* Check boxes and radio buttons: a mid-grey outline, never black. */
+body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout :is(.wc-block-components-checkbox__input, .wc-block-components-radio-control__input):not(:checked) {
+	border-color: color-mix(in srgb, var(--wc-ink) 25%, #fff) !important;
+}

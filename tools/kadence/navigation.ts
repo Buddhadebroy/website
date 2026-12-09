@@ -85,7 +85,10 @@ function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
   const out: MenuLink[] = [];
   const seen = new Set<string>();
   for (const a of findAll((e) => e.name === "a", panel.children)) {
-    const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true);
+    // A title and a description in two elements side by side (VuloMail: <span>All features</span><span>Everything …</span>).
+    const pair = findOne((e) => e.name !== "svg" && e.children.filter((c) => isElement(c) && c.name !== "svg" && label(c)).length >= 2, a.children, true);
+    const titled = pair ? pair.children.find((c) => isElement(c) && c.name !== "svg" && label(c)) : undefined;
+    const b = findOne((e) => e.name === "b" || e.name === "strong", a.children, true) ?? titled;
     const text = label(a);
     if (!b && (!text || text.length > 40 || findOne((e) => ["div", "p", "img"].includes(e.name), a.children, true))) continue;
     const title = b ? label(b) : text;

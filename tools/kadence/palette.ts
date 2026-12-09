@@ -19,14 +19,14 @@ export const ASTRA_DEFAULT = ["#046bd2", "#045cb4", "#1e293b", "#334155", "#ffff
 
 /** Variable names per slot, best first. */
 const SLOTS: [number, string[]][] = [
-  [0, ["brand", "primary", "theme-color", "theme", "accent", "p"]],
+  [0, ["brand", "primary", "theme-color", "theme", "accent", "p", "blue"]],
   [1, ["brand-600", "brand-700", "brand-dark", "brand-hover", "primary-600", "primary-700", "primary-dark", "primary-hover", "brand-800", "theme-dark", "p-d"]],
   [2, ["ink", "heading", "headings", "title", "text-strong", "text-dark"]],
-  [3, ["text", "body", "text-body", "ink-2", "copy"]],
-  [5, ["bg", "background", "surface", "bg-soft", "soft", "light", "page"]],
+  [3, ["text", "body", "text-body", "ink-2", "copy", "ink-soft"]],
+  [5, ["bg", "background", "bg-soft", "soft", "light", "page", "paper", "surface"]],
   [6, ["navy-2", "dark", "ink-900", "navy", "black"]],
   [7, ["line", "border", "stroke", "divider"]],
-  [8, ["muted", "text-muted", "faint", "subtle", "grey", "gray", "mut"]],
+  [8, ["muted", "text-muted", "faint", "subtle", "grey", "gray", "mut", "ink-mute"]],
 ];
 
 /** "#ABC" / "#aabbcc" / "rgb(…)" → "#aabbcc", or undefined for anything else (gradients, var(), alpha). */
@@ -81,12 +81,16 @@ export function sitePalette(sources: string[]): string[] {
   }
   // Body text: the body's colour, unless that is the heading colour (then the site's own text variable stays).
   const body = bodyColor?.startsWith("var:") ? vars.get(bodyColor.slice(4)) : bodyColor;
-  if (body && (body !== out[2] || !found.has(3))) {
+  // Astra's own default body text (#808285, printed by every Astra site) is not the site's choice.
+  if (body && body !== "#808285" && (body !== out[2] || !found.has(3))) {
     out[3] = body;
     found.add(3);
   }
-  // The site's own Astra colours (--ast-global-color-N in its CSS) win.
-  for (let i = 0; i < 9; i++) {
+  // The site's own Astra colours (--ast-global-color-N in its CSS) win, unless they are Astra's untouched defaults
+  // (a copied Astra site that never set its palette, as vulomail.com: its colours are its own variables).
+  const astra = ASTRA_DEFAULT.map((_, i) => vars.get(`ast-global-color-${i}`));
+  const untouched = astra.every((v, i) => !v || v === ASTRA_DEFAULT[i]);
+  for (let i = 0; i < 9 && !untouched; i++) {
     const v = vars.get(`ast-global-color-${i}`);
     if (v) (out[i] = v), found.add(i);
   }

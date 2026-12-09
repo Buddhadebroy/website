@@ -1,0 +1,51 @@
+/*
+ * VuloMail: only what the generated CSS cannot say.
+ *
+ * Mega menus (Product, Resources, Company): the website hides a closed dropdown with the hidden attribute, which
+ * WordPress menus do not carry; the panel shows while its item is open (assets/kit/header.js adds .open).
+ */
+#ast-desktop-header .kit-has-mega:not(.open) > .kit-mega-panel.vm-dropdown { display: none; }
+
+/* The dropdown's links are Kadence buttons carrying the website's utility classes, which set no background: without
+   this they would take the global button look (Customize → Global → Buttons). As on the website: plain rows. */
+#ast-desktop-header .kit-mega-panel.vm-dropdown .kt-button {
+	background: transparent;
+	color: var(--ast-global-color-2);
+	box-shadow: none;
+	border: 0;
+	font-weight: 400;
+	line-height: 1.5;
+	text-align: start;
+	justify-content: flex-start;
+	align-items: flex-start;
+}
+#ast-desktop-header .kit-mega-panel.vm-dropdown .kt-button:hover,
+#ast-desktop-header .kit-mega-panel.vm-dropdown .kt-button:focus-visible {
+	background: var(--ast-global-color-5);
+	color: var(--ast-global-color-2);
+}
+
+/* Header button (Astra's Button 1, Customize → Header Builder): the website's dark pill with an arrow that slides on
+   hover. Its colours, font and radius are Astra settings; the height, the arrow and the hover stay as on the site. */
+#ast-desktop-header .ast-custom-button {
+	display: inline-flex;
+	align-items: center;
+	gap: 0.5rem;
+	height: 2.75rem;
+	padding-block: 0;
+	padding-inline: 1.25rem;
+	transition: gap 0.15s;
+}
+#ast-desktop-header .ast-custom-button::after {
+	content: "";
+	width: 1rem;
+	height: 1rem;
+	background-color: currentColor;
+	-webkit-mask: var(--vm-arrow-right) center / contain no-repeat;
+	mask: var(--vm-arrow-right) center / contain no-repeat;
+}
+#ast-desktop-header .ast-custom-button-link:is(:hover, :focus-visible) .ast-custom-button {
+	gap: 0.75rem;
+	background-color: var(--ast-global-color-2);
+	color: var(--ast-global-color-5);
+}

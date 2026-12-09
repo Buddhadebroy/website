@@ -104,12 +104,23 @@ ${s.scripts ?? ""}
 `;
   },
 
+  // VuloMail's drawn and interactive parts (the theme's "Animated Graphic" blocks): each stays one graphic block, as
+  // its look and its script (vm-site.js) depend on its exact markup. Tables, comparison cards and lists stay Kadence
+  // blocks, so their text is edited in place.
+  graphics: [
+    ".vm-g-demo", ".vm-g-failover-sim", ".vm-g-hero-visual", ".vm-g-pipeline-visual", ".vm-g-pipeline-bars",
+    ".vm-g-phone", ".vm-g-sms-phone", ".vm-g-postmark", ".vm-g-blob", ".vm-g-code", ".vm-g-code-tabs",
+    ".vm-g-key-diagram", ".vm-g-dashboard-mock", ".vm-g-log-detail", ".vm-g-sender-stamps", ".vm-g-provider-marquee",
+    ".vm-g-provider-explorer", ".vm-g-faq-explorer", ".vm-g-alert-explorer", ".vm-g-diagnostics-list",
+  ],
+
   theme: {
     prefix: "vm",
     // vm-has-header hides Astra's header (vm-site.css): the live theme printed its own. In WordPress the header is Astra's.
     dropBodyClasses: ["vm-has-header"],
     // The header's dropdowns (Product, Resources, Company) → mega menus.
     navPanel: "vm-dropdown",
+    strongInner: true,                     // vm-kadence.css resets .vm-row .kt-inside-inner-col to display:block
     // The blog posts are WordPress posts in the theme's shared post design (templates/single-post.php): only their
     // article is converted (posts/), their CSS/JS become single.css / single.js.
     singlePost: {

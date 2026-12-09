@@ -68,6 +68,12 @@ function layout(wrap: Element) {
   };
 }
 
+/** The row had no max-width on the old site at desktop width (measured). */
+function unboxed(el: Element, ctx: ConvertContext) {
+  const c = ctx.computed.get(el.attribs["data-kid"] ?? "");
+  return !!c && c.desktop.maxWidth === "none";
+}
+
 export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
   ctx.stats.blocks++;
   const wrap = kids(el).find((k) => has(k, "kt-row-column-wrap"))!;
@@ -88,14 +94,17 @@ export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
     ...l,
     tabletLayout: l.tabletLayout === "inherit" ? undefined : l.tabletLayout,
     columns: Math.max(1, cols.length),
-    align: has(el, "alignfull") ? "full" : undefined,
+    // Full width: marked so (alignfull), or a top-level row the old site's own CSS let span the page (vulomail.com:
+    // "alignnone" rows, .vm-canvas .entry-content > *{max-width:none}). Without it the theme caps a row at the
+    // content width (.kit-page .entry-content > .wp-block-kadence-rowlayout:not(.alignfull)).
+    align: has(el, "alignfull") || (!wasRow && !has(el, "alignwide") && unboxed(el, ctx)) ? "full" : undefined,
     htmlTag: el.name !== "div" ? el.name : undefined,
     // No Kadence padding: the old block CSS sets it on .kt-row-column-wrap.
     padding: ["", "", "", ""],
     kbVersion: 2,
     kitAttrs: info.kitAttrs,
     ...takePage(ctx),
-    className: keep(info.className)?.replace(/\balignfull\b/, "").trim() || undefined,
+    className: keep(info.className)?.replace(/\balign(full|none)\b/g, "").replace(/\s+/g, " ").trim() || undefined,
     anchor: info.anchor,
   };
   return [...before, `<!-- wp:kadence/rowlayout${commentAttrs(attrs)} -->\n${cols.join("\n\n")}\n<!-- /wp:kadence/rowlayout -->`].join("\n\n");
