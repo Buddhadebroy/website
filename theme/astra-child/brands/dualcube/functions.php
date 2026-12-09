@@ -8,7 +8,6 @@
 
 defined( 'ABSPATH' ) || exit;
 
-require_once __DIR__ . '/inc/blog.php';        // Single post banner, author box, reading time.
 require_once __DIR__ . '/inc/shortcodes.php';  // [api_meta], [variation_display], [variable_product_variations].
 if ( class_exists( 'WooCommerce' ) ) {
 	require_once __DIR__ . '/inc/woocommerce.php'; // Its links in the shared My Account header.
@@ -21,6 +20,40 @@ add_action(
 		wp_localize_script( 'astra-child-brand-dualcube', 'astraChildData', array( 'isHome' => is_front_page() || is_home() ) );
 	},
 	31
+);
+
+/* The theme's mega menus (Appearance → Mega Menus) with this site's class names, which its CSS styles. */
+add_filter(
+	'astra_child_mega_item_class',
+	static function () {
+		return 'mega-menu-enabled';
+	}
+);
+add_filter(
+	'astra_child_mega_panel_class',
+	static function ( $class ) {
+		return trim( $class . ' mega-menu-content' );
+	}
+);
+
+/* Blog posts, blog lists and docs pages: the theme's shared design (templates/, assets/single-post/, assets/betterdocs/). */
+
+/* bbPress forums: no post author line. */
+add_filter(
+	'astra_single_post_meta',
+	static function ( $html ) {
+		return 'forum' === get_post_type() ? '' : $html;
+	}
+);
+
+/* Products in the block editor. */
+add_filter(
+	'use_block_editor_for_post_type',
+	static function ( $can_edit, $post_type ) {
+		return 'product' === $post_type ? true : $can_edit;
+	},
+	10,
+	2
 );
 
 /* bbPress pages: Kadence's layout assets. */

@@ -31,6 +31,13 @@ export interface ThemeOptions {
   prefix: string;
   /** Page files that should not get Kadence code (default: none). */
   skipPages?: string[];
+  /**
+   * Body classes of the website's pages that must not reach WordPress, e.g. a class the site's own CSS uses to hide
+   * Astra's header because the copied site printed its own (the theme's header is Astra's).
+   */
+  dropBodyClasses?: string[];
+  /** Class of the header's dropdown panels when it does not start with "mega" (each becomes a mega menu). */
+  navPanel?: string;
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
   /**

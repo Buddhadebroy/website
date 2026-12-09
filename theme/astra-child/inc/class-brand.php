@@ -145,12 +145,26 @@ final class Astra_Child_Brand {
 	 * templates/archive-post.php (one structure each; their look is assets/single-post/single-post.css,
 	 * inc/single-post.php).
 	 */
-	public function single_template( $template ) {
-		if ( ! $this->is_single_design() ) {
+	public static function single_template( $template ) {
+		if ( ! astra_child_is_blog_view() ) {
 			return $template;
 		}
 		$file = get_stylesheet_directory() . ( is_singular( 'post' ) ? '/templates/single-post.php' : '/templates/archive-post.php' );
 		return file_exists( $file ) ? $file : $template;
+	}
+
+	/**
+	 * The same blog design for a brand without a converted website (DualCube …): the shared templates, and their CSS
+	 * and JS (inc/single-post.php), full width without Astra's sidebar, as on the converted websites (register_layout()).
+	 */
+	public static function register_plain_blog() {
+		add_filter( 'template_include', array( __CLASS__, 'single_template' ), 99 );
+		add_filter( 'astra_page_layout', static fn( $layout ) => astra_child_is_blog_view() ? 'no-sidebar' : $layout );
+		add_filter( 'astra_get_content_layout', static fn( $layout ) => astra_child_is_blog_view() ? 'page-builder' : $layout );
+		add_filter(
+			'body_class',
+			static fn( $classes ) => astra_child_is_blog_view() ? array_merge( $classes, array( 'kit-page', 'kit-single' ) ) : $classes
+		);
 	}
 
 	/** A blog post or a list of blog posts: the shared blog design, for every brand (astra_child_is_blog_view()). */
@@ -1367,14 +1381,14 @@ final class Astra_Child_Brand {
 	}
 
 	/**
-	 * The header is Astra's own (Customize → Header Builder): data/header/astra.json holds the values taken from the
-	 * site, written once on activation. Mega menus: Appearance → Mega Menus (post type <prefix>_mega), shown by a
-	 * top-level menu item (Appearance → Menus → "Mega menu"); phones show the item's sub items instead.
+	 * Mega menus: Appearance → Mega Menus (post type <prefix>_mega) holds the panels, Appearance → Menus → "Mega menu"
+	 * on a top-level item shows one after its link on desktop (assets/kit/mega.css, header.js open it); phones show
+	 * the item's sub items. For every brand with a prefix: a converted website's (register_header) and a brand without
+	 * one (inc/kit.php). $panel_class( $id ) gives a panel's own classes.
 	 */
-	private function register_header() {
-		$p    = $this->prefix;
-		$type = $p . '_mega';
-		$meta = '_' . $p . '_mega';
+	public static function register_mega_menus( $prefix, callable $panel_class ) {
+		$type = $prefix . '_mega';
+		$meta = '_' . $prefix . '_mega';
 
 		add_action(
 			'init',
@@ -1399,6 +1413,100 @@ final class Astra_Child_Brand {
 				);
 			}
 		);
+
+		/* The mega menu after its top-level link (desktop menu only). */
+		add_filter(
+			'walker_nav_menu_start_el',
+			static function ( $output, $item, $depth, $args ) use ( $type, $meta, $panel_class ) {
+				if ( $depth || ! self::is_header_menu( $args ) ) {
+					return $output;
+				}
+				$id = (int) get_post_meta( $item->ID, $meta, true );
+				if ( ! $id || get_post_type( $id ) !== $type || 'publish' !== get_post_status( $id ) ) {
+					return $output;
+				}
+				$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
+				/** Filter astra_child_mega_panel_class: the panel's classes (a brand's own, e.g. "mega-menu-content"). */
+				$class = (string) apply_filters( 'astra_child_mega_panel_class', (string) call_user_func( $panel_class, $id ), $id );
+				return $output . '<div class="' . esc_attr( trim( $class . ' kit-mega-panel' ) ) . '">' . $content . '</div>';
+			},
+			10,
+			4
+		);
+		add_filter(
+			'nav_menu_css_class',
+			static function ( $classes, $item, $args, $depth ) use ( $meta ) {
+				if ( ! $depth && (int) get_post_meta( $item->ID, $meta, true ) ) {
+					$classes[] = 'kit-has-mega';
+					/** Filter astra_child_mega_item_class: more classes on an item with a mega menu (a brand's own). */
+					$extra = (string) apply_filters( 'astra_child_mega_item_class', '', $item );
+					if ( '' !== $extra ) {
+						$classes = array_merge( $classes, preg_split( '/\s+/', trim( $extra ) ) );
+					}
+				}
+				return $classes;
+			},
+			10,
+			4
+		);
+
+		/* Appearance → Menus: "Mega menu" on top-level items. */
+		add_action(
+			'wp_nav_menu_item_custom_fields',
+			static function ( $item_id, $item, $depth ) use ( $type, $meta ) {
+				if ( $depth > 0 ) {
+					return;
+				}
+				$current = (int) get_post_meta( $item_id, $meta, true );
+				$megas   = get_posts(
+					array(
+						'post_type'   => $type,
+						'numberposts' => 100,
+						'orderby'     => 'title',
+						'order'       => 'ASC',
+					)
+				);
+				echo '<p class="description description-wide"><label>' . esc_html__( 'Mega menu', 'astra-child' ) . '<br><select class="widefat" name="astra_child_mega[' . (int) $item_id . ']"><option value="0">' . esc_html__( 'None (normal dropdown)', 'astra-child' ) . '</option>';
+				foreach ( $megas as $mega ) {
+					echo '<option value="' . (int) $mega->ID . '"' . selected( $current, $mega->ID, false ) . '>' . esc_html( $mega->post_title ) . '</option>';
+				}
+				echo '</select></label>';
+				if ( $current && get_edit_post_link( $current ) ) {
+					echo '<a href="' . esc_url( (string) get_edit_post_link( $current ) ) . '">' . esc_html__( 'Edit this mega menu', 'astra-child' ) . '</a> · ';
+				}
+				echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . $type ) ) . '">' . esc_html__( 'New mega menu', 'astra-child' ) . '</a>';
+				echo '<br><span>' . esc_html__( 'Desktop shows the mega menu; phones show the sub items.', 'astra-child' ) . '</span></p>';
+			},
+			10,
+			3
+		);
+		add_action(
+			'wp_update_nav_menu_item',
+			static function ( $menu_id, $item_id ) use ( $meta ) {
+				// WordPress has checked the menu screen's nonce before this runs.
+				if ( current_user_can( 'edit_theme_options' ) && isset( $_POST['astra_child_mega'][ $item_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
+					$id = absint( $_POST['astra_child_mega'][ $item_id ] ); // phpcs:ignore WordPress.Security.NonceVerification
+					if ( $id ) {
+						update_post_meta( $item_id, $meta, $id );
+					} else {
+						delete_post_meta( $item_id, $meta );
+					}
+				}
+			},
+			10,
+			2
+		);
+	}
+
+	/**
+	 * The header is Astra's own (Customize → Header Builder): data/header/astra.json holds the values taken from the
+	 * site, written once on activation. Mega menus: Appearance → Mega Menus (post type <prefix>_mega), shown by a
+	 * top-level menu item (Appearance → Menus → "Mega menu"); phones show the item's sub items instead.
+	 */
+	private function register_header() {
+		$p = $this->prefix;
+
+		self::register_mega_menus( $p, array( $this, 'mega_class' ) );
 
 		// Setup: on activation, once more in case that ran before the post type existed, and a button.
 		add_action(
@@ -1451,35 +1559,6 @@ final class Astra_Child_Brand {
 			}
 		);
 
-		/* The mega menu after its top-level link (desktop menu only). */
-		add_filter(
-			'walker_nav_menu_start_el',
-			function ( $output, $item, $depth, $args ) use ( $type, $meta ) {
-				if ( $depth || ! self::is_header_menu( $args ) ) {
-					return $output;
-				}
-				$id = (int) get_post_meta( $item->ID, $meta, true );
-				if ( ! $id || get_post_type( $id ) !== $type || 'publish' !== get_post_status( $id ) ) {
-					return $output;
-				}
-				$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
-				return $output . '<div class="' . esc_attr( $this->mega_class( $id ) . ' kit-mega-panel' ) . '">' . $content . '</div>';
-			},
-			10,
-			4
-		);
-		add_filter(
-			'nav_menu_css_class',
-			static function ( $classes, $item, $args, $depth ) use ( $meta ) {
-				if ( ! $depth && (int) get_post_meta( $item->ID, $meta, true ) ) {
-					$classes[] = 'kit-has-mega';
-				}
-				return $classes;
-			},
-			10,
-			4
-		);
-
 		/*
 		 * A link to a section of a page (/#builder) is not that page: WordPress marks it current on the page itself,
 		 * so every section link would look active. Items active through their sub items (a mega menu "#") stay.
@@ -1520,7 +1599,7 @@ final class Astra_Child_Brand {
 		 * Order, all without a CSS layer so they win over the site CSS (whose resets would undo Astra's settings):
 		 *   1. Astra's own CSS for the header (its Customizer settings), copied out of Astra's layer
 		 *   2. header-site.css: the site's header rules on Astra's markup (brands/<slug>/assets/kit/)
-		 *   3. header.css: mega menu placement (assets/kit/, shared)
+		 *   3. mega.css: mega menu placement, then header.css: Astra header fixes (assets/kit/, shared)
 		 */
 		add_action(
 			'wp_enqueue_scripts',
@@ -1533,6 +1612,9 @@ final class Astra_Child_Brand {
 					wp_style_add_data( 'astra-child-kit-header-site', 'path', $this->dir . '/assets/kit/header-site.css' );
 					$deps = array( 'astra-child-kit-header-site' );
 				}
+				wp_enqueue_style( 'astra-child-kit-mega', astra_child_kit_url( 'mega.css' ), $deps, astra_child_kit_ver( 'mega.css' ) );
+				wp_style_add_data( 'astra-child-kit-mega', 'path', get_stylesheet_directory() . '/assets/kit/mega.css' );
+				$deps = array( 'astra-child-kit-mega' );
 				wp_enqueue_style( 'astra-child-kit-header', astra_child_kit_url( 'header.css' ), $deps, astra_child_kit_ver( 'header.css' ) );
 				wp_style_add_data( 'astra-child-kit-header', 'path', get_stylesheet_directory() . '/assets/kit/header.css' );
 				wp_enqueue_script( 'astra-child-kit-header', astra_child_kit_url( 'header.js' ), array(), astra_child_kit_ver( 'header.js' ), true );
@@ -1553,53 +1635,6 @@ final class Astra_Child_Brand {
 				}
 			},
 			998
-		);
-
-		/* Appearance → Menus: "Mega menu" on top-level items. */
-		add_action(
-			'wp_nav_menu_item_custom_fields',
-			static function ( $item_id, $item, $depth ) use ( $type, $meta ) {
-				if ( $depth > 0 ) {
-					return;
-				}
-				$current = (int) get_post_meta( $item_id, $meta, true );
-				$megas   = get_posts(
-					array(
-						'post_type'   => $type,
-						'numberposts' => 100,
-						'orderby'     => 'title',
-						'order'       => 'ASC',
-					)
-				);
-				echo '<p class="description description-wide"><label>' . esc_html__( 'Mega menu', 'astra-child' ) . '<br><select class="widefat" name="astra_child_mega[' . (int) $item_id . ']"><option value="0">' . esc_html__( 'None (normal dropdown)', 'astra-child' ) . '</option>';
-				foreach ( $megas as $mega ) {
-					echo '<option value="' . (int) $mega->ID . '"' . selected( $current, $mega->ID, false ) . '>' . esc_html( $mega->post_title ) . '</option>';
-				}
-				echo '</select></label>';
-				if ( $current && get_edit_post_link( $current ) ) {
-					echo '<a href="' . esc_url( (string) get_edit_post_link( $current ) ) . '">' . esc_html__( 'Edit this mega menu', 'astra-child' ) . '</a> · ';
-				}
-				echo '<a href="' . esc_url( admin_url( 'post-new.php?post_type=' . $type ) ) . '">' . esc_html__( 'New mega menu', 'astra-child' ) . '</a>';
-				echo '<br><span>' . esc_html__( 'Desktop shows the mega menu; phones show the sub items.', 'astra-child' ) . '</span></p>';
-			},
-			10,
-			3
-		);
-		add_action(
-			'wp_update_nav_menu_item',
-			static function ( $menu_id, $item_id ) use ( $meta ) {
-				// WordPress has checked the menu screen's nonce before this runs.
-				if ( current_user_can( 'edit_theme_options' ) && isset( $_POST['astra_child_mega'][ $item_id ] ) ) { // phpcs:ignore WordPress.Security.NonceVerification
-					$id = absint( $_POST['astra_child_mega'][ $item_id ] ); // phpcs:ignore WordPress.Security.NonceVerification
-					if ( $id ) {
-						update_post_meta( $item_id, $meta, $id );
-					} else {
-						delete_post_meta( $item_id, $meta );
-					}
-				}
-			},
-			10,
-			2
 		);
 
 		/* Notice on Appearance screens when the footer is missing, and a Customizer section with the same button. */

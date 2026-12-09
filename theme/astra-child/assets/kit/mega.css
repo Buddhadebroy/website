@@ -1,0 +1,29 @@
+/*
+ * Mega menus (Astra_Child_Brand::register_mega_menus): the panel after a top-level menu item, opened by header.js
+ * (.open on hover, keyboard focus, click on "#"). The panels' own look is the brand's CSS; this file only places and
+ * opens them. Loaded for every brand with a prefix (converted website or not).
+ */
+/* The panel sits under the whole header row, not under its menu item. */
+#ast-desktop-header .ast-primary-header-bar{position:relative}
+#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row-container,
+#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row,
+#ast-desktop-header .ast-primary-header-bar .site-header-section,
+#ast-desktop-header .ast-primary-header-bar .ast-builder-layout-element,
+#ast-desktop-header .ast-primary-header-bar .ast-builder-menu,
+#ast-desktop-header .ast-primary-header-bar .main-header-bar-navigation,
+#ast-desktop-header .ast-primary-header-bar .ast-main-header-bar-alignment,
+#ast-desktop-header .ast-primary-header-bar .main-navigation,
+#ast-desktop-header .ast-primary-header-bar .main-header-menu,
+#ast-desktop-header .ast-primary-header-bar .menu-item.kit-has-mega{position:static}
+
+/* Desktop: the mega menu replaces the item's dropdown. */
+#ast-desktop-header .kit-has-mega>.sub-menu{display:none!important}
+#ast-desktop-header .kit-has-mega.open>.kit-mega-panel{display:block;opacity:1;visibility:visible;pointer-events:auto}
+/* No transform when open, unless the site's open state has one (a panel centred with translate(-50%), as on The
+   Grey Parrots): the site's rule wins over this one. */
+:where(#ast-desktop-header .kit-has-mega.open)>.kit-mega-panel{transform:none}
+
+/* Phones: the sub items, never the panel. */
+#ast-mobile-header .kit-mega-panel,
+.ast-mobile-popup-drawer .kit-mega-panel,
+.ast-header-break-point .kit-mega-panel{display:none!important}

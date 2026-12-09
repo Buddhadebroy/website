@@ -57,6 +57,8 @@ export interface NavigationOptions {
   desktop?: (el: Element) => boolean;
   /** Address of the header's own button (outside the nav), as rewritten. */
   buttonUrl?: string;
+  /** Class of the site's dropdown panels when it does not start with "mega" (theme.navPanel in site.config.ts). */
+  panelClass?: string;
 }
 
 const classList = (el: Element) => (el.attribs.class ?? "").split(/\s+/).filter((c) => c && !/^\{ON_/.test(c));
@@ -97,8 +99,8 @@ function panelLinks(panel: Element, rw: Rewriter): MenuLink[] {
 }
 
 /** The item's panel: a "mega…" element, or the element its button or link opens (aria-controls). */
-function panelOf(item: Element): Element | null {
-  const mega = findOne((e) => hasClass(e, /^mega/), item.children, true);
+function panelOf(item: Element, panelClass?: string): Element | null {
+  const mega = findOne((e) => hasClass(e, /^mega/) || (!!panelClass && classList(e).includes(panelClass)), item.children, true);
   if (mega) return mega;
   const opener = item.name === "a" ? null : findOne((e) => (e.name === "button" || e.name === "a") && !!e.attribs["aria-controls"], item.children, true);
   const id = opener?.attribs["aria-controls"];
@@ -113,7 +115,7 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
       out.mobileButton = true;
       continue;
     }
-    const panel = panelOf(item);
+    const panel = panelOf(item, opts.panelClass);
     const inPanel = (e: Element) => !!panel && isInside(e, panel);
     const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
     if (!link) continue;

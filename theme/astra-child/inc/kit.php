@@ -40,6 +40,100 @@ if ( Astra_Child_Brand::active() ) {
 	Astra_Child_Brand::active()->register_active();
 }
 
+/*
+ * A brand without a converted website (DualCube …) gets the same mega menus as the converted ones: Appearance → Mega
+ * Menus and "Mega menu" on menu items, mega.css and header.js; its code in patterns/<brand>/mega/<key>.html (brand.json
+ * "megas": key => menu item title). Its CSS styles the panels. Its blog posts, blog lists and docs pages are the
+ * shared ones (templates/, assets/single-post/, assets/betterdocs/), as on the converted websites.
+ */
+$astra_child_plain = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+if ( ! Astra_Child_Brand::active() && $astra_child_plain ) {
+	Astra_Child_Brand::register_plain_blog();
+}
+if (! Astra_Child_Brand::active() && $astra_child_plain && '' !== $astra_child_plain['prefix'] ) {
+	$astra_child_meta = '_' . $astra_child_plain['prefix'] . '_mega_class';
+	Astra_Child_Brand::register_mega_menus(
+		$astra_child_plain['prefix'],
+		static function ( $id ) use ( $astra_child_meta ) {
+			return (string) get_post_meta( $id, $astra_child_meta, true );
+		}
+	);
+	add_action(
+		'wp_enqueue_scripts',
+		static function () {
+			wp_enqueue_style( 'astra-child-kit-mega', astra_child_kit_url( 'mega.css' ), array(), astra_child_kit_ver( 'mega.css' ) );
+			wp_style_add_data( 'astra-child-kit-mega', 'path', get_stylesheet_directory() . '/assets/kit/mega.css' );
+			wp_enqueue_script( 'astra-child-kit-header', astra_child_kit_url( 'header.js' ), array(), astra_child_kit_ver( 'header.js' ), true );
+		},
+		21
+	);
+	// Its mega menus are created once per theme version (never changed once they exist).
+	add_action(
+		'admin_init',
+		static function () use ( $astra_child_plain ) {
+			$done = $astra_child_plain['prefix'] . '_megas_version';
+			if ( $astra_child_plain['megas'] && current_user_can( 'edit_theme_options' ) && get_option( $done ) !== astra_child_version() ) {
+				astra_child_setup_plain_megas( $astra_child_plain );
+				update_option( $done, astra_child_version(), false );
+			}
+		},
+		20
+	);
+}
+
+/**
+ * The mega menus of a brand without a converted website: each one missing in Appearance → Mega Menus is created from
+ * its file; one that exists is never changed (it may have been edited). A top-level item of the header menu with the
+ * mega menu's title, and no mega menu yet, gets it.
+ */
+function astra_child_setup_plain_megas( array $brand ) {
+	$type = $brand['prefix'] . '_mega';
+	if ( ! post_type_exists( $type ) ) {
+		return;
+	}
+	$ids = array();
+	foreach ( $brand['megas'] as $key => $title ) {
+		$key  = sanitize_key( $key );
+		$file = get_stylesheet_directory() . '/patterns/' . $brand['slug'] . '/mega/' . $key . '.html';
+		if ( '' === $key || ! is_readable( $file ) ) {
+			continue;
+		}
+		$found = get_posts(
+			array(
+				'post_type'      => $type,
+				'post_status'    => 'any',
+				'meta_key'       => '_' . $brand['prefix'] . '_mega_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( $found ) {
+			$ids[ $title ] = (int) $found[0];
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => $type,
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_content' => wp_slash( (string) file_get_contents( $file ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_' . $brand['prefix'] . '_mega_key', $key );
+			$ids[ $title ] = (int) $id;
+		}
+	}
+	$menu = get_nav_menu_locations()['primary'] ?? 0;
+	$meta = '_' . $brand['prefix'] . '_mega';
+	foreach ( $menu ? (array) wp_get_nav_menu_items( $menu ) : array() as $item ) {
+		if ( ! (int) $item->menu_item_parent && isset( $ids[ $item->title ] ) && ! get_post_meta( $item->ID, $meta, true ) ) {
+			update_post_meta( $item->ID, $meta, $ids[ $item->title ] );
+		}
+	}
+}
+
 /* ------------------------------------------------------------------ CSS layers */
 
 /**

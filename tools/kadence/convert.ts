@@ -368,7 +368,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       const c = convertNodes(nodes, context(scope, s, computed), rw);
       count(c);
       return c.code;
-    }, rw, prefix, computed, cssSources);
+    }, rw, prefix, computed, cssSources, config.theme.navPanel);
   }
   await closeBrowser();
   // Sections that are the same on several pages: one synced pattern each (shared.ts), unless the site keeps them as
@@ -424,6 +424,7 @@ function headerParts(
   prefix: string,
   computed: Map<string, Computed>,
   cssSources: string[],
+  navPanel?: string,
 ): HeaderParts {
   const out: HeaderParts = { menu: [], megas: {} };
   const hdr = before.find((e) => e.name === "header") ?? before.find((e) => !!findOne((x) => x.name === "nav", e.children, true));
@@ -438,7 +439,7 @@ function headerParts(
       const c = e.attribs["data-kid"] ? computed.get(e.attribs["data-kid"]) : undefined;
       return !c || c.desktop.display !== "none";
     };
-    const built = navigation(nav, rw, convert, { desktop, buttonUrl });
+    const built = navigation(nav, rw, convert, { desktop, buttonUrl, panelClass: navPanel });
     out.menu = built.menu;
     out.megas = built.megas;
     out.linkClass = built.linkClass || undefined;

@@ -8,11 +8,15 @@
 	--wc-accent-dark: var(--ast-global-color-1);
 	--wc-soft: color-mix(in srgb, var(--ast-global-color-0) 7%, transparent);
 	--wc-softer: color-mix(in srgb, var(--ast-global-color-0) 4%, #fff);
-	/* Astra's global colours, the same slots on every brand: 2 headings · 5 light background · 7 border · 8 muted. */
+	/*
+	 * Astra's global colours: 0 brand, 2 headings. The neutral tones (muted text, lines, light background) are made
+	 * from them, not taken from slots 5, 7 and 8, which brands use differently (DualCube: a near-black 7 and 8, a
+	 * white 5): the same light design on every website.
+	 */
 	--wc-ink: var(--ast-global-color-2, #1e293b);
-	--wc-muted: var(--ast-global-color-8, #64748b);
-	--wc-line: var(--ast-global-color-7, #e5e7eb);
-	--wc-bg: var(--ast-global-color-5, #f8fafc);
+	--wc-muted: color-mix(in srgb, var(--wc-ink) 66%, #fff);
+	--wc-line: color-mix(in srgb, var(--wc-ink) 10%, #fff);
+	--wc-bg: color-mix(in srgb, var(--wc-accent) 4%, #fff);
 	--wc-shadow: color-mix(in srgb, var(--wc-ink) 6%, transparent);
 }
 

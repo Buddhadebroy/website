@@ -248,6 +248,8 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   const pages: Record<string, PageAssets> = {};
   for (const file of files) {
     const info = readPage(readFileSync(join(SITES, site, file), "utf8"));
+    const drop = new Set(config.theme.dropBodyClasses ?? []);
+    info.body = info.body.filter((c) => !drop.has(c));
     const nav = navOf.get(file);
     pages[pageKey(file)] = { ...info, ...(nav ? { nav } : {}) };
   }

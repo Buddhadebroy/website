@@ -12,26 +12,24 @@
    GLOBAL RESETS (headings, paragraphs, margins)
    ========================================================= */
 .archive.post-type-archive .content-area.primary,
-.betterdocs-category-grid-inner-wrapper .betterdocs-single-category-wrapper:first-child,
-.betterdocs-category-header img,
-.dualcube-blog .entry-header,
 .woocommerce-Tabs-panel,
 .woocommerce-tabs.wc-tabs-wrapper,
 .wp-block-uagb-icon-list-child .uagb-icon-list__source-wrap,
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-p {
+h1:where(:not(.sp *)),
+h2:where(:not(.sp *)),
+h3:where(:not(.sp *)),
+h4:where(:not(.sp *)),
+h5:where(:not(.sp *)),
+h6:where(:not(.sp *)),
+p:where(:not(.sp *)) {
     margin: 0 !important;
 }
-.wp-block-heading {
+/* :where(:not(.sp *)): not inside the theme's shared blog design (.sp), which keeps its own spacing. */
+.wp-block-heading:where(:not(.sp *)) {
     margin: 0.813rem 0 0.45rem !important;
 }
-.entry-content p,
-p {
+.entry-content p:where(:not(.sp *)),
+p:where(:not(.sp *)) {
     padding-bottom: 0 !important;
 }
 
@@ -52,11 +50,6 @@ p {
 .wpforms-field-sublabel.after {
     display: none !important;
 }
-.betterdocs-content-area .betterdocs.reading-time,
-.betterdocs-credit,
-.betterdocs-last-update,
-.betterdocs-print-pdf,
-.betterdocs-toc.toc-list-number,
 .customer-support-img .support-team section .icon-container,
 .post-type-archive-product .woocommerce-info,
 .variation-radio input,
@@ -75,15 +68,11 @@ table {
     border: none !important;
     margin: 0 !important;
 }
-.post-author-bio .author-title,
-.single.single-post ul,
-.single.single-post ul li,
 .wc_payment_methods.payment_methods li div,
 .wp-block-table {
     margin: 0;
 }
 .ast-site-header-cart .widget_shopping_cart::before,
-.betterdocs-search-form-wrapper.betterdocs-search-form-wrap,
 .checkout-wrapper input,
 .select2-selection.select2-selection--single,
 .wp-block-table .has-fixed-layout table {
@@ -93,15 +82,11 @@ table {
 .single-product figure {
     box-shadow: none;
 }
-.ast-single-related-posts-container,
-.betterdocs-content-wrapper,
-.betterdocs-searchform .betterdocs-search-field,
 .wc_payment_methods.payment_methods li .payment_box,
 .woocommerce-tabs.wc-tabs-wrapper,
 .wpforms-recaptcha-container {
     padding: 0 !important;
 }
-.post-author-avatar img,
 .woocommerce-tabs.wc-tabs-wrapper .wp-block-kadence-image {
     box-shadow: none !important;
 }
@@ -211,7 +196,6 @@ table.kb-table th {
 /* =========================================================
    HEADER / NAV / MENU POSITIONING
    ========================================================= */
-.betterdocs-live-search,
 .first-cold-section,
 .main-header-menu .single-section.menu-item.menu-item-type-custom {
     position: relative;
@@ -337,36 +321,13 @@ table.kb-table th {
 .archive.post-type-archive .site-primary-header-wrap {
     width: 80vw;
 }
-.dualcube-blog.wp-block-kadence-posts.grid-cols {
-    column-gap: 1rem !important;
-    row-gap: 1rem !important;
-}
-.dualcube-blog .entry-summary {
-    font-size: 17px;
-    margin-top: 6px !important;
-    line-height: 1.5;
-}
-.dualcube-blog .entry-content-wrap,
 .woocommerce-MyAccount-orders .api-manager-domains td {
     padding: 1rem !important;
 }
-.dualcube-blog .ast-article-single {
-    margin: 0 !important;
-    box-shadow: none;
-    border-radius: 0.313rem;
-}
-.dualcube-blog .ast-article-single a.post-thumbnail,
 .woocommerce-Address {
     border-radius: 0.313rem;
 }
-.dualcube-blog .entry-meta * {
-    font-weight: 300 !important;
-}
-.dualcube-blog.theme-bg article {
-    background: #faf4e663;
-}
 .ast-mini-cart-empty .woocommerce-mini-cart__buttons,
-.dualcube-blog .entry-meta.entry-meta-divider-dot,
 .woocommerce-billing-fields label {
     margin-bottom: 0 !important;
 }
@@ -374,38 +335,6 @@ table.kb-table th {
 /* =========================================================
    SINGLE POST / AUTHOR BIO
    ========================================================= */
-.ast-author-details {
-    display: flex;
-    gap: 1.5rem;
-    padding: 0.813rem;
-    align-items: start;
-    background: var(--theme-background);
-    border-radius: 0.188rem;
-    margin-top: 2rem;
-}
-.post-author-avatar {
-    background: #fff;
-    border-radius: 0.313rem;
-}
-.ast-author-details .ost-author-avatar,
-.docs-navigation a {
-    width: auto;
-}
-.post-author-bio .post-author-desc {
-    font-size: 0.813rem;
-    line-height: 1.5;
-}
-.single-post .sidebar-main {
-    position: sticky;
-    top: 1.25rem;
-}
-.single.single-post .comment-respond {
-    padding: 0;
-    margin-top: 2rem;
-}
-.single.single-post .widget-area.secondary {
-    margin-top: 2rem !important;
-}
 
 /* =========================================================
    VARIATION / CUSTOM PRODUCT SUMMARY
@@ -491,8 +420,7 @@ table.kb-table th {
     justify-content: center;
     align-items: center;
 }
-.custom-product-summary.sticky .variation-item,
-.betterdocs-toc {
+.custom-product-summary.sticky .variation-item {
     width: 100%;
 }
 .custom-variation-wrapper {
@@ -598,7 +526,6 @@ table.kb-table th {
     font-weight: 500;
     font-size: 1.063rem;
 }
-.docs-search-result li:hover,
 .rank-math-list {
     background: #fff !important;
 }
@@ -612,7 +539,7 @@ table.kb-table th {
     font-size: 1.125rem;
     transition: transform 0.3s;
 }
-.rank-math-answer {
+.rank-math-answer:where(:not(.sp *)) {
     padding: 0 1rem 0.625rem !important;
 }
 .rank-math-answer p {
@@ -631,11 +558,6 @@ table.kb-table th {
     position: absolute;
     content: "−";
 }
-.betterdocs-sidebar.betterdocs-sidebar-layout-1
-    .betterdocs-sidebar-content
-    .betterdocs-single-category-wrapper.active
-    .betterdocs-single-category-inner
-    .betterdocs-category-header,
 .rank-math-list-item.active {
     border-color: var(--theme-color) !important;
 }
@@ -1050,11 +972,6 @@ div.wpforms-container-full .wpforms-form .wpforms-list-inline ul li {
 /* =========================================================
    BETTERDOCS
    ========================================================= */
-.betterdocs-content-area .betterdocs.reading-time,
-.betterdocs-credit,
-.betterdocs-last-update,
-.betterdocs-print-pdf,
-.betterdocs-toc.toc-list-number,
 .customer-support-img .support-team section .icon-container,
 .post-type-archive-product .woocommerce-info,
 .variation-radio input,
@@ -1063,40 +980,8 @@ div.wpforms-container-full .wpforms-form .wpforms-list-inline ul li {
 .wp-singular .scrolling-image-section {
     display: none;
 }
-.betterdocs-live-search .betterdocs-searchform-input-wrap {
-    margin: 0;
-    border: 0;
-    max-height: 2rem;
-    padding: 0.063rem;
-}
-.betterdocs-content,
 .woocommerce-MyAccount-navigation ul {
     padding: 0.625rem !important;
-}
-.betterdocs-entry-header {
-    margin: 0 !important;
-    padding: 0 0.625rem !important;
-    background: #fff;
-    margin-bottom: 1.5rem;
-}
-.betterdocs-category-box-wrapper {
-    padding-bottom: 5rem;
-}
-.betterdocs-category-box-wrapper .betterdocs-category-title {
-    font-size: 1.3rem !important;
-    font-weight: 700 !important;
-}
-.betterdocs-category-box-wrapper .betterdocs-sub-category-items-counts,
-.betterdocs-single-category-inner .betterdocs-articles-list
-
-
-/* =========================================================
-   CHECKOUT BLOCK – ADDRESS FORM FIELDS
-   ========================================================= */
-.wc-block-components-address-form .wc-block-components-text-input {
-    display: flex;
-    flex-direction: column-reverse;
-    align-items: start;
 }
 .wc-block-components-address-form .wc-block-components-text-input label,
 .wc-block-components-address-form .wc-block-components-text-input.is-active label,
@@ -1416,4 +1301,14 @@ input[type="submit"]:hover {
         flex-direction: column;
         gap: 12px;
     }
+}
+
+/* Mega menu panels (theme: Appearance → Mega Menus, assets/kit/mega.css): hidden until the menu item opens. */
+#ast-desktop-header .kit-has-mega > .mega-menu-content {
+    position: absolute;
+    z-index: 1000;
+    display: none;
+}
+#ast-desktop-header .kit-has-mega.open > .mega-menu-content {
+    display: block;
 }

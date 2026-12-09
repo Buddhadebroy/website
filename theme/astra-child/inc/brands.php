@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every brand: slug => array( label, prefix, dir, uri, integrated, domains ).
+ * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas ).
  *
  * @return array<string,array>
  */
@@ -41,6 +41,7 @@ function astra_child_brands() {
 			'uri'        => get_stylesheet_directory_uri() . '/brands/' . $slug,
 			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
 			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
+			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
 		);
 	}
 	ksort( $brands );
