@@ -1490,25 +1490,25 @@ main:has(> .sec.soft:last-child) + .cta-band{background:linear-gradient(180deg,v
 .vh-what li{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;font-weight:600;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:999px;padding:6px 12px}
 .vh-what svg{width:14px;height:14px;color:var(--p)}
 
-/* v17: home hero graphic, one product fanning out to four ways to buy */
-.vh-hero.clean .vh-mock.fan{padding:10px 0 40px 20px;display:grid;justify-items:center}
-.fan-prod{position:relative;z-index:1;display:grid;grid-template-columns:72px auto;gap:16px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px 20px 16px 16px;box-shadow:0 30px 60px -30px rgba(50,6,110,.45)}
-.fan-img{width:72px;height:72px;border-radius:14px;background:linear-gradient(160deg,#f3eeff,#e2d7ff);display:grid;place-items:center;color:#6a3df0}
-.fan-img .i{width:40px;height:40px;stroke-width:1.4}
-.fan-pi h4{font-size:17px;margin:0 0 2px;color:var(--ink)}
-.fan-pi b{font-size:22px;color:var(--ink);letter-spacing:-.02em}
-.fan-cart{grid-column:1/-1;display:flex;gap:7px;align-items:center;justify-content:center;font-size:13px;font-weight:600;color:var(--mut);background:var(--soft);border-radius:10px;padding:9px}
-.fan-cart .i{width:15px;height:15px}
-.fan-lines{width:100%;height:70px;display:block;overflow:visible}
-.fan-lines path{fill:none;stroke:rgba(94,46,222,.35);stroke-width:2;stroke-dasharray:5 6;vector-effect:non-scaling-stroke;animation:fanDash 1.2s linear infinite}
-.fan-grid{width:100%;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.fan-t{display:grid;justify-items:center;gap:4px;text-align:center;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px 8px 14px;box-shadow:0 18px 36px -24px rgba(50,6,110,.4);animation:fanOn 8s infinite}
-.fan-t.t2{animation-delay:2s}.fan-t.t3{animation-delay:4s}.fan-t.t4{animation-delay:6s}
-.fan-t .ico{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:#f1ebff;color:var(--p);margin-bottom:6px}
-.fan-t .ico .i{width:24px;height:24px}
-.fan-t b{font-size:16px;color:var(--ink)}
-.fan-t small{font-size:12.5px;color:var(--mut);font-weight:600}
-@keyframes fanOn{0%,22%{border-color:var(--p);transform:translateY(-4px);box-shadow:0 22px 40px -20px rgba(94,46,222,.6)}28%,100%{border-color:var(--line);transform:none}}
-@keyframes fanDash{to{stroke-dashoffset:-22}}
-@media (prefers-reduced-motion:reduce){.fan-t,.fan-lines path{animation:none}}
-@media (max-width:640px){.vh-hero.clean .vh-mock.fan{padding:0}.fan-grid{grid-template-columns:repeat(2,1fr)}.fan-lines{display:none}.fan-grid{margin-top:14px}}
+/* v17: home hero graphic, a product page with more ways to buy */
+.vh-hero.clean .vh-mock.pp{padding:0 0 30px 20px}
+.pp .cx-pp{align-items:start}
+.pp .cx-img{aspect-ratio:1/1.25}
+.pp .cx-info{gap:8px}
+.pp-price{font-size:22px;font-weight:700;color:var(--ink);letter-spacing:-.02em}
+.pp-tiers{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--p-200);border-radius:10px;overflow:hidden}
+.pp-tiers span{display:grid;text-align:center;font-size:13px;font-weight:700;color:var(--ink);padding:6px 4px;background:#fff}
+.pp-tiers span+span{border-left:1px solid var(--p-200)}
+.pp-tiers span.on{background:#f1ebff;color:var(--p)}
+.pp-tiers small{font-size:10.5px;font-weight:600;color:var(--mut)}
+.pp-trade{display:flex;gap:7px;align-items:center;font-size:12.5px;color:var(--p);background:#f1ebff;border-radius:10px;padding:8px 10px}
+.pp-trade .i{width:14px;height:14px}
+.pp-trade b{color:var(--p)}
+.cx-btn.cart{background:var(--ink);color:#fff}
+.pp-x{animation:ppOn 8s infinite}
+.pp-x.x2{animation-delay:2s}.pp-x.x3{animation-delay:4s}.pp-x.x4{animation-delay:6s}
+.vh-hero.clean .pp .vh-chip.pp-chip{left:-6px;bottom:0}
+.pp-chip .ic{background:#f1ebff;color:var(--p)}
+@keyframes ppOn{0%,20%{box-shadow:0 0 0 3px rgba(94,46,222,.28)}26%,100%{box-shadow:0 0 0 0 rgba(94,46,222,0)}}
+@media (prefers-reduced-motion:reduce){.pp-x{animation:none}}
+@media (max-width:640px){.vh-hero.clean .vh-mock.pp{padding:0}.pp .cx-pp{grid-template-columns:1fr;gap:14px}.pp .cx-img{aspect-ratio:2/1}.vh-hero.clean .pp .vh-chip.pp-chip{position:relative;left:auto;bottom:auto;margin:-18px auto 0;width:max-content}}
