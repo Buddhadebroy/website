@@ -171,7 +171,8 @@
  * One compact design for every brand. Colours: the brand's (Astra global colours). Corners: the theme's button radius
  * (Customize → Global → Buttons, --wc-radius from inc/woocommerce.php); boxes use it up to 10px.
  */
-.woocommerce-account {
+.woocommerce-account,
+.woocommerce-order-received {
 	--wc-box-radius: min(var(--wc-radius, 6px), 10px);
 	--wc-btn-radius: var(--wc-radius, 6px);
 	--at-ink: var(--wc-ink);
@@ -917,6 +918,243 @@
 		border-right: 0;
 		border-bottom: 1px solid var(--at-line);
 	}
+}
+
+/* =============================================================== Order received (thank-you page)
+ * The same compact boxes as My Account, for every brand: a success line, the order facts (and bank details) as one
+ * tiled box, then the order table, related subscriptions and the billing address. Scoped to .woocommerce-order, which
+ * only the thank-you page has. Astra styles this page with long selectors (grey title bars, a 3px line over the bank
+ * details, tall rows), and sites may have old Additional CSS: every rule here starts with body.woocommerce-order-received
+ * and is !important, as in the block checkout below.
+ */
+body.woocommerce-order-received .woocommerce .woocommerce-order {
+	max-width: 960px !important;
+	margin: 2.5rem auto !important;
+	color: var(--wc-ink) !important;
+	font-size: 0.95rem !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order > p,
+body.woocommerce-order-received .woocommerce .woocommerce-order > section > p {
+	margin: 0 0 0.4rem !important;
+	color: var(--wc-muted) !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order a:not(.button) {
+	color: var(--wc-accent) !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order h2 {
+	margin: 0 0 0.75rem !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+	color: var(--wc-ink) !important;
+	font-size: 1.15rem !important;
+	font-weight: 700 !important;
+	line-height: 1.3 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order > section,
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-order-details > header {
+	margin: 1.75rem 0 0 !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+
+/* ---- Success line ---- */
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-thankyou-order-received {
+	display: flex !important;
+	align-items: center !important;
+	gap: 0.75rem !important;
+	margin: 0 0 1.25rem !important;
+	padding: 0.9rem 1.1rem !important;
+	border: 1px solid color-mix(in srgb, var(--wc-accent) 22%, var(--wc-line)) !important;
+	border-radius: var(--wc-box-radius) !important;
+	background: var(--wc-softer) !important;
+	color: var(--wc-ink) !important;
+	font-size: 1.05rem !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-thankyou-order-received::before {
+	content: "" !important;
+	flex: none !important;
+	width: 1.75rem !important;
+	height: 1.75rem !important;
+	border-radius: 50% !important;
+	background: var(--wc-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E") center / 0.95rem no-repeat !important;
+}
+
+/* ---- Order facts and bank details: one box of tiles ---- */
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details {
+	display: flex !important;
+	flex-wrap: wrap !important;
+	gap: 1px !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	border: 1px solid var(--at-line) !important;
+	border-radius: var(--wc-box-radius) !important;
+	background: var(--at-line) !important;
+	list-style: none !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details::before,
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details::after {
+	display: none !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details li {
+	flex: 1 1 auto !important;
+	min-width: 9rem !important;
+	float: none !important;
+	margin: 0 !important;
+	padding: 0.75rem 1rem !important;
+	border: 0 !important;
+	background: var(--at-head) !important;
+	color: var(--wc-muted) !important;
+	font-size: 0.7rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.05em !important;
+	line-height: 1.4 !important;
+	text-transform: uppercase !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order ul.order_details li strong {
+	display: block !important;
+	margin-top: 0.25rem !important;
+	color: var(--wc-ink) !important;
+	font-size: 0.95rem !important;
+	font-weight: 700 !important;
+	letter-spacing: 0 !important;
+	text-transform: none !important;
+	overflow-wrap: break-word !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-bacs-bank-details h3 {
+	margin: 0 0 0.5rem !important;
+	color: var(--wc-muted) !important;
+	font-size: 0.9rem !important;
+	font-weight: 600 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-bacs-bank-details + p {
+	margin-top: 1.25rem !important;
+}
+
+/* ---- Tables: order details, related subscriptions ---- */
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table {
+	width: 100% !important;
+	margin: 0 !important;
+	padding: 0 !important;
+	overflow: hidden !important;
+	border: 1px solid var(--at-line) !important;
+	border-collapse: separate !important;
+	border-spacing: 0 !important;
+	border-radius: var(--wc-box-radius) !important;
+	background: #fff !important;
+	font-size: 0.9rem !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table :is(th, td) {
+	padding: 0.65rem 1rem !important;
+	border: 0 !important;
+	border-top: 1px solid var(--at-line) !important;
+	background: none !important;
+	color: var(--wc-ink) !important;
+	line-height: 1.5 !important;
+	vertical-align: middle !important;
+	text-align: left !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table thead th {
+	border-top: 0 !important;
+	background: var(--at-head) !important;
+	color: var(--wc-muted) !important;
+	font-size: 0.75rem !important;
+	font-weight: 600 !important;
+	letter-spacing: 0.05em !important;
+	text-transform: uppercase !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details :is(th, td):last-child {
+	text-align: right !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details tbody td {
+	font-weight: 600 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details .product-quantity {
+	color: var(--wc-muted) !important;
+	font-weight: 500 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details tfoot :is(th, td) {
+	padding-block: 0.5rem !important;
+	font-weight: 500 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details tfoot th {
+	color: var(--wc-muted) !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details tfoot tr:first-child :is(th, td) {
+	border-top-color: color-mix(in srgb, var(--wc-ink) 14%, var(--at-line)) !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.order_details tfoot td {
+	font-weight: 600 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table .button {
+	display: inline-flex !important;
+	align-items: center !important;
+	margin: 0 !important;
+	padding: 0.35rem 0.8rem !important;
+	border: 1px solid var(--wc-accent) !important;
+	border-radius: var(--wc-btn-radius) !important;
+	background: transparent !important;
+	color: var(--wc-accent) !important;
+	font-size: 0.8rem !important;
+	font-weight: 600 !important;
+	line-height: 1.4 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table .button:hover {
+	background: var(--wc-accent) !important;
+	color: #fff !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table .order-actions {
+	text-align: right !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table .order-number a {
+	font-weight: 600 !important;
+}
+
+/* ---- Billing / shipping address ---- */
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details .woocommerce-column__title {
+	margin: 0 0 0.75rem !important;
+	padding: 0 !important;
+	border: 0 !important;
+	background: none !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details address {
+	margin: 0 !important;
+	padding: 0.9rem 1rem !important;
+	border: 1px solid var(--at-line) !important;
+	border-radius: var(--wc-box-radius) !important;
+	background: #fff !important;
+	color: var(--wc-ink) !important;
+	font-size: 0.9rem !important;
+	font-style: normal !important;
+	line-height: 1.6 !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details address p {
+	position: relative !important;
+	margin: 0.5rem 0 0 !important;
+	padding: 0.5rem 0 0 1.5em !important;
+	border-top: 1px dashed var(--at-line) !important;
+	color: var(--wc-muted) !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details .woocommerce-columns--addresses {
+	display: grid !important;
+	grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)) !important;
+	gap: 1rem !important;
+}
+body.woocommerce-order-received .woocommerce .woocommerce-order .woocommerce-customer-details .woocommerce-column {
+	float: none !important;
+	width: auto !important;
+	margin: 0 !important;
+	padding: 0 !important;
+}
+
+@media (max-width: 600px) {
+	body.woocommerce-order-received .woocommerce .woocommerce-order { margin: 1.5rem auto !important; }
+	body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table_responsive tbody td { text-align: right !important; }
+	body.woocommerce-order-received .woocommerce .woocommerce-order table.shop_table_responsive tbody tr:not(:first-child) td:first-child { border-top-width: 6px !important; }
 }
 
 /* =============================================================== Block checkout
