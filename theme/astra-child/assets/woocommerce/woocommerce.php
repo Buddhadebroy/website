@@ -265,6 +265,47 @@ function astra_child_checkout_guarantee_css() {
 	return 'body.woocommerce-checkout{--co-guarantee-title:' . $str( $g['title'] ) . ';--co-guarantee-text:' . $str( $g['text'] ?? '' ) . ';--co-guarantee-icon:url("data:image/svg+xml,' . $svg . '")}';
 }
 
+/**
+ * Does this page need WooCommerce's shop scripts (add to cart, woocommerce.js, blockUI)? Its own pages (shop, product,
+ * cart, checkout, account), a page whose content has WooCommerce blocks, shortcodes or AJAX add-to-cart buttons, and
+ * any page while the cart has items (the header mini cart removes them with add-to-cart.js).
+ */
+function astra_child_needs_wc_scripts() {
+	if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+		return true;
+	}
+	if ( function_exists( 'WC' ) && WC()->cart && ! WC()->cart->is_empty() ) {
+		return true;
+	}
+	if ( is_singular() ) {
+		$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+		foreach ( array( 'wp:woocommerce/', '[product', '[add_to_cart', '[woocommerce', 'ajax_add_to_cart', 'wp:kadence/products', 'kadence-woo' ) as $marker ) {
+			if ( false !== stripos( $content, $marker ) ) {
+				return true;
+			}
+		}
+	}
+	return (bool) apply_filters( 'astra_child_needs_wc_scripts', false );
+}
+
+/*
+ * Other pages: without WooCommerce's shop scripts. Kept on every page: the cart fragments (the header cart count) and
+ * order attribution (it records where a buyer first came from, often a page outside the shop). A script another
+ * script needs is still printed: WordPress prints dependencies whether they are queued or not.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_admin() || astra_child_needs_wc_scripts() ) {
+			return;
+		}
+		foreach ( array( 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui' ) as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+	},
+	100
+);
+
 // On WooCommerce pages only, before the brand's style.css (priority 30), so a brand can still override it.
 add_action(
 	'wp_enqueue_scripts',
