@@ -57,3 +57,109 @@
 .kit-faq .rank-math-question::after { content: "+"; flex: none; width: 1.75rem; height: 1.75rem; border-radius: .4375rem; display: grid; place-items: center; margin-left: .813rem; background: color-mix(in srgb, var(--ast-global-color-0) 5%, var(--ast-global-color-4)); color: color-mix(in srgb, var(--ast-global-color-0) 70%, var(--ast-global-color-6)); font-size: 1.25rem; line-height: 1; font-weight: 400; }
 .kit-faq .active > .rank-math-question::after { content: "\2212"; }
 .kit-faq .rank-math-answer { padding: 0 1.25rem 1.25rem; line-height: 1.6; color: var(--ast-global-color-2); }
+
+/* Header bar, as on the website (src/header.html, src/components/header.tsx of the original): a 64px pill 16px below
+   the top, the logo and the button at its inner edge, the menu centred between them. Astra's own row (its container
+   padding, 70px minimum height, left section holding logo and menu) is set to the same. */
+@media (min-width: 922px) {
+	#page #ast-desktop-header { top: 16px; }
+	body.admin-bar #page #ast-desktop-header { top: 48px; }
+	#page #ast-desktop-header .ast-primary-header-bar { height: 64px; min-height: 0; }
+	#page #ast-desktop-header .site-primary-header-wrap { height: 100%; min-height: 0; padding-inline: 0; }
+	#page #ast-desktop-header .ast-builder-grid-row { grid-template-columns: minmax(0, 1fr) auto; height: 100%; }
+	#page #ast-desktop-header .site-header-primary-section-left { flex: 1 1 auto; min-width: 0; }
+	#page #ast-desktop-header .ast-builder-menu-1 { margin-inline: auto; }
+}
+
+/* Scrolled: the bar becomes the white, blurred pill with a hairline and a soft shadow (header.js adds .scrolled). */
+#page #masthead.scrolled .ast-primary-header-bar {
+	border-color: var(--line);
+	background-color: color-mix(in oklab, var(--surface) 80%, transparent);
+	box-shadow: 0 12px 40px -20px color-mix(in srgb, var(--ink) 34.9%, transparent);
+	-webkit-backdrop-filter: blur(24px);
+	backdrop-filter: blur(24px);
+}
+
+/* Menu items: the website's small chevron right after the label (4px gap), turning over while its menu is open. */
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle {
+	display: inline-flex; align-items: center; margin: 0; padding: 0;
+}
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle .ast-icon { display: none; }
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle::before {
+	content: ""; width: 14px; height: 14px; background-color: currentColor; transition: transform .3s;
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#ast-desktop-header .main-header-menu > .kit-has-mega.open > .menu-link .dropdown-menu-toggle::before { transform: rotate(180deg); }
+
+/* Mega menus: each panel is centred under its own menu item, as on the website (the shared mega.css places panels
+   under the whole header row). */
+#page #ast-desktop-header .ast-primary-header-bar .main-header-menu > .menu-item.kit-has-mega { position: relative; }
+
+/* Phones and tablets, as on the website: the bar 12px below the top (16px from 640px), its menu button a round white
+   button, and the menu a full page of paper that opens as a circle from that button (Astra's off-canvas menu, set to
+   look the same: the dropdowns' names become small labels over their links, every link a large row with an arrow). */
+@media (max-width: 921.98px) {
+	#page #ast-mobile-header { margin-top: 12px; padding-inline: 8px; }
+	#page #ast-mobile-header .ast-primary-header-bar { height: 64px; min-height: 0; padding-inline: 7px; border-bottom-width: 1px; }
+	#page #ast-mobile-header .ast-builder-grid-row { height: 100%; }
+	#page #ast-mobile-header .menu-toggle {
+		display: grid; place-items: center; width: 44px; height: 44px; padding: 0; margin: 0;
+		border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink);
+	}
+	#page #ast-mobile-header .menu-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+}
+@media (min-width: 640px) and (max-width: 921.98px) {
+	#page #ast-mobile-header { margin-top: 16px; padding-inline: 12px; }
+}
+
+#ast-mobile-popup .ast-mobile-popup-overlay { display: none; }
+#ast-mobile-popup .ast-mobile-popup-inner {
+	position: fixed; inset: 0; width: 100%; max-width: none; height: 100%; padding: 112px 24px 40px;
+	overflow-y: auto; background: var(--paper); transform: none;
+	clip-path: circle(0% at calc(100% - 38px) 44px); transition: clip-path .6s cubic-bezier(.22, 1, .36, 1);
+}
+#ast-mobile-popup.active .ast-mobile-popup-inner { clip-path: circle(150% at calc(100% - 38px) 44px); }
+/* The airmail stripe along the top. */
+#ast-mobile-popup .ast-mobile-popup-inner::before {
+	content: ""; position: absolute; inset: 0 0 auto; height: 8px;
+	background: repeating-linear-gradient(-45deg, var(--red) 0 14px, transparent 14px 22px, var(--blue) 22px 36px, transparent 36px 44px);
+}
+#ast-mobile-popup .ast-mobile-popup-header { position: absolute; top: 22px; right: 16px; padding: 0; }
+#ast-mobile-popup .menu-toggle-close {
+	display: grid; place-items: center; width: 44px; height: 44px; padding: 0;
+	border: 1px solid var(--line); border-radius: 50%; background: var(--surface); color: var(--ink);
+}
+#ast-mobile-popup .menu-toggle-close svg { width: 20px; height: 20px; fill: currentColor; }
+#ast-mobile-popup .ast-mobile-popup-content,
+#ast-mobile-popup .ast-builder-menu-mobile { padding: 0; }
+#ast-mobile-popup #ast-hf-mobile-menu { display: block; border: 0; background: none; }
+#ast-mobile-popup #ast-hf-mobile-menu .menu-item { border: 0; background: none; }
+/* Each dropdown: its name as a label, its links always shown. */
+#ast-mobile-popup #ast-hf-mobile-menu > .menu-item-has-children { margin: 32px 0; }
+#ast-mobile-popup #ast-hf-mobile-menu > .menu-item-has-children:first-child { margin-top: 0; }
+#ast-mobile-popup #ast-hf-mobile-menu > .menu-item-has-children > .menu-link {
+	display: block; margin: 0 0 4px; padding: 0; border: 0; background: none; pointer-events: none;
+	font-family: var(--kit-font-mono, ui-monospace, monospace); font-size: .72rem; line-height: 1.5; font-weight: 400;
+	letter-spacing: .14em; text-transform: uppercase; color: var(--ink-mute);
+}
+#ast-mobile-popup #ast-hf-mobile-menu .dropdown-menu-toggle,
+#ast-mobile-popup #ast-hf-mobile-menu .ast-menu-toggle,
+#ast-mobile-popup #ast-hf-mobile-menu .sub-menu .ast-icon { display: none; }
+#ast-mobile-popup #ast-hf-mobile-menu .sub-menu { display: block !important; position: static; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
+/* Every link: a large row between hairlines, with an arrow (an arrow out for links opening a new tab). */
+#ast-mobile-popup #ast-hf-mobile-menu .menu-item:not(.menu-item-has-children) > .menu-link {
+	display: flex; align-items: center; justify-content: space-between; padding: 12px 0; margin: 0;
+	border: 0; border-bottom: 1px solid var(--line); background: none;
+	font-size: 1.875rem; line-height: 1.02; font-weight: 700; letter-spacing: -.03em; color: var(--ink);
+}
+#ast-mobile-popup #ast-hf-mobile-menu .menu-item:not(.menu-item-has-children) > .menu-link::after {
+	content: ""; flex: none; width: 20px; height: 20px; background-color: var(--ink-mute);
+	-webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+	mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14'/%3E%3Cpath d='m12 5 7 7-7 7'/%3E%3C/svg%3E") center / contain no-repeat;
+}
+#ast-mobile-popup #ast-hf-mobile-menu .menu-item:not(.menu-item-has-children) > .menu-link[target="_blank"]::after {
+	-webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+	mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M7 7h10v10'/%3E%3Cpath d='M7 17 17 7'/%3E%3C/svg%3E");
+}
+#ast-mobile-popup #ast-hf-mobile-menu .current-menu-item > .menu-link { color: var(--blue); }

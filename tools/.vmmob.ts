@@ -1,0 +1,10 @@
+import puppeteer from "puppeteer-core";
+import { chromePath } from "./kadence/capture.ts";
+const [, , out, url, toggleSel] = process.argv;
+const b = await puppeteer.launch({ executablePath: chromePath(), headless: true });
+const p = await b.newPage(); await p.setViewport({ width: 390, height: 800, isMobile: true, hasTouch: true });
+const errs: string[] = []; p.on("pageerror", (e) => errs.push(String(e).slice(0, 150)));
+await p.goto(url, { waitUntil: "networkidle2" }); await new Promise(r => setTimeout(r, 1000));
+await p.screenshot({ path: out + "-a.png" });
+const t = await p.$(toggleSel); if (t) { await t.tap(); await new Promise(r => setTimeout(r, 1500)); await p.screenshot({ path: out + "-b.png" }); } else console.log("no toggle");
+console.log(JSON.stringify(errs)); await b.close();
