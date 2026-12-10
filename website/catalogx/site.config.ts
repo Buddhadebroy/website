@@ -30,7 +30,7 @@ function features(ctx: SiteContext) {
           `        <div class="fx" data-cat="${c}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div><span class="tier pill ${tier}">${title(tier)}</span></div>`)
         .join("\n");
       return `      <div class="fx-grp" data-cat="${cat}">
-        <div class="fx-gh"><span class="ico">{i:${gi}}</span><div><h2>${amp(MODS[cat])}</h2><p>${line}</p></div><a href="${href}">See the module {i:arrow}</a></div>
+        <div class="fx-gh"><span class="ico">{i:${gi}}</span><div><h2>${amp(MODS[cat])}</h2><p>${line}</p></div><a href="${href}">Explore ${amp(MODS[cat])} {i:arrow}</a></div>
         <div class="fx-gl">
 ${items}
         </div>
