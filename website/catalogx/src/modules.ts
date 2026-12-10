@@ -32,7 +32,7 @@ export const MODULES: Module[] = [
     mock: `<div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>yourstore.com/product/oak-table</span></div>
 <div class="prod-page"><div class="prod-img">{i:box}</div><div class="prod-info"><h4>Solid Oak Table</h4><div class="stars">{i:star}{i:star}{i:star}{i:star}{i:star}</div>
 <div class="price-hidden">{i:lock} Ask for price</div><div class="ui-btn btn-quote">{i:msg} Send Enquiry</div>
-<div class="mini-form"><div class="fld-2"><div class="fld"><label>Name</label><div class="in">Lena T.</div></div><div class="fld"><label>Email</label><div class="in">lena@studio.co</div></div></div>
+<div class="mini-form"><div class="fld-2"><div class="fld"><label>Name</label><div class="in">Your name</div></div><div class="fld"><label>Email</label><div class="in">you@yourstore.com</div></div></div>
 <div class="fld"><label>Your question</label><div class="in ta focus">Can you make it 220 cm long?<span class="caret"></span></div></div></div></div></div>
 <div class="sent-toast"><span class="ico">{i:check}</span>Enquiry sent</div></div>`,
     hi: [
@@ -161,10 +161,10 @@ export const MODULES: Module[] = [
     h1: "Every customer conversation in <span class=\"hl\">one inbox</span>",
     lead: "Reply to enquiries, share files, pin what matters and send a quote without leaving the chat. Nothing gets lost in email threads.",
     mock: `<div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Enquiry Center</span></div><div class="hub">
-<div class="hub-list"><div class="ui-row on"><span class="av">AM</span><div class="grow"><b>Anna M.</b><small>Berry cap · bulk</small></div></div>
-<div class="ui-row"><span class="av a2">RK</span><div class="grow"><b>Rishi K.</b><small>Steel bolts</small></div></div>
-<div class="ui-row"><span class="av a3">LT</span><div class="grow"><b>Lena T.</b><small>Oak table</small></div></div>
-<div class="ui-row"><span class="av a4">DW</span><div class="grow"><b>Dan W.</b><small>Linen shirts</small></div></div></div>
+<div class="hub-list"><div class="ui-row on"><span class="av">{i:store}</span><div class="grow"><b>Café owner</b><small>Berry cap · bulk</small></div></div>
+<div class="ui-row"><span class="av a2">{i:building}</span><div class="grow"><b>Hardware store</b><small>Steel bolts</small></div></div>
+<div class="ui-row"><span class="av a3">{i:chair}</span><div class="grow"><b>Furniture buyer</b><small>Oak table</small></div></div>
+<div class="ui-row"><span class="av a4">{i:shirt}</span><div class="grow"><b>Clothing shop</b><small>Linen shirts</small></div></div></div>
 <div class="hub-chat"><div class="pin">{i:star} Pinned · needs 500 units</div><div class="bub">Hi! What would 500 Berry Casual Caps cost?</div>
 <div class="bub me">I can offer a tiered price for that volume.</div><div class="bub att">{i:file} logo-placement.pdf</div>
 <div class="bub quote"><b style="font-size:12px">Quote #6211 · Berry Casual Cap</b><span style="font-size:11.5px;color:var(--mut)">500 units × $18.95</span><div class="ui-btn" style="height:28px">Accept &amp; Checkout</div></div>
