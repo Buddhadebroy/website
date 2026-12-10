@@ -90,8 +90,35 @@ final class Astra_Child_Brand {
 				$file                 = $this->dir . '/data/' . $name . '.json';
 				$this->cache[ $name ] = file_exists( $file ) ? (array) json_decode( (string) file_get_contents( $file ), true ) : array(); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			}
+			if ( 'pages' === $name ) {
+				$this->cache[ $name ] = $this->complete_pages( $this->cache[ $name ] );
+			}
 		}
 		return $this->cache[ $name ];
+	}
+
+	/**
+	 * Pages added to the website after its settings were imported: the theme has their CSS
+	 * (assets/css/pages/<key>.css) but the imported page list does not know them. They get the site-wide
+	 * defaults plus their own CSS/JS, so a new page looks right before the settings are imported again.
+	 */
+	private function complete_pages( array $pages ) {
+		if ( empty( $pages['_default'] ) ) {
+			return $pages;
+		}
+		foreach ( (array) glob( $this->dir . '/assets/css/pages/*.css' ) as $file ) {
+			$key = basename( (string) $file, '.css' );
+			if ( isset( $pages[ $key ] ) || ! preg_match( '/^[a-z0-9_-]+$/', $key ) ) {
+				continue;
+			}
+			$page          = (array) $pages['_default'];
+			$page['css']   = array_merge( (array) ( $page['css'] ?? array() ), array( 'assets/css/pages/' . $key . '.css' ) );
+			$js            = 'assets/js/pages/' . $key . '.js';
+			$page['js']    = array_merge( (array) ( $page['js'] ?? array() ), file_exists( $this->dir . '/' . $js ) ? array( $js ) : array() );
+			$page['added'] = true; // Only for pages (page_key()): a blog post keeps the shared post design.
+			$pages[ $key ] = $page;
+		}
+		return $pages;
 	}
 
 	/** Version of a brand file, for cache busting. */
@@ -119,9 +146,12 @@ final class Astra_Child_Brand {
 			// stays a normal Astra page, with its container and spacing.
 			$copied = preg_match( '/"kitPage":"([a-z0-9_-]+)"/', $content, $m ) && $m[1] !== $slug
 				&& preg_match( '/<!-- wp:(paragraph|heading|list|table|quote)[\s{>]/', $content );
-			if ( $m && ! $copied && isset( $pages[ $m[1] ] ) ) {
+			$known = static function ( $key ) use ( $pages ) {
+				return isset( $pages[ $key ] ) && ( empty( $pages[ $key ]['added'] ) || is_page() );
+			};
+			if ( $m && ! $copied && $known( $m[1] ) ) {
 				$this->page_key = $m[1];
-			} elseif ( isset( $pages[ $slug ] ) && false !== strpos( $content, 'wp:kadence/' ) ) {
+			} elseif ( $known( $slug ) && false !== strpos( $content, 'wp:kadence/' ) ) {
 				$this->page_key = $slug;
 			}
 		}

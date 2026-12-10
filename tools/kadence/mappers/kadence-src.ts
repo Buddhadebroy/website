@@ -93,7 +93,9 @@ export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
     uniqueID: uid,
     ...l,
     tabletLayout: l.tabletLayout === "inherit" ? undefined : l.tabletLayout,
-    columns: Math.max(1, cols.length),
+    // The source's own setting (kt-has-N-columns): Kadence lays more Sections than columns out in rows (vulomail.com:
+    // six cards in a 2-column row), so the count of Sections is only the fallback.
+    columns: /\bkt-has-\d-columns\b/.test(wrap.attribs.class ?? "") ? l.columns : Math.max(1, cols.length),
     // Full width: marked so (alignfull), or a top-level row the old site's own CSS let span the page (vulomail.com:
     // "alignnone" rows, .vm-canvas .entry-content > *{max-width:none}). Without it the theme caps a row at the
     // content width (.kit-page .entry-content > .wp-block-kadence-rowlayout:not(.alignfull)).

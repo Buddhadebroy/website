@@ -283,17 +283,17 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       const source = readFileSync(file, "utf8");
       inlineClasses(source).forEach((c) => inline.add(c));
       const blocksCss = (css: string) => headerBlockCss(css, kadence.svgs.iconWraps, kadence.header.panelIds ?? []);
-      writeFileSync(file, blocksCss(rewriteCss(source, kadence.entries, { layer: "site", strongInner: config.theme.strongInner })));
+      writeFileSync(file, blocksCss(rewriteCss(source, kadence.entries, { layer: "site", strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid })));
       // Editor copy without the layer: in the editor WordPress's and Kadence's CSS are not layered (see inc/class-brand.php).
-      const editorCss = editorMainCss(blocksCss(rewriteCss(source, kadence.entries, { strongInner: config.theme.strongInner })));
+      const editorCss = editorMainCss(blocksCss(rewriteCss(source, kadence.entries, { strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid })));
       const reveal = editorRevealCss(editorCss, toggled, present);
       writeFileSync(file.replace(/\.css$/, ".editor.css"), editorCss + (reveal ? `\n/* Editor: final state of what the site's JS reveals. */\n${reveal}\n` : ""));
     }
     writeFileSync(join(stage, "data", "inline-classes.json"), JSON.stringify([...inline].sort()) + "\n");
     const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n") + (kadence.blockCss ? `\n${kadence.blockCss}` : "");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
-    writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site", strongInner: config.theme.strongInner }));
-    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { strongInner: config.theme.strongInner }));
+    writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site", strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid }));
+    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid }));
     writeSvgs(stage, kadence);
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
