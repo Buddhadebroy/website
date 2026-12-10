@@ -261,9 +261,13 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
   // The site's grids for Kadence Rows: unlayered, so they win over Kadence's CSS for each Row (as on the old site).
   let rowGrid = "";
   if (opts.layer && opts.siteRowGrid) {
+    // A class of the site's (or an old Row's own id class), not one every Kadence Row has.
+    const siteClass = (x: string) => (x.match(/\.(-?[_a-zA-Z][\w-]*)/g) ?? []).some((c) => /^\.(?!kt-|wp-block-|kb-row-layout-wrap|kb-theme-)/.test(c) || /^\.kb-row-layout-id/.test(c));
     const rowWrap = /(^|[\s>+~])\.kt-row-column-wrap(?![\w-])[^\s>+~]*$/;
     root.walkRules((rule) => {
-      if (isKeyframes(rule) || !rule.selectors.every((x) => rowWrap.test(x.trim()))) return;
+      // Only the site's own rules (a class before the wrap), not Kadence's CSS copied into a layer (site.vendor).
+      if (isKeyframes(rule) || !rule.selectors.every((x) => rowWrap.test(x.trim()) && siteClass(x))) return;
+      for (let p: postcss.Node | undefined = rule.parent as postcss.Node | undefined; p; p = p.parent as postcss.Node | undefined) if (p.type === "atrule" && /^layer$/i.test((p as postcss.AtRule).name)) return;
       const grid = rule.nodes.filter((n): n is Declaration => n.type === "decl" && /^grid-template(-columns|-areas)?$/i.test(n.prop));
       if (!grid.length) return;
       let copy: postcss.Node = rule.clone({ nodes: grid.map((d) => d.clone()) });
