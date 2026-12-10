@@ -37,7 +37,8 @@ brands/<slug>/         brand.json (label, prefix) — generated: assets/ — opt
                        blog posts, blog lists and docs pages are shared for every brand, converted or not
                        (templates/, assets/single-post/, assets/betterdocs/): never in a brand folder
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
-patterns/<slug>/       generated block code: footer, mega menus, shared sections
+patterns/<slug>/       generated block code: footer, mega menus, shared sections — source only: NOT in the theme ZIP;
+                       the build copies it into theme/kadence-code/<slug>/<slug>-import.json.gz ("patterns")
 ```
 
 ## Rules

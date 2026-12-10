@@ -42,7 +42,7 @@ if ( Astra_Child_Brand::active() ) {
 
 /*
  * A brand without a converted website (DualCube …) gets the same mega menus as the converted ones: Appearance → Mega
- * Menus and "Mega menu" on menu items, mega.css and header.js; its code in patterns/<brand>/mega/<key>.html (brand.json
+ * Menus and "Mega menu" on menu items, mega.css and header.js; its code in brands/<brand>/mega/<key>.html (brand.json
  * "megas": key => menu item title). Its CSS styles the panels. Its blog posts, blog lists and docs pages are the
  * shared ones (templates/, assets/single-post/, assets/betterdocs/), as on the converted websites.
  */
@@ -94,7 +94,7 @@ function astra_child_setup_plain_megas( array $brand ) {
 	$ids = array();
 	foreach ( $brand['megas'] as $key => $title ) {
 		$key  = sanitize_key( $key );
-		$file = get_stylesheet_directory() . '/patterns/' . $brand['slug'] . '/mega/' . $key . '.html';
+		$file = $brand['dir'] . '/mega/' . $key . '.html';
 		if ( '' === $key || ! is_readable( $file ) ) {
 			continue;
 		}

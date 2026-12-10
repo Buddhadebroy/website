@@ -213,10 +213,35 @@ final class Astra_Child_Brand {
 		return isset( $svgs[ $hash ] ) ? (string) $svgs[ $hash ] : '';
 	}
 
-	/** Block code from patterns/<slug>/<name>.html (footer, mega/<key>, shared/<key>), or ''. */
+	/**
+	 * Block code of a pattern (footer, mega/<key>, shared/<key>, insert/<name>), or '': from the website's import file
+	 * (its "patterns" part, Customize → Website Brand → Import), else from patterns/<slug>/<name>.html when a theme
+	 * still has that folder. The theme ZIP has no patterns/: the code comes with each website's import file.
+	 */
 	public function pattern_file( $name ) {
+		$patterns = $this->data( 'patterns' );
+		if ( isset( $patterns[ $name ] ) && is_string( $patterns[ $name ] ) ) {
+			return $patterns[ $name ];
+		}
 		$file = $this->patterns_dir . '/' . $name . '.html';
 		return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+	}
+
+	/** The hand-made insert patterns of the website: name => block code (import file, else patterns/<slug>/insert/). */
+	private function insert_patterns() {
+		$codes = array();
+		foreach ( $this->data( 'patterns' ) as $name => $code ) {
+			if ( is_string( $code ) && 0 === strpos( (string) $name, 'insert/' ) ) {
+				$codes[ substr( (string) $name, 7 ) ] = $code;
+			}
+		}
+		foreach ( glob( $this->patterns_dir . '/insert/*.html' ) ?: array() as $file ) {
+			$name = basename( $file, '.html' );
+			if ( ! isset( $codes[ $name ] ) ) {
+				$codes[ $name ] = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			}
+		}
+		return $codes;
 	}
 
 	/* ------------------------------------------------------------- Graphics */
@@ -341,7 +366,7 @@ final class Astra_Child_Brand {
 		return $this->shared_ids;
 	}
 
-	/** Create the missing synced patterns (patterns/<slug>/shared/<key>.html, never changed after that). */
+	/** Create the missing synced patterns (pattern_file( 'shared/<key>' ), never changed after that). */
 	public function setup_shared( $reset = false ) {
 		$created = array();
 		foreach ( $this->data( 'shared' ) as $key => $section ) {
@@ -583,7 +608,7 @@ final class Astra_Child_Brand {
 	}
 
 	/**
-	 * Block patterns made by hand for this website: patterns/<slug>/insert/<name>.html, in the inserter under
+	 * Block patterns made by hand for this website: insert/<name> of its patterns (insert_patterns()), in the inserter under
 	 * Patterns → <Label>. Not synced: every page gets its own copy to edit. The file starts with a comment holding
 	 * "Title:", and optionally "Description:" and "Keywords:" lines. The build keeps this folder.
 	 */
@@ -591,20 +616,18 @@ final class Astra_Child_Brand {
 		add_action(
 			'init',
 			function () {
-				$files = glob( $this->patterns_dir . '/insert/*.html' ) ?: array();
-				if ( ! $files || ! function_exists( 'register_block_pattern' ) ) {
+				$codes = $this->insert_patterns();
+				if ( ! $codes || ! function_exists( 'register_block_pattern' ) ) {
 					return;
 				}
 				register_block_pattern_category( $this->slug, array( 'label' => $this->label ) );
-				foreach ( $files as $file ) {
-					$code = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				foreach ( $codes as $name => $code ) {
 					$head = preg_match( '/^\s*<!--(.*?)-->/s', $code, $m ) ? $m[1] : '';
 					$code = trim( (string) preg_replace( '/^\s*<!--.*?-->/s', '', $code ) );
 					$meta = array();
 					foreach ( array( 'Title', 'Description', 'Keywords' ) as $key ) {
 						$meta[ $key ] = preg_match( '/^\s*' . $key . ':\s*(.+)$/mi', $head, $v ) ? trim( $v[1] ) : '';
 					}
-					$name = basename( $file, '.html' );
 					register_block_pattern(
 						$this->slug . '/' . $name,
 						array(
@@ -1244,6 +1267,9 @@ final class Astra_Child_Brand {
 					$created[] = sprintf( __( '%s mega menu updated', 'astra-child' ), $mega['title'] );
 				}
 				continue;
+			}
+			if ( '' === $this->pattern_file( 'mega/' . $key ) ) {
+				continue; // No code for it (an import file without patterns): never an empty mega menu.
 			}
 			$id = wp_insert_post(
 				array(

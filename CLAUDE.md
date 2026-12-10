@@ -22,7 +22,7 @@ The user finishes a website first. When they say **“Update theme”**, update 
 - `assets/kit/`: shared CSS/JS for converted pages.
 - `blocks/<block-name>/`: shared custom blocks with their own CSS/JS; `blocks/register.php` registers each block for every brand (`<brand>/icon`, `<brand>/graphic`), always.
 - `graphics/<brand>/<graphic-name>/`: generated graphics.
-- `patterns/<brand>/`: generated footer, mega menu and shared-section block code.
+- `patterns/<brand>/`: generated footer, mega menu and shared-section block code. Source only: the theme ZIP leaves it out; the build puts it into the site's import file (`patterns` part), and "Update patterns" on import uses that.
 
 ## Styling and ownership rules
 

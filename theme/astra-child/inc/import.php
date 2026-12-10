@@ -14,9 +14,9 @@
  *      footer, shared sections, mega menus and the menu.
  *
  * Importing again (after a theme update) updates only the settings: page content is kept; Customizer, menu and mega
- * menu changes are kept unless "Reset" is ticked. The footer, mega menus and shared sections (patterns) that nobody
- * edited get the theme's new code (also by themselves after a new theme ZIP is uploaded); edited ones only when
- * "Update patterns" is ticked.
+ * menu changes are kept unless "Reset" is ticked. The footer, mega menus and shared sections (patterns): their block
+ * code comes in the import file ("patterns" part; the theme ZIP has none). Those nobody edited get the file's code on
+ * import; edited ones only when "Update patterns" is ticked.
  * The file carries page code and scripts, so only users who may add any HTML (unfiltered_html) can import.
  *
  * @package AstraChild
@@ -26,7 +26,7 @@ defined( 'ABSPATH' ) || exit;
 
 /** The parts of the settings an import file may hold (the names Astra_Child_Brand::data() reads). */
 function astra_child_import_parts() {
-	return array( 'pages', 'scripts', 'inline-classes', 'svgs', 'tokens', 'fonts', 'buttons', 'theme', 'shared', 'header/menu', 'header/astra' );
+	return array( 'pages', 'scripts', 'inline-classes', 'svgs', 'tokens', 'fonts', 'buttons', 'theme', 'shared', 'header/menu', 'header/astra', 'patterns' );
 }
 
 /** The imported settings of a website: part => array (empty when it was never imported). */
@@ -296,7 +296,7 @@ add_action(
 				'imported' => $imported ? __( 'Imported: ', 'astra-child' ) . implode( ', ', $imported ) : __( 'No website imported yet.', 'astra-child' ),
 				'created'  => is_array( $created ) && $created ? __( 'Created: ', 'astra-child' ) . implode( ', ', $created ) : '',
 				'pages'    => __( 'Also create the pages that do not exist yet (existing pages are not changed)', 'astra-child' ),
-				'patterns' => __( 'Update the footer, mega menus and shared sections to the new theme code, even if they were edited', 'astra-child' ),
+				'patterns' => __( 'Update the footer, mega menus and shared sections to the code in this import file, even if they were edited', 'astra-child' ),
 				'overwrite' => __( 'Replace existing pages with the website\'s code (your page edits and links are lost)', 'astra-child' ),
 				'reset'    => __( 'Reset the Astra header, colours, fonts, buttons, menu and mega menus to the website\'s', 'astra-child' ),
 				'button'   => __( 'Import', 'astra-child' ),

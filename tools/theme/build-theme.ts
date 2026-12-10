@@ -388,6 +388,9 @@ export function writeImport(site: string, dataDir: string) {
   const pages = manifest.pages
     .filter((p) => existsSync(join(DIST, site, p.file)))
     .map((p) => ({ slug: p.slug, title: p.title, ...(p.frontPage ? { front: true } : {}), content: readFileSync(join(DIST, site, p.file), "utf8") }));
+  // Block code of the footer, mega menus, shared sections and hand-made insert patterns: in the import file only
+  // (patterns/<site>/ stays in the repository as their source; the theme ZIP leaves it out, see packageTheme()).
+  data.patterns = readPatterns(site);
   const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1] ?? "";
   const file = join(DIST, site, `${site}-import.json.gz`);
   const json = JSON.stringify({ format: "astra-child-import", site, label: manifest.site, version, data, pages });
@@ -575,10 +578,25 @@ function singlePostAssets(site: string, stage: string, key: string, more: string
 /** A page key as a file name. */
 const sanitizeName = (key: string) => key.replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "page";
 
-/** theme/astra-child.zip: the complete theme. */
+/**
+ * The block code of a site's patterns (theme/astra-child/patterns/<site>/**.html): name (footer, mega/<key>,
+ * shared/<key>, insert/<name>) => code. It travels in the import file (inc/import.php "patterns").
+ */
+export function readPatterns(site: string) {
+  const dir = join(THEME, "patterns", site);
+  const out: Record<string, string> = {};
+  if (existsSync(dir)) for (const f of walk(dir).filter((x) => x.endsWith(".html")).sort()) out[relative(dir, f).split("\\").join("/").replace(/\.html$/, "")] = readFileSync(f, "utf8");
+  return out;
+}
+
+/** theme/astra-child.zip: the complete theme, without patterns/ (their code is in each site's import file). */
 export function packageTheme() {
   const entries: Record<string, Uint8Array> = {};
-  for (const file of walk(THEME)) entries[`${THEME_SLUG}/${relative(THEME, file).split("\\").join("/")}`] = readFileSync(file);
+  for (const file of walk(THEME)) {
+    const rel = relative(THEME, file).split("\\").join("/");
+    if (rel.startsWith("patterns/")) continue;
+    entries[`${THEME_SLUG}/${rel}`] = readFileSync(file);
+  }
   const zip = THEME_ZIP;
   writeFileSync(zip, zipSync(entries, { level: 9 }));
   log.ok(`${relative(ROOT, zip)} (${(statSync(zip).size / 1024).toFixed(0)} KB, ${Object.keys(entries).length} files)`);
