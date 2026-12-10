@@ -9,6 +9,7 @@
  *   inc/icons.php       the brands' icons in Kadence's blocks and icon picker
  *   inc/import.php       Customize → Website Brand → Import: a website's settings and pages from its import file
  *   inc/single-post.php  data for the blog post templates (table of contents, related posts, end pattern)
+ *   inc/speed.php        page speed for the pages a brand lists in brand.json "speed" (fonts, images, first screen)
  *   inc/media.php        site images from the Media Library (links of the Kadence code → uploaded files)
  *   blocks/register.php  shared blocks (Icon, Graphic), registered for every brand
  *
@@ -22,7 +23,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'inc/single-post.php', 'blocks/register.php' ) as $astra_child_file ) {
+foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'inc/single-post.php', 'inc/speed.php', 'blocks/register.php' ) as $astra_child_file ) {
 	require_once __DIR__ . '/' . $astra_child_file;
 }
 

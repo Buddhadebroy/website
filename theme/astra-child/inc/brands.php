@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas ).
+ * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas, speed ).
  *
  * @return array<string,array>
  */
@@ -42,6 +42,7 @@ function astra_child_brands() {
 			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
 			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
 			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
+			'speed'      => array_values( array_map( 'strval', (array) ( $meta['speed'] ?? array() ) ) ),
 		);
 	}
 	ksort( $brands );
