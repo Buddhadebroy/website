@@ -1526,5 +1526,12 @@ main:has(> .sec.soft:last-child) + .cta-band{background:linear-gradient(180deg,v
 @keyframes flDst{0%{scale:1}12%{scale:1.07}40%,100%{scale:1}}
 @keyframes flSrc{0%,100%{scale:1}10%{scale:.94}30%{scale:1}}
 @keyframes flToast{0%{opacity:0;transform:translateY(4px)}5%{opacity:1;transform:translateY(-10px)}20%{opacity:1;transform:translateY(-22px)}26%,100%{opacity:0;transform:translateY(-30px)}}
-@media (prefers-reduced-motion:reduce){.fl-svg .pulse,.fl-toast{display:none}.fl-pill,.fl-dst,.fl-img{animation:none}}
+.fl-svg .route{stroke:none}
+.fl-svg .bd{fill:#fff;stroke:var(--p);stroke-width:3;filter:drop-shadow(0 0 6px rgba(94,46,222,.7))}
+.fl-svg .bd.cart{fill:#fff;stroke:#bdb6d3;stroke-width:2;filter:none}
+.fl-dst::after{content:"";position:absolute;inset:0;border-radius:50%;border:2px solid rgba(94,46,222,.45);animation:flRip 1.5s ease-out infinite;animation-delay:.9s}
+@keyframes flRip{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.6);opacity:0}}
+.fl::after{content:"";position:absolute;width:40cqw;height:40cqw;right:-12cqw;top:-14cqw;border-radius:50%;background:radial-gradient(circle,rgba(167,139,250,.35),transparent 65%);animation:flBlob 9s ease-in-out infinite alternate;pointer-events:none}
+@keyframes flBlob{to{transform:translate(-8cqw,10cqw) scale(1.15)}}
+@media (prefers-reduced-motion:reduce){.fl-svg .pulse,.fl-toast,.fl-svg .bd{display:none}.fl-pill,.fl-dst,.fl-img,.fl-dst::after,.fl::after{animation:none}}
 @media (max-width:640px){.vh-hero.clean .vh-mock.flow{padding:0}.fl{border-radius:20px}}
