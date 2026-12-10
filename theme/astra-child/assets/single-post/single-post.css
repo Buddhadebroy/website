@@ -140,9 +140,9 @@
  *   h5                      short punchy line
  *   .b-callout              key statement: left border (on a paragraph, or a box with a .b-label first)
  *   .b-chips > .b-chip      tags / labels (ul.b-chips > li works too; .b-chip alone works inline)
- *   ol.b-timeline > li      steps / weeks: "<strong>Week 1 · Title</strong> text"
+ *   ol.b-timeline > li      steps / weeks: "<strong>Week 1 · Title</strong><br>text"
  *   .b-ask                  "Ask yourself": .b-label + a list of questions
- *   .b-mistakes             mistakes: .b-label + ol > li "<strong>Mistake 1: Title</strong> explanation"
+ *   .b-mistakes             mistakes: .b-label + ol > li "<strong>Mistake 1: Title</strong><br>explanation"
  *   ol.list-number > li     numbered rows "<strong>Term</strong> — text"
  *   ol.question-list > li   numbered card grid of questions
  *   ol.b-steps > li         step cards with arrows (a flow of terms)
@@ -155,6 +155,10 @@
 .sp-content :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways, .b-callout) :is(.kt-inside-inner-col, .wp-block-group__inner-container) > :last-child,
 .sp-content :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways, .b-callout) > :last-child { margin-bottom: 0; }
 .sp-content :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) { margin: 32px 0; }
+/* In a Kadence Row Layout: the row keeps the space around the box (the column's margins would not collapse). */
+.sp-content > .kb-row-layout-wrap { margin: 32px 0; }
+.sp-content .kt-row-column-wrap > :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways, .b-callout) { margin: 0; }
+.sp-content :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) :is(ul, ol):not(:last-child) { margin-bottom: 16px; }
 .sp-content :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways, .list-number, .question-list, .b-steps, .b-timeline, .b-chips) :is(p, li) { font-size: 16px; line-height: 1.6; }
 .sp-content .b-label { margin: 0 0 14px; color: var(--sp-accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; line-height: 1.4; text-transform: uppercase; }
 .sp-content :is(ul, ol):is(.b-chips, .b-timeline, .list-number, .question-list, .b-steps) { padding: 0; list-style: none; }
@@ -182,7 +186,9 @@
 .sp-content .b-timeline > li::before { content: counter(sp-tl); position: absolute; top: 0; left: 0; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sp-accent); box-shadow: 0 0 0 5px var(--sp-tint); color: var(--sp-bg); font-size: 14px; font-weight: 800; }
 .sp-content .b-timeline > li:not(:last-child)::after { content: ""; position: absolute; top: 40px; bottom: 6px; left: 15px; width: 2px; background: var(--sp-line); }
 .sp-content .b-timeline > li:last-child { padding-bottom: 0; }
-.sp-content .b-timeline > li > strong:first-child { display: block; margin: 4px 0 4px; color: var(--sp-head); font-size: 17px; }
+.sp-content .b-timeline > li { color: var(--sp-text); }
+.sp-content .b-timeline > li > strong:first-child { color: var(--sp-head); }
+.sp-content .b-timeline > li > :is(ul, ol) { margin: 8px 0 0; }
 
 /* Ask yourself */
 .sp-content .b-ask { padding: 22px 24px; border: 2px dashed color-mix(in srgb, var(--sp-accent) 40%, transparent); border-radius: var(--sp-radius); background: color-mix(in srgb, var(--sp-tint) 60%, var(--sp-bg)); counter-reset: sp-q; }
@@ -197,7 +203,7 @@
 .sp-content .b-mistakes :is(ul, ol) { display: grid; gap: 10px; }
 .sp-content .b-mistakes li { position: relative; padding: 14px 16px 14px 48px; border-radius: var(--sp-radius-sm); background: var(--sp-bg); }
 .sp-content .b-mistakes li::before { content: "×"; position: absolute; top: 14px; left: 16px; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 50%; background: color-mix(in srgb, var(--sp-bad) 12%, var(--sp-bg)); color: var(--sp-bad); font-size: 15px; font-weight: 800; line-height: 1; }
-.sp-content .b-mistakes li > strong:first-child { display: block; margin-bottom: 2px; color: var(--sp-bad); }
+.sp-content .b-mistakes li > strong:first-child { color: var(--sp-bad); }
 .sp-content .b-mistakes :is(h3, h4) { margin: 0 0 6px; color: var(--sp-bad); font-size: 17px; }
 
 /* Numbered rows: "Term — text" */
