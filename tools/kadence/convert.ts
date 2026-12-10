@@ -461,7 +461,7 @@ function headerParts(
  * the page and the CSS/JS it loads are unchanged.
  */
 async function cachedCapture(html: string, files: { css: string[]; js: string[] }, dir: string, key: string, cacheDir: string) {
-  const hash = createHash("md5").update("v11").update(html); // v11: paint of SVG shapes (shapeFill …)
+  const hash = createHash("md5").update("v12").update(html); // v12: text sizes inside a breakpoint (NARROW_TYPE)
   for (const f of [...files.css, ...files.js]) if (existsSync(join(dir, f))) hash.update(readFileSync(join(dir, f)));
   const file = join(cacheDir, `${key}-${hash.digest("hex").slice(0, 12)}.json`);
   if (existsSync(file)) return new Map<string, Computed>((JSON.parse(readFileSync(file, "utf8")) as [string, Computed][]).map(([k, c]) => [k, revive(c)]));
