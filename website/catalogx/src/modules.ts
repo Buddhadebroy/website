@@ -2,7 +2,7 @@
  * Content for the 7 feature (module) pages. site.config.ts renders each with the same layout.
  *
  * Each module: slug, nav name, icon, eyebrow, h1 (with <span class="hl">), lead, mockup html,
- * 3 highlights, 3 steps, feature categories/names shown in the list, 4 FAQs.
+ * a key-features subtitle, feature categories/names shown in the list, 4 FAQs.
  */
 
 export interface Module {
@@ -15,8 +15,8 @@ export interface Module {
   h1: string;
   lead: string;
   mock: string;
-  hi: [icon: string, title: string, text: string][];
-  steps: [title: string, text: string][];
+  /** One line under "What <name> does for your store." */
+  sub: string;
   faq: [question: string, answer: string][];
 }
 
@@ -32,19 +32,10 @@ export const MODULES: Module[] = [
     mock: `<div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>yourstore.com/product/oak-table</span></div>
 <div class="prod-page"><div class="prod-img">{i:box}</div><div class="prod-info"><h4>Solid Oak Table</h4><div class="stars">{i:star}{i:star}{i:star}{i:star}{i:star}</div>
 <div class="price-hidden">{i:lock} Ask for price</div><div class="ui-btn btn-quote">{i:msg} Send Enquiry</div>
-<div class="mini-form"><div class="fld-2"><div class="fld"><label>Name</label><div class="in">Lena T.</div></div><div class="fld"><label>Email</label><div class="in">lena@studio.co</div></div></div>
+<div class="mini-form"><div class="fld-2"><div class="fld"><label>Name</label><div class="in">Your name</div></div><div class="fld"><label>Email</label><div class="in">you@example.com</div></div></div>
 <div class="fld"><label>Your question</label><div class="in ta focus">Can you make it 220 cm long?<span class="caret"></span></div></div></div></div></div>
 <div class="sent-toast"><span class="ico">{i:check}</span>Enquiry sent</div></div>`,
-    hi: [
-      ["msg", "Enquiry button anywhere", "Show it on product pages, in the shop, or inside any page with the Enquiry block."],
-      ["edit", "Forms that fit your products", "Text, dropdown, checkbox, date and file fields, each optional or required."],
-      ["cart", "Enquiry Cart for bigger requests", "Buyers collect several products and send one enquiry for all of them."],
-    ],
-    steps: [
-      ["Turn it on", "Enable the Enquiry module and pick which products, categories or roles show the button."],
-      ["Build the form", "Drag in the fields you need, add CAPTCHA, and customize the email template."],
-      ["Answer and convert", "Reply from the Enquiry Portal and turn a good enquiry into a quote in one click."],
-    ],
+    sub: "Every way a shopper can ask, and every way you can answer.",
     faq: [
       ["Can I keep Add to Cart and show an Enquiry button too?", "Yes. Show Add to Cart alone, Enquiry alone, or both side by side, per product or across the store."],
       ["Can guests send enquiries?", "Yes, or you can limit enquiries to logged-in users or specific roles with Role-Based Enquiry."],
@@ -70,16 +61,7 @@ export const MODULES: Module[] = [
 <div><span class="thumb t-d">{i:watch}</span><b>Watch</b><small>{i:quote} Add to quote</small></div>
 <div><span class="thumb t-a">{i:lamp}</span><b>Lamp</b><small>{i:msg} Enquire</small></div>
 </div><div style="padding:0 12px 12px"><div class="price-hidden" style="margin:0">{i:eyeoff} Catalog mode on · Add to Cart hidden</div></div></div>`,
-    hi: [
-      ["eyeoff", "Catalog mode", "Hide Add to Cart site-wide or for chosen products and categories."],
-      ["lock", "Private store", "Show prices and buying only to logged-in customers."],
-      ["users", "Role-based visibility", "Guests, wholesale, VIP and retail buyers each see the catalog meant for them."],
-    ],
-    steps: [
-      ["Pick the scope", "Choose the whole store, categories, or single products."],
-      ["Set who sees what", "Hide prices or buttons by login status or user role."],
-      ["Replace the button", "Swap Add to Cart for Send Enquiry or Add to Quote, with your own label."],
-    ],
+    sub: "Control prices and buttons so every visitor has a next step.",
     faq: [
       ["Will catalog mode hurt my SEO?", "No. Product pages stay public and indexable; only prices and buttons change."],
       ["Can some products stay purchasable?", "Yes. Exclude any product or category and it keeps normal checkout."],
@@ -101,18 +83,9 @@ export const MODULES: Module[] = [
 <div class="ui-row hl-row"><span class="thumb t-a">{i:users}</span><div class="grow"><b>Guests</b><small>Prices hidden · Enquiry only</small></div><span class="pill bad">Excluded</span></div>
 <div class="ui-row"><span class="thumb t-d">{i:truck}</span><div class="grow"><b>Wholesale role</b><small>Quotes + wholesale prices</small></div><span class="pill ok">Allowed</span></div>
 <div class="ui-row"><span class="thumb t-b">{i:tag}</span><div class="grow"><b>Category: Clearance</b><small>Normal checkout, no quote button</small></div><span class="pill warn">Excluded</span></div>
-<div class="ui-row"><span class="thumb t-c">{i:user}</span><div class="grow"><b>acme@buyer.com</b><small>Custom pricing customer</small></div><span class="pill ok">Allowed</span></div>
+<div class="ui-row"><span class="thumb t-c">{i:user}</span><div class="grow"><b>One chosen customer</b><small>Custom pricing customer</small></div><span class="pill ok">Allowed</span></div>
 </div></div>`,
-    hi: [
-      ["users", "By user role", "Include or exclude guests, retail, wholesale, VIP or any custom role."],
-      ["box", "By product or category", "Keep clearance items on normal checkout while the rest of the store quotes."],
-      ["user", "By customer", "Give a single account its own access and pricing."],
-    ],
-    steps: [
-      ["Choose a module", "Catalog, Enquiry, Quotation or Wholesale."],
-      ["Add include or exclude rules", "Pick roles, users, products or categories."],
-      ["Save once", "The same rules apply across every CatalogX module."],
-    ],
+    sub: "Clear rules for who sees prices, buttons and special offers.",
     faq: [
       ["Do exclusion rules apply to every module?", "Yes. Each module reads the same rules, so settings never contradict each other."],
       ["Can I exclude a single customer?", "Yes. Add their account by email and they get their own experience."],
@@ -134,16 +107,7 @@ export const MODULES: Module[] = [
 <tr><td><span class="pn"><span class="thumb t-c">{i:glasses}</span>EBC spectacles</span></td><td><s>$36</s><strong>$28.80</strong><br><small style="color:var(--mut);font-size:10.5px">20% off 30+</small></td><td><span class="qty"><i>−</i><b>30</b><i>+</i></span></td></tr>
 <tr><td><span class="pn"><span class="thumb t-d">{i:shirt}</span>Linen shirt</span></td><td><strong>$14</strong><br><small style="color:var(--mut);font-size:10.5px">Min. 50 units</small></td><td><span class="qty"><i>−</i><b>50</b><i>+</i></span></td></tr>
 </tbody></table><div style="padding:12px;display:flex;justify-content:space-between;align-items:center;gap:10px"><b style="color:var(--ink)">Total $2,564</b><div class="ui-btn" style="padding:0 16px">{i:cart} Add all to cart</div></div></div>`,
-    hi: [
-      ["tag", "Wholesale prices", "Set wholesale prices on simple and variable products, or one global rule."],
-      ["box", "Minimums that protect margin", "Minimum cart quantity and per-product minimums for wholesale orders."],
-      ["list", "Wholesale order form", "A one-page order list so bulk buyers reorder in seconds."],
-    ],
-    steps: [
-      ["Create the role", "Add a Wholesale Customer role, or use your own."],
-      ["Set prices and rules", "Wholesale prices, minimums, and whether retail prices are shown."],
-      ["Share the order form", "Publish the Wholesale Order List page for approved buyers."],
-    ],
+    sub: "Wholesale and retail in one WooCommerce store.",
     faq: [
       ["Do retail customers see wholesale prices?", "No. Wholesale prices only show to the wholesale role."],
       ["Can wholesale buyers use coupons?", "You decide. Coupons can be blocked for wholesale orders."],
@@ -161,24 +125,15 @@ export const MODULES: Module[] = [
     h1: "Every customer conversation in <span class=\"hl\">one inbox</span>",
     lead: "Reply to enquiries, share files, pin what matters and send a quote without leaving the chat. Nothing gets lost in email threads.",
     mock: `<div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Enquiry Center</span></div><div class="hub">
-<div class="hub-list"><div class="ui-row on"><span class="av">AM</span><div class="grow"><b>Anna M.</b><small>Berry cap · bulk</small></div></div>
-<div class="ui-row"><span class="av a2">RK</span><div class="grow"><b>Rishi K.</b><small>Steel bolts</small></div></div>
-<div class="ui-row"><span class="av a3">LT</span><div class="grow"><b>Lena T.</b><small>Oak table</small></div></div>
-<div class="ui-row"><span class="av a4">DW</span><div class="grow"><b>Dan W.</b><small>Linen shirts</small></div></div></div>
+<div class="hub-list"><div class="ui-row on"><span class="av">{i:store}</span><div class="grow"><b>Café owner</b><small>Berry cap · bulk</small></div></div>
+<div class="ui-row"><span class="av a2">{i:building}</span><div class="grow"><b>Hardware store</b><small>Steel bolts</small></div></div>
+<div class="ui-row"><span class="av a3">{i:chair}</span><div class="grow"><b>Furniture buyer</b><small>Oak table</small></div></div>
+<div class="ui-row"><span class="av a4">{i:shirt}</span><div class="grow"><b>Clothing shop</b><small>Linen shirts</small></div></div></div>
 <div class="hub-chat"><div class="pin">{i:star} Pinned · needs 500 units</div><div class="bub">Hi! What would 500 Berry Casual Caps cost?</div>
 <div class="bub me">I can offer a tiered price for that volume.</div><div class="bub att">{i:file} logo-placement.pdf</div>
 <div class="bub quote"><b style="font-size:12px">Quote #6211 · Berry Casual Cap</b><span style="font-size:11.5px;color:var(--mut)">500 units × $18.95</span><div class="ui-btn" style="height:28px">Accept &amp; Checkout</div></div>
 <div class="typing"><i></i><i></i><i></i></div></div></div></div>`,
-    hi: [
-      ["inbox", "Centralized communication", "All enquiries from every product in one unified enquiry box."],
-      ["tag", "Enhanced organization", "Tag users and products, pin important messages and share attachments."],
-      ["quote", "Quotes from the chat", "Create and send a quote inside the conversation."],
-    ],
-    steps: [
-      ["Enquiry arrives", "A shopper sends an enquiry and you get an instant notification."],
-      ["Talk it through", "Reply, attach specs, and pin key details."],
-      ["Close the deal", "Send a quote; the buyer accepts and it becomes an order."],
-    ],
+    sub: "One inbox for every enquiry and the files that come with it.",
     faq: [
       ["Will I know when a new enquiry arrives?", "Yes. Instant email notifications go out for every enquiry."],
       ["Can I organize conversations?", "Yes. Tag users and products and pin important messages."],
@@ -199,16 +154,7 @@ export const MODULES: Module[] = [
 <div class="lb-can"><div class="prod-img">{i:cap}</div><div class="lb-btns"><div class="ui-btn sel">Buy Now</div><div class="ui-btn o">{i:msg} Send Enquiry</div></div></div>
 <div class="lb-ctl"><small>Button color</small><div class="sw"><i class="sel"></i><i></i><i></i><i></i></div><small>Corner radius</small><div class="rng"><i></i></div>
 <small>Label</small><div class="fld" style="margin:0"><div class="in">Buy Now</div></div><small>Position</small><div class="seg"><span>Above</span><span class="on">Below</span></div></div></div></div>`,
-    hi: [
-      ["eye", "Real-time visual editing", "See every change on the page as you make it."],
-      ["move", "Drag-and-drop placement", "Move Add to Cart, Enquiry and Quote buttons where they convert best."],
-      ["brush", "Full button control", "Text, colors, fonts, radius and destinations."],
-    ],
-    steps: [
-      ["Open the builder", "Pick a product page to edit."],
-      ["Style and place", "Drag buttons into place and set colors and labels."],
-      ["Publish", "Save once and every product page updates."],
-    ],
+    sub: "Put CatalogX buttons exactly where you want them, styled your way.",
     faq: [
       ["Do I need to know CSS?", "No. Everything is visual."],
       ["Will it match my theme?", "Yes. Pick the colors and fonts your theme uses and check them in the live preview."],
@@ -231,16 +177,7 @@ export const MODULES: Module[] = [
 <div class="fld-2"><div class="fld"><label>Role</label><div class="in">VIP {i:chev}</div></div><div class="fld"><label>Min. quantity</label><div class="in">10</div></div></div>
 <div class="fld-2"><div class="fld"><label>Discount</label><div class="in">15</div></div><div class="fld"><label>Type</label><div class="in">Percentage {i:chev}</div></div></div>
 <div style="display:flex;justify-content:flex-end"><div class="ui-btn" style="width:150px">Add and Activate</div></div></div></div>`,
-    hi: [
-      ["users", "Role-based prices", "Different prices for retail, wholesale, VIP and guest buyers."],
-      ["sliders", "Quantity tiers", "Bulk pricing such as 50+ units at 20% off."],
-      ["move", "Rule priority", "Drag rules to decide which one wins."],
-    ],
-    steps: [
-      ["Create a rule", "Name it and pick products, categories or roles."],
-      ["Set the price", "Fixed price, percentage or amount discount, or a markup."],
-      ["Activate", "Prices update instantly across the store."],
-    ],
+    sub: "The right price for every buyer, applied automatically.",
     faq: [
       ["Is there a limit to the number of pricing rules?", "No set limit. Very complex rule sets can affect page load times."],
       ["Can I create my own roles?", "Yes. Create custom user roles without code."],

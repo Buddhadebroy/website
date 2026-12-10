@@ -1,5 +1,6 @@
 import { defineSite, type Page, type SiteContext } from "../../tools/lib/types.ts";
 import { MODULES, type Module } from "./src/modules.ts";
+import { BENTO } from "./src/bento.ts";
 
 const MODS: Record<string, string> = { catalog: "Catalog", enquiry: "Enquiry", quotation: "Quotation", wholesale: "Wholesale", pricing: "Dynamic Pricing", builder: "Builder & Blocks" };
 const amp = (s: string) => s.split("&").join("&amp;");
@@ -39,59 +40,92 @@ ${items}
     .join("\n");
 }
 
+const DEMO = "http://multivendordemo.com/catalogx/";
+
 function modulePage(m: Module, ctx: SiteContext) {
-  const fx = rows(ctx)
-    .filter((r) => m.cats.includes(r[0]) && (!m.only?.length || m.only.includes(r[3])))
-    .map(([c, t, ic, n, d]) => `      <div class="fxc rv"><span class="ico">{i:${ic}}</span><div><b>${n}</b><p>${d}</p></div></div>`)
-    .join("\n");
-  const hi = m.hi.map(([ic, h, d]) => `<div class="mw-r rv"><span class="ico">{i:${ic}}</span><div><h3>${h}</h3><p>${d}</p></div></div>`).join("");
-  const stepIcons = ["settings", "edit", "check"];
-  const steps = m.steps.map(([h, d], k) => `<div class="qj-s rv"><span class="qj-n">${k + 1}</span><span class="ico">{i:${stepIcons[k] || "check"}}</span><b>${h}</b><p>${d}</p></div>`).join("");
+  const fs = rows(ctx).filter((r) => m.cats.includes(r[0]) && (!m.only?.length || m.only.includes(r[3])));
+  const nf = fs.filter((r) => r[1] === "free").length;
+  const b = BENTO[m.slug];
+  const tiles = b.tiles
+    .map((t) => `
+      <div class="qb${t.w2 ? " w2" : ""} rv">
+        <div class="qb-v" aria-hidden="true">${t.vis}</div>
+        <div class="qb-t"><div class="qb-h"><span class="ico">{i:${t.ic}}</span><b>${t.name}</b><em class="tier pill ${t.tier.toLowerCase()}">${t.tier}</em></div><p>${t.text}</p></div>
+      </div>`)
+    .join("");
+  const tr = (r: string[], both: boolean) =>
+    `<tr><td><span class="qt-f">{i:${r[2]}}<span><b>${r[3]}</b><small>${r[4]}</small></span></span></td>${both ? (r[1] === "free" ? '<td class="y">{i:check}</td>' : '<td class="n">{i:minus}</td>') : ""}<td class="y pro">{i:check}</td></tr>`;
+  const both = nf > 0;
+  const body = both
+    ? `<tr class="grp"><td colspan="3">Free<span>${nf} features</span></td></tr>${fs.filter((r) => r[1] === "free").map((r) => tr(r, true)).join("")}<tr class="grp"><td colspan="3">Pro<span>${fs.length - nf} more features</span></td></tr>${fs.filter((r) => r[1] !== "free").map((r) => tr(r, true)).join("")}`
+    : fs.map((r) => tr(r, false)).join("");
   const faq = m.faq
     .map(([q, a], k) => `<div class="qa rv${k === 0 ? " open" : ""}"><button class="qa-q" type="button" aria-expanded="${k === 0 ? "true" : "false"}">${q}<span class="pm">{i:plus}</span></button><div class="qa-a"${k === 0 ? ' style="display:block"' : ""}>${a}</div></div>`)
     .join("");
   const others = [...MODULES.filter((x) => x.slug !== m.slug), { slug: "quotation", name: "Quotation", icon: "quote" }];
   const rel =
-    others.slice(0, 7).map((x) => `<a class="rs rv" href="${x.slug}.html"><span class="ico">{i:${x.icon}}</span><div><b>${x.name}</b><small>See the module</small></div></a>`).join("") +
+    others.slice(0, 7).map((x) => `<a class="rs rv" href="${x.slug}.html"><span class="ico">{i:${x.icon}}</span><div><b>${x.name}</b><small>Explore ${x.name}</small></div></a>`).join("") +
     '<a class="rs rv" href="features.html" style="background:var(--p-50);border-color:var(--p-100)"><span class="ico" style="background:var(--p);color:#fff">{i:list}</span><div><b>All features</b><small>Filter by module</small></div></a>';
   return `<section class="phero">
   <div class="wrap phero-in">
     <div class="rv">
       <div class="crumbs"><a href="index.html">Home</a>/<a href="features.html">Features</a>/<span>${m.name}</span></div>
-      <span class="eyebrow"><span class="dot"></span>${m.eyebrow}</span>
+      <span class="eyebrow"><span class="dot"></span>${m.eyebrow} · ${both ? "Free + Pro" : "Pro"}</span>
       <h1>${m.h1}</h1>
       <p class="lead">${m.lead}</p>
-      <div class="btns"><a class="btn btn-p" href="pricing.html">Get CatalogX {i:arrow}</a><a class="btn btn-o" href="#">{i:eye} See It Live</a></div>
+      <div class="btns"><a class="btn btn-p" href="pricing.html">${both ? "Get CatalogX free" : "Get CatalogX Pro"} {i:arrow}</a><a class="btn btn-o" href="${DEMO}" target="_blank" rel="noopener">{i:play} Try the live demo</a></div>
+      <div class="pz-assure qz-assure"><span>{i:check} ${both ? "Free to start" : "Included in CatalogX Pro"}</span><span>{i:check} Works with your theme</span><span>{i:check} No code needed</span></div>
     </div>
     <div class="rv" aria-hidden="true">${m.mock}</div>
   </div>
 </section>
-<section class="sec">
-  <div class="wrap mw">
-    <div class="mw-h rv"><span class="eyebrow"><span class="dot"></span>Why it matters</span><h2>What ${m.name} <span class="hl">does for your store</span></h2><p>Three things change the day you switch it on.</p><a class="btn btn-p" href="pricing.html">Get CatalogX {i:arrow}</a></div>
-    <div class="mw-l">${hi}</div>
-  </div>
-</section>
-<section class="sec soft">
+
+<section class="sec" id="features">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow"><span class="dot"></span>3 steps</span><h2>Up and running <span class="hl">in three steps</span></h2></div>
-    <div class="qj three">${steps}</div>
-  </div>
-</section>
-<section class="sec">
-  <div class="wrap">
-    <div class="head-row rv"><div class="head left"><span class="eyebrow"><span class="dot"></span>Features</span><h2>Everything in ${m.name}</h2><p>Works with every other CatalogX module, under one set of rules.</p></div><a class="btn btn-o" href="features.html">All features {i:arrow}</a></div>
-    <div class="fx-grid">
-${fx}
+    <div class="head rv">
+      <span class="eyebrow"><span class="dot"></span>Key features</span>
+      <h2>What ${m.name} <span class="hl">does for your store.</span></h2>
+      <p>${m.sub}</p>
+    </div>
+    <div class="qbento">${tiles}
     </div>
   </div>
 </section>
+
+<section class="sec soft" id="all">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow"><span class="dot"></span>${both ? "Free vs Pro" : "Everything included"}</span>
+      <h2>${both ? 'Start free. <span class="hl">Upgrade when you need more.</span>' : `Every ${m.name} feature, <span class="hl">in one plan.</span>`}</h2>
+      <p>${both ? `All ${fs.length} ${m.name} features, and the plan that includes each one.` : `All ${fs.length} ${m.name} features are included in CatalogX Pro.`}</p>
+    </div>
+    <div class="cmp qt${both ? "" : " one"} rv">
+      <table>
+        <thead><tr><th>Feature</th>${both ? "<th>Free<small>$0</small></th>" : ""}<th class="pro">Pro<small>See plans</small></th></tr></thead>
+        <tbody>${body}</tbody>
+      </table>
+    </div>
+    <div class="qt-cta rv">${both ? '<a class="btn btn-o" href="pricing.html">Get CatalogX free</a>' : ""}<a class="btn btn-p" href="pricing.html">See Pro plans {i:arrow}</a></div>
+  </div>
+</section>
+
+<section class="sec">
+  <div class="wrap">
+    <div class="head rv">
+      <span class="eyebrow"><span class="dot"></span>Loved by store owners</span>
+      <h2>Stores already sell <span class="hl">with CatalogX.</span></h2>
+    </div>
+    {TESTI}
+  </div>
+</section>
+
 <section class="sec soft">
   <div class="wrap faq-split">
     <div class="head left rv"><span class="eyebrow"><span class="dot"></span>FAQ</span><h2>${m.name} <span class="hl">questions</span></h2><p>Still unsure? Our team is happy to help.</p><a class="txt-link" href="contact.html" style="margin-top:16px">Contact us {i:arrow}</a></div>
     <div class="faq">${faq}</div>
   </div>
 </section>
+
 <section class="sec">
   <div class="wrap">
     <div class="head rv"><span class="eyebrow"><span class="dot"></span>Works together</span><h2>Pair it with other modules</h2><p>Every module shares the same settings, roles and rules.</p></div>
