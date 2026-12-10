@@ -9,11 +9,33 @@ const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 const rows = (ctx: SiteContext) =>
   ctx.read("data/features.tsv").trim().split(/\r?\n/).slice(1).map((l) => l.split("\t") as [string, string, string, string, string]);
 
+const GROUPS: Record<string, [string, string, string]> = {
+  catalog: ["catalog", "Show products, control who sees prices and the cart.", "product-catalog.html"],
+  enquiry: ["msg", "Let buyers ask questions before they buy.", "enquiry.html"],
+  quotation: ["quote", "Agree a price on big or custom orders.", "quotation.html"],
+  wholesale: ["truck", "Give resellers their own prices and rules.", "wholesale.html"],
+  pricing: ["percent", "Prices that change by quantity, role or customer.", "dynamic-pricing.html"],
+  builder: ["brush", "Place buttons and blocks anywhere, your way.", "page-builder.html"],
+};
+
 function features(ctx: SiteContext) {
-  return rows(ctx)
-    .map(([cat, tier, ic, name, desc]) =>
-      `      <div class="fx" data-cat="${cat}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div>` +
-      `<span class="mod"><i></i>${amp(MODS[cat])}</span><span class="tier pill ${tier}">${title(tier)}</span></div>`)
+  const all = rows(ctx);
+  return Object.keys(MODS)
+    .map((cat) => {
+      const rs = all.filter((r) => r[0] === cat);
+      if (!rs.length) return "";
+      const [gi, line, href] = GROUPS[cat];
+      const items = rs
+        .map(([c, tier, ic, name, desc]) =>
+          `        <div class="fx" data-cat="${c}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div><span class="tier pill ${tier}">${title(tier)}</span></div>`)
+        .join("\n");
+      return `      <div class="fx-grp" data-cat="${cat}">
+        <div class="fx-gh"><span class="ico">{i:${gi}}</span><div><h2>${amp(MODS[cat])}</h2><p>${line}</p></div><a href="${href}">See the module {i:arrow}</a></div>
+        <div class="fx-gl">
+${items}
+        </div>
+      </div>`;
+    })
     .join("\n");
 }
 

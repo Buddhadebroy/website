@@ -73,6 +73,7 @@
         var $r = $(this), ok = (cat === 'all' || $r.data('cat') === cat) && (tier === 'all' || $r.data('tier') === tier) && (!q || $r.text().toLowerCase().indexOf(q) > -1);
         $r.toggleClass('hide', !ok); if (ok) n++;
       });
+      $w.find('.fx-grp').each(function () { $(this).toggle($(this).find('.fx:not(.hide)').length > 0); });
       $w.find('.fx-count b').text(n);
       $w.find('.fx-empty').toggle(n === 0);
     }
