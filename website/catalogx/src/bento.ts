@@ -1,5 +1,5 @@
 /**
- * Feature cards ("bento") and the 4th stat for each module page.
+ * Feature cards ("bento") for each module page.
  * Graphics use plain labels only: no sample names, products or prices.
  */
 
@@ -12,7 +12,6 @@ export interface Tile {
   w2?: boolean;
 }
 export interface Bento {
-  stat: [big: string, small: string];
   tiles: Tile[];
 }
 
@@ -35,7 +34,6 @@ const fld = (t: string) => `<div class="qb-in">${t}</div>`;
 /* ---- module cards ---- */
 export const BENTO: Record<string, Bento> = {
   enquiry: {
-    stat: ["1 inbox", "for every question"],
     tiles: [
       { w2: true, ic: "msg", name: "Enquiry button", tier: "Free", text: "Add a Send Enquiry button to product pages. Show the form as a popup or right on the page.",
         vis: prod(`<span class="qb-hid">{i:lock} Price hidden or shown</span><div class="qb-swap">${btn("cart", "Add to cart")}<span class="qb-plus">+</span>${btn("msg", "Send Enquiry")}</div>${chips(["Popup form", "Inline form"])}`) },
@@ -54,7 +52,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   "product-catalog": {
-    stat: ["Per role", "price visibility"],
     tiles: [
       { w2: true, ic: "catalog", name: "Catalog mode", tier: "Free", text: "Hide Add to Cart across the store or on chosen products, and point shoppers to an enquiry or a quote.",
         vis: `<div class="qb-store">${[["msg", "Send Enquiry"], ["quote", "Add to Quote"], ["lock", "Price hidden"]].map(([i, t]) => `<div class="qb-mini"><div class="qb-img">{i:box}</div><b>Product</b>${btn("cart", "Add to cart", true)}${btn(i, t)}</div>`).join("")}</div>` },
@@ -67,7 +64,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   "exclusion-hub": {
-    stat: ["1 place", "for every visibility rule"],
     tiles: [
       { w2: true, ic: "eyeoff", name: "Exclusion Hub", tier: "Pro", text: "One list decides which users, roles, products and categories skip catalog mode, enquiries, quotes or special prices.",
         vis: panel("Who sees what", "eyeoff", row("users", "A user role", pill("Allowed", "ok")) + row("user", "A single customer", pill("Excluded", "bad")) + row("box", "A product", pill("Excluded", "bad")) + row("layers", "A category", pill("Allowed", "ok")), "Rules apply everywhere", "qb-wide") },
@@ -80,7 +76,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   wholesale: {
-    stat: ["2 prices", "retail and wholesale, one store"],
     tiles: [
       { w2: true, ic: "user", name: "Wholesale role and prices", tier: "Pro", text: "A wholesale customer role with its own prices on simple and variable products. Retail shoppers still see retail.",
         vis: prod(`<div class="qb-pr"><span>{i:user} Retail shopper</span><b>Retail price</b></div><div class="qb-pr on"><span>{i:truck} Wholesale buyer</span><b>Wholesale price</b></div>${chips(["Simple products", "Variable products"])}`) },
@@ -99,7 +94,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   "enquiry-portal": {
-    stat: ["Files", "shared inside the chat"],
     tiles: [
       { w2: true, ic: "inbox", name: "Every conversation in one inbox", tier: "Pro", text: "Reply to enquiries, pin what matters and see each conversation's status, without email threads.",
         vis: `<div class="qb-panel qb-inbox qb-wide"><div class="qb-il">${[["Unread", "warn"], ["Replied", "ok"], ["Pinned", "blue"]].map(([t, c], k) => `<div class="qb-tr${k === 0 ? " on" : ""}"><i class="qb-av">{i:user}</i><span class="qb-rn">Customer</span>${pill(t, c)}</div>`).join("")}</div><div class="qb-chat"><div class="qb-bub">{i:user} Customer's question</div><div class="qb-bub me">{i:store} Your reply</div><div class="qb-bub">{i:file} Attached file</div></div></div>` },
@@ -112,7 +106,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   "page-builder": {
-    stat: ["0", "lines of code"],
     tiles: [
       { w2: true, ic: "brush", name: "Live page builder", tier: "Pro", text: "Style every CatalogX button with a live preview: color, corners and label.",
         vis: `<div class="qb-panel qb-live qb-wide"><div class="qb-ctl">${lbl("Button color")}<span class="qb-sw big"><i></i><i></i><i></i><i></i></span>${lbl("Corner radius")}<span class="qb-sl"><i></i></span>${lbl("Label")}${fld("Your button text")}</div><div class="qb-prev"><span class="qb-lv">{i:eye} Live preview</span>${btn("msg", "Your button")}</div></div>` },
@@ -125,7 +118,6 @@ export const BENTO: Record<string, Bento> = {
     ],
   },
   "dynamic-pricing": {
-    stat: ["Any", "role, customer, product or quantity"],
     tiles: [
       { w2: true, ic: "users", name: "Role-based pricing", tier: "Pro", text: "Retail, wholesale, VIP and guest roles each see their own price automatically.",
         vis: prod(`${[["user", "Guest", "Regular price", ""], ["users", "Customer", "Small discount", ""], ["truck", "Wholesale", "Wholesale price", " on"], ["star", "VIP", "Fixed price", ""]].map(([i, r, p, on]) => `<div class="qb-pr${on}"><span>{i:${i}} ${r}</span><b>${p}</b></div>`).join("")}`) },

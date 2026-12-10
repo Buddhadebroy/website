@@ -80,15 +80,6 @@ function modulePage(m: Module, ctx: SiteContext) {
   </div>
 </section>
 
-<section class="qz-band">
-  <div class="wrap qz-band-in">
-    <div class="qz-st rv"><strong>5,000+</strong><span>stores use CatalogX</span></div>
-    <div class="qz-st rv"><strong>${fs.length}</strong><span>${m.name} features</span></div>
-    <div class="qz-st rv"><strong>${both ? nf : "Pro"}</strong><span>${both ? "free forever" : "every feature included"}</span></div>
-    <div class="qz-st rv"><strong>${b.stat[0]}</strong><span>${b.stat[1]}</span></div>
-  </div>
-</section>
-
 <section class="sec" id="features">
   <div class="wrap">
     <div class="head rv">
