@@ -38,6 +38,9 @@ final class Astra_Child_Brand {
 
 	/** @var array data/*.json cache */
 	private $cache = array();
+
+	/** @var array<string,string> The mega menus' content, printed at the end of the page (register_mega_menus()). */
+	private static $mega_templates = array();
 	/** @var string|null */
 	private $page_key = null;
 	/** @var array|null */
@@ -267,8 +270,58 @@ final class Astra_Child_Brand {
 	 * @param string $name Graphic name (folder in graphics/<slug>/).
 	 * @param array  $opt  class, style, attrs (more attributes), args (passed to graphic.php as $args).
 	 */
-	public function graphic( $name, $opt = array() ) {
+	/**
+	 * The folder of a graphic in graphics/<slug>/. Pages made before graphics were named by page ("home-11") name them
+	 * by their marker ("cost-chart", the class <prefix>-graphic-<marker> of the graphic's root element): those names
+	 * still work. A marker used by several graphics gets the one made for the page being shown, else the one used on
+	 * the most pages.
+	 */
+	public function graphic_folder( $name ) {
 		$name = sanitize_key( $name );
+		if ( '' === $name || file_exists( $this->graphics_dir . '/' . $name . '/graphic.php' ) ) {
+			return $name;
+		}
+		if ( ! isset( $this->cache['_graphic_markers'] ) ) {
+			$markers = array();
+			foreach ( glob( $this->graphics_dir . '/*/graphic.php' ) ?: array() as $file ) {
+				if ( preg_match( '/-graphic-([a-z0-9-]+)/', (string) file_get_contents( $file ), $m ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+					$markers[ $m[1] ][] = basename( dirname( $file ) );
+				}
+			}
+			$this->cache['_graphic_markers'] = $markers;
+		}
+		$found = $this->cache['_graphic_markers'][ $name ] ?? array();
+		if ( ! $found ) {
+			return $name;
+		}
+		// The page being shown, by its key, its slug, or parent and slug (/compare/wpforms/ → compare-wpforms).
+		$keys = array( $this->page_key() );
+		if ( is_singular() ) {
+			$id     = get_queried_object_id();
+			$slug   = (string) get_post_field( 'post_name', $id );
+			$parent = (int) wp_get_post_parent_id( $id );
+			$keys[] = $slug;
+			$keys[] = $parent ? get_post_field( 'post_name', $parent ) . '-' . $slug : '';
+		}
+		$keys = array_filter( $keys );
+		foreach ( $found as $folder ) {
+			if ( array_intersect( $keys, $this->graphic_pages( $folder ) ) ) {
+				return $folder;
+			}
+		}
+		// Else the one used on the most pages (the general version).
+		natsort( $found );
+		$best = (string) reset( $found );
+		foreach ( $found as $folder ) {
+			if ( count( $this->graphic_pages( $folder ) ) > count( $this->graphic_pages( $best ) ) ) {
+				$best = $folder;
+			}
+		}
+		return $best;
+	}
+
+	public function graphic( $name, $opt = array() ) {
+		$name = $this->graphic_folder( $name );
 		$file = $this->graphics_dir . '/' . $name . '/graphic.php';
 		if ( '' === $name || ! file_exists( $file ) ) {
 			return current_user_can( 'edit_posts' ) ? '<p style="color:#c00">' . esc_html( $this->label ) . ': unknown graphic "' . esc_html( $name ) . '"</p>' : '';
@@ -295,7 +348,7 @@ final class Astra_Child_Brand {
 
 	/** The pages a graphic was made for ("Used on:" in its graphic.php): there their page CSS styles it. */
 	public function graphic_pages( $name ) {
-		$file = $this->graphics_dir . '/' . sanitize_key( $name ) . '/graphic.php';
+		$file = $this->graphics_dir . '/' . $this->graphic_folder( $name ) . '/graphic.php';
 		$head = file_exists( $file ) ? (string) file_get_contents( $file, false, null, 0, 400 ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
 		return preg_match( '/Used on:\s*([^\n]*)/', $head, $m ) ? array_filter( array_map( 'trim', explode( ',', $m[1] ) ) ) : array();
 	}
@@ -320,7 +373,7 @@ final class Astra_Child_Brand {
 				return;
 			}
 			$key = $this->page_key();
-			foreach ( array_unique( $m[1] ) as $name ) {
+			foreach ( array_unique( array_map( array( $this, 'graphic_folder' ), $m[1] ) ) as $name ) {
 				if ( '' === $key || ! in_array( $key, $this->graphic_pages( $name ), true ) ) {
 					$names[] = $name;
 				}
@@ -1446,6 +1499,22 @@ final class Astra_Child_Brand {
 		$type = $prefix . '_mega';
 		$meta = '_' . $prefix . '_mega';
 
+		/* The mega menus' content (see below): at the start of the footer, then moved into its panel. */
+		add_action(
+			'wp_footer',
+			static function () {
+				if ( ! self::$mega_templates ) {
+					return;
+				}
+				foreach ( self::$mega_templates as $slot => $content ) {
+					echo '<template id="' . esc_attr( $slot ) . '">' . $content . '</template>'; // phpcs:ignore WordPress.Security.EscapeOutput -- rendered blocks.
+				}
+				echo '<script>document.querySelectorAll("[data-kit-mega]").forEach(function(p){var t=document.getElementById(p.getAttribute("data-kit-mega"));if(t){p.appendChild(t.content);t.remove();}p.removeAttribute("data-kit-mega");});</script>' . "\n";
+				self::$mega_templates = array();
+			},
+			1
+		);
+
 		add_action(
 			'init',
 			static function () use ( $type ) {
@@ -1484,7 +1553,16 @@ final class Astra_Child_Brand {
 				$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
 				/** Filter astra_child_mega_panel_class: the panel's classes (a brand's own, e.g. "mega-menu-content"). */
 				$class = (string) apply_filters( 'astra_child_mega_panel_class', (string) call_user_func( $panel_class, $id ), $id );
-				return $output . '<div class="' . esc_attr( trim( $class . ' kit-mega-panel' ) ) . '">' . $content . '</div>';
+				$attrs = 'class="' . esc_attr( trim( $class . ' kit-mega-panel' ) ) . '"';
+				// Page speed: the panel's content (often 50–100 KB with its block CSS) sent at the end of the page, so
+				// it does not come before the page's first screen; put in its place before any script runs (it only
+				// opens once header.js runs).
+				if ( function_exists( 'astra_child_speed_front' ) && astra_child_speed_front() ) {
+					$slot                          = 'kit-mega-' . ( count( self::$mega_templates ) + 1 );
+					self::$mega_templates[ $slot ] = $content;
+					return $output . '<div ' . $attrs . ' data-kit-mega="' . esc_attr( $slot ) . '"></div>';
+				}
+				return $output . '<div ' . $attrs . '>' . $content . '</div>';
 			},
 			10,
 			4
