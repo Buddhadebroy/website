@@ -112,3 +112,22 @@
     $('.blog-wrap .post').each(function () { $(this).toggleClass('hide', c !== 'all' && $(this).data('cat') !== c); });
   });
 })(jQuery);
+
+/* home story tour: fill the timeline and light each stop as the reader scrolls */
+(function () {
+  var st = document.querySelector('.st');
+  if (!st) return;
+  var chs = st.querySelectorAll('.st-ch');
+  var tick = function () {
+    var r = st.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+    var pct = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    st.style.setProperty('--st', (pct * 100).toFixed(1) + '%');
+    chs.forEach(function (c) {
+      var d = c.querySelector('.st-dot').getBoundingClientRect();
+      c.classList.toggle('lit', d.top + d.height / 2 < mid);
+    });
+  };
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  tick();
+})();
