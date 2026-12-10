@@ -142,8 +142,8 @@ function astra_child_post_icon( $name ) {
 function astra_child_post_styles() {
 	return array(
 		'sidebar'  => __( 'Sidebar: table of contents beside the article', 'astra-child' ),
-		'centered' => __( 'Centered: one narrow column, table of contents on top', 'astra-child' ),
-		'magazine' => __( 'Magazine: coloured hero band, table of contents on the right', 'astra-child' ),
+		'guide'    => __( 'Guide: table of contents on the left, title and byline beside it', 'astra-child' ),
+		'feature'  => __( 'Feature: patterned hero with author card, table of contents on the left', 'astra-child' ),
 	);
 }
 

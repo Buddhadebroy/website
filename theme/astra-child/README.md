@@ -32,6 +32,8 @@ blocks/features/       Feature List block (<slug>/features): the brand's feature
 brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js (or assets/css/style.css, assets/js/custom.js)
                        (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
                        optional: functions.php (PHP only for that brand, loaded when it is selected; DualCube uses it)
+                       optional in brand.json: "speed": ["home"] — page speed on those pages only (inc/speed.php:
+                       fonts preloaded, images lazy-loaded with their size, first screen shown at once)
                        blog posts, blog lists and docs pages are shared for every brand, converted or not
                        (templates/, assets/single-post/, assets/betterdocs/): never in a brand folder
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
