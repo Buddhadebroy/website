@@ -73,6 +73,7 @@
         var $r = $(this), ok = (cat === 'all' || $r.data('cat') === cat) && (tier === 'all' || $r.data('tier') === tier) && (!q || $r.text().toLowerCase().indexOf(q) > -1);
         $r.toggleClass('hide', !ok); if (ok) n++;
       });
+      $w.find('.fx-grp').each(function () { $(this).toggle($(this).find('.fx:not(.hide)').length > 0); });
       $w.find('.fx-count b').text(n);
       $w.find('.fx-empty').toggle(n === 0);
     }
@@ -93,6 +94,17 @@
       var g = $(this).data('cat');
       $w.find('.fx-cat').removeClass('on'); $(this).addClass('on');
       $w.find('tbody tr').each(function () { $(this).toggleClass('hide', g !== 'all' && $(this).data('g') !== g); });
+      setClip(g === 'all');
+    });
+    var $more = $w.find('.cmp-more button');
+    function setClip(on) {
+      $w.find('.cmp').toggleClass('clip', on);
+      $more.attr('aria-expanded', on ? 'false' : 'true').text(on ? 'Show full comparison' : 'Show less').parent().toggle(on || $w.find('.fx-cat.on').data('cat') === 'all');
+    }
+    $more.on('click', function () {
+      var open = $w.find('.cmp').hasClass('clip');
+      setClip(!open);
+      if (!open) { $w[0].scrollIntoView({ block: 'start' }); }
     });
   });
 

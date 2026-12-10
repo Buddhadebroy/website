@@ -9,21 +9,44 @@ const title = (s: string) => s.replace(/\b\w/g, (c) => c.toUpperCase());
 const rows = (ctx: SiteContext) =>
   ctx.read("data/features.tsv").trim().split(/\r?\n/).slice(1).map((l) => l.split("\t") as [string, string, string, string, string]);
 
+const GROUPS: Record<string, [string, string, string]> = {
+  catalog: ["catalog", "Show products, control who sees prices and the cart.", "product-catalog.html"],
+  enquiry: ["msg", "Let buyers ask questions before they buy.", "enquiry.html"],
+  quotation: ["quote", "Agree a price on big or custom orders.", "quotation.html"],
+  wholesale: ["truck", "Give resellers their own prices and rules.", "wholesale.html"],
+  pricing: ["percent", "Prices that change by quantity, role or customer.", "dynamic-pricing.html"],
+  builder: ["brush", "Place buttons and blocks anywhere, your way.", "page-builder.html"],
+};
+
 function features(ctx: SiteContext) {
-  return rows(ctx)
-    .map(([cat, tier, ic, name, desc]) =>
-      `      <div class="fx" data-cat="${cat}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div>` +
-      `<span class="mod"><i></i>${amp(MODS[cat])}</span><span class="tier pill ${tier}">${title(tier)}</span></div>`)
+  const all = rows(ctx);
+  return Object.keys(MODS)
+    .map((cat) => {
+      const rs = all.filter((r) => r[0] === cat);
+      if (!rs.length) return "";
+      const [gi, line, href] = GROUPS[cat];
+      const items = rs
+        .map(([c, tier, ic, name, desc]) =>
+          `        <div class="fx" data-cat="${c}" data-tier="${tier}"><span class="ico">{i:${ic}}</span><div><b>${name}</b><p>${desc}</p></div><span class="tier pill ${tier}">${title(tier)}</span></div>`)
+        .join("\n");
+      return `      <div class="fx-grp" data-cat="${cat}">
+        <div class="fx-gh"><span class="ico">{i:${gi}}</span><div><h2>${amp(MODS[cat])}</h2><p>${line}</p></div><a href="${href}">Explore ${amp(MODS[cat])} {i:arrow}</a></div>
+        <div class="fx-gl">
+${items}
+        </div>
+      </div>`;
+    })
     .join("\n");
 }
 
 function modulePage(m: Module, ctx: SiteContext) {
   const fx = rows(ctx)
     .filter((r) => m.cats.includes(r[0]) && (!m.only?.length || m.only.includes(r[3])))
-    .map(([c, t, ic, n, d]) => `      <div class="fx rv"><span class="ico">{i:${ic}}</span><div><b>${n}</b><p>${d}</p></div><span class="mod"><i></i>${amp(MODS[c])}</span><span class="tier pill ${t}">${title(t)}</span></div>`)
+    .map(([c, t, ic, n, d]) => `      <div class="fxc rv"><span class="ico">{i:${ic}}</span><div><b>${n}</b><p>${d}</p></div></div>`)
     .join("\n");
-  const hi = m.hi.map(([ic, h, d]) => `<div class="hc rv"><span class="ico">{i:${ic}}</span><h3>${h}</h3><p>${d}</p></div>`).join("");
-  const steps = m.steps.map(([h, d], k) => `<div class="step rv"><span class="n">${k + 1}</span><b>${h}</b><p>${d}</p></div>`).join("");
+  const hi = m.hi.map(([ic, h, d]) => `<div class="mw-r rv"><span class="ico">{i:${ic}}</span><div><h3>${h}</h3><p>${d}</p></div></div>`).join("");
+  const stepIcons = ["settings", "edit", "check"];
+  const steps = m.steps.map(([h, d], k) => `<div class="qj-s rv"><span class="qj-n">${k + 1}</span><span class="ico">{i:${stepIcons[k] || "check"}}</span><b>${h}</b><p>${d}</p></div>`).join("");
   const faq = m.faq
     .map(([q, a], k) => `<div class="qa rv${k === 0 ? " open" : ""}"><button class="qa-q" type="button" aria-expanded="${k === 0 ? "true" : "false"}">${q}<span class="pm">{i:plus}</span></button><div class="qa-a"${k === 0 ? ' style="display:block"' : ""}>${a}</div></div>`)
     .join("");
@@ -38,27 +61,27 @@ function modulePage(m: Module, ctx: SiteContext) {
       <span class="eyebrow"><span class="dot"></span>${m.eyebrow}</span>
       <h1>${m.h1}</h1>
       <p class="lead">${m.lead}</p>
-      <div class="btns"><a class="btn btn-p" href="pricing.html">Power Up With CatalogX {i:arrow}</a><a class="btn btn-o" href="#">{i:eye} See It Live</a></div>
+      <div class="btns"><a class="btn btn-p" href="pricing.html">Get CatalogX {i:arrow}</a><a class="btn btn-o" href="#">{i:eye} See It Live</a></div>
     </div>
     <div class="rv" aria-hidden="true">${m.mock}</div>
   </div>
 </section>
 <section class="sec">
-  <div class="wrap">
-    <div class="head rv"><span class="eyebrow"><span class="dot"></span>Why it matters</span><h2>What ${m.name} does for your store</h2></div>
-    <div class="hubc">${hi}</div>
+  <div class="wrap mw">
+    <div class="mw-h rv"><span class="eyebrow"><span class="dot"></span>Why it matters</span><h2>What ${m.name} <span class="hl">does for your store</span></h2><p>Three things change the day you switch it on.</p><a class="btn btn-p" href="pricing.html">Get CatalogX {i:arrow}</a></div>
+    <div class="mw-l">${hi}</div>
   </div>
 </section>
 <section class="sec soft">
   <div class="wrap">
-    <div class="head rv"><span class="eyebrow"><span class="dot"></span>3 steps</span><h2>How it <span class="hl">works</span></h2></div>
-    <div class="steps">${steps}</div>
+    <div class="head rv"><span class="eyebrow"><span class="dot"></span>3 steps</span><h2>Up and running <span class="hl">in three steps</span></h2></div>
+    <div class="qj three">${steps}</div>
   </div>
 </section>
 <section class="sec">
   <div class="wrap">
-    <div class="head-row rv"><div class="head left"><span class="eyebrow"><span class="dot"></span>Features</span><h2>Everything in ${m.name}</h2><p>Free features work in the free plugin. Pro features come with every CatalogX Pro plan.</p></div><a class="btn btn-o" href="features.html">All features {i:arrow}</a></div>
-    <div class="fx-list">
+    <div class="head-row rv"><div class="head left"><span class="eyebrow"><span class="dot"></span>Features</span><h2>Everything in ${m.name}</h2><p>Works with every other CatalogX module, under one set of rules.</p></div><a class="btn btn-o" href="features.html">All features {i:arrow}</a></div>
+    <div class="fx-grid">
 ${fx}
     </div>
   </div>
