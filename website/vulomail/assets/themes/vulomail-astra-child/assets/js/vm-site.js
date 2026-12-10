@@ -53,17 +53,6 @@
 	});
 
 	/* ================================================================ mobile menu (circle reveal from the button) */
-	const accessibleText = document.createElement('span');
-accessibleText.className = 'screen-reader-text';
-accessibleText.textContent = originalText;
-
-const animatedText = document.createElement('span');
-animatedText.setAttribute('aria-hidden', 'true');
-
-// Append your animated word elements to animatedText.
-
-// Replace the original heading content.
-heading.replaceChildren(accessibleText, animatedText);
 	var toggle = $('[data-vm-menu-toggle]'), menu = $('[data-vm-mobile-menu]');
 	if (toggle && menu) {
 		// The full-screen menu lives directly in <body>: never inside the header (blur / transform would trap it).

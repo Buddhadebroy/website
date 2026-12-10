@@ -1158,7 +1158,8 @@
   --tw-font-weight: var(--vm-font-weight-medium, 500);
   font-weight: var(--vm-font-weight-medium, 500);
   border-radius: 3.40282e38px;
-  display: inline-flex;
+  /* Kadence's own CSS for the heading block (display:block) would stretch the label to the full width. */
+  display: inline-flex !important;
 }
 
 .vm-tag-green.vm-tag-green {
@@ -4930,4 +4931,67 @@
     opacity: 0;
     transform: scale(2);
   }
+}
+
+/* Code windows (vm-g-code, vm-g-code-tabs): the dark window shows through; Astra's light code-block background
+   on <pre> would cover it. */
+.vm-graphic pre { background: none; }
+
+/* Kadence writes display:block for each Advanced Heading block (.kt-adv-headingN), which is stronger than these
+   classes: the number circles, check rows, labels and post diagrams then lost their grid/flex layout. Their own
+   display wins again. */
+.vm-step-dot.vm-step-dot, .vm-gs-num.vm-gs-num, .vm-bx-log-row.vm-bx-log-row, .vm-bx-tf-row.vm-bx-tf-row,
+.vm-bx-rs.vm-bx-rs, .vm-bx-rp.vm-bx-rp, .vm-bx-hy.vm-bx-hy, .vm-bx-sc-row.vm-bx-sc-row { display: grid !important; }
+.vm-gs-li.vm-gs-li, .vm-pill-c.vm-pill-c, .vm-faq-q.vm-faq-q,
+.vm-checks .vm-li.vm-li, .vm-checks-soft .vm-li.vm-li, .vm-checks-dark .vm-li.vm-li, .vm-b-ol .vm-li.vm-li,
+.vm-b-takeaways-list .vm-li.vm-li, .vm-win-list .vm-li.vm-li,
+.vm-bx-flow-step.vm-bx-flow-step, .vm-bx-spec-badge.vm-bx-spec-badge, .vm-bx-perm.vm-bx-perm, .vm-bx-scale.vm-bx-scale,
+.vm-bx-tl-step.vm-bx-tl-step, .vm-bx-log-title.vm-bx-log-title, .vm-bx-lk-text.vm-bx-lk-text,
+.vm-bx-lane-item.vm-bx-lane-item, .vm-bx-key-top.vm-bx-key-top, .vm-bx-key-row.vm-bx-key-row,
+.vm-bx-sc-legend.vm-bx-sc-legend { display: flex !important; }
+.vm-badge.vm-badge, .vm-b .vm-b-tag.vm-b-tag, .vm-b .vm-b-pill { display: inline-block !important; }
+.vm-bx-feat.vm-bx-feat, .vm-pill.vm-pill, .vm-b .vm-b-addr.vm-b-addr { display: inline-flex !important; }
+.vm-footer-small.vm-footer-small { display: inline !important; }
+.vm-faq-item:not(.vm-open) .vm-faq-a.vm-faq-a { display: none !important; }
+
+/* Get started: the five steps sit in a centred column, as on the original site (max-w-5xl px-8: 60rem of content). */
+.vm-gs-list.vm-gs-list { max-width: 60rem; margin-inline: auto; }
+
+/* VuloPilot FAQ block (the questions above the footer): drawn like the original site's FAQ list (src/components/
+   interactive.tsx FaqExplorer): full-width rows between hairlines, a round + that turns into a dark × when open. */
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq {
+	display: block; box-sizing: border-box; width: 100%; max-width: 80rem; margin: 0 auto; padding: 0 1rem 6rem;
+}
+@media (min-width: 40rem) {
+	.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq { padding-inline: 2rem; }
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__item {
+	margin: 0; padding: 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; box-shadow: none;
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__item:first-child { border-top: 1px solid var(--line); }
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__question {
+	display: flex; align-items: center; justify-content: space-between; gap: 1.5rem; width: 100%; margin: 0;
+	padding: 1.5rem 0; background: none; color: var(--ink); text-align: left; cursor: pointer; list-style: none;
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__question > strong {
+	font-size: 1.125rem; line-height: 1.75rem; font-weight: 500; transition: color .2s;
+}
+@media (min-width: 40rem) {
+	.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__question > strong { font-size: 1.25rem; }
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__question:hover > strong { color: var(--red); }
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__icon {
+	display: grid; place-items: center; flex-shrink: 0; width: 2rem; height: 2rem; margin: 0;
+	border: 1px solid var(--line-strong); border-radius: 50%; background: var(--surface); color: var(--ink);
+	font-size: 1.125rem; line-height: 1; transition: transform .4s, background-color .4s, color .4s;
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__icon-open { display: none; }
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__icon-closed { display: block; }
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__item[open] .vulopilot-faq__question { color: var(--ink); background: none; }
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__item[open] .vulopilot-faq__icon {
+	transform: rotate(45deg); background: var(--ink); color: var(--paper);
+}
+.vulopilot-faq.wp-block-vulopilot-faq.vulopilot-faq .vulopilot-faq__answer {
+	max-width: 48rem; margin: 0; padding: 0 0 1.75rem; border: 0; background: none;
+	font-size: 1rem; line-height: 1.625; color: var(--ink-soft);
 }

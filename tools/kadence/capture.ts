@@ -4,7 +4,8 @@
  * Every element of a page gets data-kid="<n>" (mark()). capture() loads the page at a few widths per Kadence
  * breakpoint (desktop ≥ 1025, tablet 768–1024, mobile ≤ 767) and returns the computed values per element.
  * A value is kept only when it is the same at every width of its breakpoint: anything that changes inside a
- * breakpoint (a site media query at 900px …) stays in the CSS instead of becoming a Kadence setting.
+ * breakpoint (a site media query at 900px …) stays in the CSS instead of becoming a Kadence setting. Text sizes are
+ * the exception: they take the value at the breakpoint's narrowest width (NARROW_TYPE).
  *
  * Chrome: $CHROME_PATH, else the usual install paths. Without Chrome the blocks get no Kadence style settings
  * and the class CSS does all the styling.
@@ -19,6 +20,8 @@ import { log } from "../lib/log.ts";
 export type Device = "desktop" | "tablet" | "mobile";
 export const DEVICES: Device[] = ["desktop", "tablet", "mobile"];
 const WIDTHS: Record<Device, number[]> = { desktop: [1440, 1200], tablet: [1024, 900, 800], mobile: [767, 540, 390] };
+/** Text properties that, when they change inside a breakpoint, take the value at its narrowest width (see capture). */
+const NARROW_TYPE = new Set(["fontSize", "lineHeight", "letterSpacing"]);
 
 /** CSS properties read for every element (camelCase, as getComputedStyle has them). */
 export const PROPS = [
@@ -200,7 +203,11 @@ export async function capture(html: string, dir: string, name: string): Promise<
         if (!runs.length) continue;
         for (const p of new Set(runs.flatMap((r) => Object.keys(r)))) {
           const v = runs[0][p];
-          (c[d] as Record<string, string>)[p] = runs.every((r) => r[p] === v) ? v : "";
+          // Text that changes size inside the tablet or phone range (a site breakpoint at 640px …) takes the size at
+          // the range's narrowest width: left empty, the desktop size (which Kadence applies at every width, over the
+          // site CSS) would show on phones.
+          const narrowest = d !== "desktop" && NARROW_TYPE.has(p) ? (runs[runs.length - 1][p] ?? "") : "";
+          (c[d] as Record<string, string>)[p] = runs.every((r) => r[p] === v) ? v : narrowest;
         }
       }
       if (looping.has(kid)) (c.desktop as Record<string, string>).looping = "1";
