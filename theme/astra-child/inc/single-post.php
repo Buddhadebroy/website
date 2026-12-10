@@ -178,9 +178,42 @@ add_action(
 				'priority'    => 20,
 			)
 		);
+		$wp_customize->add_setting(
+			'astra_child_post_radius',
+			array(
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => '' === trim( (string) $v ) ? '' : (string) min( 40, max( 0, absint( $v ) ) ),
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'astra_child_post_radius',
+			array(
+				'type'        => 'number',
+				'section'     => 'astra_child_brand_section',
+				'label'       => __( 'Blog corner radius (px)', 'astra-child' ),
+				'description' => __( 'Corners of the boxes and cards in blog posts; small items get half. Empty: 12.', 'astra-child' ),
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 40,
+					'step' => 1,
+				),
+				'priority'    => 21,
+			)
+		);
 	},
 	20
 );
+
+/** The blog's corner radius (Customize → Website Brand → Blog corner radius) as CSS, or '' for the default 12px. */
+function astra_child_post_radius_css() {
+	$r = (string) get_theme_mod( 'astra_child_post_radius', '' );
+	if ( '' === $r ) {
+		return '';
+	}
+	$r = min( 40, max( 0, absint( $r ) ) );
+	return 'body{--sp-site-radius:' . $r . 'px;--sp-site-radius-sm:' . (int) round( $r / 2 ) . 'px}';
+}
 
 /* Blog posts: the shared design's CSS and JS (one file each, every brand), and the style class on <body>. */
 add_action(
@@ -193,6 +226,10 @@ add_action(
 		$uri = get_stylesheet_directory_uri() . '/assets/single-post/';
 		wp_enqueue_style( 'astra-child-single-post', $uri . 'single-post.css', array(), (string) filemtime( $dir . 'single-post.css' ) );
 		wp_style_add_data( 'astra-child-single-post', 'path', $dir . 'single-post.css' );
+		$radius = astra_child_post_radius_css();
+		if ( $radius ) {
+			wp_add_inline_style( 'astra-child-single-post', $radius );
+		}
 		wp_enqueue_script( 'astra-child-single-post', $uri . 'single-post.js', array(), (string) filemtime( $dir . 'single-post.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	32
