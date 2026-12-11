@@ -334,7 +334,15 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       // What follows the article and the related posts (a call-to-action band …): the same on every post, so one
       // synced pattern the post template prints ("<Brand>: Blog post end").
       // Found going up from the article: the first level that has something after it.
-      const isRelated = sp!.related ? matcher([sp!.related]) : () => false;
+      // The site's related posts: the selector, or a section whose first heading says so ("Keep reading", "Related
+      // posts" …): the post template prints its own, so the site's never goes into the end pattern.
+      const bySel = sp!.related ? matcher([sp!.related]) : () => false;
+      const relatedHeading = /^(keep reading|related (posts|articles|reading)|read next|more (posts|articles|from the blog)|you might also like)\b/i;
+      const isRelated = (t: Element) => {
+        if (bySel(t)) return true;
+        const h = findOne((e) => /^h[1-4]$/.test(e.name), t.children, true);
+        return !!h && relatedHeading.test(decodeHTML(textContent(h)).replace(/\s+/g, " ").trim());
+      };
       let rest: Element[] = [];
       for (let el: Element | null = postBody; key === singleKey && el && el !== main && !rest.length; el = el.parent as Element | null) {
         const sibs = ((el.parent as Element | null)?.children ?? []).filter(isElement);
