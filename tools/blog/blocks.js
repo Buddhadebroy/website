@@ -409,8 +409,13 @@
 		const qs = Array.from(n.querySelectorAll(qSel)).filter((q, i, all) => !all.some((o) => o !== q && o.contains(q)) && txt(q));
 		for (const q of qs) {
 			let a = null;
-			const item = q.closest(".rank-math-list-item, .rank-math-faq-item, .vulopilot-faq__item, details, [class*='faq-item'], [class*='faq-col'], [class*='accordion-item']");
-			if (item && item !== n) a = item.querySelector(".rank-math-answer, .vulopilot-faq__answer, [class*='faq-a'], [class*='answer'], [class*='accordion-content'], dd");
+			// The answer: in the smallest box around this question that holds no other question (an FAQ item), else
+			// the next element after the question (questions and answers side by side in one box).
+			const aSel = ".rank-math-answer, .vulopilot-faq__answer, [class*='faq-a'], [class*='answer'], [class*='accordion-content'], dd";
+			for (let box = q.parentElement; box && box !== n && qs.filter((o) => box.contains(o)).length === 1; box = box.parentElement) {
+				const found = Array.from(box.querySelectorAll(aSel)).find((x) => !x.contains(q) && !q.contains(x));
+				if (found) { a = found; break; }
+			}
 			if (!a) { let s = q.nextElementSibling; while (s && !txt(s)) s = s.nextElementSibling; a = s; }
 			if (!a || qs.includes(a)) continue;
 			const ans = this.blocks(a.childNodes.length && !isInlineOnly(a) ? a.childNodes : [a]);
