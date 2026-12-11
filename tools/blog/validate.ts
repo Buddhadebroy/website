@@ -19,6 +19,8 @@ await p.type("#user_pass", "admin");
 await Promise.all([p.waitForNavigation({ waitUntil: "load" }), p.click("#wp-submit")]);
 await p.goto(`${DEV_URL}/wp-admin/post-new.php`, { waitUntil: "networkidle2", timeout: 120000 });
 await p.waitForFunction("window.wp && wp.blocks && wp.blocks.getBlockTypes().length > 50", { timeout: 120000 });
+// Plugins' blocks (the VuloPilot FAQ …) register a little later than the core ones.
+await p.waitForFunction("wp.blocks.getBlockType('vulopilot/faq')", { timeout: 20000 }).catch(() => console.log("note: the VuloPilot FAQ block is not registered here: " + "its blocks show as unknown"));
 let bad = 0;
 for (const f of files) {
 	const code = readFileSync(f, "utf8");

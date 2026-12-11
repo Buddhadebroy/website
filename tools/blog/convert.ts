@@ -11,8 +11,7 @@
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import puppeteer from "puppeteer-core";
-import { chromePath } from "../kadence/capture.ts";
+import { blogBlocks } from "./node.ts";
 
 const ROOT = join(import.meta.dirname, "..", "..");
 const OUT = join(ROOT, "theme", "kadence-code", "blog");
@@ -50,11 +49,6 @@ async function posts(domain: string): Promise<Post[]> {
 
 const strip = (h: string) => h.replace(/<[^>]+>/g, "").replace(/&#8217;/g, "’").replace(/&#8216;/g, "‘").replace(/&#8220;/g, "“").replace(/&#8221;/g, "”").replace(/&#8211;/g, "–").replace(/&#8212;/g, "—").replace(/&#038;|&amp;/g, "&").replace(/&#8230;|\[&hellip;\]/g, "…").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
 
-const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true });
-const page = await browser.newPage();
-await page.setContent("<!doctype html><html><body></body></html>");
-await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, "blocks.js"), "utf8") });
-
 for (const domain of domains) {
 	const site = domain.replace(/^www\./, "").split(".")[0];
 	const list = await posts(domain);
@@ -76,8 +70,9 @@ for (const domain of domains) {
 		"|---|---|---|---|",
 	];
 	let left = 0;
+	const done = await blogBlocks(new Map(list.map((p) => [p.slug, p.content.rendered])));
 	for (const p of list) {
-		const r = (await page.evaluate(`BlogBlocks.fromHTML(${JSON.stringify(p.content.rendered)})`)) as { code: string; notes: string[] };
+		const r = done.get(p.slug)!;
 		writeFileSync(join(dir, `${p.slug}.html`), r.code);
 		left += r.notes.length;
 		const cat = p.categories.map((c) => cats[c]).filter(Boolean).join(", ");
@@ -86,4 +81,3 @@ for (const domain of domains) {
 	writeFileSync(join(dir, "README.md"), index.join("\n") + "\n");
 	console.log(`${site}: ${list.length} posts → theme/kadence-code/blog/${site}/ (${left} HTML pictures left out)`);
 }
-await browser.close();

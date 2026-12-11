@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog Builder: Markdown → WordPress block code</title>
+<style>
+	:root { --ink: #16181d; --mute: #5d6470; --line: #dfe3ea; --soft: #f5f7fa; --brand: #2f5bea; }
+	* { box-sizing: border-box; }
+	body { margin: 0; background: var(--soft); color: var(--ink); font: 15px/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; }
+	header.top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 22px; border-bottom: 1px solid var(--line); background: #fff; }
+	header.top h1 { margin: 0; font-size: 18px; }
+	header.top p { margin: 0; color: var(--mute); font-size: 13px; }
+	.bar { display: flex; flex-wrap: wrap; gap: 8px; }
+	button, label.file { padding: 8px 14px; border: 1px solid var(--line); border-radius: 8px; background: #fff; color: var(--ink); font: inherit; font-weight: 600; cursor: pointer; }
+	button.primary { border-color: var(--brand); background: var(--brand); color: #fff; }
+	label.file input { display: none; }
+	main.cols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 16px 22px 28px; }
+	.pane { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--line); border-radius: 12px; background: #fff; overflow: hidden; }
+	.pane > h2 { display: flex; justify-content: space-between; align-items: center; margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; color: var(--mute); }
+	.tabs button { padding: 4px 10px; font-size: 12px; }
+	.tabs button[aria-pressed="true"] { border-color: var(--brand); color: var(--brand); }
+	textarea { flex: 1; width: 100%; min-height: 70vh; padding: 14px; border: 0; resize: vertical; font: 13px/1.55 ui-monospace, SFMono-Regular, Menlo, monospace; outline: none; }
+	.drop { outline: 3px dashed var(--brand); outline-offset: -8px; }
+	#meta { display: grid; grid-template-columns: 140px 1fr auto; gap: 6px 10px; padding: 12px 14px; border-bottom: 1px solid var(--line); font-size: 13px; }
+	#meta b { color: var(--mute); font-weight: 600; }
+	#meta span { overflow-wrap: anywhere; }
+	#meta button { padding: 2px 8px; font-size: 12px; }
+	#notes { margin: 0; padding: 10px 14px; border-bottom: 1px solid var(--line); background: #fff8e6; color: #7a5500; font-size: 13px; }
+	#notes:empty { display: none; }
+	#preview { flex: 1; min-height: 70vh; overflow: auto; padding: 24px; }
+	#preview .sp-content { max-width: 760px; margin: 0 auto; }
+	.hidden { display: none !important; }
+	@media (max-width: 900px) { main.cols { grid-template-columns: 1fr; } }
+</style>
+<style id="blog-css">/*BLOG_CSS*/</style>
+</head>
+<body>
+<header class="top">
+	<div>
+		<h1>Blog Builder</h1>
+		<p>Write the post in Markdown (blog-template.md) → Convert → Copy code → WordPress post → ⋮ → Code editor → paste. Works offline; nothing is sent anywhere.</p>
+	</div>
+	<div class="bar">
+		<label class="file">Open .md file<input type="file" id="file" accept=".md,.markdown,.txt,text/markdown,text/plain"></label>
+		<button id="sample">Load the template</button>
+		<button class="primary" id="go">Convert</button>
+		<button class="primary" id="copy">Copy code</button>
+	</div>
+</header>
+<main class="cols">
+	<section class="pane">
+		<h2>Markdown</h2>
+		<textarea id="md" spellcheck="true" placeholder="Paste the post's Markdown here, or drop a .md file."></textarea>
+	</section>
+	<section class="pane">
+		<h2>Result <span class="tabs bar"><button id="t-code" aria-pressed="true">Code</button><button id="t-view" aria-pressed="false">Preview</button></span></h2>
+		<div id="meta" class="hidden"></div>
+		<p id="notes"></p>
+		<textarea id="out" readonly placeholder="The block code appears here."></textarea>
+		<div id="preview" class="hidden sp"><article class="sp-content entry-content"></article></div>
+	</section>
+</main>
+<script>/*BLOCKS_JS*/</script>
+<script>
+(() => {
+	const $ = (id) => document.getElementById(id);
+	const md = $("md"), out = $("out"), meta = $("meta"), notes = $("notes"), preview = $("preview");
+	const TEMPLATE = /*TEMPLATE_MD*/"";
+	const LABELS = { title: "Title", slug: "URL slug", category: "Category", excerpt: "Excerpt", "focus keyword": "Focus keyword", "featured image": "Featured image" };
+
+	/** The block code as the page will show it (Kadence's dynamic blocks drawn simply), for the preview. */
+	function toPreview(code) {
+		let h = code;
+		h = h.replace(/<!-- wp:vulopilot\/faq (\{.*?\}) \/-->/g, (m, j) => {
+			const qs = JSON.parse(j).questions || [];
+			return `<div class="vulopilot-faq">${qs.map((q) => `<details class="vulopilot-faq__item"><summary class="vulopilot-faq__question">${q.question}<span class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">−</span></span></summary><div class="vulopilot-faq__answer">${q.answer}</div></details>`).join("")}</div>`;
+		});
+		h = h.replace(/<!-- wp:kadence\/singlebtn (\{.*?\}) \/-->/g, (m, j) => { const b = JSON.parse(j); return `<a class="kb-button${b.inheritStyles === "outline" ? " kb-btn-global-outline" : ""}" href="${b.link}">${b.text}</a>`; });
+		h = h.replace(/<!-- wp:kadence\/rowlayout (\{.*?\}) -->/g, (m, j) => { const a = JSON.parse(j); return `<div class="kb-row-layout-wrap ${a.className || ""}"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(${a.columns || 1},minmax(0,1fr))">`; });
+		h = h.replace(/<!-- \/wp:kadence\/rowlayout -->/g, "</div></div>");
+		return h.replace(/<!--[\s\S]*?-->/g, "");
+	}
+
+	function convert() {
+		const r = BlogBlocks.fromMarkdown(md.value);
+		out.value = r.code;
+		notes.textContent = r.notes.join("  ·  ");
+		const keys = Object.keys(r.meta || {});
+		meta.classList.toggle("hidden", !keys.length);
+		meta.innerHTML = "";
+		for (const k of keys) {
+			const b = document.createElement("b"); b.textContent = LABELS[k] || k;
+			const s = document.createElement("span"); s.textContent = r.meta[k];
+			const c = document.createElement("button"); c.textContent = "Copy"; c.onclick = () => navigator.clipboard.writeText(r.meta[k]);
+			meta.append(b, s, c);
+		}
+		preview.querySelector(".sp-content").innerHTML = toPreview(r.code);
+	}
+	function view(code) {
+		$("t-code").setAttribute("aria-pressed", String(code));
+		$("t-view").setAttribute("aria-pressed", String(!code));
+		out.classList.toggle("hidden", !code);
+		preview.classList.toggle("hidden", code);
+	}
+	const load = (file) => file && file.text().then((t) => { md.value = t; convert(); });
+
+	$("go").onclick = convert;
+	$("copy").onclick = () => { if (!out.value) convert(); navigator.clipboard.writeText(out.value).then(() => { $("copy").textContent = "Copied ✓"; setTimeout(() => ($("copy").textContent = "Copy code"), 1500); }); };
+	$("sample").onclick = () => { md.value = TEMPLATE; convert(); };
+	$("file").onchange = (e) => load(e.target.files[0]);
+	$("t-code").onclick = () => view(true);
+	$("t-view").onclick = () => view(false);
+	md.addEventListener("dragover", (e) => { e.preventDefault(); md.classList.add("drop"); });
+	md.addEventListener("dragleave", () => md.classList.remove("drop"));
+	md.addEventListener("drop", (e) => { e.preventDefault(); md.classList.remove("drop"); load(e.dataTransfer.files[0]); });
+	let t;
+	md.addEventListener("input", () => { clearTimeout(t); t = setTimeout(convert, 400); });
+})();
+</script>
+</body>
+</html>

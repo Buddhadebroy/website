@@ -39,6 +39,11 @@ brands/<slug>/         brand.json (label, prefix) — generated: assets/ — opt
                        lazy-loaded, plugin CSS loaded without blocking)
                        blog posts, blog lists and docs pages are shared for every brand, converted or not
                        (templates/, assets/single-post/, assets/betterdocs/): never in a brand folder
+                       a post's body: one common structure for every brand (Kadence headings, Sections, Row
+                       Layouts, buttons; core text, lists, tables; the VuloPilot FAQ block) + the b-* classes,
+                       styled only by assets/single-post/single-post.css (tools/blog/: Markdown builder, converter)
+                       the blog list: set Settings → Reading → Posts page (templates/archive-post.php); its excerpt
+                       is the line under the title
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
 patterns/<slug>/       generated block code: footer, mega menus, shared sections — source only: NOT in the theme ZIP;
                        the build copies it into theme/kadence-code/<slug>/<slug>-import.json.gz ("patterns")

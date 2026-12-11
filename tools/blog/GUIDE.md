@@ -1,0 +1,79 @@
+# Blog posts: one structure, one stylesheet, every website
+
+Every blog post on every website (MultiVendorX, DualCube, Notifima, CatalogX, The Grey Parrots, VuloForm, VuloMail)
+uses the same blocks and the same classes. The look comes from the theme: `assets/single-post/single-post.css`
+in Astra Child. A post never carries its own colours, sizes or `<style>`.
+
+- **Colours**: the website's Astra global colours (Customize → Global → Colors).
+- **Corners**: Customize → Website Brand → **Blog corner radius (px)** (empty = 12px; small items use half).
+- **Fonts**: the website's Astra typography.
+- **Layout of the post page** (title, table of contents, related posts, share links): the theme's post template.
+  Customize → Website Brand → **Blog post style**: Sidebar, Guide or Feature.
+
+## The daily flow
+
+1. **Write** the post in Markdown, in the format of `blog-template.md`. Either:
+   - by hand, from `blog-template.md`; or
+   - with ChatGPT (free) or any AI: paste `CHATGPT-PROMPT.md` and your draft, and it replies with the Markdown.
+2. **Convert**: open `blog-builder.html` in any browser (offline, nothing is uploaded). Paste or drop the `.md` →
+   **Convert** → look at **Preview** → **Copy code**.
+   (Or send the `.md` to Claude: same result.)
+3. **WordPress**: Posts → Add New → ⋮ (top right) → **Code editor** → paste → **Exit code editor**.
+   Then from the Builder's top box: title, slug (Permalink), category, excerpt, featured image, and the Rank Math
+   focus keyword. Publish.
+4. **Check** the post on a computer and a phone.
+
+Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons) and **VuloPilot** (the FAQ block).
+
+## What each section becomes
+
+| Markdown | Block in WordPress | Class (Advanced → Additional CSS class) |
+|---|---|---|
+| paragraph | Paragraph | — |
+| `## Heading` / `### Heading` | Kadence Advanced Heading (H2 / H3) | — (every H2 is in "On this page") |
+| `- item` / `1. item` | List | — |
+| table | Table | — |
+| `> quote` + `— Name` | Quote (with citation) | — |
+| `![alt](url "caption")` | Image | — |
+| ```` ``` code ``` ```` | Code | — |
+| `::: intro` | Paragraph | `b-intro` (bold; **bold** words in the brand colour) |
+| `::: key` | Paragraph | `b-key` (brand-colour line with a bar) |
+| `::: callout Label` | Kadence Section | `b-callout` (+ Paragraph `b-label`) |
+| `::: box Title` | Kadence Section | `b-box` |
+| `::: dark Label` | Kadence Section | `b-dark` |
+| `::: checklist Label` | Kadence Section + List | `background-white-list` + List `b-checklist` (✓) |
+| `::: checks` | List | `b-checklist` (☐) |
+| `::: ask` | Kadence Section | `b-ask` (questions as Q1, Q2 …) |
+| `::: mistakes` | Kadence Section | `b-mistakes` (red ×) |
+| `::: numbers` | Numbered list | `list-number` |
+| `::: timeline` | Numbered list | `b-timeline` |
+| `::: steps` | Numbered list | `b-steps` (cards with arrows) |
+| `::: questions` | Numbered list | `question-list` (two-column cards) |
+| `::: chips` | List | `b-chips` |
+| `::: cards` | Kadence Row Layout → Sections | Row `b-cards`, each Section `b-card` |
+| `::: stats` | Kadence Row Layout → Sections | Row `b-stats`, each Section `b-stat`, number Paragraph `b-stat-n` |
+| `::: proscons` | Kadence Row Layout → 2 Sections | Row `b-proscons` (first green, second red) |
+| `::: columns` | Kadence Row Layout → Sections | — |
+| `::: compare` | Table | `b-compare` (brand header, bold first column) |
+| `::: image Title` | Image | `blog-image-background` (framed, caption with a bold title) |
+| `::: video` | Embed (YouTube/Vimeo) or Video | — |
+| `::: takeaways` | Kadence Section | `b-takeaways` (dark card, ✓ list) |
+| `::: cta Title` | Kadence Section + Kadence Advanced Button | `b-cta` |
+| `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
+| `::: html` | Custom HTML | — (only when nothing else fits) |
+
+`blog-sections.html` is `blog-template.md` converted: paste it into a draft post to see every section on a website.
+
+## Editing a post later
+
+Everything stays editable in the block editor: click the text and type. A box is a Kadence **Section**: its class is
+under Advanced → Additional CSS class(es). To add a new box by hand: add a Section (or a Row Layout for cards), then
+give it the class from the table. Don't set colours or sizes in the block's own controls: the theme's look then
+stays the same on every post.
+
+## Existing posts (all websites)
+
+`<site>/<slug>.html` (one folder per website) is every live post converted into this structure; `<site>/README.md`
+lists them with their links. To switch a post: open it → ⋮ → Code editor → select all → paste the file → Exit code
+editor → Update. Pictures that a website drew with HTML (app windows, logs, bars on VuloMail and VuloForm) cannot
+become blog sections: README.md lists each one per post. Replace them with an image if the post needs them.
