@@ -38,6 +38,10 @@
 .sp-container { width: 100%; max-width: calc(var(--sp-width) + 48px); margin-inline: auto; padding-inline: 24px; }
 
 /* ---- Hero: the title, centred, and "By <author> / <date>" ---------------------------------------------------- */
+/* A header over the page (single-post.js sets --sp-header to its height): the first section starts below it. */
+/* A border, not padding: it adds to the section's own padding, and the hero's background shows behind the header. */
+.sp > :first-child:not(.sp-head), .sp > .sp-head:first-child > .sp-hero { border-top: var(--sp-header, 0px) solid transparent; background-origin: border-box; }
+.sp { --sp-top: max(110px, calc(var(--sp-header, 0px) + 30px)); }
 .sp-hero { padding: 88px 0 72px; background: linear-gradient(180deg, var(--sp-soft), var(--sp-bg)); text-align: center; }
 .sp-hero .sp-container { max-width: calc(var(--sp-width) + 48px); }
 .sp .sp-title { max-width: 1100px; margin: 0 auto 22px; color: var(--sp-head); font-size: clamp(32px, 4.6vw, 60px); font-weight: 600; line-height: 1.12; letter-spacing: -.03em; text-wrap: balance; }
@@ -72,6 +76,8 @@
 .sp-content { min-width: 0; font-size: 18px; line-height: 1.75; color: var(--sp-text); }
 .sp-content > * { margin-top: 0; margin-bottom: 24px; }
 .sp-content > :last-child { margin-bottom: 0; }
+/* Astra pads top-level groups and columns in .entry-content: in a post, a section's class sets its own padding. */
+.sp-content > :is(.wp-block-group, .wp-block-columns, .wp-block-cover) { padding: 0; }
 .sp-content :is(h2, h3, h4, h5, h6) { color: var(--sp-head); line-height: 1.25; letter-spacing: -.01em; scroll-margin-top: calc(var(--sp-top) + 8px); }
 .sp-content h2 { margin: 56px 0 18px; font-size: clamp(25px, 2.6vw, 32px); }
 .sp-content h3 { margin: 36px 0 12px; font-size: clamp(20px, 2vw, 23px); }
@@ -81,8 +87,8 @@
 .sp-content a:not(.wp-block-button__link, .kb-button) { color: var(--sp-accent); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .sp-content a:not(.wp-block-button__link, .kb-button):hover { color: var(--sp-accent-2); }
 .sp-content strong { color: var(--sp-head); }
-.sp-content :where(ul, ol):not(.kt-svg-icon-list, .wp-block-social-links, .b-chips, .b-timeline, .list-number, .question-list, .b-steps, :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) *) { margin: 0 0 24px; padding-left: 1.4em; }
-.sp-content :where(ul, ol):not(.kt-svg-icon-list, .wp-block-social-links, .b-chips, .b-timeline, .list-number, .question-list, .b-steps, :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) *) > li { margin: 0 0 10px; padding-left: 4px; }
+.sp-content :where(ul, ol):not(.kt-svg-icon-list, .wp-block-social-links, .b-chips, .b-timeline, .list-number, .question-list, .b-steps, .b-checklist, :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) *) { margin: 0 0 24px; padding-left: 1.4em; }
+.sp-content :where(ul, ol):not(.kt-svg-icon-list, .wp-block-social-links, .b-chips, .b-timeline, .list-number, .question-list, .b-steps, .b-checklist, :is(.b-ask, .b-mistakes, .background-white-list, .b-takeaways) *) > li { margin: 0 0 10px; padding-left: 4px; }
 .sp-content ul:not(.kt-svg-icon-list, .wp-block-social-links) li::marker { color: var(--sp-accent); }
 .sp-content ol li::marker { color: var(--sp-accent); font-weight: 700; }
 .sp-content blockquote { margin: 32px 0; padding: 20px 24px; border-left: 4px solid var(--sp-accent); border-radius: 0 var(--sp-radius) var(--sp-radius) 0; background: var(--sp-tint); color: var(--sp-head); font-size: 19px; }
@@ -253,6 +259,111 @@
 .sp-content .rank-math-list-item { padding: 18px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); }
 .sp-content .rank-math-question { margin: 0 0 8px; color: var(--sp-head); font-size: 17px; }
 .sp-content .rank-math-answer > :last-child { margin-bottom: 0; }
+
+/* ==== More sections (tools/blog/blocks.js writes them; Markdown ::: names in tools/blog/blog-template.md) ==========
+ *   p.b-lead        larger opening paragraph          p.b-key       highlighted line in the brand colour
+ *   .b-box          soft panel (any content)          .b-dark       dark panel (.b-label first)
+ *   ul.b-checklist  ☐ list (also inside .background-white-list)
+ *   .b-cards > .b-card      cards: h3 + text (.b-cards-steps: numbered)
+ *   .b-stats > .b-stat      numbers: p.b-stat-n + label
+ *   .wp-block-columns.b-proscons   two boxes side by side (first: good, second: bad)
+ *   .wp-block-table.b-compare      comparison table: brand-coloured header, bold first column
+ *   .b-faq          FAQ: heading + Details blocks (or the Rank Math FAQ block)
+ *   .b-cta          closing box with a heading, text and buttons
+ */
+.sp-content :is(.b-box, .b-dark, .b-cards, .b-stats, .b-faq, .b-cta, .b-proscons) { margin: 32px 0; }
+/* Kadence Sections (kadence/column): no space above the first block or below the last. */
+.sp-content .wp-block-kadence-column > .kt-inside-inner-col > :first-child { margin-top: 0; }
+.sp-content .wp-block-kadence-column > .kt-inside-inner-col > :last-child { margin-bottom: 0; }
+.sp-content :is(.b-box, .b-dark, .b-card, .b-stat, .b-cta, .b-faq) > * { margin-top: 0; }
+.sp-content :is(.b-box, .b-dark, .b-card, .b-stat, .b-cta, .b-callout, .b-takeaways, .b-ask, .b-mistakes, .background-white-list) > :last-child { margin-bottom: 0; }
+/* Kadence Row Layouts (cards, numbers, columns): Kadence sets the columns; the gap is the blog's. */
+.sp-content .kb-row-layout-wrap > .kt-row-column-wrap { gap: 16px; padding: 0; }
+.sp-content .kb-row-layout-wrap > .kt-row-column-wrap > .wp-block-kadence-column { margin: 0; }
+.sp-content :is(.b-box, .b-dark, .b-card, .b-cta) :is(p, li) { font-size: 16px; line-height: 1.65; }
+
+/* Lead and key line */
+.sp-content .b-lead { color: var(--sp-head); font-size: 21px; line-height: 1.6; }
+.sp-content .b-key { padding-left: 16px; border-left: 3px solid var(--sp-accent); color: var(--sp-accent); font-size: 19px; font-weight: 700; line-height: 1.5; }
+.sp-content .b-key strong { color: inherit; }
+
+/* Panels */
+.sp-content .b-box { padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
+.sp-content .b-box :is(h3, h4) { margin: 0 0 10px; font-size: 18px; }
+.sp-content .b-box :is(ul, ol):last-child { margin-bottom: 0; }
+.sp-content .b-dark { padding: 26px 28px; border-radius: var(--sp-radius); background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 82%, transparent); }
+.sp-content .b-dark :is(h2, h3, h4, strong) { color: var(--sp-bg); }
+.sp-content .b-dark .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+.sp-content .b-dark a:not(.wp-block-button__link) { color: var(--sp-bg); }
+.sp-content .b-dark li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+
+/* ☐ check list */
+.sp-content ul.b-checklist { margin: 0 0 24px; padding: 0; list-style: none; }
+.sp-content ul.b-checklist > li { position: relative; margin: 0; padding: 9px 0 9px 34px; }
+.sp-content ul.b-checklist > li + li { border-top: 1px dashed var(--sp-line); }
+.sp-content ul.b-checklist > li::marker { content: none; }
+.sp-content ul.b-checklist > li::before { content: ""; position: absolute; top: 13px; left: 2px; width: 18px; height: 18px; border: 2px solid var(--sp-accent); border-radius: var(--sp-radius-sm); }
+.sp-content .background-white-list ul.b-checklist > li { padding: 11px 0 11px 34px; border-top: 0; }
+.sp-content .background-white-list ul.b-checklist > li + li { border-top: 1px solid var(--sp-line); }
+.sp-content .background-white-list ul.b-checklist > li::before { content: "✓"; top: 13px; left: 0; display: grid; place-items: center; width: 20px; height: 20px; border: 0; background: var(--sp-accent); color: var(--sp-bg); font-size: 12px; font-weight: 800; line-height: 1; }
+
+/* Cards */
+.sp-content .b-cards { counter-reset: sp-card; }
+.sp-content .b-cards .b-card { margin: 0; padding: 20px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); counter-increment: sp-card; }
+.sp-content .b-card :is(h3, h4) { margin: 0 0 8px; color: var(--sp-head); font-size: 17px; line-height: 1.35; }
+.sp-content .b-card p { margin: 0 0 10px; color: var(--sp-text); }
+.sp-content .b-card img { display: block; margin-bottom: 12px; border-radius: var(--sp-radius-sm); }
+.sp-content .b-cards-steps .b-card::before { content: counter(sp-card, decimal-leading-zero); display: block; margin-bottom: 10px; color: var(--sp-accent); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+
+/* Numbers */
+.sp-content .b-stats .b-stat { margin: 0; padding: 20px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-tint); text-align: center; }
+.sp-content .b-stat p { margin: 0; font-size: 15px; line-height: 1.5; }
+.sp-content .b-stat .b-stat-n { margin-bottom: 6px; color: var(--sp-accent); font-size: clamp(28px, 3vw, 36px); font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+
+/* Pros and cons, columns */
+.sp-content .wp-block-columns { gap: 16px; margin: 32px 0; }
+.sp-content .wp-block-column > :last-child { margin-bottom: 0; }
+.sp-content .b-proscons .wp-block-kadence-column { padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); }
+.sp-content .b-proscons .wp-block-kadence-column:first-child { border-color: color-mix(in srgb, #12b76a 35%, var(--sp-line)); background: color-mix(in srgb, #12b76a 6%, var(--sp-bg)); }
+.sp-content .b-proscons .wp-block-kadence-column:last-child { border-color: color-mix(in srgb, var(--sp-bad) 30%, var(--sp-line)); background: color-mix(in srgb, var(--sp-bad) 5%, var(--sp-bg)); }
+.sp-content .b-proscons .wp-block-kadence-column:first-child li::marker { color: #12b76a; }
+.sp-content .b-proscons .wp-block-kadence-column:last-child li::marker { color: var(--sp-bad); }
+
+/* Comparison table */
+.sp-content .b-compare table { overflow: hidden; border-collapse: separate; border-spacing: 0; }
+.sp-content .b-compare :is(th, td) { border-width: 0 0 1px; }
+.sp-content .b-compare tr:last-child td { border-bottom: 0; }
+.sp-content .b-compare th { background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; letter-spacing: .02em; }
+.sp-content .b-compare th:first-child { border-top-left-radius: var(--sp-radius); }
+.sp-content .b-compare th:last-child { border-top-right-radius: var(--sp-radius); }
+.sp-content .b-compare td:first-child { color: var(--sp-head); font-weight: 700; }
+.sp-content .b-compare tbody tr:nth-child(even) td { background: var(--sp-soft); }
+
+/* FAQ: the VuloPilot FAQ block (styled in "FAQ (VuloPilot FAQ block)" above); a Details block looks the same */
+.sp-content .wp-block-details { margin: 0 0 12px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .wp-block-details[open] { border-color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); }
+.sp-content .wp-block-details > summary { padding: 18px 22px; color: var(--sp-head); font-size: 17px; font-weight: 700; line-height: 1.45; cursor: pointer; }
+.sp-content .wp-block-details > :not(summary) { margin: 0; padding: 0 22px 14px; font-size: 16px; line-height: 1.7; }
+.sp-content .wp-block-details > :last-child:not(summary) { padding-bottom: 20px; }
+
+/* Closing box and buttons */
+.sp-content .b-cta { padding: 30px 32px; border-radius: var(--sp-radius); background: linear-gradient(135deg, var(--sp-tint), var(--sp-soft)); border: 1px solid color-mix(in srgb, var(--sp-accent) 20%, var(--sp-line)); }
+.sp-content .b-cta :is(h2, h3) { margin: 0 0 10px; font-size: 24px; }
+.sp-content :is(.wp-block-buttons, .kb-buttons-wrap) { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.sp-content :is(.wp-block-button__link, .kb-button) { display: inline-flex; align-items: center; padding: 12px 22px; border-radius: var(--sp-radius-sm); background: var(--sp-accent); color: var(--sp-bg); font-size: 16px; font-weight: 700; line-height: 1.3; text-decoration: none; transition: background-color .2s; }
+.sp-content :is(.wp-block-button__link, .kb-button):hover { background: var(--sp-accent-2); color: var(--sp-bg); }
+.sp-content .wp-block-button + .wp-block-button .wp-block-button__link, .sp-content .is-style-outline .wp-block-button__link, .sp-content .kb-btn-global-outline { border: 1px solid var(--sp-accent); background: transparent; color: var(--sp-accent); }
+
+/* Media */
+.sp-content .wp-block-image.alignleft { float: left; max-width: 45%; margin: 6px 28px 16px 0; }
+.sp-content .wp-block-image.alignright { float: right; max-width: 45%; margin: 6px 0 16px 28px; }
+.sp-content .wp-block-image.aligncenter { text-align: center; }
+.sp-content :is(h2, h3, hr, .wp-block-table, .b-faq) { clear: both; }
+.sp-content .wp-block-embed__wrapper { position: relative; }
+.sp-content .wp-embed-aspect-16-9 .wp-block-embed__wrapper { aspect-ratio: 16 / 9; }
+.sp-content .wp-embed-aspect-16-9 iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; border-radius: var(--sp-radius); }
+.sp-content video { display: block; width: 100%; border-radius: var(--sp-radius); }
+.sp-content blockquote.is-style-large { padding: 28px 32px; border-left: 0; border-radius: var(--sp-radius); font-size: 22px; font-weight: 600; line-height: 1.5; text-align: center; }
 
 /* ==== Style: Guide — table of contents on the left, the title and byline in the article's column ================ */
 .sp-style-guide .sp-body { grid-template-columns: 232px minmax(0, 1fr); grid-template-rows: auto 1fr; grid-template-areas: "toc main" "toc content"; gap: 0 56px; padding-top: 40px; }

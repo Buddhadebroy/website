@@ -30,6 +30,7 @@ import { topBlocks } from "./mappers/index.ts";
 import type { ConvertContext } from "./mappers/context.ts";
 import { GraphicRegistry } from "../graphics/registry.ts";
 import { matcher } from "../graphics/selector.ts";
+import { blogBlocks } from "../blog/node.ts";
 import { SvgStore, iconSprite } from "./svg-store.ts";
 import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
 import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
@@ -280,7 +281,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const pages: Record<string, unknown>[] = [];
   let header: HeaderParts = { menu: [], megas: {} };
   const codes = new Map<string, string>();
-  const postCodes = new Map<string, string>();
+  const postHtml = new Map<string, string>();
   const posts: Record<string, unknown>[] = [];
   const sp = config.theme.singlePost;
   const singleKey = sp ? pageKey(sp.page) : "";
@@ -330,7 +331,9 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       const category = text(sp!.category).split("/").pop()!.trim();
       const desc = findOne((e) => e.name === "meta" && e.attribs.name === "description", doc.children, true);
       const h1 = main ? findOne((e) => e.name === "h1", main.children, true) : null;
-      postCodes.set(key, page.code);
+      // The post's body: the common blog structure (tools/blog/blocks.js), not the site's own sections: every brand's
+      // posts use the theme's one blog stylesheet.
+      postHtml.set(key, render(postBody?.children ?? [], { decodeEntities: false } as never));
       // What follows the article and the related posts (a call-to-action band …): the same on every post, so one
       // synced pattern the post template prints ("<Brand>: Blog post end").
       // Found going up from the article: the first level that has something after it.
@@ -387,9 +390,13 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const palette = sitePalette(cssSources);
   for (const [key, code] of finalCodes) writeFileSync(join(out, `${key}.html`), withPalette(code, palette));
   rmSync(join(out, "posts"), { recursive: true, force: true });
-  if (postCodes.size) {
+  if (postHtml.size) {
     mkdirSync(join(out, "posts"), { recursive: true });
-    for (const [key, code] of postCodes) writeFileSync(join(out, "posts", `${key}.html`), withPalette(code, palette));
+    const postCodes = await blogBlocks(postHtml);
+    for (const [key, r] of postCodes) {
+      writeFileSync(join(out, "posts", `${key}.html`), r.code);
+      if (r.notes.length) log.info(`${key}: ${r.notes.length} picture${r.notes.length > 1 ? "s" : ""} made of HTML left out of the post`);
+    }
     log.ok(`${postCodes.size} blog post body → theme/kadence-code/${site}/posts/ (the post layout is the theme's)`);
   }
   for (const x of Object.values(shared)) x.code = withPalette(x.code, palette);

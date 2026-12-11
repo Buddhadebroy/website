@@ -3,6 +3,23 @@
  * shows how far the article is read, and on tablets and phones the table of contents starts closed.
  */
 (() => {
+	// A header that sits over the page (fixed or absolute, VuloMail's): its height as --sp-header, so the title and
+	// the table of contents start below it.
+	const sp = document.querySelector('.sp');
+	const header = () => {
+		const mh = document.getElementById('masthead');
+		if (!sp || !mh) return;
+		let h = 0;
+		for (const el of [mh, ...mh.querySelectorAll('#ast-desktop-header, #ast-mobile-header, .main-header-bar-wrap, .ast-primary-header-bar')]) {
+			const cs = getComputedStyle(el);
+			const r = el.getBoundingClientRect();
+			if ((cs.position === 'fixed' || cs.position === 'absolute') && r.height > 0 && r.top < 40 && cs.display !== 'none') h = Math.max(h, r.bottom + window.scrollY * (cs.position === 'absolute' ? 1 : 0));
+		}
+		sp.style.setProperty('--sp-header', `${Math.round(h)}px`);
+	};
+	header();
+	window.addEventListener('resize', header);
+
 	const toc = document.querySelector('.sp-toc');
 	const article = document.querySelector('.sp-content');
 	if (!toc || !article) return;

@@ -27,7 +27,8 @@ function astra_child_is_blog_view() {
 function astra_child_archive_heading() {
 	if ( is_home() ) {
 		$page = (int) get_option( 'page_for_posts' );
-		return array( $page ? get_the_title( $page ) : __( 'Blog', 'astra-child' ), '' );
+		// The posts page's title, and its excerpt (Page → Excerpt) as the line under it.
+		return array( $page ? get_the_title( $page ) : __( 'Blog', 'astra-child' ), $page && has_excerpt( $page ) ? get_the_excerpt( $page ) : '' );
 	}
 	if ( is_author() ) {
 		return array( get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ), get_the_author_meta( 'description', (int) get_query_var( 'author' ) ) );

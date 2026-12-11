@@ -32,17 +32,30 @@
 	const classAttr = (...c) => { const s = cls(...c); return s ? ` class="${s}"` : ""; };
 
 	const P = (html, className) => B("paragraph", { className }, `<p${classAttr(className)}>${html}</p>`);
-	const H = (html, level, className) => B("heading", { level: level === 2 ? undefined : level, className }, `<h${level}${classAttr("wp-block-heading", className)}>${html}</h${level}>`);
+	/* Kadence blocks: every one has its own uniqueID (Kadence's CSS for it is made from it). */
+	let uid = 0;
+	const seed = Math.random().toString(16).slice(2, 8);
+	const ID = () => `b${seed}_${String(++uid).padStart(4, "0")}`;
+	/** Kadence Advanced Heading. */
+	const H = (html, level, className) => { const id = ID(); return B("kadence/advancedheading", { level: level === 2 ? undefined : level, uniqueID: id, className }, `<h${level} class="${cls("kt-adv-heading" + id, className, "wp-block-kadence-advancedheading")}" data-kb-block="kb-adv-heading${id}">${html}</h${level}>`); };
+	/** Kadence Section (kadence/column): a box with a class (.b-callout, .b-box, .b-card …). */
+	const SECTION = (inner, className) => { const id = ID(); return B("kadence/column", { uniqueID: id, className }, `<div class="${cls("wp-block-kadence-column", "kadence-column" + id, className)}"><div class="kt-inside-inner-col">${inner.join("\n\n")}</div></div>`); };
+	/** Kadence Row Layout of Sections: cards, numbers, columns (Kadence lays them out; phones: one under another). */
+	const ROW = (sections, columns, className) => B("kadence/rowlayout", { uniqueID: ID(), columns: Math.max(1, Math.min(6, columns)), colLayout: "equal", tabletLayout: columns > 2 ? "row" : undefined, mobileLayout: "row", kbVersion: 2, padding: [0, 0, 0, 0], className }, sections.join("\n\n")).replace(/-->\n([\s\S]*)\n<!-- \/wp:kadence\/rowlayout -->$/, "-->\n$1\n<!-- /wp:kadence/rowlayout -->");
 	const LI = (html, nested) => B("list-item", {}, `<li>${html}${nested || ""}</li>`);
 	const LIST = (items, ordered, className) => B("list", { ordered: ordered || undefined, className }, `<${ordered ? "ol" : "ul"}${classAttr("wp-block-list", className)}>${items.join("\n")}</${ordered ? "ol" : "ul"}>`);
-	const GROUP = (inner, className) => B("group", { className, layout: { type: "constrained" } }, `<div${classAttr("wp-block-group", className)}>${inner.join("\n\n")}</div>`);
+	const GROUP = SECTION;
+	/** Cards (each a .b-card Section): 2 or 3 to a row. */
+	const CARDS = (cards, className) => ROW(cards, cards.length === 4 || cards.length === 2 ? 2 : Math.min(3, cards.length), className || "b-cards");
 	const SEP = () => B("separator", {}, `<hr class="wp-block-separator has-alpha-channel-opacity"/>`);
 	const CODE = (text) => B("code", {}, `<pre class="wp-block-code"><code>${esc(text)}</code></pre>`);
 	const IMG = (src, alt, caption, align) => B("image", { align }, `<figure class="${cls("wp-block-image", align && "align" + align)}"><img src="${escAttr(src)}" alt="${escAttr(alt || "")}"/>${caption ? `<figcaption class="wp-element-caption">${caption}</figcaption>` : ""}</figure>`);
 	const QUOTE = (paras, cite, className) => B("quote", { className }, `<blockquote${classAttr("wp-block-quote", className)}>${paras.map((p) => P(p)).join("\n\n")}${cite ? `<cite>${cite}</cite>` : ""}</blockquote>`);
 	const DETAILS = (q, answer) => B("details", {}, `<details class="wp-block-details"><summary>${q}</summary>${answer.join("\n\n")}</details>`);
-	const BUTTONS = (btns) => B("buttons", {}, `<div class="wp-block-buttons">${btns.map((b) => B("button", {}, `<div class="wp-block-button"><a class="wp-block-button__link wp-element-button" href="${escAttr(b.href)}"${b.blank ? ' target="_blank" rel="noreferrer noopener"' : ""}>${b.html}</a></div>`)).join("\n")}</div>`);
-	const COLUMNS = (cols, className) => B("columns", { className }, `<div${classAttr("wp-block-columns", className)}>${cols.map((c) => B("column", { className: c.className }, `<div${classAttr("wp-block-column", c.className)}>${c.inner.join("\n\n")}</div>`)).join("\n\n")}</div>`);
+	/** Kadence Advanced Button: the first button filled, the others outlined. */
+	const BUTTONS = (btns) => { const id = ID(); return B("kadence/advancedbtn", { uniqueID: id }, `<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btns${id}">${btns.map((b, i) => `<!-- wp:kadence/singlebtn${json({ uniqueID: ID(), text: b.html, link: b.href, target: b.blank ? "_blank" : undefined, inheritStyles: i ? "outline" : undefined })} /-->`).join("\n\n")}</div>`); };
+	/** Columns: a Kadence Row Layout with one Section per column. */
+	const COLUMNS = (cols, className) => ROW(cols.map((c) => SECTION(c.inner, c.className)), cols.length, className);
 	const TABLE = (head, body, className) => {
 		const row = (r, tag) => `<tr>${r.map((c) => `<${tag}>${c}</${tag}>`).join("")}</tr>`;
 		return B("table", { className }, `<figure${classAttr("wp-block-table", className)}><table>${head ? `<thead>${row(head, "th")}</thead>` : ""}<tbody>${body.map((r) => row(r, "td")).join("")}</tbody></table></figure>`);
@@ -56,14 +69,8 @@
 	const VIDEO = (src) => B("video", {}, `<figure class="wp-block-video"><video controls src="${escAttr(src)}"></video></figure>`);
 	const HTMLB = (html) => B("html", {}, html);
 	const textOf = (html) => html.replace(/<[^>]+>/g, "").replace(/&nbsp;/g, " ").replace(/\s+/g, " ").trim();
-	let faqN = 0;
-	const RMFAQ = (items, title) => {
-		const qs = items.map((it) => ({ id: "faq-question-" + (Date.now().toString(36) + (++faqN)).slice(-10), title: it.q, content: it.a.join("<br><br>"), visible: true }));
-		const html = `<div class="wp-block-rank-math-faq-block">${qs.map((q) => `<div class="rank-math-faq-item"><h3 class="rank-math-question">${q.title}</h3><div class="rank-math-answer">${q.content}</div></div>`).join("")}</div>`;
-		return B("rank-math/faq-block", { questions: qs, className: undefined }, html);
-	};
-	/** FAQ: a group .b-faq with its heading and one Details block per question (or the Rank Math FAQ block). */
-	const FAQ = (items, title, rankMath) => GROUP([H(esc(title || "Frequently asked questions"), 2), rankMath ? RMFAQ(items) : items.map((it) => DETAILS(it.q, it.a.map((a) => /^<!-- wp:/.test(a) ? a : P(a)))).join("\n\n")], "b-faq");
+	/** FAQ: a heading and the VuloPilot FAQ block (it prints the questions and their FAQPage schema). */
+	const FAQ = (items, title) => [H(esc(title || "Frequently asked questions"), 2), `<!-- wp:vulopilot/faq${json({ questions: items.map((it) => ({ question: it.q, answer: it.a.map((a) => (/^<!-- wp:/.test(a) ? a.replace(/<!--[^>]*-->/g, "").trim() : `<p>${a}</p>`)).join("") })) })} /-->`].join("\n\n");
 
 	/* ---------- reading HTML ---------- */
 	const INLINE = new Set(["a", "abbr", "b", "br", "cite", "code", "del", "em", "i", "kbd", "mark", "q", "s", "small", "span", "strong", "sub", "sup", "time", "u", "var", "font", "label", "bdi", "ins", "wbr"]);
@@ -82,10 +89,14 @@
 	/** Inline HTML: only strong, em, a, code, br, sup, sub, mark, s; everything else unwrapped, no attributes but a href. */
 	function inline(n) {
 		let out = "";
+		let prevSpan = false;
 		for (const c of Array.from(n.childNodes)) {
-			if (c.nodeType === 3) { out += esc(c.nodeValue.replace(/\s+/g, " ")); continue; }
+			if (c.nodeType === 3) { out += esc(c.nodeValue.replace(/\s+/g, " ")); prevSpan = false; continue; }
 			if (!isEl(c) || SKIP.has(tag(c)) || hidden(c)) continue;
 			const t = tag(c), inner = inline(c);
+			// Two spans side by side (a site's labels, laid out apart): a space between their words.
+			if (t === "span" && prevSpan && /\S$/.test(out) && /^\S/.test(inner)) out += " ";
+			prevSpan = t === "span";
 			const st = styleOf(c);
 			if (t === "br") out += "<br>";
 			else if (t === "a") {
@@ -104,7 +115,9 @@
 		}
 		return out;
 	}
-	const clean = (html) => html.replace(/^(\s|<br>|&nbsp;)+|(\s|<br>|&nbsp;)+$/g, "").replace(/(<br>\s*){3,}/g, "<br><br>").replace(/<strong>(\s*)<\/strong>/g, "$1").replace(/<\/strong>(\s*)<strong>/g, "$1");
+	/** Closes what a piece of inline HTML leaves open (a line cut out of a paragraph at a <br>). */
+	const balance = (html) => { if (typeof document === "undefined") return html; const d = document.createElement("div"); d.innerHTML = html; return d.innerHTML.replace(/<br\s*\/?>/g, "<br>"); };
+	const clean = (html) => balance(html).replace(/^(\s|<br>|&nbsp;)+|(\s|<br>|&nbsp;)+$/g, "").replace(/(<br>\s*){3,}/g, "<br><br>").replace(/<strong>(\s*)<\/strong>/g, "$1").replace(/<\/strong>(\s*)<strong>/g, "$1");
 
 	/** The image of an <img> (lazy-load attributes first). */
 	function imgSrc(img) {
@@ -134,10 +147,10 @@
 		chips: /chips?($|-|\s)|tags?($|-|\s)|pills?($|-|\s)|badges?($|-|\s)|labels?($|-|\s)/,
 		listy: /(^|-)li($|-|\s)|list-?item|(^|-)item($|-|\s)|(^|-)row($|\s)|bullet/,
 		ordered: /(^|-)ol($|-|\s)|ordered|number|(^|-)num($|-)|steps?|(^|-)fix-?|(^|-)nt($|-|\s)|(^|-)nc($|-|\s)/,
-		label: /(^|-)(label|eyebrow|kicker|overline|callout-title|title-sm)($|\s)/,
+		label: /(^|-)(label|eyebrow|kicker|overline|callout-title|title-sm|part|fix-n|step-n|stage-n)($|\s)/,
 		lead: /(^|-)(lead|lede|intro|dek|standfirst)($|\s)/,
 		/* Pictures made of HTML (an app window, a log, bars …): no words to keep as a section; their table, if any, is kept. */
-		diagram: /(^|\s)vm-bx|vm-graphic(?!.*vm-g-table)|vf-b-(fld|anno|fc-|lad|metric|mob|a11y|priv|legend|btnx|ntile|bp-)|kit-graphic|mock|(^|-)window($|-)|(^|-)screen($|-)|chart|diagram|illustration|(^|-)viz($|-)/,
+		diagram: /(^|\s)vm-bx|vm-b-(hero|ui|mb-|inbox|legend|lg-|journey|mt($|\s|-))|vm-graphic(?!.*vm-g-table)|vf-b-(fld|anno|fc-|lad|metric|mob|a11y|priv|legend|btnx|ntile|bp-)|kit-graphic|mock|(^|-)window($|-)|(^|-)screen($|-)|chart|diagram|illustration|(^|-)viz($|-)/,
 		cta: /(^|-)cta($|-|\s)|call-to-action|(^|-)banner($|-)/,
 		related: /related|keep-reading|read-next|more-posts/,
 		toc: /(^|-)toc($|-|\s)|table-of-contents|ez-toc|rank-math-toc|lwptoc/,
@@ -167,7 +180,6 @@
 	/* ---------- the walk ---------- */
 	function Walker() {
 		this.notes = [];
-		this.rankMath = false;
 	}
 
 	/** Leaves: the inline-only elements under n (the texts of a card, a row …). */
@@ -263,10 +275,11 @@
 		const html = clean(inline(n));
 		if (!html || !textOf(html)) return out;
 		const c = klass(n);
-		let k = (c.match(/\bb-[a-z-]+/g) || []).filter((x) => /^b-(intro|lead|key|callout|label|chip)$/.test(x))[0] || (c.match(/\b(background-white-list)\b/) || [])[0];
-		if (!k && RX.label.test(c)) k = "b-label";
+		let k = (c.match(/(?<![\w-])b-[a-z-]+/g) || []).filter((x) => /^b-(intro|lead|key|callout|label|chip)$/.test(x))[0] || (c.match(/\b(background-white-list)\b/) || [])[0];
+		if (!k && /(^|-)tagline($|\s)/.test(c)) k = "b-intro";
+		else if (!k && RX.label.test(c)) k = "b-label";
 		else if (!k && RX.lead.test(c)) k = "b-lead";
-		else if (!k && RX.callout.test(c)) k = "b-callout";
+		else if (!k && RX.callout.test(c) && !(n.parentElement && n.parentElement.closest("[class*='callout'], [class*='note'], [class*='tip'], [class*='pull']"))) k = "b-callout";
 		else if (!k && isKeyLine(n)) k = "b-key";
 		// "Note:", "Tip:", "Important:" … at the start: a callout.
 		if (!k && /^<strong>(note|tip|important|pro tip|warning|remember|heads up)[:!]?\s*<\/strong>/i.test(html)) k = "b-callout";
@@ -274,8 +287,8 @@
 		const lines = html.split(/<br>/);
 		if (lines.length >= 2 && lines.filter((l) => /^\s*[✓✔☑✅☐□▢-]\s*/.test(textOf(l))).length >= lines.length - 1) {
 			const head = /^\s*[✓✔☑✅☐□▢-]/.test(textOf(lines[0])) ? null : lines.shift();
-			if (head) out.push(P(head));
-			out.push(LIST(lines.map((l) => LI(l.replace(/^\s*[✓✔☑✅☐□▢-]\s*/, ""))), false, "b-checklist"));
+			if (head) out.push(P(clean(head)));
+			out.push(LIST(lines.map((l) => LI(clean(l).replace(/^\s*[✓✔☑✅☐□▢-]\s*/, ""))), false, "b-checklist"));
 			return out;
 		}
 		out.push(P(html, k));
@@ -406,7 +419,7 @@
 		const h = Array.from(n.querySelectorAll("h2, [class*='faq-h2'], [class*='faq-title']")).find((x) => !qs.includes(x));
 		if (h) title = clean(inline(h));
 		if (!pairs.length) return null;
-		return FAQ(pairs, title, rank);
+		return FAQ(pairs, title);
 	};
 
 	/** Any container: a common section when its classes say what it is, else its content. */
@@ -414,7 +427,7 @@
 		const c = klass(n);
 		if (!txt(n) && !n.querySelector("img, iframe, video, table")) return [];
 		// Already in the common structure (b-*): keep the class, convert the content.
-		const own = (c.match(/\b(b-(?:callout|box|dark|takeaways|ask|mistakes|cards|card|stats|stat|proscons|faq|cta)|background-white-list)\b/) || [])[0];
+		const own = (c.match(/(?<![\w-])(b-(?:callout|box|dark|takeaways|ask|mistakes|cards|card|stats|stat|proscons|faq|cta)|background-white-list)\b/) || [])[0];
 		if (own) return [GROUP(this.blocks(n.childNodes), own)];
 		if (RX.faq.test(c)) { const f = this.faq(n); if (f) return [f]; }
 		if (/wp-block-buttons|wp-block-button\b|kb-buttons|(^|\s)buttons?($|\s)/.test(c)) { const b = this.button(Array.from(n.querySelectorAll("a"))); if (b) return b; }
@@ -456,12 +469,12 @@
 		if (RX.chips.test(all) && its.length >= 2 && its.every((k) => isInlineOnly(k) && txt(k).length < 40)) return [LIST(its.map((k) => LI(clean(inline(k)))), false, "b-chips")];
 		// Stats: number + label tiles.
 		if (its.length >= 2 && its.every((k) => { const l = leaves(k); return l.length >= 2 && l.length <= 3 && /^[~<>≈+−-]?[$€£₹]?[\d.,]+\s?(%|x|×|k|m|bn|s|ms|h|min|days?|hrs?)?\+?$/i.test(txt(l[0])); }) && (RX.stats.test(all) || its.length <= 4)) {
-			return [GROUP(its.map((k) => { const l = leaves(k); return GROUP([P(clean(inline(l[0])), "b-stat-n"), ...l.slice(1).map((x) => P(clean(inline(x))))], "b-stat"); }), "b-stats")];
+			return [ROW(its.map((k) => { const l = leaves(k); return SECTION([P(clean(inline(l[0])), "b-stat-n"), ...l.slice(1).map((x) => P(clean(inline(x))))], "b-stat"); }), Math.min(4, its.length), "b-stats")];
 		}
 		// Cards: ≥2 items, each a title and a text.
 		if (its.length >= 2 && its.every((k) => !isInlineOnly(k) && leaves(k).length >= 2) && (RX.cards.test(all) || RX.steps.test(all) || its.length <= 6) && its.every((k) => leaves(k).every((l) => tag(l) !== "table"))) {
 			const steps = RX.steps.test(all);
-			return [GROUP(its.map((k) => this.card(k)), steps ? "b-cards b-cards-steps" : "b-cards")];
+			return [CARDS(its.map((k) => this.card(k)), steps ? "b-cards b-cards-steps" : "b-cards")];
 		}
 		if (hasBackground(n) || /border\s*:/.test(styleOf(n))) {
 			const body = this.blocks(n.childNodes);
@@ -638,12 +651,12 @@
 				if (/^h[2-6]$/.test(tag(ch))) { cur = [H(clean(inline(ch)), 3)]; cards.push(cur); }
 				else { if (!cur) { cur = []; cards.push(cur); } cur.push(...w.el(ch)); }
 			}
-			return [GROUP(cards.map((c) => GROUP(c, "b-card")), cls2 || "b-cards")];
+			return [CARDS(cards.map((c) => SECTION(c, "b-card")), cls2 || "b-cards")];
 		},
 		stats: (w, n) => {
 			// "- **98%** delivered on time"
 			const lis = Array.from(n.querySelectorAll("li"));
-			return [GROUP(lis.map((li) => { const s = li.querySelector("strong"); const num = s ? clean(inline(s)) : ""; if (s) s.remove(); return GROUP([P(num, "b-stat-n"), P(clean(inline(li)))], "b-stat"); }), "b-stats")];
+			return [ROW(lis.map((li) => { const s = li.querySelector("strong"); const num = s ? clean(inline(s)) : ""; if (s) s.remove(); return SECTION([P(num, "b-stat-n"), P(clean(inline(li)))], "b-stat"); }), Math.min(4, lis.length), "b-stats")];
 		},
 		proscons: (w, n) => {
 			const cols = [];
@@ -673,15 +686,6 @@
 				else if (cur) cur.a.push(...w.el(ch));
 			}
 			return [FAQ(items, t)];
-		},
-		"faq-rankmath": (w, n, t) => {
-			const items = [];
-			let cur = null;
-			for (const ch of elKids(n)) {
-				if (/^h[2-6]$/.test(tag(ch))) { cur = { q: clean(inline(ch)), a: [] }; items.push(cur); }
-				else if (cur) cur.a.push(clean(inline(ch)));
-			}
-			return [FAQ(items, t, true)];
 		},
 		image: (w, n, t) => {
 			const f = n.querySelector("img");
