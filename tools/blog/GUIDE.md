@@ -23,7 +23,35 @@ in Astra Child. A post never carries its own colours, sizes or `<style>`.
    focus keyword. Publish.
 4. **Check** the post on a computer and a phone.
 
-Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons) and **VuloPilot** (the FAQ block).
+Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons), **Spectra** (Ultimate Addons for
+Gutenberg: info boxes, icon lists, timeline, counters, notices) and **VuloPilot** (the FAQ block).
+
+## The design step: every section a design that fits it, each design once per post
+
+The Builder (and the converter of existing posts) gives each section the design that matches what it IS, and uses
+each design at most once in a post. When a post has two sections of the same kind, the second gets the kind's other
+design, or stays plain text when that would not fit: no look repeats, and nothing gets a design that misreads it.
+It is the same for every website: only the website's colours, fonts and corner radius differ.
+
+| The section is … | First | Then | Then |
+|---|---|---|---|
+| titled points (reasons, features, options: "**Title** text") | icon cards (Spectra Info Box, `b-reasons`) | term rows (`b-defs`) | Kadence cards (`b-cards`) |
+| titled points under a heading about mistakes, risks, trade-offs | warning list (Spectra Icon List, `b-tradeoffs`) | `b-mistakes` | plain |
+| steps (numbered, titled) | timeline (Spectra Content Timeline, `b-switch`) | step cards (`b-cards-steps`) | `list-number` |
+| a list of points | ticked grid (Spectra Icon List, `b-checks`) | plain list | |
+| a to-do list ("Before you launch, check:") | check box (`background-white-list`) | ticked grid | plain |
+| tags (items of 1–4 words) | `b-chips` | plain list | |
+| questions | `b-ask` | `question-list` | plain |
+| a note, tip, example | notice (Spectra Inline Notice, `b-notice`) | `b-callout` | plain |
+| quoted lines | pull quote (`is-style-large`) | plain | |
+| numbers (`::: stats`) | counters on a dark panel (Spectra Counter, `b-math`) | `b-stats` | |
+| links only | link chips (Spectra Buttons, `b-links`) | plain | |
+| titled check lists side by side | list cards (Spectra grid, `b-listcards`) | plain | |
+| tables | brand header (`b-compare`) | dark header (`b-compare-alt`) | lines (`b-compare-lines`), then plain |
+| panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-cta` / `b-outline` | plain |
+| "Conclusion" / "Wrapping up" section | closing panel (`b-cta`) | | |
+
+Yes/No cells of a table become green / red / amber labels.
 
 ## What each section becomes
 
@@ -61,6 +89,8 @@ Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons) and *
 | `::: cta Title` | Kadence Section + Kadence Advanced Button | `b-cta` |
 | `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
 | `::: html` | Custom HTML | — (only when nothing else fits) |
+| `::: pick` | Spectra Container grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
+| `::: links Label` | Spectra Buttons | `b-links`: `-` items, each one `[Text](url)` |
 
 `blog-sections.html` is `blog-template.md` converted: paste it into a draft post to see every section on a website.
 
@@ -75,5 +105,6 @@ stays the same on every post.
 
 `<site>/<slug>.html` (one folder per website) is every live post converted into this structure; `<site>/README.md`
 lists them with their links. To switch a post: open it → ⋮ → Code editor → select all → paste the file → Exit code
-editor → Update. Pictures that a website drew with HTML (app windows, logs, bars on VuloMail and VuloForm) cannot
+editor → Update. Posts designed by hand (`tools/blog/drafts/<site>/<slug>.html`) are kept as they are.
+Pictures that a website drew with HTML (app windows, logs, bars on VuloMail and VuloForm) cannot
 become blog sections: README.md lists each one per post. Replace them with an image if the post needs them.

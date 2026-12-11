@@ -723,7 +723,7 @@
 		for (const n of Array.from(doc.body.childNodes)) {
 			if (isEl(n) && n.hasAttribute("data-md")) {
 				const kind = n.getAttribute("data-md"), title = n.getAttribute("data-title");
-				const f = MD[kind];
+				const f = MD[kind] || (root.BlogBlocks.sections || {})[kind];
 				if (!f) { notes.push(`Unknown section ":::${kind}": written as normal blocks.`); out.push(...w.blocks(n.childNodes)); continue; }
 				out.push(...f(w, n, title));
 				continue;
@@ -734,5 +734,9 @@
 		return { code: out.join("\n\n") + "\n", notes: notes.concat(w.notes), meta };
 	}
 
-	root.BlogBlocks = { fromHTML, fromMarkdown, mdToHTML };
+	root.BlogBlocks = {
+		fromHTML, fromMarkdown, mdToHTML,
+		/* For tools/blog/design.js (the design step) and its Markdown sections. */
+		kit: { B, P, H, LI, LIST, SECTION, ROW, CARDS, ID, esc, escAttr, textOf, inline, clean, elKids, tag, txt },
+	};
 })(typeof window !== "undefined" ? window : globalThis);

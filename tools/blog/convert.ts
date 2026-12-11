@@ -7,7 +7,9 @@
  * /wp-json/wp/v2/posts?per_page=100&_fields=id,slug,link,date,title,excerpt,content,categories,featured_media) and
  * writes theme/kadence-code/blog/<site>/<slug>.html (the block code to paste in the post's Code editor) and
  * theme/kadence-code/blog/<site>/README.md (every post: title, link, category, excerpt, and what was left out).
- * The conversion runs in headless Chrome (the same code as the offline builder, tools/blog/builder.html).
+ * The conversion runs in headless Chrome (the same code as the offline builder, tools/blog/builder.html): blocks.js,
+ * then design.js (Spectra and Kadence designs, each at most once per post).
+ * A post designed by hand, tools/blog/drafts/<site>/<slug>.html, is used as it is (its .js beside it made it in the editor).
  */
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
@@ -65,6 +67,7 @@ for (const domain of domains) {
 		"",
 		"Each file is one post's content. In WordPress: open the post → ⋮ → Code editor → select all → paste the file → Exit code editor → Update.",
 		"The design comes from the theme (assets/single-post/single-post.css): nothing in the code sets a colour or a size.",
+		"Needs the Kadence Blocks, Spectra (Ultimate Addons for Gutenberg) and VuloPilot plugins active. Each post uses every design at most once.",
 		"",
 		"| Post | File | Category | Left out |",
 		"|---|---|---|---|",
@@ -72,7 +75,8 @@ for (const domain of domains) {
 	let left = 0;
 	const done = await blogBlocks(new Map(list.map((p) => [p.slug, p.content.rendered])));
 	for (const p of list) {
-		const r = done.get(p.slug)!;
+		const hand = join(import.meta.dirname, "drafts", site, `${p.slug}.html`);
+		const r = existsSync(hand) ? { code: readFileSync(hand, "utf8"), notes: [] } : done.get(p.slug)!;
 		writeFileSync(join(dir, `${p.slug}.html`), r.code);
 		left += r.notes.length;
 		const cat = p.categories.map((c) => cats[c]).filter(Boolean).join(", ");

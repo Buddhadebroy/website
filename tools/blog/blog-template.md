@@ -144,6 +144,16 @@ A picture without a box:
 
 ![What the picture shows](https://example.com/wp-content/uploads/picture.png "Caption under the picture")
 
+::: pick
+- You only send email and want the biggest free feature set → **FluentSMTP**
+- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**
+:::
+
+::: links Compare them directly
+- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)
+- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)
+:::
+
 ::: video
 https://www.youtube.com/watch?v=VIDEO_ID
 :::

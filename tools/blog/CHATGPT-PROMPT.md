@@ -51,6 +51,8 @@ featured image: <URL if I gave one, else leave empty>
 | `::: cards` | 2–6 options, features or reasons | `### Card title` + text, per card |
 | `::: stats` | numbers | `- **98%** label` |
 | `::: proscons` | pros and cons | `### Pros` + `-` items, `### Cons` + `-` items |
+| `::: pick` | "which one should you pick" | `- If you need … → **Pick**` (a `★` first marks the recommended one) |
+| `::: links Label` | a row of related links | `- [Text](url)` |
 | `::: compare` | a comparison table | one Markdown table |
 | `::: image Title` | a picture in a box | `![alt](url)` + a line of caption |
 | `::: video` | a YouTube/Vimeo video | the URL |

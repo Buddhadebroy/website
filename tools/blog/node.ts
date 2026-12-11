@@ -8,6 +8,11 @@ import { join } from "node:path";
 import puppeteer from "puppeteer-core";
 import { chromePath } from "../kadence/capture.ts";
 
+/** blocks.js, then design.js (the design step: Spectra and Kadence designs, each once per post). */
+const load = async (page: { addScriptTag: (o: { content: string }) => Promise<unknown> }) => {
+	for (const f of ["blocks.js", "design.js"]) await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, f), "utf8") });
+};
+
 export type BlogResult = { code: string; notes: string[] };
 
 export async function blogBlocks(html: Map<string, string>): Promise<Map<string, BlogResult>> {
@@ -17,7 +22,7 @@ export async function blogBlocks(html: Map<string, string>): Promise<Map<string,
 	try {
 		const page = await browser.newPage();
 		await page.setContent("<!doctype html><html><body></body></html>");
-		await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, "blocks.js"), "utf8") });
+		await load(page);
 		for (const [key, h] of html) out.set(key, (await page.evaluate(`BlogBlocks.fromHTML(${JSON.stringify(h)})`)) as BlogResult);
 	} finally {
 		await browser.close();
@@ -31,7 +36,7 @@ export async function blogMarkdown(md: string): Promise<BlogResult & { meta: Rec
 	try {
 		const page = await browser.newPage();
 		await page.setContent("<!doctype html><html><body></body></html>");
-		await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, "blocks.js"), "utf8") });
+		await load(page);
 		return (await page.evaluate(`BlogBlocks.fromMarkdown(${JSON.stringify(md)})`)) as BlogResult & { meta: Record<string, string> };
 	} finally {
 		await browser.close();

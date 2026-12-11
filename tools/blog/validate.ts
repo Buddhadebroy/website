@@ -21,6 +21,7 @@ await p.goto(`${DEV_URL}/wp-admin/post-new.php`, { waitUntil: "networkidle2", ti
 await p.waitForFunction("window.wp && wp.blocks && wp.blocks.getBlockTypes().length > 50", { timeout: 120000 });
 // Plugins' blocks (the VuloPilot FAQ …) register a little later than the core ones.
 await p.waitForFunction("wp.blocks.getBlockType('vulopilot/faq')", { timeout: 20000 }).catch(() => console.log("note: the VuloPilot FAQ block is not registered here: " + "its blocks show as unknown"));
+await p.waitForFunction("wp.blocks.getBlockType('uagb/info-box')", { timeout: 20000 }).catch(() => console.log("note: Spectra (Ultimate Addons for Gutenberg) is not active here: its blocks show as unknown"));
 let bad = 0;
 for (const f of files) {
 	const code = readFileSync(f, "utf8");

@@ -298,6 +298,7 @@
 .sp-content .b-dark { padding: 26px 28px; border-radius: var(--sp-radius); background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 82%, transparent); }
 .sp-content .b-dark :is(h2, h3, h4, strong) { color: var(--sp-bg); }
 .sp-content .b-dark .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+.sp-content .b-dark .b-key { border-left-color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); color: var(--sp-bg); }
 .sp-content .b-dark a:not(.wp-block-button__link) { color: var(--sp-bg); }
 .sp-content .b-dark li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 
@@ -381,7 +382,7 @@
 .sp-content .b-reason .uagb-ifb-icon-wrap { display: inline-grid; place-items: center; width: 46px; height: 46px; grid-row: 1 / 3; margin: 0; border-radius: var(--sp-radius-sm); background: var(--sp-tint); }
 .sp-content .b-reason .uagb-ifb-icon-wrap svg { width: 20px; height: 20px; fill: var(--sp-accent); }
 .sp-content .b-reason .uagb-ifb-title { margin: 0 0 6px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
-.sp-content .b-reason .uagb-ifb-desc { margin: 0; color: var(--sp-muted); font-size: 15px; line-height: 1.6; }
+.sp-content .b-reason .uagb-ifb-desc { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.65; }
 
 .sp-content :is(.b-yes, .b-no, .b-meh) { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .sp-content .b-yes { background: color-mix(in srgb, #12b76a 14%, var(--sp-bg)); color: #067647; }
@@ -439,7 +440,7 @@
 .sp-content .b-notice .uagb-notice-close-button { display: none; }
 .sp-content .b-notice .uagb-notice-title { margin: 0; padding: 12px 20px; background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
 .sp-content .b-notice .uagb-notice-title::before { content: "✓"; margin-right: 8px; }
-.sp-content .b-notice .uagb-notice-text { padding: 16px 20px; background: none; color: var(--sp-text); }
+.sp-content .b-notice .uagb-notice-text { padding: 16px 20px; border: 0; background: none; color: var(--sp-text); }
 .sp-content .b-notice .uagb-notice-text p { margin: 0; font-size: 16px; line-height: 1.65; }
 
 .sp-content .b-pick-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
@@ -452,8 +453,46 @@
 .sp-content .b-pick-card.is-best::after { content: "Our pick"; position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px; background: var(--sp-bg); color: var(--sp-accent); font-size: 12px; font-weight: 800; }
 .sp-content .b-pick-card.is-best :is(.b-pick-need, .uagb-heading-text), .sp-content .b-pick-card.is-best .uagb-heading-text::before { color: var(--sp-bg); }
 .sp-content .b-pick-card.is-best .b-pick-need::before { color: color-mix(in srgb, var(--sp-bg) 70%, transparent); }
+
+/* More looks of the design step (tools/blog/design.js), each at most once per post:
+ *   .b-checks          Spectra Icon List: a grid of ticked lines        ul.b-defs     "<strong>Term</strong> text" rows
+ *   .b-listcards       Spectra grid of .b-listcard (title + check list)  .b-outline    a box with an outline only
+ *   .b-compare-alt     table with a dark header                          .b-compare-lines   table of lines only */
+.sp-content .b-checks { margin: 0 0 28px; }
+.sp-content .b-checks .uagb-icon-list__wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.sp-content .b-checks .wp-block-uagb-icon-list-child { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius-sm); background: var(--sp-bg); }
+.sp-content .b-checks .uagb-icon-list__source-wrap { flex: none; align-self: flex-start; margin-top: 3px; }
+.sp-content .b-checks .uagb-icon-list__source-wrap svg { width: 18px; height: 18px; fill: #12b76a; }
+.sp-content .b-checks .uagb-icon-list__label { color: var(--sp-head); font-size: 16px; line-height: 1.55; }
+
+.sp-content ul.b-defs { margin: 8px 0 28px; padding: 0; border-top: 2px solid var(--sp-head); list-style: none; }
+.sp-content ul.b-defs > li { position: relative; margin: 0; padding: 16px 0 16px 230px; border-bottom: 1px solid var(--sp-line); color: var(--sp-text); font-size: 16px; line-height: 1.65; }
+.sp-content ul.b-defs > li::marker { content: none; }
+.sp-content ul.b-defs > li > strong:first-child { position: absolute; top: 16px; left: 0; width: 205px; color: var(--sp-head); font-size: 17px; line-height: 1.45; }
+
+.sp-content .b-listcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px; padding: 0; }
+.sp-content .b-listcard { display: block; padding: 20px 22px; border: 1px solid var(--sp-line); border-top: 3px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-listcard :is(h3, .wp-block-kadence-advancedheading) { margin: 0 0 8px; font-size: 18px; }
+.sp-content .b-listcard ul.b-checklist { margin: 0; }
+.sp-content .b-listcard ul.b-checklist > li { padding: 7px 0 7px 30px; font-size: 15px; }
+.sp-content .b-listcard ul.b-checklist > li::before { top: 11px; width: 16px; height: 16px; }
+
+.sp-content .b-outline { margin: 32px 0; padding: 22px 24px; border: 2px solid color-mix(in srgb, var(--sp-accent) 30%, var(--sp-line)); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-outline > .kt-inside-inner-col > :first-child { margin-top: 0; }
+.sp-content .b-outline > .kt-inside-inner-col > :last-child { margin-bottom: 0; }
+
+.sp-content .b-compare :is(th, td) { overflow-wrap: normal; word-break: normal; }
+.sp-content .b-compare-alt th { background: var(--sp-dark); }
+.sp-content .b-compare-alt tbody tr:nth-child(even) td { background: transparent; }
+.sp-content .b-compare-alt tbody tr:hover td { background: var(--sp-tint); }
+.sp-content .b-compare-lines table { border: 0; border-radius: 0; }
+.sp-content .b-compare-lines th { border-bottom: 2px solid var(--sp-accent); background: transparent; color: var(--sp-head); font-size: 13px; letter-spacing: .06em; text-transform: uppercase; }
+.sp-content .b-compare-lines :is(th, td) { padding-left: 0; }
+.sp-content .b-compare-lines tbody tr:nth-child(even) td { background: transparent; }
 @media (max-width: 767px) {
-	.sp-content :is(.b-counts, .b-pick) { grid-template-columns: minmax(0, 1fr); }
+	.sp-content ul.b-defs > li { padding-left: 0; }
+	.sp-content ul.b-defs > li > strong:first-child { position: static; display: block; width: auto; margin-bottom: 4px; }
+	.sp-content :is(.b-counts, .b-pick, .b-listcards) { grid-template-columns: minmax(0, 1fr); }
 	.sp-content .b-count, .sp-content .b-count:first-child { padding: 14px 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--sp-bg) 16%, transparent); }
 	.sp-content .b-count:first-child { border-top: 0; padding-top: 0; }
 	.sp-content .b-math { padding: 24px 22px; }
