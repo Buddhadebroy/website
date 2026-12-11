@@ -79,7 +79,7 @@ function modulePage(m: Module, ctx: SiteContext) {
     <div class="rv" aria-hidden="true">${m.mock}</div>
   </div>
   <div class="wrap">
-    <div class="qr rv"><div class="qr-c"><strong>10,000+</strong><span>active installations</span></div><div class="qr-c"><strong>4.8<i class="qr-st">{i:star}{i:star}{i:star}{i:star}{i:star}</i></strong><span>rating on WordPress.org</span></div><div class="qr-c"><strong>${fs.length}</strong><span>${m.name} features${both ? `, ${nf} of them free` : ", all in Pro"}</span></div><div class="qr-c"><strong>6</strong><span>modules in one plugin</span></div></div>
+    <div class="qr rv"><div class="qr-c"><span class="qr-i">{i:users}</span><strong>10,000+</strong><span>active installations</span></div><div class="qr-c"><span class="qr-i">{i:star}</span><strong>4.8<i class="qr-st">{i:star}{i:star}{i:star}{i:star}{i:star}</i></strong><span>rating on WordPress.org</span></div><div class="qr-c"><span class="qr-i">{i:list}</span><strong>${fs.length}</strong><span>${m.name} features${both ? `, ${nf} free` : ", all in Pro"}</span></div><div class="qr-c"><span class="qr-i">{i:layers}</span><strong>6</strong><span>modules in one plugin</span></div></div>
   </div>
 </section>
 
