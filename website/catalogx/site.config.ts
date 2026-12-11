@@ -66,7 +66,7 @@ function modulePage(m: Module, ctx: SiteContext) {
   const rel =
     others.slice(0, 7).map((x) => `<a class="rs rv" href="${x.slug}.html"><span class="ico">{i:${x.icon}}</span><div><b>${x.name}</b><small>Explore ${x.name}</small></div></a>`).join("") +
     '<a class="rs rv" href="features.html" style="background:var(--p-50);border-color:var(--p-100)"><span class="ico" style="background:var(--p);color:#fff">{i:list}</span><div><b>All features</b><small>Filter by module</small></div></a>';
-  return `<section class="phero">
+  return `<section class="phero plain">
   <div class="wrap phero-in">
     <div class="rv">
       <div class="crumbs"><a href="index.html">Home</a>/<a href="features.html">Features</a>/<span>${m.name}</span></div>
@@ -77,6 +77,9 @@ function modulePage(m: Module, ctx: SiteContext) {
       <div class="pz-assure qz-assure"><span>{i:check} ${both ? "Free to start" : "Included in CatalogX Pro"}</span><span>{i:check} Works with your theme</span><span>{i:check} No code needed</span></div>
     </div>
     <div class="rv" aria-hidden="true">${m.mock}</div>
+  </div>
+  <div class="wrap">
+    <div class="qr rv"><div class="qr-c"><strong>10,000+</strong><span>active installations</span></div><div class="qr-c"><strong>4.8<i class="qr-st">{i:star}{i:star}{i:star}{i:star}{i:star}</i></strong><span>rating on WordPress.org</span></div><div class="qr-c"><strong>${fs.length}</strong><span>${m.name} features${both ? `, ${nf} of them free` : ", all in Pro"}</span></div></div>
   </div>
 </section>
 
