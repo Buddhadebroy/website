@@ -102,6 +102,9 @@
 .sp-content pre { overflow: auto; margin: 28px 0; padding: 20px 22px; border-radius: var(--sp-radius); background: var(--sp-dark); color: var(--sp-bg); font-size: 15px; line-height: 1.6; }
 .sp-content pre code { background: none; color: inherit; }
 .sp-content .wp-block-table { margin: 32px 0; overflow-x: auto; }
+/* Astra: a shadow on every figure of a post and space under tables: not in the blog design. */
+.sp .sp-content :is(figure, img) { box-shadow: none; }
+.sp .sp-content .wp-block-table table { margin: 0; }
 .sp-content table { width: 100%; border-collapse: collapse; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); font-size: 16px; line-height: 1.5; }
 .sp-content :is(th, td) { padding: 12px 16px; border: 1px solid var(--sp-line); text-align: left; vertical-align: top; }
 .sp-content th { background: var(--sp-soft); color: var(--sp-head); font-weight: 700; }
@@ -109,7 +112,7 @@
 .sp-share-end { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--sp-line); }
 
 /* ---- FAQ (VuloPilot FAQ block) ---------------------------------------------------------------------------------- */
-.sp-content .vulopilot-faq { display: grid; gap: 12px; margin: 0 0 24px; }
+.sp-content .vulopilot-faq.vulopilot-faq { display: grid; gap: 12px; max-width: none; margin: 0 0 24px; padding: 0; }
 .sp-content .vulopilot-faq__item { margin: 0; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); transition: border-color .2s, box-shadow .2s; }
 .sp-content .vulopilot-faq__item[open] { border-color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); box-shadow: 0 8px 24px color-mix(in srgb, var(--sp-head) 7%, transparent); }
 .sp-content .vulopilot-faq__question { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 18px 22px; color: var(--sp-head); font-size: 17px; font-weight: 700; line-height: 1.45; list-style: none; cursor: pointer; }
@@ -264,12 +267,13 @@
  *   p.b-lead        larger opening paragraph          p.b-key       highlighted line in the brand colour
  *   .b-box          soft panel (any content)          .b-dark       dark panel (.b-label first)
  *   ul.b-checklist  ☐ list (also inside .background-white-list)
- *   .b-cards > .b-card      cards: h3 + text (.b-cards-steps: numbered)
- *   .b-stats > .b-stat      numbers: p.b-stat-n + label
- *   .wp-block-columns.b-proscons   two boxes side by side (first: good, second: bad)
+ *   Kadence Row Layout .b-cards  → Sections .b-card      cards: h3 + text (.b-cards-steps: numbered)
+ *   Kadence Row Layout .b-stats  → Sections .b-stat      numbers: p.b-stat-n + label
+ *   Kadence Row Layout .b-proscons → 2 Sections           first: good (green), second: bad (red)
  *   .wp-block-table.b-compare      comparison table: brand-coloured header, bold first column
- *   .b-faq          FAQ: heading + Details blocks (or the Rank Math FAQ block)
- *   .b-cta          closing box with a heading, text and buttons
+ *   FAQ: Kadence Advanced Heading (H2) + the VuloPilot FAQ block (.vulopilot-faq)
+ *   Kadence Section .b-cta + Kadence Advanced Button     closing box
+ * Boxes (.b-callout, .b-box, .b-dark, .b-takeaways, .b-ask, .b-mistakes, .background-white-list) are Kadence Sections.
  */
 .sp-content :is(.b-box, .b-dark, .b-cards, .b-stats, .b-faq, .b-cta, .b-proscons) { margin: 32px 0; }
 /* Kadence Sections (kadence/column): no space above the first block or below the last. */

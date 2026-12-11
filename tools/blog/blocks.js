@@ -565,6 +565,8 @@
 				}
 				const ind = m[1].length;
 				if (ind < indent) break;
+				// A numbered list right after a bullet list (or the other way round): a new list.
+				if (ind === indent && /\d/.test(m[2]) !== ordered) break;
 				if (ind > indent) { items[items.length - 1].sub += list(ind); continue; }
 				items.push({ text: m[3], sub: "" });
 				i++;
@@ -599,8 +601,10 @@
 				if (/^\s*>/.test(l)) {
 					const q = [];
 					while (i < lines.length && /^\s*>/.test(lines[i])) q.push(lines[i++].replace(/^\s*>\s?/, ""));
+					// "— Name" on the last line: the citation.
+					const by = q.length > 1 && /^\s*(—|--|–)\s*\S/.test(q[q.length - 1]) ? q.pop().replace(/^\s*(—|--|–)\s*/, "") : "";
 					const paras = q.join("\n").split(/\n\s*\n/).map((p) => `<p>${mdInline(p.replace(/\n/g, " "))}</p>`).join("");
-					html.push(`<blockquote>${paras.replace(/<p>(—|--|–)\s*([^<]*)<\/p>$/, "<cite>$2</cite>")}</blockquote>`);
+					html.push(`<blockquote>${paras}${by ? `<cite>${mdInline(by)}</cite>` : ""}</blockquote>`);
 					continue;
 				}
 				if (/^\s*\|/.test(l) && i + 1 < lines.length && /^\s*\|?\s*:?-{2,}/.test(lines[i + 1])) {
