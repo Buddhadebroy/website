@@ -36,7 +36,10 @@ defined( 'ABSPATH' ) || exit;
 		</div>
 	</div></div>
 
-	<span class="mt-6 block w-full rounded-xl bg-navy py-3.5 text-center font-semibold text-white">Next →</span>
+	<div class="mt-6 flex items-center justify-between gap-2 border-t border-line pt-4 text-xs text-ink-soft">
+		<span class="flex items-center gap-1.5"><span class="h-2 w-2 rounded-full bg-mint"></span>Saved as you type</span>
+		<span class="flex items-center gap-1.5">Next: order details <span class="h-1.5 w-1.5 rounded-full bg-line"></span></span>
+	</div>
 </div>
 </div>		</div>
 	</div>
