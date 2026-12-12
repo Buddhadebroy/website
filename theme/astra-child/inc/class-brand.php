@@ -284,7 +284,12 @@ final class Astra_Child_Brand {
 		if ( ! isset( $this->cache['_graphic_markers'] ) ) {
 			$markers = array();
 			foreach ( glob( $this->graphics_dir . '/*/graphic.php' ) ?: array() as $file ) {
-				if ( preg_match( '/-graphic-([a-z0-9-]+)/', (string) file_get_contents( $file ), $m ) ) { // phpcs:ignore WordPress.WP.AlternativeFunctions
+				$code = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+				if ( preg_match( '/-graphic-([a-z0-9-]+)/', $code, $m ) ) {
+					$markers[ $m[1] ][] = basename( dirname( $file ) );
+				}
+				// The class of a graphic made from an earlier theme's part ("vm-graphic vm-g-postmark"): that part.
+				if ( preg_match( '/class="[a-z]+-graphic\s+[a-z]+-g-([a-z0-9-]+)/', $code, $m ) ) {
 					$markers[ $m[1] ][] = basename( dirname( $file ) );
 				}
 			}

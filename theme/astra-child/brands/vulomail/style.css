@@ -169,3 +169,18 @@
 @media (min-width: 922px) { .sp { --sp-header: 80px; } }
 /* Blog posts and lists: the site's font (its pages set it on their own sections; Astra's body font is the default). */
 .sp, .sp :is(h1, h2, h3, h4, h5, h6, .sp-title) { font-family: var(--font-nunito, "Nunito"), ui-sans-serif, system-ui, sans-serif; }
+
+/* "On this page" menus (nav[data-vm-spy], Features …): the site's text links with a line on the left and the red
+   bar that follows the section in view (the site's JS moves .vm-spy-bar and sets each link's colour). The converter
+   made each link a Kadence button: without this they show as filled buttons. */
+[data-vm-spy] .wp-block-kadence-advancedbtn.kit-btns { display: block !important; margin: 0; padding: 0; gap: 0; }
+[data-vm-spy] .kb-button[data-vm-spy-link],
+[data-vm-spy] .kb-button[data-vm-spy-link]:hover,
+[data-vm-spy] .kb-button[data-vm-spy-link]:focus { display: block; width: 100%; margin: 0; padding: 6px 0 6px 16px; border: 0; border-radius: 0; background: none; box-shadow: none; font-size: 14px; line-height: 20px; text-align: left; }
+[data-vm-spy] .kb-button[data-vm-spy-link]:hover { color: var(--ink); }
+[data-vm-spy] .kb-button[data-vm-spy-link] .kt-btn-inner-text { padding: 0; }
+[data-vm-spy] .vm\:border-l > .kt-inside-inner-col { position: relative; border-left: 1px solid var(--line); }
+/* The JS places the red bar at the link's parent (here the button wrapper): measured from the list, not each item. */
+[data-vm-spy] .vm\:border-l > .kt-inside-inner-col > .wp-block-kadence-column:not(.vm-spy-bar),
+[data-vm-spy] .vm\:border-l > .kt-inside-inner-col > .wp-block-kadence-column:not(.vm-spy-bar) > .kt-inside-inner-col { position: static; }
+[data-vm-spy] .vm-spy-bar.vm-spy-bar { position: absolute; margin: 0; padding: 0; z-index: 1; top: 0; left: -1px; width: 2px; background: var(--red); transition: transform .3s ease, height .3s ease; }

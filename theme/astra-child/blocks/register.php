@@ -117,8 +117,14 @@ add_action(
 					$wrapper = new WP_HTML_Tag_Processor( '<div ' . get_block_wrapper_attributes() . '>' );
 					$wrapper->next_tag();
 					$id = $wrapper->get_attribute( 'id' );
+					// "part": the name the same block had in a brand's earlier theme (VuloMail 1.x: vulomail/graphic
+					// {"part":"postmark"}); graphic_folder() finds the converted graphic made from it.
+					$name = (string) ( $attributes['name'] ?? '' );
+					if ( '' === $name && ! empty( $attributes['part'] ) ) {
+						$name = (string) $attributes['part'];
+					}
 					return $runtime->graphic(
-						(string) ( $attributes['name'] ?? '' ),
+						$name,
 						array(
 							'class' => (string) $wrapper->get_attribute( 'class' ),
 							'style' => trim( (string) $wrapper->get_attribute( 'style' ) . ( $w ? ";max-width:{$w}px;margin-inline:auto" : '' ), ';' ),
