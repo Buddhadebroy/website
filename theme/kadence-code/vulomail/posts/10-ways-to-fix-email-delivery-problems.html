@@ -1,0 +1,2309 @@
+<!-- wp:paragraph {"className":"b-intro"} -->
+<p class="b-intro">Your WordPress website doesn’t just publish content or process orders. <mark>It communicates with people.</mark></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">Every time someone creates an account, submits a contact form, places an order, requests a password reset, or subscribes to your newsletter, your website may need to send an email.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">But what happens when those emails stop working?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">A missing notification might look like a small technical issue. In reality, it can create a chain of business problems:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0011","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0002","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0002 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0001"} -->
+<h3 class="kt-adv-headingb2e3732_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0001">01</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Customers don’t receive order confirmations and start contacting support.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0004","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0004 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0003"} -->
+<h3 class="kt-adv-headingb2e3732_0003 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0003">02</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>New users cannot activate their accounts.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0006","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0006 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0005"} -->
+<h3 class="kt-adv-headingb2e3732_0005 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0005">03</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Visitors submit contact forms, but your team never receives their inquiries.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0008","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0008 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0007"} -->
+<h3 class="kt-adv-headingb2e3732_0007 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0007">04</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Customers miss important subscription or payment notifications.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0010","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0010 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0009"} -->
+<h3 class="kt-adv-headingb2e3732_0009 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0009">05</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Website administrators remain unaware of important activities.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">The frustrating part is that WordPress doesn’t always show an obvious error when an email fails to reach its destination.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">The problem might be your WordPress configuration, hosting server, SMTP connection, sender address, or email authentication.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">Let’s understand how WordPress email works and, more importantly, how to fix the problem without randomly changing settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0012"} -->
+<h2 class="kt-adv-headingb2e3732_0012 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0012">First, understand how WordPress sends emails</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Before troubleshooting, you need to understand one important thing: WordPress doesn’t automatically operate a dedicated email server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It uses a function called <code>wp_mail()</code> to process email requests from WordPress core, themes, and compatible plugins.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here’s how the process generally works:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The important distinction is that generating an email and successfully delivering it are two different things.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>wp_mail()</code>returns <strong>true</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>According to the official WordPress documentation, a successful return from <code>wp_mail()</code> does not automatically mean the recipient received the message. It indicates that the sending method processed the request without reporting an error.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is why your troubleshooting should examine the entire sending process rather than just the WordPress dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 02</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0013"} -->
+<h2 class="kt-adv-headingb2e3732_0013 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0013">Why is WordPress not sending emails?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>There isn’t one universal reason. Different websites can experience similar symptoms for completely different reasons.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here are the most common causes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0034","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0015","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0015 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0014"} -->
+<h3 class="kt-adv-headingb2e3732_0014 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0014">Connection</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Incorrect SMTP settings</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress cannot connect to the email server</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0017","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0017 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0016"} -->
+<h3 class="kt-adv-headingb2e3732_0016 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0016">Hosting</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Hosting restrictions</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your hosting provider blocks or limits outgoing email</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0019","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0019 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0018"} -->
+<h3 class="kt-adv-headingb2e3732_0018 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0018">Server</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>PHP mail problems</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The default sending mechanism isn’t configured correctly</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0021","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0021 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0020"} -->
+<h3 class="kt-adv-headingb2e3732_0020 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0020">Sender</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Incorrect sender address</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The email service rejects or distrusts the sender</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0023","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0023 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0022"} -->
+<h3 class="kt-adv-headingb2e3732_0022 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0022">Authentication</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Missing SPF or DKIM</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The sending domain cannot be properly authenticated</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0025","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0025 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0024"} -->
+<h3 class="kt-adv-headingb2e3732_0024 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0024">Plugins</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Plugin conflicts</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another plugin interferes with email generation or sending</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0027","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0027 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0026"} -->
+<h3 class="kt-adv-headingb2e3732_0026 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0026">WooCommerce</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce settings</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Transactional email notifications are disabled or misconfigured</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0029","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0029 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0028"} -->
+<h3 class="kt-adv-headingb2e3732_0028 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0028">Provider</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Sending limits</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your provider temporarily blocks additional messages</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0031","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0031 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0030"} -->
+<h3 class="kt-adv-headingb2e3732_0030 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0030">Inbox</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Spam filtering</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The receiving server accepts the message but places it in spam</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0033","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0033 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0032"} -->
+<h3 class="kt-adv-headingb2e3732_0032 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0032">API</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Email API problems</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Authentication, permissions, or provider configuration prevents sending</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>The trick is to identify which stage is failing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Now let’s work through the fixes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 03</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0035"} -->
+<h2 class="kt-adv-headingb2e3732_0035 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0035">10 Ways to Fix WordPress Not Sending Emails</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 01/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0036"} -->
+<h3 class="kt-adv-headingb2e3732_0036 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0036">Check whether the email is actually missing</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Before changing SMTP settings or installing another plugin, confirm whether the email has genuinely disappeared.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sometimes the email was sent successfully but ended up somewhere other than the recipient’s primary inbox.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ask the recipient to check:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also, try sending an email to a different address.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, if your website sends an order confirmation to a Gmail address, test another address hosted by Outlook or a business email provider.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This helps establish whether the problem affects:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>One recipient.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A particular email provider.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>All outgoing emails from your website.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What the result tells you:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0041","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0038","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0038 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0037"} -->
+<h3 class="kt-adv-headingb2e3732_0037 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0037">If</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If emails reach one provider but not another, investigate recipient-side filtering, authentication, and sender reputation.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0040","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0040 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0039"} -->
+<h3 class="kt-adv-headingb2e3732_0039 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0039">If</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If nobody receives emails, investigate the WordPress sending configuration first.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>Don’t immediately assume that WordPress is broken simply because a customer cannot find an email.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 02/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0042"} -->
+<h3 class="kt-adv-headingb2e3732_0042 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0042">Send a test email from WordPress</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>The next step is to determine whether your website can send an email independently of a particular plugin or customer workflow.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can do this using an email testing or SMTP plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A typical test involves:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0047","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0044","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0044 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0043"} -->
+<h3 class="kt-adv-headingb2e3732_0043 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0043">Email test<em>Plugin settings</em></h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Send to</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>you@example.com</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Send test email</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>✓</strong> Test email sent. Now check the inbox.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0046","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0046 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0045"} -->
+<h3 class="kt-adv-headingb2e3732_0045 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0045">Opening your WordPress dashboard.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Navigating to your email plugin’s testing section.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Entering an email address you can access.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sending a test message.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Checking whether the test succeeds.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Reviewing any error message returned by the sending service.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>Pay attention to the difference between these outcomes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0056","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0049","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0049 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0048"} -->
+<h3 class="kt-adv-headingb2e3732_0048 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0048">✕ Test</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Test email fails</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What it indicates</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Investigate the connection, authentication, or server configuration</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0051","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0051 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0050"} -->
+<h3 class="kt-adv-headingb2e3732_0050 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0050">✓ Test ✕ Inbox</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Test succeeds but no email arrives</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What it indicates</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Investigate provider acceptance, delivery, spam filtering, and recipient-side issues</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0053","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0053 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0052"} -->
+<h3 class="kt-adv-headingb2e3732_0052 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0052">✓ Test ✓ Inbox ✕ Forms</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Test email arrives but contact forms fail</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What it indicates</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Investigate the form plugin and its email configuration</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0055","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0055 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0054"} -->
+<h3 class="kt-adv-headingb2e3732_0054 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0054">✓ Test ✓ Inbox ✕ WooCommerce</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Test email arrives but WooCommerce emails fail</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What it indicates</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Investigate WooCommerce notification settings and order triggers</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>A test email is useful because it separates general sending problems from problems associated with individual plugins.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Practical tip Don’t stop at a success message. Open the recipient mailbox and confirm that the message actually arrived.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 03/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0057"} -->
+<h3 class="kt-adv-headingb2e3732_0057 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0057">Configure SMTP instead of relying on the default PHP mail function</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is one of the most important fixes for WordPress email problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>By default, WordPress uses <code>wp_mail()</code> with PHPMailer configured to use PHP’s internal mail mechanism. This depends on the server having a properly configured mail transfer agent or compatible mail environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Some hosting environments restrict outgoing mail or don’t provide a reliable sending configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>As a result, WordPress may generate emails without successfully sending them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is where SMTP becomes useful.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0058"} -->
+<h4 class="kt-adv-headingb2e3732_0058 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0058">What is SMTP?</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>SMTP stands for Simple Mail Transfer Protocol. It is the standard protocol used to send email between mail systems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Instead of depending on your hosting server’s default mail configuration, you connect WordPress to an email service that handles outgoing messages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0063","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0060","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0060 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0059"} -->
+<h3 class="kt-adv-headingb2e3732_0059 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0059">Default WordPress email sending</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>WordPress</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hosting mail</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Depends on the hosting environment’s mail configuration.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0062","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0062 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0061"} -->
+<h3 class="kt-adv-headingb2e3732_0061 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0061">SMTP-based email sending</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>WordPress</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SMTP service</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Uses a configured external email connection to handle sending.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0064"} -->
+<h4 class="kt-adv-headingb2e3732_0064 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0064">How to configure SMTP in WordPress</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>You’ll generally need the following details from your email provider:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0077","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0066","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0066 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0065"} -->
+<h3 class="kt-adv-headingb2e3732_0065 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0065">SMTP host.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>smtp.example.com</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0068","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0068 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0067"} -->
+<h3 class="kt-adv-headingb2e3732_0067 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0067">SMTP port.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>587</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0070","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0070 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0069"} -->
+<h3 class="kt-adv-headingb2e3732_0069 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0069">Username.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>orders@example.com</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0072","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0072 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0071"} -->
+<h3 class="kt-adv-headingb2e3732_0071 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0071">Password or app password.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>••••••••••••</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0074","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0074 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0073"} -->
+<h3 class="kt-adv-headingb2e3732_0073 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0073">Encryption method (SSL/TLS or STARTTLS).</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>TLS</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0076","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0076 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0075"} -->
+<h3 class="kt-adv-headingb2e3732_0075 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0075">Verified sender email address.</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>orders@example.com</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>The exact configuration depends on your provider.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, if you’re using a business email account, your provider will supply the appropriate SMTP server details. If you’re using a transactional email service, it may offer SMTP credentials or a direct API connection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Once you have these details:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0092","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0079","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0079 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0078"} -->
+<h3 class="kt-adv-headingb2e3732_0078 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0078">1</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Install and activate an SMTP or WordPress email management plugin.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0081","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0081 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0080"} -->
+<h3 class="kt-adv-headingb2e3732_0080 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0080">2</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Open its connection settings.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0083","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0083 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0082"} -->
+<h3 class="kt-adv-headingb2e3732_0082 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0082">3</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Select SMTP or your provider’s supported connection method.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0085","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0085 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0084"} -->
+<h3 class="kt-adv-headingb2e3732_0084 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0084">4</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Enter the required credentials.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0087","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0087 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0086"} -->
+<h3 class="kt-adv-headingb2e3732_0086 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0086">5</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Configure the sender name and email address.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0089","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0089 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0088"} -->
+<h3 class="kt-adv-headingb2e3732_0088 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0088">6</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Save the connection.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0091","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0091 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0090"} -->
+<h3 class="kt-adv-headingb2e3732_0090 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0090">7</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Send a test email.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>If the test fails, check the error message rather than repeatedly changing random settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Remember SMTP helps establish a reliable sending connection, but it doesn’t automatically guarantee inbox placement. Domain authentication, sender reputation, message quality, and recipient policies still matter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 04/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0093"} -->
+<h3 class="kt-adv-headingb2e3732_0093 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0093">Check your sender email address</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Here’s a mistake many WordPress website owners overlook.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your website might be sending emails using an address that doesn’t belong to your domain or isn’t authorized by your email provider.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your website domain</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>example.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>≠</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your configured sender address</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>randombusiness@gmail.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This mismatch can create authentication and trust problems.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Instead, use an address associated with your website’s domain, such as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>@<code>support@example.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>@<code>orders@example.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>@<code>notifications@example.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>@<code>hello@example.com</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, simply creating a domain-based email address isn’t enough. The address and domain must also be properly configured with the service responsible for sending messages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Check these settings:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>From Email</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The email address displayed as the sender.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>orders@example.com</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>From Name</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The business or website name displayed to recipients.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Example Store</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Force From Email</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If available, this setting makes compatible WordPress emails use your configured sender address instead of allowing individual plugins to override it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, a WooCommerce order confirmation should clearly identify your store rather than display an unfamiliar or generic sender.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This improves communication consistency and makes it easier for customers to recognize legitimate messages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 05/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0094"} -->
+<h3 class="kt-adv-headingb2e3732_0094 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0094">Verify your SPF, DKIM, and DMARC records</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If your SMTP connection works but emails still fail to reach recipients, investigate email authentication.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Email providers need ways to determine whether a message genuinely comes from the domain it claims to represent.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Three important authentication mechanisms help with this.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0101","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0096","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0096 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0095"} -->
+<h3 class="kt-adv-headingb2e3732_0095 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0095">SPF</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Sender Policy Framework</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SPF identifies which servers are authorized to send emails for your domain.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0098","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0098 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0097"} -->
+<h3 class="kt-adv-headingb2e3732_0097 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0097">DKIM</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>DomainKeys Identified Mail</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DKIM adds a cryptographic signature that receiving servers can verify against your domain’s published public key.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0100","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0100 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0099"} -->
+<h3 class="kt-adv-headingb2e3732_0099 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0099">DMARC</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Domain-based Message Authentication, Reporting and Conformance</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DMARC tells receiving servers how to handle messages that fail authentication checks and helps domain owners monitor potential impersonation.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0102"} -->
+<h4 class="kt-adv-headingb2e3732_0102 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0102">Why does this matter?</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Imagine your website sends an order confirmation from <code>orders@example.com</code> through an external email service.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The receiving server needs to establish whether that service is authorized to send messages using your domain.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Without appropriate authentication and alignment, messages may be rejected or filtered as spam.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0103"} -->
+<h4 class="kt-adv-headingb2e3732_0103 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0103">How to check email authentication</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0116","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0105","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0105 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0104"} -->
+<h3 class="kt-adv-headingb2e3732_0104 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0104">01</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Log in to your domain registrar or DNS hosting provider.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0107","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0107 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0106"} -->
+<h3 class="kt-adv-headingb2e3732_0106 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0106">02</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Open the DNS management section.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0109","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0109 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0108"} -->
+<h3 class="kt-adv-headingb2e3732_0108 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0108">03</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Locate your existing SPF record.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0111","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0111 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0110"} -->
+<h3 class="kt-adv-headingb2e3732_0110 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0110">04</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Check the DKIM configuration supplied by your email provider.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0113","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0113 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0112"} -->
+<h3 class="kt-adv-headingb2e3732_0112 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0112">05</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Verify your DMARC record.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0115","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0115 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0114"} -->
+<h3 class="kt-adv-headingb2e3732_0114 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0114">06</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Use your provider’s verification tools to confirm the records are valid.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>An example DMARC record might look like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>DNS record</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Type: TXT</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Host: _dmarc.example.com</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Value: v=DMARC1; p=none; rua=mailto:dmarc@example.com</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This is an illustrative monitoring policy, not a universal configuration. Your actual record should reflect your domain’s sending services and authentication requirements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Important Don’t create multiple SPF records for the same domain. If you’re adding another sending service, you generally need to update the existing SPF policy rather than publish a separate one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Gmail’s current sender guidelines require SPF or DKIM authentication for all senders to Gmail, with SPF, DKIM, and DMARC required for bulk senders. Authentication also doesn’t guarantee inbox placement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 06/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0117"} -->
+<h3 class="kt-adv-headingb2e3732_0117 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0117">Check whether your hosting provider is blocking outgoing emails</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Sometimes, the problem isn’t WordPress or your email plugin. It’s your hosting environment.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Hosting providers may restrict outgoing email to prevent spam, protect server reputation, or manage shared-server resources.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Some environments also restrict specific SMTP ports.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, your website might be configured to connect to an SMTP server through a port that your hosting provider blocks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here’s what you should check with your hosting provider:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0118","className":"background-white-list"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0118 background-white-list"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">New support ticket</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-checklist"} -->
+<ul class="wp-block-list b-checklist"><!-- wp:list-item -->
+<li>To: Hosting support</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Is outgoing PHP mail enabled?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Are SMTP connections permitted?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Which SMTP ports are supported?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Are there outgoing email limits?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Has your server IP been blocked?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Are there restrictions on external email services?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Are any server-level errors appearing in the logs?</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>If you receive a connection timeout, connection refused, or authentication-related error, the exact message can help narrow down the cause.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Don’t keep changing your SMTP password when the actual problem is a blocked network connection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Ask your hosting provider to confirm the permitted connection settings and whether your server can reach the email service.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 07/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0119"} -->
+<h3 class="kt-adv-headingb2e3732_0119 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0119">Check for conflicting WordPress plugins</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>WordPress websites rarely operate with just one plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You might have:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A contact form plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A membership plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A newsletter plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>An SMTP plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A security plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A custom notification plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>↓ ↓ ↓</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>wp_mail()</code><em>one shared sending process</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Most plugins that use WordPress’s standard <code>wp_mail()</code> function can share the same email-sending process.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, conflicts can occur when multiple plugins modify sender settings, intercept email requests, or attempt to configure the same mailer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here’s how to investigate:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0134","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0121","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0121 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0120"} -->
+<h3 class="kt-adv-headingb2e3732_0120 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0120">1</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Update WordPress, your active theme, and relevant plugins.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0123","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0123 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0122"} -->
+<h3 class="kt-adv-headingb2e3732_0122 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0122">2</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Review recently installed or updated plugins.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0125","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0125 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0124"} -->
+<h3 class="kt-adv-headingb2e3732_0124 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0124">3</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Check whether multiple email or SMTP plugins are active.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0127","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0127 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0126"} -->
+<h3 class="kt-adv-headingb2e3732_0126 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0126">4</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Inspect any email-related settings that might override sender details.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0129","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0129 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0128"} -->
+<h3 class="kt-adv-headingb2e3732_0128 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0128">5</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Test the website using a staging environment.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0131","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0131 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0130"} -->
+<h3 class="kt-adv-headingb2e3732_0130 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0130">6</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Temporarily deactivate suspected conflicting plugins one at a time, where safe.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0133","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0133 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0132"} -->
+<h3 class="kt-adv-headingb2e3732_0132 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0132">7</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Repeat the email test after each change.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>Avoid disabling all plugins on a live ecommerce website without preparation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A staging environment is a much safer place to investigate conflicts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Also remember that some plugins send emails through their own external services rather than <code>wp_mail()</code>. An SMTP plugin that handles standard WordPress email requests may not control those messages.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 08/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0135"} -->
+<h3 class="kt-adv-headingb2e3732_0135 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0135">Check WooCommerce email notification settings</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Running a WooCommerce store? Then you need to investigate the store’s transactional email configuration separately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WooCommerce sends several important customer notifications, including:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>New order notifications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Processing order emails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Completed order emails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Failed order notifications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Refunded order notifications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Customer account emails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Password reset notifications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If a customer places an order but never receives confirmation, don’t immediately assume that SMTP is responsible.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The notification itself may be disabled or incorrectly configured.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0136"} -->
+<h4 class="kt-adv-headingb2e3732_0136 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0136">How to check WooCommerce email settings</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0153","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards b-cards-steps"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0138","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0138 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0137"} -->
+<h3 class="kt-adv-headingb2e3732_0137 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0137">1</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Open your WordPress dashboard.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0140","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0140 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0139"} -->
+<h3 class="kt-adv-headingb2e3732_0139 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0139">2</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Navigate to WooCommerce → Settings → Emails.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0142","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0142 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0141"} -->
+<h3 class="kt-adv-headingb2e3732_0141 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0141">3</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Review the available email notifications.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0144","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0144 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0143"} -->
+<h3 class="kt-adv-headingb2e3732_0143 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0143">4</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Open the relevant notification.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0146","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0146 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0145"} -->
+<h3 class="kt-adv-headingb2e3732_0145 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0145">5</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Check whether it is enabled.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0148","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0148 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0147"} -->
+<h3 class="kt-adv-headingb2e3732_0147 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0147">6</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Verify the recipient address for administrator notifications.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0150","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0150 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0149"} -->
+<h3 class="kt-adv-headingb2e3732_0149 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0149">7</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Review the email subject and sender details.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0152","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0152 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0151"} -->
+<h3 class="kt-adv-headingb2e3732_0151 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0151">8</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Save your changes if necessary.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>You should also check the actual order status.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, an email associated with a completed order may not be triggered while the order is still processing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the customer receives a payment confirmation but not a shipping update, investigate the relevant order-status transition and notification rather than changing your entire SMTP configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A useful approach Test individual transactional email types. This helps you identify whether all WooCommerce emails are affected or only a specific notification.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 09/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0154"} -->
+<h3 class="kt-adv-headingb2e3732_0154 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0154">Check email sending limits and provider restrictions</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Your WordPress website may have been sending emails successfully until one day it suddenly stopped.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Why?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your email provider might have reached its sending limit or temporarily restricted the account.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Most email providers impose limits based on factors such as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Consider a membership website that sends registration confirmations, password resets, course updates, and subscription reminders.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>As the website grows, its email volume increases.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A sending configuration that worked for a small website may not be suitable for a much busier one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":4,"uniqueID":"b2e3732_0155"} -->
+<h4 class="kt-adv-headingb2e3732_0155 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0155">What should you do?</h4>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Check your provider’s dashboard for:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Provider dashboard<em>Check for</em></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Daily or hourly sending limits.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>1</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>API usage and quota.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>2</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Account suspension or verification notices.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>3</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SMTP authentication failures.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>4</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Temporary sending restrictions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>5</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Bounce and rejection reports.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>6</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you’re regularly reaching your provider’s limits, consider whether you need a different service or a sending plan that matches your website’s actual requirements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Don’t try to solve a provider quota problem by repeatedly resending the same emails. That can create duplicate messages and make the situation worse.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Fix 10/10</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0156"} -->
+<h3 class="kt-adv-headingb2e3732_0156 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0156">Monitor failed emails instead of waiting for customer complaints</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Here’s where many website owners make a long-term mistake.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>They fix an email problem, send one test message, see that it works, and move on.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But email reliability isn’t a one-time configuration task.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A password reset email might work today and fail tomorrow because an API key expires, a provider changes its authentication requirements, or a sending limit is reached.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Without visibility into email activity, you may not discover the problem until a customer contacts your support team.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is why email logging and monitoring matter.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>An email log helps you investigate:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0161","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0158","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0158 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0157"} -->
+<h3 class="kt-adv-headingb2e3732_0157 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0157">Order #1042 confirmation</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Failed</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><code>550 5.7.1 Sender not authorised</code></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Attempt 1 · Primary Attempt 2 · Backup</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0160","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0160 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0159"} -->
+<h3 class="kt-adv-headingb2e3732_0159 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0159">What a log answers</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Which email was generated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Who the intended recipient was.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When the sending attempt happened.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Which connection or provider was used.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Whether the provider accepted or rejected the message.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>What error was returned.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Whether another sending attempt was made.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>For example, imagine a customer says they never received an order confirmation.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Instead of asking them to place another order, you can investigate the email log.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the provider rejected the message, you can examine its error. If the provider accepted it, you can investigate the next stage of delivery.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This makes troubleshooting more systematic.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>One important distinction A status marked Sent usually means the sending provider accepted the message. It does not necessarily mean the recipient’s mail server accepted it, that it reached the mailbox, or that it landed in the inbox.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Good monitoring helps you understand what happened instead of assuming everything worked.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 04</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0162"} -->
+<h2 class="kt-adv-headingb2e3732_0162 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0162">How to identify the actual WordPress email problem</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you’ve gone through the ten fixes and still aren’t sure what is happening, use this troubleshooting table.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0181","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0164","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0164 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0163"} -->
+<h3 class="kt-adv-headingb2e3732_0163 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0163">No WordPress emails work</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SMTP connection, PHP mail and hosting</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0166","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0166 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0165"} -->
+<h3 class="kt-adv-headingb2e3732_0165 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0165">Test emails fail</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SMTP credentials, ports and authentication</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0168","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0168 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0167"} -->
+<h3 class="kt-adv-headingb2e3732_0167 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0167">Test emails succeed but don’t arrive</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Provider acceptance, spam and recipient-side filtering</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0170","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0170 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0169"} -->
+<h3 class="kt-adv-headingb2e3732_0169 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0169">Contact forms don’t send</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Form plugin configuration and email hooks</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0172","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0172 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0171"} -->
+<h3 class="kt-adv-headingb2e3732_0171 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0171">WooCommerce order emails fail</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Email notification settings and order status</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0174","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0174 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0173"} -->
+<h3 class="kt-adv-headingb2e3732_0173 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0173">Password reset emails are missing</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress mail configuration and user email address</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0176","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0176 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0175"} -->
+<h3 class="kt-adv-headingb2e3732_0175 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0175">Emails go to spam</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>SPF, DKIM, DMARC and sender reputation</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0178","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0178 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0177"} -->
+<h3 class="kt-adv-headingb2e3732_0177 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0177">Emails suddenly stop working</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Provider limits, expired credentials and server restrictions</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0180","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0180 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0179"} -->
+<h3 class="kt-adv-headingb2e3732_0179 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0179">Only some recipients miss emails</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What to investigate first</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Recipient-side filtering and provider-specific rejection</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>The objective is to move from guessing to identifying the exact failure point.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 05</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0182"} -->
+<h2 class="kt-adv-headingb2e3732_0182 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0182">Why installing an SMTP plugin isn’t the end of the problem</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>SMTP is an important part of WordPress email management, but it isn’t the complete solution.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Think about the different stages involved in business email communication.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0195","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-cards b-cards-steps"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0184","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0184 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0183"} -->
+<h3 class="kt-adv-headingb2e3732_0183 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0183">Email generation</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Did WordPress create the message?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0186","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0186 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0185"} -->
+<h3 class="kt-adv-headingb2e3732_0185 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0185">Sending connection</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Could WordPress connect to the provider?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0188","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0188 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0187"} -->
+<h3 class="kt-adv-headingb2e3732_0187 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0187">Provider acceptance</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Did the provider accept the sending request?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0190","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0190 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0189"} -->
+<h3 class="kt-adv-headingb2e3732_0189 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0189">Recipient server</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Did the recipient’s mail server accept the message?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0192","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0192 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0191"} -->
+<h3 class="kt-adv-headingb2e3732_0191 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0191">Inbox placement</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Did the message reach the inbox or spam folder?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0194","className":"b-card"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0194 b-card"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0193"} -->
+<h3 class="kt-adv-headingb2e3732_0193 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0193">Engagement</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Did the recipient open or act on the message?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>Each stage has different failure points.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For instance, your SMTP plugin might successfully connect to an email service, but your messages could still land in spam because your sending domain isn’t properly authenticated.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Similarly, an email provider might accept a message, but the receiving server could subsequently reject it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is why a complete WordPress email management approach should consider three things:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b2e3732_0199","columns":3,"colLayout":"equal","tabletLayout":"row","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-stats"} -->
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0196","className":"b-stat"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0196 b-stat"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stat-n"} -->
+<p class="b-stat-n">01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sending reliability</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Can your website communicate with the configured email service?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0197","className":"b-stat"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0197 b-stat"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stat-n"} -->
+<p class="b-stat-n">02</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Delivery visibility</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Can you investigate sending attempts, errors, and provider responses?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0198","className":"b-stat"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0198 b-stat"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stat-n"} -->
+<p class="b-stat-n">03</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Sender trust</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Is your domain properly authenticated, and are you following responsible sending practices?</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>A dependable email setup needs all three.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 06</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0200"} -->
+<h2 class="kt-adv-headingb2e3732_0200 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0200">How VuloMail helps manage WordPress email problems</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Fixing a failed email once is useful. Understanding why it failed and preventing the same issue from becoming a recurring operational problem is even more important.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is where a dedicated WordPress email management solution becomes useful.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>✉</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress email sending, diagnostics and communication management</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><a href="https://wordpress.org/plugins/vulomail/" target="_blank" rel="noreferrer noopener">Explore VuloMail on WordPress.org →</a></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail is designed to help WordPress website owners manage email sending through SMTP and supported email service integrations, rather than depending entirely on the default hosting mail configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Here’s how its documented capabilities fit into the troubleshooting process.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail, step by step</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0201"} -->
+<h3 class="kt-adv-headingb2e3732_0201 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0201">1. Connect WordPress to an email service</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>VuloMail supports SMTP connections and native API connections with supported email providers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This gives website owners an alternative to relying on the hosting server’s default PHP mail configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can configure a primary email connection and use a verified sender address.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0202"} -->
+<h3 class="kt-adv-headingb2e3732_0202 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0202">2. Test your email connection</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Rather than waiting for a customer to report a missing notification, you can send a test email through your configured connection.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail also provides diagnostics to help identify issues such as missing connection details, conflicting email plugins, sender settings, and authentication-related configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0203"} -->
+<h3 class="kt-adv-headingb2e3732_0203 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0203">3. Investigate failed sending attempts</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>VuloMail includes email logs that let you review sending activity from your WordPress dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can inspect information such as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Recipient and subject.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sending provider.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Date and time.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sending source.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Sending status.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Provider error messages.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Individual sending attempts.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This is particularly useful when investigating missing WooCommerce notifications or other transactional emails.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0204"} -->
+<h3 class="kt-adv-headingb2e3732_0204 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0204">4. Configure a backup email connection</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>What happens if your primary email service reports a sending failure?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail supports a backup email connection with automatic failover.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the primary connection reports a failure, the configured backup can be attempted. You can also enable the WordPress default mailer as a final fallback.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Primary connection</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Failure reported</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>→</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Backup connection</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Attempted</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>→</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>WordPress default mailer</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Final fallback</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-callout"} -->
+<p class="b-callout">Optional</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This gives important WordPress communications another configured sending route.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, failover is not a guarantee of delivery. It depends on the backup connection being correctly configured and available, and it cannot resolve every recipient-side or inbox-placement problem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0205"} -->
+<h3 class="kt-adv-headingb2e3732_0205 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0205">5. Keep email and website activity visible</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Email communication is connected to other website activities.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, an ecommerce business may want to know when an order is placed, a payment fails, or an email sending attempt encounters an error.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail also supports configurable SMS notifications through connected SMS providers, including alerts for email sending failures and selected WooCommerce activities.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>These capabilities can help website owners respond to operational issues without constantly checking the WordPress dashboard.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The bigger picture VuloMail helps bring email connections, testing, sending activity, troubleshooting, and backup routing into one WordPress management workflow.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>It does not replace the email provider, configure every DNS record automatically, or guarantee inbox placement. Your provider still controls its sending limits and authentication requirements, while domain authentication and recipient-side delivery need to be managed appropriately.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For websites that depend on transactional email communication, having this visibility can make troubleshooting considerably more manageable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Part 07</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0206"} -->
+<h2 class="kt-adv-headingb2e3732_0206 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0206">What should you do next? A WordPress email reliability checklist</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you want to prevent email problems from repeatedly interrupting your business, follow this practical action plan.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0208","className":"background-white-list"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0208 background-white-list"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0207"} -->
+<h3 class="kt-adv-headingb2e3732_0207 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0207">Your WordPress email health checklist</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"className":"b-checklist"} -->
+<ul class="wp-block-list b-checklist"><!-- wp:list-item -->
+<li>0%</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>0 of 11 completed</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Reset</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Identify every email your website sends</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Check whether missing emails are failing or going to spam</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Send a test email from WordPress</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Configure a reliable SMTP or email API connection</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Verify your sender email address and domain</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Check SPF, DKIM and DMARC authentication</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Confirm hosting and provider sending limits</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Review WooCommerce and contact form notifications</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Enable email logging and investigate failed attempts</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Configure a backup sending connection where appropriate</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Test important customer email workflows regularly</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Don’t try to fix everything at once. Start with the test email, investigate the connection, and work through the authentication and delivery checks.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Once the basic configuration is working, focus on monitoring.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A website that sends five emails a day has different operational requirements from a WooCommerce store sending hundreds of transactional notifications.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your email infrastructure should grow alongside your business.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0209"} -->
+<h2 class="kt-adv-headingb2e3732_0209 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0209">Final thoughts</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>WordPress not sending emails isn’t always a complicated problem. Sometimes it’s an incorrect SMTP password, a disabled WooCommerce notification, or a hosting restriction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But the bigger lesson is that email sending should never be treated as a set-and-forget website configuration.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your website depends on email to communicate important information to customers, users, subscribers, and administrators. A missing message can interrupt a purchase, delay account access, or leave a customer waiting for support.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Start by identifying where the sending process fails. Configure an appropriate email connection, verify your sender domain, test critical notifications, and monitor sending activity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And remember: getting an email accepted by a sending provider is only one part of the journey. Reliable business communication also requires authentication, responsible sending practices, and visibility into what happens after a message leaves WordPress.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-callout"} -->
+<p class="b-callout">That’s how you move beyond simply getting WordPress to send emails and start managing business communication more reliably.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0210","className":"b-takeaways"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0210 b-takeaways"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Key takeaways</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>1 WordPress uses <code>wp_mail()</code> to process emails, but successful processing doesn’t guarantee delivery.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>2 SMTP or an email API can provide a more controlled sending connection than relying on the default hosting mail configuration.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>3 Always use an appropriate sender address associated with your domain.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>4 SPF, DKIM, and DMARC help authenticate your sending domain.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>5 WooCommerce email problems may originate from notification settings or order-status triggers.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>6 Email logs and diagnostics help identify failures instead of relying on customer complaints.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>7 Reliable email communication requires ongoing testing, monitoring, and provider management.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->

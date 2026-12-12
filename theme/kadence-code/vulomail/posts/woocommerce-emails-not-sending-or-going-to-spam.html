@@ -1,0 +1,126 @@
+<!-- wp:paragraph -->
+<p>A missing order confirmation costs real money. Customers email support, open disputes or assume the store is a scam. WooCommerce sends all its emails through WordPress’s standard <code>wp_mail()</code> function, so the fix lives at the WordPress level, not in WooCommerce settings.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0275"} -->
+<h2 class="kt-adv-headingb2e3732_0275 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0275">Which WooCommerce emails are at risk?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>Email</th><th>Sent to</th><th>Cost of losing it</th></tr></thead><tbody><tr><td>New order</td><td>You</td><td>You miss a sale to ship</td></tr><tr><td>Processing and completed order</td><td>Customer</td><td>Support tickets and chargebacks</td></tr><tr><td>Failed order</td><td>You</td><td>You miss a recoverable payment</td></tr><tr><td>Refund and cancellation notices</td><td>Customer</td><td>Confusion and disputes</td></tr><tr><td>Password reset and new account</td><td>Customer</td><td>Locked-out buyers</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0276"} -->
+<h2 class="kt-adv-headingb2e3732_0276 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0276">Why they go missing</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Host mail is unauthenticated.</strong> Receivers distrust it, so order emails land in spam.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>The From address doesn’t match your domain.</strong> WooCommerce defaults to an address based on your site. Set one on your domain and verify it with your provider.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Provider limits.</strong> A flash sale can exceed a free plan’s daily cap.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A plugin bypassing `wp_mail()`.</strong> Some marketing plugins send directly, so your SMTP plugin never touches those messages.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Spam-folder routing for the admin address.</strong> Your own new-order email lands in spam because it is sent from and to the same domain.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0277"} -->
+<h2 class="kt-adv-headingb2e3732_0277 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0277">The fix list, in order</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Install an email delivery plugin and connect a transactional provider such as Postmark, SendGrid, Amazon SES or Resend. Our <a href="/providers/">providers page</a> lists what each needs.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Set WooCommerce’s From name and address to a real mailbox on your domain.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add SPF, DKIM and DMARC records (<a href="/spf-dkim-dmarc-wordpress-email-deliverability/">how-to here</a>).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Place a test order and confirm the customer and admin emails both arrive in the inbox.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add a backup connection on a second provider.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Turn on failure alerts so a broken connection reaches you by text, not by a customer complaint.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0278","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0278 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Prove an email was sent</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>When a customer says they never got their receipt, the delivery log settles it. It shows when WooCommerce sent the message, which provider accepted it and the provider’s message ID so you can check inbox placement there.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0279"} -->
+<h2 class="kt-adv-headingb2e3732_0279 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0279">Add SMS so a missed email does not mean a missed update</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Even healthy email gets filtered. Texting the customer when an order is confirmed, completed or refunded gives them a second channel. VuloMail has six customer alerts and eight store alerts for WooCommerce; see our <a href="/woocommerce-sms-notifications/">WooCommerce SMS guide</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0280"} -->
+<h2 class="kt-adv-headingb2e3732_0280 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0280">Choose a plugin that fits a store</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>For a store, three features matter more than anything else: a log, a backup connection and failure alerts. Several popular plugins reserve those for paid plans, which adds a yearly cost per store. VuloMail includes all three for free, along with the WooCommerce SMS alerts, with no Pro edition.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>One honest limit: VuloMail does not track opens or clicks, so if marketing analytics matter, pair it with a dedicated email service. Use our <a href="/compare/">comparison page</a> to see where each plugin stands.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0281"} -->
+<h2 class="kt-adv-headingb2e3732_0281 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0281">A quick weekly habit</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Skim the log for failed sends.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Re-run the DNS check after any hosting or domain change.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Send a test order after plugin updates.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0282"} -->
+<h2 class="kt-adv-headingb2e3732_0282 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0282">Test your store the way a customer would</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Open a private browser window and place a real low-value order, or use a free product. Check three inboxes: the customer’s, your admin address and one on a different provider such as Gmail. If any lands in spam or never arrives, open the delivery log for that message before changing anything. The log tells you whether the problem is at WordPress, the provider or the receiving mailbox, which saves hours of guessing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0283"} -->
+<h2 class="kt-adv-headingb2e3732_0283 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0283">Your next step</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Do the test order today, before your next campaign or sale. A store that discovers its email problem during a promotion loses both the sales and the trust. A store that finds it on a quiet Tuesday loses nothing. Start with the <a href="/get-started/">setup guide</a>, connect a provider and run the five-minute check.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0284"} -->
+<h2 class="kt-adv-headingb2e3732_0284 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0284">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"Why are my WooCommerce order emails not sending?","answer":"\u003cp\u003eUsually the site is sending through unauthenticated PHP mail, which hosts block or inboxes filter. Connect an SMTP or email-API provider and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"Why do WooCommerce emails go to spam?","answer":"\u003cp\u003eUsually the site is sending through unauthenticated PHP mail, which hosts block or inboxes filter. Connect an SMTP or email-API provider and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"Does an SMTP plugin work with WooCommerce?","answer":"\u003cp\u003eUsually the site is sending through unauthenticated PHP mail, which hosts block or inboxes filter. Connect an SMTP or email-API provider and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"Can I get a text when a WooCommerce email fails?","answer":"\u003cp\u003eUsually the site is sending through unauthenticated PHP mail, which hosts block or inboxes filter. Connect an SMTP or email-API provider and add SPF, DKIM and DMARC records.\u003c/p\u003e"}]} /-->

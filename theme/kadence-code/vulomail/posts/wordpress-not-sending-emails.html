@@ -1,0 +1,124 @@
+<!-- wp:paragraph -->
+<p>When WordPress stops sending email, password resets, order receipts and contact-form messages all disappear at once, and you usually find out from an unhappy customer. The cause is rarely WordPress itself. It is almost always how the message leaves your server.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0314"} -->
+<h2 class="kt-adv-headingb2e3732_0314 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0314">Why WordPress emails fail in the first place</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Every email WordPress creates goes through one function, <code>wp_mail()</code>. Out of the box, that function passes the message to PHP’s <code>mail()</code>, which asks your web server to deliver it with no login and no proof that your site owns the sender address. Receiving servers treat that as suspicious, and many hosts disable or rate-limit it to stop spam.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Fixing it means giving WordPress a proper, authenticated route out. That is what an SMTP plugin or email-API connector does.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0315"} -->
+<h2 class="kt-adv-headingb2e3732_0315 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0315">The 8 most common causes, with fixes</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Your host blocks PHP mail.</strong> Many shared hosts switch it off. Fix: send through SMTP or an email API instead.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>The message is sent but lands in spam.</strong> The domain has no SPF, DKIM or DMARC record. Fix: add all three (see our <a href="/spf-dkim-dmarc-wordpress-email-deliverability/">SPF, DKIM and DMARC guide</a>).</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A mismatched From address.</strong> Sending as <code>you@gmail.com</code> from a different server fails authentication. Fix: use an address on your own domain that your provider has verified.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Wrong SMTP port or encryption.</strong> Port 25 is commonly blocked. Fix: use 587 with STARTTLS or 465 with SSL.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Bad credentials.</strong> Gmail, Yahoo, iCloud and others need an app password, not your normal one. Fix: generate an app password.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Two email plugins fighting.</strong> Both try to deliver the same message. Fix: keep one and deactivate the other.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A plugin that bypasses `wp_mail()`.</strong> It talks to an email service directly, so your SMTP plugin never sees it. Fix: check that plugin’s own mail settings.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A provider rejection you never see.</strong> The provider refuses the message and nothing records it. Fix: use a plugin with a delivery log and failure alerts.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0316"} -->
+<h2 class="kt-adv-headingb2e3732_0316 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0316">Symptom-to-cause cheat sheet</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>What you see</th><th>Most likely cause</th><th>First thing to try</th></tr></thead><tbody><tr><td>No email at all, no error</td><td>Host blocks PHP mail</td><td>Connect SMTP or an email API</td></tr><tr><td>Arrives in spam</td><td>Missing SPF, DKIM or DMARC</td><td>Run a DNS check on your sending domain</td></tr><tr><td>Connection or timeout error</td><td>Blocked port or wrong host</td><td>Switch to port 587 or 465</td></tr><tr><td>Authentication failed</td><td>Wrong or normal password</td><td>Create an app password or API key</td></tr><tr><td>Only some emails send</td><td>A plugin bypasses wp_mail()</td><td>Review that plugin's mail settings</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0317"} -->
+<h2 class="kt-adv-headingb2e3732_0317 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0317">How to fix it in five steps</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Install an email delivery plugin such as <a href="/get-started/">VuloMail</a>. Activating it changes nothing until you add a connection.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add a primary connection: any SMTP server, one of <a href="/providers/">22 email APIs</a> or a preset such as Gmail or Amazon SES.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Send a test email from the plugin and confirm it arrives.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Open the diagnostics page and read the sender-domain DNS result. Add any missing SPF or DMARC record.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add a backup connection so one provider outage cannot silence your site.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0318","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0318 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Check the log before you guess</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A delivery log tells you whether WordPress tried to send, which provider answered and what error came back. Without one you are debugging blind.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0319"} -->
+<h2 class="kt-adv-headingb2e3732_0319 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0319">How to stop it happening again</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Reliable email comes down to three habits: authenticate your domain, add a backup connection, and get told when something fails. VuloMail covers all three in the free plugin. It logs every message, falls back from the primary to a backup and then to WordPress’s own mailer, and can text you when an email fails to send, at most once every 15 minutes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Other plugins can do this too, but several keep the log, backup and alerts behind a paid plan. See how the options compare on our <a href="/compare/">comparison page</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Test after every host, plugin or DNS change.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Use a sender address on a domain you control.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Keep a backup connection with a different provider than your primary.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0320"} -->
+<h2 class="kt-adv-headingb2e3732_0320 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0320">Know what “sent” really means</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A “Sent” status means your provider accepted the message. Whether it reached the inbox is reported in the provider’s own dashboard. VuloMail keeps the provider’s message ID in each log entry so you can look it up there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0321"} -->
+<h2 class="kt-adv-headingb2e3732_0321 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0321">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"Why are my WordPress emails not sending?","answer":"\u003cp\u003eMost often your host blocks or throttles PHP mail, or the message fails authentication. Send through SMTP or an email API and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"How do I test whether WordPress can send email?","answer":"\u003cp\u003eMost often your host blocks or throttles PHP mail, or the message fails authentication. Send through SMTP or an email API and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"Do I need an SMTP plugin to send WordPress email?","answer":"\u003cp\u003eMost often your host blocks or throttles PHP mail, or the message fails authentication. Send through SMTP or an email API and add SPF, DKIM and DMARC records.\u003c/p\u003e"},{"question":"Will VuloMail change how my site sends email as soon as I install it?","answer":"\u003cp\u003eMost often your host blocks or throttles PHP mail, or the message fails authentication. Send through SMTP or an email API and add SPF, DKIM and DMARC records.\u003c/p\u003e"}]} /-->

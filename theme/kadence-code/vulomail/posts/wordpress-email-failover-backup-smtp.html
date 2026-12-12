@@ -1,0 +1,123 @@
+<!-- wp:paragraph -->
+<p>Your site depends on email more than it seems to. Password resets, order confirmations, booking notices and admin alerts all flow through one provider account. If that account is suspended, rate-limited or simply having a bad afternoon, those messages stop, and nobody tells you.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0295"} -->
+<h2 class="kt-adv-headingb2e3732_0295 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0295">What is email failover?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Failover is a standby sending route. Your plugin tries the primary connection first. If the primary reports a failure, it tries the backup. A third tier hands the message to WordPress’s own mailer as a last resort. The visitor never notices, and you still see what happened.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>Tier</th><th>What it is</th><th>When it runs</th></tr></thead><tbody><tr><td>Primary</td><td>Your main provider, such as SendGrid or Postmark</td><td>Every message</td></tr><tr><td>Backup</td><td>A second provider or SMTP account</td><td>When the primary reports a failure</td></tr><tr><td>Last resort</td><td>WordPress's default mailer</td><td>When both fail, if enabled</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0296"} -->
+<h2 class="kt-adv-headingb2e3732_0296 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0296">Why a single provider is a risk</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Outages.</strong> Even the biggest providers have incidents.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Account holds.</strong> A billing lapse or a spam flag can pause sending without warning.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Expired credentials.</strong> API keys get rotated or revoked.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Limits.</strong> Free and entry plans cap daily volume, and sales spikes hit those caps.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>A backup does not need to be expensive. A free-tier account on a second provider is enough to keep password resets and order emails moving.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0297"} -->
+<h2 class="kt-adv-headingb2e3732_0297 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0297">How to choose a backup provider</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Use a different company from your primary.</strong> Two accounts at one vendor share the same outage.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Match the sending domain.</strong> Add the backup’s SPF and DKIM records so mail from your domain still passes authentication.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Prefer simple setup.</strong> A Gmail or Microsoft 365 SMTP preset works, though daily limits are lower than a transactional provider.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Verify the From address</strong> on both accounts, because a rejected sender looks like a failed send.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0298"} -->
+<h2 class="kt-adv-headingb2e3732_0298 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0298">Set up failover in VuloMail</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Install and activate <a href="/get-started/">VuloMail</a>. Nothing changes until you add a connection.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add your primary connection: any SMTP server, one of 22 email APIs or a preset.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add a second connection on a different provider and mark it as the backup.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Leave “Fall back to the WordPress default mailer” on unless your host’s mailer is unreliable or your provider must be the only sender for your domain.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Send a test email.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0299","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0299 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Test it properly</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Temporarily edit the primary’s API key to a wrong value, send a test, and confirm the log shows the primary failing and the backup delivering. Then restore the key. A failover you have never triggered is a guess.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0300"} -->
+<h2 class="kt-adv-headingb2e3732_0300 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0300">Watch the duplicate-email edge case</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>The backup runs only after the primary reports a failure, so customers normally get one copy. In the rare case where a provider accepts a message but still reports an error, the backup would send it again. That trade-off is why it is better to risk a duplicate than to lose a password reset.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0301"} -->
+<h2 class="kt-adv-headingb2e3732_0301 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0301">Get alerted when failover happens</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A backup that quietly saves you can also hide a broken primary for weeks. VuloMail records every attempt on a single log row, so you can see which connection delivered, and it can text you when an email fails to send. Alerts are limited to one text every 15 minutes, so an outage does not flood your phone.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Read more about <a href="/email/">email delivery and failover</a>, or see how failover compares across plugins in our <a href="/best-wordpress-smtp-plugin/">plugin comparison</a>.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0302"} -->
+<h2 class="kt-adv-headingb2e3732_0302 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0302">A realistic failover example</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Imagine a store with Postmark as primary and a Google Workspace SMTP preset as backup. One morning Postmark rejects every request because a billing card expired. Without failover, order receipts stop and nobody notices until customers complain. With failover, each message fails once at Postmark, succeeds through the backup, and the log shows exactly when the primary started failing. You fix the card the same day instead of finding out next week.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0303"} -->
+<h2 class="kt-adv-headingb2e3732_0303 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0303">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"What is a backup SMTP connection?","answer":"\u003cp\u003eA second sending account that your plugin switches to automatically when the primary connection fails to deliver a message.\u003c/p\u003e"},{"question":"Will failover send duplicate emails?","answer":"\u003cp\u003eA second sending account that your plugin switches to automatically when the primary connection fails to deliver a message.\u003c/p\u003e"},{"question":"Do I need a paid provider for the backup?","answer":"\u003cp\u003eA second sending account that your plugin switches to automatically when the primary connection fails to deliver a message.\u003c/p\u003e"},{"question":"Is failover free in VuloMail?","answer":"\u003cp\u003eA second sending account that your plugin switches to automatically when the primary connection fails to deliver a message.\u003c/p\u003e"}]} /-->

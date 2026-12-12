@@ -1,0 +1,23 @@
+# dualcube: 15 blog posts in the common blog structure
+
+Each file is one post's content. In WordPress: open the post → ⋮ → Code editor → select all → paste the file → Exit code editor → Update.
+The design comes from the theme (assets/single-post/single-post.css): nothing in the code sets a colour or a size.
+Needs the Kadence Blocks, Spectra (Ultimate Addons for Gutenberg) and VuloPilot plugins active. Each post uses every design at most once.
+
+| Post | File | Category | Left out |
+|---|---|---|---|
+| [How to Make Moodle Quizzes More Engaging and Reduce Grading Work in 2027](https://dualcube.com/blog/how-to-make-moodle-quizzes-more-engaging-and-reduce-grading-work/) | how-to-make-moodle-quizzes-more-engaging-and-reduce-grading-work.html | Moodle |  |
+| [Moodle in 2027: Why It Still Matters in a Changing LMS Landscape](https://dualcube.com/blog/moodle-in-2027-why-it-still-matters-in-a-changing-lms-landscape/) | moodle-in-2027-why-it-still-matters-in-a-changing-lms-landscape.html | Moodle, E-learning |  |
+| [Moodle + WordPress Integration in 2027: How MooWoodle Automates Courses, Users, Enrollments & Course Sales](https://dualcube.com/blog/how-moowoodle-automates-courses-users-enrollments-course-sales/) | how-moowoodle-automates-courses-users-enrollments-course-sales.html | Moodle |  |
+| [Is Single Sign-On the Ultimate Solution or a Risky Bet for Your WordPress-Moodle Platform?](https://dualcube.com/blog/single-sign-on-the-one-your-wordpress-platform-needs/) | single-sign-on-the-one-your-wordpress-platform-needs.html | Uncategorized |  |
+| [EdTech Vision for Third World Nations After AI: What Education Could Look Like in 2027](https://dualcube.com/blog/edtech-vision-for-third-world-nations-after-ai-what-education-could-look-like/) | edtech-vision-for-third-world-nations-after-ai-what-education-could-look-like.html | E-learning |  |
+| [E-Learning for Employee Development: How Modern Learning Platforms Build Skills, Engagement, and Business Growth in 2027](https://dualcube.com/blog/how-modern-learning-platforms-build-skills-engagement-and-business-growth/) | how-modern-learning-platforms-build-skills-engagement-and-business-growth.html | E-learning |  |
+| [Why MooWoodle Is Better Than WooCommerce Subscriptions Alone or Moodle Core for Selling Courses in 2027](https://dualcube.com/blog/why-moowoodle-is-better-than-woocommerce-subscriptions-alone-or-moodle-core-for-selling-courses/) | why-moowoodle-is-better-than-woocommerce-subscriptions-alone-or-moodle-core-for-selling-courses.html | E-learning, Moodle |  |
+| [Moodle 5.x Migration: Upgrade or Rebuild? A Strategic Guide for 2026–2027](https://dualcube.com/blog/moodle-5-x-migration-upgrade-or-rebuild-a-strategic-guide-for-2026-2027/) | moodle-5-x-migration-upgrade-or-rebuild-a-strategic-guide-for-2026-2027.html | Moodle |  |
+| [Ecommerce in Moodle: How to Sell Online Courses at Scale in 2027 with WooCommerce](https://dualcube.com/blog/how-to-sell-online-courses-at-scale-in-2027-with-woocommerce/) | how-to-sell-online-courses-at-scale-in-2027-with-woocommerce.html | Moodle, WooCommerce |  |
+| [Why We Recommend WooCommerce for Online Businesses?](https://dualcube.com/blog/recommend-woocommerce-online-business/) | recommend-woocommerce-online-business.html | WooCommerce |  |
+| [How to Make WordPress Faster and More Secure in 2027: Themes, Plugins, Hosting & More](https://dualcube.com/blog/how-to-make-wordpress-faster-and-more-secure/) | how-to-make-wordpress-faster-and-more-secure.html | WordPress Performance &amp; Security |  |
+| [What is User Experience All About?](https://dualcube.com/blog/basics-of-user-experience/) | basics-of-user-experience.html | E-learning, Uncategorized |  |
+| [eLearning Website Design: Essential Elements and Best Practices for 2027](https://dualcube.com/blog/elearning-website-design-essential-elements-and-best-practices-for-2027/) | elearning-website-design-essential-elements-and-best-practices-for-2027.html | eLearning &amp; Learning Technology |  |
+| [Marketing Strategy for Running an eLearning Business: Where to Use AI and Where Not to in 2027](https://dualcube.com/blog/marketing-strategy-for-running-an-elearning-business-where-to-use-ai-and-where-not-to/) | marketing-strategy-for-running-an-elearning-business-where-to-use-ai-and-where-not-to.html | eLearning Marketing |  |
+| [80/20 Rule of eLearning UX: How to Focus Learners on What Matters Most in 2027](https://dualcube.com/blog/80-20-rule-of-elearning-ux-how-to-focus-learners-on-what-matters-most-in-2027/) | 80-20-rule-of-elearning-ux-how-to-focus-learners-on-what-matters-most-in-2027.html | Uncategorized |  |

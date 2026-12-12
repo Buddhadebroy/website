@@ -1,0 +1,126 @@
+# Blog posts: one structure, one stylesheet, every website
+
+Every blog post on every website (MultiVendorX, DualCube, Notifima, CatalogX, The Grey Parrots, VuloForm, VuloMail)
+uses the same blocks and the same classes. The look comes from the theme: `assets/single-post/single-post.css`
+in Astra Child. A post never carries its own colours, sizes or `<style>`.
+
+- **Colours**: the website's Astra global colours (Customize → Global → Colors).
+- **Corners**: Customize → Website Brand → **Blog corner radius (px)** (empty = 12px; small items use half).
+- **Fonts**: the website's Astra typography.
+- **Layout of the post page** (title, table of contents, related posts, share links): the theme's post template.
+  Customize → Website Brand → **Blog post style**: Sidebar, Guide or Feature.
+
+## The daily flow
+
+1. **Write** the post in Markdown, in the format of `blog-template.md`. Either:
+   - by hand, from `blog-template.md`; or
+   - with ChatGPT (free) or any AI: paste `CHATGPT-PROMPT.md` and your draft, and it replies with the Markdown.
+2. **Convert**: open `blog-builder.html` in any browser (offline, nothing is uploaded). Paste or drop the `.md` →
+   **Convert** → look at **Preview** → **Copy code**.
+   (Or send the `.md` to Claude: same result.)
+3. **WordPress**: Posts → Add New → ⋮ (top right) → **Code editor** → paste → **Exit code editor**.
+   Then from the Builder's top box: title, slug (Permalink), category, excerpt, featured image, and the Rank Math
+   focus keyword. Publish.
+4. **Check** the post on a computer and a phone.
+
+Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons), **Spectra** (Ultimate Addons for
+Gutenberg: info boxes, icon lists, timeline, counters, notices) and **VuloPilot** (the FAQ block).
+
+## The design step: every section a design that fits it, each design once per post
+
+The Builder (and the converter of existing posts) gives each section the design that matches what it IS, and uses
+each design at most once in a post. When a post has two sections of the same kind, the second gets the kind's other
+design, or stays plain text when that would not fit: no look repeats, and nothing gets a design that misreads it.
+It is the same for every website: only the website's colours, fonts and corner radius differ.
+
+| The section is … | First | Then | Then |
+|---|---|---|---|
+| titled points (reasons, features, options: "**Title** text") | icon cards (Spectra Info Box, `b-reasons`) | term rows (`b-defs`) | Kadence cards (`b-cards`) |
+| titled points under a heading about mistakes, risks, trade-offs | warning list (Spectra Icon List, `b-tradeoffs`) | `b-mistakes` | plain |
+| steps (numbered, titled) | timeline (Spectra Content Timeline, `b-switch`) | step cards (`b-cards-steps`) | `list-number` |
+| a list of points | ticked grid (Spectra Icon List, `b-checks`) | plain list | |
+| a to-do list ("Before you launch, check:") | check box (`background-white-list`) | ticked grid | plain |
+| tags (items of 1–4 words) | `b-chips` | plain list | |
+| questions | `b-ask` | `question-list` | plain |
+| a note, tip, example | notice (Spectra Inline Notice, `b-notice`) | `b-callout` | plain |
+| quoted lines | pull quote (`is-style-large`) | plain | |
+| numbers (`::: stats`) | counters on a dark panel (Spectra Counter, `b-math`) | `b-stats` | |
+| links only | link chips (Spectra Buttons, `b-links`) | plain | |
+| titled check lists side by side | list cards (Spectra grid, `b-listcards`) | plain | |
+| tables | brand header (`b-compare`) | dark header (`b-compare-alt`) | lines (`b-compare-lines`), then plain |
+| panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-cta` / `b-outline` | plain |
+| "Conclusion" / "Wrapping up" section | closing panel (`b-cta`) | | |
+
+Yes/No cells of a table become green / red / amber labels.
+
+## What each section becomes
+
+| Markdown | Block in WordPress | Class (Advanced → Additional CSS class) |
+|---|---|---|
+| paragraph | Paragraph | — |
+| `## Heading` / `### Heading` | Kadence Advanced Heading (H2 / H3) | — (every H2 is in "On this page") |
+| `- item` / `1. item` | List | — |
+| table | Table | — |
+| `> quote` + `— Name` | Quote (with citation) | — |
+| `![alt](url "caption")` | Image | — |
+| ```` ``` code ``` ```` | Code | — |
+| `::: intro` | Paragraph | `b-intro` (bold; **bold** words in the brand colour) |
+| `::: key` | Paragraph | `b-key` (brand-colour line with a bar) |
+| `::: callout Label` | Kadence Section | `b-callout` (+ Paragraph `b-label`) |
+| `::: box Title` | Kadence Section | `b-box` |
+| `::: dark Label` | Kadence Section | `b-dark` |
+| `::: checklist Label` | Kadence Section + List | `background-white-list` + List `b-checklist` (✓) |
+| `::: checks` | List | `b-checklist` (☐) |
+| `::: ask` | Kadence Section | `b-ask` (questions as Q1, Q2 …) |
+| `::: mistakes` | Kadence Section | `b-mistakes` (red ×) |
+| `::: numbers` | Numbered list | `list-number` |
+| `::: timeline` | Numbered list | `b-timeline` |
+| `::: steps` | Numbered list | `b-steps` (cards with arrows) |
+| `::: questions` | Numbered list | `question-list` (two-column cards) |
+| `::: chips` | List | `b-chips` |
+| `::: cards` | Kadence Row Layout → Sections | Row `b-cards`, each Section `b-card` |
+| `::: stats` | Kadence Row Layout → Sections | Row `b-stats`, each Section `b-stat`, number Paragraph `b-stat-n` |
+| `::: proscons` | Kadence Row Layout → 2 Sections | Row `b-proscons` (first green, second red) |
+| `::: columns` | Kadence Row Layout → Sections | — |
+| `::: compare` | Table | `b-compare` (brand header, bold first column) |
+| `::: image Title` | Image | `blog-image-background` (framed, caption with a bold title) |
+| `::: video` | Embed (YouTube/Vimeo) or Video | — |
+| `::: takeaways` | Kadence Section | `b-takeaways` (dark card, ✓ list) |
+| `::: cta Title` | Kadence Section + Kadence Advanced Button | `b-cta` |
+| `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
+| `::: html` | Custom HTML | — (only when nothing else fits) |
+| `::: pick` | Spectra Container grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
+| `::: links Label` | Spectra Buttons | `b-links`: `-` items, each one `[Text](url)` |
+
+`blog-sections.html` is `blog-template.md` converted: paste it into a draft post to see every section on a website.
+
+## Designs added automatically
+
+Converting a post (the Builder, or Claude) also picks a look for common patterns, each look **at most once per post**
+so no two sections look the same; when a post has more lists than looks, short lists become one line
+("Zones · Distance · Weight") instead of bullets:
+
+| Pattern in the post | Look (class) |
+|---|---|
+| short lists | tiles `b-tiles`, numbered pillars `b-pillars`, dark band `b-band`, tick card `b-ticks`, arrow strip `b-strip`, tags `b-chips` |
+| "0–5 km → ₹50" lists | rate rows `b-pairs` |
+| "Same-day → next-hour → instant" | connected chips `b-flow` |
+| sentences in parallel ("A B2B marketplace …", "A rental marketplace …") | small cards `b-minis` |
+| a whole-bold sentence | big statement `p.b-statement` |
+| repeated "Layer 01 / Stage 1 + title + list" groups | one grid of cards `b-layers` |
+| "**Term** text" rows | accent cards `b-defs` |
+
+## Editing a post later
+
+Everything stays editable in the block editor: click the text and type. A box is a Kadence **Section**: its class is
+under Advanced → Additional CSS class(es). To add a new box by hand: add a Section (or a Row Layout for cards), then
+give it the class from the table. Don't set colours or sizes in the block's own controls: the theme's look then
+stays the same on every post.
+
+## Existing posts (all websites)
+
+`<site>/<slug>.html` (one folder per website) is every live post converted into this structure; `<site>/README.md`
+lists them with their links. To switch a post: open it → ⋮ → Code editor → select all → paste the file → Exit code
+editor → Update. Posts designed by hand (`tools/blog/drafts/<site>/<slug>.html`) are kept as they are.
+Pictures that a website drew with HTML (app windows, logs, bars on VuloMail and VuloForm) cannot
+become blog sections: README.md lists each one per post. Replace them with an image if the post needs them.

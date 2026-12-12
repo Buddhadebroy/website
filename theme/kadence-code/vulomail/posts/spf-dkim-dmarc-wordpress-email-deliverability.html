@@ -1,0 +1,132 @@
+<!-- wp:paragraph -->
+<p>If your contact form notifications and order emails keep landing in spam, the content is rarely the problem. Mailbox providers decide mostly on one question: can this domain prove it sent this message? Three DNS records answer it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0267"} -->
+<h2 class="kt-adv-headingb2e3732_0267 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0267">What SPF, DKIM and DMARC actually do</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>Record</th><th>What it does</th><th>Where it lives</th></tr></thead><tbody><tr><td>SPF</td><td>Lists the servers allowed to send for your domain</td><td>A TXT record on your domain</td></tr><tr><td>DKIM</td><td>Signs each message so receivers can verify it was not altered</td><td>A TXT or CNAME record your provider gives you</td></tr><tr><td>DMARC</td><td>Tells receivers what to do if SPF or DKIM fails, and sends you reports</td><td>A TXT record at _dmarc.yourdomain</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:paragraph -->
+<p>Since 2024, Google and Yahoo have required authentication from bulk senders, and in practice every site now benefits from having all three in place.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0268"} -->
+<h2 class="kt-adv-headingb2e3732_0268 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0268">Copy-ready examples</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Your email provider shows the exact SPF include and DKIM records to add. Never copy another site’s values.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>One SPF record only.</strong> Two SPF records break SPF. Combine all senders into one.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Mind the lookup limit.</strong> SPF allows 10 DNS lookups. Too many <code>include:</code> entries fail silently.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Start DMARC at `p=none`.</strong> Read the reports first, then move to <code>quarantine</code> and <code>reject</code>.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0269"} -->
+<h2 class="kt-adv-headingb2e3732_0269 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0269">The five-step fix</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Pick a sending domain you own and use it as the From address, not a free Gmail or Yahoo address.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add your provider’s SPF and DKIM records at your DNS host.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Add a DMARC record starting at <code>p=none</code> with a reporting address.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Run a DNS check from your WordPress dashboard.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Send a test and open the message headers to confirm SPF, DKIM and DMARC all show <strong>pass</strong>.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0270","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0270 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Check from your own site</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>VuloMail’s Tools → Diagnostics page includes a sender-domain DNS check for SPF and DMARC that runs from your own server, so your domain is not sent to an outside service. DKIM lives in your provider’s dashboard, so confirm it there.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0271"} -->
+<h2 class="kt-adv-headingb2e3732_0271 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0271">Other reasons emails reach spam</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A From address that doesn’t match your sending domain.</strong> Mismatch fails DMARC alignment.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A shared or low-reputation IP.</strong> Cheap hosts mail from shared IPs. A dedicated provider connection avoids that.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Sending through PHP mail.</strong> Unauthenticated messages are suspect by default.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Spammy content.</strong> All-image emails, URL shorteners and misleading subjects all hurt.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Moving from PHP mail to an authenticated provider is usually the single biggest improvement. See our guide to <a href="/wordpress-not-sending-emails/">WordPress not sending emails</a> for the full list.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0272"} -->
+<h2 class="kt-adv-headingb2e3732_0272 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0272">Keep watching after setup</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Deliverability drifts. DNS records get edited, providers change, and a plugin update can change the sender. Review your DMARC reports, re-run diagnostics after any change, and keep a <a href="/wordpress-email-failover-backup-smtp/">backup connection</a> so a reputation problem on one provider does not stop all mail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Remember that “Sent” in your log means a provider accepted the message. Inbox placement is shown in your provider’s own dashboard, where you can look up the message by its provider ID.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0273"} -->
+<h2 class="kt-adv-headingb2e3732_0273 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0273">Read a message header to confirm it works</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>After you publish your records, send a test to a Gmail address, open the message and choose <strong>Show original</strong>. Gmail displays three lines, one each for SPF, DKIM and DMARC. You want to see <strong>PASS</strong> on all three.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>SPF fail or softfail:</strong> the sending server is missing from your SPF record.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>DKIM none:</strong> the DKIM record was not published, or your provider is not signing yet.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>DMARC fail:</strong> SPF or DKIM passed for a different domain than your From address. Align them.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Fix the first failing line, wait for DNS to update, and test again. Change one thing at a time so you know which edit worked.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0274"} -->
+<h2 class="kt-adv-headingb2e3732_0274 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0274">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"Why do my WordPress emails go to spam?","answer":"\u003cp\u003eUsually because the domain lacks SPF, DKIM or DMARC records, the From address doesn’t match the sending domain, or the site sends through unauthenticated PHP mail.\u003c/p\u003e"},{"question":"Do I need all three of SPF, DKIM and DMARC?","answer":"\u003cp\u003eUsually because the domain lacks SPF, DKIM or DMARC records, the From address doesn’t match the sending domain, or the site sends through unauthenticated PHP mail.\u003c/p\u003e"},{"question":"Can a WordPress plugin fix my DNS records?","answer":"\u003cp\u003eUsually because the domain lacks SPF, DKIM or DMARC records, the From address doesn’t match the sending domain, or the site sends through unauthenticated PHP mail.\u003c/p\u003e"},{"question":"How long do DNS changes take?","answer":"\u003cp\u003eUsually because the domain lacks SPF, DKIM or DMARC records, the From address doesn’t match the sending domain, or the site sends through unauthenticated PHP mail.\u003c/p\u003e"}]} /-->

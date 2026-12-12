@@ -1,0 +1,132 @@
+<!-- wp:paragraph -->
+<p>“Did the customer get that email?” is the most common support question a WordPress site owner faces, and without a log the honest answer is “no idea.” An email log turns that guess into a lookup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0304"} -->
+<h2 class="kt-adv-headingb2e3732_0304 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0304">What a good email log records</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:table -->
+<figure class="wp-block-table"><table><thead><tr><th>Field</th><th>Why it matters</th></tr></thead><tbody><tr><td>Date and time</td><td>Match a send to a customer's complaint</td></tr><tr><td>Recipient and subject</td><td>Find a message in seconds</td></tr><tr><td>Status (sent or failed)</td><td>See what needs attention</td></tr><tr><td>Provider and connection used</td><td>Know whether the primary or the backup delivered it</td></tr><tr><td>Error text</td><td>Debug rejections and bad credentials</td></tr><tr><td>Provider message ID</td><td>Look up inbox placement in your provider's dashboard</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0305"} -->
+<h2 class="kt-adv-headingb2e3732_0305 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0305">What “Sent” does and does not mean</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is the part most people get wrong. A “Sent” status means your provider accepted the message. It does not prove the inbox received it. Delivery, bounces and spam placement are reported in your provider’s dashboard, and you find the message there using the Provider ID stored in the log entry.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b2e3732_0306","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb2e3732_0306 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Rule of thumb</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Log tells you WordPress and the provider did their part. The provider dashboard tells you what the receiving mailbox did.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0307"} -->
+<h2 class="kt-adv-headingb2e3732_0307 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0307">Search, filter and resend</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Open the log and filter by status to see failures first.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Search by recipient or subject to find a specific message.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Open the entry to read the error, such as an HTTP 401 from SendGrid, which points to a bad API key.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fix the cause, then resend from the log.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Resending requires the message content to have been stored, which is why VuloMail makes content storage an opt-in setting. Turn it on only if you need resend, since stored bodies can contain personal data.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0308"} -->
+<h2 class="kt-adv-headingb2e3732_0308 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0308">Keep the log private</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>An email log is a record of your customers’ messages, which makes it sensitive. Look for these controls:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Message bodies off by default,</strong> stored only if you choose.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Recipient masking,</strong> so addresses are partly hidden in the admin.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Automatic pruning</strong> of old entries so data does not pile up.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>No outside copy.</strong> The log should stay in your own database.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>VuloMail’s log stays on your site, never leaves it, and has no tracking. See the <a href="/security/">security page</a> for the encryption and privacy details. Check your own privacy obligations, since what you may keep depends on your jurisdiction.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0309"} -->
+<h2 class="kt-adv-headingb2e3732_0309 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0309">One log for email and SMS</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>VuloMail keeps email and SMS in one log, with one row per message even when failover was used. A row shows the primary attempt, the backup and the last resort together, rather than scattering them across several lines.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0310"} -->
+<h2 class="kt-adv-headingb2e3732_0310 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0310">Free versus paid logs</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Many popular plugins gate the log. WP Mail SMTP’s log and resend are Pro features from $99 a year at full price, and the full log is paid in Easy WP SMTP and GoSMTP too. FluentSMTP, Post SMTP, SureMail and VuloMail include a log free. The <a href="/best-wordpress-smtp-plugin/">full comparison</a> has the details.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Pair your log with <a href="/wordpress-email-failover-backup-smtp/">failure alerts</a> so you learn about a problem from the dashboard, not from a customer.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0311"} -->
+<h2 class="kt-adv-headingb2e3732_0311 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0311">When a log saves you hours</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>A customer says they never got a receipt.</strong> Search their address and see the send, the status and the provider ID.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Password resets stop working.</strong> Filter by failed and read the error. An expired key shows up immediately.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>A form plugin goes quiet.</strong> If nothing from it appears in the log, it bypasses wp_mail() and needs its own mail settings.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>You switch providers.</strong> Compare the failure rate before and after the move.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0312"} -->
+<h2 class="kt-adv-headingb2e3732_0312 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0312">Set it up in two minutes</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Install the plugin, add a connection, send a test and open the log to confirm the entry appears. Decide whether you need resend. If you do, switch on content storage and set a retention period so old messages are pruned automatically. If you do not, leave bodies off and keep only the metadata, which is enough to answer most delivery questions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0313"} -->
+<h2 class="kt-adv-headingb2e3732_0313 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0313">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"How do I see emails sent from WordPress?","answer":"\u003cp\u003eInstall an email plugin with a delivery log. It records every message that passes through wp_mail(), with status, recipient and errors.\u003c/p\u003e"},{"question":"Can I resend a failed WordPress email?","answer":"\u003cp\u003eInstall an email plugin with a delivery log. It records every message that passes through wp_mail(), with status, recipient and errors.\u003c/p\u003e"},{"question":"Does the email log store message bodies?","answer":"\u003cp\u003eInstall an email plugin with a delivery log. It records every message that passes through wp_mail(), with status, recipient and errors.\u003c/p\u003e"},{"question":"Does ‘Sent’ mean the email was delivered?","answer":"\u003cp\u003eInstall an email plugin with a delivery log. It records every message that passes through wp_mail(), with status, recipient and errors.\u003c/p\u003e"}]} /-->
