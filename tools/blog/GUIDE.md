@@ -94,6 +94,22 @@ Yes/No cells of a table become green / red / amber labels.
 
 `blog-sections.html` is `blog-template.md` converted: paste it into a draft post to see every section on a website.
 
+## Designs added automatically
+
+Converting a post (the Builder, or Claude) also picks a look for common patterns, each look **at most once per post**
+so no two sections look the same; when a post has more lists than looks, short lists become one line
+("Zones · Distance · Weight") instead of bullets:
+
+| Pattern in the post | Look (class) |
+|---|---|
+| short lists | tiles `b-tiles`, numbered pillars `b-pillars`, dark band `b-band`, tick card `b-ticks`, arrow strip `b-strip`, tags `b-chips` |
+| "0–5 km → ₹50" lists | rate rows `b-pairs` |
+| "Same-day → next-hour → instant" | connected chips `b-flow` |
+| sentences in parallel ("A B2B marketplace …", "A rental marketplace …") | small cards `b-minis` |
+| a whole-bold sentence | big statement `p.b-statement` |
+| repeated "Layer 01 / Stage 1 + title + list" groups | one grid of cards `b-layers` |
+| "**Term** text" rows | accent cards `b-defs` |
+
 ## Editing a post later
 
 Everything stays editable in the block editor: click the text and type. A box is a Kadence **Section**: its class is

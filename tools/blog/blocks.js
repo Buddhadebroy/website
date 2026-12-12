@@ -207,6 +207,18 @@
 		return elKids(unwrap(n));
 	}
 
+	/** A stat's number: 98%, $1.2k, 3×, -15%, 18–27%, 2–4 weeks, 9–12 days, 24 h … */
+	const STAT_NUM = /^[~<>≈+−-]?[$€£₹]?\d[\d.,]*(\s?[–—-]\s?\d[\d.,]*)?\s?(%|x|×|k|m|bn|s|ms|h|hrs?|hours?|min|mins|d|days?|wks?|weeks?|mo|months?|yrs?|years?)?\+?$/i;
+	/** A stat tile (2–3 short parts, one of them a number, no heading): { num, rest }, or null. */
+	function statOf(k) {
+		const l = leaves(k);
+		if (l.length < 2 || l.length > 3 || l.some((x) => /^h[1-6]$/.test(tag(x)) || ["ul", "ol", "table", "img"].includes(tag(x)))) return null;
+		const i = l.findIndex((x) => STAT_NUM.test(txt(x)));
+		if (i < 0) return null;
+		const rest = l.filter((x, j) => j !== i);
+		return rest.reduce((a, x) => a + txt(x).length, 0) <= 140 ? { num: l[i], rest } : null;
+	}
+
 	Walker.prototype.blocks = function (nodes) {
 		const out = [];
 		let run = null; // loose inline content → one paragraph
@@ -435,6 +447,12 @@
 		const own = (c.match(/(?<![\w-])(b-(?:callout|box|dark|takeaways|ask|mistakes|cards|card|stats|stat|proscons|faq|cta)|background-white-list)\b/) || [])[0];
 		if (own) return [GROUP(this.blocks(n.childNodes), own)];
 		if (RX.faq.test(c)) { const f = this.faq(n); if (f) return [f]; }
+		// An author box: its letter avatar ("P") left out, the name as its label, the bio below.
+		if (/(^|[\s_-])(author|bio)([\s_-]|$)/.test(c)) {
+			Array.from(n.querySelectorAll("span, div, i")).filter((x) => /(^|[\s_-])(av|avatar)([\s_-]|$)/.test(klass(x)) && txt(x).length <= 2).forEach((x) => x.remove());
+			const body = this.section(n);
+			if (body.length) return [GROUP(body, "b-box")];
+		}
 		if (/wp-block-buttons|wp-block-button\b|kb-buttons|(^|\s)buttons?($|\s)/.test(c)) { const b = this.button(Array.from(n.querySelectorAll("a"))); if (b) return b; }
 		if (RX.diagram.test(c)) {
 			const t = n.querySelector("table");
@@ -472,9 +490,30 @@
 		if (RX.cta.test(c)) return [GROUP(this.blocks(n.childNodes), "b-cta")];
 		// Chips: several short labels.
 		if (RX.chips.test(all) && its.length >= 2 && its.every((k) => isInlineOnly(k) && txt(k).length < 40)) return [LIST(its.map((k) => LI(clean(inline(k)))), false, "b-chips")];
-		// Stats: number + label tiles.
-		if (its.length >= 2 && its.every((k) => { const l = leaves(k); return l.length >= 2 && l.length <= 3 && /^[~<>≈+−-]?[$€£₹]?[\d.,]+\s?(%|x|×|k|m|bn|s|ms|h|min|days?|hrs?)?\+?$/i.test(txt(l[0])); }) && (RX.stats.test(all) || its.length <= 4)) {
-			return [ROW(its.map((k) => { const l = leaves(k); return SECTION([P(clean(inline(l[0])), "b-stat-n"), ...l.slice(1).map((x) => P(clean(inline(x))))], "b-stat"); }), Math.min(4, its.length), "b-stats")];
+		// Stats: number + label tiles. The number may be any part of the tile ("<small>label</small><b>18–27%</b>
+		// <em>note</em>"), a range, or have a unit; the rest is short and not a heading. Card numbers (01, 02, 03 …:
+		// each tile's number is its position) are a sequence, not stats.
+		const statItems = its.filter((k) => txt(k));
+		const stats = statItems.length >= 2 ? statItems.map(statOf) : [];
+		const sequence = stats.length && stats.every((s, i) => s && /^0?\d{1,2}$/.test(txt(s.num)) && Number(txt(s.num)) === i + 1);
+		if (stats.length && stats.every(Boolean) && !sequence && (RX.stats.test(all) || statItems.length <= 4)) {
+			return [ROW(stats.map((s) => SECTION([P(clean(inline(s.num)), "b-stat-n"), ...s.rest.map((x) => P(clean(inline(x))))], "b-stat")), Math.min(4, stats.length), "b-stats")];
+		}
+		// A table made of rows of cells (div rows of spans): a real table. The first row is the header when it is marked
+		// as one (class h / head / header, or bold cells).
+		const rowsOf = its.filter((k) => txt(k)).map((k) => elKids(k).filter((x) => txt(x)));
+		if (rowsOf.length >= 3 && rowsOf.every((r) => r.length >= 2 && r.length <= 6 && r.length === rowsOf[0].length && r.every((x) => INLINE.has(tag(x)) && isInlineOnly(x)))
+			&& (rowsOf[0].length >= 3 || /compare|comparison|table|matrix|(^|-)vs($|-)/.test(all))) {
+			const doc = n.ownerDocument;
+			const t = doc.createElement("table");
+			const first = its.filter((k) => txt(k))[0];
+			const headed = /(^|\s)(h|head|header|thead|th)(\s|$)/.test(klass(first)) || rowsOf[0].every((x) => /^(b|strong|th)$/.test(tag(x)) || !!x.querySelector("b, strong"));
+			rowsOf.forEach((r, i) => {
+				const tr = doc.createElement("tr");
+				r.forEach((x) => { const c = doc.createElement(i === 0 && headed ? "th" : "td"); c.innerHTML = x.innerHTML; tr.appendChild(c); });
+				t.appendChild(tr);
+			});
+			return [this.table(t, /compare|comparison|(^|-)vs($|-)/.test(all) || rowsOf[0].length >= 3 ? "b-compare" : undefined)];
 		}
 		// Cards: ≥2 items, each a title and a text.
 		if (its.length >= 2 && its.every((k) => !isInlineOnly(k) && leaves(k).length >= 2) && (RX.cards.test(all) || RX.steps.test(all) || its.length <= 6) && its.every((k) => leaves(k).every((l) => tag(l) !== "table"))) {
@@ -533,6 +572,9 @@
 		let code = w.blocks(doc.body.childNodes);
 		// Remove empty groups and empty paragraphs.
 		code = code.filter((b) => !/^<!-- wp:paragraph[^>]*-->\n<p[^>]*><\/p>/.test(b));
+		// A heading right before a section that starts with the same heading (the FAQ adds its own): once.
+		const headText = (b) => { const m = /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/.exec(b); return m ? textOf(m[1]).toLowerCase() : null; };
+		code = code.filter((b, i) => { const t = headText(b); return !(t && /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>\n<!-- \/wp:kadence\/advancedheading -->$/.test(b) && i + 1 < code.length && headText(code[i + 1]) === t); });
 		return { code: code.join("\n\n") + "\n", notes: w.notes };
 	}
 

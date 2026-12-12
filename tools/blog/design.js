@@ -183,7 +183,9 @@
 		return { label, kind: "mixed", kids };
 	}
 	const lastHeading = (nodes, i) => { for (let j = i - 1; j >= 0; j--) if (isHead(nodes[j])) return textOf(hHtml(nodes[j])); return ""; };
-	const NEGATIVE = /mistake|avoid|risk|pitfall|don.?t|warning|downside|drawback|limitation|trade-?off|give up|cons\b|challenge|problem|fail|wrong|red flag/i;
+	// Words that mark a section as warnings. Not "problem", "challenge", "fail" or "wrong": a post about fixing a problem
+	// says "problem" in most headings, and its positive points must not get ✕ marks.
+	const NEGATIVE = /mistake|avoid|risk|pitfall|don.?t|warning|downside|drawback|limitation|trade-?off|give up|cons\b|red flag/i;
 
 	/* ---------- the designs ---------- */
 	/** Titled cards: [{ title, desc (inline HTML) }]. */
@@ -205,7 +207,18 @@
 		checkbox: (items, label) => [SECTION([...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-checklist")], "background-white-list")],
 		ask: (items, label) => [SECTION([P(label || "Ask yourself", "b-label"), LIST(items.map((x) => LI(x)))], "b-ask")],
 		qlist: (items, label) => [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "question-list")],
+		/* Non-bullet looks, so a post is not a column of bullets (single-post.css). */
+		pairs: (items, label) => { const ps = items.map(pairOf); return ps.every(Boolean) && [...(label ? [P(label, "b-label")] : []), LIST(ps.map((x) => LI(`<strong>${x.a}</strong>${x.b}`)), false, "b-pairs")]; },
+		band: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 32) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-band")],
+		pillars: (items, label) => items.length >= 3 && items.length <= 5 && items.every((x) => textOf(x).length <= 45) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "b-pillars")],
+		tiles: (items, label) => items.length >= 3 && items.length <= 9 && items.every((x) => textOf(x).length <= 80) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-tiles")],
+		ticks: (items, label) => items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 140) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-ticks")],
+		strip: (items, label) => items.length >= 2 && items.length <= 10 && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-strip")],
 	};
+	/** "0-5 km → ₹50", "Basic -> $9", "Tier 1 = 5%": { a, b }, or null. */
+	const pairOf = (h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^\s*([^→]{1,60}?)\s*(?:→|-&gt;|->|=&gt;|=>|=)\s*([\s\S]{1,80})$/); return m && textOf(m[1]) && textOf(m[2]) ? { a: m[1].trim(), b: m[2].trim() } : null; };
+	/** Short items no list look is left for: one line, "Zones · Distance · Weight" (plain text, not a design). */
+	const dotLine = (items) => items.length >= 2 && items.length <= 10 && items.every((x) => textOf(x).length <= 40 && !/<(a|img)\b/.test(x)) ? P(items.map((x) => x.replace(/[.;,]\s*$/, "")).join(" · ")) : null;
 	const NOTE_DESIGNS = {
 		notice: (label, paras) => NOTICE(label || noteTitle(paras), paras.map((h) => P(h))),
 		callout: (label, paras) => SECTION([...(label ? [P(label, "b-label")] : []), ...paras.map((h) => P(h))], "b-callout"),
@@ -292,6 +305,17 @@
 			if (n.name === "table") { out.push(n.raw.replace(/<!-- wp:table( \{[^>]*\})? -->/, "<!-- wp:table -->").replace(/<figure class="wp-block-table[^"]*">/, '<figure class="wp-block-table">')); continue; }
 			if (n.name === "paragraph") { out.push(P(pHtml(n))); continue; }
 			if (n.name === "uagb/icon-list") { out.push(LIST(n.children.map((ch) => LI(ch.attrs.label || "")))); continue; }
+			// Number tiles again: a list, each "Label: <strong>number</strong> note" (not loose lines).
+			if (n.name === "kadence/rowlayout" && /(^|\s)b-stats(\s|$)/.test(c)) {
+				const lines = n.children.filter(isBox).map((col) => {
+					const ps = col.children.filter(isPara);
+					const num = ps.find((p) => /(^|\s)b-stat-n(\s|$)/.test(classOf(p)));
+					const rest = ps.filter((p) => p !== num).map(pHtml).filter((t) => textOf(t));
+					const n0 = num ? `<strong>${pHtml(num)}</strong>` : "";
+					return rest.length >= 2 ? `${rest[0]}: ${n0} ${rest.slice(1).join(" ")}` : `${n0} ${rest.join(" ")}`.trim();
+				}).filter((t) => textOf(t));
+				if (lines.length) { out.push(LIST(lines.map((t) => LI(t)))); continue; }
+			}
 			if (n.name === "kadence/rowlayout") { queue.unshift(...n.children.flatMap((col) => (isBox(col) ? col.children : [col]))); continue; }
 			if (n.children.length) { queue.unshift(...n.children); continue; }
 			out.push(n.raw);
@@ -303,9 +327,21 @@
 	const TODO = /checklist|check ?list|\bcheck\b|verify|before (you|launch|going|upgrading|updating|switching|installing)|make sure|are you ready|readiness|prepare|preparation|requirements?|to-?do|pre-?launch/i;
 	const listMeaning = (items, label, context, source) => {
 		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
-		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks"];
-		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips"];
-		return ["checks"];
+		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
+		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks"];
+		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip"];
+		return ["checks", "tiles", "ticks", "strip"];
+	};
+
+	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
+	 * (only punchy lines of up to 40 characters bold). */
+	const oneKeyLine = (code) => {
+		let seen = false;
+		return code.replace(/<!-- wp:paragraph \{"className":"b-key"\} -->\n<p class="b-key">([\s\S]*?)<\/p>\n<!-- \/wp:paragraph -->/g, (m, h) => {
+			if (!seen) { seen = true; return m; }
+			const inner = h.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
+			return P(textOf(inner).length <= 40 ? `<strong>${inner}</strong>` : inner);
+		});
 	};
 
 	/* ---------- the post ---------- */
@@ -335,6 +371,70 @@
 			if (!leadDone && isPara(n) && !classOf(n) && textOf(pHtml(n)).length > 60) { leadDone = true; out.push(P(pHtml(n), "b-lead")); continue; }
 			if (i > 3) leadDone = true;
 
+			// Repeated groups: [a small label ("Layer 01", "Step 2" …),] an H3, a short list — three or more in a row:
+			// one grid of cards (label, title, the items as small tags) instead of heading + bullets again and again.
+			{
+				const groups = [];
+				let j = i;
+				while (j < nodes.length) {
+					let k = j, label = "", title = null;
+					const LABEL = /^(layer|step|part|phase|stage|level|tier|pillar|module|option|type)\s*0?\d+\b/i;
+					const isLabel = (x) => x && isPara(x) && /^(b-key|b-label|)$/.test(classOf(x).trim()) && LABEL.test(textOf(pHtml(x))) && textOf(pHtml(x)).length <= 30;
+					// The label and heading may sit in a box of their own, the list after it.
+					let inBox = null;
+					if (isBox(nodes[k])) {
+						const ch = nodes[k].children.filter((c) => !(isPara(c) && !textOf(pHtml(c))));
+						const titleOf = (x) => x && (isHead(x) ? hHtml(x) : isPara(x) && /^(b-key|b-label|)$/.test(classOf(x).trim()) && textOf(pHtml(x)).length <= 50 && !/[.!?]$/.test(textOf(pHtml(x))) ? pHtml(x).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1") : null);
+						if (ch.length === 2 && isLabel(ch[0]) && isHead(ch[1])) { label = pHtml(ch[0]); title = hHtml(ch[1]); k++; }
+						else if (ch.length === 1 && isHead(ch[0]) && /<h3/.test(ch[0].inner)) { title = hHtml(ch[0]); k++; }
+						// The whole group in one box: label, title, an optional short intro ("Use:"), the list.
+						else if (ch.length >= 3 && ch.length <= 4 && isLabel(ch[0]) && titleOf(ch[1]) && isList(ch[ch.length - 1]) && (ch.length === 3 || (isPara(ch[2]) && textOf(pHtml(ch[2])).length <= 40))) {
+							label = pHtml(ch[0]); title = titleOf(ch[1]); inBox = ch[ch.length - 1];
+						}
+					}
+					if (title === null) {
+						if (isLabel(nodes[k])) { label = pHtml(nodes[k]); k++; }
+						if (!(nodes[k] && isHead(nodes[k]) && /<h3/.test(nodes[k].inner))) break;
+						title = hHtml(nodes[k]); k++;
+					}
+					// The list, alone or in a box (or in the group's own box).
+					let l = inBox || nodes[k];
+					if (l && isBox(l)) { const ch = l.children.filter((c) => !(isPara(c) && !textOf(pHtml(c)))); l = ch.length === 1 && isList(ch[0]) ? ch[0] : null; }
+					if (!(l && isList(l) && !classOf(l))) break;
+					const its = listItems(l);
+					if (!its || its.length < 2 || its.length > 8 || its.some((x) => textOf(x).length > 60)) break;
+					groups.push({ label, title, items: its });
+					j = inBox ? k + 1 : k + 1;
+				}
+				if (groups.length >= 3) {
+					if (!used.has("layers")) {
+						used.add("layers");
+						out.push(CARDS(groups.map((g) => SECTION([...(g.label ? [P(g.label, "b-label")] : []), H(g.title, 3), LIST(g.items.map((x) => LI(x)), false, "b-layer-items")], "b-card b-layer")), "b-cards b-layers"));
+					} else groups.forEach((g) => out.push(H(g.title, 3), dotLine(g.items) || LIST(g.items.map((x) => LI(x)))));
+					i = j - 1;
+					continue;
+				}
+			}
+			if (plainPara(n)) {
+				const t0 = textOf(pHtml(n));
+				// "Same-day → next-hour → instant.": a flow of connected chips (once).
+				const parts = t0.replace(/[.!]$/, "").split(/\s*(?:→|->)\s*/);
+				if (parts.length >= 3 && parts.length <= 7 && parts.every((x) => x && x.length <= 40) && !used.has("flow")) { used.add("flow"); out.push(LIST(parts.map((x) => LI(esc(x))), false, "b-flow")); continue; }
+				// Sentences in parallel ("A B2B marketplace …", "A rental marketplace …"): a grid of small cards (once).
+				const words = (h) => textOf(h).toLowerCase().split(/\s+/);
+				const run = [];
+				for (let j = i; j < nodes.length && plainPara(nodes[j]) && textOf(pHtml(nodes[j])).length >= 20 && textOf(pHtml(nodes[j])).length <= 170; j++) run.push(pHtml(nodes[j]));
+				const w0 = words(run[0] || "");
+				const parallel = run.filter((h, x) => { const w = words(h); return x === 0 || (w[0] === w0[0] && (w[1] === w0[1] || (w[2] && w[2] === w0[2]))); });
+				let m = 0; while (m < run.length && m < parallel.length && run[m] === parallel[m]) m++;
+				if (m >= 3 && !used.has("minis")) { used.add("minis"); out.push(LIST(run.slice(0, m).map((x) => LI(x)), false, "b-minis")); i += m - 1; continue; }
+				// A whole-bold sentence: the post's statement (once), then its key line (once), then bold text.
+				const bold = pHtml(n).match(/^<strong>([^<]+(?:<(?!\/?strong)[^>]*>[^<]*)*)<\/strong>$/);
+				if (bold && t0.length >= 20 && t0.length <= 220) {
+					if (!used.has("statement")) { used.add("statement"); out.push(P(bold[1], "b-statement")); continue; }
+					if (!used.has("keyline")) { used.add("keyline"); out.push(P(bold[1], "b-key")); continue; }
+				}
+			}
 			// Paragraphs: "<strong>Title</strong> text" runs, title/text pairs, runs of short lines → cards and lists.
 			if (plainPara(n)) {
 				let j = i;
@@ -352,7 +452,7 @@
 				const lines = [];
 				for (j = i; j < nodes.length && shortLine(nodes[j]); j++) lines.push(pHtml(nodes[j]));
 				if (lines.length >= 3) {
-					out.push(...(take(LIST_DESIGNS, listMeaning(lines, i > 0 && plainPara(nodes[i - 1]) ? pHtml(nodes[i - 1]) : "", lastHeading(nodes, i), ""), lines, "") || [LIST(lines.map((x) => LI(x)))]));
+					out.push(...(take(LIST_DESIGNS, listMeaning(lines, i > 0 && plainPara(nodes[i - 1]) ? pHtml(nodes[i - 1]) : "", lastHeading(nodes, i), ""), lines, "") || [dotLine(lines) || LIST(lines.map((x) => LI(x)))]));
 					i = j - 1;
 					continue;
 				}
@@ -472,6 +572,9 @@
 						const d = take(LIST_DESIGNS, listMeaning(items, label, lastHeading(nodes, i), classOf(list)), items, label);
 						if (d) { out.push(...d); continue; }
 					}
+					// No list look left: short items on one line instead of bullets (in a box or not).
+					const line = !ordered(list) && !classOf(list) && dotLine(items);
+					if (line) { if (label) out.push(shape.kind === "listcard" ? H(label, 3) : P(`<strong>${label}</strong>`)); out.push(line); continue; }
 					if (boxed) { if (label) out.push(shape.kind === "listcard" ? H(label, 3) : P(`<strong>${label}</strong>`)); out.push(list.raw); continue; }
 				}
 				if (!boxed) { out.push(n.raw); continue; }
@@ -500,13 +603,13 @@
 				if (!used.has("dark")) { used.add("dark"); out.push(n.raw); }
 				else if (!used.has("cta")) { used.add("cta"); out.push(setClass(n.raw, "b-dark", "b-cta")); }
 				else if (!used.has("box")) { used.add("box"); out.push(setClass(n.raw, "b-dark", "b-box")); }
-				else out.push(...n.children.map((c) => c.raw));
+				else { nodes.splice(i + 1, 0, ...n.children); } // taken apart: its content designed like the rest
 				continue;
 			}
 			if (isBox(n) && hasClass(n, "b-box")) {
 				if (!used.has("box")) { used.add("box"); out.push(n.raw); }
 				else if (!used.has("outline")) { used.add("outline"); out.push(setClass(n.raw, "b-box", "b-outline")); }
-				else out.push(...n.children.map((c) => c.raw));
+				else { nodes.splice(i + 1, 0, ...n.children); } // taken apart: its content designed like the rest
 				continue;
 			}
 			// Tables: three looks, then plain.
@@ -530,9 +633,19 @@
 			}
 			// A short title-like highlighted line: a heading.
 			if (isPara(n) && hasClass(n, "b-key") && titleLike(pHtml(n))) { out.push(H(pHtml(n).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), 3)); continue; }
+			// Highlighted lines (p.b-key): the key line once, the big statement once, then normal text (only punchy
+			// lines of up to 40 characters bold) — a post with dozens of highlighted lines must not show the same coloured bar dozens of times.
+			if (isPara(n) && hasClass(n, "b-key")) {
+				const h = pHtml(n).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
+				const len = textOf(h).length;
+				if (!used.has("keyline")) { used.add("keyline"); out.push(n.raw); continue; }
+				if (!used.has("statement") && len >= 20 && len <= 220) { used.add("statement"); out.push(P(h, "b-statement")); continue; }
+				out.push(P(len <= 40 ? `<strong>${h}</strong>` : h));
+				continue;
+			}
 			out.push(n.raw);
 		}
-		return unique(out.join("\n\n") + "\n");
+		return oneKeyLine(unique(out.join("\n\n") + "\n"));
 	}
 
 	/* ---------- Markdown sections ---------- */
