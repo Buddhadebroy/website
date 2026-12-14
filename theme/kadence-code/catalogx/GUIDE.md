@@ -1,6 +1,6 @@
 # CatalogX: install guide
 
-Built 2026-12-14 12:33 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
+Built 2026-12-14 12:43 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
 
 | What | File |
 |---|---|
@@ -119,15 +119,16 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 12 | Real-Time Page Builder | `page-builder` | `page-builder.html` | 6 | 6 |
 | 13 | Pricing | `pricing` | `pricing.html` | 5 | 1 |
 | 14 | Privacy Policy | `privacy-policy` | `privacy-policy.html` | 2 | 0 |
-| 15 | Product Catalog | `product-catalog` | `product-catalog.html` | 6 | 6 |
-| 16 | Quotation | `quotation` | `quotation.html` | 5 | 9 |
-| 17 | Release Notes | `release-notes` | `release-notes.html` | 3 | 1 |
-| 18 | Request a Refund | `request-refund` | `request-refund.html` | 2 | 0 |
-| 19 | Support Policy | `support-policy` | `support-policy.html` | 3 | 0 |
-| 20 | Support | `support` | `support.html` | 4 | 1 |
-| 21 | Terms and Conditions | `terms-and-condition` | `terms-and-condition.html` | 2 | 0 |
-| 22 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
-| 23 | Why CatalogX Does Not Offer a Lifetime Deal | `why-catalogx-does-not-offer-a-lifetime-deal` | `why-catalogx-does-not-offer-a-lifetime-deal.html` | 4 | 0 |
+| 15 | CatalogX Pro Release Notes | `pro-release-notes` | `pro-release-notes.html` | 3 | 1 |
+| 16 | Product Catalog | `product-catalog` | `product-catalog.html` | 6 | 6 |
+| 17 | Quotation | `quotation` | `quotation.html` | 5 | 9 |
+| 18 | Release Notes | `release-notes` | `release-notes.html` | 3 | 1 |
+| 19 | Request a Refund | `request-refund` | `request-refund.html` | 2 | 0 |
+| 20 | Support Policy | `support-policy` | `support-policy.html` | 3 | 0 |
+| 21 | Support | `support` | `support.html` | 4 | 1 |
+| 22 | Terms and Conditions | `terms-and-condition` | `terms-and-condition.html` | 2 | 0 |
+| 23 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
+| 24 | Why CatalogX Does Not Offer a Lifetime Deal | `why-catalogx-does-not-offer-a-lifetime-deal` | `why-catalogx-does-not-offer-a-lifetime-deal.html` | 4 | 0 |
 
 ## 9. Sections of every page (for reference)
 In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.
@@ -266,6 +267,14 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Privacy policy. | `phero center` | – | – |
 | 2 | Who we are | `sec` | – | – |
 
+### CatalogX Pro Release Notes (`pro-release-notes`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Every CatalogX Pro update, in one place. | `phero` | `pro-release-notes-1` | yes |
+| 2 | Version 1.2.0 | `sec` | – | – |
+| 3 | Keep Pro up to date. | `sec soft` | – | – |
+
 ### Product Catalog (`product-catalog`)
 
 | # | Section | Class | Graphics | Animated |
@@ -291,7 +300,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Every CatalogX update, in one place. | `phero` | `release-notes-1` | – |
+| 1 | Every CatalogX update, in one place. | `phero` | `release-notes-1` | yes |
 | 2 | Version 6.2.2 | `sec` | – | – |
 | 3 | Update with confidence. | `sec soft` | – | – |
 

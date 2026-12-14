@@ -48,8 +48,8 @@ const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "
 const day = (d: string) => { const [y, m, dd] = d.split("-").map(Number); return `${MONTHS[m - 1]} ${dd}, ${y}`; };
 const vid = (v: string) => "v" + v.split(".").join("-");
 
-function changelog(ctx: SiteContext) {
-  const txt = ctx.read("data/changelog.txt");
+function changelog(ctx: SiteContext, file: string) {
+  const txt = ctx.read(`data/${file}`);
   const req = (k: string) => (txt.match(new RegExp(`^${k}:\\s*(.+)$`, "m")) || [, ""])[1]!.trim();
   const rels: Release[] = [];
   for (const line of txt.split(/\r?\n/)) {
@@ -66,13 +66,15 @@ function changelog(ctx: SiteContext) {
     const type = /security/i.test(text) ? "Security" : it[1];
     r.items.push({ type, text: amp(text), ref });
   }
-  return { rels, wp: req("Requires at least"), tested: req("Tested up to"), php: req("Requires PHP") };
+  // No "Tested up to" header (the Pro changelog): the newest WordPress it was checked with.
+  const tested = req("Tested up to") || ((rels.flatMap((r) => r.compat).find((c) => c.startsWith("WordPress")) || "").split(" ")[1] || "");
+  return { rels, wp: req("Requires at least"), tested, php: req("Requires PHP") };
 }
 
 const RN_TYPE: Record<string, string> = { Added: "add", Fixed: "fix", Updated: "upd", Enhanced: "enh", Security: "sec" };
 
-function releaseNotes(ctx: SiteContext) {
-  const { rels, wp, tested, php } = changelog(ctx);
+function releaseNotes(ctx: SiteContext, file: string, product: string) {
+  const { rels, wp, tested, php } = changelog(ctx, file);
   const latest = rels[0];
   const major = (v: string) => /^\d+\.\d+\.0$/.test(v);
   const cards = rels
@@ -105,10 +107,11 @@ function releaseNotes(ctx: SiteContext) {
     "{RN_LATEST}": latest.v,
     "{RN_DATE}": day(latest.date),
     "{RN_COUNT}": String(rels.length),
+    "{RN_FIRST}": rels[rels.length - 1].v,
     "{RN_WP}": wp,
     "{RN_TESTED}": tested,
     "{RN_PHP}": php,
-    "{RN_ART}": `<div class="rn-now"><div class="rn-now-hd"><span class="ico">{i:sparkle}</span><div><b>CatalogX ${latest.v}</b><small>Released ${day(latest.date)}</small></div><em class="pill ok">Latest</em></div>${latest.compat.length ? `<div class="rn-now-ok">{i:check} Compatible with ${latest.compat.join(" · ")}</div>` : ""}<b class="rn-now-t">Recent changes</b><ul>${top}</ul></div>`,
+    "{RN_ART}": `<div class="rn-now"><div class="rn-now-hd"><span class="ico">{i:sparkle}</span><div><b>${product} ${latest.v}</b><small>Released ${day(latest.date)}</small></div><em class="pill ok">Latest</em></div>${latest.compat.length ? `<div class="rn-now-ok">{i:check} Compatible with ${latest.compat.join(" · ")}</div>` : ""}<b class="rn-now-t">Recent changes</b><ul>${top}</ul></div>`,
     "{RN_JUMP}": jump,
     "{RN_LIST}": cards,
   };
@@ -221,6 +224,7 @@ const PAGES: Page[] = [
   { file: "support.html", src: "support", title: "Support | CatalogX", desc: "Get help with CatalogX: docs, community forum and priority support for Pro customers.", nav: "res" },
   { file: "contact.html", src: "contact", title: "Contact Us | CatalogX", desc: "Talk to the CatalogX team about sales, support or partnerships.", nav: "res" },
   { file: "release-notes.html", src: "release-notes", title: "Release Notes | CatalogX", desc: "What changed in every CatalogX version: new features, fixes and WordPress and WooCommerce compatibility updates.", nav: "res" },
+  { file: "pro-release-notes.html", src: "pro-release-notes", title: "CatalogX Pro Release Notes | CatalogX", desc: "What changed in every CatalogX Pro version: new Pro features, fixes and WordPress and WooCommerce compatibility updates.", nav: "res" },
   { file: "support-policy.html", src: "support-policy", title: "Support Policy | CatalogX", desc: "How CatalogX support works: support hours, channels, what is covered and how to get the fastest answer.", nav: "res" },
   { file: "why-catalogx-does-not-offer-a-lifetime-deal.html", src: "why-catalogx-does-not-offer-a-lifetime-deal", title: "Why CatalogX Does Not Offer a Lifetime Deal | CatalogX", desc: "Why CatalogX offers a free version and yearly plans instead of a lifetime deal, and what lifetime deals mean for customers.", nav: "pricing" },
   { file: "terms-and-condition.html", src: "terms-and-condition", title: "Terms and Conditions | CatalogX", desc: "The terms for buying, downloading and using CatalogX products: licenses, renewals, support, refunds and accounts.", nav: "" },
@@ -242,7 +246,8 @@ export default defineSite({
       src = "module";
     } else {
       body = ctx.read(`pages/${src}.html`).split("{FEATURES}").join(features(ctx));
-      if (src === "release-notes") for (const [k, v] of Object.entries(releaseNotes(ctx))) body = body.split(k).join(v);
+      const rn = src === "release-notes" ? releaseNotes(ctx, "changelog.txt", "CatalogX") : src === "pro-release-notes" ? releaseNotes(ctx, "changelog-pro.txt", "CatalogX Pro") : null;
+      if (rn) for (const [k, v] of Object.entries(rn)) body = body.split(k).join(v);
     }
     for (const part of ctx.list("partials").filter((f) => f.endsWith(".html"))) {
       body = body.split(`{${part.replace(/\.html$/, "").toUpperCase()}}`).join(ctx.read(`partials/${part}`));
