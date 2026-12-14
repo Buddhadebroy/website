@@ -1532,7 +1532,15 @@
 .sp .sp-content .b-qa .b-qa-q { margin: 0 0 6px; font-size: 19px; line-height: 32px; }
 @media (max-width: 560px) { .sp .sp-content .b-qa { padding: 22px 22px 22px 60px; } .sp .sp-content .b-qa .b-qa-mark { left: 22px; } }
 
-/* Chapter heading: "Part 02" chip on a thin line, title below */
-.sp .sp-content > h2[id] { position: relative; padding-top: 0; border-top: 0; }
-.sp .sp-content > h2[id]::before { content: "Part " counter(sp-ch, decimal-leading-zero); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 92px; height: 32px; margin: 0 0 18px; padding: 0; border-radius: 999px; background: var(--sp-tint); color: var(--sp-accent); font-size: 13.5px; font-weight: 800; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
-.sp .sp-content > h2[id]::after { content: ""; position: absolute; top: 16px; left: 104px; right: 0; width: auto; height: 1px; margin: 0; border-radius: 0; background: var(--sp-hair); }
+/* Chapter heading: a thin rule with a short accent bar on top, then the chapter number large in the accent colour
+ * beside the title (the number sits on the title's first line; a long title wraps under itself, not under the number). */
+.sp .sp-content > h2[id] { position: relative; margin-top: 64px; padding: 30px 0 0 1.9em; border-top: 0; background: linear-gradient(var(--sp-accent), var(--sp-accent)) 0 0 / 48px 3px no-repeat, linear-gradient(var(--sp-hair), var(--sp-hair)) 0 1px / 100% 1px no-repeat; }
+.sp .sp-content > h2[id]::before { content: counter(sp-ch, decimal-leading-zero); position: absolute; top: 30px; left: 0; display: block; width: auto; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--sp-accent); font: inherit; font-weight: 800; letter-spacing: -.02em; line-height: inherit; font-variant-numeric: tabular-nums; opacity: .9; }
+.sp .sp-content > h2[id]::after { content: none; }
+.sp .sp-content > h2[id]:first-child { margin-top: 0; }
+@media (max-width: 640px) { .sp .sp-content > h2[id] { margin-top: 52px; padding-top: 24px; } .sp .sp-content > h2[id]::before { top: 24px; } }
+/* Q&A: the "?" badge is placed against the box, not its inner column */
+.sp .sp-content .b-qa > .kt-inside-inner-col { position: static; }
+/* Statement: a centred "Key idea" between two thin lines, no loose quote mark */
+.sp .sp-content p.b-statement { margin: 40px 0; padding: 30px 8%; border-top: 1px solid var(--sp-hair); border-bottom: 1px solid var(--sp-hair); border-radius: 0; background: none; color: var(--sp-head); font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; line-height: 1.35; letter-spacing: -.015em; text-align: center; text-wrap: balance; }
+.sp .sp-content p.b-statement::before { content: "Key idea"; position: static; display: table; margin: 0 auto 14px; padding: 5px 12px; border-radius: 999px; background: var(--sp-tint); color: var(--sp-accent); font-size: 12.5px; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; width: auto; height: auto; }

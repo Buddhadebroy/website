@@ -595,7 +595,7 @@
 			if (plainPara(n)) {
 				const h0 = pHtml(n), t1 = textOf(h0);
 				// "For example, …", "Imagine …": a worked example.
-				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
+				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !/:\s*$/.test(t1) && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
 				// "Revenue = Traffic × Conversion": a formula.
 				if (t1.length <= 150 && /\s=\s/.test(t1) && /[×÷*+/−]|\bx\b/.test(t1) && !used.has("formula")) { used.add("formula"); out.push(SECTION([P(h0, "b-formula-line")], "b-formula")); continue; }
 				// "Myth: …" then "Fact: …": myth and fact side by side.
