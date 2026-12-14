@@ -192,7 +192,7 @@
 	function leaves(n, out = []) {
 		for (const c of kids(n)) {
 			if (c.nodeType === 3) { if (c.nodeValue.trim()) out.push(c.parentElement); continue; }
-			if (["ul", "ol"].includes(tag(c))) { out.push(c); continue; }
+			if (["ul", "ol"].includes(tag(c))) { if (txt(c)) out.push(c); continue; }
 			if (tag(c) === "img" || tag(c) === "table") { out.push(c); continue; }
 			if (isInlineOnly(c)) { if (txt(c)) out.push(c); }
 			else leaves(c, out);
@@ -576,7 +576,7 @@
 		const w = new Walker();
 		let code = w.blocks(doc.body.childNodes);
 		// Remove empty groups and empty paragraphs.
-		code = code.filter((b) => !/^<!-- wp:paragraph[^>]*-->\n<p[^>]*><\/p>/.test(b));
+		code = code.filter((b) => !/^<!-- wp:paragraph[^>]*-->\n<p[^>]*><\/p>/.test(b) && !/^<!-- wp:list[^>]*-->\n<(ul|ol)[^>]*><\/(ul|ol)>/.test(b));
 		// A heading right before a section that starts with the same heading (the FAQ adds its own): once.
 		const headText = (b) => { const m = /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/.exec(b); return m ? textOf(m[1]).toLowerCase() : null; };
 		code = code.filter((b, i) => { const t = headText(b); return !(t && /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>\n<!-- \/wp:kadence\/advancedheading -->$/.test(b) && i + 1 < code.length && headText(code[i + 1]) === t); });

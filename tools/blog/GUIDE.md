@@ -154,7 +154,7 @@ Content that is too big for a design (lists, tables, long text inside a step, ex
 
 Added automatically when converting plain text: "For example …" → `b-example`; "A = B × C" → `b-formula`;
 "Myth: … Fact: …" → `b-myth`; "73% of …" → `b-bignum`; "**Term** is …" → `b-define`; an H3 with one or two short
-paragraphs → `b-split`; two or more "H3 + short paragraphs" in a row → `b-topics`; "**Setting:** text" + "Example: …" lines → `b-fields`; a numbered list → `b-howto` / `b-process` / `b-journey` / `b-stairs` / `b-chain`.
+paragraphs → `b-split`; two or more "H3 + short paragraphs" in a row → `b-topics`; "**Setting:** text" + "Example: …" lines → `b-fields`; three or more short paragraphs in a row → `b-lines` / `b-stack` (rows); a short sentence between long paragraphs → `b-point`; a "Do / Don't" pair of lists → `b-dd`; steps written as several 2-item numbered lists → one `b-rail`; plain "title + text" columns → `b-terms`; a numbered list → `b-howto` / `b-process` / `b-journey` / `b-stairs` / `b-chain`.
 
 ## Editing a post later
 

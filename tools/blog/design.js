@@ -199,6 +199,9 @@
 		journey: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 90) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-j-step")), `b-journey b-n${items.length}`)],
 		stairs: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-stair")), `b-stairs b-n${items.length}`)],
 		chain: (items, label) => items.length >= 2 && items.length <= 5 && items.every((x) => textOf(x).length <= 150) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-link")), "b-chain")],
+		/* Runs of short paragraphs: rows instead of loose text. */
+		lines: (items) => items.length >= 3 && items.length <= 8 && SECTION(items.map((h) => SECTION([P(h)], "b-line")), "b-lines"),
+		stack: (items) => items.length >= 3 && items.length <= 8 && SECTION(items.map((h) => SECTION([P(h)], "b-note")), "b-stack"),
 		/* More non-bullet looks for lists: rows of cards, big-number cards, a vertical rail. */
 		rows: (items, label) => {
 			if (items.length < 2 || items.length > 12 || items.some((x) => textOf(x).length > 220)) return false;
@@ -274,7 +277,7 @@
 		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -409,6 +412,43 @@
 					continue;
 				}
 			}
+			// Step lists of two items each ("title", "what to do"), one after another: ONE set of steps (title + text).
+			if (isList(n) && ordered(n) && !classOf(n)) {
+				const steps = [];
+				let j = i;
+				while (j < nodes.length && isList(nodes[j]) && ordered(nodes[j]) && !classOf(nodes[j])) {
+					const it = listItems(nodes[j]);
+					if (!it || it.length !== 2) break;
+					steps.push({ title: it[0], desc: it[1] });
+					j++;
+				}
+				if (steps.length >= 3) {
+					const d = take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], steps);
+					if (d) { out.push(...d); i = j - 1; continue; }
+				}
+			}
+			// Two plain columns, each a list that starts with "Do" / "Don't" (or Pros / Cons …): do and don't rows.
+			if (n.name === "kadence/rowlayout" && !classOf(n) && !used.has("dosdonts")) {
+				const cols = n.children.filter(isBox);
+				const lists = cols.length === 2 && cols.length === n.children.length ? cols.map((c) => (c.children.length === 1 && isList(c.children[0]) ? listItems(c.children[0]) : null)) : [];
+				if (lists.length === 2 && lists.every((l) => l && l.length >= 3 && textOf(l[0]).length <= 14) && lists.every((l) => /^(do|don[’']?t|pros?|cons?|good|bad|yes|no|best|avoid)\b/i.test(textOf(l[0])))) {
+					used.add("dosdonts");
+					const col = (l, cls) => SECTION([P(l[0], "b-label"), ...l.slice(1).map((h) => P(h, "b-dd-item"))], cls);
+					out.push(ROW([col(lists[0], "b-do"), col(lists[1], "b-dont")], 2, "b-dd"));
+					continue;
+				}
+			}
+			// Plain columns of "short title + text": term cards.
+			if (n.name === "kadence/rowlayout" && !classOf(n)) {
+				const cols = n.children.filter(isBox);
+				const ok = cols.length >= 2 && cols.length === n.children.length && cols.every((c) => !classOf(c) && c.children.length >= 2 && c.children.every(isPara) && textOf(pHtml(c.children[0])).length <= 45 && !/[.!?]$/.test(textOf(pHtml(c.children[0]))));
+				if (ok && !used.has("terms")) {
+					used.add("terms");
+					const cards = cols.map((c) => SECTION([P(pHtml(c.children[0]), "b-term-t"), ...c.children.slice(1).map((x) => x.raw)], "b-term"));
+					for (let k = 0; k < cards.length; k += 2) out.push(ROW(cards.slice(k, k + 2), Math.min(2, cards.length - k), "b-terms"));
+					continue;
+				}
+			}
 			// The first plain paragraph: the lead.
 			if (!leadDone && isPara(n) && !classOf(n) && textOf(pHtml(n)).length > 60) { leadDone = true; out.push(P(pHtml(n), "b-lead")); continue; }
 			if (i > 3) leadDone = true;
@@ -498,6 +538,25 @@
 			}
 			// Paragraphs: "<strong>Title</strong> text" runs, title/text pairs, runs of short lines → cards and lists.
 			if (plainPara(n)) {
+				// "Go to …", "Search for …", "Click …": instructions on separate lines become numbered action rows.
+				{
+					const IMP = /^(go to|search|review|click|select|open|choose|enter|add|install|save|press|type|log in|sign in|activate|download|upload|copy|paste|check|create|set|use|navigate|fill|submit|send|test|verify|confirm|find|look for|scroll|tap|turn on|enable|disable|connect|update|edit|replace|restart|clear)\b/i;
+					const acts = [];
+					for (let jj = i; jj < nodes.length && plainPara(nodes[jj]) && IMP.test(textOf(pHtml(nodes[jj]))) && textOf(pHtml(nodes[jj])).length <= 170; jj++) acts.push(pHtml(nodes[jj]));
+					if (acts.length >= 3) {
+						const d = take(LIST_DESIGNS, ["howto"], acts, "");
+						if (d) { out.push(...d); i += acts.length - 1; continue; }
+					}
+				}
+				// Three or more short paragraphs in a row (instructions, short facts): rows, not loose text.
+				{
+					const rows = [];
+					for (let jj = i; jj < nodes.length && plainPara(nodes[jj]); jj++) { const l = textOf(pHtml(nodes[jj])).length; if (l < 14 || l > 210) break; rows.push(pHtml(nodes[jj])); }
+					if (rows.length >= 3) {
+						const d = take(LIST_DESIGNS, ["lines", "stack"], rows, "");
+						if (d) { out.push(...d); i += rows.length - 1; continue; }
+					}
+				}
 				// "From Email: …" then "Example: …": settings and fields as rows (setting, meaning, example).
 				{
 					const fl = [];
@@ -521,7 +580,7 @@
 				for (; j < nodes.length && plainPara(nodes[j]); j++) { const l = boldLead(pHtml(nodes[j])); if (!l || textOf(l.desc).length < 12) break; leads.push(l); }
 				if (leads.length >= 2) { const d = take(CARD_DESIGNS, cardOrder, leads); if (d) { out.push(...d); i = j - 1; continue; } }
 				const pairs = [];
-				for (j = i; j + 1 < nodes.length && shortTitle(nodes[j]) && longPara(nodes[j + 1]); j += 2) pairs.push({ title: pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), desc: pHtml(nodes[j + 1]) });
+				for (j = i; j + 1 < nodes.length && shortTitle(nodes[j]) && plainPara(nodes[j + 1]) && textOf(pHtml(nodes[j + 1])).length >= 40; j += 2) pairs.push({ title: pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), desc: pHtml(nodes[j + 1]) });
 				if (pairs.length >= 2) {
 					const d = take(CARD_DESIGNS, cardOrder, pairs);
 					out.push(...(d || pairs.flatMap((p) => [H(p.title, 3), P(p.desc)])));
@@ -553,6 +612,8 @@
 				// A paragraph in quotation marks: a pull quote.
 				if (quoted(t) && !used.has("pullquote")) { used.add("pullquote"); out.push(QUOTE([pHtml(n)], "", "is-style-large")); continue; }
 				// A short line between long paragraphs: the post's key line (once).
+				// A short sentence between long paragraphs (a run of text): a key-point band (twice at most).
+				if (t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
 				if (!used.has("keyline") && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
 			}
 			// The closing section ("Conclusion", "Wrapping up" …): its paragraphs in the closing panel.

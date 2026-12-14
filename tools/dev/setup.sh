@@ -15,10 +15,19 @@ wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPAT
 wp theme is-installed astra || wp theme install astra
 wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
 wp plugin activate kadence-blocks >/dev/null
-# FAQ blocks (the converter's faq.ts, the blog posts) are VuloPilot's (vulopilot/faq). The real plugin is not built
-# here: a stand-in with the same block and markup (fixtures/vulopilot-faq-stub.php). Rank Math and Spectra are not used.
-cp /fixtures/vulopilot-faq-stub.php wp-content/plugins/vulopilot-faq-stub.php
-wp plugin activate vulopilot-faq-stub >/dev/null
+# FAQ blocks (the converter's faq.ts, the blog posts) are VuloPilot's (vulopilot/faq): the real plugin from /vulopilot
+# (VULOPILOT_DIR, a built copy), else a stand-in with the same block and markup (fixtures/vulopilot-faq-stub.php).
+# Rank Math and Spectra are not used.
+if [ -f /vulopilot/vulopilot.php ]; then
+  rm -rf wp-content/plugins/vulopilot && mkdir -p wp-content/plugins/vulopilot
+  tar -C /vulopilot --exclude=./node_modules --exclude=./.cache --exclude=./src --exclude=./docs --exclude=./.git -cf - . | tar -C wp-content/plugins/vulopilot -xf -
+  wp plugin is-active vulopilot-faq-stub 2>/dev/null && wp plugin deactivate vulopilot-faq-stub >/dev/null
+  wp plugin activate vulopilot >/dev/null && echo "VuloPilot: $(wp plugin get vulopilot --field=version)"
+else
+  cp /fixtures/vulopilot-faq-stub.php wp-content/plugins/vulopilot-faq-stub.php
+  wp plugin activate vulopilot-faq-stub >/dev/null
+  echo "VuloPilot not found (VULOPILOT_DIR): its FAQ block is the stand-in"
+fi
 for p in seo-by-rank-math ultimate-addons-for-gutenberg; do wp plugin is-active "$p" 2>/dev/null && wp plugin deactivate "$p" >/dev/null; done
 # Sample posts, so Kadence Posts has something to show.
 if [ "$(wp post list --post_type=post --format=count)" -lt 9 ]; then
