@@ -19,7 +19,7 @@ const OUT = join(ROOT, "theme", "kadence-code", "blog");
 mkdirSync(OUT, { recursive: true });
 
 const script = (s: string) => s.replace(/<\/script/gi, "<\\/script");
-const blocks = readFileSync(join(HERE, "blocks.js"), "utf8") + "\n" + readFileSync(join(HERE, "design.js"), "utf8");
+const blocks = ["blocks.js", "sections.js", "design.js"].map((f) => readFileSync(join(HERE, f), "utf8")).join("\n");
 const css = readFileSync(join(ROOT, "theme", "astra-child", "assets", "single-post", "single-post.css"), "utf8");
 const template = readFileSync(join(HERE, "blog-template.md"), "utf8");
 const page = readFileSync(join(HERE, "builder.html"), "utf8")

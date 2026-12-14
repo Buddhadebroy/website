@@ -737,6 +737,161 @@
 .sp-content .b-layers .b-layer :is(h3, .wp-block-kadence-advancedheading) { margin: 4px 0 12px; font-size: 18px; }
 .sp-content ul.b-layer-items { display: flex; flex-wrap: wrap; gap: 6px; margin: 0; }
 .sp-content ul.b-layer-items > li { padding: 4px 10px; border-radius: var(--sp-radius-sm); background: var(--sp-soft); color: var(--sp-head); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+
+/* ---- More section designs (tools/blog/sections.js): Kadence Sections and Rows, core blocks, no plugin ---------- */
+.sp-content :is(.b-define, .b-example, .b-formula, .b-myth, .b-ba, .b-vs, .b-dd, .b-story, .b-expert, .b-bignum, .b-meter, .b-terms, .b-spotlight, .b-accordion, .b-numcards, .b-split, .b-matrix, .b-funnel, .b-plans, .b-tldr, .b-media, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score, .b-wall) { margin: 32px 0; }
+.sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) > .kt-inside-inner-col > :is(p, h3):last-child { margin-bottom: 0; }
+.sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) :is(p, h3) { margin-top: 0; }
+.sp-content :is(.b-define, .b-example, .b-formula, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-bignum, .b-expert) p { font-size: 16px; line-height: 1.65; }
+
+/* Definition, example, in short */
+.sp-content .b-define { padding: 22px 26px; border: 1px solid var(--sp-line); border-top: 4px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-define h3 { margin: 0 0 8px; font-size: 22px; }
+.sp-content .b-example { padding: 22px 26px; border: 2px dashed color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); border-radius: var(--sp-radius); background: var(--sp-tint); }
+.sp-content .b-tldr { padding: 18px 24px; border-radius: var(--sp-radius); background: var(--sp-dark); color: var(--sp-bg); }
+.sp-content .b-tldr p { color: inherit; }
+.sp-content .b-tldr .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+
+/* Formula */
+.sp-content .b-formula { padding: 26px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); text-align: center; }
+.sp-content .b-formula .b-formula-line { margin: 0 0 12px; color: var(--sp-head); font-size: clamp(20px, 2.6vw, 28px); font-weight: 800; line-height: 1.35; letter-spacing: -.01em; }
+.sp-content .b-formula .b-formula-line strong { color: var(--sp-accent); }
+
+/* Two sides: myth / fact, before / after, versus, do / don't */
+.sp-content :is(.b-myth, .b-ba, .b-vs, .b-dd) > .kt-row-column-wrap { position: relative; gap: 16px; }
+.sp-content :is(.b-myth, .b-ba, .b-vs, .b-dd) .wp-block-kadence-column { padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content :is(.b-myth, .b-ba, .b-dd) :is(p, li) { font-size: 16px; line-height: 1.6; }
+.sp-content .b-myth-bad { border-color: color-mix(in srgb, var(--sp-bad) 35%, var(--sp-line)) !important; background: color-mix(in srgb, var(--sp-bad) 5%, var(--sp-bg)) !important; }
+.sp-content .b-myth-bad > .kt-inside-inner-col > p:not(.b-label) { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--sp-bad) 50%, transparent); }
+.sp-content .b-myth-bad .b-label, .sp-content .b-before .b-label, .sp-content .b-dont .b-label { color: var(--sp-bad); }
+.sp-content .b-fact, .sp-content .b-after, .sp-content .b-do { border-color: color-mix(in srgb, #12b76a 35%, var(--sp-line)) !important; background: color-mix(in srgb, #12b76a 6%, var(--sp-bg)) !important; }
+.sp-content .b-fact .b-label, .sp-content .b-after .b-label, .sp-content .b-do .b-label { color: #067647; }
+.sp-content .b-ba > .kt-row-column-wrap > :first-child::after { content: "→"; position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 18px; font-weight: 800; }
+.sp-content .b-vs > .kt-row-column-wrap > :first-child::after { content: "VS"; position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--sp-dark); color: var(--sp-bg); font-size: 13px; font-weight: 800; }
+.sp-content .b-vs .wp-block-kadence-column { text-align: center; background: var(--sp-soft); }
+.sp-content .b-vs h3 { margin: 0 0 8px; font-size: 20px; }
+.sp-content .b-dd-item { position: relative; margin: 0 !important; padding: 9px 0 9px 30px; border-top: 1px solid color-mix(in srgb, var(--sp-line) 70%, transparent); font-size: 16px; line-height: 1.5; }
+.sp-content .b-dd-item::before { position: absolute; left: 0; top: 9px; font-weight: 800; }
+.sp-content .b-do .b-dd-item::before { content: "✓"; color: #067647; }
+.sp-content .b-dont .b-dd-item::before { content: "✕"; color: var(--sp-bad); }
+@media (max-width: 767px) { .sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap > :first-child::after { display: none; } }
+
+/* Story: problem → fix → result */
+.sp-content .b-story > .kt-row-column-wrap { counter-reset: sp-stage; gap: 16px; }
+.sp-content .b-story .b-stage { position: relative; padding: 24px 22px 20px; border: 1px solid var(--sp-line); border-top: 4px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); counter-increment: sp-stage; }
+.sp-content .b-story .b-stage:nth-child(1) { border-top-color: var(--sp-bad); }
+.sp-content .b-story .b-stage:nth-child(3) { border-top-color: #12b76a; }
+.sp-content .b-story .b-stage::before { content: counter(sp-stage, decimal-leading-zero); display: block; margin-bottom: 8px; color: var(--sp-muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.sp-content .b-story .b-stage h3 { margin: 0 0 8px; font-size: 18px; }
+.sp-content .b-story .b-stage p { font-size: 15px; line-height: 1.6; }
+
+/* Expert quote, quote wall */
+.sp-content .b-expert { position: relative; padding: 26px 28px 22px 92px; border-radius: var(--sp-radius); background: var(--sp-soft); }
+.sp-content .b-expert .b-avatar { position: absolute; top: 26px; left: 26px; display: grid; place-items: center; width: 48px; height: 48px; margin: 0; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 20px; font-weight: 800; }
+.sp-content .b-expert .b-expert-q { margin: 0 0 12px; color: var(--sp-head); font-size: 19px; font-style: italic; line-height: 1.55; }
+.sp-content .b-expert .b-expert-by { color: var(--sp-muted); font-size: 14px; }
+.sp-content .b-expert .b-expert-by strong { color: var(--sp-head); }
+@media (max-width: 560px) { .sp-content .b-expert { padding: 80px 22px 22px; } }
+.sp-content .b-wall > .kt-row-column-wrap { gap: 14px; }
+.sp-content .b-wall-q { padding: 22px; border-radius: var(--sp-radius); background: var(--sp-tint); }
+.sp-content .b-wall-q::before { content: "“"; display: block; height: 26px; color: var(--sp-accent); font-size: 52px; font-weight: 800; line-height: 1; }
+.sp-content .b-wall-q p { font-size: 15.5px; font-style: italic; line-height: 1.6; }
+.sp-content .b-wall-q .b-wall-by { margin-top: 12px; color: var(--sp-muted); font-size: 13px; font-style: normal; font-weight: 700; }
+
+/* Big number, bars, score */
+.sp-content .b-bignum { padding: 30px 28px; border-radius: var(--sp-radius); background: linear-gradient(135deg, var(--sp-dark), color-mix(in srgb, var(--sp-dark) 70%, var(--sp-accent))); color: var(--sp-bg); text-align: center; }
+.sp-content .b-bignum .b-bignum-n { margin: 0 0 6px; color: var(--sp-bg); font-size: clamp(54px, 9vw, 92px); font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.sp-content .b-bignum p { max-width: 560px; margin-inline: auto; color: color-mix(in srgb, var(--sp-bg) 85%, transparent); font-size: 17px; }
+.sp-content :is(.b-meter, .b-score) { padding: 22px 26px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content :is(.b-meter-row, .b-score-row) { position: relative; margin: 0 0 14px; padding-bottom: 14px; }
+.sp-content :is(.b-meter-row, .b-score-row):last-child { margin-bottom: 0; }
+.sp-content :is(.b-meter-l, .b-score-l) { display: flex; justify-content: space-between; gap: 12px; margin: 0 0 8px !important; color: var(--sp-head); font-size: 15px !important; font-weight: 600; }
+.sp-content :is(.b-meter-l, .b-score-l) strong { color: var(--sp-accent); }
+.sp-content :is(.b-meter-row, .b-score-row)::before, .sp-content :is(.b-meter-row, .b-score-row)::after { content: ""; position: absolute; left: 0; bottom: 0; height: 10px; border-radius: 999px; }
+.sp-content :is(.b-meter-row, .b-score-row)::before { right: 0; background: var(--sp-soft); }
+.sp-content :is(.b-meter-row, .b-score-row)::after { background: linear-gradient(90deg, var(--sp-accent), color-mix(in srgb, var(--sp-accent) 60%, var(--sp-bg))); }
+.sp-content .b-w-0::after { width: 0; } .sp-content .b-w-5::after { width: 5%; } .sp-content .b-w-10::after { width: 10%; } .sp-content .b-w-15::after { width: 15%; } .sp-content .b-w-20::after { width: 20%; } .sp-content .b-w-25::after { width: 25%; } .sp-content .b-w-30::after { width: 30%; } .sp-content .b-w-35::after { width: 35%; } .sp-content .b-w-40::after { width: 40%; } .sp-content .b-w-45::after { width: 45%; } .sp-content .b-w-50::after { width: 50%; } .sp-content .b-w-55::after { width: 55%; } .sp-content .b-w-60::after { width: 60%; } .sp-content .b-w-65::after { width: 65%; } .sp-content .b-w-70::after { width: 70%; } .sp-content .b-w-75::after { width: 75%; } .sp-content .b-w-80::after { width: 80%; } .sp-content .b-w-85::after { width: 85%; } .sp-content .b-w-90::after { width: 90%; } .sp-content .b-w-95::after { width: 95%; } .sp-content .b-w-100::after { width: 100%; }
+
+/* Terms, numbered columns, plans, matrix */
+.sp-content .b-terms { margin: 12px 0; }
+.sp-content .b-terms + .b-terms { margin-top: 12px; }
+.sp-content .b-term { padding: 16px 20px; border-left: 4px solid var(--sp-accent); border-radius: 0 var(--sp-radius) var(--sp-radius) 0; background: var(--sp-soft); }
+.sp-content .b-term .b-term-t { margin: 0 0 4px; color: var(--sp-head); font-size: 16px; font-weight: 800; }
+.sp-content .b-term p { margin: 0; font-size: 15px; line-height: 1.55; }
+.sp-content .b-numcards { counter-reset: sp-num; }
+.sp-content .b-numcards .b-card { margin: 0; padding: 18px 22px 20px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); counter-increment: sp-num; }
+.sp-content .b-numcards .b-card::before { content: counter(sp-num, decimal-leading-zero); display: block; margin-bottom: 6px; color: color-mix(in srgb, var(--sp-accent) 30%, var(--sp-bg)); font-size: 46px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.sp-content .b-plans .b-plan { position: relative; padding: 24px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); text-align: center; }
+.sp-content .b-plans .b-plan.is-best { border: 2px solid var(--sp-accent); background: var(--sp-tint); }
+.sp-content .b-plans .b-plan.is-best::before { content: "Best value"; position: absolute; top: -12px; left: 50%; padding: 2px 12px; border-radius: 999px; background: var(--sp-accent); color: var(--sp-bg); font-size: 11px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; transform: translateX(-50%); }
+.sp-content .b-plans .b-price { margin: 0 0 12px; color: var(--sp-head); font-size: 30px; font-weight: 800; line-height: 1.1; }
+.sp-content .b-plans p { font-size: 15px; line-height: 1.55; }
+.sp-content .b-matrix > .kt-row-column-wrap { gap: 0; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); overflow: hidden; }
+.sp-content .b-matrix .b-quad { padding: 22px 24px; border: 1px solid var(--sp-line); border-width: 0 1px 1px 0; background: var(--sp-bg); }
+.sp-content .b-matrix .b-quad:nth-child(1) { background: color-mix(in srgb, #12b76a 7%, var(--sp-bg)); }
+.sp-content .b-matrix .b-quad:nth-child(2) { background: var(--sp-tint); }
+.sp-content .b-matrix .b-quad:nth-child(3) { background: var(--sp-soft); }
+.sp-content .b-matrix .b-quad:nth-child(4) { background: color-mix(in srgb, var(--sp-bad) 5%, var(--sp-bg)); }
+.sp-content .b-matrix .b-quad h3 { margin: 0 0 6px; font-size: 17px; }
+.sp-content .b-matrix .b-quad p { font-size: 15px; line-height: 1.55; }
+
+/* Funnel, vertical rail */
+.sp-content .b-funnel > .kt-inside-inner-col { display: grid; grid-template-columns: 100%; gap: 8px; justify-items: center; }
+.sp-content .b-funnel .b-funnel-step { width: 100%; padding: 16px 22px; border-radius: var(--sp-radius); background: var(--sp-accent); color: var(--sp-bg); text-align: center; }
+.sp-content .b-funnel .b-funnel-step:nth-child(2) { width: 88%; background: color-mix(in srgb, var(--sp-accent) 82%, var(--sp-dark)); }
+.sp-content .b-funnel .b-funnel-step:nth-child(3) { width: 76%; background: color-mix(in srgb, var(--sp-accent) 64%, var(--sp-dark)); }
+.sp-content .b-funnel .b-funnel-step:nth-child(4) { width: 64%; background: color-mix(in srgb, var(--sp-accent) 46%, var(--sp-dark)); }
+.sp-content .b-funnel .b-funnel-step:nth-child(5) { width: 52%; background: color-mix(in srgb, var(--sp-accent) 30%, var(--sp-dark)); }
+.sp-content .b-funnel .b-funnel-step :is(h3, p) { margin: 0; color: inherit; }
+.sp-content .b-funnel .b-funnel-step h3 { font-size: 17px; }
+.sp-content .b-funnel .b-funnel-step p { margin-top: 4px; font-size: 14.5px; opacity: .92; }
+@media (max-width: 560px) { .sp-content .b-funnel .b-funnel-step { width: 100% !important; } }
+.sp-content .b-rail { counter-reset: sp-rail; position: relative; padding-left: 8px; }
+.sp-content .b-rail .b-rail-step { position: relative; margin: 0; padding: 0 0 26px 62px; counter-increment: sp-rail; }
+.sp-content .b-rail .b-rail-step:last-child { padding-bottom: 0; }
+.sp-content .b-rail .b-rail-step::before { content: counter(sp-rail); position: absolute; top: 0; left: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-weight: 800; }
+.sp-content .b-rail .b-rail-step::after { content: ""; position: absolute; top: 40px; bottom: 0; left: 19px; width: 2px; background: var(--sp-line); }
+.sp-content .b-rail .b-rail-step:last-child::after { display: none; }
+.sp-content .b-rail .b-rail-step h3 { margin: 6px 0 6px; font-size: 18px; }
+.sp-content .b-rail .b-rail-step p { font-size: 16px; line-height: 1.6; }
+
+/* Spotlight, split, media, accordion, question and answer */
+.sp-content .b-spotlight { padding: 30px 32px; border: 1px solid color-mix(in srgb, var(--sp-accent) 28%, var(--sp-line)); border-left: 6px solid var(--sp-accent); border-radius: var(--sp-radius); background: linear-gradient(120deg, var(--sp-tint), var(--sp-bg)); }
+.sp-content .b-spotlight :is(h2, h3) { margin: 0 0 8px; font-size: 24px; }
+.sp-content .b-split > .kt-row-column-wrap { gap: 28px; align-items: start; }
+.sp-content .b-split .b-split-t { padding-top: 4px; }
+.sp-content .b-split .b-split-t :is(h3, h2) { margin: 0; padding-top: 14px; border-top: 3px solid var(--sp-accent); font-size: 22px; line-height: 1.3; }
+.sp-content .b-split .b-split-b > .kt-inside-inner-col > :first-child { margin-top: 0; }
+.sp-content .b-split .b-split-b p { font-size: 16.5px; line-height: 1.7; }
+@media (min-width: 768px) { .sp-content .b-split > .kt-row-column-wrap { grid-template-columns: 1fr 2fr !important; } }
+.sp-content .b-media > .kt-row-column-wrap { gap: 26px; align-items: center; }
+.sp-content .b-media .b-media-i figure { margin: 0; }
+.sp-content .b-media .b-media-i img { display: block; width: 100%; border-radius: var(--sp-radius); }
+.sp-content .b-media :is(h3, h2) { margin: 0 0 10px; font-size: 22px; }
+.sp-content .b-accordion { border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); overflow: hidden; }
+.sp-content .b-accordion .wp-block-details { margin: 0; padding: 0 22px; border-bottom: 1px solid var(--sp-line); }
+.sp-content .b-accordion .wp-block-details:last-child { border-bottom: 0; }
+.sp-content .b-accordion summary { padding: 16px 28px 16px 0; color: var(--sp-head); font-size: 17px; font-weight: 700; cursor: pointer; }
+.sp-content .b-accordion .wp-block-details[open] { background: var(--sp-tint); }
+.sp-content .b-accordion .wp-block-details > :not(summary) { margin: 0 0 14px; font-size: 16px; line-height: 1.65; }
+.sp-content .b-qa { position: relative; padding: 24px 28px 24px 84px; border-radius: var(--sp-radius); background: var(--sp-soft); }
+.sp-content .b-qa .b-qa-mark { position: absolute; top: 24px; left: 26px; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 22px; font-weight: 800; }
+.sp-content .b-qa .b-qa-q { margin: 0 0 8px; color: var(--sp-head); font-size: 20px; font-weight: 800; line-height: 1.4; }
+@media (max-width: 560px) { .sp-content .b-qa { padding: 76px 22px 22px; } }
+
+/* Tip, warning, danger */
+.sp-content :is(.b-tip, .b-warn, .b-danger) { --sp-note: #12b76a; padding: 18px 24px 18px 64px; position: relative; border: 1px solid color-mix(in srgb, var(--sp-note) 35%, var(--sp-line)); border-radius: var(--sp-radius); background: color-mix(in srgb, var(--sp-note) 7%, var(--sp-bg)); }
+.sp-content .b-warn { --sp-note: #f79009; }
+.sp-content .b-danger { --sp-note: var(--sp-bad); }
+.sp-content :is(.b-tip, .b-warn, .b-danger)::before { position: absolute; top: 18px; left: 22px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sp-note); color: #fff; font-size: 15px; font-weight: 800; line-height: 1; }
+.sp-content .b-tip::before { content: "✓"; }
+.sp-content .b-warn::before { content: "!"; }
+.sp-content .b-danger::before { content: "✕"; }
+.sp-content :is(.b-tip, .b-warn, .b-danger) .b-label { color: var(--sp-note); }
+.sp-content .b-warn .b-label { color: #b54708; }
+
+/* Drop cap (a long first paragraph under a main heading) */
+.sp-content p.b-drop::first-letter { float: left; margin: 4px 12px 0 0; color: var(--sp-accent); font-size: 3.6em; font-weight: 800; line-height: .85; }
 </style>
 </head>
 <body>
@@ -1551,9 +1706,228 @@
 })(typeof window !== "undefined" ? window : globalThis);
 
 /*
+ * MORE SECTION DESIGNS for the common blog structure (Markdown sections). Load it after tools/blog/blocks.js and before
+ * tools/blog/design.js. Every design here is made of Kadence Sections / Row Layouts, paragraphs, headings and core
+ * blocks (no extra plugin), with a class the theme styles (theme/astra-child/assets/single-post/single-post.css):
+ *
+ *   ::: define Term          .b-define      definition card              ::: example Label     .b-example     worked example
+ *   ::: formula Label        .b-formula     big equation + explanation   ::: myth              .b-myth        myth vs fact
+ *   ::: beforeafter          .b-ba          before → after               ::: versus            .b-vs          A  VS  B
+ *   ::: dosdonts             .b-dd          do (✓) and don't (✕)         ::: story             .b-story       problem → fix → result
+ *   ::: expert Name, Role    .b-expert      quote with a person          ::: bignumber         .b-bignum      one huge number
+ *   ::: meter                .b-meter       horizontal bars (… 80%)      ::: terms             .b-terms       term cards (glossary)
+ *   ::: spotlight Label      .b-spotlight   mid-post feature + button    ::: accordion         .b-accordion   open/close sections
+ *   ::: numcards             .b-numcards    big-number columns           ::: split Title       .b-split       title left, text right
+ *   ::: matrix               .b-matrix      2 × 2 quadrants              ::: funnel            .b-funnel      narrowing stages
+ *   ::: plans                .b-plans       plan / price cards           ::: tldr Label        .b-tldr        "in short" band
+ *   ::: media Title          .b-media       picture beside text          ::: statement         p.b-statement  one big sentence
+ *   ::: tip / warning / danger  .b-tip .b-warn .b-danger   coloured notes   ::: qa              .b-qa          a question and its answer
+ *   ::: rail Title         .b-rail        vertical numbered rail with titles and text
+ *   ::: scorecard            .b-score       rows "Name · 4.5/5" with a score ring bar
+ *   ::: quotewall            .b-wall        several short quotes side by side
+ */
+(function (root) {
+	"use strict";
+	const BB = root.BlogBlocks;
+	const K = BB.kit;
+	const { B, P, H, SECTION, ROW, esc, escAttr, textOf, clean, inline, elKids, tag, txt } = K;
+	const isHead = (n) => /^h[2-6]$/.test(tag(n));
+
+	/** The section's blocks, grouped by its headings: [{ title (inline HTML), els (DOM), body (block code) }]. */
+	function groupsOf(w, n) {
+		const gs = [];
+		let cur = null;
+		for (const ch of elKids(n)) {
+			if (isHead(ch)) { cur = { title: clean(inline(ch)).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), els: [] }; gs.push(cur); }
+			else { if (!cur) { cur = { title: "", els: [] }; gs.push(cur); } cur.els.push(ch); }
+		}
+		return gs.map((g) => ({ ...g, body: g.els.flatMap((x) => w.el(x)) }));
+	}
+	/** Several short items: the <li>s of the lists in a section, else its paragraphs (inline HTML). */
+	function itemsOf(n) {
+		const lis = Array.from(n.querySelectorAll("li"));
+		const src = lis.length ? lis : Array.from(n.querySelectorAll("p"));
+		return src.map((x) => clean(inline(x))).filter((h) => textOf(h));
+	}
+	/** Sides ("### Myth" + text, or "**Myth:** text" lines): [{ title, body, els }]. */
+	function sidesOf(w, n) {
+		const gs = groupsOf(w, n);
+		if (gs.filter((g) => g.title).length >= 2) return gs.filter((g) => g.title);
+		const out = [];
+		for (const h of itemsOf(n)) {
+			const m = h.match(/^<strong>([^<]{2,30}?)[:：]?<\/strong>[:\s—–-]*([\s\S]+)$/) || h.match(/^([A-Za-z][\w ’']{1,24}):\s+([\s\S]+)$/);
+			if (m) out.push({ title: m[1].trim(), body: [P(m[2].trim())], els: [] });
+		}
+		return out.length >= 2 ? out : gs;
+	}
+	const label = (t) => (t ? [P(esc(t), "b-label")] : []);
+	const body = (w, n) => w.blocks(n.childNodes);
+	const IMGB = (src, alt) => B("image", {}, `<figure class="wp-block-image"><img src="${escAttr(src)}" alt="${escAttr(alt || "")}"/></figure>`);
+	/** A paragraph that is only a link → a button, as in ::: cta. */
+	const withButtons = (w, n) => elKids(n).flatMap((ch) => (tag(ch) === "p" && ch.querySelector("a") && txt(ch) === txt(ch.querySelector("a")) ? w.button(Array.from(ch.querySelectorAll("a"))) || [] : w.el(ch)));
+	/** Items of a list section as separate paragraphs (no bullets). */
+	const lines = (n, className) => itemsOf(n).map((h) => P(h, className));
+
+	const S = {
+		/* A term and its meaning. */
+		define: (w, n, t) => [SECTION([P("Definition", "b-label"), ...(t ? [H(esc(t), 3)] : []), ...body(w, n)], "b-define")],
+		/* A worked example, a scenario, a case. */
+		example: (w, n, t) => [SECTION([P(esc(t || "Example"), "b-label"), ...body(w, n)], "b-example")],
+		/* "Revenue = Traffic × Conversion × Order value": the first line is the formula, the rest explains it. */
+		formula: (w, n, t) => {
+			const ks = elKids(n);
+			const first = ks[0] ? clean(inline(ks[0])) : "";
+			const rest = ks.slice(1).flatMap((x) => w.el(x));
+			return [SECTION([...label(t), P(first, "b-formula-line"), ...rest], "b-formula")];
+		},
+		/* Myth and fact, side by side. */
+		myth: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [ROW(s.slice(0, 2).map((g, i) => SECTION([P(g.title, "b-label"), ...g.body], i ? "b-fact" : "b-myth-bad")), 2, "b-myth")] : [];
+		},
+		/* Before and after. */
+		beforeafter: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [ROW(s.slice(0, 2).map((g, i) => SECTION([P(g.title, "b-label"), ...g.body], i ? "b-after" : "b-before")), 2, "b-ba")] : [];
+		},
+		/* Two options head to head, a VS between them. */
+		versus: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [ROW(s.slice(0, 2).map((g) => SECTION([H(g.title, 3), ...g.body], "b-side")), 2, "b-vs")] : [];
+		},
+		/* Do and don't: items shown as rows with a tick or a cross. */
+		dosdonts: (w, n) => {
+			const s = sidesOf(w, n);
+			if (s.length < 2) return [];
+			const col = (g, cls) => {
+				const tmp = document.createElement("div");
+				g.els.forEach((e) => tmp.appendChild(e.cloneNode(true)));
+				const its = itemsOf(tmp);
+				return SECTION([P(g.title, "b-label"), ...(its.length ? its.map((h) => P(h, "b-dd-item")) : g.body)], cls);
+			};
+			return [ROW([col(s[0], "b-do"), col(s[1], "b-dont")], 2, "b-dd")];
+		},
+		/* Problem → fix → result: stages joined by arrows. */
+		story: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			return g.length >= 2 ? [ROW(g.slice(0, 4).map((x) => SECTION([H(x.title, 3), ...x.body], "b-stage")), Math.min(3, Math.min(4, g.length)), "b-story")] : [];
+		},
+		/* A quote from a person: ::: expert Name, Role */
+		expert: (w, n, t) => {
+			const [name, ...role] = (t || "").split(/\s*[,·|—–]\s*/);
+			const q = elKids(n).map((x) => clean(inline(x))).filter((h) => textOf(h)).join(" ");
+			return [SECTION([P(esc((name || "?").trim().charAt(0).toUpperCase()), "b-avatar"), P(q, "b-expert-q"), P(`<strong>${esc(name || "")}</strong>${role.length ? " · " + esc(role.join(", ")) : ""}`, "b-expert-by")], "b-expert")];
+		},
+		/* One huge number: "**73%**" then what it means. */
+		bignumber: (w, n) => {
+			const s = n.querySelector("strong");
+			const num = s ? clean(inline(s)) : "";
+			if (s) s.remove();
+			const rest = elKids(n).map((x) => clean(inline(x))).filter((h) => textOf(h));
+			return [SECTION([P(num, "b-bignum-n"), ...rest.map((h) => P(h))], "b-bignum")];
+		},
+		/* Bars: "- Label · 80%" (any number up to 100) */
+		meter: (w, n, t) => {
+			const rows = itemsOf(n).map((h) => { const m = textOf(h).match(/(\d{1,3}(?:[.,]\d+)?)\s*%/); const v = m ? Math.min(100, Number(m[1].replace(",", "."))) : null; return v === null ? null : { h, v }; }).filter(Boolean);
+			if (!rows.length) return [];
+			const clip = (h) => h.replace(/\s*[·—–:|-]?\s*(<strong>)?\s*\d{1,3}(?:[.,]\d+)?\s*%\s*(<\/strong>)?\s*$/, "");
+			return [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${clip(r.h)} <strong>${Math.round(r.v)}%</strong>`, "b-meter-l")], `b-meter-row b-w-${Math.round(r.v / 5) * 5}`))], "b-meter")];
+		},
+		/* A glossary: "- **Term** — meaning", two to a row. */
+		terms: (w, n) => {
+			const cards = itemsOf(n).map((h) => {
+				const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–-]*\s*([\s\S]*)$/) || h.match(/^([^—–:]{2,40})\s*[—–:]\s*([\s\S]+)$/);
+				return m ? SECTION([P(m[1].trim(), "b-term-t"), P(m[2].trim())], "b-term") : null;
+			}).filter(Boolean);
+			const rows = [];
+			for (let i = 0; i < cards.length; i += 2) rows.push(ROW(cards.slice(i, i + 2), Math.min(2, cards.length - i), "b-terms"));
+			return rows;
+		},
+		/* A feature panel in the middle of a post, with a button. */
+		spotlight: (w, n, t) => [SECTION([P(esc(t || "Worth a look"), "b-label"), ...withButtons(w, n)], "b-spotlight")],
+		/* Open and close: "### Title" + text, the first one open. */
+		accordion: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			return g.length ? [SECTION(g.map((x, i) => B("details", i ? {} : { showContent: true }, `<details class="wp-block-details"${i ? "" : " open"}><summary>${x.title}</summary>${x.body.join("\n\n")}</details>`)), "b-accordion")] : [];
+		},
+		/* Big-number columns: "### Title" + text. */
+		numcards: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			return g.length >= 2 ? [ROW(g.slice(0, 6).map((x) => SECTION([H(x.title, 3), ...x.body], "b-card")), g.length === 4 ? 2 : Math.min(3, g.length), "b-numcards")] : [];
+		},
+		/* The title on the left, the text on the right. */
+		split: (w, n, t) => [ROW([SECTION([...(t ? [H(esc(t), 3)] : [])], "b-split-t"), SECTION(body(w, n), "b-split-b")], 2, "b-split")],
+		/* Four quadrants: "### Quick wins" + text each. */
+		matrix: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 4);
+			return g.length === 4 ? [ROW(g.map((x) => SECTION([H(x.title, 3), ...x.body], "b-quad")), 2, "b-matrix")] : [];
+		},
+		/* Stages that narrow: "### Visitors" + text each (3–5 stages). */
+		funnel: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 5);
+			return g.length >= 2 ? [SECTION(g.map((x) => SECTION([H(x.title, 3), ...x.body], "b-funnel-step")), "b-funnel")] : [];
+		},
+		/* Plans: "### Starter · $49 a year" + text; a ★ first marks the best. */
+		plans: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 4);
+			if (g.length < 2) return [];
+			return [ROW(g.map((x) => {
+				const best = /^\s*★/.test(textOf(x.title));
+				const [name, ...price] = x.title.replace(/^\s*★\s*/, "").split(/\s*(?:·|—|–|\|)\s*/);
+				return SECTION([P(name.trim(), "b-label"), ...(price.length ? [P(price.join(" · "), "b-price")] : []), ...x.body], best ? "b-plan is-best" : "b-plan");
+			}), g.length === 4 ? 2 : g.length, "b-plans")];
+		},
+		/* "In short": one or two sentences in a band. */
+		tldr: (w, n, t) => [SECTION([P(esc(t || "In short"), "b-label"), ...body(w, n)], "b-tldr")],
+		/* A picture beside the text: ![alt](url) + text */
+		media: (w, n, t) => {
+			const img = n.querySelector("img");
+			if (!img) return [];
+			const src = img.getAttribute("src"), alt = img.getAttribute("alt") || "";
+			img.closest("p, figure") ? img.closest("p, figure").remove() : img.remove();
+			return [ROW([SECTION([IMGB(src, alt)], "b-media-i"), SECTION([...(t ? [H(esc(t), 3)] : []), ...body(w, n)], "b-media-t")], 2, "b-media")];
+		},
+		/* One big sentence. */
+		statement: (w, n) => [P(clean(inline(n.querySelector("p") || n)), "b-statement")],
+		/* Coloured notes. */
+		tip: (w, n, t) => [SECTION([P(esc(t || "Tip"), "b-label"), ...body(w, n)], "b-tip")],
+		warning: (w, n, t) => [SECTION([P(esc(t || "Watch out"), "b-label"), ...body(w, n)], "b-warn")],
+		danger: (w, n, t) => [SECTION([P(esc(t || "Don't do this"), "b-label"), ...body(w, n)], "b-danger")],
+		/* A question and its answer: the first line is the question. */
+		qa: (w, n) => {
+			const ks = elKids(n);
+			const q = ks[0] ? clean(inline(ks[0])) : "";
+			return [SECTION([P("?", "b-qa-mark"), P(q, "b-qa-q"), ...ks.slice(1).flatMap((x) => w.el(x))], "b-qa")];
+		},
+		/* A vertical rail of steps: "### Title" + text. */
+		rail: (w, n, t) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			return g.length >= 2 ? [SECTION([...label(t), ...g.map((x) => SECTION([H(x.title, 3), ...x.body], "b-rail-step"))], "b-rail")] : [];
+		},
+		/* Scores: "- Name · 4.5/5" (or 9/10, 80%): a bar for each. */
+		scorecard: (w, n, t) => {
+			const rows = itemsOf(n).map((h) => {
+				const m = textOf(h).match(/(\d+(?:[.,]\d+)?)\s*\/\s*(\d+(?:[.,]\d+)?)|(\d{1,3})\s*%/);
+				if (!m) return null;
+				const v = m[3] ? Number(m[3]) : (Number(m[1].replace(",", ".")) / Number(m[2].replace(",", "."))) * 100;
+				return { h: h.replace(/\s*[·—–:|-]?\s*(<strong>)?\s*(\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?|\d{1,3}\s*%)\s*(<\/strong>)?\s*$/, ""), s: m[0].replace(/\s+/g, ""), v: Math.max(0, Math.min(100, v)) };
+			}).filter(Boolean);
+			return rows.length ? [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${r.h} <strong>${esc(r.s)}</strong>`, "b-score-l")], `b-score-row b-w-${Math.round(r.v / 5) * 5}`))], "b-score")] : [];
+		},
+		/* Short quotes side by side: "### Name" + the quote. */
+		quotewall: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 3);
+			return g.length >= 2 ? [ROW(g.map((x) => SECTION([...x.body, P(`— ${x.title}`, "b-wall-by")], "b-wall-q")), g.length, "b-wall")] : [];
+		},
+	};
+	BB.sections = Object.assign(BB.sections || {}, S);
+	BB.moreSections = Object.keys(S);
+})(typeof window !== "undefined" ? window : globalThis);
+
+/*
  * The DESIGN STEP of the blog converter: runs after tools/blog/blocks.js (load it second) and turns a post's plain
  * common structure into designed sections, Spectra (Ultimate Addons for Gutenberg) and Kadence blocks, with
- * EACH DESIGN AT MOST ONCE PER POST. When a section's designs are all used, it falls back to plain content
+ * EACH DESIGN AT MOST TWICE PER POST. When a section's designs are all used, it falls back to plain content
  * (a list, paragraphs, a heading) rather than repeating a look. The look is the theme's single-post.css.
  *
  *   BlogBlocks.fromHTML / fromMarkdown   now return designed code (this file wraps them)
@@ -1583,6 +1957,7 @@
 	const BB = root.BlogBlocks;
 	const K = BB.kit;
 	const { P, H, LI, LIST, SECTION, CARDS, ID, esc, escAttr, textOf } = K;
+	const ROW = K.ROW;
 
 	/* ---------- Spectra blocks (their saved markup, exactly as Spectra 2.x writes it) ---------- */
 	/** Block comment + HTML; attribute values "" are kept (Spectra's defaults are not always empty). */
@@ -1760,6 +2135,16 @@
 		ask: (items, label) => [SECTION([P(label || "Ask yourself", "b-label"), LIST(items.map((x) => LI(x)))], "b-ask")],
 		qlist: (items, label) => [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "question-list")],
 		/* Non-bullet looks, so a post is not a column of bullets (single-post.css). */
+		/* More non-bullet looks for lists: rows of cards, big-number cards, a vertical rail. */
+		rows: (items, label) => {
+			if (items.length < 2 || items.length > 12 || items.some((x) => textOf(x).length > 220)) return false;
+			const cards = items.map((x) => SECTION([P(x)], "b-term"));
+			const rows = [];
+			for (let i = 0; i < cards.length; i += 2) rows.push(ROW(cards.slice(i, i + 2), Math.min(2, cards.length - i), "b-terms"));
+			return [...(label ? [P(label, "b-label")] : []), ...rows];
+		},
+		numrows: (items, label) => items.length >= 2 && items.length <= 6 && items.every((x) => textOf(x).length <= 200) && [...(label ? [P(label, "b-label")] : []), ROW(items.map((x) => SECTION([P(x)], "b-card")), items.length === 4 ? 2 : Math.min(3, items.length), "b-numcards")],
+		railpts: (items, label) => items.length >= 2 && items.length <= 7 && items.every((x) => textOf(x).length <= 240) && [SECTION([...(label ? [P(label, "b-label")] : []), ...items.map((x) => SECTION([P(x)], "b-rail-step"))], "b-rail")],
 		pairs: (items, label) => { const ps = items.map(pairOf); return ps.every(Boolean) && [...(label ? [P(label, "b-label")] : []), LIST(ps.map((x) => LI(`<strong>${x.a}</strong>${x.b}`)), false, "b-pairs")]; },
 		band: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 32) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-band")],
 		pillars: (items, label) => items.length >= 3 && items.length <= 5 && items.every((x) => textOf(x).length <= 45) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "b-pillars")],
@@ -1817,7 +2202,15 @@
 		return rest ? null : as.map((a) => ({ href: a[1].replace(/&amp;/g, "&"), text: textOf(a[2]) }));
 	};
 
-	const SEEN = { reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	/** How many times each design may appear in one post. */
+	const MAX_USES = 2;
+	class Uses {
+		constructor() { this.m = new Map(); }
+		n(k) { return this.m.get(k) || 0; }
+		has(k) { return this.n(k) >= MAX_USES; }
+		add(k) { this.m.set(k, this.n(k) + 1); return this; }
+	}
+	const SEEN = { rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -1833,9 +2226,9 @@
 
 	/** Last pass: a design that is in the post already is taken apart (its content kept, plain). */
 	const SAME_OK = new Set(["paragraph", "kadence/advancedheading", "heading", "image", "separator", "embed", "video", "html", "code", "vulopilot/faq", "kadence/advancedbtn", "details", "list-item", "gallery"]);
-	const TEXT_CLASSES = /^(b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
+	const TEXT_CLASSES = /^(b-drop|b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
 	function unique(code) {
-		const seen = new Set();
+		const seen = new Map();
 		const out = [];
 		const queue = parse(code);
 		let quotes = 0;
@@ -1851,7 +2244,7 @@
 			}
 			if ((SAME_OK.has(n.name) && TEXT_CLASSES.test(c)) || (n.name === "list" && !c)) { out.push(n.raw); continue; }
 			const sig = n.name + "." + c;
-			if (!seen.has(sig)) { seen.add(sig); out.push(n.raw); continue; }
+			if ((seen.get(sig) || 0) < MAX_USES) { seen.set(sig, (seen.get(sig) || 0) + 1); out.push(n.raw); continue; }
 			// Seen: plain content instead.
 			if (n.name === "list") { const its = listItems(n); out.push(its ? LIST(its.map((x) => LI(x)), ordered(n)) : n.raw.replace(/ \{"[^}]*"className":"[^"]*"[^}]*\}/, "").replace(/ class="wp-block-list [^"]*"/, ' class="wp-block-list"')); continue; }
 			if (n.name === "table") { out.push(n.raw.replace(/<!-- wp:table( \{[^>]*\})? -->/, "<!-- wp:table -->").replace(/<figure class="wp-block-table[^"]*">/, '<figure class="wp-block-table">')); continue; }
@@ -1880,17 +2273,17 @@
 	const listMeaning = (items, label, context, source) => {
 		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
-		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks"];
-		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip"];
-		return ["checks", "tiles", "ticks", "strip"];
+		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks", "rows"];
+		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
+		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
 	 * (only punchy lines of up to 40 characters bold). */
 	const oneKeyLine = (code) => {
-		let seen = false;
+		let seen = 0;
 		return code.replace(/<!-- wp:paragraph \{"className":"b-key"\} -->\n<p class="b-key">([\s\S]*?)<\/p>\n<!-- \/wp:paragraph -->/g, (m, h) => {
-			if (!seen) { seen = true; return m; }
+			if (++seen <= MAX_USES) return m;
 			const inner = h.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
 			return P(textOf(inner).length <= 40 ? `<strong>${inner}</strong>` : inner);
 		});
@@ -1901,12 +2294,16 @@
 		const nodes = parse(code);
 		if (!nodes.length) return code;
 		// Designs the code has already (Markdown sections, a post designed by hand) count as used.
-		const used = new Set(Object.entries(SEEN).filter(([, re]) => re.test(code)).map(([k]) => k));
+		const used = new Uses();
+		for (const [k, re] of Object.entries(SEEN)) for (let c = (code.match(new RegExp(re.source, "g")) || []).length; c > 0; c--) used.add(k);
 		const take = (designs, order, input, label) => {
-			for (const name of order) {
-				if (used.has(name)) continue;
-				const out = designs[name](input, label);
-				if (out) { used.add(name); return Array.isArray(out) ? out : [out]; }
+			// A design not used yet first; one used once only when none is left (each at most twice).
+			for (const pass of [0, 1]) {
+				for (const name of order) {
+					if (used.n(name) > pass) continue;
+					const out = designs[name](input, label);
+					if (out) { used.add(name); return Array.isArray(out) ? out : [out]; }
+				}
 			}
 			return null;
 		};
@@ -1919,6 +2316,19 @@
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
 			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["reasons", "defs", "kcards"];
 
+			// A small section (an H3 and one or two short paragraphs): the title on the left, the text on the right.
+			if (isHead(n) && /<h3/.test(n.inner) && !used.has("split")) {
+				const ps = [];
+				for (let j = i + 1; j < nodes.length && plainPara(nodes[j]) && ps.length < 2; j++) ps.push(nodes[j]);
+				const after = nodes[i + 1 + ps.length];
+				const total = ps.reduce((a, x) => a + textOf(pHtml(x)).length, 0);
+				if (ps.length && ps.every((x) => textOf(pHtml(x)).length >= 90) && total <= 560 && (!after || isHead(after)) && !hasClass(nodes[i - 1] || {}, "b-split")) {
+					used.add("split");
+					out.push(ROW([SECTION([n.raw], "b-split-t"), SECTION(ps.map((x) => x.raw), "b-split-b")], 2, "b-split"));
+					i += ps.length;
+					continue;
+				}
+			}
 			// The first plain paragraph: the lead.
 			if (!leadDone && isPara(n) && !classOf(n) && textOf(pHtml(n)).length > 60) { leadDone = true; out.push(P(pHtml(n), "b-lead")); continue; }
 			if (i > 3) leadDone = true;
@@ -1986,6 +2396,27 @@
 					if (!used.has("statement")) { used.add("statement"); out.push(P(bold[1], "b-statement")); continue; }
 					if (!used.has("keyline")) { used.add("keyline"); out.push(P(bold[1], "b-key")); continue; }
 				}
+			}
+			if (plainPara(n)) {
+				const h0 = pHtml(n), t1 = textOf(h0);
+				// "For example, …", "Imagine …": a worked example.
+				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
+				// "Revenue = Traffic × Conversion": a formula.
+				if (t1.length <= 150 && /\s=\s/.test(t1) && /[×÷*+/−]|\bx\b/.test(t1) && !used.has("formula")) { used.add("formula"); out.push(SECTION([P(h0, "b-formula-line")], "b-formula")); continue; }
+				// "Myth: …" then "Fact: …": myth and fact side by side.
+				const nx = nodes[i + 1];
+				if (/^(<strong>)?\s*myth\b/i.test(h0) && plainPara(nx) && /^(<strong>)?\s*(fact|reality|truth)\b/i.test(pHtml(nx)) && !used.has("myth")) {
+					const side = (h, cls) => { const m = h.match(/^(?:<strong>)?\s*([A-Za-z]+)\s*[:\-—–]?\s*(?:<\/strong>)?\s*[:\-—–]?\s*([\s\S]*)$/); return SECTION([P(m ? m[1] : "", "b-label"), P(m ? m[2] : h)], cls); };
+					used.add("myth"); out.push(ROW([side(h0, "b-myth-bad"), side(pHtml(nx), "b-fact")], 2, "b-myth")); i++; continue;
+				}
+				// "73% of buyers …": the number big, the rest as its text (no links or bold inside).
+				const bn = !/</.test(h0) && t1.match(/^([$€£₹]?\d[\d.,]*\s?(?:%|x|×|k|m|bn|million|billion)?\+?)\s+((?:of|in|more|fewer|less|faster|higher|lower|increase|decrease|drop|growth|times|out)\b[\s\S]{25,})$/i);
+				if (bn && t1.length <= 260 && !used.has("bignum")) { used.add("bignum"); out.push(SECTION([P(esc(bn[1]), "b-bignum-n"), P(esc(bn[2]))], "b-bignum")); continue; }
+				// "<strong>Term</strong> is …": a definition.
+				const df = h0.match(/^<strong>([^<]{2,40})<\/strong>\s+(?:is|are|refers to|means)\b/i);
+				if (df && t1.length >= 60 && t1.length <= 420 && !used.has("define")) { used.add("define"); out.push(SECTION([P("Definition", "b-label"), P(h0)], "b-define")); continue; }
+				// A long first paragraph after a main heading: a drop cap.
+				if (nodes[i - 1] && isHead(nodes[i - 1]) && /<h2/.test(nodes[i - 1].inner) && t1.length >= 220 && /^[A-Z“"]/.test(t1) && !used.has("dropcap")) { used.add("dropcap"); out.push(P(h0, "b-drop")); continue; }
 			}
 			// Paragraphs: "<strong>Title</strong> text" runs, title/text pairs, runs of short lines → cards and lists.
 			if (plainPara(n)) {
@@ -2201,7 +2632,7 @@
 	}
 
 	/* ---------- Markdown sections ---------- */
-	BB.sections = {
+	BB.sections = Object.assign(BB.sections || {}, {
 		/* ::: pick  /  - If you need … → **Pick**  (a ★ first marks the highlighted card) */
 		pick: (w, n) => {
 			const lis = Array.from(n.querySelectorAll("li"));
@@ -2218,7 +2649,7 @@
 			const as = Array.from(n.querySelectorAll("a")).map((a) => ({ href: a.getAttribute("href"), text: K.txt(a) }));
 			return [...(t ? [P(esc(t), "b-label")] : []), LINKS(as)];
 		},
-	};
+	});
 
 	const fromHTML = BB.fromHTML, fromMarkdown = BB.fromMarkdown;
 	BB.fromHTML = (html) => { const r = fromHTML(html); r.code = design(r.code); return r; };
@@ -2230,7 +2661,7 @@
 (() => {
 	const $ = (id) => document.getElementById(id);
 	const md = $("md"), out = $("out"), meta = $("meta"), notes = $("notes"), preview = $("preview");
-	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: cta Ready to start?\nOne line that says what to do next.\n\n[Get started free](https://example.com/get-started/)\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
+	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: tldr In short\nOne or two sentences that sum the post up, in a dark band.\n:::\n\n::: define Term\nWhat the term means, in one or two sentences.\n:::\n\n::: example Example: a small shop\nA worked example or a short scenario with real numbers.\n:::\n\n::: formula Revenue\nTraffic × Conversion rate × Order value = Revenue\n\nOne line that explains each part.\n:::\n\n::: myth\n### Myth\nWhat many people believe.\n\n### Fact\nWhat is true.\n:::\n\n::: beforeafter\n### Before\nHow it was.\n\n### After\nHow it is now.\n:::\n\n::: versus\n### Option A\nWhat A is best at.\n\n### Option B\nWhat B is best at.\n:::\n\n::: dosdonts\n### Do\n- Do this\n- Do that\n\n### Don't\n- Don't do this\n- Don't do that\n:::\n\n::: story\n### The problem\nWhat went wrong.\n\n### The fix\nWhat was changed.\n\n### The result\nWhat came out of it.\n:::\n\n::: expert Jane Doe, Head of Growth\n\"A short quote from a real person.\"\n:::\n\n::: quotewall\n### Customer A\n\"A short quote.\"\n\n### Customer B\n\"Another short quote.\"\n:::\n\n::: bignumber\n**73%**\n\nof shoppers leave when they cannot see delivery costs early.\n:::\n\n::: meter Share of orders by channel\n- Email · 42%\n- Search · 31%\n- Social · 18%\n:::\n\n::: scorecard How the tools score\n- Ease of use · 4.5/5\n- Support · 9/10\n- Value · 80%\n:::\n\n::: terms\n- **Term one** — what it means\n- **Term two** — what it means\n- **Term three** — what it means\n- **Term four** — what it means\n:::\n\n::: spotlight Worth a look\nA mid-post feature: one or two sentences about a tool, a page or an offer.\n\n[See how it works](https://example.com/features/)\n:::\n\n::: accordion\n### First topic\nThe first one opens by itself.\n\n### Second topic\nReaders open the others.\n:::\n\n::: numcards\n### First idea\nIts text.\n\n### Second idea\nIts text.\n\n### Third idea\nIts text.\n:::\n\n::: split The title goes here\nThe text sits on the right of the title: good for one short topic of 2 or 3 sentences.\n:::\n\n::: matrix\n### Do first\nHigh value, low effort.\n\n### Plan it\nHigh value, high effort.\n\n### Fit it in\nLow value, low effort.\n\n### Skip it\nLow value, high effort.\n:::\n\n::: funnel\n### Visitors\n10,000 people arrive.\n\n### Sign-ups\n800 create an account.\n\n### Buyers\n120 buy.\n:::\n\n::: plans\n### Starter · $49 a year\nFor one site.\n\n### ★ Growth · $99 a year\nFor a few sites.\n\n### Agency · $199 a year\nFor many sites.\n:::\n\n::: media Title next to the picture\n![What the picture shows](https://example.com/wp-content/uploads/picture.png)\nThe text that sits beside the picture.\n:::\n\n::: rail How to set it up\n### Install\nAdd the plugin.\n\n### Connect\nLink your account.\n\n### Test\nSend one message.\n:::\n\n::: statement\nOne sentence the whole post is built around.\n:::\n\n::: tip Pro tip\nA tip with a green tick.\n:::\n\n::: warning Watch out\nA warning with an amber mark.\n:::\n\n::: danger Never do this\nA serious warning with a red mark.\n:::\n\n::: qa\nDoes it work with any theme?\n\nYes. It uses the theme's own colours and fonts.\n:::\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: cta Ready to start?\nOne line that says what to do next.\n\n[Get started free](https://example.com/get-started/)\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
 	const LABELS = { title: "Title", slug: "URL slug", category: "Category", excerpt: "Excerpt", "focus keyword": "Focus keyword", "featured image": "Featured image" };
 
 	/** The block code as the page will show it (Kadence's dynamic blocks drawn simply), for the preview. */

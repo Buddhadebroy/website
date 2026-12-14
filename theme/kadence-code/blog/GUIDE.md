@@ -26,10 +26,10 @@ in Astra Child. A post never carries its own colours, sizes or `<style>`.
 Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons), **Spectra** (Ultimate Addons for
 Gutenberg: info boxes, icon lists, timeline, counters, notices) and **VuloPilot** (the FAQ block).
 
-## The design step: every section a design that fits it, each design once per post
+## The design step: every section a design that fits it, each design at most twice per post
 
 The Builder (and the converter of existing posts) gives each section the design that matches what it IS, and uses
-each design at most once in a post. When a post has two sections of the same kind, the second gets the kind's other
+each design at most twice in a post. When a post has two sections of the same kind, the second gets the kind's other
 design, or stays plain text when that would not fit: no look repeats, and nothing gets a design that misreads it.
 It is the same for every website: only the website's colours, fonts and corner radius differ.
 
@@ -96,7 +96,7 @@ Yes/No cells of a table become green / red / amber labels.
 
 ## Designs added automatically
 
-Converting a post (the Builder, or Claude) also picks a look for common patterns, each look **at most once per post**
+Converting a post (the Builder, or Claude) also picks a look for common patterns, each look **at most twice per post**
 so no two sections look the same; when a post has more lists than looks, short lists become one line
 ("Zones · Distance · Weight") instead of bullets:
 
@@ -109,6 +109,46 @@ so no two sections look the same; when a post has more lists than looks, short l
 | a whole-bold sentence | big statement `p.b-statement` |
 | repeated "Layer 01 / Stage 1 + title + list" groups | one grid of cards `b-layers` |
 | "**Term** text" rows | accent cards `b-defs` |
+
+## More section designs (reusable, any post length)
+
+Each is a Kadence Section / Row with a class the theme styles (no extra plugin). **A design appears at most 2 times in
+one post**: the Builder counts them and, for a section it designs itself, picks a design not used yet first.
+Lists are not left as plain bullets: they become a design (cards, tiles, terms, rows).
+
+| Markdown | Look (class) | Use for |
+|---|---|---|
+| `::: tldr` | dark "in short" band `b-tldr` | summary |
+| `::: define Term` | definition card `b-define` | a term |
+| `::: example Label` | dashed example box `b-example` | scenario, case |
+| `::: formula` | big centred equation `b-formula` | formula, rule of thumb |
+| `::: myth` | red/green pair `b-myth` | myth vs fact |
+| `::: beforeafter` | pair joined by an arrow `b-ba` | before / after |
+| `::: versus` | pair with a VS badge `b-vs` | A vs B |
+| `::: dosdonts` | ✓ / ✕ rows `b-dd` | do and don't |
+| `::: story` | problem → fix → result `b-story` | case story |
+| `::: expert Name, Role` | quote with an initial avatar `b-expert` | a person's quote |
+| `::: quotewall` | 2–3 quote cards `b-wall` | short quotes |
+| `::: bignumber` | one huge number on dark `b-bignum` | the key number |
+| `::: meter` | horizontal bars `b-meter` | percentages |
+| `::: scorecard` | score bars `b-score` | ratings |
+| `::: terms` | glossary cards `b-terms` | terms |
+| `::: spotlight` | feature panel with a button `b-spotlight` | a mid-post offer |
+| `::: accordion` | open / close `b-accordion` | optional detail |
+| `::: numcards` | big-number cards `b-numcards` | numbered ideas |
+| `::: split Title` | title left, text right `b-split` | one short topic |
+| `::: matrix` | 2 × 2 quadrants `b-matrix` | priority grid |
+| `::: funnel` | narrowing bars `b-funnel` | stages |
+| `::: plans` | price cards `b-plans` | plans |
+| `::: media Title` | picture beside text `b-media` | picture + text |
+| `::: rail` | vertical numbered rail `b-rail` | a path |
+| `::: statement` | big sentence `b-statement` | the main claim |
+| `::: tip` / `warning` / `danger` | green / amber / red note `b-tip` `b-warn` `b-danger` | notes |
+| `::: qa` | question mark card `b-qa` | one question, one answer |
+
+Added automatically when converting plain text: "For example …" → `b-example`; "A = B × C" → `b-formula`;
+"Myth: … Fact: …" → `b-myth`; "73% of …" → `b-bignum`; "**Term** is …" → `b-define`; an H3 with one or two short
+paragraphs → `b-split`; a long first paragraph under an H2 → a drop cap (`b-drop`).
 
 ## Editing a post later
 

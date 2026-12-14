@@ -56,13 +56,48 @@ featured image: <URL if I gave one, else leave empty>
 | `::: compare` | a comparison table | one Markdown table |
 | `::: image Title` | a picture in a box | `![alt](url)` + a line of caption |
 | `::: video` | a YouTube/Vimeo video | the URL |
+| `::: tldr In short` | a 1–2 sentence summary band (top or after a long part) | text |
+| `::: define Term` | what a term means | 1–2 sentences |
+| `::: example Label` | a worked example, scenario, case | text with real numbers from the draft |
+| `::: formula Label` | an equation or rule of thumb | line 1 the formula, then a line explaining it |
+| `::: myth` | a myth and the truth | `### Myth` + text, `### Fact` + text |
+| `::: beforeafter` | how it was and how it is | `### Before` + text, `### After` + text |
+| `::: versus` | two options head to head | `### Option A` + text, `### Option B` + text |
+| `::: dosdonts` | do and don't | `### Do` + `-` items, `### Don't` + `-` items |
+| `::: story` | problem → fix → result | `### The problem`, `### The fix`, `### The result` + text each |
+| `::: expert Name, Role` | a quote from a real person in the draft | the quote |
+| `::: quotewall` | 2–3 short quotes side by side | `### Name` + the quote, per quote |
+| `::: bignumber` | one number that matters most | `**73%**`, blank line, what it means |
+| `::: meter Label` | shares or percentages (bars) | `- Name · 42%` |
+| `::: scorecard Label` | scores (bars) | `- Name · 4.5/5` (or `9/10`, `80%`) |
+| `::: terms` | a glossary, 3–8 terms | `- **Term** — meaning` |
+| `::: spotlight Label` | a mid-post feature with a button | 1–2 sentences + `[Button](url)` |
+| `::: accordion` | long optional detail that opens and closes | `### Title` + text per part (the first opens) |
+| `::: numcards` | 2–6 big-numbered ideas | `### Title` + text per card |
+| `::: split Title` | one short topic of 2–3 sentences | the text (the title shows left) |
+| `::: matrix` | a 2 × 2 grid (priority, effort/value) | exactly 4 × (`### Name` + text) |
+| `::: funnel` | stages that narrow (2–5) | `### Stage` + text per stage |
+| `::: plans` | plans or prices (2–4) | `### Name · $49 a year` + text (`★` first = best) |
+| `::: media Title` | a picture beside text | `![alt](url)` + text |
+| `::: rail Label` | a vertical numbered path (2–7 steps) | `### Step title` + text per step |
+| `::: statement` | the one sentence the post is built on | one sentence |
+| `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
+| `::: qa` | one question and its answer | line 1 the question, then the answer |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
 | `::: cta Title` | the closing call to action | one line + `[Button text](url)` |
 | `::: faq Frequently asked questions` | the FAQ (always last) | `### Question?` + answer, 3–6 questions |
 
 - Every post: one `::: intro` at the start, `::: takeaways` near the end, `::: faq` last.
-- Use 3–6 different sections in a post. Not every paragraph needs one.
-- Never invent statistics, quotes or links that are not in my draft.
+- Use many different sections: **each section name at most 2 times in one post** (the same design never more than twice).
+  A short post (under 1,000 words) uses 5–8 different sections; a long post (3,000–6,000 words) uses 15–25 different ones.
+  Aim for one designed section for every 200–300 words; never more than 3 plain paragraphs in a row.
+- Do not leave plain text where a section fits: an example → `example`; a definition → `define`; a number that
+  matters → `bignumber`/`stats`; a formula → `formula`; two things compared → `versus`/`compare`/`proscons`;
+  before/after → `beforeafter`; a process → `timeline`/`rail`/`steps`; a quote from a person → `expert`; a warning → `warning`.
+- Avoid plain bullet lists. Put a list's points in a section instead (`cards`, `numcards`, `terms`, `checklist`, `dosdonts`,
+  `chips`, `meter`, `accordion` …). Use a bare `-` list only when no section fits and never twice in a post.
+- Use `::: split`, `::: statement`, `::: qa` or `::: tldr` to turn a lone paragraph into a designed block.
+- Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
 
 My draft:
 

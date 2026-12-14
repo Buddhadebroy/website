@@ -162,6 +162,209 @@ https://www.youtube.com/watch?v=VIDEO_ID
 code goes here
 ```
 
+::: tldr In short
+One or two sentences that sum the post up, in a dark band.
+:::
+
+::: define Term
+What the term means, in one or two sentences.
+:::
+
+::: example Example: a small shop
+A worked example or a short scenario with real numbers.
+:::
+
+::: formula Revenue
+Traffic × Conversion rate × Order value = Revenue
+
+One line that explains each part.
+:::
+
+::: myth
+### Myth
+What many people believe.
+
+### Fact
+What is true.
+:::
+
+::: beforeafter
+### Before
+How it was.
+
+### After
+How it is now.
+:::
+
+::: versus
+### Option A
+What A is best at.
+
+### Option B
+What B is best at.
+:::
+
+::: dosdonts
+### Do
+- Do this
+- Do that
+
+### Don't
+- Don't do this
+- Don't do that
+:::
+
+::: story
+### The problem
+What went wrong.
+
+### The fix
+What was changed.
+
+### The result
+What came out of it.
+:::
+
+::: expert Jane Doe, Head of Growth
+"A short quote from a real person."
+:::
+
+::: quotewall
+### Customer A
+"A short quote."
+
+### Customer B
+"Another short quote."
+:::
+
+::: bignumber
+**73%**
+
+of shoppers leave when they cannot see delivery costs early.
+:::
+
+::: meter Share of orders by channel
+- Email · 42%
+- Search · 31%
+- Social · 18%
+:::
+
+::: scorecard How the tools score
+- Ease of use · 4.5/5
+- Support · 9/10
+- Value · 80%
+:::
+
+::: terms
+- **Term one** — what it means
+- **Term two** — what it means
+- **Term three** — what it means
+- **Term four** — what it means
+:::
+
+::: spotlight Worth a look
+A mid-post feature: one or two sentences about a tool, a page or an offer.
+
+[See how it works](https://example.com/features/)
+:::
+
+::: accordion
+### First topic
+The first one opens by itself.
+
+### Second topic
+Readers open the others.
+:::
+
+::: numcards
+### First idea
+Its text.
+
+### Second idea
+Its text.
+
+### Third idea
+Its text.
+:::
+
+::: split The title goes here
+The text sits on the right of the title: good for one short topic of 2 or 3 sentences.
+:::
+
+::: matrix
+### Do first
+High value, low effort.
+
+### Plan it
+High value, high effort.
+
+### Fit it in
+Low value, low effort.
+
+### Skip it
+Low value, high effort.
+:::
+
+::: funnel
+### Visitors
+10,000 people arrive.
+
+### Sign-ups
+800 create an account.
+
+### Buyers
+120 buy.
+:::
+
+::: plans
+### Starter · $49 a year
+For one site.
+
+### ★ Growth · $99 a year
+For a few sites.
+
+### Agency · $199 a year
+For many sites.
+:::
+
+::: media Title next to the picture
+![What the picture shows](https://example.com/wp-content/uploads/picture.png)
+The text that sits beside the picture.
+:::
+
+::: rail How to set it up
+### Install
+Add the plugin.
+
+### Connect
+Link your account.
+
+### Test
+Send one message.
+:::
+
+::: statement
+One sentence the whole post is built around.
+:::
+
+::: tip Pro tip
+A tip with a green tick.
+:::
+
+::: warning Watch out
+A warning with an amber mark.
+:::
+
+::: danger Never do this
+A serious warning with a red mark.
+:::
+
+::: qa
+Does it work with any theme?
+
+Yes. It uses the theme's own colours and fonts.
+:::
+
 ::: takeaways Key takeaways
 - The first thing to remember.
 - The second thing to remember.

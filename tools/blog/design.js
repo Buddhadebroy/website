@@ -1,7 +1,7 @@
 /*
  * The DESIGN STEP of the blog converter: runs after tools/blog/blocks.js (load it second) and turns a post's plain
  * common structure into designed sections, Spectra (Ultimate Addons for Gutenberg) and Kadence blocks, with
- * EACH DESIGN AT MOST ONCE PER POST. When a section's designs are all used, it falls back to plain content
+ * EACH DESIGN AT MOST TWICE PER POST. When a section's designs are all used, it falls back to plain content
  * (a list, paragraphs, a heading) rather than repeating a look. The look is the theme's single-post.css.
  *
  *   BlogBlocks.fromHTML / fromMarkdown   now return designed code (this file wraps them)
@@ -31,6 +31,7 @@
 	const BB = root.BlogBlocks;
 	const K = BB.kit;
 	const { P, H, LI, LIST, SECTION, CARDS, ID, esc, escAttr, textOf } = K;
+	const ROW = K.ROW;
 
 	/* ---------- Spectra blocks (their saved markup, exactly as Spectra 2.x writes it) ---------- */
 	/** Block comment + HTML; attribute values "" are kept (Spectra's defaults are not always empty). */
@@ -208,6 +209,16 @@
 		ask: (items, label) => [SECTION([P(label || "Ask yourself", "b-label"), LIST(items.map((x) => LI(x)))], "b-ask")],
 		qlist: (items, label) => [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "question-list")],
 		/* Non-bullet looks, so a post is not a column of bullets (single-post.css). */
+		/* More non-bullet looks for lists: rows of cards, big-number cards, a vertical rail. */
+		rows: (items, label) => {
+			if (items.length < 2 || items.length > 12 || items.some((x) => textOf(x).length > 220)) return false;
+			const cards = items.map((x) => SECTION([P(x)], "b-term"));
+			const rows = [];
+			for (let i = 0; i < cards.length; i += 2) rows.push(ROW(cards.slice(i, i + 2), Math.min(2, cards.length - i), "b-terms"));
+			return [...(label ? [P(label, "b-label")] : []), ...rows];
+		},
+		numrows: (items, label) => items.length >= 2 && items.length <= 6 && items.every((x) => textOf(x).length <= 200) && [...(label ? [P(label, "b-label")] : []), ROW(items.map((x) => SECTION([P(x)], "b-card")), items.length === 4 ? 2 : Math.min(3, items.length), "b-numcards")],
+		railpts: (items, label) => items.length >= 2 && items.length <= 7 && items.every((x) => textOf(x).length <= 240) && [SECTION([...(label ? [P(label, "b-label")] : []), ...items.map((x) => SECTION([P(x)], "b-rail-step"))], "b-rail")],
 		pairs: (items, label) => { const ps = items.map(pairOf); return ps.every(Boolean) && [...(label ? [P(label, "b-label")] : []), LIST(ps.map((x) => LI(`<strong>${x.a}</strong>${x.b}`)), false, "b-pairs")]; },
 		band: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 32) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-band")],
 		pillars: (items, label) => items.length >= 3 && items.length <= 5 && items.every((x) => textOf(x).length <= 45) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "b-pillars")],
@@ -265,7 +276,15 @@
 		return rest ? null : as.map((a) => ({ href: a[1].replace(/&amp;/g, "&"), text: textOf(a[2]) }));
 	};
 
-	const SEEN = { reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	/** How many times each design may appear in one post. */
+	const MAX_USES = 2;
+	class Uses {
+		constructor() { this.m = new Map(); }
+		n(k) { return this.m.get(k) || 0; }
+		has(k) { return this.n(k) >= MAX_USES; }
+		add(k) { this.m.set(k, this.n(k) + 1); return this; }
+	}
+	const SEEN = { rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -281,9 +300,9 @@
 
 	/** Last pass: a design that is in the post already is taken apart (its content kept, plain). */
 	const SAME_OK = new Set(["paragraph", "kadence/advancedheading", "heading", "image", "separator", "embed", "video", "html", "code", "vulopilot/faq", "kadence/advancedbtn", "details", "list-item", "gallery"]);
-	const TEXT_CLASSES = /^(b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
+	const TEXT_CLASSES = /^(b-drop|b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
 	function unique(code) {
-		const seen = new Set();
+		const seen = new Map();
 		const out = [];
 		const queue = parse(code);
 		let quotes = 0;
@@ -299,7 +318,7 @@
 			}
 			if ((SAME_OK.has(n.name) && TEXT_CLASSES.test(c)) || (n.name === "list" && !c)) { out.push(n.raw); continue; }
 			const sig = n.name + "." + c;
-			if (!seen.has(sig)) { seen.add(sig); out.push(n.raw); continue; }
+			if ((seen.get(sig) || 0) < MAX_USES) { seen.set(sig, (seen.get(sig) || 0) + 1); out.push(n.raw); continue; }
 			// Seen: plain content instead.
 			if (n.name === "list") { const its = listItems(n); out.push(its ? LIST(its.map((x) => LI(x)), ordered(n)) : n.raw.replace(/ \{"[^}]*"className":"[^"]*"[^}]*\}/, "").replace(/ class="wp-block-list [^"]*"/, ' class="wp-block-list"')); continue; }
 			if (n.name === "table") { out.push(n.raw.replace(/<!-- wp:table( \{[^>]*\})? -->/, "<!-- wp:table -->").replace(/<figure class="wp-block-table[^"]*">/, '<figure class="wp-block-table">')); continue; }
@@ -328,17 +347,17 @@
 	const listMeaning = (items, label, context, source) => {
 		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
-		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks"];
-		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip"];
-		return ["checks", "tiles", "ticks", "strip"];
+		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks", "rows"];
+		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
+		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
 	 * (only punchy lines of up to 40 characters bold). */
 	const oneKeyLine = (code) => {
-		let seen = false;
+		let seen = 0;
 		return code.replace(/<!-- wp:paragraph \{"className":"b-key"\} -->\n<p class="b-key">([\s\S]*?)<\/p>\n<!-- \/wp:paragraph -->/g, (m, h) => {
-			if (!seen) { seen = true; return m; }
+			if (++seen <= MAX_USES) return m;
 			const inner = h.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
 			return P(textOf(inner).length <= 40 ? `<strong>${inner}</strong>` : inner);
 		});
@@ -349,12 +368,16 @@
 		const nodes = parse(code);
 		if (!nodes.length) return code;
 		// Designs the code has already (Markdown sections, a post designed by hand) count as used.
-		const used = new Set(Object.entries(SEEN).filter(([, re]) => re.test(code)).map(([k]) => k));
+		const used = new Uses();
+		for (const [k, re] of Object.entries(SEEN)) for (let c = (code.match(new RegExp(re.source, "g")) || []).length; c > 0; c--) used.add(k);
 		const take = (designs, order, input, label) => {
-			for (const name of order) {
-				if (used.has(name)) continue;
-				const out = designs[name](input, label);
-				if (out) { used.add(name); return Array.isArray(out) ? out : [out]; }
+			// A design not used yet first; one used once only when none is left (each at most twice).
+			for (const pass of [0, 1]) {
+				for (const name of order) {
+					if (used.n(name) > pass) continue;
+					const out = designs[name](input, label);
+					if (out) { used.add(name); return Array.isArray(out) ? out : [out]; }
+				}
 			}
 			return null;
 		};
@@ -367,6 +390,19 @@
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
 			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["reasons", "defs", "kcards"];
 
+			// A small section (an H3 and one or two short paragraphs): the title on the left, the text on the right.
+			if (isHead(n) && /<h3/.test(n.inner) && !used.has("split")) {
+				const ps = [];
+				for (let j = i + 1; j < nodes.length && plainPara(nodes[j]) && ps.length < 2; j++) ps.push(nodes[j]);
+				const after = nodes[i + 1 + ps.length];
+				const total = ps.reduce((a, x) => a + textOf(pHtml(x)).length, 0);
+				if (ps.length && ps.every((x) => textOf(pHtml(x)).length >= 90) && total <= 560 && (!after || isHead(after)) && !hasClass(nodes[i - 1] || {}, "b-split")) {
+					used.add("split");
+					out.push(ROW([SECTION([n.raw], "b-split-t"), SECTION(ps.map((x) => x.raw), "b-split-b")], 2, "b-split"));
+					i += ps.length;
+					continue;
+				}
+			}
 			// The first plain paragraph: the lead.
 			if (!leadDone && isPara(n) && !classOf(n) && textOf(pHtml(n)).length > 60) { leadDone = true; out.push(P(pHtml(n), "b-lead")); continue; }
 			if (i > 3) leadDone = true;
@@ -434,6 +470,27 @@
 					if (!used.has("statement")) { used.add("statement"); out.push(P(bold[1], "b-statement")); continue; }
 					if (!used.has("keyline")) { used.add("keyline"); out.push(P(bold[1], "b-key")); continue; }
 				}
+			}
+			if (plainPara(n)) {
+				const h0 = pHtml(n), t1 = textOf(h0);
+				// "For example, …", "Imagine …": a worked example.
+				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
+				// "Revenue = Traffic × Conversion": a formula.
+				if (t1.length <= 150 && /\s=\s/.test(t1) && /[×÷*+/−]|\bx\b/.test(t1) && !used.has("formula")) { used.add("formula"); out.push(SECTION([P(h0, "b-formula-line")], "b-formula")); continue; }
+				// "Myth: …" then "Fact: …": myth and fact side by side.
+				const nx = nodes[i + 1];
+				if (/^(<strong>)?\s*myth\b/i.test(h0) && plainPara(nx) && /^(<strong>)?\s*(fact|reality|truth)\b/i.test(pHtml(nx)) && !used.has("myth")) {
+					const side = (h, cls) => { const m = h.match(/^(?:<strong>)?\s*([A-Za-z]+)\s*[:\-—–]?\s*(?:<\/strong>)?\s*[:\-—–]?\s*([\s\S]*)$/); return SECTION([P(m ? m[1] : "", "b-label"), P(m ? m[2] : h)], cls); };
+					used.add("myth"); out.push(ROW([side(h0, "b-myth-bad"), side(pHtml(nx), "b-fact")], 2, "b-myth")); i++; continue;
+				}
+				// "73% of buyers …": the number big, the rest as its text (no links or bold inside).
+				const bn = !/</.test(h0) && t1.match(/^([$€£₹]?\d[\d.,]*\s?(?:%|x|×|k|m|bn|million|billion)?\+?)\s+((?:of|in|more|fewer|less|faster|higher|lower|increase|decrease|drop|growth|times|out)\b[\s\S]{25,})$/i);
+				if (bn && t1.length <= 260 && !used.has("bignum")) { used.add("bignum"); out.push(SECTION([P(esc(bn[1]), "b-bignum-n"), P(esc(bn[2]))], "b-bignum")); continue; }
+				// "<strong>Term</strong> is …": a definition.
+				const df = h0.match(/^<strong>([^<]{2,40})<\/strong>\s+(?:is|are|refers to|means)\b/i);
+				if (df && t1.length >= 60 && t1.length <= 420 && !used.has("define")) { used.add("define"); out.push(SECTION([P("Definition", "b-label"), P(h0)], "b-define")); continue; }
+				// A long first paragraph after a main heading: a drop cap.
+				if (nodes[i - 1] && isHead(nodes[i - 1]) && /<h2/.test(nodes[i - 1].inner) && t1.length >= 220 && /^[A-Z“"]/.test(t1) && !used.has("dropcap")) { used.add("dropcap"); out.push(P(h0, "b-drop")); continue; }
 			}
 			// Paragraphs: "<strong>Title</strong> text" runs, title/text pairs, runs of short lines → cards and lists.
 			if (plainPara(n)) {
@@ -649,7 +706,7 @@
 	}
 
 	/* ---------- Markdown sections ---------- */
-	BB.sections = {
+	BB.sections = Object.assign(BB.sections || {}, {
 		/* ::: pick  /  - If you need … → **Pick**  (a ★ first marks the highlighted card) */
 		pick: (w, n) => {
 			const lis = Array.from(n.querySelectorAll("li"));
@@ -666,7 +723,7 @@
 			const as = Array.from(n.querySelectorAll("a")).map((a) => ({ href: a.getAttribute("href"), text: K.txt(a) }));
 			return [...(t ? [P(esc(t), "b-label")] : []), LINKS(as)];
 		},
-	};
+	});
 
 	const fromHTML = BB.fromHTML, fromMarkdown = BB.fromMarkdown;
 	BB.fromHTML = (html) => { const r = fromHTML(html); r.code = design(r.code); return r; };

@@ -8,9 +8,9 @@ import { join } from "node:path";
 import puppeteer from "puppeteer-core";
 import { chromePath } from "../kadence/capture.ts";
 
-/** blocks.js, then design.js (the design step: Spectra and Kadence designs, each once per post). */
+/** blocks.js, sections.js (more Markdown sections), then design.js (the design step: each design at most twice per post). */
 const load = async (page: { addScriptTag: (o: { content: string }) => Promise<unknown> }) => {
-	for (const f of ["blocks.js", "design.js"]) await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, f), "utf8") });
+	for (const f of ["blocks.js", "sections.js", "design.js"]) await page.addScriptTag({ content: readFileSync(join(import.meta.dirname, f), "utf8") });
 };
 
 export type BlogResult = { code: string; notes: string[] };
