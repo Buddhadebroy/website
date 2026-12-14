@@ -13,5 +13,5 @@ defined( 'ABSPATH' ) || exit;
 <div class="ui-row hl-row"><span class="thumb t-a"><svg class="i" aria-hidden="true"><use href="#users"/></svg></span><div class="grow"><b>Guests</b><small>Prices hidden · Enquiry only</small></div><span class="pill bad">Excluded</span></div>
 <div class="ui-row"><span class="thumb t-d"><svg class="i" aria-hidden="true"><use href="#truck"/></svg></span><div class="grow"><b>Wholesale role</b><small>Quotes + wholesale prices</small></div><span class="pill ok">Allowed</span></div>
 <div class="ui-row"><span class="thumb t-b"><svg class="i" aria-hidden="true"><use href="#tag"/></svg></span><div class="grow"><b>Category: Clearance</b><small>Normal checkout, no quote button</small></div><span class="pill warn">Excluded</span></div>
-<div class="ui-row"><span class="thumb t-c"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span><div class="grow"><b>acme@buyer.com</b><small>Custom pricing customer</small></div><span class="pill ok">Allowed</span></div>
+<div class="ui-row"><span class="thumb t-c"><svg class="i" aria-hidden="true"><use href="#user"/></svg></span><div class="grow"><b>One chosen customer</b><small>Custom pricing customer</small></div><span class="pill ok">Allowed</span></div>
 </div></div></div>

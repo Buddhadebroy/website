@@ -1,6 +1,6 @@
 <?php
 /**
- * quotation-1 (div)
+ * quotation-1 (qn)
  * Used on: quotation
  *
  * @package AstraChild
@@ -8,16 +8,13 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="rv" aria-hidden="true">
-      <div class="ui">
-        <div class="ui-bar"><i></i><i></i><i></i><span>Create quote · #6204</span></div>
-        <div class="quote-card">
-          <div class="qc-prod"><span class="thumb t-a"><svg class="i" aria-hidden="true"><use href="#chair"/></svg></span><div class="grow"><b style="color:var(--ink)">Modern Accent Chair</b><small style="display:block;color:var(--mut)">Requested qty: 50 · from John Doe</small><div class="bar" style="margin-top:6px;width:160px"><i style="width:62%;animation:fillbar 2.4s ease-out infinite alternate"></i></div></div><span class="pill warn">Pending</span></div>
-          <div class="fld-2"><div class="fld"><label>Price per unit</label><div class="in focus">$135.00<span class="caret"></span></div></div><div class="fld"><label>Valid until</label><div class="in">Jun 30, 2026</div></div></div>
-          <div class="fld-2"><div class="fld"><label>Discount</label><div class="in">5% <svg class="i" aria-hidden="true"><use href="#chev"/></svg></div></div><div class="fld"><label>Tax</label><div class="in">10% <svg class="i" aria-hidden="true"><use href="#chev"/></svg></div></div></div>
-          <div class="qc-tot"><span>Total for 50 units</span><em>$7,053.75</em></div>
-          <div class="fld-2"><div class="ui-btn o"><svg class="i" aria-hidden="true"><use href="#pdf"/></svg> Preview PDF</div><div class="ui-btn"><svg class="i" aria-hidden="true"><use href="#mail"/></svg> Send Quote</div></div>
-        </div>
-        <div class="sent-toast"><span class="ico"><svg class="i" aria-hidden="true"><use href="#check"/></svg></span>Quote emailed to John</div>
+<div class="qn rv" aria-hidden="true">
+      <div class="qn-top"><span class="ico"><svg class="i" aria-hidden="true"><use href="#quote"/></svg></span><b>Quote request</b><span class="qn-live"><i></i>Live</span></div>
+      <div class="qn-m buyer m1"><span class="who"><i><svg class="i" aria-hidden="true"><use href="#user"/></svg></i>Buyer</span><p>We need 40 desks. Can you do <b>$260</b> each?</p></div>
+      <div class="qn-m you m2"><span class="who"><i><svg class="i" aria-hidden="true"><use href="#store"/></svg></i>You</span><p>I can do <b>$279</b>, plus 5% off the total.</p></div>
+      <div class="qn-q m3">
+        <div class="qn-qh"><span class="ico"><svg class="i" aria-hidden="true"><use href="#file"/></svg></span><div><b>Quote #6204</b><small>Oak Office Desk × 40</small></div><span class="pill ok">Accepted</span></div>
+        <div class="qn-ql"><span>$279 × 40, less 5%, plus tax</span><b>$11,662</b></div>
       </div>
+      <div class="qn-paid m4"><svg class="i" aria-hidden="true"><use href="#cart"/></svg><div><b>Paid</b><small>Order #6204 in WooCommerce</small></div></div>
     </div>
