@@ -147,15 +147,34 @@ add_action(
 	}
 );
 
-// Account menu: no Downloads; Affiliate Dashboard and Support Ticket before Logout.
+/**
+ * Whether an affiliate plugin is active (AffiliateWP, SliceWP, YITH Affiliates, Solid Affiliate, Easy Affiliate,
+ * Ultimate Affiliate Pro, Affiliates Manager, Coupon Affiliates). Filter astra_child_affiliate_active for another plugin.
+ */
+function astra_child_affiliate_active() {
+	$active = function_exists( 'affiliate_wp' )
+		|| class_exists( 'SliceWP' )
+		|| function_exists( 'YITH_WCAF' ) || defined( 'YITH_WCAF' )
+		|| defined( 'SOLID_AFFILIATE_DIR' ) || defined( 'SOLID_AFFILIATE_FILE' )
+		|| defined( 'ESAF_VERSION' ) || defined( 'EASY_AFFILIATE_VERSION' )
+		|| defined( 'UAP_PATH' )
+		|| class_exists( 'WPAM_Plugin' )
+		|| function_exists( 'wcusage_get_setting_value' );
+	return (bool) apply_filters( 'astra_child_affiliate_active', $active );
+}
+
+// Account menu: no Downloads, no Support Ticket; Affiliate Dashboard before Logout when an affiliate plugin is active.
 add_filter(
 	'woocommerce_account_menu_items',
 	static function ( $items ) {
-		unset( $items['downloads'] );
+		unset( $items['downloads'], $items['topics'] );
 		$logout = $items['customer-logout'] ?? null;
 		unset( $items['customer-logout'] );
-		$items['affiliate-dashboard'] = __( 'Affiliate Dashboard', 'astra-child' );
-		$items['topics']              = __( 'Support Ticket', 'astra-child' );
+		if ( astra_child_affiliate_active() ) {
+			$items['affiliate-dashboard'] = __( 'Affiliate Dashboard', 'astra-child' );
+		} else {
+			unset( $items['affiliate-dashboard'] );
+		}
 		if ( null !== $logout ) {
 			$items['customer-logout'] = $logout;
 		}

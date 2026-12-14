@@ -1,6 +1,6 @@
 # CatalogX: install guide
 
-Built 2026-12-14 09:02 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
+Built 2026-12-14 12:33 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
 
 | What | File |
 |---|---|
@@ -79,7 +79,7 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 | 17 | Documentation | `#` | Resources | – |
 | 18 | Videos | `#` | Resources | – |
 | 19 | Live Preview | `#` | Resources | – |
-| 20 | Release Notes | `#` | Resources | – |
+| 20 | Release Notes | `/release-notes/` | Resources | – |
 | 21 | Contact Us | `/contact/` | Resources | – |
 | 22 | Hire Experts | `#` | Resources | – |
 
@@ -92,6 +92,7 @@ Every form is a **VuloForm** form: no other form plugin and no form CSS of the w
 |---|---|
 | Blog | 1 |
 | Contact Us | 1 |
+| Request a Refund | 1 |
 | Support | 1 |
 | Footer | 1 |
 
@@ -117,10 +118,16 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 11 | All Features | `features` | `features.html` | 2 | 1 |
 | 12 | Real-Time Page Builder | `page-builder` | `page-builder.html` | 6 | 6 |
 | 13 | Pricing | `pricing` | `pricing.html` | 5 | 1 |
-| 14 | Product Catalog | `product-catalog` | `product-catalog.html` | 6 | 6 |
-| 15 | Quotation | `quotation` | `quotation.html` | 5 | 9 |
-| 16 | Support | `support` | `support.html` | 4 | 1 |
-| 17 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
+| 14 | Privacy Policy | `privacy-policy` | `privacy-policy.html` | 2 | 0 |
+| 15 | Product Catalog | `product-catalog` | `product-catalog.html` | 6 | 6 |
+| 16 | Quotation | `quotation` | `quotation.html` | 5 | 9 |
+| 17 | Release Notes | `release-notes` | `release-notes.html` | 3 | 1 |
+| 18 | Request a Refund | `request-refund` | `request-refund.html` | 2 | 0 |
+| 19 | Support Policy | `support-policy` | `support-policy.html` | 3 | 0 |
+| 20 | Support | `support` | `support.html` | 4 | 1 |
+| 21 | Terms and Conditions | `terms-and-condition` | `terms-and-condition.html` | 2 | 0 |
+| 22 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
+| 23 | Why CatalogX Does Not Offer a Lifetime Deal | `why-catalogx-does-not-offer-a-lifetime-deal` | `why-catalogx-does-not-offer-a-lifetime-deal.html` | 4 | 0 |
 
 ## 9. Sections of every page (for reference)
 In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.
@@ -252,6 +259,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 4 | CatalogX Free vs CatalogX Pro | `sec` | `pricing-1` | yes |
 | 5 | Questions before you buy? | `sec soft` | – | – |
 
+### Privacy Policy (`privacy-policy`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Privacy policy. | `phero center` | – | – |
+| 2 | Who we are | `sec` | – | – |
+
 ### Product Catalog (`product-catalog`)
 
 | # | Section | Class | Graphics | Animated |
@@ -273,6 +287,29 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 4 | ↺ shared pattern: **Stores already sell with CatalogX.** (edit in Appearance → Patterns) | – | – | – |
 | 5 | Questions about quotes | `sec soft` | – | – |
 
+### Release Notes (`release-notes`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Every CatalogX update, in one place. | `phero` | `release-notes-1` | – |
+| 2 | Version 6.2.2 | `sec` | – | – |
+| 3 | Update with confidence. | `sec soft` | – | – |
+
+### Request a Refund (`request-refund`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Your satisfaction matters, even in goodbyes. | `phero center` | – | – |
+| 2 | Request a refund | `sec flush` | – | – |
+
+### Support Policy (`support-policy`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | How CatalogX support works. | `phero center` | – | – |
+| 2 | Support hours Mon–Fri, 10 am – 8 pm IST UTC +5:30. Closed on | `sec-sm` | – | – |
+| 3 | Introduction | `sec cx-support-policy-sec` | – | – |
+
 ### Support (`support`)
 
 | # | Section | Class | Graphics | Animated |
@@ -281,6 +318,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Start small. We're right behind you. | `sec` | – | – |
 | 3 | Quick answers to common questions | `sec soft` | – | – |
 | 4 | Tell us what's going on | `sec` | – | – |
+
+### Terms and Conditions (`terms-and-condition`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Terms and conditions. | `phero center` | – | – |
+| 2 | Introduction | `sec` | – | – |
 
 ### Wholesale (`wholesale`)
 
@@ -292,3 +336,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 4 | ↺ shared pattern: **Stores already sell with CatalogX.** (edit in Appearance → Patterns) | – | – | – |
 | 5 | Wholesale questions | `sec soft` | – | – |
 | 6 | Enquiry Explore Enquiry Product Catalog Explore Product Cata | `sec` | – | – |
+
+### Why CatalogX Does Not Offer a Lifetime Deal (`why-catalogx-does-not-offer-a-lifetime-deal`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Why CatalogX doesn't offer a lifetime deal. | `phero center` | – | – |
+| 2 | The challenges of lifetime deals | `sec` | – | – |
+| 3 | Use CatalogX free, for as long as you like. | `sec soft` | – | – |
+| 4 | Built for your long-term success | `sec` | – | – |
