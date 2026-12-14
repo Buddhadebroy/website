@@ -223,6 +223,7 @@ const PAGES: Page[] = [
   { file: "blog.html", src: "blog", title: "Blog | CatalogX", desc: "Guides, comparisons and ideas for WooCommerce catalog, quote and wholesale stores.", nav: "res" },
   { file: "support.html", src: "support", title: "Support | CatalogX", desc: "Get help with CatalogX: docs, community forum and priority support for Pro customers.", nav: "res" },
   { file: "contact.html", src: "contact", title: "Contact Us | CatalogX", desc: "Talk to the CatalogX team about sales, support or partnerships.", nav: "res" },
+  { file: "hire-experts.html", src: "hire-experts", title: "Hire Experts | CatalogX", desc: "Custom CatalogX development by the team that builds it: quote and enquiry flows, wholesale rules, integrations and theme work.", nav: "res" },
   { file: "release-notes.html", src: "release-notes", title: "Release Notes | CatalogX", desc: "What changed in every CatalogX version: new features, fixes and WordPress and WooCommerce compatibility updates.", nav: "res" },
   { file: "pro-release-notes.html", src: "pro-release-notes", title: "CatalogX Pro Release Notes | CatalogX", desc: "What changed in every CatalogX Pro version: new Pro features, fixes and WordPress and WooCommerce compatibility updates.", nav: "res" },
   { file: "support-policy.html", src: "support-policy", title: "Support Policy | CatalogX", desc: "How CatalogX support works: support hours, channels, what is covered and how to get the fastest answer.", nav: "res" },
