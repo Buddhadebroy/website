@@ -1,7 +1,11 @@
 /**
- * Icons that stand on their own → the theme's Icon block (<site>/icon, theme/astra-child/blocks/icon/): its SVG code,
- * size and colour are settings in the block sidebar, and the theme prints the <svg> itself with its classes (no
- * wrapper), so the site CSS (".mm-i > svg.i", ".ico svg.i" …) styles it like on the site.
+ * Icons that stand on their own → Kadence's Icon block (kadence/icon), so the icon is picked in the editor: click it,
+ * then choose another in Kadence's icon picker (the brand's own icons are listed first, fe_kit-<prefix>-<name>,
+ * inc/icons.php). The icon's size is the block's size; a box around it (<span class="mm-ico">) keeps its classes on
+ * the block, so the site CSS still draws the box.
+ *
+ * Only an icon that is not one of the brand's sprite icons (a one-off inline SVG) → the theme's Icon block
+ * (<site>/icon, theme/astra-child/blocks/icon/): its SVG code, size and colour are settings in the block sidebar.
  *
  * A sprite icon (<svg class="i"><use href="#arrow"/></svg>) gets the real drawing from the page's sprite, so the SVG
  * code is the whole icon, ready to edit. Icons inside text stay in the text (heading.ts).
@@ -54,9 +58,43 @@ function svgCode(el: Element): string {
 
 const computedOf = (el: Element, ctx: ConvertContext) => (el.attribs["data-kid"] ? ctx.computed.get(el.attribs["data-kid"]) : undefined);
 
+/** The sprite icon an <svg> draws: <svg class="i"><use href="#name"/></svg>, with or without the "i" class. */
+function spriteName(svg: Element): string | null {
+  const named = iconName(svg);
+  if (named) return named;
+  const kids = svg.children.filter(isElement);
+  const href = kids.length === 1 && kids[0].name === "use" ? (kids[0].attribs.href ?? kids[0].attribs["xlink:href"] ?? "") : "";
+  return href.startsWith("#") ? href.slice(1) : null;
+}
+
+/**
+ * Kadence's Icon block for a brand sprite icon (null when it is not one): kadence/icon > kadence/single-icon, as
+ * Kadence saves them. o.className: the classes of the icon's box (the site CSS draws the box on the block).
+ */
+function kadenceIcon(svg: Element, ctx: ConvertContext, o: { className?: string; kitAttrs?: unknown } = {}): string | null {
+  const name = spriteName(svg);
+  if (!name || !ctx.svgs.iconSvg(name)) return null;
+  const w = Number(iconAttrs(computedOf(svg, ctx), undefined, new Set()).iconWidth);
+  const uid = ctx.nextId();
+  const sid = ctx.nextId();
+  const icon = `fe_kit-${ctx.prefix}-${name}`;
+  const className = o.className || undefined;
+  return (
+    `<!-- wp:kadence/icon${commentAttrs({ uniqueID: uid, className, kitAttrs: o.kitAttrs })} -->\n` +
+    `<div class="wp-block-kadence-icon kt-svg-icons kt-svg-icons${uid} alignnone${className ? " " + className : ""}">` +
+    `<!-- wp:kadence/single-icon${commentAttrs({ uniqueID: sid, icon, size: w > 0 ? Math.round(w) : undefined })} -->\n` +
+    `<div class="wp-block-kadence-single-icon kt-svg-style-default kt-svg-icon-wrap kt-svg-item-${sid}"><span data-name="${icon}" data-stroke="2" class="kadence-dynamic-icon"></span></div>\n` +
+    `<!-- /wp:kadence/single-icon --></div>\n` +
+    `<!-- /wp:kadence/icon -->`
+  );
+}
+
 /** An icon on its own: the Icon block with its SVG code and the icon's width/height. */
 export function iconBlock(el: Element, ctx: ConvertContext): string {
   ctx.entries.push({ type: "graphic", tag: "svg", classes: (el.attribs.class ?? "").split(/\s+/).filter(Boolean), id: el.attribs.id });
+  const own = (el.attribs.class ?? "").split(/\s+/).filter((c) => c && c !== "i").join(" ");
+  const kadence = !el.attribs.id ? kadenceIcon(el, ctx, { className: own }) : null;
+  if (kadence) return kadence;
   const size = iconAttrs(computedOf(el, ctx), undefined, new Set());
   return `<!-- wp:${ctx.graphics.namespace}/icon${commentAttrs({ svg: svgCode(el), ...size })} /-->`;
 }
@@ -70,6 +108,9 @@ export function boxedIconBlock(el: Element, ctx: ConvertContext): string {
   const svg = el.children.find(isElement) as Element;
   ctx.entries.push({ type: "graphic", tag: "svg", classes: (svg.attribs.class ?? "").split(/\s+/).filter(Boolean), id: svg.attribs.id });
   const info = blockInfo(el, ctx, "column", "span");
+  // A brand sprite icon: Kadence's Icon block with the box's classes (no id: Kadence's icon has no anchor setting).
+  const kadence = !info.anchor ? kadenceIcon(svg, ctx, { className: info.className, kitAttrs: info.kitAttrs }) : null;
+  if (kadence) return kadence;
   const attrs = {
     svg: svgCode(svg),
     box: true,

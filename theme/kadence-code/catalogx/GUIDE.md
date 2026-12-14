@@ -1,6 +1,6 @@
 # CatalogX: install guide
 
-Built 2026-12-14 06:52 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
+Built 2026-12-14 07:56 UTC. The page code is in this folder (`theme/kadence-code/catalogx/`):
 
 | What | File |
 |---|---|

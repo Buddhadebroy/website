@@ -8,7 +8,7 @@
  *   BlogBlocks.fromMarkdown(md)     Markdown with ::: sections (tools/blog/blog-template.md) → { code, notes }
  *
  * Only core blocks (paragraph, heading, list, image, table, quote, code, separator, group, columns, buttons,
- * embed, video, details) + the Rank Math FAQ block when the post already used it. No inline colours or sizes: the
+ * embed, video, details) + the VuloPilot FAQ block (vulopilot/faq). Never Rank Math or Spectra blocks. No inline colours or sizes: the
  * look is the classes below (Advanced → Additional CSS class(es) in the editor).
  *   p.b-lead  p.b-intro  p.b-key  .b-callout  .b-box  .b-dark  .b-takeaways  .b-ask  .b-mistakes
  *   .background-white-list (check box)  ul.b-checklist  ol.b-timeline  ol.list-number  ol.b-steps  ol.question-list
@@ -777,6 +777,6 @@
 	root.BlogBlocks = {
 		fromHTML, fromMarkdown, mdToHTML,
 		/* For tools/blog/design.js (the design step) and its Markdown sections. */
-		kit: { B, P, H, LI, LIST, SECTION, ROW, CARDS, ID, esc, escAttr, textOf, inline, clean, elKids, tag, txt },
+		kit: { B, json, P, H, LI, LIST, SECTION, ROW, CARDS, ID, esc, escAttr, textOf, inline, clean, elKids, tag, txt },
 	};
 })(typeof window !== "undefined" ? window : globalThis);

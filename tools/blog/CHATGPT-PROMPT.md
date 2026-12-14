@@ -107,4 +107,4 @@ My draft:
 
 1. Copy ChatGPT's Markdown → open `blog-builder.html` → paste → **Convert** → check **Preview** → **Copy code**.
 2. WordPress → Posts → Add New → ⋮ (top right) → **Code editor** → paste → **Exit code editor**.
-3. Title, slug, category, excerpt, featured image and Rank Math focus keyword: from the Builder's top box.
+3. Title, slug, category, excerpt, featured image and VuloPilot focus keyword: from the Builder's top box.

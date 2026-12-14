@@ -5,14 +5,14 @@
  *   1. a graphic (site.config.ts "graphics"), an SVG drawing, video, iframe, form control …
  *                                                      → Graphic block   (graphic.ts, tools/graphics)
  *   2. <img>                                            → Image block     (image.ts)
- *   2'. an icon <svg> on its own                         → Icon block      (icon.ts: SVG code, size, colour)
- *       a box holding only an icon (.ico)               → one Icon block (background colour/width/height/radius)
+ *   2'. an icon <svg> on its own, or a box holding only one (.ico) → Kadence Icon block (icon.ts: picked in the editor)
  *   2a. a page's top-level <section>                    → Row Layout      (row.ts)
  *   2b. <ul>/<ol> of text-only items                    → Icon List       (list.ts)
  *   2c. blog cards (config "posts")                     → Kadence Posts   (posts.ts)
- *   2d. FAQ lists → Rank Math FAQ (faq.ts); <table> → Table (table.ts); equal card grids → Row with columns (gridrow.ts)
+ *   2d. FAQ lists → VuloPilot FAQ (faq.ts); <table> → Table (table.ts); equal card grids → Row with columns (gridrow.ts)
  *   3. empty or void element (<hr>, <i class="dot">)    → Column          (column.ts)
  *   4. links with only text                             → Buttons         (button.ts), grouped with their neighbours
+ *   4'. a link with an icon in a box and text (a card)  → Section with its link setting: Icon block + text
  *   5. holds links and no loose text                    → Column
  *   6. only text and inline tags (icons included)       → Heading         (heading.ts)
  *   7. anything else                                    → Column; loose text inside it becomes text-only headings
@@ -38,7 +38,13 @@ import { gridRowBlock, isGridRow } from "./gridrow.ts";
 import { boxedIconBlock, holdsOnlyIcon, iconBlock, isIcon } from "./icon.ts";
 import { isVuloformMark, prepareForm, vuloformBlock } from "./form.ts";
 
-const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n);
+/**
+ * A card link: a link with an icon in a box (<a class="mm"><span class="mm-ico"><svg>…</svg></span><span>text</span></a>)
+ * → a Section with the link setting, so its icon is a real Icon block (picked in the editor) and its text is text.
+ */
+const isIconCard = (n: ChildNode): n is Element =>
+  isElement(n) && n.name === "a" && n.attribs.href != null && n.children.filter(isElement).length >= 2 && n.children.some((c) => isElement(c) && holdsOnlyIcon(c) && !!c.attribs.class);
+const isTextLink = (n: ChildNode): n is Element => isElement(n) && n.name === "a" && inlineOnly(n) && !isIconCard(n);
 const isInlineNode = (n: ChildNode) =>
   n.type === "text" || (isElement(n) && (n.name === "svg" || (INLINE_TAGS.has(n.name) && inlineOnly(n))));
 
@@ -84,6 +90,7 @@ export function elementBlock(el: Element, ctx: ConvertContext): string {
   // in their text (not buttons).
   if (inlineOnly(el) && /(^|\s)wp-block-(kadence-advancedheading|paragraph|heading)(\s|$)/.test(el.attribs.class ?? "")) return headingBlock(el, ctx);
   if (isSocialRow(el)) return socialBlock(el, ctx);
+  if (isIconCard(el)) return columnBlock(el, ctx);
   if (holdsLinks(el)) return columnBlock(el, ctx);
   // A box that holds only an icon (<span class="ico"><svg class="i">): ONE Icon block with its background settings.
   if (holdsOnlyIcon(el)) return boxedIconBlock(el, ctx);

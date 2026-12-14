@@ -19,12 +19,12 @@ in Astra Child. A post never carries its own colours, sizes or `<style>`.
    **Convert** → look at **Preview** → **Copy code**.
    (Or send the `.md` to Claude: same result.)
 3. **WordPress**: Posts → Add New → ⋮ (top right) → **Code editor** → paste → **Exit code editor**.
-   Then from the Builder's top box: title, slug (Permalink), category, excerpt, featured image, and the Rank Math
+   Then from the Builder's top box: title, slug (Permalink), category, excerpt, featured image, and the VuloPilot
    focus keyword. Publish.
 4. **Check** the post on a computer and a phone.
 
-Needs on the website: **Kadence Blocks** (headings, boxes, cards, buttons), **Spectra** (Ultimate Addons for
-Gutenberg: info boxes, icon lists, timeline, counters, notices) and **VuloPilot** (the FAQ block).
+Needs on the website: **Kadence Blocks** (headings, boxes, cards, icon lists, buttons) and **VuloPilot** (SEO and
+the FAQ block). Rank Math and Spectra are not used.
 
 ## The design step: every section a design that fits it, each design at most twice per post
 
@@ -35,18 +35,18 @@ It is the same for every website: only the website's colours, fonts and corner r
 
 | The section is … | First | Then | Then |
 |---|---|---|---|
-| titled points (reasons, features, options: "**Title** text") | icon cards (Spectra Info Box, `b-reasons`) | term rows (`b-defs`) | Kadence cards (`b-cards`) |
-| titled points under a heading about mistakes, risks, trade-offs | warning list (Spectra Icon List, `b-tradeoffs`) | `b-mistakes` | plain |
-| steps (numbered, titled) | timeline (Spectra Content Timeline, `b-switch`) | step cards (`b-cards-steps`) | `list-number` |
-| a list of points | ticked grid (Spectra Icon List, `b-checks`) | plain list | |
+| titled points (reasons, features, options: "**Title** text") | icon cards (Kadence Sections with an icon, `b-reasons`) | term rows (`b-defs`) | Kadence cards (`b-cards`) |
+| titled points under a heading about mistakes, risks, trade-offs | warning list (Kadence Icon List, `b-tradeoffs`) | `b-mistakes` | plain |
+| steps (numbered, titled) | timeline (step cards in a Kadence Section, `b-switch`) | step cards (`b-cards-steps`) | `list-number` |
+| a list of points | ticked grid (Kadence Icon List, `b-checks`) | plain list | |
 | a to-do list ("Before you launch, check:") | check box (`background-white-list`) | ticked grid | plain |
 | tags (items of 1–4 words) | `b-chips` | plain list | |
 | questions | `b-ask` | `question-list` | plain |
-| a note, tip, example | notice (Spectra Inline Notice, `b-notice`) | `b-callout` | plain |
+| a note, tip, example | notice (Kadence Section, `b-notice`) | `b-callout` | plain |
 | quoted lines | pull quote (`is-style-large`) | plain | |
-| numbers (`::: stats`) | counters on a dark panel (Spectra Counter, `b-math`) | `b-stats` | |
-| links only | link chips (Spectra Buttons, `b-links`) | plain | |
-| titled check lists side by side | list cards (Spectra grid, `b-listcards`) | plain | |
+| numbers (`::: stats`) | counters on a dark panel (Kadence Sections, `b-math`) | `b-stats` | |
+| links only | link chips (Kadence Buttons, `b-links`) | plain | |
+| titled check lists side by side | list cards (Kadence Sections, `b-listcards`) | plain | |
 | tables | brand header (`b-compare`) | dark header (`b-compare-alt`) | lines (`b-compare-lines`), then plain |
 | panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-outline` | plain |
 
@@ -87,8 +87,8 @@ Yes/No cells of a table become green / red / amber labels.
 | `::: takeaways` | Kadence Section | `b-takeaways` (dark card, ✓ list) |
 | `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
 | `::: html` | Custom HTML | — (only when nothing else fits) |
-| `::: pick` | Spectra Container grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
-| `::: links Label` | Spectra Buttons | `b-links`: `-` items, each one `[Text](url)` |
+| `::: pick` | Kadence Section grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
+| `::: links Label` | Kadence Buttons | `b-links`: `-` items, each one `[Text](url)` |
 
 `blog-sections.html` is `blog-template.md` converted: paste it into a draft post to see every section on a website.
 

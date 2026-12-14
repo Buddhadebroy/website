@@ -1,6 +1,6 @@
 # MultiVendorX: install guide
 
-Built 2026-12-09 06:14 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
+Built 2026-12-14 08:03 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
 
 | What | File |
 |---|---|
@@ -40,8 +40,8 @@ It also creates **10 shared sections** as synced patterns: sections that are the
 | **MultiVendorX: Features compared** | MultiVendorX vs Dokan, MultiVendorX vs WCFM |
 | **MultiVendorX: Np shell section** | MultiVendorX, Pricing |
 | **MultiVendorX: Loved by people who run marketplaces.** | MultiVendorX, About Us, Migrate to MultiVendorX from Dokan, WCFM or WC Vendors, Pricing, Why MultiVendorX |
-| **MultiVendorX: Tw trust section** | MultiVendorX, Community, Custom Development, Support, Why MultiVendorX |
 | **MultiVendorX: What if you get stuck? Help is hours away, not days.** | Auction Marketplace Playbook, Booking Marketplace Playbook, Rental Marketplace Playbook, Subscription Marketplace Playbook |
+| **MultiVendorX: Tw trust section** | MultiVendorX, Community, Custom Development, Support, Why MultiVendorX |
 | **MultiVendorX: Np snav section** | Auction Marketplace Playbook, B2B Marketplace Playbook, Booking Marketplace Playbook, Niche Marketplace Playbook, Rental Marketplace Playbook, Subscription Marketplace Playbook |
 | **MultiVendorX: Real users, real experiences** | MultiVendorX vs Dokan, MultiVendorX vs WCFM |
 | **MultiVendorX: Where do you even start? Four stages, four checkpoints.** | Auction Marketplace Playbook, Booking Marketplace Playbook, Rental Marketplace Playbook, Subscription Marketplace Playbook |
@@ -118,7 +118,7 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 
 | # | Page title | Slug | File | Sections | Graphics |
 |---|---|---|---|---|---|
-| 1 | MultiVendorX | `home` (home) | `home.html` | 12 | 22 |
+| 1 | MultiVendorX | `home` (home) | `home.html` | 13 | 23 |
 | 2 | About Us | `about-us` | `about-us.html` | 13 | 16 |
 | 3 | Affiliate Program | `affiliates` | `affiliates.html` | 7 | 3 |
 | 4 | Auction Marketplace Playbook | `auction-marketplace` | `auction-marketplace.html` | 24 | 9 |
@@ -152,18 +152,19 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your marketplace. Your rules. | `rf-live mvx-home-rf-live` | `home-1` | yes |
+| 1 | Your marketplace. Your rules. ​ ​ ​ ​ You | `rf-live mvx-home-rf-live` | `hero-rules` | yes |
 | 2 | ↺ shared pattern: **Tw trust section** (edit in Appearance → Patterns) | – | – | – |
-| 3 | Four steps from store to marketplace. | `nx-sec` | `home-3`, `home-4`, `home-5`, `home-6` | yes |
-| 4 | Every seller gets a dashboard of their own. | `nx-sec nx-prod` | `home-7` | yes |
-| 5 | One plugin. Any kind of marketplace. | `nx-sec bxs bxc` | `home-8`, `home-9`, `home-10`, `home-11`, `home-12`, `home-13` | yes |
-| 6 | 56 modules. Switch on only what you need. | `nx-sec` | – | – |
-| 7 | Switch from Dokan, WCFM or WC Vendors. Bring everything. | `rf-live mg mvx-home-rf-live-2` | `home-14` | – |
-| 8 | Start free. Upgrade when it pays. | `nx-sec nx-tint` | – | – |
-| 9 | ↺ shared pattern: **Loved by people who run marketplaces.** (edit in Appearance → Patterns) | – | – | – |
-| 10 | Marketplace insights & strategies. | `nx-sec nx-tint` | – | – |
-| 11 | Questions, answered. | `nx-sec` | – | – |
-| 12 | Your first store could be live this afternoon. | `nx-cta-s` | `home-18` | – |
+| 3 | Every sale, split automatically. | `nx-sec hx-flow` | `home-2` | yes |
+| 4 | Four steps from store to marketplace. | `nx-sec` | `home-3`, `home-4`, `home-5`, `home-6` | yes |
+| 5 | Every seller gets a dashboard of their own. | `nx-sec nx-prod` | `home-7` | yes |
+| 6 | One plugin. Any kind of marketplace. | `nx-sec bxs bxc` | `home-8`, `home-9`, `home-10`, `home-11`, `home-12`, `home-13` | yes |
+| 7 | 56 modules. Switch on only what you need. | `nx-sec` | – | – |
+| 8 | Switch from Dokan, WCFM or WC Vendors. Bring everything. | `rf-live mg mvx-home-rf-live-2` | `home-14` | – |
+| 9 | Start free. Upgrade when it pays. | `nx-sec nx-tint` | – | – |
+| 10 | ↺ shared pattern: **Loved by people who run marketplaces.** (edit in Appearance → Patterns) | – | – | – |
+| 11 | Marketplace insights & strategies. | `nx-sec nx-tint` | – | – |
+| 12 | Questions, answered. | `nx-sec` | – | – |
+| 13 | Your first store could be live this afternoon. | `nx-cta-s` | `home-18` | – |
 
 ### About Us (`about-us`)
 

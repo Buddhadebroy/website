@@ -1,6 +1,6 @@
 # VuloMail: install guide
 
-Built 2026-12-09 14:38 UTC. The page code is in this folder (`theme/kadence-code/vulomail/`):
+Built 2026-12-14 08:04 UTC. The page code is in this folder (`theme/kadence-code/vulomail/`):
 
 | What | File |
 |---|---|
@@ -173,7 +173,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | Five rules we build by. | `kb-row-layout-id659_fc08b2-90 vm-row vm-about-rules` | – | – |
 | 5 | Made by VuloLabs. | `kb-row-layout-id659_8c337d-7f vm-row vm-about-family` | – | – |
 | 6 | ↺ shared pattern: **Make every message count.** (edit in Appearance → Patterns) | – | – | – |
-| 7 | Who makes VuloMail? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-659-vulopilot-faq` | – | – |
+| 7 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-659-vulopilot-faq` | – | – |
 | 8 | – | `wp-block-paragraph` | – | – |
 
 ### VuloMail (`blog`)
@@ -192,7 +192,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 |---|---|---|---|---|
 | 1 | What s new in VuloMail. | `kb-row-layout-id660_baa564-7a vm-row vm-deco vm-grain vm-dots-top vm-pagehero` | `changelog-1` | – |
 | 2 | 1.0.1 | `kb-row-layout-id660_4d73b9-f8 vm-row vm-releases-wrap` | – | – |
-| 3 | How do I update VuloMail? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-660-vulopilot-faq` | – | – |
+| 3 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-660-vulopilot-faq` | – | – |
 | 4 | ↺ shared pattern: **Make every message count.** (edit in Appearance → Patterns) | – | – | – |
 
 ### VuloMail vs Easy WP SMTP – Free Alternative Compared (`compare-easy-wp-smtp`)
@@ -357,7 +357,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 5 | Not a like-for-like match | `kb-row-layout-id587_0d0656-9b vm-row vm-cmp-method` | – | – |
 | 6 | Sources Checked on 13 October 2026 . Plugin numbers come fro | `kb-row-layout-id587_dbf97d-27 vm-row vm-cmp-sources` | – | – |
 | 7 | Free log. Free backup. Free SMS. | `kb-row-layout-id587_e89485-16 vm-row-full vm-cta` | `home-16` | – |
-| 8 | What is the best free alternative to WP Mail SMTP? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-587-vulopilot-faq` | – | – |
+| 8 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-587-vulopilot-faq` | – | – |
 
 ### Contact VuloMail – WordPress SMTP Plugin Support (`contact`)
 
@@ -389,7 +389,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | Six settings. That s the whole page. | `kb-row-layout-id589_5f8d7d-42 vm-row vm-email-settings` | – | – |
 | 5 | It reads wp_mail() exactly the way WordPress does. | `kb-row-layout-id589_621819-a8 vm-row vm-band vm-email-parse` | – | – |
 | 6 | Which emails does this cover? | `kb-row-layout-id589_608591-e3 vm-row vm-email-cover` | – | – |
-| 7 | Why is WordPress not sending emails? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-589-vulopilot-faq` | – | – |
+| 7 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-589-vulopilot-faq` | – | – |
 | 8 | Fix WordPress email today. | `kb-row-layout-id589_c01f79-28 vm-row-full vm-cta` | `home-16` | – |
 
 ### WordPress Email Not Sending? VuloMail FAQ &amp; Fixes (`faq`)
@@ -420,7 +420,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 3 | Five screens. One menu. | `kb-row-layout-id592_f9a77f-38 vm-row vm-deco vm-band vm-gs-screens` | `get-started-2` | – |
 | 4 | A tiny glossary. | `kb-row-layout-id592_af1dbd-36 vm-row vm-gs-glossary` | – | – |
 | 5 | Next: add a backup. | `kb-row-layout-id592_69d8de-5e vm-row-full vm-cta` | `home-16` | – |
-| 6 | What do I need to set up VuloMail? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-592-vulopilot-faq` | – | – |
+| 6 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-592-vulopilot-faq` | – | – |
 
 ### SMTP Providers for WordPress (`providers`)
 Page script: 1 inline script(s), loaded by the theme automatically.
@@ -432,7 +432,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 3 | Primary, backup, and nothing confusing. | `kb-row-layout-id377_508140-bc vm-row vm-band vm-prov-conn` | – | – |
 | 4 | Works with almost any mailbox. | `kb-row-layout-id377_42c6d3-67 vm-row vm-split-2c` | `providers-3` | – |
 | 5 | Your provider, your rules. | `kb-row-layout-id377_3681ba-01 vm-row-full vm-cta` | `home-16` | – |
-| 6 | Which email providers work with VuloMail? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-377-vulopilot-faq` | – | – |
+| 6 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-377-vulopilot-faq` | – | – |
 
 ### Secure WordPress SMTP Plugin – Encrypted Keys, Private Log (`security`)
 
@@ -457,4 +457,4 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | Small rules that save real money. | `kb-row-layout-id376_d83aa5-95 vm-row vm-sms-rules` | – | – |
 | 5 | Three settings. | `kb-row-layout-id376_fd4bbb-8c vm-row vm-sms-settings` | – | – |
 | 6 | Know the moment an order lands. | `kb-row-layout-id376_3b2b38-50 vm-row-full vm-cta` | `home-16` | – |
-| 7 | Does VuloMail charge for SMS alerts? | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-376-vulopilot-faq` | – | – |
+| 7 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vm-post-376-vulopilot-faq` | – | – |

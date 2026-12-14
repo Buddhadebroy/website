@@ -1,13 +1,13 @@
-<!-- wp:paragraph -->
-<p>Every email delivery plugin ultimately connects to a provider in one of two ways: SMTP or an HTTP API. The choice affects reliability, error visibility and how hard setup is. It also decides what you see on the day a password reset or an order receipt does not arrive, which is usually the day it matters most.</p>
+<!-- wp:paragraph {"className":"b-lead"} -->
+<p class="b-lead">Every email delivery plugin ultimately connects to a provider in one of two ways: SMTP or an HTTP API. The choice affects reliability, error visibility and how hard setup is. It also decides what you see on the day a password reset or an order receipt does not arrive, which is usually the day it matters most.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
 <p>This guide explains both methods in plain language, shows what actually travels between your WordPress site and the provider, and walks through the five services most WordPress sites end up choosing: <strong>SendGrid, Mailgun, Postmark, Amazon SES and Resend</strong>. You will see what each one needs, where each one trips people up, and how to set any of them up with a backup so a single outage never silences your site.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/column {"uniqueID":"b2e3732_0233","className":"b-takeaways"} -->
-<div class="wp-block-kadence-column kadence-columnb2e3732_0233 b-takeaways"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0381","className":"b-takeaways"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0381 b-takeaways"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
 <p class="b-label">Key takeaways</p>
 <!-- /wp:paragraph -->
 
@@ -30,12 +30,12 @@
 <!-- /wp:list --></div></div>
 <!-- /wp:kadence/column -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0234"} -->
-<h2 class="kt-adv-headingb2e3732_0234 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0234">How WordPress sends email in the first place</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0382"} -->
+<h2 class="kt-adv-headingb456400_0382 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0382">How WordPress sends email in the first place</h2>
 <!-- /wp:kadence/advancedheading -->
 
-<!-- wp:paragraph -->
-<p>Out of the box, WordPress sends every message through one function, <code>wp_mail()</code>. Core features use it for password resets, new user notices and comment alerts, and almost every plugin uses it too: WooCommerce order emails, contact form notifications, membership receipts and backup reports all pass through the same door.</p>
+<!-- wp:paragraph {"className":"b-drop"} -->
+<p class="b-drop">Out of the box, WordPress sends every message through one function, <code>wp_mail()</code>. Core features use it for password resets, new user notices and comment alerts, and almost every plugin uses it too: WooCommerce order emails, contact form notifications, membership receipts and backup reports all pass through the same door.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -46,12 +46,12 @@
 <p>An email delivery plugin catches the message at <code>wp_mail()</code> and sends it through a real email provider instead. Both routes end at the same provider and the same inbox. What changes is the conversation in the middle: how your site proves who it is, how long the exchange takes, which network ports it needs and how much detail you get back when something fails.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0235"} -->
-<h2 class="kt-adv-headingb2e3732_0235 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0235">SMTP vs email API in plain terms</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0383"} -->
+<h2 class="kt-adv-headingb456400_0383 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0383">SMTP vs email API in plain terms</h2>
 <!-- /wp:kadence/advancedheading -->
 
-<!-- wp:paragraph -->
-<p>SMTP (Simple Mail Transfer Protocol) is the language mail servers have spoken to each other since the early 1980s. Your site opens a connection to the provider’s mail server, introduces itself, upgrades to encryption, logs in with a username and password, then sends the sender, the recipients and the message one step at a time. The server answers each step with a three-digit code.</p>
+<!-- wp:paragraph {"className":"b-drop"} -->
+<p class="b-drop">SMTP (Simple Mail Transfer Protocol) is the language mail servers have spoken to each other since the early 1980s. Your site opens a connection to the provider’s mail server, introduces itself, upgrades to encryption, logs in with a username and password, then sends the sender, the recipients and the message one step at a time. The server answers each step with a three-digit code.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -66,8 +66,8 @@
 <p>That last point is why the plugin matters. An API connection is only as good as the plugin’s integration with that specific provider: how it reads the response, which errors it treats as temporary and what it stores in the log. SMTP is the same everywhere, so any plugin can do it reasonably well.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0236"} -->
-<h3 class="kt-adv-headingb2e3732_0236 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0236">Why two methods exist at all</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0384"} -->
+<h3 class="kt-adv-headingb456400_0384 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0384">Why two methods exist at all</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -78,20 +78,26 @@
 <p>That history explains the practical difference. SMTP carries decades of compatibility, so it works almost everywhere but asks more of you. An API was designed for exactly one job, sending mail from an application, so it asks less and tells you more.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0237"} -->
-<h3 class="kt-adv-headingb2e3732_0237 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0237">What actually travels over the wire</h3>
-<!-- /wp:kadence/advancedheading -->
+<!-- wp:kadence/rowlayout {"uniqueID":"b456400_0417","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-split"} -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0415","className":"b-split-t"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0415 b-split-t"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0385"} -->
+<h3 class="kt-adv-headingb456400_0385 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0385">What actually travels over the wire</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
 
-<!-- wp:paragraph -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0416","className":"b-split-b"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0416 b-split-b"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
 <p>Here is the same email sent both ways. The SMTP version is a back-and-forth where every line waits for a reply. The API version is a single request and a single answer.</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
 <p>Neither method is more secure on the wire: both are encrypted when set up properly. The differences that matter in practice are ports, speed, errors and the power of the credential you store on your site.</p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0238"} -->
-<h2 class="kt-adv-headingb2e3732_0238 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0238">SMTP vs API scorecard</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0386"} -->
+<h2 class="kt-adv-headingb456400_0386 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0386">SMTP vs API scorecard</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -102,8 +108,8 @@
 <p>The pattern is clear. An API wins on reliability, speed and clarity, while SMTP wins on reach. That is why the best setups often use both: an API as the main connection and SMTP as the fallback.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0239"} -->
-<h2 class="kt-adv-headingb2e3732_0239 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0239">Ports, encryption and blocked connections</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0387"} -->
+<h2 class="kt-adv-headingb456400_0387 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0387">Ports, encryption and blocked connections</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -114,9 +120,9 @@
 <p>Match the encryption to the port. Port 587 uses <strong>STARTTLS</strong> (often labelled TLS in plugins), and port 465 uses <strong>SSL</strong> or implicit TLS. Mixing them up, for example SSL on 587, produces a connection that hangs until it times out, which looks exactly like a blocked port.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/column {"uniqueID":"b2e3732_0240","className":"b-callout"} -->
-<div class="wp-block-kadence-column kadence-columnb2e3732_0240 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
-<p class="b-label">If SMTP times out, test the port first</p>
+<!-- wp:kadence/column {"uniqueID":"b456400_0418","className":"b-notice"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0418 b-notice"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-notice-title"} -->
+<p class="b-notice-title">If SMTP times out, test the port first</p>
 <!-- /wp:paragraph -->
 
 <!-- wp:paragraph -->
@@ -132,25 +138,63 @@
 <p>An email API sidesteps the whole issue. Port 443 carries every secure website on the internet, so a host that blocked it would break WordPress updates, payment gateways and most plugins. That is the single biggest practical reason APIs are more reliable on shared and managed hosting.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0241"} -->
-<h2 class="kt-adv-headingb2e3732_0241 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0241">Speed, errors and security compared</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0389"} -->
+<h2 class="kt-adv-headingb456400_0389 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0389">Speed, errors and security compared</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Once both methods can connect, they still behave differently day to day.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p><strong>Speed.</strong> WordPress usually sends email while the visitor waits: the checkout page finishes loading only after the order email has been handed over. An SMTP exchange needs several round trips plus the time to set up encryption. When the provider is far away or slow to answer, that can add a noticeable delay to checkout or form submission. An API call is one round trip, so it is usually quicker and more predictable.</p>
-<!-- /wp:paragraph -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0431","className":"b-reasons b-cols-1"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0431 b-reasons b-cols-1"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b456400_0422","className":"b-reason"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0422 b-reason"><div class="kt-inside-inner-col"><!-- wp:kadence/iconlist {"uniqueID":"b456400_0419","icon":"fas_bolt","className":"b-reason-icon"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb456400_0419 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b456400_0420"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b456400_0420"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
 
-<!-- wp:paragraph -->
-<p><strong>Errors.</strong> When SMTP fails, you get a reply code and a short line of text that varies between servers. When an API fails, you usually get an HTTP status, an error code and a sentence written for developers. Both can be read once you know what to look for, and the <a href="#troubleshooting-by-error-message">troubleshooting section</a> below lists the ones you will see most.</p>
-<!-- /wp:paragraph -->
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0421","className":"b-reason-title"} -->
+<h3 class="kt-adv-headingb456400_0421 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0421">Speed</h3>
+<!-- /wp:kadence/advancedheading -->
 
-<!-- wp:paragraph -->
-<p><strong>Security.</strong> Your site has to store a secret to send mail, and what that secret can do matters more than how it travels. Compare what each kind of credential would allow if it leaked:</p>
-<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">WordPress usually sends email while the visitor waits: the checkout page finishes loading only after the order email has been handed over. An SMTP exchange needs several round trips plus the time to set up encryption. When the provider is far away or slow to answer, that can add a noticeable delay to checkout or form submission. An API call is one round trip, so it is usually quicker and more predictable.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b456400_0426","className":"b-reason"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0426 b-reason"><div class="kt-inside-inner-col"><!-- wp:kadence/iconlist {"uniqueID":"b456400_0423","icon":"fas_exclamation-triangle","className":"b-reason-icon"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb456400_0423 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b456400_0424"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b456400_0424"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0425","className":"b-reason-title"} -->
+<h3 class="kt-adv-headingb456400_0425 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0425">Errors</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">When SMTP fails, you get a reply code and a short line of text that varies between servers. When an API fails, you usually get an HTTP status, an error code and a sentence written for developers. Both can be read once you know what to look for, and the <a href="#troubleshooting-by-error-message">troubleshooting section</a> below lists the ones you will see most.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b456400_0430","className":"b-reason"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0430 b-reason"><div class="kt-inside-inner-col"><!-- wp:kadence/iconlist {"uniqueID":"b456400_0427","icon":"fas_shield-alt","className":"b-reason-icon"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb456400_0427 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b456400_0428"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b456400_0428"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0429","className":"b-reason-title"} -->
+<h3 class="kt-adv-headingb456400_0429 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0429">Security</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">Your site has to store a secret to send mail, and what that secret can do matters more than how it travels. Compare what each kind of credential would allow if it leaked:</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
 
 <!-- wp:paragraph -->
 <p>Whichever method you use, the credential should be encrypted in the database, not stored in plain text in <code>wp_options</code>. Bounce handling, suppression lists, webhooks and dashboards belong to your provider account, so they work the same whether your site uses SMTP or the API.</p>
@@ -160,8 +204,8 @@
 <p>In practice, most WordPress problems are not about which method is faster or safer. They are about the moment something goes wrong and nobody notices. A method that returns a clear error, logged next to the message it belongs to, turns a mystery into a five-minute fix. That is the real advantage of an API, and the reason a good log matters just as much as the connection itself.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0242"} -->
-<h2 class="kt-adv-headingb2e3732_0242 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0242">Email APIs: the honest pros and cons</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0390"} -->
+<h2 class="kt-adv-headingb456400_0390 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0390">Email APIs: the honest pros and cons</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -172,8 +216,8 @@
 <p>None of the downsides are serious for most sites, and a plugin that supports many providers removes the last two. The first one is the only real reason to stay on SMTP: if your mail lives in a mailbox, SMTP is how you reach it.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0243"} -->
-<h2 class="kt-adv-headingb2e3732_0243 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0243">When SMTP is still the right choice</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0391"} -->
+<h2 class="kt-adv-headingb456400_0391 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0391">When SMTP is still the right choice</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -184,8 +228,8 @@
 <p>If you go the mailbox route, remember the limits. Mailboxes are built for people, not sites, and they cap daily sending. They cannot send from addresses on other domains, and a sudden burst of order emails can get the account flagged. Use a <a href="/gmail-smtp-wordpress-app-password/">mailbox preset</a> for a small site or as a backup, and a sending service for a store.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0244"} -->
-<h2 class="kt-adv-headingb2e3732_0244 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0244">Myths about SMTP and email APIs</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0392"} -->
+<h2 class="kt-adv-headingb456400_0392 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0392">Myths about SMTP and email APIs</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -196,48 +240,54 @@
 <p>The common thread is that the connection method affects reliability and visibility, while deliverability is earned through authentication and good sending habits. Get the DNS records right and either method can reach the inbox.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0245"} -->
-<h2 class="kt-adv-headingb2e3732_0245 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0245">The five providers at a glance</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0393"} -->
+<h2 class="kt-adv-headingb456400_0393 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0393">The five providers at a glance</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>These five services cover most WordPress sites. All of them offer both SMTP and an API, all of them need a verified sending domain, and all of them work well when set up correctly. The differences are in what you enter and the one detail that tends to go wrong.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0246"} -->
-<h3 class="kt-adv-headingb2e3732_0246 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0246">SendGrid</h3>
-<!-- /wp:kadence/advancedheading -->
+<!-- wp:kadence/rowlayout {"uniqueID":"b456400_0434","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-split"} -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0432","className":"b-split-t"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0432 b-split-t"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0394"} -->
+<h3 class="kt-adv-headingb456400_0394 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0394">SendGrid</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
 
-<!-- wp:paragraph -->
+<!-- wp:kadence/column {"uniqueID":"b456400_0433","className":"b-split-b"} -->
+<div class="wp-block-kadence-column kadence-columnb456400_0433 b-split-b"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
 <p>SendGrid suits sites that want one well-documented account for both transactional email and the occasional newsletter. Its v3 Mail Send API is one of the most widely used email APIs. Create an API key with the Mail Send permission and paste it into your plugin. Over SMTP, the host is <code>smtp.sendgrid.net</code>, the username is the literal word <code>apikey</code> and the password is the key itself. A plugin that only treats HTTP 200 as success will wrongly report every SendGrid message as failed, because SendGrid answers 202.</p>
-<!-- /wp:paragraph -->
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0247"} -->
-<h3 class="kt-adv-headingb2e3732_0247 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0247">Mailgun</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0395"} -->
+<h3 class="kt-adv-headingb456400_0395 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0395">Mailgun</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Mailgun is a favourite of developers for its detailed logs, routing rules and EU region. It ties each sending domain to the US or EU region when you add it. The API address is <code>api.mailgun.net</code> for the US and <code>api.eu.mailgun.net</code> for the EU, and the SMTP host follows the same pattern. A domain created in the EU but called through the US address returns an error that looks like a bad key, so check the region first.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0248"} -->
-<h3 class="kt-adv-headingb2e3732_0248 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0248">Postmark</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0396"} -->
+<h3 class="kt-adv-headingb456400_0396 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0396">Postmark</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Postmark is known for fast, consistent delivery of transactional mail, and it is strict about keeping bulk mail out. It separates the two with message streams, so your plugin needs the server API token and the stream, usually <code>outbound</code>. Its API always returns an <code>ErrorCode</code>, where 0 means success, so a plugin must read the body and not just the status. Sending marketing mail on a transactional stream can get your account paused.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0249"} -->
-<h3 class="kt-adv-headingb2e3732_0249 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0249">Amazon SES</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0397"} -->
+<h3 class="kt-adv-headingb456400_0397 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0397">Amazon SES</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>SES has the lowest cost per message of the five, in exchange for more setup work. It is popular with sites already on AWS and with stores that send a lot. New accounts start in the <strong>sandbox</strong>, where you can only send to addresses you verified yourself, so request production access before launch. SES SMTP needs its own credentials created in the SES console, and the region in your plugin must match the region where your domain is verified.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0250"} -->
-<h3 class="kt-adv-headingb2e3732_0250 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0250">Resend</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0398"} -->
+<h3 class="kt-adv-headingb456400_0398 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0398">Resend</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -248,8 +298,8 @@
 <p>VuloMail handles these quirks for you. For Postmark it checks the ErrorCode, for SendGrid it accepts 202 and keeps the message ID, and for Mailgun it validates the domain before building a request URL. All 22 email APIs and 18 SMTP presets are on the <a href="/providers/">providers page</a>.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0251"} -->
-<h2 class="kt-adv-headingb2e3732_0251 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0251">What this means for WooCommerce stores</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0399"} -->
+<h2 class="kt-adv-headingb456400_0399 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0399">What this means for WooCommerce stores</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -264,8 +314,8 @@
 <p>If your store sends marketing campaigns, keep them away from these transactional emails. Use a dedicated marketing service or at least a separate subdomain and stream, so a campaign that draws complaints cannot drag down the reputation your receipts depend on.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0252"} -->
-<h2 class="kt-adv-headingb2e3732_0252 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0252">How to pick</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0400"} -->
+<h2 class="kt-adv-headingb456400_0400 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0400">How to pick</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -280,25 +330,25 @@
 <p>Whatever you pick, avoid lock-in. If your plugin supports many providers, moving later is a matter of adding a new connection and changing the order, not rebuilding your site. That freedom is worth more than any single provider’s feature list.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b2e3732_0253"} -->
-<h3 class="kt-adv-headingb2e3732_0253 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0253">Questions to ask before you sign up</h3>
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0401"} -->
+<h3 class="kt-adv-headingb456400_0401 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0401">Questions to ask before you sign up</h3>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Before you commit to a provider, answer these for your own site. They take a minute and save a migration later.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0254"} -->
-<h2 class="kt-adv-headingb2e3732_0254 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0254">How the choice plays out on real sites</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0402"} -->
+<h2 class="kt-adv-headingb456400_0402 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0402">How the choice plays out on real sites</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>The right setup grows with how much your site sends and how much each email matters. Here is where four common kinds of WordPress site land.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:paragraph -->
-<p>Low volume High stakes</p>
-<!-- /wp:paragraph -->
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b456400_0435"} -->
+<h3 class="kt-adv-headingb456400_0435 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0435">Low volume High stakes</h3>
+<!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>A membership or course site is the one people underestimate. It sends welcome emails, login links and renewal reminders in bursts, often when a new course launches. Choose a provider whose limits fit your peaks, and keep reminder emails separate from the login links people need right away. An agency’s concern is different: keeping track of keys. Name every key after its site, so a client who leaves costs you one revoked key and nothing else.</p>
@@ -308,16 +358,16 @@
 <p>Most sites move along this scale over time. A blog becomes a shop, a shop adds memberships, a freelancer starts managing client sites. Choosing a plugin that supports both SMTP and many APIs means you can move up the scale by adding a connection, not by starting again.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0255"} -->
-<h2 class="kt-adv-headingb2e3732_0255 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0255">Volume, rate limits and bursts</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0403"} -->
+<h2 class="kt-adv-headingb456400_0403 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0403">Volume, rate limits and bursts</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Every provider limits how fast you can send. Some count requests per second, some count messages per day, and Amazon SES sets both a daily quota and a maximum send rate that grow as your account builds a sending history. For most WordPress sites these limits never come close, but a few situations can hit them:</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:list -->
-<ul class="wp-block-list"><!-- wp:list-item -->
+<!-- wp:list {"className":"b-defs"} -->
+<ul class="wp-block-list b-defs"><!-- wp:list-item -->
 <li><strong>A product launch or flash sale</strong> that produces hundreds of order emails in a few minutes.</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
@@ -327,7 +377,7 @@
 <li><strong>A newsletter plugin</strong> that sends through <code>wp_mail()</code> instead of a marketing service.</li>
 <!-- /wp:list-item -->
 <!-- wp:list-item -->
-<li><strong>A spam attack on a contact form</strong>, where every bogus submission triggers a notification.</li>
+<li><strong>A spam attack on a contact form</strong> , where every bogus submission triggers a notification.</li>
 <!-- /wp:list-item --></ul>
 <!-- /wp:list -->
 
@@ -335,8 +385,8 @@
 <p>Over an API, hitting a limit returns HTTP 429, which a good plugin reads as “wait and try again”. Over SMTP, the server returns a 421 or 450 reply, or simply slows down. Either way, a backup connection and a log turn a burst from a silent failure into a short delay you can see.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0256"} -->
-<h2 class="kt-adv-headingb2e3732_0256 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0256">Set it up in five steps</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0404"} -->
+<h2 class="kt-adv-headingb456400_0404 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0404">Set it up in five steps</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -355,8 +405,8 @@
 <p>Before you send real customer email, run through this list once. It takes five minutes and catches nearly every setup mistake.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0257"} -->
-<h2 class="kt-adv-headingb2e3732_0257 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0257">What to watch after you go live</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0405"} -->
+<h2 class="kt-adv-headingb456400_0405 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0405">What to watch after you go live</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -367,8 +417,8 @@
 <p>Check these weekly for the first month, then monthly. If one jumps, compare the date with recent changes on your site: a new plugin, a DNS edit or a provider change. Failure alerts do the watching for you on the first number, so you hear about a broken connection the moment it happens rather than at your next review.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0258"} -->
-<h2 class="kt-adv-headingb2e3732_0258 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0258">What happens when your provider goes down</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0406"} -->
+<h2 class="kt-adv-headingb456400_0406 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0406">What happens when your provider goes down</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -387,8 +437,8 @@
 <p>Test the backup the same way you tested the primary. Temporarily break the primary, for example by pasting a wrong key, send a test, and check that the log shows a failure followed by a successful send through the backup. Then restore the correct key. Five minutes of testing now saves a lost day of orders later.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0259"} -->
-<h2 class="kt-adv-headingb2e3732_0259 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0259">Keeping your API keys and passwords safe</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0407"} -->
+<h2 class="kt-adv-headingb456400_0407 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0407">Keeping your API keys and passwords safe</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -403,24 +453,24 @@
 <p>Mailbox passwords deserve extra care. If you use Gmail or Microsoft 365 over SMTP, create an app password where the provider allows it, so your main password and two-factor login stay out of WordPress entirely. Remove the app password if you ever stop using the site.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0260"} -->
-<h2 class="kt-adv-headingb2e3732_0260 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0260">Why your plugin choice matters</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0408"} -->
+<h2 class="kt-adv-headingb456400_0408 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0408">Why your plugin choice matters</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>The provider moves the mail. The plugin decides what you can see and do when it goes wrong. Several plugins keep logs, backups and alerts behind paid plans. Compare options in our <a href="/best-wordpress-smtp-plugin/">best SMTP plugin roundup</a>.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0261"} -->
-<h2 class="kt-adv-headingb2e3732_0261 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0261">Common mistakes when connecting a provider</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0409"} -->
+<h2 class="kt-adv-headingb456400_0409 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0409">Common mistakes when connecting a provider</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
 <p>Most failed setups come down to one of these. Each one has a simple fix.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0262"} -->
-<h2 class="kt-adv-headingb2e3732_0262 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0262">Troubleshooting by error message</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0410"} -->
+<h2 class="kt-adv-headingb456400_0410 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0410">Troubleshooting by error message</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -431,8 +481,8 @@
 <p>If the log shows the message as sent but the recipient never saw it, the problem is no longer the connection. Look at the provider’s own activity page for that message: it will show whether the receiving server accepted it, bounced it or deferred it. A message the provider accepted but the inbox filed as spam points back to DNS records, sending reputation or content.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0263"} -->
-<h2 class="kt-adv-headingb2e3732_0263 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0263">Switching from SMTP to an API without downtime</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0411"} -->
+<h2 class="kt-adv-headingb456400_0411 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0411">Switching from SMTP to an API without downtime</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -447,8 +497,8 @@
 <p>The same approach works when you change providers, for example moving from SendGrid to Postmark. Add the new provider, make it primary, keep the old one as the backup for a while, and remove it only when you are sure. Your site’s code never changes, because every plugin and theme still calls <code>wp_mail()</code> exactly as before.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0264"} -->
-<h2 class="kt-adv-headingb2e3732_0264 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0264">The short version</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0412"} -->
+<h2 class="kt-adv-headingb456400_0412 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0412">The short version</h2>
 <!-- /wp:kadence/advancedheading -->
 
 <!-- wp:paragraph -->
@@ -459,12 +509,12 @@
 <p>None of this needs to be done in one sitting. Connect one provider today, add the DNS records, send a test and read the log. Add the backup tomorrow. Within a week you will have a setup that tells you when something breaks, which is more than most WordPress sites ever get.</p>
 <!-- /wp:paragraph -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0265"} -->
-<h2 class="kt-adv-headingb2e3732_0265 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0265">Glossary</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0413"} -->
+<h2 class="kt-adv-headingb456400_0413 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0413">Glossary</h2>
 <!-- /wp:kadence/advancedheading -->
 
-<!-- wp:kadence/advancedheading {"uniqueID":"b2e3732_0266"} -->
-<h2 class="kt-adv-headingb2e3732_0266 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb2e3732_0266">Frequently asked questions</h2>
+<!-- wp:kadence/advancedheading {"uniqueID":"b456400_0414"} -->
+<h2 class="kt-adv-headingb456400_0414 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb456400_0414">Frequently asked questions</h2>
 <!-- /wp:kadence/advancedheading -->
 
-<!-- wp:vulopilot/faq {"questions":[{"question":"Is an email API better than SMTP for WordPress?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Which email service is best for WordPress?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Do I need a domain to send through these providers?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Can I use more than one provider?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Why does SMTP time out on my host?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Does an API improve deliverability?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Is VuloMail really free?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"}]} /-->
+<!-- wp:vulopilot/faq {"questions":[{"question":"Is an email API better than SMTP for WordPress?","answer":"\u003cp\u003eUsually. APIs use HTTPS on port 443, avoid blocked SMTP ports and return clearer errors. SMTP remains a good universal option, especially for mailboxes.\u003c/p\u003e"},{"question":"Which email service is best for WordPress?","answer":"\u003cp\u003ePostmark and Resend are popular for clean transactional delivery, Amazon SES for scale, and SendGrid and Mailgun as all-rounders. Compare current pricing.\u003c/p\u003e"},{"question":"Do I need a domain to send through these providers?","answer":"\u003cp\u003eYes. Verify a sending domain you own and add SPF and DKIM records so your mail is authenticated.\u003c/p\u003e"},{"question":"Can I use more than one provider?","answer":"\u003cp\u003eYes. Use one as primary and another as a backup so an outage does not stop your email.\u003c/p\u003e"},{"question":"Why does SMTP time out on my host?","answer":"\u003cp\u003eYour host probably blocks outbound SMTP ports. Try 465 or 2525, or switch to the provider’s API on port 443.\u003c/p\u003e"},{"question":"Does an API improve deliverability?","answer":"\u003cp\u003eNot by itself. Inbox placement depends on SPF, DKIM, DMARC and your sending reputation. An API improves reliability and error visibility.\u003c/p\u003e"},{"question":"Is VuloMail really free?","answer":"\u003cp\u003eYes. VuloMail is $0 forever, including the log, backup connection, alerts and all 22 email APIs and 18 SMTP presets.\u003c/p\u003e"}]} /-->
