@@ -23,7 +23,11 @@ inc/setup.php          theme supports; the selected brand's optional style.css /
 inc/class-brand.php    the runtime every brand shares (one Astra_Child_Brand per brand)
 inc/kit.php            brand bootstrap, Kadence filters, CSS layers (registered once for all brands)
 assets/kit/            shared CSS/JS for converted pages (bridge, editor, header, sprite …)
-blocks/register.php    registers every block for every brand (<slug>/icon, <slug>/graphic; one astra-child/release-notes for all)
+blocks/register.php    registers every block for every brand (<slug>/icon, <slug>/graphic; one astra-child/release-notes and
+                       one astra-child/blog-archive for all, in the block category "Astra Child")
+blocks/blog-archive/   Blog Archive block: the blog list (categories, search, featured post, cards, page numbers) in the
+                       design of any website; templates/template-<n>.css are the designs (Template 1, 2 …). The theme's blog page and archives use
+                       it too (Customize → Website Brand → Blog archive design)
 blocks/icon/           Icon block: SVG + icon width/height/colour + background colour/width/height/radius
 blocks/release-notes/  Release Notes block: changelog from a Git link, or written in the block itself (the
                        "Pro Release Notes" block); templates/<name>.css are the designs
