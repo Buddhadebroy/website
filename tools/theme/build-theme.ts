@@ -7,10 +7,10 @@
  *                                           No fonts (Astra's Customizer typography serves them, data/fonts.json) and no
  *                                           images (Media Library: theme/kadence-code/<site>/images/, inc/media.php).
  *   brands/<site>/brand.json                created once (label, prefix) when the brand is new
- *   patterns/<site>/                        footer, mega menu and shared-section block code (.html)
  *   graphics/<site>/<graphic>/graphic.php   one folder per graphic
  * Hand-maintained in theme/astra-child/ (never overwritten): inc/, blocks/, assets/kit/, brands/<site>/style.css +
- * script.js (optional). No page content goes in the theme: that is in theme/kadence-code/<site>/ (kadence/convert.ts).
+ * script.js (optional). No page content goes in the theme: that is in theme/kadence-code/<site>/ (kadence/convert.ts),
+ * and no patterns: their block code (footer, mega menus, shared sections) is in theme/kadence-code/<site>/patterns/.
  *
  *   theme/astra-child.zip
  * Not in the theme: the site's settings (which CSS/JS each page loads, header, menu, colours, fonts, drawings …) and
@@ -25,7 +25,7 @@ import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
 import type { Element } from "domhandler";
-import { DIST, ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite } from "../lib/paths.ts";
+import { DIST, ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite, patternsDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
@@ -297,8 +297,8 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     writeSvgs(stage, kadence);
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
-    // Block code (footer, mega menus, shared sections): theme/astra-child/patterns/<site>/, no .html in brands/.
-    const pdir = join(THEME, "patterns", site);
+    // Block code (footer, mega menus, shared sections): theme/kadence-code/<site>/patterns/, never in the theme.
+    const pdir = patternsDir(site);
     // Everything here is generated, except insert/: block patterns made by hand (inc/class-brand.php
     // register_insert_patterns()), kept.
     if (existsSync(pdir)) for (const f of readdirSync(pdir)) if (f !== "insert") rmSync(join(pdir, f), { recursive: true, force: true });
@@ -389,7 +389,7 @@ export function writeImport(site: string, dataDir: string) {
     .filter((p) => existsSync(join(DIST, site, p.file)))
     .map((p) => ({ slug: p.slug, title: p.title, ...(p.frontPage ? { front: true } : {}), content: readFileSync(join(DIST, site, p.file), "utf8") }));
   // Block code of the footer, mega menus, shared sections and hand-made insert patterns: in the import file only
-  // (patterns/<site>/ stays in the repository as their source; the theme ZIP leaves it out, see packageTheme()).
+  // (their source is theme/kadence-code/<site>/patterns/, not the theme).
   data.patterns = readPatterns(site);
   const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1] ?? "";
   const file = join(DIST, site, `${site}-import.json.gz`);
@@ -598,17 +598,17 @@ function singlePostAssets(site: string, stage: string, key: string, more: string
 const sanitizeName = (key: string) => key.replace(/[^\w-]+/g, "-").replace(/^-+|-+$/g, "") || "page";
 
 /**
- * The block code of a site's patterns (theme/astra-child/patterns/<site>/**.html): name (footer, mega/<key>,
+ * The block code of a site's patterns (theme/kadence-code/<site>/patterns/**.html): name (footer, mega/<key>,
  * shared/<key>, insert/<name>) => code. It travels in the import file (inc/import.php "patterns").
  */
 export function readPatterns(site: string) {
-  const dir = join(THEME, "patterns", site);
+  const dir = patternsDir(site);
   const out: Record<string, string> = {};
   if (existsSync(dir)) for (const f of walk(dir).filter((x) => x.endsWith(".html")).sort()) out[relative(dir, f).split("\\").join("/").replace(/\.html$/, "")] = readFileSync(f, "utf8");
   return out;
 }
 
-/** theme/astra-child.zip: the complete theme, without patterns/ (their code is in each site's import file). */
+/** theme/astra-child.zip: the complete theme. A stray patterns/ folder is left out (pattern code is in each site's import file). */
 export function packageTheme() {
   const entries: Record<string, Uint8Array> = {};
   for (const file of walk(THEME)) {

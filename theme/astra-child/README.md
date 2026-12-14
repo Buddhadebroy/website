@@ -50,8 +50,8 @@ brands/<slug>/         brand.json (label, prefix) — generated: assets/ — opt
                        the blog list: set Settings → Reading → Posts page (templates/archive-post.php); its excerpt
                        is the line under the title
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
-patterns/<slug>/       generated block code: footer, mega menus, shared sections — source only: NOT in the theme ZIP;
-                       the build copies it into theme/kadence-code/<slug>/<slug>-import.json.gz ("patterns")
+(no patterns/)         footer, mega menu and shared-section block code is not in the theme: its source is
+                       theme/kadence-code/<slug>/patterns/, and it reaches WordPress in <slug>-import.json.gz ("patterns")
 ```
 
 ## Rules

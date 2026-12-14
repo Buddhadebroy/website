@@ -2,8 +2,8 @@
 /**
  * The runtime of an integrated brand (one instance per brand), shared by every brand.
  *
- * The converter writes each brand's site files into brands/<slug>/assets/, patterns/<slug>/ and graphics/<slug>/,
- * and its settings into one import file (Customize → Website Brand → Import, inc/import.php). This class turns them into the WordPress site:
+ * The converter writes each brand's site files into brands/<slug>/assets/ and graphics/<slug>/,
+ * and its settings and pattern code (footer, mega menus, shared sections) into one import file (Customize → Website Brand → Import, inc/import.php). This class turns them into the WordPress site:
  *
  *   Always, for every brand   shortcodes [<prefix>_icon], [<prefix>_year], [<prefix>_graphic], the brand's synced
  *                             patterns (shared sections), and the data the shared blocks and filters need.
@@ -31,8 +31,6 @@ final class Astra_Child_Brand {
 	public $dir;
 	/** @var string URL of brands/<slug>/ */
 	public $uri;
-	/** @var string Path of patterns/<slug>/ */
-	public $patterns_dir;
 	/** @var string Path of graphics/<slug>/ */
 	public $graphics_dir;
 
@@ -74,7 +72,6 @@ final class Astra_Child_Brand {
 		$this->prefix       = $b['prefix'];
 		$this->dir          = $b['dir'];
 		$this->uri          = $b['uri'];
-		$this->patterns_dir = get_stylesheet_directory() . '/patterns/' . $b['slug'];
 		$this->graphics_dir = get_stylesheet_directory() . '/graphics/' . $b['slug'];
 	}
 
@@ -218,30 +215,22 @@ final class Astra_Child_Brand {
 
 	/**
 	 * Block code of a pattern (footer, mega/<key>, shared/<key>, insert/<name>), or '': from the website's import file
-	 * (its "patterns" part, Customize → Website Brand → Import), else from patterns/<slug>/<name>.html when a theme
-	 * still has that folder. The theme ZIP has no patterns/: the code comes with each website's import file.
+	 * (its "patterns" part, Customize → Website Brand → Import). The theme has no pattern files.
 	 */
 	public function pattern_file( $name ) {
 		$patterns = $this->data( 'patterns' );
 		if ( isset( $patterns[ $name ] ) && is_string( $patterns[ $name ] ) ) {
 			return $patterns[ $name ];
 		}
-		$file = $this->patterns_dir . '/' . $name . '.html';
-		return file_exists( $file ) ? (string) file_get_contents( $file ) : ''; // phpcs:ignore WordPress.WP.AlternativeFunctions
+		return '';
 	}
 
-	/** The hand-made insert patterns of the website: name => block code (import file, else patterns/<slug>/insert/). */
+	/** The hand-made insert patterns of the website: name => block code (from the import file). */
 	private function insert_patterns() {
 		$codes = array();
 		foreach ( $this->data( 'patterns' ) as $name => $code ) {
 			if ( is_string( $code ) && 0 === strpos( (string) $name, 'insert/' ) ) {
 				$codes[ substr( (string) $name, 7 ) ] = $code;
-			}
-		}
-		foreach ( glob( $this->patterns_dir . '/insert/*.html' ) ?: array() as $file ) {
-			$name = basename( $file, '.html' );
-			if ( ! isset( $codes[ $name ] ) ) {
-				$codes[ $name ] = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
 			}
 		}
 		return $codes;

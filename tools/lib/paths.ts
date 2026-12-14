@@ -18,6 +18,11 @@ export const THEME_ZIP = join(ROOT, "theme", `${THEME_SLUG}.zip`);
  * Internal build files (manifest, capture cache, dev checks) are in theme/kadence-code/<site>/.build/.
  */
 export const DIST = join(ROOT, "theme", "kadence-code");
+/**
+ * A site's pattern code (footer, mega/<key>, shared/<key>, insert/<name> .html): theme/kadence-code/<site>/patterns/.
+ * Not in the theme: it travels in the site's import file ("patterns" part), which the local WordPress imports too.
+ */
+export const patternsDir = (site: string) => join(DIST, site, "patterns");
 /** Internal build files of a site. */
 export const buildDir = (site: string) => join(DIST, site, ".build");
 /** The websites (GitHub Pages publishes this folder). */

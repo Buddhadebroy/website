@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import postcss from "postcss";
 import { pathToFileURL } from "node:url";
-import { DIST, ROOT, SITES, THEME, THEME_SLUG, buildDir } from "./lib/paths.ts";
+import { DIST, ROOT, SITES, THEME, THEME_SLUG, buildDir, patternsDir } from "./lib/paths.ts";
 
 interface Page {
   key: string;
@@ -238,7 +238,7 @@ export function writeGuide(site: string): string {
   }
 
   // Forms: every <form> of the website is a VuloForm block (tools/kadence/mappers/form.ts).
-  const withForms = [...manifest.pages.map((p) => ({ title: p.title, path: join(out, p.file) })), { title: "Footer", path: join(THEME, "patterns", site, "footer.html") }]
+  const withForms = [...manifest.pages.map((p) => ({ title: p.title, path: join(out, p.file) })), { title: "Footer", path: join(patternsDir(site), "footer.html") }]
     .map((p) => ({ ...p, n: existsSync(p.path) ? (readFileSync(p.path, "utf8").match(/<!-- wp:vuloform\/form /g) ?? []).length : 0 }))
     .filter((p) => p.n);
   if (withForms.length) {
