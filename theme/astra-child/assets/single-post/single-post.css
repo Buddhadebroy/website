@@ -1328,3 +1328,21 @@
 .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step > .kt-inside-inner-col { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 20px; text-align: left; }
 .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -23px; left: 36px; transform: none; }
 .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step p { font-size: 16.5px; }
+
+/* Pros and cons: two white cards, a coloured header with a ✓ / ✕ badge, each point a row with its own mark
+ * (no bullet list). The first card is the good side, the second the bad one. */
+.sp-content .b-proscons .wp-block-kadence-column { --sp-side: #12b76a; --sp-side-ink: #067647; padding: 0; overflow: hidden; border: 1px solid var(--sp-ring); border-top: 4px solid var(--sp-side); border-radius: var(--sp-radius); background: var(--sp-bg); box-shadow: var(--sp-lift); }
+.sp-content .b-proscons .wp-block-kadence-column:first-child { border-color: var(--sp-ring); border-top-color: var(--sp-side); background: var(--sp-bg); }
+.sp-content .b-proscons .wp-block-kadence-column:last-child { --sp-side: var(--sp-bad); --sp-side-ink: #b42318; border-color: var(--sp-ring); border-top-color: var(--sp-side); background: var(--sp-bg); }
+.sp-content .b-proscons .wp-block-kadence-column > .kt-inside-inner-col { padding: 0; }
+.sp-content .b-proscons :is(h3, h4) { display: flex; align-items: center; gap: 10px; margin: 0; padding: 16px 20px; background: color-mix(in srgb, var(--sp-side) 8%, var(--sp-bg)); color: var(--sp-side-ink); font-size: 17px; font-weight: 800; }
+.sp-content .b-proscons :is(h3, h4)::before { content: "✓"; display: grid; place-items: center; flex: none; width: 26px; height: 26px; border-radius: 50%; background: var(--sp-side); color: #fff; font-size: 13px; line-height: 1; }
+.sp-content .b-proscons .wp-block-kadence-column:last-child :is(h3, h4)::before { content: "✕"; }
+.sp-content .b-proscons :is(ul, ol) { display: block; margin: 0; padding: 4px 20px 8px; list-style: none; }
+.sp-content .b-proscons :is(ul, ol) > li { position: relative; margin: 0; padding: 12px 0 12px 32px; border: 0; border-radius: 0; background: none; color: var(--sp-head); font-size: 16px; line-height: 1.55; }
+.sp-content .b-proscons :is(ul, ol) > li + li { border-top: 1px solid var(--sp-ring); }
+.sp-content .b-proscons :is(ul, ol) > li::marker { content: none; }
+.sp-content .b-proscons :is(ul, ol) > li::before { content: "✓"; position: absolute; top: 13px; left: 0; display: grid; place-items: center; width: 20px; height: 20px; border-radius: 6px; background: color-mix(in srgb, var(--sp-side) 14%, var(--sp-bg)); color: var(--sp-side-ink); font-size: 12px; font-weight: 800; line-height: 1; }
+.sp-content .b-proscons .wp-block-kadence-column:last-child :is(ul, ol) > li::before { content: "✕"; }
+.sp-content .b-proscons .wp-block-kadence-column > .kt-inside-inner-col > p { margin: 0; padding: 12px 20px; font-size: 16px; }
+@media (max-width: 640px) { .sp-content .b-proscons > .kt-row-column-wrap { grid-template-columns: minmax(0, 1fr) !important; } }

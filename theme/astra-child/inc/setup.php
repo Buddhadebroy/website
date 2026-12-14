@@ -101,3 +101,24 @@ function astra_child_vuloform_css( $handle ) {
 }
 add_action( 'wp_enqueue_scripts', static fn() => astra_child_vuloform_css( 'astra-child-vuloform' ), 31 );
 add_action( 'enqueue_block_editor_assets', static fn() => astra_child_vuloform_css( 'astra-child-vuloform-editor' ) );
+
+/*
+ * Every page this theme delivers is Kadence Blocks markup: rows, buttons and icons are drawn by the plugin. Without it
+ * WordPress prints only the leftover inner columns and the pages look broken, so the dashboard says so.
+ */
+add_action(
+	'admin_notices',
+	static function () {
+		if ( defined( 'KADENCE_BLOCKS_VERSION' ) || ! current_user_can( 'install_plugins' ) ) {
+			return;
+		}
+		$url = admin_url( 'plugin-install.php?s=kadence-blocks&tab=search&type=term' );
+		printf(
+			'<div class="notice notice-error"><p><strong>%1$s</strong> %2$s <a href="%3$s">%4$s</a></p></div>',
+			esc_html__( 'Astra Child needs the Kadence Blocks plugin.', 'astra-child' ),
+			esc_html__( 'The pages are built with Kadence blocks: without it, sections, buttons and icons are not shown.', 'astra-child' ),
+			esc_url( $url ),
+			esc_html__( 'Install Kadence Blocks', 'astra-child' )
+		);
+	}
+);

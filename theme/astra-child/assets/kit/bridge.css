@@ -135,3 +135,21 @@ figure.wp-block-table.kit-tbl { display: contents; }
 /* Grid rows (tools/kadence/mappers/gridrow.ts): the columns sit in the inner wrap, so the row itself is one column. */
 .wp-block-kadence-rowlayout.kit-grid { grid-template-columns: none; grid-template-areas: none; justify-items: stretch; gap: 0; padding: 0; }
 .wp-block-kadence-rowlayout.kit-grid > .kt-row-column-wrap { max-width: none; width: 100%; }
+
+/*
+ * Astra draws a frame on every table (table, td, th { border: 1px solid var(--ast-border-color) }). The site's tables
+ * have their own lines (site layer, which wins over this one), so Astra's frame is removed from them: without this,
+ * a dark Astra border colour gives a comparison table heavy black edges and column lines. Tables made with the
+ * Kadence or WordPress Table block keep their own borders.
+ */
+@layer kit {
+	.kit-page .entry-content table:not(.kb-table, .wp-block-table table),
+	.kit-page .entry-content table:not(.kb-table, .wp-block-table table) :is(td, th) { border-width: 0; }
+}
+
+/*
+ * A Section with a height limit (max-height + clip on the Section, e.g. a "show more" box) draws its border and
+ * radius on the inner box: the inner box takes the same limit, so it is clipped inside its own border instead of
+ * losing the bottom edge. Sections without a limit inherit "none".
+ */
+@layer kit { .wp-block-kadence-column > .kt-inside-inner-col { max-height: inherit; } }
