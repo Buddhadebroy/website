@@ -1287,17 +1287,12 @@
 
 /* Chapters */
 .sp-content h2[id] { counter-increment: sp-ch; }
-.sp-content > h2 { margin: 72px 0 18px; padding-top: 32px; border-top: 1px solid var(--sp-line); font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
-.sp-content > h2[id]::before { content: counter(sp-ch, decimal-leading-zero); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: var(--sp-tint); color: var(--sp-accent); font-size: 16px; font-weight: 800; letter-spacing: 0; }
-.sp-content > h2:first-child { padding-top: 0; border-top: 0; }
+.sp-content > h2 { margin: 72px 0 18px; font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
 .sp-content > h2 + p:not([class]) { color: var(--sp-head); font-size: 19.5px; line-height: 1.7; }
 .sp-content > h3 { margin-top: 44px; font-size: clamp(20px, 2vw, 24px); font-weight: 700; letter-spacing: -.01em; }
 .sp-content > h4 { font-weight: 700; }
 
-/* "On this page": the chapter numbers. */
-.sp-toc a { display: flex; gap: 10px; }
-.sp-toc a::before { content: counter(sp-toc, decimal-leading-zero); flex: none; min-width: 20px; color: color-mix(in srgb, var(--sp-muted) 70%, transparent); font-size: .86em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: inherit; }
-.sp-toc a.is-active::before, .sp-toc a:hover::before { color: var(--sp-accent); }
+/* "On this page": the section being read is tinted (no numbers: the post has no chapter numbers). */
 .sp-toc a.is-active { background: linear-gradient(90deg, var(--sp-tint), transparent); }
 
 /* Key point: an icon badge and a bold line. */
@@ -1567,18 +1562,264 @@
 .sp .sp-content .b-qa .b-qa-q { margin: 0 0 6px; font-size: 19px; line-height: 32px; }
 @media (max-width: 560px) { .sp .sp-content .b-qa { padding: 22px 22px 22px 60px; } .sp .sp-content .b-qa .b-qa-mark { left: 22px; } }
 
-/* Chapter heading: a thin rule with a short accent bar on top, then the chapter number large in the accent colour
- * beside the title (the number sits on the title's first line; a long title wraps under itself, not under the number). */
-.sp .sp-content > h2[id] { position: relative; margin-top: 64px; padding: 30px 0 0 1.9em; border-top: 0; background: linear-gradient(var(--sp-accent), var(--sp-accent)) 0 0 / 48px 3px no-repeat, linear-gradient(var(--sp-hair), var(--sp-hair)) 0 1px / 100% 1px no-repeat; }
-.sp .sp-content > h2[id]::before { content: counter(sp-ch, decimal-leading-zero); position: absolute; top: 30px; left: 0; display: block; width: auto; height: auto; margin: 0; padding: 0; border-radius: 0; background: none; color: var(--sp-accent); font: inherit; font-weight: 800; letter-spacing: -.02em; line-height: inherit; font-variant-numeric: tabular-nums; opacity: .9; }
-.sp .sp-content > h2[id]::after { content: none; }
-.sp .sp-content > h2[id]:first-child { margin-top: 0; }
-@media (max-width: 640px) { .sp .sp-content > h2[id] { margin-top: 52px; padding-top: 24px; } .sp .sp-content > h2[id]::before { top: 24px; } }
+/* Main headings: plain and bold, with room above them (no chapter number, no rule: the reference guides' look). */
+.sp .sp-content > h2, .sp .sp-content > h2[id] { position: static; margin-top: 60px; padding: 0; border-top: 0; background: none; }
+.sp .sp-content > h2[id]::before, .sp .sp-content > h2[id]::after { content: none; display: none; }
+.sp .sp-content > h2:first-child { margin-top: 0; }
+@media (max-width: 640px) { .sp .sp-content > h2, .sp .sp-content > h2[id] { margin-top: 48px; } }
 /* Q&A: the "?" badge is placed against the box, not its inner column */
 .sp .sp-content .b-qa > .kt-inside-inner-col { position: static; }
 /* Statement: a centred "Key idea" between two thin lines, no loose quote mark */
 .sp .sp-content p.b-statement { margin: 40px 0; padding: 30px 8%; border-top: 1px solid var(--sp-hair); border-bottom: 1px solid var(--sp-hair); border-radius: 0; background: none; color: var(--sp-head); font-size: clamp(22px, 2.6vw, 28px); font-weight: 800; line-height: 1.35; letter-spacing: -.015em; text-align: center; text-wrap: balance; }
 .sp .sp-content p.b-statement::before { content: "Key idea"; position: static; display: table; margin: 0 auto 14px; padding: 5px 12px; border-radius: 999px; background: var(--sp-tint); color: var(--sp-accent); font-size: 12.5px; font-weight: 800; letter-spacing: .08em; line-height: 1.2; text-transform: uppercase; width: auto; height: auto; }
+
+
+/* =========================================================================
+ * Guide layer: the section designs of the VuloMail / VuloForm guides (tools/blog: Markdown ::: impacts, stages,
+ * codenote, causes, ifthen, outcomes, routes, numgrid, record, important, ticket, pull, toggles, trio, checkpoints,
+ * dashboard, guide; the design step picks them for plain content that fits). Small labels in a monospace face;
+ * cards with a hairline border and 16px corners; status colours green / amber / red; everything else the brand's.
+ * ========================================================================= */
+.sp-content {
+	--sp-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+	--sp-good: #12b76a; --sp-good-ink: #067647; --sp-warn: #f79009; --sp-warn-ink: #b54708; --sp-bad-ink: #b42318;
+	--sp-card-r: 16px;
+	--sp-hl: var(--sp-hair, color-mix(in srgb, var(--sp-line) 80%, transparent));
+}
+/* Small labels: monospace capitals, like the guides. */
+.sp .sp-content .b-label, .sp .sp-content :is(.b-stage-n, .b-out-l, .b-route-t, .b-cause-tag, .b-ticket-to, .b-toggles-h, .b-record-t, .b-legend) { font-family: var(--sp-mono); }
+
+/* Numbered sub-headings of a series (the design step adds b-series b-of-<n>): "01/10", "FIX 01/10", "STEP 1". */
+.sp-content > h2 { counter-reset: sp-ser; }
+.sp-content h3.b-series { counter-increment: sp-ser; }
+.sp-content h3.b-series::before { content: counter(sp-ser, decimal-leading-zero) "/" var(--sp-of, ""); display: inline-block; margin: 0 12px 0 0; padding: 3px 9px; border-radius: 7px; background: var(--sp-tint); color: var(--sp-accent); font-family: var(--sp-mono); font-size: 12.5px; font-weight: 700; letter-spacing: .03em; line-height: 1.5; vertical-align: 3px; }
+.sp-content h3.b-series-fix::before { content: "FIX " counter(sp-ser, decimal-leading-zero) "/" var(--sp-of, ""); }
+.sp-content h3.b-series-step::before { content: "STEP " counter(sp-ser); background: var(--sp-accent); color: var(--sp-bg); }
+.sp-content .b-of-3 { --sp-of: "3"; }
+.sp-content .b-of-4 { --sp-of: "4"; }
+.sp-content .b-of-5 { --sp-of: "5"; }
+.sp-content .b-of-6 { --sp-of: "6"; }
+.sp-content .b-of-7 { --sp-of: "7"; }
+.sp-content .b-of-8 { --sp-of: "8"; }
+.sp-content .b-of-9 { --sp-of: "9"; }
+.sp-content .b-of-10 { --sp-of: "10"; }
+.sp-content .b-of-11 { --sp-of: "11"; }
+.sp-content .b-of-12 { --sp-of: "12"; }
+.sp-content .b-of-13 { --sp-of: "13"; }
+.sp-content .b-of-14 { --sp-of: "14"; }
+.sp-content .b-of-15 { --sp-of: "15"; }
+.sp-content .b-of-16 { --sp-of: "16"; }
+.sp-content .b-of-17 { --sp-of: "17"; }
+.sp-content .b-of-18 { --sp-of: "18"; }
+.sp-content .b-of-19 { --sp-of: "19"; }
+.sp-content .b-of-20 { --sp-of: "20"; }
+.sp-content .b-of-21 { --sp-of: "21"; }
+.sp-content .b-of-22 { --sp-of: "22"; }
+.sp-content .b-of-23 { --sp-of: "23"; }
+.sp-content .b-of-24 { --sp-of: "24"; }
+.sp-content .b-of-25 { --sp-of: "25"; }
+.sp-content .b-of-26 { --sp-of: "26"; }
+.sp-content .b-of-27 { --sp-of: "27"; }
+.sp-content .b-of-28 { --sp-of: "28"; }
+.sp-content .b-of-29 { --sp-of: "29"; }
+.sp-content .b-of-30 { --sp-of: "30"; }
+
+/* Impacts: numbered cards on a dashed line. */
+.sp-content .b-impacts { counter-reset: sp-imp; }
+.sp-content .b-impacts > .kt-inside-inner-col { display: grid; gap: 8px; }
+.sp .sp-content .b-impacts .b-imp { position: relative; margin: 0 0 0 44px; padding: 14px 18px; border: 1px solid var(--sp-hl); border-radius: 12px; background: var(--sp-bg); color: var(--sp-head); font-size: 16px; line-height: 1.55; counter-increment: sp-imp; }
+.sp-content .b-impacts .b-imp::before { content: counter(sp-imp, decimal-leading-zero); position: absolute; top: 15px; left: -44px; width: 28px; color: var(--sp-bad); font-family: var(--sp-mono); font-size: 12.5px; font-weight: 700; text-align: center; }
+.sp-content .b-impacts .b-imp:not(:last-child)::after { content: ""; position: absolute; top: 38px; bottom: -16px; left: -30px; border-left: 1px dashed color-mix(in srgb, var(--sp-bad) 45%, transparent); }
+
+/* Stages: cards with a coloured top bar; two groups with a legend. */
+.sp-content .b-legend { display: flex; flex-wrap: wrap; gap: 8px 20px; margin: 0 0 12px; color: var(--sp-muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.sp-content .b-lg::before { content: ""; display: inline-block; width: 10px; height: 10px; margin-right: 7px; border-radius: 3px; background: var(--sp-accent); vertical-align: -1px; }
+.sp-content .b-lg-2::before { background: var(--sp-bad); }
+.sp-content .b-stage-grid > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; }
+.sp-content .b-stagecard { --sp-st: var(--sp-accent); margin: 0; }
+.sp-content .b-stagecard.is-out { --sp-st: var(--sp-bad); }
+.sp-content .b-stagecard > .kt-inside-inner-col { position: relative; height: 100%; padding: 22px 20px 18px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-stagecard > .kt-inside-inner-col::before { content: ""; position: absolute; top: -1px; left: 18px; right: 18px; height: 3px; border-radius: 0 0 3px 3px; background: var(--sp-st); }
+.sp .sp-content .b-stage-n { margin: 0 0 8px; color: var(--sp-st); font-family: var(--sp-mono); font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; }
+.sp-content .b-stagecard h3 { margin: 0 0 8px; font-size: 17px; line-height: 1.3; }
+.sp .sp-content .b-stagecard p:not(.b-stage-n) { margin: 0 0 8px; font-size: 15px; line-height: 1.6; }
+.sp-content .b-tags code { display: inline-block; margin: 4px 6px 0 0; padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--sp-good) 15%, var(--sp-bg)); color: var(--sp-good-ink); font-family: var(--sp-mono); font-size: 12px; }
+.sp-content .b-tags code:nth-of-type(2) { background: color-mix(in srgb, var(--sp-warn) 18%, var(--sp-bg)); color: var(--sp-warn-ink); }
+.sp-content .b-tags code:nth-of-type(n+3) { background: color-mix(in srgb, var(--sp-bad) 13%, var(--sp-bg)); color: var(--sp-bad-ink); }
+
+/* Code note: a dark bar with the code fact, then what it means. */
+.sp-content .b-codenote { overflow: hidden; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-codenote > .kt-inside-inner-col { padding: 0 0 20px; }
+.sp .sp-content .b-codenote .b-codenote-h { margin: 0 0 16px; padding: 16px 22px; background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 65%, transparent); font-family: var(--sp-mono); font-size: 15px; line-height: 1.5; }
+.sp-content .b-codenote-h code { margin-right: 6px; padding: 2px 8px; border-radius: 6px; background: var(--sp-bg); color: var(--sp-head); font-size: 14px; }
+.sp-content .b-codenote-h strong { color: color-mix(in srgb, var(--sp-good) 70%, var(--sp-bg)); font-weight: 600; }
+.sp .sp-content .b-codenote > .kt-inside-inner-col > :not(.b-codenote-h) { margin: 0 0 10px; padding: 0 22px; font-size: 16px; line-height: 1.7; }
+
+/* Causes: numbered cards, a tag in the corner. */
+.sp-content .b-causes { counter-reset: sp-cause; }
+.sp-content .b-causes > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sp-content .b-cause { margin: 0; counter-increment: sp-cause; }
+.sp-content .b-cause > .kt-inside-inner-col { position: relative; height: 100%; padding: 20px 22px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-cause > .kt-inside-inner-col::before { content: counter(sp-cause, decimal-leading-zero); display: block; margin-bottom: 10px; color: var(--sp-bad); font-family: var(--sp-mono); font-size: 13px; font-weight: 700; }
+.sp .sp-content .b-cause .b-cause-tag { position: absolute; top: 16px; right: 18px; margin: 0; padding: 3px 10px; border: 1px solid var(--sp-hl); border-radius: 999px; background: var(--sp-soft); color: var(--sp-muted); font-size: 11px; font-weight: 600; letter-spacing: .08em; line-height: 1.5; text-transform: uppercase; }
+.sp-content .b-cause h3 { margin: 0 0 6px; font-size: 17px; line-height: 1.35; }
+.sp .sp-content .b-cause p:not(.b-cause-tag) { margin: 0; font-size: 15.5px; line-height: 1.6; }
+
+/* If / then: the cases side by side in a soft panel. */
+.sp-content .b-ifthen > .kt-inside-inner-col { padding: 22px; border-radius: var(--sp-card-r); background: var(--sp-soft); }
+.sp .sp-content .b-ifthen-t { margin: 0 0 14px; color: var(--sp-head); font-size: 17px; font-weight: 800; }
+.sp-content .b-if-grid > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; }
+.sp-content .b-if-card { margin: 0; }
+.sp-content .b-if-card > .kt-inside-inner-col { height: 100%; padding: 18px 20px; border: 1px solid var(--sp-hl); border-radius: 14px; background: var(--sp-bg); }
+.sp .sp-content .b-if { display: inline-block; margin: 0 0 8px; padding: 2px 8px; border-radius: 6px; background: color-mix(in srgb, var(--sp-warn) 18%, var(--sp-bg)); color: var(--sp-warn-ink); font-family: var(--sp-mono); font-size: 12px; font-weight: 700; letter-spacing: .06em; line-height: 1.5; text-transform: uppercase; }
+.sp .sp-content .b-if-card:nth-child(2) .b-if { background: color-mix(in srgb, var(--sp-bad) 13%, var(--sp-bg)); color: var(--sp-bad-ink); }
+.sp .sp-content .b-if-card:nth-child(3) .b-if { background: var(--sp-tint); color: var(--sp-accent); }
+.sp .sp-content .b-if-card p:not(.b-if) { margin: 0; font-size: 15.5px; line-height: 1.6; }
+
+/* Outcomes: status pills, the title, "what it indicates". */
+.sp-content .b-outcomes > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sp-content .b-out { --sp-o: var(--sp-good); margin: 0; }
+.sp-content .b-out.is-bad { --sp-o: var(--sp-bad); }
+.sp-content .b-out.is-mid { --sp-o: var(--sp-warn); }
+.sp-content .b-out.is-info { --sp-o: var(--sp-accent); }
+.sp-content .b-out > .kt-inside-inner-col { position: relative; height: 100%; padding: 20px 22px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-out > .kt-inside-inner-col::before { content: ""; position: absolute; top: -1px; left: 18px; right: 18px; height: 3px; border-radius: 0 0 3px 3px; background: var(--sp-o); }
+.sp .sp-content .b-out-st { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+.sp-content .b-st { padding: 2px 9px; border-radius: 999px; font-family: var(--sp-mono); font-size: 12px; line-height: 1.6; }
+.sp-content .b-st-ok { background: color-mix(in srgb, var(--sp-good) 15%, var(--sp-bg)); color: var(--sp-good-ink); }
+.sp-content .b-st-no { background: color-mix(in srgb, var(--sp-bad) 13%, var(--sp-bg)); color: var(--sp-bad-ink); }
+.sp-content .b-out h3 { margin: 0 0 10px; font-size: 17px; line-height: 1.35; }
+.sp .sp-content .b-out-l { margin: 0 0 4px; color: var(--sp-muted); font-size: 11.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.sp .sp-content .b-out p:not(.b-out-st, .b-out-l) { margin: 0; font-size: 15.5px; line-height: 1.6; }
+
+/* Routes: two ways compared, the better one highlighted. */
+.sp-content .b-routes > .kt-row-column-wrap { gap: 14px; }
+.sp-content .b-route > .kt-inside-inner-col { height: 100%; padding: 20px 22px; border: 1px dashed color-mix(in srgb, var(--sp-muted) 45%, transparent); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-route.is-best > .kt-inside-inner-col { border: 1px solid color-mix(in srgb, var(--sp-accent) 35%, var(--sp-line)); background: linear-gradient(180deg, var(--sp-tint), var(--sp-bg)); }
+.sp .sp-content .b-route-t { margin: 0 0 14px; color: var(--sp-muted); font-size: 12px; letter-spacing: .08em; text-transform: uppercase; }
+.sp .sp-content .b-route-flow { display: flex; align-items: center; margin: 0 0 14px; }
+.sp-content .b-node { flex: none; padding: 8px 12px; border-radius: 9px; background: var(--sp-soft); color: var(--sp-head); font-size: 14px; font-weight: 700; line-height: 1.2; white-space: nowrap; }
+.sp-content .b-node-a { background: var(--sp-dark); color: var(--sp-bg); }
+.sp-content .b-node-z { border: 1px solid var(--sp-hl); background: var(--sp-bg); }
+.sp-content .b-route.is-best .b-node-m { background: var(--sp-accent); color: var(--sp-bg); }
+.sp-content .b-wire { flex: 1 1 18px; min-width: 14px; border-top: 2px dashed color-mix(in srgb, var(--sp-muted) 50%, transparent); }
+.sp-content .b-route.is-best .b-wire { border-top: 2px solid var(--sp-accent); }
+.sp .sp-content .b-route p:not(.b-route-t, .b-route-flow) { margin: 0; font-size: 15.5px; line-height: 1.6; }
+
+/* Number grid: tiles with a big number, the last one dark. */
+.sp-content .b-numgrid { counter-reset: sp-ng; }
+.sp-content .b-numgrid > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.sp-content .b-ng { margin: 0; counter-increment: sp-ng; }
+.sp-content .b-ng > .kt-inside-inner-col { height: 100%; padding: 18px 16px; border: 1px solid var(--sp-hl); border-radius: 14px; background: var(--sp-soft); }
+.sp-content .b-ng > .kt-inside-inner-col::before { content: counter(sp-ng); display: block; margin-bottom: 10px; color: var(--sp-accent); font-size: 28px; font-weight: 800; line-height: 1; }
+.sp .sp-content .b-ng p { margin: 0; color: var(--sp-head); font-size: 15px; font-weight: 600; line-height: 1.45; }
+.sp-content .b-ng:last-child > .kt-inside-inner-col { border-color: var(--sp-dark); background: var(--sp-dark); }
+.sp-content .b-ng:last-child > .kt-inside-inner-col::before { color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-bg)); }
+.sp .sp-content .b-ng:last-child p { color: var(--sp-bg); }
+.sp-content .b-ng:last-child:nth-child(4n+3) { grid-column: span 2; }
+.sp-content .b-ng:last-child:nth-child(4n+2) { grid-column: span 3; }
+
+/* Record: a dark window with "Key: value" lines. */
+.sp-content .b-recordwin { overflow: hidden; border-radius: var(--sp-card-r); background: var(--sp-dark); }
+.sp-content .b-recordwin > .kt-inside-inner-col { padding: 0; }
+.sp .sp-content .b-record-t { margin: 0; padding: 12px 18px; border-bottom: 1px solid color-mix(in srgb, var(--sp-bg) 10%, transparent); color: color-mix(in srgb, var(--sp-bg) 50%, transparent); font-size: 11.5px; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
+.sp-content .b-record-t::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 46px; border-radius: 50%; background: color-mix(in srgb, var(--sp-bg) 28%, transparent); box-shadow: 15px 0 0 color-mix(in srgb, var(--sp-bg) 28%, transparent), 30px 0 0 color-mix(in srgb, var(--sp-bg) 28%, transparent); vertical-align: 0; }
+.sp .sp-content .b-recordwin pre { margin: 0; padding: 18px 22px 22px; border-radius: 0; background: transparent; color: var(--sp-bg); font-size: 14.5px; line-height: 1.9; white-space: pre-wrap; }
+.sp-content .b-recordwin pre strong { color: color-mix(in srgb, var(--sp-accent) 40%, var(--sp-bg)); font-weight: 500; }
+
+/* Important: an amber note with a small label. */
+.sp-content .b-important { padding: 18px 22px; border: 1px solid color-mix(in srgb, var(--sp-warn) 40%, var(--sp-line)); border-radius: var(--sp-card-r); background: color-mix(in srgb, var(--sp-warn) 13%, var(--sp-bg)); }
+.sp .sp-content .b-important .b-label { display: block; margin: 0 0 6px; padding: 0; background: none; color: var(--sp-warn-ink); font-size: 11.5px; letter-spacing: .1em; }
+.sp .sp-content .b-important .b-label::before { content: none; display: none; }
+.sp .sp-content .b-important p:not(.b-label) { margin: 0 0 8px; color: var(--sp-text); font-size: 16px; line-height: 1.7; }
+.sp .sp-content .b-important p:last-child { margin-bottom: 0; }
+
+/* Ticket: questions to send someone. */
+.sp-content .b-ticket > .kt-inside-inner-col { padding: 20px 22px 6px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp .sp-content .b-ticket-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin: 0; padding-bottom: 14px; border-bottom: 1px solid var(--sp-hl); color: var(--sp-head); font-size: 17px; }
+.sp-content .b-ticket-to { padding: 3px 10px; border: 1px solid var(--sp-hl); border-radius: 999px; background: var(--sp-soft); color: var(--sp-muted); font-size: 11px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.sp .sp-content ul.b-ticket-q { margin: 0; padding: 0; list-style: none; }
+.sp .sp-content ul.b-ticket-q > li { position: relative; margin: 0; padding: 13px 0 13px 36px; border-bottom: 1px dashed var(--sp-hl); color: var(--sp-head); font-size: 16px; line-height: 1.5; }
+.sp .sp-content ul.b-ticket-q > li:last-child { border-bottom: 0; }
+.sp-content ul.b-ticket-q > li::marker { content: none; }
+.sp-content ul.b-ticket-q > li::before { content: "?"; position: absolute; top: 13px; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 6px; background: var(--sp-tint); color: var(--sp-accent); font-size: 13px; font-weight: 800; line-height: 1; }
+
+/* Pull: the sentence to remember, in a banner. */
+.sp .sp-content p.b-pull { position: relative; margin: 36px 0; padding: 28px 30px 28px 66px; border-radius: var(--sp-card-r); background: var(--sp-accent); color: var(--sp-bg); font-size: clamp(19px, 2.2vw, 23px); font-weight: 800; line-height: 1.4; letter-spacing: -.01em; }
+.sp-content p.b-pull::before { content: "\201C"; position: absolute; top: 16px; left: 24px; font-family: Georgia, "Times New Roman", serif; font-size: 58px; line-height: 1; opacity: .5; }
+.sp-content p.b-pull :is(strong, a, em) { color: inherit; }
+
+/* Toggles: settings with switches. */
+.sp-content .b-toggles > .kt-inside-inner-col { padding: 4px 22px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp .sp-content .b-toggles-h { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 14px 0; border-bottom: 1px solid var(--sp-hl); color: var(--sp-muted); font-size: 11.5px; letter-spacing: .1em; text-transform: uppercase; }
+.sp .sp-content .b-tg { position: relative; margin: 0; padding: 13px 60px 13px 0; border-bottom: 1px solid color-mix(in srgb, var(--sp-hl) 60%, transparent); color: var(--sp-head); font-size: 15.5px; font-weight: 600; line-height: 1.45; }
+.sp .sp-content .b-tg:last-child { border-bottom: 0; }
+.sp-content .b-tg::after { content: ""; position: absolute; top: 50%; right: 0; width: 38px; height: 22px; margin-top: -11px; border-radius: 999px; background: var(--sp-good); }
+.sp-content .b-tg::before { content: ""; position: absolute; z-index: 1; top: 50%; right: 3px; width: 16px; height: 16px; margin-top: -8px; border-radius: 50%; background: #fff; box-shadow: 0 1px 2px rgb(0 0 0 / .2); }
+.sp .sp-content .b-tg.is-off { color: var(--sp-muted); }
+.sp-content .b-tg.is-off::after { background: var(--sp-line); }
+.sp-content .b-tg.is-off::before { right: 19px; }
+
+/* Trio: terms with a big name. */
+.sp-content .b-trio > .kt-row-column-wrap { gap: 14px; }
+.sp-content .b-trio-c > .kt-inside-inner-col { height: 100%; padding: 20px 22px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp .sp-content .b-trio-a { margin: 0 0 4px; color: var(--sp-accent); font-family: var(--sp-mono); font-size: 24px; font-weight: 700; letter-spacing: -.01em; line-height: 1.2; }
+.sp .sp-content .b-trio-c:nth-child(2) .b-trio-a { color: var(--sp-bad); }
+.sp .sp-content .b-trio-c:nth-child(3) .b-trio-a { color: var(--sp-good-ink); }
+.sp .sp-content .b-trio-c:nth-child(4) .b-trio-a { color: var(--sp-warn-ink); }
+.sp .sp-content .b-trio-f { margin: 0 0 10px; color: var(--sp-head); font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+.sp .sp-content .b-trio-c p:not(.b-trio-a, .b-trio-f) { margin: 0; font-size: 15px; line-height: 1.6; }
+
+/* Check points: numbered rows "term · question". */
+.sp-content .b-checkpoints { counter-reset: sp-cp; }
+.sp-content .b-checkpoints > .kt-inside-inner-col { padding: 6px 20px; border: 1px solid var(--sp-hl); border-radius: var(--sp-card-r); background: var(--sp-bg); }
+.sp-content .b-cp { margin: 0; counter-increment: sp-cp; }
+.sp-content .b-cp > .kt-inside-inner-col { display: grid; grid-template-columns: 28px minmax(120px, .9fr) minmax(0, 2fr); align-items: center; gap: 6px 14px; padding: 12px 0; border-bottom: 1px solid color-mix(in srgb, var(--sp-hl) 70%, transparent); }
+.sp-content .b-cp:last-child > .kt-inside-inner-col { border-bottom: 0; }
+.sp-content .b-cp > .kt-inside-inner-col::before { content: counter(sp-cp); display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--sp-tint); color: var(--sp-accent); font-size: 12.5px; font-weight: 800; }
+.sp .sp-content .b-cp-t { margin: 0; color: var(--sp-head); font-size: 15.5px; font-weight: 800; line-height: 1.4; }
+.sp .sp-content .b-cp-d { margin: 0; font-size: 15px; line-height: 1.5; }
+
+/* Dashboard: what to look at, on a dark panel. */
+.sp-content .b-dash { counter-reset: sp-dash; }
+.sp-content .b-dash > .kt-inside-inner-col { padding: 4px 22px 8px; border-radius: var(--sp-card-r); background: var(--sp-dark); }
+.sp .sp-content .b-dash-h { display: flex; justify-content: space-between; gap: 12px; margin: 0; padding: 15px 0; border-bottom: 1px solid color-mix(in srgb, var(--sp-bg) 12%, transparent); color: var(--sp-bg); font-size: 16px; font-weight: 800; }
+.sp-content .b-dash-h span + span { color: color-mix(in srgb, var(--sp-bg) 45%, transparent); font-family: var(--sp-mono); font-size: 11px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; }
+.sp .sp-content .b-dash-i { position: relative; margin: 0; padding: 12px 34px 12px 22px; border-bottom: 1px solid color-mix(in srgb, var(--sp-bg) 8%, transparent); color: color-mix(in srgb, var(--sp-bg) 86%, transparent); font-size: 15px; line-height: 1.5; counter-increment: sp-dash; }
+.sp .sp-content .b-dash-i:last-child { border-bottom: 0; }
+.sp-content .b-dash-i::before { content: ""; position: absolute; top: 50%; left: 2px; width: 8px; height: 8px; margin-top: -4px; border-radius: 50%; background: var(--sp-warn); }
+.sp-content .b-dash-i:nth-child(odd)::before { background: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+.sp-content .b-dash-i::after { content: counter(sp-dash); position: absolute; top: 50%; right: 0; color: color-mix(in srgb, var(--sp-bg) 40%, transparent); font-family: var(--sp-mono); font-size: 12px; transform: translateY(-50%); }
+.sp-content .b-dash-i strong { color: var(--sp-bg); }
+
+/* In this guide: chips in a tinted panel. */
+.sp-content .b-guide { padding: 18px 20px; border: 1px solid color-mix(in srgb, var(--sp-accent) 18%, var(--sp-line)); border-radius: var(--sp-card-r); background: var(--sp-tint); }
+.sp .sp-content ul.b-guide-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.sp .sp-content ul.b-guide-chips > li { margin: 0; padding: 6px 14px; border: 1px solid var(--sp-hl); border-radius: 999px; background: var(--sp-bg); color: var(--sp-head); font-size: 14px; font-weight: 700; line-height: 1.4; }
+.sp-content ul.b-guide-chips > li::marker { content: none; }
+.sp .sp-content ul.b-guide-chips a { color: inherit; text-decoration: none; }
+
+/* Key takeaways: numbered green marks, like the guides. */
+.sp-content .b-takeaways :is(ul, ol) { counter-reset: sp-tk; }
+.sp-content .b-takeaways li { counter-increment: sp-tk; }
+.sp .sp-content .b-takeaways li::before { content: counter(sp-tk); background: var(--sp-good); color: #fff; font-size: 11.5px; }
+
+/* Room around the new designs. */
+.sp-content :is(.b-impacts, .b-stages, .b-codenote, .b-causes, .b-ifthen, .b-outcomes, .b-routes, .b-numgrid, .b-recordwin, .b-important, .b-ticket, .b-toggles, .b-trio, .b-checkpoints, .b-dash, .b-guide) { margin-top: 28px; margin-bottom: 28px; }
+
+@media (max-width: 767px) {
+	.sp-content :is(.b-causes, .b-outcomes) > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr); }
+	.sp-content .b-numgrid > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.sp-content .b-ng:last-child:nth-child(n) { grid-column: auto; }
+	.sp-content .b-ng:last-child:nth-child(odd) { grid-column: span 2; }
+	.sp-content .b-cp > .kt-inside-inner-col { grid-template-columns: 28px minmax(0, 1fr); }
+	.sp .sp-content .b-cp-d { grid-column: 2; }
+	.sp .sp-content p.b-pull { padding: 56px 22px 22px; }
+	.sp-content .b-route-flow { flex-wrap: wrap; row-gap: 8px; }
+	.sp .sp-content .b-impacts .b-imp { margin-left: 34px; }
+	.sp-content .b-impacts .b-imp::before { left: -36px; }
+	.sp-content .b-impacts .b-imp:not(:last-child)::after { left: -22px; }
+}
 </style>
 </head>
 <body>
@@ -2471,7 +2712,26 @@
 	const titled = (h) => { const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–.-]*\s*([\s\S]*)$/) || h.match(/^([^—–:<]{2,50}?)\s*[—–:]\s+([\s\S]+)$/); return m ? { t: m[1].replace(/[:.]$/, "").trim(), d: m[2].trim() } : { t: "", d: h }; };
 	/** "### Name" + paragraphs → topic cards (one stacked group): the first paragraph is the short answer. */
 	const TOPICS = (groups) => SECTION(groups.map((g) => { const ps = g.paras; return SECTION([H(g.title, 3), ...(ps[0] ? [P(ps[0], "b-topic-def")] : []), ...ps.slice(1).map((x) => P(x)), ...(g.extra || [])], "b-topic"); }), "b-topics");
-	BB.build = Object.assign(BB.build || {}, { TOPICS });
+
+	/* Builders shared with the design step (tools/blog/design.js uses them for plain content too). */
+	const LIST = K.LIST, LI = K.LI;
+	/** A paragraph of `code` items only ("`Inbox` `Spam` `Rejected`"): tag pills. */
+	const tagsOnly = (e) => tag(e) === "p" && !!e.querySelector("code") && Array.from(e.childNodes).every((c) => (c.nodeType === 3 && !c.textContent.trim()) || (c.nodeType === 1 && c.tagName.toLowerCase() === "code"));
+	/** "Title · Tag" (or "Title | Tag") → [title, tag]. */
+	const splitTag = (h) => { const m = String(h).match(/^([\s\S]+?)\s+[·|]\s+([^·|]+)$/); return m ? [m[1].trim(), m[2].trim()] : [h, ""]; };
+	/** "✓ Test ✕ Inbox" → [{ ok, l }], or null when the line is not a status line. */
+	const statusOf = (s) => { const t = String(s).trim(); if (!/^[✓✔✕✗×]/.test(t)) return null; const parts = t.split(/(?=[✓✔✕✗×])/).map((x) => x.replace(/[·,|]\s*$/, "").trim()).filter(Boolean); return parts.map((x) => ({ ok: /^[✓✔]/.test(x), l: x.replace(/^[✓✔✕✗×]\s*/, "") })); };
+	const IFTHEN = (items, title) => SECTION([...(title ? [P(title, "b-ifthen-t")] : []), SECTION(items.map((h) => SECTION([P("If", "b-if"), P(h)], "b-if-card")), "b-if-grid")], "b-ifthen");
+	const NUMGRID = (items) => SECTION(items.map((h) => SECTION([P(h)], "b-ng")), "b-numgrid");
+	const RECORD = (text, title) => {
+		const html = text.split("\n").map((l) => { const m = l.match(/^([\w .\-/]{1,30}):(\s.*)$/); return m ? `<strong>${esc(m[1])}:</strong>${esc(m[2])}` : esc(l); }).join("\n");
+		return SECTION([P(esc(title), "b-record-t"), B("code", { className: "b-record" }, `<pre class="wp-block-code b-record"><code>${html}</code></pre>`)], "b-recordwin");
+	};
+	const TICKET = (items, title, to) => SECTION([P(`<strong>${title || "Questions to ask"}</strong>${to ? ` <span class="b-ticket-to">${to}</span>` : ""}`, "b-ticket-h"), LIST(items.map((h) => LI(h)), false, "b-ticket-q")], "b-ticket");
+	const TOGGLES = (items, title, side) => SECTION([P(`<span>${title || "Settings"}</span>${side ? `<span>${side}</span>` : ""}`, "b-toggles-h"), ...items.map((h) => { const off = /\((off|disabled)\)\s*$/i.test(textOf(h)); return P(h.replace(/\s*\((off|disabled)\)\s*$/i, ""), off ? "b-tg is-off" : "b-tg"); })], "b-toggles");
+	const CHECKPOINTS = (rows) => SECTION(rows.map((r) => SECTION([P(r.title, "b-cp-t"), ...(r.desc ? [P(r.desc, "b-cp-d")] : [])], "b-cp")), "b-checkpoints");
+	const DASHBOARD = (items, title, side) => SECTION([P(`<span>${title || "What to check"}</span>${side ? `<span>${side}</span>` : ""}`, "b-dash-h"), ...items.map((h) => P(h, "b-dash-i"))], "b-dash");
+	BB.build = Object.assign(BB.build || {}, { TOPICS, IFTHEN, NUMGRID, RECORD, TICKET, TOGGLES, CHECKPOINTS, DASHBOARD });
 
 	const S = {
 		/* A term and its meaning. */
@@ -2678,6 +2938,83 @@
 			if (!g.length) return [];
 			return [TOPICS(g.map((x) => ({ title: x.title, paras: x.els.filter((e) => tag(e) === "p").map((e) => clean(inline(e))).filter((h) => textOf(h)), extra: x.els.filter((e) => tag(e) !== "p").flatMap((e) => w.el(e)) })))];
 		},
+
+		/* ---- Designs of the VuloMail / VuloForm guides ---- */
+		/* Consequences, effects: numbered on a dashed line, each in a card. "- item" */
+		impacts: (w, n, t) => { const it = itemsOf(n); return it.length >= 2 ? [...label(t), SECTION(it.map((h) => P(h, "b-imp")), "b-impacts")] : []; },
+		/* Stages of a process in cards ("### Title" + text). The title can name two groups, "Inside WordPress | Outside WordPress":
+		   a line --- starts the second group (another colour). A paragraph of `tags` only becomes coloured pills. */
+		stages: (w, n, t) => {
+			const legend = String(t || "").split("|").map((s) => s.trim()).filter(Boolean);
+			const gs = [];
+			let grp = 0, cur = null;
+			for (const ch of elKids(n)) {
+				if (tag(ch) === "hr") { grp = 1; cur = null; continue; }
+				if (isHead(ch)) { cur = { title: clean(inline(ch)).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), els: [], grp }; gs.push(cur); continue; }
+				if (cur) cur.els.push(ch);
+			}
+			if (gs.length < 2) return [];
+			const cards = gs.map((g, i) => SECTION([P(`Stage ${i + 1}`, "b-stage-n"), H(g.title, 3), ...g.els.flatMap((e) => (tagsOnly(e) ? [P(clean(inline(e)), "b-tags")] : w.el(e)))], g.grp ? "b-stagecard is-out" : "b-stagecard"));
+			return [SECTION([...(legend.length ? [P(legend.slice(0, 2).map((x, i) => `<span class="b-lg b-lg-${i + 1}">${esc(x)}</span>`).join(" "), "b-legend")] : []), SECTION(cards, "b-stage-grid")], "b-stages")];
+		},
+		/* A code fact in a dark bar, then what it means: the first line is the bar ("`wp_mail()` returns **true**"). */
+		codenote: (w, n) => { const ks = elKids(n); return ks.length ? [SECTION([P(clean(inline(ks[0])), "b-codenote-h"), ...ks.slice(1).flatMap((x) => w.el(x))], "b-codenote")] : []; },
+		/* Numbered causes in cards: "### Title · Tag" + text (the tag is optional). */
+		causes: (w, n, t) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			return g.length >= 2 ? [...label(t), SECTION(g.map((x) => { const [ti, tg] = splitTag(x.title); return SECTION([...(tg ? [P(tg, "b-cause-tag")] : []), H(ti, 3), ...x.body], "b-cause"); }), "b-causes")] : [];
+		},
+		/* "If …" cases side by side in a panel; the title is the panel's question. "- If …, …" */
+		ifthen: (w, n, t) => { const it = itemsOf(n); return it.length >= 2 ? [IFTHEN(it, t ? esc(t) : "")] : []; },
+		/* Outcomes of a test: "### Test email fails" + a status line "✕ Test" or "✓ Test ✕ Inbox" + what it means.
+		   The title of the section is the small label over each meaning ("What it indicates"). */
+		outcomes: (w, n, t) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			if (!g.length) return [];
+			return [SECTION(g.map((x) => {
+				const first = x.els[0];
+				const st = first && tag(first) === "p" ? statusOf(txt(first)) : null;
+				const rest = (st ? x.els.slice(1) : x.els).flatMap((e) => w.el(e));
+				const bad = st ? st.findIndex((s) => !s.ok) : -1;
+				const look = bad === 0 ? " is-bad" : bad === 1 ? " is-mid" : bad > 1 ? " is-info" : "";
+				return SECTION([...(st ? [P(st.map((s) => `<span class="b-st ${s.ok ? "b-st-ok" : "b-st-no"}">${s.ok ? "✓" : "✕"} ${esc(s.l)}</span>`).join(" "), "b-out-st")] : []), H(x.title, 3), ...(t ? [P(esc(t), "b-out-l")] : []), ...rest], "b-out" + look);
+			}), "b-outcomes")];
+		},
+		/* Two (or three) routes compared: "### Default sending" + "WordPress → Hosting mail → ✉" + text. The last route is the better one. */
+		routes: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 3);
+			if (g.length < 2) return [];
+			return [ROW(g.map((x, i) => {
+				const flow = x.els.find((e) => tag(e) === "p" && /→|->/.test(txt(e)));
+				const parts = flow ? txt(flow).split(/\s*(?:→|->)\s*/).filter(Boolean) : [];
+				const rest = x.els.filter((e) => e !== flow).flatMap((e) => w.el(e));
+				const nodes = parts.map((s, j) => `<span class="b-node b-node-${j === 0 ? "a" : j === parts.length - 1 ? "z" : "m"}">${esc(s)}</span>`).join('<span class="b-wire"></span>');
+				return SECTION([P(x.title, "b-route-t"), ...(parts.length ? [P(nodes, "b-route-flow")] : []), ...rest], i === g.length - 1 ? "b-route is-best" : "b-route");
+			}), g.length, "b-routes")];
+		},
+		/* Numbered tiles, the last one dark (the step that finishes it). "1. Step" */
+		numgrid: (w, n, t) => { const it = itemsOf(n); return it.length >= 2 ? [...label(t), NUMGRID(it)] : []; },
+		/* A record or a config in a window: "Key: value" lines (a code block or plain lines). */
+		record: (w, n, t) => { const pre = n.querySelector("pre"); return [RECORD((pre ? pre.textContent : n.textContent).trim(), t || "Record")]; },
+		/* An important note (amber, a small label). */
+		important: (w, n, t) => [SECTION([P(esc(t || "Important"), "b-label"), ...body(w, n)], "b-important")],
+		/* Questions to send someone: "::: ticket New support ticket | To: Hosting support" + "- Question?" */
+		ticket: (w, n, t) => { const [ti, to] = String(t || "").split("|").map((s) => s.trim()); const it = itemsOf(n); return it.length ? [TICKET(it, ti ? esc(ti) : "", to ? esc(to) : "")] : []; },
+		/* The sentence to remember, in a bold banner. */
+		pull: (w, n) => [P(clean(inline(n.querySelector("p") || n)), "b-pull")],
+		/* Settings with switches: "- Processing order emails" ("(off)" at the end: switched off). "::: toggles Form appearance | Settings" */
+		toggles: (w, n, t) => { const [ti, side] = String(t || "").split("|").map((s) => s.trim()); const it = itemsOf(n); return it.length ? [TOGGLES(it, ti ? esc(ti) : "", side ? esc(side) : "")] : []; },
+		/* Two to four terms with a big name: "### SPF · Sender Policy Framework" + text. */
+		trio: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 4);
+			return g.length >= 2 ? [ROW(g.map((x) => { const [ab, full] = splitTag(x.title); return SECTION([P(ab, "b-trio-a"), ...(full ? [P(full, "b-trio-f")] : []), ...x.body], "b-trio-c"); }), g.length, "b-trio")] : [];
+		},
+		/* Check points in rows: "- **Email generation** — Did WordPress create the message?" */
+		checkpoints: (w, n, t) => { const it = itemsOf(n).map(titled); return it.length >= 2 ? [...label(t), CHECKPOINTS(it.map((x) => ({ title: x.t || x.d, desc: x.t ? x.d : "" })))] : []; },
+		/* What to look at, on a dark panel: "::: dashboard Provider dashboard | Check for" + "- item" */
+		dashboard: (w, n, t) => { const [ti, side] = String(t || "").split("|").map((s) => s.trim()); const it = itemsOf(n); return it.length ? [DASHBOARD(it, ti ? esc(ti) : "", side ? esc(side) : "")] : []; },
+		/* What the guide covers, as chips: "- [Topic](#anchor)" */
+		guide: (w, n, t) => { const it = itemsOf(n); return it.length ? [SECTION([P(esc(t || "In this guide"), "b-label"), K.LIST(it.map((h) => K.LI(h)), false, "b-guide-chips")], "b-guide")] : []; },
 	};
 	BB.sections = Object.assign(BB.sections || {}, S);
 	BB.moreSections = Object.keys(S);
@@ -2866,11 +3203,19 @@
 		defs: (cards) => LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " " + c.desc : ""}`)), false, "b-defs"),
 		tradeoffs: (cards) => ICONLIST(cards.map((c) => `<strong>${c.title}</strong> ${c.desc}`), "triangle-exclamation", "b-tradeoffs"),
 		mistakes: (cards) => SECTION([LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? "<br>" + c.desc : ""}`)), true)], "b-mistakes"),
+		/* Numbered cause cards (problems, reasons, causes). */
+		causes: (cards) => cards.length >= 2 && cards.length <= 10 && cards.every((c) => textOf(c.desc) && textOf(c.desc).length <= 260) && SECTION(cards.map((c) => SECTION([H(c.title, 3), P(c.desc)], "b-cause")), "b-causes"),
+		/* Two to four terms with short names (SPF, DKIM, DMARC): the name large. */
+		trio: (cards) => cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()) && textOf(c.desc)) && ROW(cards.map((c) => SECTION([P(c.title, "b-trio-a"), P(c.desc)], "b-trio-c")), cards.length, "b-trio"),
+		/* Things to check, each a question: rows "term · question". */
+		checkpoints: (cards) => cards.length >= 3 && cards.length <= 10 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)) && textOf(c.desc).length <= 140) && BB.build.CHECKPOINTS(cards),
 	};
 	const STEP_DESIGNS = {
 		rail: (steps) => steps.length >= 2 && steps.length <= 7 && steps.every((c) => textOf(c.desc).length <= 260 && !/</.test(c.desc.replace(/<\/?(strong|em|code|a)\b[^>]*>/g, ""))) && SECTION(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-rail-step")), "b-rail"),
 		ksteps: (steps) => steps.length <= 6 && CARDS(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-card")), "b-cards b-cards-steps"),
 		numbers: (steps) => LIST(steps.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " — " + c.desc : ""}`)), true, "list-number"),
+		/* Stage cards in a grid, "Step 1" over each title. */
+		stages: (steps) => steps.length >= 3 && steps.length <= 9 && steps.every((c) => textOf(c.desc).length <= 220) && SECTION([SECTION(steps.map((c, i) => SECTION([P(`Step ${i + 1}`, "b-stage-n"), H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-stagecard")), "b-stage-grid")], "b-stages"),
 	};
 	const LIST_DESIGNS = {
 		checks: (items, label) => [...(label ? [P(label, "b-label")] : []), ICONLIST(items, "circle-check", "b-checks")],
@@ -2904,6 +3249,18 @@
 		tiles: (items, label) => items.length >= 3 && items.length <= 9 && items.every((x) => textOf(x).length <= 80) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-tiles")],
 		ticks: (items, label) => items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 140) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-ticks")],
 		strip: (items, label) => items.length >= 2 && items.length <= 10 && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-strip")],
+		/* Consequences: numbered cards on a dashed line. */
+		impacts: (items, label) => items.length >= 3 && items.length <= 7 && items.every((x) => textOf(x).length >= 25 && textOf(x).length <= 170) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => P(h, "b-imp")), "b-impacts")],
+		/* Numbered tiles, the last one dark. */
+		numgrid: (items, label) => items.length >= 4 && items.length <= 8 && items.every((x) => textOf(x).length <= 110) && [...(label ? [P(label, "b-label")] : []), BB.build.NUMGRID(items)],
+		/* Settings with switches. */
+		toggles: (items, label) => items.length >= 3 && items.length <= 10 && items.every((x) => textOf(x).length <= 70) && [BB.build.TOGGLES(items, label ? esc(textOf(label)) : "", "")],
+		/* A dark panel of things to look at. */
+		dashboard: (items, label) => items.length >= 3 && items.length <= 8 && items.every((x) => textOf(x).length <= 120) && [BB.build.DASHBOARD(items, label ? esc(textOf(label)) : "", "Check for")],
+		/* Questions to send someone (a host, a provider, support). */
+		ticket: (items, label) => items.length >= 3 && items.length <= 10 && [BB.build.TICKET(items, label ? esc(textOf(label)) : "Questions to ask", "")],
+		/* "If …" cases side by side. */
+		ifthen: (items, label) => items.length >= 2 && items.length <= 4 && [BB.build.IFTHEN(items, label ? esc(textOf(label)) : "")],
 	};
 	/** "0-5 km → ₹50", "Basic -> $9", "Tier 1 = 5%": { a, b }, or null. */
 	const pairOf = (h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^\s*([^→]{1,60}?)\s*(?:→|-&gt;|->|=&gt;|=>|=)\s*([\s\S]{1,80})$/); return m && textOf(m[1]) && textOf(m[2]) ? { a: m[1].trim(), b: m[2].trim() } : null; };
@@ -2912,7 +3269,10 @@
 	const NOTE_DESIGNS = {
 		notice: (label, paras) => NOTICE(label || noteTitle(paras), paras.map((h) => P(h))),
 		callout: (label, paras) => SECTION([...(label ? [P(label, "b-label")] : []), ...paras.map((h) => P(h))], "b-callout"),
+		important: (label, paras) => SECTION([P(label || "Important", "b-label"), ...paras.map((h) => P(h))], "b-important"),
 	};
+	/** The note looks in the order that fits the note: "Important", "Remember" … first the amber note. */
+	const noteOrder = (label) => (/^(important|remember|note|keep in mind|caution|be careful)\b/i.test(textOf(label || "")) ? ["important", "notice", "callout"] : ["notice", "callout", "important"]);
 	const noteTitle = (paras) => {
 		const m = paras[0].match(/^<strong>([^<]{2,40}?)[:.]?<\/strong>/);
 		if (m) { paras[0] = paras[0].replace(/^<strong>[^<]*<\/strong>\s*[:.—–-]?\s*/, ""); return m[1].replace(/[:.]$/, ""); }
@@ -2963,7 +3323,7 @@
 		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/, causes: /"b-causes"/, trio: /"b-trio"/, checkpoints: /"b-checkpoints"/, stages: /"b-stages"/, impacts: /"b-impacts"/, numgrid: /"b-numgrid"/, toggles: /"b-toggles"/, dashboard: /"b-dash"/, ticket: /"b-ticket"/, ifthen: /"b-ifthen"/, important: /"b-important"/, pull: /"b-pull"/, record: /"b-recordwin"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -3025,11 +3385,14 @@
 	/** The designs that MEAN what a list is (plain when they are used): questions, a to-do checklist, tags, points. */
 	const TODO = /checklist|check ?list|\bcheck\b|verify|before (you|launch|going|upgrading|updating|switching|installing)|make sure|are you ready|readiness|prepare|preparation|requirements?|to-?do|pre-?launch/i;
 	const listMeaning = (items, label, context, source) => {
-		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
+		const ctx = textOf(label) + " " + context;
+		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return /\b(ask|contact|support|provider|host(ing)?|vendor|developer|agency|team)\b/i.test(ctx) ? ["ticket", "ask", "qlist"] : ["ask", "qlist", "ticket"];
+		if (items.every((x) => /^(<strong>)?\s*if\b/i.test(x))) return ["ifthen", "strip", "rows"];
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
-		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks", "rows"];
+		if (/\b(settings?|options?|notifications?|toggles?|enable[ds]?|switch(es)?|turn (on|off))\b/i.test(ctx) && items.every((x) => textOf(x).length <= 70)) return ["toggles", "checks", "ticks"];
+		if (/b-checklist/.test(source) || TODO.test(ctx)) return ["checkbox", "dashboard", "checks", "ticks", "rows"];
 		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
-		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
+		return ["checks", "impacts", "tiles", "ticks", "strip", "rows", "numrows", "rail", "dashboard"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
@@ -3111,6 +3474,48 @@
 		return out.join("\n\n") + "\n";
 	}
 
+	/* ---------- numbered sub-headings ---------- */
+	// The H3s under one H2 that are a series ("10 ways to fix …", "Step 1: …", "Common mistakes"): each gets a badge
+	// from single-post.css ("FIX 01/10", "STEP 1", "01/10"): class b-series, b-of-<count> and b-series-fix / -step.
+	// A number the title already has ("Step 3:", "3.") is taken out (the badge shows it). Other H3s stay plain.
+	const SERIES_WORDS = /\b(ways?|steps?|fix(es)?|tips?|mistakes?|reasons?|things|methods?|tactics|strategies|questions?|checks?|types?|features?|practices|rules|ideas|signs|benefits|factors|stages|options|tools|errors|problems)\b/i;
+	const NUM_PREFIX = /^(?:(step|fix|tip|part|stage|no\.?|#)\s*)?(\d{1,2})(?:\s*\/\s*\d{1,2})?\s*[.:)\-–—]\s+/i;
+	const withClass = (raw, cls) => {
+		const head = raw.match(/^<!-- wp:([\w/-]+)( \{[\s\S]*?\})? -->/);
+		if (!head) return raw;
+		const attrs = head[2] ? JSON.parse(head[2].trim()) : {};
+		attrs.className = [attrs.className, cls].filter(Boolean).join(" ");
+		return raw.replace(head[0], `<!-- wp:${head[1]}${K.json(attrs)} -->`).replace(/<h3( class="([^"]*)")?/, (m, c, v) => `<h3 class="${[v, cls].filter(Boolean).join(" ")}"`);
+	};
+	function series(code) {
+		const nodes = parse(code);
+		const groups = [];
+		let cur = null;
+		for (let i = 0; i < nodes.length; i++) {
+			const n = nodes[i];
+			if (!isHead(n)) continue;
+			if (/<h2/.test(n.inner)) { cur = { h2: textOf(hHtml(n)), h3: [] }; groups.push(cur); continue; }
+			if (/<h3/.test(n.inner) && cur && !classOf(n).trim()) cur.h3.push(i);
+		}
+		const change = new Map();
+		for (const g of groups) {
+			const count = g.h3.length;
+			if (count < 3 || count > 30) continue;
+			const titles = g.h3.map((i) => textOf(hHtml(nodes[i])));
+			const numberedAll = titles.every((t) => NUM_PREFIX.test(t));
+			const inTitle = (g.h2.match(/\b(\d{1,2})\b/) || [])[1];
+			if (!(numberedAll || Number(inTitle) === count || SERIES_WORDS.test(g.h2))) continue;
+			const word = /\bfix(es|ing)?\b/i.test(g.h2) || titles.every((t) => /^fix\b/i.test(t)) ? "fix" : /\bsteps?\b|step-by-step|how to (set ?up|install|create|configure|build|add)/i.test(g.h2) || titles.every((t) => /^step\b/i.test(t)) ? "step" : "";
+			for (const i of g.h3) {
+				let raw = withClass(nodes[i].raw, `b-series b-of-${count}${word ? " b-series-" + word : ""}`);
+				raw = raw.replace(/(<h3[^>]*>)(\s*(?:<strong>)?)([\s\S]*?)(<\/h3>)/, (m, open, lead, inner, close) => open + lead + inner.replace(NUM_PREFIX, "") + close);
+				change.set(i, raw);
+			}
+		}
+		if (!change.size) return code;
+		return nodes.map((n, i) => change.get(i) || n.raw).join("\n\n") + "\n";
+	}
+
 	/* ---------- the post ---------- */
 	function design(code) {
 		const nodes = parse(code);
@@ -3118,8 +3523,22 @@
 		// Designs the code has already (Markdown sections, a post designed by hand) count as used.
 		const used = new Uses();
 		for (const [k, re] of Object.entries(SEEN)) for (let c = (code.match(new RegExp(re.source, "g")) || []).length; c > 0; c--) used.add(k);
+		// Each post its own order of looks: the designs that fit a piece of content are tried in an order that comes
+		// from the post's text (not always the same first design), so posts with the same structure look different.
+		// A design that MEANS the content (a ticket for questions to a host, SPF/DKIM terms …) stays first.
+		const SEED = [...textOf(code).slice(0, 3000)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+		let calls = 0;
+		const PINNED = new Set(["trio", "checkpoints", "ticket", "toggles", "ifthen", "checkbox", "ask", "important", "tradeoffs", "pairs"]);
+		const vary = (order) => {
+			if (order.length < 3) return order;
+			const head = PINNED.has(order[0]) ? [order[0]] : [];
+			const rest = order.slice(head.length);
+			const k = (SEED + 7 * calls++) % rest.length;
+			return [...head, ...rest.slice(k), ...rest.slice(0, k)];
+		};
 		const take = (designs, order, input, label) => {
 			// A design not used yet first; one used once only when none is left (each at most twice).
+			order = vary(order);
 			for (const pass of [0, 1]) {
 				for (const name of order) {
 					if (used.n(name) > pass) continue;
@@ -3141,7 +3560,16 @@
 			const n = nodes[i];
 			const inIntro = hasH2 && i < firstH2;
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
-			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["gloss", "reasons", "defs", "kcards"];
+			const heading = lastHeading(nodes, i);
+			// The card looks that fit the cards: short names (SPF, DKIM) → big terms; every text a question → check rows;
+			// a section about causes / problems → numbered cause cards; warnings → trade-offs.
+			const cardOrder = (cards) => {
+				const base = negative ? ["tradeoffs", "mistakes", "causes"] : ["gloss", "reasons", "causes", "defs", "kcards"];
+				if (cards && cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()))) return ["trio", ...base];
+				if (cards && cards.length >= 3 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)))) return ["checkpoints", ...base];
+				if (!negative && /\b(causes?|reasons?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base.filter((x) => x !== "causes")];
+				return base;
+			};
 
 			// Topic sections in a row ("What is SPF?", "What is DKIM?" …: an H3 and two to five paragraphs): one group of topic cards.
 			if (isHead(n) && /<h3/.test(n.inner) && !used.has("topics")) {
@@ -3183,8 +3611,36 @@
 					j++;
 				}
 				if (steps.length >= 3) {
-					const d = take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], steps);
+					const d = take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], steps);
 					if (d) { out.push(...d); i = j - 1; continue; }
+				}
+			}
+			// Two to four paragraphs in a row that each start with "If …": the cases side by side (the line before, when it
+			// ends with ":", is their title).
+			if (plainPara(n) && /^if\b/i.test(textOf(pHtml(n))) && !used.has("ifthen")) {
+				const run = [];
+				for (let j = i; j < nodes.length && plainPara(nodes[j]) && /^if\b/i.test(textOf(pHtml(nodes[j]))) && textOf(pHtml(nodes[j])).length <= 300; j++) run.push(pHtml(nodes[j]));
+				if (run.length >= 2 && run.length <= 4) {
+					let title = "";
+					const prev = out[out.length - 1];
+					const pm = prev && prev.match(/^<!-- wp:paragraph -->\n<p>([\s\S]{3,80}?:)<\/p>\n<!-- \/wp:paragraph -->$/);
+					if (pm) { out.pop(); title = pm[1]; }
+					used.add("ifthen");
+					out.push(BB.build.IFTHEN(run, title));
+					i += run.length - 1;
+					continue;
+				}
+			}
+			// A code block of "Key: value" lines (a DNS record, a config): a record window.
+			if (n.name === "code" && !used.has("record")) {
+				const text = K.unesc ? K.unesc((n.inner.match(/<code>([\s\S]*?)<\/code>/) || [, ""])[1]) : (n.inner.match(/<code>([\s\S]*?)<\/code>/) || [, ""])[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+				const ls = text.split("\n").filter((l) => l.trim());
+				if (ls.length >= 2 && ls.length <= 12 && ls.filter((l) => /^[\w .\-/]{1,30}:\s/.test(l)).length >= Math.ceil(ls.length * 0.6)) {
+					used.add("record");
+					const prev = out[out.length - 1];
+					const pm = prev && prev.match(/^<!-- wp:paragraph -->\n<p>([\s\S]{3,60}?):<\/p>\n<!-- \/wp:paragraph -->$/);
+					out.push(BB.build.RECORD(text.trim(), pm ? textOf(pm[1]).replace(/^(an?|the)\s+/i, "").replace(/\s+(might|may|could|would|will)\b[\s\S]*$/i, "") : "Example"));
+					continue;
 				}
 			}
 			// Two plain columns, each a list that starts with "Do" / "Don't" (or Pros / Cons …): do and don't rows.
@@ -3274,6 +3730,7 @@
 				const bold = pHtml(n).match(/^<strong>([^<]+(?:<(?!\/?strong)[^>]*>[^<]*)*)<\/strong>$/);
 				if (bold && t0.length >= 20 && t0.length <= 220) {
 					if (!used.has("statement")) { used.add("statement"); out.push(P(bold[1], "b-statement")); continue; }
+					if (!used.has("pull") && textOf(bold[1]).length >= 30) { used.add("pull"); out.push(P(bold[1], "b-pull")); continue; }
 					if (!used.has("keyline")) { used.add("keyline"); out.push(P(bold[1], "b-key")); continue; }
 				}
 			}
@@ -3340,11 +3797,11 @@
 				let j = i;
 				const leads = [];
 				for (; j < nodes.length && plainPara(nodes[j]); j++) { const l = boldLead(pHtml(nodes[j])); if (!l || textOf(l.desc).length < 12) break; leads.push(l); }
-				if (leads.length >= 2) { const d = take(CARD_DESIGNS, cardOrder, leads); if (d) { out.push(...d); i = j - 1; continue; } }
+				if (leads.length >= 2) { const d = take(CARD_DESIGNS, cardOrder(leads), leads); if (d) { out.push(...d); i = j - 1; continue; } }
 				const pairs = [];
 				for (j = i; j + 1 < nodes.length && shortTitle(nodes[j]) && plainPara(nodes[j + 1]) && textOf(pHtml(nodes[j + 1])).length >= 40; j += 2) pairs.push({ title: pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), desc: pHtml(nodes[j + 1]) });
 				if (pairs.length >= 2) {
-					const d = take(CARD_DESIGNS, cardOrder, pairs);
+					const d = take(CARD_DESIGNS, cardOrder(pairs), pairs);
 					out.push(...(d || pairs.flatMap((p) => [H(p.title, 3), P(p.desc)])));
 					i = j - 1;
 					continue;
@@ -3361,7 +3818,7 @@
 				for (j = i; j < nodes.length && plainPara(nodes[j]) && /^\s*(\d{1,2}|[a-h])[.)]\s+\S/.test(textOf(pHtml(nodes[j]))); j++) nums.push(pHtml(nodes[j]).replace(/^\s*(<strong>)?\s*(\d{1,2}|[a-h])[.)]\s*/, "$1"));
 				if (nums.length >= 3) {
 					const titled = nums.map((h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^([^:<]{3,60}):\s*([\s\S]{12,})$/); return m && { title: m[1], desc: m[2] }; });
-					const d = titled.every(Boolean) && take(CARD_DESIGNS, cardOrder, titled);
+					const d = titled.every(Boolean) && take(CARD_DESIGNS, cardOrder(titled), titled);
 					out.push(...(d || [LIST(nums.map((x) => LI(x)), true)]));
 					i = j - 1;
 					continue;
@@ -3415,7 +3872,7 @@
 				for (let j = i; j < nodes.length && plainBox(nodes[j]); j++) { const s = boxShape(nodes[j]); if (s.kind !== "card" && s.kind !== "listcard") break; if (run.length && s.kind !== run[0].kind) break; run.push(s); }
 				if (run.length >= 2 && run[0].kind === "card" && run.every((s) => s.paras.length <= 2)) {
 					const cards = run.map((s) => ({ title: s.label, desc: s.paras.map(pHtml).join("<br>") }));
-					const d = take(CARD_DESIGNS, cardOrder, cards);
+					const d = take(CARD_DESIGNS, cardOrder(cards), cards);
 					if (d) out.push(...d);
 					else run.forEach((s) => out.push(H(s.label, 3), ...s.paras.map((p) => p.raw)));
 					i += run.length - 1;
@@ -3436,7 +3893,7 @@
 				if (cols.length >= 2 && cols.every((s) => s.kind === "card" && s.paras.length <= 2)) {
 					const cards = cols.map((s) => ({ title: s.label, desc: s.paras.map(pHtml).join("<br>") }));
 					const steps = /b-cards-steps/.test(classOf(n));
-					const d = steps ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder, cards);
+					const d = steps ? take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder(cards), cards);
 					if (d) { out.push(...d); continue; }
 				}
 				out.push(n.raw);
@@ -3471,13 +3928,13 @@
 					// A to-do list ("Before upgrading, check:"): the checklist, its items as they are.
 					if (TODO.test(before + " " + textOf(label)) && !used.has("checkbox")) { out.push(...take(LIST_DESIGNS, ["checkbox"], items, label)); continue; }
 					if (items.length >= 3 && items.length <= 10 && leads.every((l) => l && textOf(l.desc).length >= 12)) {
-						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder, leads);
+						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder(leads), leads);
 						if (d) { if (label) out.push(boxed && shape.kind === "listcard" ? H(label, 3) : P(label, "b-label")); out.push(...d); continue; }
 					}
 					// A numbered list of instructions or a flow: step looks (rows, chevrons, dots on a line, stairs, connected cards).
 					if (ordered(list) && !/b-checklist/.test(classOf(list)) && items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 220)) {
 						const flowy = items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70 && !/<strong>/.test(x)) && !items.some((x) => /^(go to|click|select|open|search|enter|choose|add|install|save|press|type|log in|sign in|activate|download|upload|copy|paste|check|review|make sure|create|set|use)\b/i.test(textOf(x)));
-						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "howto", "chain"] : ["howto", "chain"], items, label);
+						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "numgrid", "howto", "chain"] : ["howto", "numgrid", "chain"], items, label);
 						if (d) { out.push(...d); continue; }
 					}
 					const short = items.length >= 3 && items.length <= 12 && items.every((x) => textOf(x).length <= 200);
@@ -3502,14 +3959,14 @@
 				continue;
 			}
 			if (note) {
-				const d = take(NOTE_DESIGNS, ["notice", "callout"], note.label, note.paras);
+				const d = take(NOTE_DESIGNS, noteOrder(note.label), note.label, note.paras);
 				if (d) { out.push(...d); continue; }
 				if (note.label) out.push(H(note.label, 3));
 				out.push(...note.paras.map((h) => P(h)));
 				continue;
 			}
 			if (shape && shape.kind === "card") { // one titled box on its own
-				out.push(...(take(NOTE_DESIGNS, ["notice", "callout"], shape.label, shape.paras.map(pHtml)) || [H(shape.label, 3), ...shape.paras.map((p) => p.raw)]));
+				out.push(...(take(NOTE_DESIGNS, noteOrder(shape.label), shape.label, shape.paras.map(pHtml)) || [H(shape.label, 3), ...shape.paras.map((p) => p.raw)]));
 				continue;
 			}
 			// Dark panels and other boxes: each look once.
@@ -3553,12 +4010,13 @@
 				const len = textOf(h).length;
 				if (!used.has("keyline")) { used.add("keyline"); out.push(n.raw); continue; }
 				if (!used.has("statement") && len >= 20 && len <= 220) { used.add("statement"); out.push(P(h, "b-statement")); continue; }
+				if (!used.has("pull") && len >= 30 && len <= 200) { used.add("pull"); out.push(P(h, "b-pull")); continue; }
 				out.push(P(len <= 40 ? `<strong>${h}</strong>` : h));
 				continue;
 			}
 			out.push(n.raw);
 		}
-		return oneKeyLine(balance(unique(out.join("\n\n") + "\n")));
+		return series(oneKeyLine(balance(unique(out.join("\n\n") + "\n"))));
 	}
 
 	/* ---------- Markdown sections ---------- */
@@ -3591,7 +4049,7 @@
 (() => {
 	const $ = (id) => document.getElementById(id);
 	const md = $("md"), out = $("out"), meta = $("meta"), notes = $("notes"), preview = $("preview");
-	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: tldr In short\nOne or two sentences that sum the post up, in a dark band.\n:::\n\n::: define Term\nWhat the term means, in one or two sentences.\n:::\n\n::: example Example: a small shop\nA worked example or a short scenario with real numbers.\n:::\n\n::: formula Revenue\nTraffic × Conversion rate × Order value = Revenue\n\nOne line that explains each part.\n:::\n\n::: myth\n### Myth\nWhat many people believe.\n\n### Fact\nWhat is true.\n:::\n\n::: beforeafter\n### Before\nHow it was.\n\n### After\nHow it is now.\n:::\n\n::: versus\n### Option A\nWhat A is best at.\n\n### Option B\nWhat B is best at.\n:::\n\n::: duel\n### Manual setup\nSlow, error-prone and hard to repeat.\n\n### Automated setup\nFast, consistent and easy to audit.\n:::\n\n::: faceoff\n### PHP mail()\nSends straight from your server with no login, so many inboxes reject it.\n\n### SMTP\nSigns in to a real mail server, so messages are trusted and delivered.\n:::\n\n::: matchup\n### Without it\nEmails land in spam and nobody knows why.\n\n### With it\nEmails reach the inbox and every send is logged.\n:::\n\n::: dosdonts\n### Do\n- Do this\n- Do that\n\n### Don't\n- Don't do this\n- Don't do that\n:::\n\n::: story\n### The problem\nWhat went wrong.\n\n### The fix\nWhat was changed.\n\n### The result\nWhat came out of it.\n:::\n\n::: expert Jane Doe, Head of Growth\n\"A short quote from a real person.\"\n:::\n\n::: quotewall\n### Customer A\n\"A short quote.\"\n\n### Customer B\n\"Another short quote.\"\n:::\n\n::: bignumber\n**73%**\n\nof shoppers leave when they cannot see delivery costs early.\n:::\n\n::: meter Share of orders by channel\n- Email · 42%\n- Search · 31%\n- Social · 18%\n:::\n\n::: scorecard How the tools score\n- Ease of use · 4.5/5\n- Support · 9/10\n- Value · 80%\n:::\n\n::: terms\n- **Term one** — what it means\n- **Term two** — what it means\n- **Term three** — what it means\n- **Term four** — what it means\n:::\n\n::: glossary Email statuses\n- **Sent** — the plugin handed the message to the sending service\n- **Accepted** — the service or server took the message\n- **Delivered** — the recipient's mail server accepted it\n:::\n\n::: spotlight Worth a look\nA mid-post feature: one or two sentences about a tool, a page or an offer.\n\n[See how it works](https://example.com/features/)\n:::\n\n::: numcards\n### First idea\nIts text.\n\n### Second idea\nIts text.\n\n### Third idea\nIts text.\n:::\n\n::: split The title goes here\nThe text sits on the right of the title: good for one short topic of 2 or 3 sentences.\n:::\n\n::: matrix\n### Do first\nHigh value, low effort.\n\n### Plan it\nHigh value, high effort.\n\n### Fit it in\nLow value, low effort.\n\n### Skip it\nLow value, high effort.\n:::\n\n::: funnel\n### Visitors\n10,000 people arrive.\n\n### Sign-ups\n800 create an account.\n\n### Buyers\n120 buy.\n:::\n\n::: plans\n### Starter · $49 a year\nFor one site.\n\n### ★ Growth · $99 a year\nFor a few sites.\n\n### Agency · $199 a year\nFor many sites.\n:::\n\n::: media Title next to the picture\n![What the picture shows](https://example.com/wp-content/uploads/picture.png)\nThe text that sits beside the picture.\n:::\n\n::: rail How to set it up\n### Install\nAdd the plugin.\n\n### Connect\nLink your account.\n\n### Test\nSend one message.\n:::\n\n::: statement\nOne sentence the whole post is built around.\n:::\n\n::: process Request to delivery\n1. Order placed\n2. Payment checked\n3. Packed\n4. Shipped\n5. Delivered\n:::\n\n::: journey How a visitor becomes a customer\n1. **Visit** — finds the page\n2. **Sign up** — creates an account\n3. **Try** — sends a first message\n4. **Buy** — picks a plan\n:::\n\n::: stairs Maturity levels\n1. **Basic** — one form\n2. **Better** — clear labels\n3. **Smart** — rules and logic\n4. **Pro** — automation\n:::\n\n::: chain What happens to an email\n1. **WooCommerce** creates the order email.\n2. **WordPress** hands it to the mailer.\n3. **The mail server** accepts or rejects it.\n:::\n\n::: howto Install the plugin\n1. Go to **Plugins → Add New Plugin**.\n2. Search for your chosen plugin.\n3. Click **Install Now**.\n4. Select **Activate**.\n:::\n\n::: fields Settings to fill in\n- **From Email** — the address shown as the sender. Example: `orders@yourdomain.com`\n- **From Name** — the name shown next to it. Example: `Your Store Name`\n- **Port** — the connection port your provider recommends. Example: `587`\n:::\n\n::: topics\n### What is SPF?\nSPF is a DNS record that lists the servers allowed to send mail for your domain.\n\nIt is checked by the receiving server on every message.\n\n### What is DKIM?\nDKIM adds a digital signature to every outgoing message.\n\nReceiving servers check it against a public key in your DNS.\n:::\n\n::: tip Pro tip\nA tip with a green tick.\n:::\n\n::: warning Watch out\nA warning with an amber mark.\n:::\n\n::: danger Never do this\nA serious warning with a red mark.\n:::\n\n::: qa\nDoes it work with any theme?\n\nYes. It uses the theme's own colours and fonts.\n:::\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
+	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: tldr In short\nOne or two sentences that sum the post up, in a dark band.\n:::\n\n::: define Term\nWhat the term means, in one or two sentences.\n:::\n\n::: example Example: a small shop\nA worked example or a short scenario with real numbers.\n:::\n\n::: formula Revenue\nTraffic × Conversion rate × Order value = Revenue\n\nOne line that explains each part.\n:::\n\n::: myth\n### Myth\nWhat many people believe.\n\n### Fact\nWhat is true.\n:::\n\n::: beforeafter\n### Before\nHow it was.\n\n### After\nHow it is now.\n:::\n\n::: versus\n### Option A\nWhat A is best at.\n\n### Option B\nWhat B is best at.\n:::\n\n::: duel\n### Manual setup\nSlow, error-prone and hard to repeat.\n\n### Automated setup\nFast, consistent and easy to audit.\n:::\n\n::: faceoff\n### PHP mail()\nSends straight from your server with no login, so many inboxes reject it.\n\n### SMTP\nSigns in to a real mail server, so messages are trusted and delivered.\n:::\n\n::: matchup\n### Without it\nEmails land in spam and nobody knows why.\n\n### With it\nEmails reach the inbox and every send is logged.\n:::\n\n::: dosdonts\n### Do\n- Do this\n- Do that\n\n### Don't\n- Don't do this\n- Don't do that\n:::\n\n::: story\n### The problem\nWhat went wrong.\n\n### The fix\nWhat was changed.\n\n### The result\nWhat came out of it.\n:::\n\n::: expert Jane Doe, Head of Growth\n\"A short quote from a real person.\"\n:::\n\n::: quotewall\n### Customer A\n\"A short quote.\"\n\n### Customer B\n\"Another short quote.\"\n:::\n\n::: bignumber\n**73%**\n\nof shoppers leave when they cannot see delivery costs early.\n:::\n\n::: meter Share of orders by channel\n- Email · 42%\n- Search · 31%\n- Social · 18%\n:::\n\n::: scorecard How the tools score\n- Ease of use · 4.5/5\n- Support · 9/10\n- Value · 80%\n:::\n\n::: terms\n- **Term one** — what it means\n- **Term two** — what it means\n- **Term three** — what it means\n- **Term four** — what it means\n:::\n\n::: glossary Email statuses\n- **Sent** — the plugin handed the message to the sending service\n- **Accepted** — the service or server took the message\n- **Delivered** — the recipient's mail server accepted it\n:::\n\n::: spotlight Worth a look\nA mid-post feature: one or two sentences about a tool, a page or an offer.\n\n[See how it works](https://example.com/features/)\n:::\n\n::: numcards\n### First idea\nIts text.\n\n### Second idea\nIts text.\n\n### Third idea\nIts text.\n:::\n\n::: split The title goes here\nThe text sits on the right of the title: good for one short topic of 2 or 3 sentences.\n:::\n\n::: matrix\n### Do first\nHigh value, low effort.\n\n### Plan it\nHigh value, high effort.\n\n### Fit it in\nLow value, low effort.\n\n### Skip it\nLow value, high effort.\n:::\n\n::: funnel\n### Visitors\n10,000 people arrive.\n\n### Sign-ups\n800 create an account.\n\n### Buyers\n120 buy.\n:::\n\n::: plans\n### Starter · $49 a year\nFor one site.\n\n### ★ Growth · $99 a year\nFor a few sites.\n\n### Agency · $199 a year\nFor many sites.\n:::\n\n::: media Title next to the picture\n![What the picture shows](https://example.com/wp-content/uploads/picture.png)\nThe text that sits beside the picture.\n:::\n\n::: rail How to set it up\n### Install\nAdd the plugin.\n\n### Connect\nLink your account.\n\n### Test\nSend one message.\n:::\n\n::: statement\nOne sentence the whole post is built around.\n:::\n\n::: process Request to delivery\n1. Order placed\n2. Payment checked\n3. Packed\n4. Shipped\n5. Delivered\n:::\n\n::: journey How a visitor becomes a customer\n1. **Visit** — finds the page\n2. **Sign up** — creates an account\n3. **Try** — sends a first message\n4. **Buy** — picks a plan\n:::\n\n::: stairs Maturity levels\n1. **Basic** — one form\n2. **Better** — clear labels\n3. **Smart** — rules and logic\n4. **Pro** — automation\n:::\n\n::: chain What happens to an email\n1. **WooCommerce** creates the order email.\n2. **WordPress** hands it to the mailer.\n3. **The mail server** accepts or rejects it.\n:::\n\n::: howto Install the plugin\n1. Go to **Plugins → Add New Plugin**.\n2. Search for your chosen plugin.\n3. Click **Install Now**.\n4. Select **Activate**.\n:::\n\n::: fields Settings to fill in\n- **From Email** — the address shown as the sender. Example: `orders@yourdomain.com`\n- **From Name** — the name shown next to it. Example: `Your Store Name`\n- **Port** — the connection port your provider recommends. Example: `587`\n:::\n\n::: topics\n### What is SPF?\nSPF is a DNS record that lists the servers allowed to send mail for your domain.\n\nIt is checked by the receiving server on every message.\n\n### What is DKIM?\nDKIM adds a digital signature to every outgoing message.\n\nReceiving servers check it against a public key in your DNS.\n:::\n\n::: tip Pro tip\nA tip with a green tick.\n:::\n\n::: warning Watch out\nA warning with an amber mark.\n:::\n\n::: danger Never do this\nA serious warning with a red mark.\n:::\n\n::: qa\nDoes it work with any theme?\n\nYes. It uses the theme's own colours and fonts.\n:::\n\n::: guide In this guide\n- [What SMTP is](#what-is-smtp)\n- [Why emails fail](#why-emails-fail)\n- [10 fixes](#fixes)\n- [Checklist](#checklist)\n:::\n\n::: impacts\n- Customers don't receive order confirmations and start contacting support.\n- New users cannot activate their accounts.\n- Visitors submit contact forms, but your team never receives their inquiries.\n- Website administrators remain unaware of important activities.\n:::\n\n::: stages Inside WordPress | Outside WordPress\n### An action happens\nSomeone places an order, registers or asks for a password reset.\n\n### WordPress generates an email\nThe website creates the message using `wp_mail()`.\n\n### The message enters the sending process\nWordPress hands it to the configured mail system.\n\n---\n\n### The sending server processes it\nThe email service attempts to send the message.\n\n### The recipient's server evaluates it\nIt checks the sender, authentication and reputation.\n\n### The message reaches its destination\nIt may appear in the inbox, the spam folder, or be rejected.\n\n`Inbox` `Spam` `Rejected`\n:::\n\n::: codenote\n`wp_mail()` returns **true**\n\nA successful return does not mean the recipient received the message. It means the sending method processed the request without reporting an error.\n:::\n\n::: causes\n### Incorrect SMTP settings · Connection\nWordPress cannot connect to the email server.\n\n### Hosting restrictions · Hosting\nYour hosting provider blocks or limits outgoing email.\n\n### Missing SPF or DKIM · Authentication\nThe sending domain cannot be properly authenticated.\n\n### Plugin conflicts · Plugins\nAnother plugin interferes with email generation or sending.\n:::\n\n::: ifthen What the result tells you:\n- If emails reach one provider but not another, investigate recipient-side filtering, authentication and sender reputation.\n- If nobody receives emails, investigate the WordPress sending configuration first.\n:::\n\n::: outcomes What it indicates\n### Test email fails\n✕ Test\n\nInvestigate the connection, authentication or server configuration.\n\n### Test succeeds but no email arrives\n✓ Test ✕ Inbox\n\nInvestigate provider acceptance, delivery and spam filtering.\n\n### Test email arrives but contact forms fail\n✓ Test ✓ Inbox ✕ Forms\n\nInvestigate the form plugin and its email configuration.\n\n### Everything arrives\n✓ Test ✓ Inbox ✓ Forms\n\nNothing to fix: keep monitoring.\n:::\n\n::: routes\n### Default WordPress email sending\nWordPress → Hosting mail → ✉\n\nDepends on the hosting environment's mail configuration.\n\n### SMTP-based email sending\nWordPress → SMTP service → ✉\n\nUses a configured external email connection to handle sending.\n:::\n\n::: numgrid\n1. Install and activate an SMTP plugin.\n2. Open its connection settings.\n3. Select SMTP or your provider's connection method.\n4. Enter the required credentials.\n5. Configure the sender name and email address.\n6. Save the connection.\n7. Send a test email.\n:::\n\n::: record DNS record\n```\nType: TXT\nHost: _dmarc.example.com\nValue: v=DMARC1; p=none; rua=mailto:dmarc@example.com\n```\n:::\n\n::: important Important\nDon't create multiple SPF records for the same domain. Update the existing SPF policy rather than publishing a separate one.\n:::\n\n::: ticket New support ticket | To: Hosting support\n- Is outgoing PHP mail enabled?\n- Are SMTP connections permitted?\n- Which SMTP ports are supported?\n- Are there outgoing email limits?\n:::\n\n::: pull\nA good form collects the right information from the right person with the least unnecessary friction.\n:::\n\n::: toggles Form appearance | Settings\n- Field spacing\n- Label visibility\n- Button styling\n- Completed order emails (off)\n:::\n\n::: trio\n### SPF · Sender Policy Framework\nLists the servers allowed to send email for your domain.\n\n### DKIM · DomainKeys Identified Mail\nAdds a signature that receiving servers can verify.\n\n### DMARC · Domain-based Message Authentication\nTells servers how to handle messages that fail the checks.\n:::\n\n::: checkpoints\n- **Email generation** — Did WordPress create the message?\n- **Sending connection** — Could WordPress connect to the provider?\n- **Provider acceptance** — Did the provider accept the request?\n- **Inbox placement** — Did the message reach the inbox or spam folder?\n:::\n\n::: dashboard Provider dashboard | Check for\n- Daily or hourly sending limits.\n- API usage and quota.\n- Account suspension or verification notices.\n- SMTP authentication failures.\n:::\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
 	const LABELS = { title: "Title", slug: "URL slug", category: "Category", excerpt: "Excerpt", "focus keyword": "Focus keyword", "featured image": "Featured image" };
 
 	/** The block code as the page will show it (Kadence's dynamic blocks drawn simply), for the preview. */

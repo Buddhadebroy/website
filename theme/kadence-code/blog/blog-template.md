@@ -440,6 +440,168 @@ Does it work with any theme?
 Yes. It uses the theme's own colours and fonts.
 :::
 
+::: guide In this guide
+- [What SMTP is](#what-is-smtp)
+- [Why emails fail](#why-emails-fail)
+- [10 fixes](#fixes)
+- [Checklist](#checklist)
+:::
+
+::: impacts
+- Customers don't receive order confirmations and start contacting support.
+- New users cannot activate their accounts.
+- Visitors submit contact forms, but your team never receives their inquiries.
+- Website administrators remain unaware of important activities.
+:::
+
+::: stages Inside WordPress | Outside WordPress
+### An action happens
+Someone places an order, registers or asks for a password reset.
+
+### WordPress generates an email
+The website creates the message using `wp_mail()`.
+
+### The message enters the sending process
+WordPress hands it to the configured mail system.
+
+---
+
+### The sending server processes it
+The email service attempts to send the message.
+
+### The recipient's server evaluates it
+It checks the sender, authentication and reputation.
+
+### The message reaches its destination
+It may appear in the inbox, the spam folder, or be rejected.
+
+`Inbox` `Spam` `Rejected`
+:::
+
+::: codenote
+`wp_mail()` returns **true**
+
+A successful return does not mean the recipient received the message. It means the sending method processed the request without reporting an error.
+:::
+
+::: causes
+### Incorrect SMTP settings · Connection
+WordPress cannot connect to the email server.
+
+### Hosting restrictions · Hosting
+Your hosting provider blocks or limits outgoing email.
+
+### Missing SPF or DKIM · Authentication
+The sending domain cannot be properly authenticated.
+
+### Plugin conflicts · Plugins
+Another plugin interferes with email generation or sending.
+:::
+
+::: ifthen What the result tells you:
+- If emails reach one provider but not another, investigate recipient-side filtering, authentication and sender reputation.
+- If nobody receives emails, investigate the WordPress sending configuration first.
+:::
+
+::: outcomes What it indicates
+### Test email fails
+✕ Test
+
+Investigate the connection, authentication or server configuration.
+
+### Test succeeds but no email arrives
+✓ Test ✕ Inbox
+
+Investigate provider acceptance, delivery and spam filtering.
+
+### Test email arrives but contact forms fail
+✓ Test ✓ Inbox ✕ Forms
+
+Investigate the form plugin and its email configuration.
+
+### Everything arrives
+✓ Test ✓ Inbox ✓ Forms
+
+Nothing to fix: keep monitoring.
+:::
+
+::: routes
+### Default WordPress email sending
+WordPress → Hosting mail → ✉
+
+Depends on the hosting environment's mail configuration.
+
+### SMTP-based email sending
+WordPress → SMTP service → ✉
+
+Uses a configured external email connection to handle sending.
+:::
+
+::: numgrid
+1. Install and activate an SMTP plugin.
+2. Open its connection settings.
+3. Select SMTP or your provider's connection method.
+4. Enter the required credentials.
+5. Configure the sender name and email address.
+6. Save the connection.
+7. Send a test email.
+:::
+
+::: record DNS record
+```
+Type: TXT
+Host: _dmarc.example.com
+Value: v=DMARC1; p=none; rua=mailto:dmarc@example.com
+```
+:::
+
+::: important Important
+Don't create multiple SPF records for the same domain. Update the existing SPF policy rather than publishing a separate one.
+:::
+
+::: ticket New support ticket | To: Hosting support
+- Is outgoing PHP mail enabled?
+- Are SMTP connections permitted?
+- Which SMTP ports are supported?
+- Are there outgoing email limits?
+:::
+
+::: pull
+A good form collects the right information from the right person with the least unnecessary friction.
+:::
+
+::: toggles Form appearance | Settings
+- Field spacing
+- Label visibility
+- Button styling
+- Completed order emails (off)
+:::
+
+::: trio
+### SPF · Sender Policy Framework
+Lists the servers allowed to send email for your domain.
+
+### DKIM · DomainKeys Identified Mail
+Adds a signature that receiving servers can verify.
+
+### DMARC · Domain-based Message Authentication
+Tells servers how to handle messages that fail the checks.
+:::
+
+::: checkpoints
+- **Email generation** — Did WordPress create the message?
+- **Sending connection** — Could WordPress connect to the provider?
+- **Provider acceptance** — Did the provider accept the request?
+- **Inbox placement** — Did the message reach the inbox or spam folder?
+:::
+
+::: dashboard Provider dashboard | Check for
+- Daily or hourly sending limits.
+- API usage and quota.
+- Account suspension or verification notices.
+- SMTP authentication failures.
+:::
+
 ::: takeaways Key takeaways
 - The first thing to remember.
 - The second thing to remember.

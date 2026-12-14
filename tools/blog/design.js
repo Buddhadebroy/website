@@ -181,11 +181,19 @@
 		defs: (cards) => LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " " + c.desc : ""}`)), false, "b-defs"),
 		tradeoffs: (cards) => ICONLIST(cards.map((c) => `<strong>${c.title}</strong> ${c.desc}`), "triangle-exclamation", "b-tradeoffs"),
 		mistakes: (cards) => SECTION([LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? "<br>" + c.desc : ""}`)), true)], "b-mistakes"),
+		/* Numbered cause cards (problems, reasons, causes). */
+		causes: (cards) => cards.length >= 2 && cards.length <= 10 && cards.every((c) => textOf(c.desc) && textOf(c.desc).length <= 260) && SECTION(cards.map((c) => SECTION([H(c.title, 3), P(c.desc)], "b-cause")), "b-causes"),
+		/* Two to four terms with short names (SPF, DKIM, DMARC): the name large. */
+		trio: (cards) => cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()) && textOf(c.desc)) && ROW(cards.map((c) => SECTION([P(c.title, "b-trio-a"), P(c.desc)], "b-trio-c")), cards.length, "b-trio"),
+		/* Things to check, each a question: rows "term · question". */
+		checkpoints: (cards) => cards.length >= 3 && cards.length <= 10 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)) && textOf(c.desc).length <= 140) && BB.build.CHECKPOINTS(cards),
 	};
 	const STEP_DESIGNS = {
 		rail: (steps) => steps.length >= 2 && steps.length <= 7 && steps.every((c) => textOf(c.desc).length <= 260 && !/</.test(c.desc.replace(/<\/?(strong|em|code|a)\b[^>]*>/g, ""))) && SECTION(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-rail-step")), "b-rail"),
 		ksteps: (steps) => steps.length <= 6 && CARDS(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-card")), "b-cards b-cards-steps"),
 		numbers: (steps) => LIST(steps.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " — " + c.desc : ""}`)), true, "list-number"),
+		/* Stage cards in a grid, "Step 1" over each title. */
+		stages: (steps) => steps.length >= 3 && steps.length <= 9 && steps.every((c) => textOf(c.desc).length <= 220) && SECTION([SECTION(steps.map((c, i) => SECTION([P(`Step ${i + 1}`, "b-stage-n"), H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-stagecard")), "b-stage-grid")], "b-stages"),
 	};
 	const LIST_DESIGNS = {
 		checks: (items, label) => [...(label ? [P(label, "b-label")] : []), ICONLIST(items, "circle-check", "b-checks")],
@@ -219,6 +227,18 @@
 		tiles: (items, label) => items.length >= 3 && items.length <= 9 && items.every((x) => textOf(x).length <= 80) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-tiles")],
 		ticks: (items, label) => items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 140) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-ticks")],
 		strip: (items, label) => items.length >= 2 && items.length <= 10 && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-strip")],
+		/* Consequences: numbered cards on a dashed line. */
+		impacts: (items, label) => items.length >= 3 && items.length <= 7 && items.every((x) => textOf(x).length >= 25 && textOf(x).length <= 170) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => P(h, "b-imp")), "b-impacts")],
+		/* Numbered tiles, the last one dark. */
+		numgrid: (items, label) => items.length >= 4 && items.length <= 8 && items.every((x) => textOf(x).length <= 110) && [...(label ? [P(label, "b-label")] : []), BB.build.NUMGRID(items)],
+		/* Settings with switches. */
+		toggles: (items, label) => items.length >= 3 && items.length <= 10 && items.every((x) => textOf(x).length <= 70) && [BB.build.TOGGLES(items, label ? esc(textOf(label)) : "", "")],
+		/* A dark panel of things to look at. */
+		dashboard: (items, label) => items.length >= 3 && items.length <= 8 && items.every((x) => textOf(x).length <= 120) && [BB.build.DASHBOARD(items, label ? esc(textOf(label)) : "", "Check for")],
+		/* Questions to send someone (a host, a provider, support). */
+		ticket: (items, label) => items.length >= 3 && items.length <= 10 && [BB.build.TICKET(items, label ? esc(textOf(label)) : "Questions to ask", "")],
+		/* "If …" cases side by side. */
+		ifthen: (items, label) => items.length >= 2 && items.length <= 4 && [BB.build.IFTHEN(items, label ? esc(textOf(label)) : "")],
 	};
 	/** "0-5 km → ₹50", "Basic -> $9", "Tier 1 = 5%": { a, b }, or null. */
 	const pairOf = (h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^\s*([^→]{1,60}?)\s*(?:→|-&gt;|->|=&gt;|=>|=)\s*([\s\S]{1,80})$/); return m && textOf(m[1]) && textOf(m[2]) ? { a: m[1].trim(), b: m[2].trim() } : null; };
@@ -227,7 +247,10 @@
 	const NOTE_DESIGNS = {
 		notice: (label, paras) => NOTICE(label || noteTitle(paras), paras.map((h) => P(h))),
 		callout: (label, paras) => SECTION([...(label ? [P(label, "b-label")] : []), ...paras.map((h) => P(h))], "b-callout"),
+		important: (label, paras) => SECTION([P(label || "Important", "b-label"), ...paras.map((h) => P(h))], "b-important"),
 	};
+	/** The note looks in the order that fits the note: "Important", "Remember" … first the amber note. */
+	const noteOrder = (label) => (/^(important|remember|note|keep in mind|caution|be careful)\b/i.test(textOf(label || "")) ? ["important", "notice", "callout"] : ["notice", "callout", "important"]);
 	const noteTitle = (paras) => {
 		const m = paras[0].match(/^<strong>([^<]{2,40}?)[:.]?<\/strong>/);
 		if (m) { paras[0] = paras[0].replace(/^<strong>[^<]*<\/strong>\s*[:.—–-]?\s*/, ""); return m[1].replace(/[:.]$/, ""); }
@@ -278,7 +301,7 @@
 		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/, causes: /"b-causes"/, trio: /"b-trio"/, checkpoints: /"b-checkpoints"/, stages: /"b-stages"/, impacts: /"b-impacts"/, numgrid: /"b-numgrid"/, toggles: /"b-toggles"/, dashboard: /"b-dash"/, ticket: /"b-ticket"/, ifthen: /"b-ifthen"/, important: /"b-important"/, pull: /"b-pull"/, record: /"b-recordwin"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -340,11 +363,14 @@
 	/** The designs that MEAN what a list is (plain when they are used): questions, a to-do checklist, tags, points. */
 	const TODO = /checklist|check ?list|\bcheck\b|verify|before (you|launch|going|upgrading|updating|switching|installing)|make sure|are you ready|readiness|prepare|preparation|requirements?|to-?do|pre-?launch/i;
 	const listMeaning = (items, label, context, source) => {
-		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
+		const ctx = textOf(label) + " " + context;
+		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return /\b(ask|contact|support|provider|host(ing)?|vendor|developer|agency|team)\b/i.test(ctx) ? ["ticket", "ask", "qlist"] : ["ask", "qlist", "ticket"];
+		if (items.every((x) => /^(<strong>)?\s*if\b/i.test(x))) return ["ifthen", "strip", "rows"];
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
-		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks", "rows"];
+		if (/\b(settings?|options?|notifications?|toggles?|enable[ds]?|switch(es)?|turn (on|off))\b/i.test(ctx) && items.every((x) => textOf(x).length <= 70)) return ["toggles", "checks", "ticks"];
+		if (/b-checklist/.test(source) || TODO.test(ctx)) return ["checkbox", "dashboard", "checks", "ticks", "rows"];
 		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
-		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
+		return ["checks", "impacts", "tiles", "ticks", "strip", "rows", "numrows", "rail", "dashboard"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
@@ -426,6 +452,48 @@
 		return out.join("\n\n") + "\n";
 	}
 
+	/* ---------- numbered sub-headings ---------- */
+	// The H3s under one H2 that are a series ("10 ways to fix …", "Step 1: …", "Common mistakes"): each gets a badge
+	// from single-post.css ("FIX 01/10", "STEP 1", "01/10"): class b-series, b-of-<count> and b-series-fix / -step.
+	// A number the title already has ("Step 3:", "3.") is taken out (the badge shows it). Other H3s stay plain.
+	const SERIES_WORDS = /\b(ways?|steps?|fix(es)?|tips?|mistakes?|reasons?|things|methods?|tactics|strategies|questions?|checks?|types?|features?|practices|rules|ideas|signs|benefits|factors|stages|options|tools|errors|problems)\b/i;
+	const NUM_PREFIX = /^(?:(step|fix|tip|part|stage|no\.?|#)\s*)?(\d{1,2})(?:\s*\/\s*\d{1,2})?\s*[.:)\-–—]\s+/i;
+	const withClass = (raw, cls) => {
+		const head = raw.match(/^<!-- wp:([\w/-]+)( \{[\s\S]*?\})? -->/);
+		if (!head) return raw;
+		const attrs = head[2] ? JSON.parse(head[2].trim()) : {};
+		attrs.className = [attrs.className, cls].filter(Boolean).join(" ");
+		return raw.replace(head[0], `<!-- wp:${head[1]}${K.json(attrs)} -->`).replace(/<h3( class="([^"]*)")?/, (m, c, v) => `<h3 class="${[v, cls].filter(Boolean).join(" ")}"`);
+	};
+	function series(code) {
+		const nodes = parse(code);
+		const groups = [];
+		let cur = null;
+		for (let i = 0; i < nodes.length; i++) {
+			const n = nodes[i];
+			if (!isHead(n)) continue;
+			if (/<h2/.test(n.inner)) { cur = { h2: textOf(hHtml(n)), h3: [] }; groups.push(cur); continue; }
+			if (/<h3/.test(n.inner) && cur && !classOf(n).trim()) cur.h3.push(i);
+		}
+		const change = new Map();
+		for (const g of groups) {
+			const count = g.h3.length;
+			if (count < 3 || count > 30) continue;
+			const titles = g.h3.map((i) => textOf(hHtml(nodes[i])));
+			const numberedAll = titles.every((t) => NUM_PREFIX.test(t));
+			const inTitle = (g.h2.match(/\b(\d{1,2})\b/) || [])[1];
+			if (!(numberedAll || Number(inTitle) === count || SERIES_WORDS.test(g.h2))) continue;
+			const word = /\bfix(es|ing)?\b/i.test(g.h2) || titles.every((t) => /^fix\b/i.test(t)) ? "fix" : /\bsteps?\b|step-by-step|how to (set ?up|install|create|configure|build|add)/i.test(g.h2) || titles.every((t) => /^step\b/i.test(t)) ? "step" : "";
+			for (const i of g.h3) {
+				let raw = withClass(nodes[i].raw, `b-series b-of-${count}${word ? " b-series-" + word : ""}`);
+				raw = raw.replace(/(<h3[^>]*>)(\s*(?:<strong>)?)([\s\S]*?)(<\/h3>)/, (m, open, lead, inner, close) => open + lead + inner.replace(NUM_PREFIX, "") + close);
+				change.set(i, raw);
+			}
+		}
+		if (!change.size) return code;
+		return nodes.map((n, i) => change.get(i) || n.raw).join("\n\n") + "\n";
+	}
+
 	/* ---------- the post ---------- */
 	function design(code) {
 		const nodes = parse(code);
@@ -433,8 +501,22 @@
 		// Designs the code has already (Markdown sections, a post designed by hand) count as used.
 		const used = new Uses();
 		for (const [k, re] of Object.entries(SEEN)) for (let c = (code.match(new RegExp(re.source, "g")) || []).length; c > 0; c--) used.add(k);
+		// Each post its own order of looks: the designs that fit a piece of content are tried in an order that comes
+		// from the post's text (not always the same first design), so posts with the same structure look different.
+		// A design that MEANS the content (a ticket for questions to a host, SPF/DKIM terms …) stays first.
+		const SEED = [...textOf(code).slice(0, 3000)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+		let calls = 0;
+		const PINNED = new Set(["causes", "trio", "checkpoints", "ticket", "toggles", "ifthen", "checkbox", "ask", "important", "tradeoffs", "pairs"]);
+		const vary = (order) => {
+			if (order.length < 3) return order;
+			const head = PINNED.has(order[0]) ? [order[0]] : [];
+			const rest = order.slice(head.length);
+			const k = (SEED + 7 * calls++) % rest.length;
+			return [...head, ...rest.slice(k), ...rest.slice(0, k)];
+		};
 		const take = (designs, order, input, label) => {
 			// A design not used yet first; one used once only when none is left (each at most twice).
+			order = vary(order);
 			for (const pass of [0, 1]) {
 				for (const name of order) {
 					if (used.n(name) > pass) continue;
@@ -456,7 +538,16 @@
 			const n = nodes[i];
 			const inIntro = hasH2 && i < firstH2;
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
-			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["gloss", "reasons", "defs", "kcards"];
+			const heading = lastHeading(nodes, i);
+			// The card looks that fit the cards: short names (SPF, DKIM) → big terms; every text a question → check rows;
+			// a section about causes / problems → numbered cause cards; warnings → trade-offs.
+			const cardOrder = (cards) => {
+				const base = negative ? ["tradeoffs", "mistakes", "causes"] : ["gloss", "reasons", "defs", "kcards"];
+				if (cards && cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()))) return ["trio", ...base];
+				if (cards && cards.length >= 3 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)))) return ["checkpoints", ...base];
+				if (!negative && /\b(causes?|reasons?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base];
+				return base;
+			};
 
 			// Topic sections in a row ("What is SPF?", "What is DKIM?" …: an H3 and two to five paragraphs): one group of topic cards.
 			if (isHead(n) && /<h3/.test(n.inner) && !used.has("topics")) {
@@ -498,8 +589,36 @@
 					j++;
 				}
 				if (steps.length >= 3) {
-					const d = take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], steps);
+					const d = take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], steps);
 					if (d) { out.push(...d); i = j - 1; continue; }
+				}
+			}
+			// Two to four paragraphs in a row that each start with "If …": the cases side by side (the line before, when it
+			// ends with ":", is their title).
+			if (plainPara(n) && /^if\b/i.test(textOf(pHtml(n))) && !used.has("ifthen")) {
+				const run = [];
+				for (let j = i; j < nodes.length && plainPara(nodes[j]) && /^if\b/i.test(textOf(pHtml(nodes[j]))) && textOf(pHtml(nodes[j])).length <= 300; j++) run.push(pHtml(nodes[j]));
+				if (run.length >= 2 && run.length <= 4) {
+					let title = "";
+					const prev = out[out.length - 1];
+					const pm = prev && prev.match(/^<!-- wp:paragraph -->\n<p>([\s\S]{3,80}?:)<\/p>\n<!-- \/wp:paragraph -->$/);
+					if (pm) { out.pop(); title = pm[1]; }
+					used.add("ifthen");
+					out.push(BB.build.IFTHEN(run, title));
+					i += run.length - 1;
+					continue;
+				}
+			}
+			// A code block of "Key: value" lines (a DNS record, a config): a record window.
+			if (n.name === "code" && !used.has("record")) {
+				const text = K.unesc ? K.unesc((n.inner.match(/<code>([\s\S]*?)<\/code>/) || [, ""])[1]) : (n.inner.match(/<code>([\s\S]*?)<\/code>/) || [, ""])[1].replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&amp;/g, "&");
+				const ls = text.split("\n").filter((l) => l.trim());
+				if (ls.length >= 2 && ls.length <= 12 && ls.filter((l) => /^[\w .\-/]{1,30}:\s/.test(l)).length >= Math.ceil(ls.length * 0.6)) {
+					used.add("record");
+					const prev = out[out.length - 1];
+					const pm = prev && prev.match(/^<!-- wp:paragraph -->\n<p>([\s\S]{3,60}?):<\/p>\n<!-- \/wp:paragraph -->$/);
+					out.push(BB.build.RECORD(text.trim(), pm ? textOf(pm[1]).replace(/^(an?|the)\s+/i, "").replace(/\s+(might|may|could|would|will)\b[\s\S]*$/i, "") : "Example"));
+					continue;
 				}
 			}
 			// Two plain columns, each a list that starts with "Do" / "Don't" (or Pros / Cons …): do and don't rows.
@@ -589,6 +708,7 @@
 				const bold = pHtml(n).match(/^<strong>([^<]+(?:<(?!\/?strong)[^>]*>[^<]*)*)<\/strong>$/);
 				if (bold && t0.length >= 20 && t0.length <= 220) {
 					if (!used.has("statement")) { used.add("statement"); out.push(P(bold[1], "b-statement")); continue; }
+					if (!used.has("pull") && textOf(bold[1]).length >= 30) { used.add("pull"); out.push(P(bold[1], "b-pull")); continue; }
 					if (!used.has("keyline")) { used.add("keyline"); out.push(P(bold[1], "b-key")); continue; }
 				}
 			}
@@ -655,11 +775,11 @@
 				let j = i;
 				const leads = [];
 				for (; j < nodes.length && plainPara(nodes[j]); j++) { const l = boldLead(pHtml(nodes[j])); if (!l || textOf(l.desc).length < 12) break; leads.push(l); }
-				if (leads.length >= 2) { const d = take(CARD_DESIGNS, cardOrder, leads); if (d) { out.push(...d); i = j - 1; continue; } }
+				if (leads.length >= 2) { const d = take(CARD_DESIGNS, cardOrder(leads), leads); if (d) { out.push(...d); i = j - 1; continue; } }
 				const pairs = [];
 				for (j = i; j + 1 < nodes.length && shortTitle(nodes[j]) && plainPara(nodes[j + 1]) && textOf(pHtml(nodes[j + 1])).length >= 40; j += 2) pairs.push({ title: pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), desc: pHtml(nodes[j + 1]) });
 				if (pairs.length >= 2) {
-					const d = take(CARD_DESIGNS, cardOrder, pairs);
+					const d = take(CARD_DESIGNS, cardOrder(pairs), pairs);
 					out.push(...(d || pairs.flatMap((p) => [H(p.title, 3), P(p.desc)])));
 					i = j - 1;
 					continue;
@@ -676,7 +796,7 @@
 				for (j = i; j < nodes.length && plainPara(nodes[j]) && /^\s*(\d{1,2}|[a-h])[.)]\s+\S/.test(textOf(pHtml(nodes[j]))); j++) nums.push(pHtml(nodes[j]).replace(/^\s*(<strong>)?\s*(\d{1,2}|[a-h])[.)]\s*/, "$1"));
 				if (nums.length >= 3) {
 					const titled = nums.map((h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^([^:<]{3,60}):\s*([\s\S]{12,})$/); return m && { title: m[1], desc: m[2] }; });
-					const d = titled.every(Boolean) && take(CARD_DESIGNS, cardOrder, titled);
+					const d = titled.every(Boolean) && take(CARD_DESIGNS, cardOrder(titled), titled);
 					out.push(...(d || [LIST(nums.map((x) => LI(x)), true)]));
 					i = j - 1;
 					continue;
@@ -730,7 +850,7 @@
 				for (let j = i; j < nodes.length && plainBox(nodes[j]); j++) { const s = boxShape(nodes[j]); if (s.kind !== "card" && s.kind !== "listcard") break; if (run.length && s.kind !== run[0].kind) break; run.push(s); }
 				if (run.length >= 2 && run[0].kind === "card" && run.every((s) => s.paras.length <= 2)) {
 					const cards = run.map((s) => ({ title: s.label, desc: s.paras.map(pHtml).join("<br>") }));
-					const d = take(CARD_DESIGNS, cardOrder, cards);
+					const d = take(CARD_DESIGNS, cardOrder(cards), cards);
 					if (d) out.push(...d);
 					else run.forEach((s) => out.push(H(s.label, 3), ...s.paras.map((p) => p.raw)));
 					i += run.length - 1;
@@ -751,7 +871,7 @@
 				if (cols.length >= 2 && cols.every((s) => s.kind === "card" && s.paras.length <= 2)) {
 					const cards = cols.map((s) => ({ title: s.label, desc: s.paras.map(pHtml).join("<br>") }));
 					const steps = /b-cards-steps/.test(classOf(n));
-					const d = steps ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder, cards);
+					const d = steps ? take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder(cards), cards);
 					if (d) { out.push(...d); continue; }
 				}
 				out.push(n.raw);
@@ -786,13 +906,13 @@
 					// A to-do list ("Before upgrading, check:"): the checklist, its items as they are.
 					if (TODO.test(before + " " + textOf(label)) && !used.has("checkbox")) { out.push(...take(LIST_DESIGNS, ["checkbox"], items, label)); continue; }
 					if (items.length >= 3 && items.length <= 10 && leads.every((l) => l && textOf(l.desc).length >= 12)) {
-						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder, leads);
+						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["rail", "stages", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder(leads), leads);
 						if (d) { if (label) out.push(boxed && shape.kind === "listcard" ? H(label, 3) : P(label, "b-label")); out.push(...d); continue; }
 					}
 					// A numbered list of instructions or a flow: step looks (rows, chevrons, dots on a line, stairs, connected cards).
 					if (ordered(list) && !/b-checklist/.test(classOf(list)) && items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 220)) {
 						const flowy = items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70 && !/<strong>/.test(x)) && !items.some((x) => /^(go to|click|select|open|search|enter|choose|add|install|save|press|type|log in|sign in|activate|download|upload|copy|paste|check|review|make sure|create|set|use)\b/i.test(textOf(x)));
-						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "howto", "chain"] : ["howto", "chain"], items, label);
+						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "numgrid", "howto", "chain"] : ["howto", "numgrid", "chain"], items, label);
 						if (d) { out.push(...d); continue; }
 					}
 					const short = items.length >= 3 && items.length <= 12 && items.every((x) => textOf(x).length <= 200);
@@ -817,14 +937,14 @@
 				continue;
 			}
 			if (note) {
-				const d = take(NOTE_DESIGNS, ["notice", "callout"], note.label, note.paras);
+				const d = take(NOTE_DESIGNS, noteOrder(note.label), note.label, note.paras);
 				if (d) { out.push(...d); continue; }
 				if (note.label) out.push(H(note.label, 3));
 				out.push(...note.paras.map((h) => P(h)));
 				continue;
 			}
 			if (shape && shape.kind === "card") { // one titled box on its own
-				out.push(...(take(NOTE_DESIGNS, ["notice", "callout"], shape.label, shape.paras.map(pHtml)) || [H(shape.label, 3), ...shape.paras.map((p) => p.raw)]));
+				out.push(...(take(NOTE_DESIGNS, noteOrder(shape.label), shape.label, shape.paras.map(pHtml)) || [H(shape.label, 3), ...shape.paras.map((p) => p.raw)]));
 				continue;
 			}
 			// Dark panels and other boxes: each look once.
@@ -868,12 +988,13 @@
 				const len = textOf(h).length;
 				if (!used.has("keyline")) { used.add("keyline"); out.push(n.raw); continue; }
 				if (!used.has("statement") && len >= 20 && len <= 220) { used.add("statement"); out.push(P(h, "b-statement")); continue; }
+				if (!used.has("pull") && len >= 30 && len <= 200) { used.add("pull"); out.push(P(h, "b-pull")); continue; }
 				out.push(P(len <= 40 ? `<strong>${h}</strong>` : h));
 				continue;
 			}
 			out.push(n.raw);
 		}
-		return oneKeyLine(balance(unique(out.join("\n\n") + "\n")));
+		return series(oneKeyLine(balance(unique(out.join("\n\n") + "\n"))));
 	}
 
 	/* ---------- Markdown sections ---------- */
