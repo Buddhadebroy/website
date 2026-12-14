@@ -820,10 +820,10 @@
 				if (shortTitle(n) && t.length <= 60 && nodes[i + 1] && isHead(nodes[i + 1])) { out.push(P(pHtml(n), "b-label")); continue; }
 				// A paragraph in quotation marks: a pull quote.
 				if (quoted(t) && !used.has("pullquote")) { used.add("pullquote"); out.push(QUOTE([pHtml(n)], "", "is-style-large")); continue; }
-				// A short line between long paragraphs: the post's key line (once).
+				// A short line between long paragraphs: the post's key line (once). Story links ("Naturally, …", "So …"): plain text.
 				// A short sentence between long paragraphs (a run of text): a key-point band (twice at most).
-				if (t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
-				if (!used.has("keyline") && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
+				if (!NARR.test(t) && t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
+				if (!used.has("keyline") && !NARR.test(t) && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
 			}
 			// The closing section ("Conclusion", "Wrapping up" …): its paragraphs in the closing panel.
 			// A "Bonus:" / "Pro tip:" section: a notice.

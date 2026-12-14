@@ -1415,10 +1415,12 @@
 .sp-content :is(.b-myth, .b-ba, .b-vs, .b-dd) .wp-block-kadence-column { border-color: transparent; background-color: var(--sp-surface); background-image: none; }
 .sp-content :is(.b-card, .b-reason, .b-stage, .b-plan, .b-term, .b-define, .b-formula, .b-example, .b-box) { border-radius: var(--sp-r); }
 
-/* Key line: a solid brand band, the one place the post shouts. */
-.sp-content > p.b-key { border: 0; background: var(--sp-accent); color: var(--sp-bg); }
-.sp-content > p.b-key::before { background: var(--sp-bg) !important; color: var(--sp-accent) !important; }
-.sp-content > p.b-key :is(strong, a) { color: inherit; }
+/* Key line: no box: large text under a highlighter stroke, the ✦ badge in a soft ring beside it
+   (the solid brand band belongs to p.b-pull). */
+.sp-content > p.b-key { margin: 40px 0; padding: 4px 0 4px 72px; border: 0; border-radius: 0; background: none; color: var(--sp-head); font-size: clamp(20px, 2.3vw, 25px); font-weight: 800; line-height: 1.5; letter-spacing: -.015em; text-wrap: balance; text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--sp-accent) 22%, transparent); text-decoration-thickness: .42em; text-underline-offset: -.24em; text-decoration-skip-ink: none; }
+.sp-content > p.b-key::before { top: 0; left: 0; width: 48px; height: 48px; font-size: 20px; transform: none; outline: 6px solid var(--sp-tint); }
+.sp-content > p.b-key :is(strong, a) { color: var(--sp-accent); }
+@media (max-width: 560px) { .sp-content > p.b-key { padding: 64px 0 0; } }
 
 /* Definition: a dictionary entry on a tint, the term large. */
 .sp-content .b-define { position: relative; padding: 28px 30px; border: 0; background: var(--sp-surface-2); }
@@ -3849,10 +3851,10 @@
 				if (shortTitle(n) && t.length <= 60 && nodes[i + 1] && isHead(nodes[i + 1])) { out.push(P(pHtml(n), "b-label")); continue; }
 				// A paragraph in quotation marks: a pull quote.
 				if (quoted(t) && !used.has("pullquote")) { used.add("pullquote"); out.push(QUOTE([pHtml(n)], "", "is-style-large")); continue; }
-				// A short line between long paragraphs: the post's key line (once).
+				// A short line between long paragraphs: the post's key line (once). Story links ("Naturally, …", "So …"): plain text.
 				// A short sentence between long paragraphs (a run of text): a key-point band (twice at most).
-				if (t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
-				if (!used.has("keyline") && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
+				if (!NARR.test(t) && t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
+				if (!used.has("keyline") && !NARR.test(t) && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
 			}
 			// The closing section ("Conclusion", "Wrapping up" …): its paragraphs in the closing panel.
 			// A "Bonus:" / "Pro tip:" section: a notice.
