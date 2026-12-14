@@ -5,7 +5,7 @@ name: Pages
 on:
   push:
     branches: [main]
-    paths: ["website/**", ".github/workflows/pages.yml"]
+    paths: ["website/**", "theme/kadence-code/blog/blog-builder.html", ".github/workflows/pages.yml"]
   workflow_dispatch:
 
 permissions:
@@ -26,8 +26,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: actions/configure-pages@v5
+      # Stage website/ plus standalone tools such as the blog builder (served at /website/blog-builder/).
+      - name: Stage site
+        run: |
+          cp -r website _site
+          mkdir -p _site/blog-builder
+          cp theme/kadence-code/blog/blog-builder.html _site/blog-builder/index.html
       - uses: actions/upload-pages-artifact@v3
         with:
-          path: website
+          path: _site
       - id: deployment
         uses: actions/deploy-pages@v4
