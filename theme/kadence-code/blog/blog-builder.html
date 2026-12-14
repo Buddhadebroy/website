@@ -1156,6 +1156,210 @@
 	.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term) { transition: none; }
 	.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term):hover { transform: none; }
 }
+
+/* =========================================================================
+ * Reading layer: the sections are read first and looked at second.
+ * - Calm surfaces: hairline borders and a faint shadow; no coloured glow, no sheen.
+ * - Solid brand colour for badges, headers and numbers (gradients only where they carry meaning).
+ * - Text in every box at least 15.5–16px with a 1.6+ line height; labels readable (larger, less letter-spacing).
+ * - Cards only move on hover when they are links; static cards stay still.
+ * - Callouts share one pattern: tinted panel, accent bar on the left, a plain title.
+ * - Steps read as numbered cards with arrows, not clipped chevrons.
+ * ========================================================================= */
+.sp-content {
+	--sp-ring: color-mix(in srgb, var(--sp-line) 75%, transparent);
+	--sp-lift: 0 1px 2px rgb(16 24 40 / .04), 0 2px 8px -2px rgb(16 24 40 / .06);
+	--sp-lift-up: 0 1px 2px rgb(16 24 40 / .05), 0 10px 24px -10px rgb(16 24 40 / .16);
+	--sp-glow: none;
+	--sp-grad: linear-gradient(var(--sp-accent), var(--sp-accent));
+	--sp-darkgrad: linear-gradient(160deg, color-mix(in srgb, var(--sp-dark) 88%, var(--sp-accent)), var(--sp-dark) 70%);
+	--sp-sheen: none;
+	--sp-on-dark: color-mix(in srgb, var(--sp-bg) 88%, transparent);
+	--sp-on-dark-accent: color-mix(in srgb, var(--sp-accent) 40%, var(--sp-bg));
+}
+
+/* Rhythm: every designed section gets the same room around it. */
+.sp-content :is(.b-callout, .b-notice, .b-box, .b-dark, .b-ask, .b-mistakes, .background-white-list, .b-takeaways, .b-math, .b-tldr, .b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-score, .b-spotlight, .b-tip, .b-warn, .b-danger, .b-qa, .b-process, .b-journey, .b-stairs, .b-chain, .b-howto, .b-fields, .b-topics, .b-rail, .b-funnel, .b-duel, .b-faceoff, .b-matchup) { margin-top: 36px; margin-bottom: 36px; }
+
+/* Surfaces: no coloured glow; dark panels get a plain, soft shadow. */
+.sp-content :is(.b-takeaways, .b-dark, .b-math, .b-tldr, ul.b-band, .b-bignum),
+.sp-content .b-duel-b > .kt-inside-inner-col { box-shadow: 0 12px 28px -16px rgb(16 24 40 / .45); }
+.sp-content .b-duel > .kt-row-column-wrap { box-shadow: var(--sp-lift); }
+.sp-content .list-number { box-shadow: var(--sp-lift); }
+.sp-content :is(.b-ba, .b-vs, .b-duel) > .kt-row-column-wrap::after { box-shadow: 0 0 0 1px var(--sp-ring); }
+.sp-content .b-vs > .kt-row-column-wrap::after { background: var(--sp-dark); }
+
+/* Static cards do not move (movement says "click me"); linked cards still respond. */
+.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term):hover { transform: none; box-shadow: var(--sp-lift); }
+.sp-content :is(.b-card, .b-pick-card, .b-reason, .b-plan):has(a.kb-section-link-overlay, .b-pick-title a):hover { transform: translateY(-2px); box-shadow: var(--sp-lift-up); }
+
+/* Labels: readable at a glance. */
+/* Labels: a compact tag — a dot and small caps, tight padding, little space below. */
+.sp-content .b-label { display: inline-flex; align-items: center; gap: 6px; width: fit-content; margin-bottom: 10px; padding: 3px 9px 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; letter-spacing: .07em; line-height: 1.45; }
+.sp-content .b-label::before { content: ""; flex: none; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+.sp-content :is(.b-callout, .b-point, .b-rail, .b-key) .b-label { margin-bottom: 4px; }
+.sp-content :is(.b-callout, .b-point, .b-rail, .b-key) .b-label::before { content: none; }
+.sp-content :is(.b-tip, .b-warn, .b-danger) .b-label { margin-bottom: 4px; padding: 0; background: none; font-size: 12px; letter-spacing: .06em; line-height: 28px; }
+.sp-content :is(.b-tip, .b-warn, .b-danger) .b-label::before { content: none; }
+
+/* Text in boxes: never smaller than 15.5px, comfortable line height. */
+.sp-content :is(.b-stair, .b-j-step, .b-term, .b-plans, .b-matrix .b-quad, .b-story .b-stage, .b-field, .b-proc-step) p:not(.b-price, .b-label) { font-size: 16px; line-height: 1.6; }
+.sp-content .b-wall-q p { font-size: 17px; line-height: 1.6; }
+.sp-content .b-wall-q .b-wall-by { font-size: 14px; }
+.sp-content .b-count .b-count-label { color: var(--sp-on-dark); font-size: 15px; }
+.sp-content :is(ul.b-tiles, ul.b-strip, ul.b-ticks, ul.b-minis, ul.b-defs) > li,
+.sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) > li { font-size: 16px; line-height: 1.6; }
+.sp-content :is(.b-meter-l, .b-score-l) { font-size: 16px !important; }
+.sp-content .b-expert .b-expert-by { font-size: 15px; }
+
+/* Dark panels: brighter text for contrast. */
+.sp-content :is(.b-takeaways, .b-dark, .b-math, .b-tldr) { color: var(--sp-on-dark); }
+.sp-content :is(.b-takeaways, .b-dark, .b-math, .b-tldr) :is(p, li) { color: inherit; }
+.sp-content :is(.b-dark, .b-math, .b-tldr, .b-takeaways) .b-label { color: var(--sp-on-dark-accent); background: color-mix(in srgb, var(--sp-bg) 10%, transparent); }
+.sp-content .b-tldr { padding: 22px 26px; }
+.sp-content .b-tldr p:not(.b-label) { font-size: 17px; line-height: 1.6; }
+.sp-content .b-takeaways li::before { background: var(--sp-accent); }
+
+/* Callouts: one pattern — tinted panel, accent bar, plain title with an icon. */
+.sp-content .b-notice { border: 1px solid var(--sp-ring); border-left: 4px solid var(--sp-accent); background: var(--sp-tint); box-shadow: none; }
+.sp-content .b-notice > .kt-inside-inner-col { padding: 18px 22px; }
+.sp-content .b-notice .b-notice-title { display: flex; align-items: center; gap: 10px; padding: 0; background: none; color: var(--sp-accent); font-size: 15px; letter-spacing: .02em; text-transform: none; }
+.sp-content .b-notice .b-notice-title::before { content: "✓"; display: grid; place-items: center; flex: none; width: 24px; height: 24px; margin: 0; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 13px; }
+.sp-content .b-notice p:not(.b-notice-title), .sp-content .b-notice .b-notice-title + p { padding: 8px 0 0 34px; }
+.sp-content :is(.b-tip, .b-warn, .b-danger) { border-left-width: 4px; border-left-color: var(--sp-note); }
+.sp-content :is(.b-tip, .b-warn, .b-danger) p:not(.b-label) { color: var(--sp-head); font-size: 16.5px; }
+.sp-content .b-callout { box-shadow: none; }
+
+/* Myth: muted, not struck through (struck text is hard to read). */
+.sp-content .b-myth-bad > .kt-inside-inner-col > p:not(.b-label) { color: var(--sp-muted); text-decoration: none; }
+
+/* Tables: a quiet header the eye can scan; the brand colour as an underline. */
+.sp-content table:not(.b-compare-alt table, .b-compare-alt, .b-compare-lines table) thead tr { background: var(--sp-soft); }
+.sp-content table:not(.b-compare-alt table, .b-compare-alt, .b-compare-lines table) thead th { border-bottom: 2px solid var(--sp-accent); color: var(--sp-head); font-size: 14px; letter-spacing: .02em; }
+.sp-content .b-compare th:first-child, .sp-content .b-compare th:last-child { border-radius: 0; }
+.sp-content .b-compare tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--sp-soft) 60%, var(--sp-bg)); }
+.sp-content :is(th, td) { padding: 14px 18px; }
+
+/* Process: numbered cards with arrows (no clipped chevrons, so text never squeezes). */
+.sp-content .b-process > .kt-inside-inner-col { gap: 30px; }
+.sp-content .b-proc-step { position: relative; margin: 0; }
+.sp-content .b-proc-step > .kt-inside-inner-col,
+.sp-content .b-proc-step:first-child > .kt-inside-inner-col,
+.sp-content .b-proc-step:nth-child(n) > .kt-inside-inner-col { flex-direction: column; gap: 10px; height: 100%; min-height: 0; padding: 18px 14px 16px; border: 1px solid var(--sp-ring); border-radius: var(--sp-radius); background: var(--sp-bg); box-shadow: var(--sp-lift); color: var(--sp-head); clip-path: none; }
+.sp-content .b-proc-step > .kt-inside-inner-col::before { content: counter(sp-flow); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; background: var(--sp-tint); color: var(--sp-accent); font-size: 14px; font-weight: 800; }
+.sp-content .b-proc-step:last-child > .kt-inside-inner-col { border-color: var(--sp-accent); background: var(--sp-tint); }
+.sp-content .b-proc-step:last-child > .kt-inside-inner-col::before { background: var(--sp-accent); color: var(--sp-bg); }
+.sp-content .b-proc-step p { color: var(--sp-head); font-size: 15.5px; font-weight: 700; line-height: 1.4; }
+.sp-content .b-proc-step:not(:last-child)::after { content: "→"; position: absolute; top: 50%; right: -23px; width: 16px; color: var(--sp-accent); font-size: 18px; font-weight: 800; line-height: 1; text-align: center; transform: translateY(-50%); }
+
+/* Versus headers: solid colours. */
+.sp-content .b-vs > .kt-row-column-wrap > :first-child h3 { background: var(--sp-accent); }
+.sp-content .b-vs > .kt-row-column-wrap > :last-child h3 { background: var(--sp-dark); }
+.sp-content .b-vs .b-side h3 { font-size: 14px; letter-spacing: .05em; }
+
+/* Embeds: a soft placeholder while the video loads. */
+.sp-content .wp-embed-aspect-16-9 .wp-block-embed__wrapper { overflow: hidden; border-radius: var(--sp-radius); background: var(--sp-soft); }
+
+/* Code: solid dark. */
+.sp-content pre { background: var(--sp-dark); box-shadow: none; }
+
+@media (max-width: 767px) {
+	.sp-content .b-process > .kt-inside-inner-col { gap: 30px; }
+	.sp-content .b-proc-step > .kt-inside-inner-col, .sp-content .b-proc-step:first-child > .kt-inside-inner-col, .sp-content .b-proc-step:nth-child(n) > .kt-inside-inner-col { flex-direction: row; justify-content: flex-start; padding: 14px 18px; text-align: left; }
+	.sp-content .b-proc-step:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -25px; left: 34px; transform: none; }
+}
+
+/* =========================================================================
+ * Editorial layer: a post reads like a guide with chapters, not a wall of text.
+ * - Every <h2> is a numbered chapter (01, 02 …) with a rule above it; "On this page" shows the same numbers,
+ *   so the reader always knows where they are and how much is left.
+ * - Strong headings (H2 800, H3 700), darker body text, a slightly larger first paragraph after each chapter title.
+ * - The sections the posts use most (key point, lines, notes, fixes, marks, statement, definition) are cards with
+ *   an icon or a number, so the eye has an anchor on every screen.
+ * ========================================================================= */
+.sp-content { counter-reset: sp-ch; color: color-mix(in srgb, var(--sp-text) 78%, var(--sp-head)); }
+.sp-content strong { font-weight: 700; }
+/* Headings in a post are bold, whatever weight the brand uses for page headings. */
+.sp-content :is(h2, h3, h4, h5) { font-weight: 700; }
+
+/* Chapters */
+.sp-content h2[id] { counter-increment: sp-ch; }
+.sp-content > h2 { margin: 72px 0 18px; padding-top: 32px; border-top: 1px solid var(--sp-line); font-size: clamp(26px, 2.8vw, 34px); font-weight: 800; line-height: 1.2; letter-spacing: -.02em; }
+.sp-content > h2[id]::before { content: counter(sp-ch, decimal-leading-zero); display: grid; place-items: center; width: 44px; height: 44px; margin-bottom: 16px; border-radius: 12px; background: var(--sp-tint); color: var(--sp-accent); font-size: 16px; font-weight: 800; letter-spacing: 0; }
+.sp-content > h2:first-child { padding-top: 0; border-top: 0; }
+.sp-content > h2 + p:not([class]) { color: var(--sp-head); font-size: 19.5px; line-height: 1.7; }
+.sp-content > h3 { margin-top: 44px; font-size: clamp(20px, 2vw, 24px); font-weight: 700; letter-spacing: -.01em; }
+.sp-content > h4 { font-weight: 700; }
+
+/* "On this page": the chapter numbers. */
+.sp-toc a { display: flex; gap: 10px; }
+.sp-toc a::before { content: counter(sp-toc, decimal-leading-zero); flex: none; min-width: 20px; color: color-mix(in srgb, var(--sp-muted) 70%, transparent); font-size: .86em; font-weight: 800; font-variant-numeric: tabular-nums; line-height: inherit; }
+.sp-toc a.is-active::before, .sp-toc a:hover::before { color: var(--sp-accent); }
+.sp-toc a.is-active { background: linear-gradient(90deg, var(--sp-tint), transparent); }
+
+/* Key point: an icon badge and a bold line. */
+.sp-content .b-point { position: relative; padding: 22px 26px 22px 80px; border: 0; border-radius: var(--sp-radius); background: var(--sp-tint); }
+.sp-content .b-point::before { content: "✦"; position: absolute; top: 22px; left: 24px; display: grid; place-items: center; width: 38px; height: 38px; border-radius: 11px; background: var(--sp-accent); color: var(--sp-bg); font-size: 17px; line-height: 1; }
+.sp-content .b-point p:not(.b-label) { font-size: 19px; font-weight: 700; line-height: 1.5; }
+
+/* Lines: each a card with an arrow badge. */
+.sp-content .b-lines { border-top: 0; }
+.sp-content .b-lines > .kt-inside-inner-col { display: grid; gap: 10px; }
+.sp-content .b-line { border-bottom: 0; }
+.sp-content .b-line > .kt-inside-inner-col { padding: 14px 20px 14px 60px; border: 1px solid var(--sp-ring); border-radius: var(--sp-radius); background: var(--sp-bg); box-shadow: var(--sp-lift); }
+.sp-content .b-line > .kt-inside-inner-col::before { top: 13px; left: 18px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sp-tint); font-size: 15px; line-height: 1; }
+
+/* Notes: white cards with an accent dot. */
+.sp-content .b-note > .kt-inside-inner-col { padding: 16px 20px 16px 50px; border: 1px solid var(--sp-ring); background: var(--sp-bg); box-shadow: var(--sp-lift); }
+.sp-content .b-note > .kt-inside-inner-col::before { top: 24px; left: 22px; }
+
+/* Ruled items ("how to fix it"): numbered cards. */
+.sp-content .b-ruled { counter-reset: sp-rule; }
+.sp-content .b-ruled > .kt-inside-inner-col { gap: 10px; }
+.sp-content .b-rule-item { counter-increment: sp-rule; }
+.sp-content .b-rule-item > .kt-inside-inner-col { position: relative; padding: 14px 20px 14px 60px; border: 1px solid var(--sp-ring); border-radius: var(--sp-radius); background: var(--sp-bg); box-shadow: var(--sp-lift); }
+.sp-content .b-rule-item > .kt-inside-inner-col::before { content: counter(sp-rule); position: absolute; top: 13px; left: 18px; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 13px; font-weight: 800; }
+.sp-content .b-rule-item p { color: var(--sp-head); }
+
+/* Marks: soft cards with an accent bar, instead of bare lines. */
+.sp-content .b-marks > .kt-row-column-wrap { gap: 14px; }
+.sp-content .b-mark > .kt-inside-inner-col { height: 100%; padding: 22px 20px 18px; border: 1px solid var(--sp-ring); border-radius: var(--sp-radius); background: var(--sp-bg); box-shadow: var(--sp-lift); }
+.sp-content .b-mark > .kt-inside-inner-col::before { top: -1px; left: 20px; width: 40px; border-radius: 0 0 4px 4px; }
+.sp-content .b-mark > .kt-inside-inner-col::after { top: 18px; right: 18px; }
+.sp-content .b-mark p { color: var(--sp-head); }
+
+/* Edit rows: stronger numbers. */
+.sp-content .b-edit-row > .kt-inside-inner-col::before { color: var(--sp-accent); opacity: .55; }
+
+/* Statement: a tinted band the post is built around. */
+.sp-content p.b-statement { padding: 26px 30px 26px 36px; border-radius: var(--sp-radius); background: var(--sp-tint); font-size: clamp(21px, 2.3vw, 26px); line-height: 1.4; }
+.sp-content p.b-statement::before { top: 22px; bottom: 22px; left: 16px; background: var(--sp-accent); }
+
+/* Definition: the term large, like a dictionary entry. */
+.sp-content .b-define h3 { font-size: 26px; font-weight: 800; letter-spacing: -.01em; }
+
+/* Glossary: an accent rule on top. */
+.sp-content .b-gloss { border-top-color: var(--sp-accent); }
+
+/* Topics (steps with a short answer): the title and answer stand out. */
+.sp-content .b-topic h3 { font-weight: 800; }
+.sp-content .b-topic .b-topic-def { border-left: 3px solid var(--sp-accent); }
+
+/* Example: solid tint, no dashes. */
+.sp-content .b-example { border-style: solid; border-width: 1px; border-color: color-mix(in srgb, var(--sp-accent) 25%, var(--sp-line)); }
+
+@media (max-width: 640px) {
+	.sp-content > h2 { margin-top: 56px; padding-top: 26px; }
+	.sp-content > h2[id]::before { width: 38px; height: 38px; margin-bottom: 12px; font-size: 14px; }
+	.sp-content > h2 + p:not([class]) { font-size: 18px; }
+	.sp-content .b-point { padding: 68px 20px 20px; }
+}
+
+/* Process with 4+ steps: too many for one row of readable cards; a vertical flow instead. */
+.sp-content .b-process:is(.b-n4, .b-n5, .b-n6) > .kt-inside-inner-col { grid-auto-flow: row; grid-auto-columns: auto; gap: 26px; }
+.sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step > .kt-inside-inner-col { flex-direction: row; justify-content: flex-start; gap: 14px; padding: 14px 20px; text-align: left; }
+.sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:not(:last-child)::after { content: "↓"; top: auto; right: auto; bottom: -23px; left: 36px; transform: none; }
+.sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step p { font-size: 16.5px; }
 </style>
 </head>
 <body>

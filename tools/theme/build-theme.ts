@@ -420,11 +420,30 @@ export function writeImport(site: string, dataDir: string) {
  *     (above site.vendor, below the shared CSS); the ones after the shared ones stay unnested, so they win as before.
  * Astra's own script (assets/themes/astra/…js) is dropped: Astra loads it, and twice would bind its menu twice.
  */
+/**
+ * Site component classes that WordPress also puts on its own elements: body.blog (the posts page), body.tag (a tag
+ * archive) and article.post (every post, post_class()). A site rule like `.blog { display: grid }` would then lay out
+ * the whole <body> of the blog page. Each such class in a selector gets a guard so it only matches the site's own
+ * markup: .blog → .blog:not(body), .post → .post:not(.type-post).
+ */
+const WP_CLASS_GUARD: Record<string, string> = { blog: ":not(body)", tag: ":not(body)", post: ":not(.type-post)" };
+function guardWpClasses(css: string): string {
+  if (!/\.(blog|tag|post)(?![\w-])/.test(css)) return css;
+  const root = postcss.parse(css);
+  root.walkRules((r) => {
+    if (r.parent?.type === "atrule" && /keyframes/i.test((r.parent as postcss.AtRule).name)) return;
+    r.selector = r.selector.replace(/\.(blog|tag|post)(?![\w-])(?!:not\()/g, (m, c: string) => m + WP_CLASS_GUARD[c]);
+  });
+  return root.toString();
+}
+
 function normalizeAssets(site: string, stage: string, pages: Record<string, PageAssets>, shared: PageAssets | { css: string[]; js: string[] }) {
   const local = (f: string) => !isExternal(f) && existsSync(join(stage, f));
   const framework = (f: string) => /^assets\/(themes\/astra|plugins\/kadence-blocks|wp-includes)\//.test(f);
   const dropped = (f: string) => /^assets\/themes\/astra\/.+\.js$/.test(f);
   const all = new Set<string>();
+  // A site copied from WordPress (it ships Astra's/Kadence's own CSS) means body.blog / .post in its rules: no guard.
+  const wpCopy = Object.values(pages).some((p) => p.css.some(framework));
   const rebase = (css: string, from: string, to: string) =>
     css.replace(/url\(\s*(["']?)(?!data:|https?:|\/|#|%23)([^"')]+)\1\s*\)/g, (_m, q: string, u: string) => `url(${q}${posix.relative(posix.dirname(to), posix.normalize(posix.join(posix.dirname(from), u)))}${q})`);
   const writeCss = (to: string, files: string[], layerOf: (f: string) => string) => {
@@ -432,7 +451,7 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
       const parts = files.map((f) => {
         const file = join(stage, f.replace(/\.css$/, ext));
         if (!existsSync(file)) return "";
-        let css = rebase(readFileSync(file, "utf8"), f, to).replace(/@charset\s+["'][^"']*["'];?/gi, "");
+        let css = (wpCopy ? (x: string) => x : guardWpClasses)(rebase(readFileSync(file, "utf8"), f, to).replace(/@charset\s+["'][^"']*["'];?/gi, ""));
         const layer = ext === ".css" ? layerOf(f) : "";
         if (layer) css = css.replace(/@layer site\s*\{/g, `@layer site.${layer} {`);
         return `/* ${f.replace(/^assets\//, "")} */\n${css}`;

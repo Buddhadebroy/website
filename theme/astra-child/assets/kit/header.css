@@ -267,3 +267,17 @@
 #masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons .button { flex: 0 1 auto; }
 /* No grey loading overlay over the panel while WooCommerce refreshes it. */
 #masthead .ast-site-header-cart .blockUI.blockOverlay { display: none !important; }
+
+/*
+ * The first section runs behind a see-through sticky header (header.js, body.kit-under-header). At the top of the
+ * page the header is fully clear, so the hero's background shows without a band; once the page scrolls
+ * (#masthead.scrolled) the brand's own header background and blur come back.
+ */
+.kit-under-header #page #masthead { transition: background-color .25s ease, backdrop-filter .25s ease, -webkit-backdrop-filter .25s ease; }
+.kit-under-header #page #masthead:not(.scrolled) { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/*
+ * A logo drawn on white would show as a white box on the clear header: the header blends into the hero (multiply:
+ * white disappears, dark text and buttons stay). Not while it is in use (hover, keyboard, an open menu), so menus
+ * and panels stay solid.
+ */
+.kit-under-header #page #masthead:not(.scrolled):not(:hover):not(:focus-within):not(:has(.open, .toggled, [aria-expanded="true"])) { mix-blend-mode: multiply; }
