@@ -1,6 +1,6 @@
 # DualCube (brand assets only)
 
-Not a website yet: no pages and no `site.config.ts`, so the build tools skip this folder.
+Not a website yet: no pages and no `site.config.ts`, so the build tools skip this folder. `index.html` shows the brand (logo, colours, font) on the GitHub Pages site.
 Taken from dualcube.com.
 
 ## Files
