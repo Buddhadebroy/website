@@ -153,6 +153,31 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: topics` | stacked topic cards `b-topics` | "What is X?" runs |
 | `::: tip` / `warning` / `danger` | green / amber / red note `b-tip` `b-warn` `b-danger` | notes |
 | `::: qa` | question mark card `b-qa` | one question, one answer |
+| `::: guide` | "In this guide" chips `b-guide` | what the post covers |
+| `::: impacts` | numbered cards on a dashed line `b-impacts` | consequences |
+| `::: stages` | stage cards with a top bar, two groups and a legend `b-stages` | a process in stages |
+| `::: codenote` | dark code bar + explanation `b-codenote` | what a function returns |
+| `::: causes` | numbered cause cards with a tag `b-causes` | causes of a problem |
+| `::: ifthen` | "If" cases side by side `b-ifthen` | what a result means |
+| `::: outcomes` | status pills + meaning `b-outcomes` | test results |
+| `::: routes` | two flows compared `b-routes` | default vs better way |
+| `::: numgrid` | numbered tiles, last one dark `b-numgrid` | short steps |
+| `::: record` | dark window of `Key: value` lines `b-recordwin` | DNS records, config |
+| `::: important` | amber note `b-important` | an important note |
+| `::: ticket` | questions with ? badges `b-ticket` | questions for a host / support |
+| `::: pull` | banner quote `b-pull` | the sentence to remember |
+| `::: toggles` | settings with switches `b-toggles` | settings |
+| `::: trio` | big-name term cards `b-trio` | SPF / DKIM / DMARC |
+| `::: checkpoints` | numbered "term · question" rows `b-checkpoints` | what to check |
+| `::: dashboard` | dark list with dots `b-dash` | what to look at |
+
+**Headings:** main headings (H2) have no numbers. The H3s under one H2 that are a series ("10 ways to fix …", "6 steps",
+mistakes, tips) get a badge from the theme: "FIX 01/10", "STEP 1", "01/10" (classes `b-series b-of-<n>`,
+`b-series-fix` / `b-series-step`); a number typed in the title ("1.", "Step 1:") is removed.
+
+**Not a fixed order:** the design step chooses each section's design from what the content is (causes, consequences,
+questions for a host, a DNS record, settings, "If …" cases, SPF/DKIM terms …) and, where several designs fit, tries
+them in an order that comes from the post's own text, so two posts with the same structure do not look the same.
 
 **Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, plain headings and text.
 

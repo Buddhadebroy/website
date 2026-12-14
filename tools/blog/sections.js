@@ -22,6 +22,12 @@
  *   ::: glossary             .b-gloss       term left, meaning right (rows)
  *   ::: howto                .b-howto       numbered instruction rows        ::: fields   .b-fields   setting · meaning · example
  *   ::: topics               .b-topics      stacked topic cards ("### What is X?" + short paragraphs)
+ *   Designs of the VuloMail / VuloForm guides:
+ *   ::: guide  .b-guide (chips)   ::: impacts  .b-impacts   ::: stages A | B  .b-stages   ::: codenote  .b-codenote
+ *   ::: causes .b-causes          ::: ifthen   .b-ifthen    ::: outcomes      .b-outcomes ::: routes    .b-routes
+ *   ::: numgrid .b-numgrid        ::: record   .b-recordwin ::: important     .b-important ::: ticket   .b-ticket
+ *   ::: pull   p.b-pull           ::: toggles  .b-toggles   ::: trio          .b-trio     ::: checkpoints .b-checkpoints
+ *   ::: dashboard .b-dash
  */
 (function (root) {
 	"use strict";

@@ -93,6 +93,23 @@ featured image: <URL if I gave one, else leave empty>
 | `::: topics` | a run of "What is X?" explanations (2 or more) | `### Topic` + 2–5 short paragraphs (the first is the short answer) |
 | `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
 | `::: qa` | one question and its answer | line 1 the question, then the answer |
+| `::: guide In this guide` | what the post covers, as chips (after the intro) | `- [Topic](#anchor)` |
+| `::: impacts` | consequences or effects, numbered on a line | `-` items (one sentence each) |
+| `::: stages Group A \| Group B` | the stages of a process as cards; `---` starts the second group | `### Stage title` + text; a line of `` `tags` `` only = pills |
+| `::: codenote` | a code fact and what it means | line 1 `` `code` `` + a few words, then the explanation |
+| `::: causes` | the causes of a problem, numbered | `### Cause · Tag` + one sentence |
+| `::: ifthen Title:` | "If …" cases side by side | `- If …, …` (2–4) |
+| `::: outcomes What it indicates` | results of a test and what each means | `### Result` + `✓ Test ✕ Inbox` + text |
+| `::: routes` | two ways compared as flows (the last is the better one) | `### Name` + `A → B → C` + text |
+| `::: numgrid` | 4–8 short numbered steps as tiles (the last one stands out) | `1. Step` |
+| `::: record Title` | a record or config (DNS, settings) | `Key: value` lines in a code block |
+| `::: important Label` | an important amber note | text |
+| `::: ticket Title \| To: Who` | questions to ask someone (host, provider, support) | `- Question?` |
+| `::: pull` | the sentence to remember, in a banner (once) | one sentence |
+| `::: toggles Title \| Settings` | settings to switch on (`(off)` at the end: off) | `- Setting name` |
+| `::: trio` | 2–4 terms with short names (SPF, DKIM, DMARC) | `### SPF · Sender Policy Framework` + text |
+| `::: checkpoints` | things to check, each a question | `- **Stage** — Question?` |
+| `::: dashboard Title \| Check for` | what to look at in a dashboard or log | `-` items |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
 | `::: faq Frequently asked questions` | the FAQ (always last; becomes the VuloPilot FAQ widget) | `### Question?` + answer, 3–6 questions |
 
@@ -116,6 +133,11 @@ featured image: <URL if I gave one, else leave empty>
   `howto`, `rail`, `process`, `journey`, `split`, `callout`, `tip`, `example`, `define`, `statement`, `dosdonts`, `qa`.
   Turn a table of 2 columns into `terms` or `fields` only once; otherwise write it as sentences.
 - Never leave a list of questions or points as a bare `-` list.
+- Main headings (`##`) have no numbers ("Part 1", "1."). When a part lists a series of `###` items (10 ways, 6 steps,
+  fixes, mistakes), write the `###` titles without numbers: the theme numbers them ("FIX 01/10", "STEP 1", "01/10").
+- Choose each section from what the content IS (causes → `causes`, consequences → `impacts`, questions for a host →
+  `ticket`, a DNS record → `record`, settings → `toggles`, "If …" cases → `ifthen`), not from a fixed order: two posts
+  should not have the same sequence of sections.
 - Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
 
 My draft:

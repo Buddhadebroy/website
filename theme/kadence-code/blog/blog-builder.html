@@ -1723,7 +1723,7 @@
 .sp-content .b-recordwin { overflow: hidden; border-radius: var(--sp-card-r); background: var(--sp-dark); }
 .sp-content .b-recordwin > .kt-inside-inner-col { padding: 0; }
 .sp .sp-content .b-record-t { margin: 0; padding: 12px 18px; border-bottom: 1px solid color-mix(in srgb, var(--sp-bg) 10%, transparent); color: color-mix(in srgb, var(--sp-bg) 50%, transparent); font-size: 11.5px; letter-spacing: .1em; line-height: 1.5; text-transform: uppercase; }
-.sp-content .b-record-t::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 46px; border-radius: 50%; background: color-mix(in srgb, var(--sp-bg) 28%, transparent); box-shadow: 15px 0 0 color-mix(in srgb, var(--sp-bg) 28%, transparent), 30px 0 0 color-mix(in srgb, var(--sp-bg) 28%, transparent); vertical-align: 0; }
+.sp-content .b-record-t::before { content: ""; display: inline-block; width: 39px; height: 9px; margin-right: 16px; background: radial-gradient(circle, color-mix(in srgb, var(--sp-bg) 30%, transparent) 4px, transparent 4.5px) 0 0 / 15px 9px repeat-x; vertical-align: 0; }
 .sp .sp-content .b-recordwin pre { margin: 0; padding: 18px 22px 22px; border-radius: 0; background: transparent; color: var(--sp-bg); font-size: 14.5px; line-height: 1.9; white-space: pre-wrap; }
 .sp-content .b-recordwin pre strong { color: color-mix(in srgb, var(--sp-accent) 40%, var(--sp-bg)); font-weight: 500; }
 
@@ -1816,6 +1816,7 @@
 	.sp .sp-content .b-cp-d { grid-column: 2; }
 	.sp .sp-content p.b-pull { padding: 56px 22px 22px; }
 	.sp-content .b-route-flow { flex-wrap: wrap; row-gap: 8px; }
+	.sp-content :is(.b-routes, .b-trio) > .kt-row-column-wrap { grid-template-columns: minmax(0, 1fr) !important; }
 	.sp .sp-content .b-impacts .b-imp { margin-left: 34px; }
 	.sp-content .b-impacts .b-imp::before { left: -36px; }
 	.sp-content .b-impacts .b-imp:not(:last-child)::after { left: -22px; }
@@ -2661,6 +2662,12 @@
  *   ::: glossary             .b-gloss       term left, meaning right (rows)
  *   ::: howto                .b-howto       numbered instruction rows        ::: fields   .b-fields   setting · meaning · example
  *   ::: topics               .b-topics      stacked topic cards ("### What is X?" + short paragraphs)
+ *   Designs of the VuloMail / VuloForm guides:
+ *   ::: guide  .b-guide (chips)   ::: impacts  .b-impacts   ::: stages A | B  .b-stages   ::: codenote  .b-codenote
+ *   ::: causes .b-causes          ::: ifthen   .b-ifthen    ::: outcomes      .b-outcomes ::: routes    .b-routes
+ *   ::: numgrid .b-numgrid        ::: record   .b-recordwin ::: important     .b-important ::: ticket   .b-ticket
+ *   ::: pull   p.b-pull           ::: toggles  .b-toggles   ::: trio          .b-trio     ::: checkpoints .b-checkpoints
+ *   ::: dashboard .b-dash
  */
 (function (root) {
 	"use strict";
@@ -3047,6 +3054,12 @@
  *   other boxes                                          → .b-box → .b-outline → plain
  *   a short title-like p.b-key                           → an H3 heading;   the first plain paragraph → p.b-lead
  * Markdown sections it adds (tools/blog/blog-template.md): ::: pick, ::: links.
+ *
+ * Content-led, not a fixed order: designs that MEAN the content come first (causes → .b-causes, SPF/DKIM-style terms →
+ * .b-trio, check questions → .b-checkpoints, questions for a host → .b-ticket, settings → .b-toggles, "If …" cases →
+ * .b-ifthen, "Key: value" code → .b-recordwin, "Important" notes → .b-important); where several designs fit, they are
+ * tried in an order that comes from the post's own text (vary()), so posts with the same structure look different.
+ * Sub-headings: the H3s of one H2 that are a series get b-series b-of-<n> (+ b-series-fix / -step): see series().
  */
 (function (root) {
 	"use strict";
@@ -3528,7 +3541,7 @@
 		// A design that MEANS the content (a ticket for questions to a host, SPF/DKIM terms …) stays first.
 		const SEED = [...textOf(code).slice(0, 3000)].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
 		let calls = 0;
-		const PINNED = new Set(["trio", "checkpoints", "ticket", "toggles", "ifthen", "checkbox", "ask", "important", "tradeoffs", "pairs"]);
+		const PINNED = new Set(["causes", "trio", "checkpoints", "ticket", "toggles", "ifthen", "checkbox", "ask", "important", "tradeoffs", "pairs"]);
 		const vary = (order) => {
 			if (order.length < 3) return order;
 			const head = PINNED.has(order[0]) ? [order[0]] : [];
@@ -3564,10 +3577,10 @@
 			// The card looks that fit the cards: short names (SPF, DKIM) → big terms; every text a question → check rows;
 			// a section about causes / problems → numbered cause cards; warnings → trade-offs.
 			const cardOrder = (cards) => {
-				const base = negative ? ["tradeoffs", "mistakes", "causes"] : ["gloss", "reasons", "causes", "defs", "kcards"];
+				const base = negative ? ["tradeoffs", "mistakes", "causes"] : ["gloss", "reasons", "defs", "kcards"];
 				if (cards && cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()))) return ["trio", ...base];
 				if (cards && cards.length >= 3 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)))) return ["checkpoints", ...base];
-				if (!negative && /\b(causes?|reasons?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base.filter((x) => x !== "causes")];
+				if (!negative && /\b(causes?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base];
 				return base;
 			};
 

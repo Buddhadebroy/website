@@ -25,6 +25,12 @@
  *   other boxes                                          → .b-box → .b-outline → plain
  *   a short title-like p.b-key                           → an H3 heading;   the first plain paragraph → p.b-lead
  * Markdown sections it adds (tools/blog/blog-template.md): ::: pick, ::: links.
+ *
+ * Content-led, not a fixed order: designs that MEAN the content come first (causes → .b-causes, SPF/DKIM-style terms →
+ * .b-trio, check questions → .b-checkpoints, questions for a host → .b-ticket, settings → .b-toggles, "If …" cases →
+ * .b-ifthen, "Key: value" code → .b-recordwin, "Important" notes → .b-important); where several designs fit, they are
+ * tried in an order that comes from the post's own text (vary()), so posts with the same structure look different.
+ * Sub-headings: the H3s of one H2 that are a series get b-series b-of-<n> (+ b-series-fix / -step): see series().
  */
 (function (root) {
 	"use strict";
@@ -545,7 +551,7 @@
 				const base = negative ? ["tradeoffs", "mistakes", "causes"] : ["gloss", "reasons", "defs", "kcards"];
 				if (cards && cards.length >= 2 && cards.length <= 4 && cards.every((c) => /^[A-Z0-9][A-Z0-9-]{1,7}$/.test(textOf(c.title).trim()))) return ["trio", ...base];
 				if (cards && cards.length >= 3 && cards.every((c) => /\?\s*$/.test(textOf(c.desc)))) return ["checkpoints", ...base];
-				if (!negative && /\b(causes?|reasons?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base];
+				if (!negative && /\b(causes?|why|problems?|issues?|errors?|fail\w*)\b/i.test(heading)) return ["causes", ...base];
 				return base;
 			};
 
