@@ -42,6 +42,78 @@ ${items}
 
 const DEMO = "http://multivendordemo.com/catalogx/";
 
+/** Release notes from src/data/changelog.txt (the plugin readme's changelog, newest first). */
+type Release = { v: string; date: string; compat: string[]; items: { type: string; text: string; ref: string }[] };
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const day = (d: string) => { const [y, m, dd] = d.split("-").map(Number); return `${MONTHS[m - 1]} ${dd}, ${y}`; };
+const vid = (v: string) => "v" + v.split(".").join("-");
+
+function changelog(ctx: SiteContext) {
+  const txt = ctx.read("data/changelog.txt");
+  const req = (k: string) => (txt.match(new RegExp(`^${k}:\\s*(.+)$`, "m")) || [, ""])[1]!.trim();
+  const rels: Release[] = [];
+  for (const line of txt.split(/\r?\n/)) {
+    const h = line.match(/^=\s*([\d.]+)\s*-\s*(\d{4}-\d{2}-\d{2})\s*=$/);
+    if (h) { rels.push({ v: h[1], date: h[2], compat: [], items: [] }); continue; }
+    const it = line.match(/^\*\s*(\w+)\s*-\s*(.+)$/);
+    if (!it || !rels.length) continue;
+    const r = rels[rels.length - 1];
+    let text = it[2].trim().replace(/\.{2,}$/, ".");
+    const c = text.match(/^Compatibility (?:of|with) (WordPress|WooCommerce) (\d+(?:\.\d+)*)\.?$/i);
+    if (c) { r.compat.push(`${c[1]} ${c[2]}`); continue; }
+    const ref = (text.match(/\s*#(\d+)\.?$/) || [, ""])[1]!;
+    if (ref) text = text.replace(/\s*#\d+\.?$/, "").replace(/([^.])$/, "$1.");
+    const type = /security/i.test(text) ? "Security" : it[1];
+    r.items.push({ type, text: amp(text), ref });
+  }
+  return { rels, wp: req("Requires at least"), tested: req("Tested up to"), php: req("Requires PHP") };
+}
+
+const RN_TYPE: Record<string, string> = { Added: "add", Fixed: "fix", Updated: "upd", Enhanced: "enh", Security: "sec" };
+
+function releaseNotes(ctx: SiteContext) {
+  const { rels, wp, tested, php } = changelog(ctx);
+  const latest = rels[0];
+  const major = (v: string) => /^\d+\.\d+\.0$/.test(v);
+  const cards = rels
+    .map((r, k) => {
+      const items = r.items
+        .map((x) => `<li><span class="rn-t ${RN_TYPE[x.type] || "upd"}">${x.type}</span><p>${x.text}${x.ref ? ` <small class="rn-ref">#${x.ref}</small>` : ""}</p></li>`)
+        .join("");
+      const compat = r.compat.length ? `<div class="rn-compat"><span>{i:check} Compatible with</span>${r.compat.map((c) => `<b>${c}</b>`).join("")}</div>` : "";
+      const tags = (k === 0 ? '<em class="pill ok">Latest</em>' : "") + (major(r.v) ? '<em class="pill">Major release</em>' : "");
+      return `
+      <article class="rn-rel rv" id="${vid(r.v)}">
+        <div class="rn-when"><span class="rn-dot" aria-hidden="true"></span><time datetime="${r.date}">${day(r.date)}</time></div>
+        <div class="rn-card">
+          <div class="rn-hd"><h2>Version ${r.v}</h2>${tags}</div>
+          ${items ? `<ul class="rn-items">${items}</ul>` : ""}
+          ${compat}
+        </div>
+      </article>`;
+    })
+    .join("");
+  const years = [...new Set(rels.map((r) => r.date.slice(0, 4)))];
+  const jump = years
+    .map((y) => `<div class="rn-yr"><b>${y}</b>${rels.filter((r) => r.date.startsWith(y)).map((r) => `<a href="#${vid(r.v)}">${r.v}</a>`).join("")}</div>`)
+    .join("");
+  // The hero card: the latest version, then the newest changes across recent releases.
+  const recent = rels.flatMap((r) => r.items.map((x) => ({ ...x, v: r.v }))).slice(0, 4);
+  const top = recent.map((x) => `<li><span class="rn-t ${RN_TYPE[x.type] || "upd"}">${x.type}</span><span>${x.text.length > 70 ? x.text.slice(0, 68).replace(/\s+\S*$/, "") + "…" : x.text}</span><em>${x.v}</em></li>`).join("");
+  return {
+    "{RN_LATEST_ID}": vid(latest.v),
+    "{RN_LATEST}": latest.v,
+    "{RN_DATE}": day(latest.date),
+    "{RN_COUNT}": String(rels.length),
+    "{RN_WP}": wp,
+    "{RN_TESTED}": tested,
+    "{RN_PHP}": php,
+    "{RN_ART}": `<div class="rn-now"><div class="rn-now-hd"><span class="ico">{i:sparkle}</span><div><b>CatalogX ${latest.v}</b><small>Released ${day(latest.date)}</small></div><em class="pill ok">Latest</em></div>${latest.compat.length ? `<div class="rn-now-ok">{i:check} Compatible with ${latest.compat.join(" · ")}</div>` : ""}<b class="rn-now-t">Recent changes</b><ul>${top}</ul></div>`,
+    "{RN_JUMP}": jump,
+    "{RN_LIST}": cards,
+  };
+}
+
 function modulePage(m: Module, ctx: SiteContext) {
   const fs = rows(ctx).filter((r) => m.cats.includes(r[0]) && (!m.only?.length || m.only.includes(r[3])));
   const nf = fs.filter((r) => r[1] === "free").length;
@@ -148,6 +220,8 @@ const PAGES: Page[] = [
   { file: "blog.html", src: "blog", title: "Blog | CatalogX", desc: "Guides, comparisons and ideas for WooCommerce catalog, quote and wholesale stores.", nav: "res" },
   { file: "support.html", src: "support", title: "Support | CatalogX", desc: "Get help with CatalogX: docs, community forum and priority support for Pro customers.", nav: "res" },
   { file: "contact.html", src: "contact", title: "Contact Us | CatalogX", desc: "Talk to the CatalogX team about sales, support or partnerships.", nav: "res" },
+  { file: "release-notes.html", src: "release-notes", title: "Release Notes | CatalogX", desc: "What changed in every CatalogX version: new features, fixes and WordPress and WooCommerce compatibility updates.", nav: "res" },
+  { file: "support-policy.html", src: "support-policy", title: "Support Policy | CatalogX", desc: "How CatalogX support works: support hours, channels, what is covered and how to get the fastest answer.", nav: "res" },
   { file: "about.html", src: "about", title: "About Us | CatalogX", desc: "CatalogX is built by the team behind MultiVendorX to help WooCommerce stores sell with catalogs, enquiries and quotes.", nav: "" },
 ];
 
@@ -164,6 +238,7 @@ export default defineSite({
       src = "module";
     } else {
       body = ctx.read(`pages/${src}.html`).split("{FEATURES}").join(features(ctx));
+      if (src === "release-notes") for (const [k, v] of Object.entries(releaseNotes(ctx))) body = body.split(k).join(v);
     }
     for (const part of ctx.list("partials").filter((f) => f.endsWith(".html"))) {
       body = body.split(`{${part.replace(/\.html$/, "").toUpperCase()}}`).join(ctx.read(`partials/${part}`));
