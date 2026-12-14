@@ -580,7 +580,7 @@
 		// A heading right before a section that starts with the same heading (the FAQ adds its own): once.
 		const headText = (b) => { const m = /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>([\s\S]*?)<\/h[1-6]>/.exec(b); return m ? textOf(m[1]).toLowerCase() : null; };
 		code = code.filter((b, i) => { const t = headText(b); return !(t && /^<!-- wp:kadence\/advancedheading[^>]*-->\n<h[1-6][^>]*>[\s\S]*?<\/h[1-6]>\n<!-- \/wp:kadence\/advancedheading -->$/.test(b) && i + 1 < code.length && headText(code[i + 1]) === t); });
-		return { code: code.join("\n\n") + "\n", notes: w.notes };
+		return { code: code.join("\n\n").replace(/<!-- wp:list(?: \{[^}]*\})? -->\n<(ul|ol)[^>]*><\/\1>\n<!-- \/wp:list -->\n*/g, "") + "\n", notes: w.notes };
 	}
 
 	/* ---------- Markdown (tools/blog/blog-template.md) ---------- */

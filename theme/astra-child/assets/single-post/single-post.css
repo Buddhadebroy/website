@@ -969,3 +969,22 @@
 .sp-content .b-note > .kt-inside-inner-col { position: relative; padding: 14px 18px 14px 44px; border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-content .b-note > .kt-inside-inner-col::before { content: ""; position: absolute; top: 22px; left: 18px; width: 10px; height: 10px; border-radius: 50%; background: var(--sp-accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--sp-accent) 20%, transparent); }
 .sp-content .b-note p { margin: 0; font-size: 16.5px; line-height: 1.6; }
+
+/* Flat looks (no boxes): used after a post has its fill of cards and tables. */
+.sp-content :is(.b-marks, .b-edit, .b-ruled) { margin: 32px 0; }
+.sp-content .b-marks > .kt-row-column-wrap { gap: 28px; }
+.sp-content .b-mark > .kt-inside-inner-col { padding-top: 14px; border-top: 3px solid var(--sp-accent); }
+.sp-content .b-mark :is(h3, h4) { margin: 0 0 8px; font-size: 19px; }
+.sp-content .b-mark p { margin: 0 0 8px; font-size: 16px; line-height: 1.65; }
+.sp-content .b-edit { counter-reset: sp-edit; }
+.sp-content .b-edit-row { counter-increment: sp-edit; margin: 0; border-bottom: 1px solid var(--sp-line); }
+.sp-content .b-edit-row:first-child { border-top: 1px solid var(--sp-line); }
+.sp-content .b-edit-row > .kt-inside-inner-col { position: relative; padding: 18px 8px 18px 84px; }
+.sp-content .b-edit-row > .kt-inside-inner-col::before { content: counter(sp-edit, decimal-leading-zero); position: absolute; top: 14px; left: 8px; color: color-mix(in srgb, var(--sp-accent) 35%, var(--sp-bg)); font-size: 40px; font-weight: 800; line-height: 1; letter-spacing: -.04em; }
+.sp-content .b-edit-row :is(h3, h4) { margin: 0 0 6px; font-size: 19px; }
+.sp-content .b-edit-row p { margin: 0 0 6px; font-size: 16px; line-height: 1.65; }
+.sp-content .b-ruled > .kt-inside-inner-col { display: grid; gap: 22px; }
+.sp-content .b-rule-item > .kt-inside-inner-col { padding-left: 20px; border-left: 4px solid var(--sp-accent); }
+.sp-content .b-rule-item .b-rule-t { margin: 0 0 4px; color: var(--sp-accent); font-size: 18px; font-weight: 800; line-height: 1.35; }
+.sp-content .b-rule-item p { margin: 0 0 6px; font-size: 16px; line-height: 1.65; }
+.sp-content .b-rule-item > .kt-inside-inner-col > :last-child { margin-bottom: 0; }

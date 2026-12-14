@@ -356,6 +356,72 @@
 		});
 	};
 
+
+	/* ---------- the look budget: not a post of cards and tables ---------- */
+	const MAX_BOXES = 2;   // card-like groups (cards, terms, topics, reasons, tiles …) in one post
+	const MAX_TABLES = 2;  // tables with a design (the others become flat text)
+	const BOX_CLASS = /(^|\s)(b-cards|b-numcards|b-terms|b-topics|b-reasons|b-tiles|b-ticks|b-pillars|b-minis|b-layers|b-plans|b-matrix|b-stack)(\s|$)/;
+	/** The blocks of a node's content as { title, body[] }: a heading (or a short first line) and what follows. */
+	const itemOf = (col) => {
+		const kids = col.children.filter((c) => c.name !== "kadence/iconlist" && !(isPara(c) && !textOf(pHtml(c))) && !(isList(c) && !listItems(c) && !c.children.length));
+		let title = "", body = kids;
+		if (kids[0] && (isHead(kids[0]) || (isPara(kids[0]) && textOf(pHtml(kids[0])).length <= 90 && !/[.!?]$/.test(textOf(pHtml(kids[0])))))) { title = isHead(kids[0]) ? hHtml(kids[0]) : pHtml(kids[0]); body = kids.slice(1); }
+		return { title: title.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), body: body.map((b) => b.raw) };
+	};
+	/** Flat looks (no boxes): columns under a rule, numbered rows, a ruled list. */
+	const FLAT = [
+		(it) => ROW(it.map((x) => SECTION([...(x.title ? [H(x.title, 3)] : []), ...x.body], "b-mark")), it.length === 4 ? 2 : Math.min(3, it.length), "b-marks"),
+		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [H(x.title, 3)] : []), ...x.body], "b-edit-row")), "b-edit"),
+		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [P(x.title, "b-rule-t")] : []), ...x.body], "b-rule-item")), "b-ruled"),
+	];
+	/** The flat look for a group: numbered rows only when the titles carry no numbers of their own. */
+	const pick = (items, n) => { const numbered = items.some((x) => /^(step\s*\d|\d+[.)]|\d+\s)/i.test(textOf(x.title || ""))); const k = (n === undefined ? 0 : n) % 3; return numbered && k === 1 ? 2 : k; };
+	function balance(code) {
+		const nodes = parse(code);
+		const out = [];
+		let boxes = 0, tables = 0, flatN = 0, prevBox = false;
+		for (const n of nodes) {
+			const c = classOf(n);
+			// Card-like groups: the first MAX_BOXES stay; later ones are flat (consecutive rows of one group count once).
+			const isBoxy = (n.name === "kadence/rowlayout" || n.name === "kadence/column" || n.name === "list") && BOX_CLASS.test(c);
+			if (isBoxy) {
+				const same = prevBox && /(^|\s)b-terms(\s|$)/.test(c);
+				prevBox = /(^|\s)b-terms(\s|$)/.test(c);
+				if (same) { out.push(n.raw); continue; }
+				if (++boxes <= MAX_BOXES) { out.push(n.raw); continue; }
+				if (n.name === "list") {
+					const its = listItems(n);
+					if (its && its.length >= 2) { out.push(its.every((x) => textOf(x).length <= 40) ? LIST(its.map((x) => LI(x)), false, "b-chips") : FLAT[2](its.map((x) => ({ title: "", body: [P(x)] })))); continue; }
+					out.push(n.raw);
+					continue;
+				}
+				let cols = [];
+				if (n.name === "kadence/rowlayout") cols = n.children.filter(isBox);
+				else cols = n.children.filter((x) => isBox(x));
+				const items = cols.map(itemOf).filter((x) => x.title || x.body.length);
+				if (items.length >= 2 && flatN < 6) { out.push(FLAT[pick(items, flatN)](items)); flatN++; continue; }
+				// Looks used up: the content as headings and text.
+				if (items.length >= 2) { out.push(...items.flatMap((x) => [...(x.title ? [H(x.title, 3)] : []), ...x.body])); continue; }
+				out.push(n.raw);
+				continue;
+			}
+			prevBox = false;
+			// Tables: the first MAX_TABLES keep their design; later ones become flat rows ("Row: Heading value · Heading value").
+			if (n.name === "table") {
+				if (++tables <= MAX_TABLES) { out.push(n.raw); continue; }
+				const rows = [...n.inner.matchAll(/<tr>([\s\S]*?)<\/tr>/g)].map((m) => [...m[1].matchAll(/<t[hd][^>]*>([\s\S]*?)<\/t[hd]>/g)].map((x) => x[1].trim()));
+				const head = /<thead>/.test(n.inner) ? rows.shift() : null;
+				if (rows.length >= 2 && rows.every((r) => r.length >= 2)) {
+					const items = rows.map((r) => ({ title: r[0].replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), body: [P(r.slice(1).map((v, i) => (head && head[i + 1] && rows[0].length > 2 ? `<strong>${head[i + 1]}:</strong> ` : "") + v).join(" · "))] }));
+					out.push(FLAT[pick(items, flatN++)](items));
+					continue;
+				}
+			}
+			out.push(n.raw);
+		}
+		return out.join("\n\n") + "\n";
+	}
+
 	/* ---------- the post ---------- */
 	function design(code) {
 		const nodes = parse(code);
@@ -790,7 +856,7 @@
 			}
 			out.push(n.raw);
 		}
-		return oneKeyLine(unique(out.join("\n\n") + "\n"));
+		return oneKeyLine(balance(unique(out.join("\n\n") + "\n")));
 	}
 
 	/* ---------- Markdown sections ---------- */

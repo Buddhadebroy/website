@@ -150,6 +150,8 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: tip` / `warning` / `danger` | green / amber / red note `b-tip` `b-warn` `b-danger` | notes |
 | `::: qa` | question mark card `b-qa` | one question, one answer |
 
+**Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, plain headings and text.
+
 Content that is too big for a design (lists, tables, long text inside a step, example, definition or card) is left as normal headings and text; cards with lists or long text become two-per-row `b-cards-rich`.
 
 Added automatically when converting plain text: "For example …" → `b-example`; "A = B × C" → `b-formula`;

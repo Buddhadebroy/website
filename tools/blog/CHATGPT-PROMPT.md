@@ -107,6 +107,10 @@ featured image: <URL if I gave one, else leave empty>
   two sentences); for long steps use numbered `###` headings. `cards` and `numcards` hold short text only.
 - Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
   settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`.
+- Do not build a post out of cards and tables: at most 2 card-style sections in total (`cards`, `numcards`, `terms`,
+  `topics`, `plans`, `matrix`) and at most 2 tables (`compare` or a Markdown table) per post. Prefer flowing designs:
+  `howto`, `rail`, `process`, `journey`, `split`, `callout`, `tip`, `example`, `define`, `statement`, `dosdonts`, `qa`.
+  Turn a table of 2 columns into `terms` or `fields` only once; otherwise write it as sentences.
 - Never leave a list of questions or points as a bare `-` list.
 - Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
 
