@@ -70,6 +70,7 @@ featured image: <URL if I gave one, else leave empty>
 | `::: bignumber` | one number that matters most | `**73%**`, blank line, what it means |
 | `::: meter Label` | shares or percentages (bars) | `- Name · 42%` |
 | `::: scorecard Label` | scores (bars) | `- Name · 4.5/5` (or `9/10`, `80%`) |
+| `::: glossary Label` | terms with short meanings as rows (term left, meaning right): statuses, labels, definitions (prefer this to `terms`) | `- **Term** — meaning` |
 | `::: terms` | a glossary, 3–8 terms | `- **Term** — meaning` |
 | `::: spotlight Label` | a mid-post feature with a button | 1–2 sentences + `[Button](url)` |
 | `::: numcards` | 2–6 big-numbered ideas | `### Title` + text per card |

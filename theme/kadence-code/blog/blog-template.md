@@ -262,6 +262,12 @@ of shoppers leave when they cannot see delivery costs early.
 - **Term four** — what it means
 :::
 
+::: glossary Email statuses
+- **Sent** — the plugin handed the message to the sending service
+- **Accepted** — the service or server took the message
+- **Delivered** — the recipient's mail server accepted it
+:::
+
 ::: spotlight Worth a look
 A mid-post feature: one or two sentences about a tool, a page or an offer.
 

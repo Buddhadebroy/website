@@ -177,6 +177,7 @@
 	const CARD_DESIGNS = {
 		reasons: (cards) => cards.every((c) => textOf(c.desc)) && cards.length <= 8 && GRID((() => { const icons = iconsFor(cards); return cards.map((c, i) => INFO(icons[i], c.title, c.desc)); })(), 1, "b-reasons"),
 		kcards: (cards) => cards.length <= 9 && CARDS(cards.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-card"))),
+		gloss: (cards) => cards.length >= 2 && cards.length <= 10 && cards.every((c) => textOf(c.title).length <= 40 && textOf(c.desc)) && SECTION(cards.map((c) => SECTION([P(c.title, "b-gloss-t"), P(c.desc)], "b-gloss-row")), "b-gloss"),
 		defs: (cards) => LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " " + c.desc : ""}`)), false, "b-defs"),
 		tradeoffs: (cards) => ICONLIST(cards.map((c) => `<strong>${c.title}</strong> ${c.desc}`), "triangle-exclamation", "b-tradeoffs"),
 		mistakes: (cards) => SECTION([LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? "<br>" + c.desc : ""}`)), true)], "b-mistakes"),
@@ -277,7 +278,7 @@
 		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -309,6 +310,7 @@
 				else out.push(...n.children.filter(isPara).map((p) => P(`<em>${pHtml(p)}</em>`)), ...((n.inner.match(/<cite>([\s\S]*?)<\/cite>/) || [])[1] ? [P("— " + n.inner.match(/<cite>([\s\S]*?)<\/cite>/)[1])] : []));
 				continue;
 			}
+			if (/(^|\s)b-terms(\s|$)/.test(c)) { out.push(n.raw); continue; }
 			if ((SAME_OK.has(n.name) && TEXT_CLASSES.test(c)) || (n.name === "list" && !c)) { out.push(n.raw); continue; }
 			const sig = n.name + "." + c;
 			if ((seen.get(sig) || 0) < MAX_USES) { seen.set(sig, (seen.get(sig) || 0) + 1); out.push(n.raw); continue; }
@@ -373,9 +375,10 @@
 		(it) => ROW(it.map((x) => SECTION([...(x.title ? [H(x.title, 3)] : []), ...x.body], "b-mark")), it.length === 4 ? 2 : Math.min(3, it.length), "b-marks"),
 		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [H(x.title, 3)] : []), ...x.body], "b-edit-row")), "b-edit"),
 		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [P(x.title, "b-rule-t")] : []), ...x.body], "b-rule-item")), "b-ruled"),
+		(it) => SECTION(it.map((x) => SECTION([P(x.title, "b-gloss-t"), ...x.body], "b-gloss-row")), "b-gloss"),
 	];
 	/** The flat look for a group: numbered rows only when the titles carry no numbers of their own. */
-	const pick = (items, n) => { const numbered = items.some((x) => /^(step\s*\d|\d+[.)]|\d+\s)/i.test(textOf(x.title || ""))); const k = (n === undefined ? 0 : n) % 3; return numbered && k === 1 ? 2 : k; };
+	const pick = (items, n) => { const numbered = items.some((x) => /^(step\s*\d|\d+[.)]|\d+\s)/i.test(textOf(x.title || ""))); if (items.length >= 2 && items.length <= 10 && items.every((x) => x.title && textOf(x.title).length <= 40 && x.body.length === 1)) return 3; const k = (n === undefined ? 0 : n) % 3; return numbered && k === 1 ? 2 : k; };
 	function balance(code) {
 		const nodes = parse(code);
 		const out = [];
@@ -447,7 +450,7 @@
 		for (let i = 0; i < nodes.length; i++) {
 			const n = nodes[i];
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
-			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["reasons", "defs", "kcards"];
+			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["gloss", "reasons", "defs", "kcards"];
 
 			// Topic sections in a row ("What is SPF?", "What is DKIM?" …: an H3 and two to five paragraphs): one group of topic cards.
 			if (isHead(n) && /<h3/.test(n.inner) && !used.has("topics")) {

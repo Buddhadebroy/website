@@ -18,6 +18,7 @@
  *   ::: scorecard            .b-score       rows "Name · 4.5/5" with a score ring bar
  *   ::: quotewall            .b-wall        several short quotes side by side
  *   ::: process / journey / stairs / chain   flows of short steps (chevrons, dots on a line, stairs, connected cards)
+ *   ::: glossary             .b-gloss       term left, meaning right (rows)
  *   ::: howto                .b-howto       numbered instruction rows        ::: fields   .b-fields   setting · meaning · example
  *   ::: topics               .b-topics      stacked topic cards ("### What is X?" + short paragraphs)
  */
@@ -149,6 +150,11 @@
 			const rows = [];
 			for (let i = 0; i < cards.length; i += 2) rows.push(ROW(cards.slice(i, i + 2), Math.min(2, cards.length - i), "b-terms"));
 			return rows;
+		},
+		/* A glossary as rows: the term on the left, its meaning on the right (no boxes). "- **Sent** — meaning" */
+		glossary: (w, n, t) => {
+			const rows = itemsOf(n).map(titled).filter((x) => x.t && x.d);
+			return rows.length ? [...label(t), SECTION(rows.map((r) => SECTION([P(r.t, "b-gloss-t"), P(r.d)], "b-gloss-row")), "b-gloss")] : [];
 		},
 		/* A feature panel in the middle of a post, with a button. */
 		spotlight: (w, n, t) => [SECTION([P(esc(t || "Worth a look"), "b-label"), ...withButtons(w, n)], "b-spotlight")],

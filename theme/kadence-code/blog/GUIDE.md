@@ -130,6 +130,7 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: bignumber` | one huge number on dark `b-bignum` | the key number |
 | `::: meter` | horizontal bars `b-meter` | percentages |
 | `::: scorecard` | score bars `b-score` | ratings |
+| `::: glossary` | term / meaning rows `b-gloss` | statuses, labels, short definitions |
 | `::: terms` | glossary cards `b-terms` | terms |
 | `::: spotlight` | feature panel with a button `b-spotlight` | a mid-post offer |
 | `::: numcards` | big-number cards `b-numcards` | numbered ideas |
