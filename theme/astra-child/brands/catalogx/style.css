@@ -19,3 +19,12 @@
 /* Comparison table "Show full comparison" fade (.cmp.clip::after): in Kadence the box's border and radius are on the
    Section's inner box, so the fade is kept inside that 1px border instead of covering its sides and bottom. */
 .cmp.clip::after { left: 1px; right: 1px; bottom: 1px; border-radius: 0 0 9px 9px; }
+
+/* Hero pill (home): in WordPress the label, the text and the arrow are one text block, so the pill's own gap does
+   not reach them. The block lays them out in a row, the arrow stays on the text's line. */
+.vh-pill .kit-text { display: inline-flex; align-items: center; gap: 10px; }
+.vh-pill .kit-text .nw { flex: none; }
+.vh-pill .kit-text .ar { display: inline-flex; flex: none; }
+
+/* Prices: the "$" next to the number, as on the website (WordPress lifts every <sup> with top:-.5em and line-height 0). */
+.pz-price sup { position: static; top: auto; line-height: 1; vertical-align: baseline; }
