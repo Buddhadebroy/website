@@ -487,7 +487,6 @@
 		if (RX.ask.test(c)) return [GROUP(this.section(n), "b-ask")];
 		if (RX.check.test(c) && !/check-li|checkrow/.test(c)) return [GROUP(this.section(n, "b-checklist"), "background-white-list")];
 		if (RX.callout.test(c)) return [GROUP(this.section(n), isDarkBg(n) ? "b-dark" : "b-callout")];
-		if (RX.cta.test(c)) return [GROUP(this.blocks(n.childNodes), "b-cta")];
 		// Chips: several short labels.
 		if (RX.chips.test(all) && its.length >= 2 && its.every((k) => isInlineOnly(k) && txt(k).length < 40)) return [LIST(its.map((k) => LI(clean(inline(k)))), false, "b-chips")];
 		// Stats: number + label tiles. The number may be any part of the tile ("<small>label</small><b>18–27%</b>
@@ -747,7 +746,6 @@
 		},
 		video: (w, n) => { const u = txt(n).match(/https?:\/\/\S+/); return u ? [/\.(mp4|webm|mov)(\?|$)/.test(u[0]) ? VIDEO(u[0]) : EMBED(u[0])] : []; },
 		button: (w, n) => w.button(Array.from(n.querySelectorAll("a"))) || [],
-		cta: (w, n, t) => [GROUP([...(t ? [H(esc(t), 3)] : []), ...Array.from(elKids(n)).flatMap((ch) => (tag(ch) === "p" && ch.querySelector("a") && txt(ch) === txt(ch.querySelector("a")) ? w.button(Array.from(ch.querySelectorAll("a"))) || [] : w.el(ch)))], "b-cta")],
 		html: (w, n) => [HTMLB(n.textContent.trim())],
 	};
 

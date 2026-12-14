@@ -486,7 +486,7 @@ add_filter(
 	'register_block_type_args',
 	static function ( $args, $name ) {
 		$extra = array();
-		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'rank-math/faq-block', 'core/social-links' ), true ) ) {
+		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'vulopilot/faq', 'core/social-links' ), true ) ) {
 			$extra = array(
 				'kitAttrs' => array( 'type' => 'object' ),
 				'kitPage'  => array( 'type' => 'string' ),
@@ -575,12 +575,27 @@ add_filter(
 	2
 );
 
-/* FAQ blocks (Rank Math) open and close with one shared script, loaded only where there is one. */
+/*
+ * FAQ blocks (VuloPilot FAQ, class kit-faq): one shared stylesheet (assets/kit/faq.css), the brand sets its look with
+ * --faq-* variables. Loaded only where there is one: in <head> when the page's content has one, else when it renders.
+ */
+function astra_child_kit_faq_css() {
+	wp_enqueue_style( 'astra-child-kit-faq', astra_child_kit_url( 'faq.css' ), array(), astra_child_kit_ver( 'faq.css' ) );
+}
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_singular() && has_block( 'vulopilot/faq', get_queried_object() ) ) {
+			astra_child_kit_faq_css();
+		}
+	},
+	20
+);
 add_filter(
-	'render_block_rank-math/faq-block',
+	'render_block_vulopilot/faq',
 	static function ( $html, $block ) {
 		if ( ! is_admin() && preg_match( '/\bkit-faq\b/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
-			wp_enqueue_script( 'astra-child-kit-faq', astra_child_kit_url( 'faq.js' ), array( 'jquery' ), astra_child_kit_ver( 'faq.js' ), true );
+			astra_child_kit_faq_css();
 		}
 		return $html;
 	},

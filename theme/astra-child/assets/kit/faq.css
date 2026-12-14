@@ -1,0 +1,29 @@
+/*
+ * FAQ: the VuloPilot FAQ block (vulopilot/faq) with the class kit-faq, as the converter writes it. Loaded only on a page
+ * with one (inc/kit.php). The same structure as the VuloPilot plugin's own CSS and the same variables (--faq-*), so a
+ * brand only sets the variables on .kit-faq (brands/<brand>/style.css) and the FAQ looks the same with or without the
+ * plugin's stylesheet. Opening and closing: <details> (one open at a time: the block's allowMultipleOpen), no script.
+ * Extra variables: --kit-faq-answer-divider (the line above an answer), --kit-faq-icon-border, --kit-faq-icon-font-size;
+ * a plus that turns into a cross when open: --kit-faq-open-plus: block; --kit-faq-open-minus: none; --kit-faq-open-turn: 45deg.
+ */
+.kit-faq.vulopilot-faq { display: flex; flex-direction: column; gap: var(--faq-item-gap, .5rem); width: 100%; max-width: 100%; box-sizing: border-box; padding: var(--faq-container-padding-top, 0) var(--faq-container-padding-right, 0) var(--faq-container-padding-bottom, 0) var(--faq-container-padding-left, 0); box-shadow: var(--faq-container-shadow, none); }
+.kit-faq .vulopilot-faq__item { margin: 0; background: var(--faq-item-background, var(--ast-global-color-4)); border: var(--faq-item-border-width, 1px) var(--faq-item-border-style, solid) var(--faq-item-border-color, var(--ast-global-color-7)); border-radius: var(--faq-item-radius, .75rem); box-shadow: var(--faq-item-shadow, none); overflow: hidden; max-width: 100%; box-sizing: border-box; transition: border-color var(--faq-animation-duration, .2s) ease, box-shadow var(--faq-animation-duration, .2s) ease; }
+.kit-faq .vulopilot-faq__item:hover { border-color: var(--faq-hover-border-color, var(--faq-item-border-color, var(--ast-global-color-7))); }
+.kit-faq .vulopilot-faq__item[open] { border-color: var(--faq-expanded-border-color, var(--faq-item-border-color, var(--ast-global-color-7))); box-shadow: var(--faq-expanded-shadow, var(--faq-item-shadow, none)); }
+.kit-faq .vulopilot-faq__question { position: relative; display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin: 0; padding: var(--faq-question-padding-top, 1.25rem) var(--faq-question-padding-right, 1.25rem) var(--faq-question-padding-bottom, 1.25rem) var(--faq-question-padding-left, 1.25rem); font-family: var(--faq-question-font-family, inherit); font-size: var(--faq-question-font-size, 1.125rem); font-weight: var(--faq-question-font-weight, 600); line-height: var(--faq-question-line-height, 1.4); letter-spacing: var(--faq-question-letter-spacing, normal); text-align: var(--faq-question-text-align, left); color: var(--faq-question-color, var(--ast-global-color-2)); background: var(--faq-question-background, transparent); list-style: none; cursor: pointer; transition: color var(--faq-animation-duration, .2s) ease; }
+.kit-faq .vulopilot-faq__question::-webkit-details-marker { display: none; }
+.kit-faq .vulopilot-faq__question::marker { content: ""; }
+.kit-faq .vulopilot-faq__question-text { flex: 1; margin: 0; font: inherit; color: inherit; text-align: inherit; }
+.kit-faq .vulopilot-faq__icon { flex-shrink: 0; order: 2; display: flex; align-items: center; justify-content: center; width: var(--faq-icon-size, 1.75rem); height: var(--faq-icon-size, 1.75rem); margin-left: var(--faq-icon-spacing, .813rem); border-radius: var(--faq-icon-radius, .4375rem); border: var(--kit-faq-icon-border, 0); background: var(--faq-icon-background, var(--ast-global-color-5)); color: var(--faq-icon-color, var(--ast-global-color-0)); font-size: var(--kit-faq-icon-font-size, 1.25rem); font-weight: 400; line-height: 1; box-sizing: border-box; transition: background var(--faq-animation-duration, .2s) ease, color var(--faq-animation-duration, .2s) ease, border-color var(--faq-animation-duration, .2s) ease; }
+.kit-faq .vulopilot-faq__icon-closed { display: block; transition: transform var(--faq-animation-duration, .2s) ease; }
+.kit-faq .vulopilot-faq__icon-open { display: none; }
+.kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon-closed { display: var(--kit-faq-open-plus, none); transform: rotate(var(--kit-faq-open-turn, 0deg)); }
+.kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon-open { display: var(--kit-faq-open-minus, block); }
+.kit-faq .vulopilot-faq__item[open] .vulopilot-faq__question { color: var(--faq-expanded-question-color, var(--faq-question-color, var(--ast-global-color-2))); background: var(--faq-expanded-background, transparent); }
+.kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon { background: var(--faq-expanded-icon-background, var(--ast-global-color-0)); border-color: var(--faq-expanded-icon-background, var(--ast-global-color-0)); color: var(--faq-expanded-icon-color, var(--ast-global-color-4)); }
+.kit-faq .vulopilot-faq__answer { padding: var(--faq-answer-padding-top, 1.25rem) var(--faq-answer-padding-right, 1.25rem) var(--faq-answer-padding-bottom, 1.25rem) var(--faq-answer-padding-left, 1.25rem); border-top: var(--kit-faq-answer-divider, 0); font-family: var(--faq-answer-font-family, inherit); font-size: var(--faq-answer-font-size, 1rem); font-weight: var(--faq-answer-font-weight, 400); line-height: var(--faq-answer-line-height, 1.6); color: var(--faq-answer-color, var(--ast-global-color-3)); background: var(--faq-answer-background, transparent); max-width: 100%; box-sizing: border-box; overflow-wrap: break-word; }
+.kit-faq .vulopilot-faq__answer p { margin: 0 0 .75em; }
+.kit-faq .vulopilot-faq__answer > :last-child { margin-bottom: 0; }
+.kit-faq .vulopilot-faq__answer a { color: var(--faq-answer-link-color, var(--ast-global-color-0)); }
+.kit-faq .vulopilot-faq__question:focus-visible { outline: 2px solid var(--faq-focus-color, var(--ast-global-color-0)); outline-offset: -2px; }
+@media (prefers-reduced-motion: reduce) { .kit-faq .vulopilot-faq__item, .kit-faq .vulopilot-faq__question, .kit-faq .vulopilot-faq__icon { transition-duration: 0s !important; } }

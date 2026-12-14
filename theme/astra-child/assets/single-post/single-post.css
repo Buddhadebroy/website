@@ -257,12 +257,6 @@
 .sp-content .b-takeaways li { position: relative; padding-left: 34px; }
 .sp-content .b-takeaways li::before { content: "✓"; position: absolute; top: 2px; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 12px; font-weight: 800; line-height: 1; }
 
-/* Rank Math FAQ (older posts) */
-.sp-content .rank-math-list { display: grid; gap: 12px; }
-.sp-content .rank-math-list-item { padding: 18px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); }
-.sp-content .rank-math-question { margin: 0 0 8px; color: var(--sp-head); font-size: 17px; }
-.sp-content .rank-math-answer > :last-child { margin-bottom: 0; }
-
 /* ==== More sections (tools/blog/blocks.js writes them; Markdown ::: names in tools/blog/blog-template.md) ==========
  *   p.b-lead        larger opening paragraph          p.b-key       highlighted line in the brand colour
  *   .b-box          soft panel (any content)          .b-dark       dark panel (.b-label first)
@@ -288,8 +282,11 @@
 
 /* Lead and key line */
 .sp-content .b-lead { color: var(--sp-head); font-size: 21px; line-height: 1.6; }
-.sp-content .b-key { padding-left: 16px; border-left: 3px solid var(--sp-accent); color: var(--sp-accent); font-size: 19px; font-weight: 700; line-height: 1.5; }
-.sp-content .b-key strong { color: inherit; }
+/* The post's one highlighted line: a tinted band with a brand badge (used once per post). */
+.sp-content .b-key { position: relative; margin: 36px 0; padding: 22px 26px 22px 84px; border-radius: var(--sp-radius); background: linear-gradient(100deg, var(--sp-tint), var(--sp-bg)); color: var(--sp-head); font-size: clamp(19px, 2.1vw, 23px); font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
+.sp-content .b-key::before { content: "✦"; position: absolute; top: 50%; left: 24px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 20px; line-height: 1; transform: translateY(-50%); }
+.sp-content .b-key strong { color: var(--sp-accent); }
+@media (max-width: 560px) { .sp-content .b-key { padding: 76px 22px 20px; } .sp-content .b-key::before { top: 20px; transform: none; } }
 
 /* Panels */
 .sp-content .b-box { padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
@@ -298,7 +295,8 @@
 .sp-content .b-dark { padding: 26px 28px; border-radius: var(--sp-radius); background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 82%, transparent); }
 .sp-content .b-dark :is(h2, h3, h4, strong) { color: var(--sp-bg); }
 .sp-content .b-dark .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
-.sp-content .b-dark .b-key { border-left-color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); color: var(--sp-bg); }
+.sp-content .b-dark .b-key { background: color-mix(in srgb, var(--sp-bg) 8%, transparent); color: var(--sp-bg); }
+.sp-content .b-dark .b-key strong { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 .sp-content .b-dark a:not(.wp-block-button__link) { color: var(--sp-bg); }
 .sp-content .b-dark li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 
@@ -704,7 +702,7 @@
 .sp-content ul.b-layer-items > li { padding: 4px 10px; border-radius: var(--sp-radius-sm); background: var(--sp-soft); color: var(--sp-head); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 
 /* ---- More section designs (tools/blog/sections.js): Kadence Sections and Rows, core blocks, no plugin ---------- */
-.sp-content :is(.b-define, .b-example, .b-formula, .b-myth, .b-ba, .b-vs, .b-dd, .b-story, .b-expert, .b-bignum, .b-meter, .b-terms, .b-spotlight, .b-accordion, .b-numcards, .b-split, .b-matrix, .b-funnel, .b-plans, .b-tldr, .b-media, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score, .b-wall) { margin: 32px 0; }
+.sp-content :is(.b-define, .b-example, .b-formula, .b-myth, .b-ba, .b-vs, .b-dd, .b-story, .b-expert, .b-bignum, .b-meter, .b-terms, .b-spotlight, .b-numcards, .b-split, .b-matrix, .b-funnel, .b-plans, .b-tldr, .b-media, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score, .b-wall) { margin: 32px 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) > .kt-inside-inner-col > :is(p, h3):last-child { margin-bottom: 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) :is(p, h3) { margin-top: 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-bignum, .b-expert) p { font-size: 16px; line-height: 1.65; }
@@ -833,12 +831,6 @@
 .sp-content .b-media .b-media-i figure { margin: 0; }
 .sp-content .b-media .b-media-i img { display: block; width: 100%; border-radius: var(--sp-radius); }
 .sp-content .b-media :is(h3, h2) { margin: 0 0 10px; font-size: 22px; }
-.sp-content .b-accordion { border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); overflow: hidden; }
-.sp-content .b-accordion .wp-block-details { margin: 0; padding: 0 22px; border-bottom: 1px solid var(--sp-line); }
-.sp-content .b-accordion .wp-block-details:last-child { border-bottom: 0; }
-.sp-content .b-accordion summary { padding: 16px 28px 16px 0; color: var(--sp-head); font-size: 17px; font-weight: 700; cursor: pointer; }
-.sp-content .b-accordion .wp-block-details[open] { background: var(--sp-tint); }
-.sp-content .b-accordion .wp-block-details > :not(summary) { margin: 0 0 14px; font-size: 16px; line-height: 1.65; }
 .sp-content .b-qa { position: relative; padding: 24px 28px 24px 84px; border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-content .b-qa .b-qa-mark { position: absolute; top: 24px; left: 26px; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 22px; font-weight: 800; }
 .sp-content .b-qa .b-qa-q { margin: 0 0 8px; color: var(--sp-head); font-size: 20px; font-weight: 800; line-height: 1.4; }

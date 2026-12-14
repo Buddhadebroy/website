@@ -268,14 +268,6 @@ A mid-post feature: one or two sentences about a tool, a page or an offer.
 [See how it works](https://example.com/features/)
 :::
 
-::: accordion
-### First topic
-The first one opens by itself.
-
-### Second topic
-Readers open the others.
-:::
-
 ::: numcards
 ### First idea
 Its text.
@@ -369,12 +361,6 @@ Yes. It uses the theme's own colours and fonts.
 - The first thing to remember.
 - The second thing to remember.
 - The third thing to remember.
-:::
-
-::: cta Ready to start?
-One line that says what to do next.
-
-[Get started free](https://example.com/get-started/)
 :::
 
 ::: faq Frequently asked questions

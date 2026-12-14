@@ -15,9 +15,11 @@ wp eval 'if ( ! file_exists( ABSPATH . ".htaccess" ) ) file_put_contents( ABSPAT
 wp theme is-installed astra || wp theme install astra
 wp plugin is-installed kadence-blocks || wp plugin install kadence-blocks
 wp plugin activate kadence-blocks >/dev/null
-# FAQ blocks (the converter's faq.ts) are Rank Math's.
-wp plugin is-installed seo-by-rank-math || wp plugin install seo-by-rank-math
-wp plugin activate seo-by-rank-math >/dev/null
+# FAQ blocks (the converter's faq.ts, the blog posts) are VuloPilot's (vulopilot/faq). The real plugin is not built
+# here: a stand-in with the same block and markup (fixtures/vulopilot-faq-stub.php). Rank Math and Spectra are not used.
+cp /fixtures/vulopilot-faq-stub.php wp-content/plugins/vulopilot-faq-stub.php
+wp plugin activate vulopilot-faq-stub >/dev/null
+for p in seo-by-rank-math ultimate-addons-for-gutenberg; do wp plugin is-active "$p" 2>/dev/null && wp plugin deactivate "$p" >/dev/null; done
 # Sample posts, so Kadence Posts has something to show.
 if [ "$(wp post list --post_type=post --format=count)" -lt 9 ]; then
   for i in 1 2 3 4 5 6 7 8 9; do wp post create --post_type=post --post_status=publish --post_title="Sample article $i: choosing a marketplace model" --post_content='Products, bookings or services: how the biggest marketplace models work, and which one fits your idea best when you start.' >/dev/null; done

@@ -323,8 +323,11 @@
 
 /* Lead and key line */
 .sp-content .b-lead { color: var(--sp-head); font-size: 21px; line-height: 1.6; }
-.sp-content .b-key { padding-left: 16px; border-left: 3px solid var(--sp-accent); color: var(--sp-accent); font-size: 19px; font-weight: 700; line-height: 1.5; }
-.sp-content .b-key strong { color: inherit; }
+/* The post's one highlighted line: a tinted band with a brand badge (used once per post). */
+.sp-content .b-key { position: relative; margin: 36px 0; padding: 22px 26px 22px 84px; border-radius: var(--sp-radius); background: linear-gradient(100deg, var(--sp-tint), var(--sp-bg)); color: var(--sp-head); font-size: clamp(19px, 2.1vw, 23px); font-weight: 700; line-height: 1.45; letter-spacing: -.01em; }
+.sp-content .b-key::before { content: "✦"; position: absolute; top: 50%; left: 24px; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 20px; line-height: 1; transform: translateY(-50%); }
+.sp-content .b-key strong { color: var(--sp-accent); }
+@media (max-width: 560px) { .sp-content .b-key { padding: 76px 22px 20px; } .sp-content .b-key::before { top: 20px; transform: none; } }
 
 /* Panels */
 .sp-content .b-box { padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
@@ -333,7 +336,8 @@
 .sp-content .b-dark { padding: 26px 28px; border-radius: var(--sp-radius); background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 82%, transparent); }
 .sp-content .b-dark :is(h2, h3, h4, strong) { color: var(--sp-bg); }
 .sp-content .b-dark .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
-.sp-content .b-dark .b-key { border-left-color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); color: var(--sp-bg); }
+.sp-content .b-dark .b-key { background: color-mix(in srgb, var(--sp-bg) 8%, transparent); color: var(--sp-bg); }
+.sp-content .b-dark .b-key strong { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 .sp-content .b-dark a:not(.wp-block-button__link) { color: var(--sp-bg); }
 .sp-content .b-dark li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 
@@ -739,7 +743,7 @@
 .sp-content ul.b-layer-items > li { padding: 4px 10px; border-radius: var(--sp-radius-sm); background: var(--sp-soft); color: var(--sp-head); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
 
 /* ---- More section designs (tools/blog/sections.js): Kadence Sections and Rows, core blocks, no plugin ---------- */
-.sp-content :is(.b-define, .b-example, .b-formula, .b-myth, .b-ba, .b-vs, .b-dd, .b-story, .b-expert, .b-bignum, .b-meter, .b-terms, .b-spotlight, .b-accordion, .b-numcards, .b-split, .b-matrix, .b-funnel, .b-plans, .b-tldr, .b-media, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score, .b-wall) { margin: 32px 0; }
+.sp-content :is(.b-define, .b-example, .b-formula, .b-myth, .b-ba, .b-vs, .b-dd, .b-story, .b-expert, .b-bignum, .b-meter, .b-terms, .b-spotlight, .b-numcards, .b-split, .b-matrix, .b-funnel, .b-plans, .b-tldr, .b-media, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score, .b-wall) { margin: 32px 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) > .kt-inside-inner-col > :is(p, h3):last-child { margin-bottom: 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-expert, .b-bignum, .b-meter, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-rail, .b-score) :is(p, h3) { margin-top: 0; }
 .sp-content :is(.b-define, .b-example, .b-formula, .b-spotlight, .b-tldr, .b-tip, .b-warn, .b-danger, .b-qa, .b-bignum, .b-expert) p { font-size: 16px; line-height: 1.65; }
@@ -868,12 +872,6 @@
 .sp-content .b-media .b-media-i figure { margin: 0; }
 .sp-content .b-media .b-media-i img { display: block; width: 100%; border-radius: var(--sp-radius); }
 .sp-content .b-media :is(h3, h2) { margin: 0 0 10px; font-size: 22px; }
-.sp-content .b-accordion { border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); overflow: hidden; }
-.sp-content .b-accordion .wp-block-details { margin: 0; padding: 0 22px; border-bottom: 1px solid var(--sp-line); }
-.sp-content .b-accordion .wp-block-details:last-child { border-bottom: 0; }
-.sp-content .b-accordion summary { padding: 16px 28px 16px 0; color: var(--sp-head); font-size: 17px; font-weight: 700; cursor: pointer; }
-.sp-content .b-accordion .wp-block-details[open] { background: var(--sp-tint); }
-.sp-content .b-accordion .wp-block-details > :not(summary) { margin: 0 0 14px; font-size: 16px; line-height: 1.65; }
 .sp-content .b-qa { position: relative; padding: 24px 28px 24px 84px; border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-content .b-qa .b-qa-mark { position: absolute; top: 24px; left: 26px; display: grid; place-items: center; width: 40px; height: 40px; margin: 0; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 22px; font-weight: 800; }
 .sp-content .b-qa .b-qa-q { margin: 0 0 8px; color: var(--sp-head); font-size: 20px; font-weight: 800; line-height: 1.4; }
@@ -1409,7 +1407,6 @@
 		if (RX.ask.test(c)) return [GROUP(this.section(n), "b-ask")];
 		if (RX.check.test(c) && !/check-li|checkrow/.test(c)) return [GROUP(this.section(n, "b-checklist"), "background-white-list")];
 		if (RX.callout.test(c)) return [GROUP(this.section(n), isDarkBg(n) ? "b-dark" : "b-callout")];
-		if (RX.cta.test(c)) return [GROUP(this.blocks(n.childNodes), "b-cta")];
 		// Chips: several short labels.
 		if (RX.chips.test(all) && its.length >= 2 && its.every((k) => isInlineOnly(k) && txt(k).length < 40)) return [LIST(its.map((k) => LI(clean(inline(k)))), false, "b-chips")];
 		// Stats: number + label tiles. The number may be any part of the tile ("<small>label</small><b>18–27%</b>
@@ -1669,7 +1666,6 @@
 		},
 		video: (w, n) => { const u = txt(n).match(/https?:\/\/\S+/); return u ? [/\.(mp4|webm|mov)(\?|$)/.test(u[0]) ? VIDEO(u[0]) : EMBED(u[0])] : []; },
 		button: (w, n) => w.button(Array.from(n.querySelectorAll("a"))) || [],
-		cta: (w, n, t) => [GROUP([...(t ? [H(esc(t), 3)] : []), ...Array.from(elKids(n)).flatMap((ch) => (tag(ch) === "p" && ch.querySelector("a") && txt(ch) === txt(ch.querySelector("a")) ? w.button(Array.from(ch.querySelectorAll("a"))) || [] : w.el(ch)))], "b-cta")],
 		html: (w, n) => [HTMLB(n.textContent.trim())],
 	};
 
@@ -1716,8 +1712,7 @@
  *   ::: dosdonts             .b-dd          do (✓) and don't (✕)         ::: story             .b-story       problem → fix → result
  *   ::: expert Name, Role    .b-expert      quote with a person          ::: bignumber         .b-bignum      one huge number
  *   ::: meter                .b-meter       horizontal bars (… 80%)      ::: terms             .b-terms       term cards (glossary)
- *   ::: spotlight Label      .b-spotlight   mid-post feature + button    ::: accordion         .b-accordion   open/close sections
- *   ::: numcards             .b-numcards    big-number columns           ::: split Title       .b-split       title left, text right
+ *   ::: spotlight Label      .b-spotlight   mid-post feature + button    ::: numcards             .b-numcards    big-number columns           ::: split Title       .b-split       title left, text right
  *   ::: matrix               .b-matrix      2 × 2 quadrants              ::: funnel            .b-funnel      narrowing stages
  *   ::: plans                .b-plans       plan / price cards           ::: tldr Label        .b-tldr        "in short" band
  *   ::: media Title          .b-media       picture beside text          ::: statement         p.b-statement  one big sentence
@@ -1845,11 +1840,6 @@
 		},
 		/* A feature panel in the middle of a post, with a button. */
 		spotlight: (w, n, t) => [SECTION([P(esc(t || "Worth a look"), "b-label"), ...withButtons(w, n)], "b-spotlight")],
-		/* Open and close: "### Title" + text, the first one open. */
-		accordion: (w, n) => {
-			const g = groupsOf(w, n).filter((x) => x.title);
-			return g.length ? [SECTION(g.map((x, i) => B("details", i ? {} : { showContent: true }, `<details class="wp-block-details"${i ? "" : " open"}><summary>${x.title}</summary>${x.body.join("\n\n")}</details>`)), "b-accordion")] : [];
-		},
 		/* Big-number columns: "### Title" + text. */
 		numcards: (w, n) => {
 			const g = groupsOf(w, n).filter((x) => x.title);
@@ -1947,7 +1937,7 @@
  *   a list or paragraph of links only                    → .b-links (Spectra Buttons)
  *   tables                                               → .b-compare → .b-compare-alt → .b-compare-lines → plain
  *                                                          (cells "Yes" / "No" / "Partial" … become pills)
- *   dark panels                                          → .b-dark → .b-cta → .b-box → plain
+ *   dark panels                                          → .b-dark → .b-box → plain
  *   other boxes                                          → .b-box → .b-outline → plain
  *   a short title-like p.b-key                           → an H3 heading;   the first plain paragraph → p.b-lead
  * Markdown sections it adds (tools/blog/blog-template.md): ::: pick, ::: links.
@@ -2207,10 +2197,10 @@
 	class Uses {
 		constructor() { this.m = new Map(); }
 		n(k) { return this.m.get(k) || 0; }
-		has(k) { return this.n(k) >= MAX_USES; }
+		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -2283,7 +2273,7 @@
 	const oneKeyLine = (code) => {
 		let seen = 0;
 		return code.replace(/<!-- wp:paragraph \{"className":"b-key"\} -->\n<p class="b-key">([\s\S]*?)<\/p>\n<!-- \/wp:paragraph -->/g, (m, h) => {
-			if (++seen <= MAX_USES) return m;
+			if (++seen <= 1) return m;
 			const inner = h.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
 			return P(textOf(inner).length <= 40 ? `<strong>${inner}</strong>` : inner);
 		});
@@ -2476,10 +2466,10 @@
 				let j = i + 1;
 				while (j < nodes.length && plainPara(nodes[j])) j++;
 				const paras = nodes.slice(i + 1, j);
-				const look = ["cta", "box"].find((x) => !used.has(x));
+				const look = ["tldr", "box"].find((x) => !used.has(x));
 				if (paras.length >= 1 && paras.length <= 5 && look) {
 					used.add(look);
-					out.push(n.raw, SECTION(paras.map((p) => p.raw), look === "cta" ? "b-cta" : "b-box"));
+					out.push(n.raw, SECTION(paras.map((p) => p.raw), look === "tldr" ? "b-tldr" : "b-box"));
 					i = j - 1;
 					continue;
 				}
@@ -2584,7 +2574,6 @@
 			// Dark panels and other boxes: each look once.
 			if (isBox(n) && hasClass(n, "b-dark")) {
 				if (!used.has("dark")) { used.add("dark"); out.push(n.raw); }
-				else if (!used.has("cta")) { used.add("cta"); out.push(setClass(n.raw, "b-dark", "b-cta")); }
 				else if (!used.has("box")) { used.add("box"); out.push(setClass(n.raw, "b-dark", "b-box")); }
 				else { nodes.splice(i + 1, 0, ...n.children); } // taken apart: its content designed like the rest
 				continue;
@@ -2661,7 +2650,7 @@
 (() => {
 	const $ = (id) => document.getElementById(id);
 	const md = $("md"), out = $("out"), meta = $("meta"), notes = $("notes"), preview = $("preview");
-	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: tldr In short\nOne or two sentences that sum the post up, in a dark band.\n:::\n\n::: define Term\nWhat the term means, in one or two sentences.\n:::\n\n::: example Example: a small shop\nA worked example or a short scenario with real numbers.\n:::\n\n::: formula Revenue\nTraffic × Conversion rate × Order value = Revenue\n\nOne line that explains each part.\n:::\n\n::: myth\n### Myth\nWhat many people believe.\n\n### Fact\nWhat is true.\n:::\n\n::: beforeafter\n### Before\nHow it was.\n\n### After\nHow it is now.\n:::\n\n::: versus\n### Option A\nWhat A is best at.\n\n### Option B\nWhat B is best at.\n:::\n\n::: dosdonts\n### Do\n- Do this\n- Do that\n\n### Don't\n- Don't do this\n- Don't do that\n:::\n\n::: story\n### The problem\nWhat went wrong.\n\n### The fix\nWhat was changed.\n\n### The result\nWhat came out of it.\n:::\n\n::: expert Jane Doe, Head of Growth\n\"A short quote from a real person.\"\n:::\n\n::: quotewall\n### Customer A\n\"A short quote.\"\n\n### Customer B\n\"Another short quote.\"\n:::\n\n::: bignumber\n**73%**\n\nof shoppers leave when they cannot see delivery costs early.\n:::\n\n::: meter Share of orders by channel\n- Email · 42%\n- Search · 31%\n- Social · 18%\n:::\n\n::: scorecard How the tools score\n- Ease of use · 4.5/5\n- Support · 9/10\n- Value · 80%\n:::\n\n::: terms\n- **Term one** — what it means\n- **Term two** — what it means\n- **Term three** — what it means\n- **Term four** — what it means\n:::\n\n::: spotlight Worth a look\nA mid-post feature: one or two sentences about a tool, a page or an offer.\n\n[See how it works](https://example.com/features/)\n:::\n\n::: accordion\n### First topic\nThe first one opens by itself.\n\n### Second topic\nReaders open the others.\n:::\n\n::: numcards\n### First idea\nIts text.\n\n### Second idea\nIts text.\n\n### Third idea\nIts text.\n:::\n\n::: split The title goes here\nThe text sits on the right of the title: good for one short topic of 2 or 3 sentences.\n:::\n\n::: matrix\n### Do first\nHigh value, low effort.\n\n### Plan it\nHigh value, high effort.\n\n### Fit it in\nLow value, low effort.\n\n### Skip it\nLow value, high effort.\n:::\n\n::: funnel\n### Visitors\n10,000 people arrive.\n\n### Sign-ups\n800 create an account.\n\n### Buyers\n120 buy.\n:::\n\n::: plans\n### Starter · $49 a year\nFor one site.\n\n### ★ Growth · $99 a year\nFor a few sites.\n\n### Agency · $199 a year\nFor many sites.\n:::\n\n::: media Title next to the picture\n![What the picture shows](https://example.com/wp-content/uploads/picture.png)\nThe text that sits beside the picture.\n:::\n\n::: rail How to set it up\n### Install\nAdd the plugin.\n\n### Connect\nLink your account.\n\n### Test\nSend one message.\n:::\n\n::: statement\nOne sentence the whole post is built around.\n:::\n\n::: tip Pro tip\nA tip with a green tick.\n:::\n\n::: warning Watch out\nA warning with an amber mark.\n:::\n\n::: danger Never do this\nA serious warning with a red mark.\n:::\n\n::: qa\nDoes it work with any theme?\n\nYes. It uses the theme's own colours and fonts.\n:::\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: cta Ready to start?\nOne line that says what to do next.\n\n[Get started free](https://example.com/get-started/)\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
+	const TEMPLATE = "---\ntitle: How to Write the Title of the Post\nslug: how-to-write-the-title\ncategory: Guides\nexcerpt: One or two sentences for the blog list, Google and social shares (150–160 characters).\nfocus keyword: main keyword\nfeatured image: https://example.com/wp-content/uploads/cover.jpg\n---\n\n::: intro\nA bold opening line. **The words in bold show in the brand colour.**\n:::\n\nNormal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).\n\n## A main section (H2: it appears in \"On this page\")\n\nText of the section.\n\n### A smaller heading (H3)\n\n- A bullet\n- Another bullet\n  - A bullet inside a bullet\n\n1. A numbered step\n2. Another step\n\n::: key\nOne highlighted line in the brand colour.\n:::\n\n::: callout Good to know\nA box with a coloured line on the left. The words after \"callout\" are its small label (leave them out for no label).\n:::\n\n::: box Title of the box\nA soft grey panel for anything: text, a list, a table.\n- Point one\n- Point two\n:::\n\n::: dark Pro tip\nA dark panel that stands out.\n:::\n\n::: checklist Before you publish\n- Something to check\n- Another thing to check\n:::\n\n::: checks\n- An empty-box list (☐) without a panel\n- Another item\n:::\n\n::: ask Ask yourself\n- A question the reader should think about?\n- Another question?\n:::\n\n::: mistakes Common mistakes\n1. **Mistake 1: Short name** — what goes wrong and why.\n2. **Mistake 2: Short name** — what goes wrong and why.\n:::\n\n::: numbers\n1. **Term** — what it means.\n2. **Another term** — what it means.\n:::\n\n::: timeline\n1. **Week 1 · Plan** — what happens.\n2. **Week 2 · Build** — what happens.\n3. **Week 3 · Launch** — what happens.\n:::\n\n::: steps\n1. Sign up\n2. Connect\n3. Send\n:::\n\n::: questions\n1. A question readers ask?\n2. Another question readers ask?\n:::\n\n::: chips\n- Tag one\n- Tag two\n- Tag three\n:::\n\n::: cards\n### Card title\nCard text.\n\n### Second card\nCard text.\n\n### Third card\nCard text.\n:::\n\n::: stats\n- **98%** of something\n- **3×** faster at something\n- **24 h** to do something\n:::\n\n::: proscons\n### Pros\n- A good point\n- Another good point\n\n### Cons\n- A bad point\n- Another bad point\n:::\n\n::: compare\n| Feature | Plan A | Plan B |\n|---|---|---|\n| Price | Free | $49 |\n| Support | Email | Phone |\n:::\n\nA normal table (no ::: around it) gets simple lines:\n\n| Column | Column |\n|---|---|\n| Cell | Cell |\n\n> A quote. The last line starting with — is who said it.\n> — Name of the person\n\n::: image Title of the picture\n![What the picture shows (alt text)](https://example.com/wp-content/uploads/picture.png)\nA line under the picture that explains it.\n:::\n\nA picture without a box:\n\n![What the picture shows](https://example.com/wp-content/uploads/picture.png \"Caption under the picture\")\n\n::: pick\n- You only send email and want the biggest free feature set → **FluentSMTP**\n- ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**\n:::\n\n::: links Compare them directly\n- [VuloMail vs WP Mail SMTP](/compare-wp-mail-smtp/)\n- [VuloMail vs FluentSMTP](/compare-fluentsmtp/)\n:::\n\n::: video\nhttps://www.youtube.com/watch?v=VIDEO_ID\n:::\n\n```\ncode goes here\n```\n\n::: tldr In short\nOne or two sentences that sum the post up, in a dark band.\n:::\n\n::: define Term\nWhat the term means, in one or two sentences.\n:::\n\n::: example Example: a small shop\nA worked example or a short scenario with real numbers.\n:::\n\n::: formula Revenue\nTraffic × Conversion rate × Order value = Revenue\n\nOne line that explains each part.\n:::\n\n::: myth\n### Myth\nWhat many people believe.\n\n### Fact\nWhat is true.\n:::\n\n::: beforeafter\n### Before\nHow it was.\n\n### After\nHow it is now.\n:::\n\n::: versus\n### Option A\nWhat A is best at.\n\n### Option B\nWhat B is best at.\n:::\n\n::: dosdonts\n### Do\n- Do this\n- Do that\n\n### Don't\n- Don't do this\n- Don't do that\n:::\n\n::: story\n### The problem\nWhat went wrong.\n\n### The fix\nWhat was changed.\n\n### The result\nWhat came out of it.\n:::\n\n::: expert Jane Doe, Head of Growth\n\"A short quote from a real person.\"\n:::\n\n::: quotewall\n### Customer A\n\"A short quote.\"\n\n### Customer B\n\"Another short quote.\"\n:::\n\n::: bignumber\n**73%**\n\nof shoppers leave when they cannot see delivery costs early.\n:::\n\n::: meter Share of orders by channel\n- Email · 42%\n- Search · 31%\n- Social · 18%\n:::\n\n::: scorecard How the tools score\n- Ease of use · 4.5/5\n- Support · 9/10\n- Value · 80%\n:::\n\n::: terms\n- **Term one** — what it means\n- **Term two** — what it means\n- **Term three** — what it means\n- **Term four** — what it means\n:::\n\n::: spotlight Worth a look\nA mid-post feature: one or two sentences about a tool, a page or an offer.\n\n[See how it works](https://example.com/features/)\n:::\n\n::: numcards\n### First idea\nIts text.\n\n### Second idea\nIts text.\n\n### Third idea\nIts text.\n:::\n\n::: split The title goes here\nThe text sits on the right of the title: good for one short topic of 2 or 3 sentences.\n:::\n\n::: matrix\n### Do first\nHigh value, low effort.\n\n### Plan it\nHigh value, high effort.\n\n### Fit it in\nLow value, low effort.\n\n### Skip it\nLow value, high effort.\n:::\n\n::: funnel\n### Visitors\n10,000 people arrive.\n\n### Sign-ups\n800 create an account.\n\n### Buyers\n120 buy.\n:::\n\n::: plans\n### Starter · $49 a year\nFor one site.\n\n### ★ Growth · $99 a year\nFor a few sites.\n\n### Agency · $199 a year\nFor many sites.\n:::\n\n::: media Title next to the picture\n![What the picture shows](https://example.com/wp-content/uploads/picture.png)\nThe text that sits beside the picture.\n:::\n\n::: rail How to set it up\n### Install\nAdd the plugin.\n\n### Connect\nLink your account.\n\n### Test\nSend one message.\n:::\n\n::: statement\nOne sentence the whole post is built around.\n:::\n\n::: tip Pro tip\nA tip with a green tick.\n:::\n\n::: warning Watch out\nA warning with an amber mark.\n:::\n\n::: danger Never do this\nA serious warning with a red mark.\n:::\n\n::: qa\nDoes it work with any theme?\n\nYes. It uses the theme's own colours and fonts.\n:::\n\n::: takeaways Key takeaways\n- The first thing to remember.\n- The second thing to remember.\n- The third thing to remember.\n:::\n\n::: faq Frequently asked questions\n### The first question?\nIts answer.\n\n### The second question?\nIts answer.\n:::\n";
 	const LABELS = { title: "Title", slug: "URL slug", category: "Category", excerpt: "Excerpt", "focus keyword": "Focus keyword", "featured image": "Featured image" };
 
 	/** The block code as the page will show it (Kadence's dynamic blocks drawn simply), for the preview. */

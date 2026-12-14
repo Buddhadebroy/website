@@ -4,7 +4,8 @@ One Astra child theme for every brand website. Pages are Kadence blocks (theme/k
 
 ## Install
 
-1. Install and activate **Kadence Blocks** and **Rank Math SEO** (its FAQ block); install **Astra** (the parent theme).
+1. Install and activate **Kadence Blocks** and **VuloPilot** (SEO, and its FAQ block `vulopilot/faq`); install **Astra** (the parent theme).
+   Rank Math and Spectra are not used.
 2. Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → Activate.
 3. Appearance → Customize → **Website Brand** → choose the brand → Publish.
 

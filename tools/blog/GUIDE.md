@@ -48,8 +48,7 @@ It is the same for every website: only the website's colours, fonts and corner r
 | links only | link chips (Spectra Buttons, `b-links`) | plain | |
 | titled check lists side by side | list cards (Spectra grid, `b-listcards`) | plain | |
 | tables | brand header (`b-compare`) | dark header (`b-compare-alt`) | lines (`b-compare-lines`), then plain |
-| panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-cta` / `b-outline` | plain |
-| "Conclusion" / "Wrapping up" section | closing panel (`b-cta`) | | |
+| panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-outline` | plain |
 
 Yes/No cells of a table become green / red / amber labels.
 
@@ -65,7 +64,7 @@ Yes/No cells of a table become green / red / amber labels.
 | `![alt](url "caption")` | Image | — |
 | ```` ``` code ``` ```` | Code | — |
 | `::: intro` | Paragraph | `b-intro` (bold; **bold** words in the brand colour) |
-| `::: key` | Paragraph | `b-key` (brand-colour line with a bar) |
+| `::: key` | Paragraph | `b-key` (the post's one highlighted line, used once) |
 | `::: callout Label` | Kadence Section | `b-callout` (+ Paragraph `b-label`) |
 | `::: box Title` | Kadence Section | `b-box` |
 | `::: dark Label` | Kadence Section | `b-dark` |
@@ -86,7 +85,6 @@ Yes/No cells of a table become green / red / amber labels.
 | `::: image Title` | Image | `blog-image-background` (framed, caption with a bold title) |
 | `::: video` | Embed (YouTube/Vimeo) or Video | — |
 | `::: takeaways` | Kadence Section | `b-takeaways` (dark card, ✓ list) |
-| `::: cta Title` | Kadence Section + Kadence Advanced Button | `b-cta` |
 | `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
 | `::: html` | Custom HTML | — (only when nothing else fits) |
 | `::: pick` | Spectra Container grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
@@ -134,7 +132,6 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: scorecard` | score bars `b-score` | ratings |
 | `::: terms` | glossary cards `b-terms` | terms |
 | `::: spotlight` | feature panel with a button `b-spotlight` | a mid-post offer |
-| `::: accordion` | open / close `b-accordion` | optional detail |
 | `::: numcards` | big-number cards `b-numcards` | numbered ideas |
 | `::: split Title` | title left, text right `b-split` | one short topic |
 | `::: matrix` | 2 × 2 quadrants `b-matrix` | priority grid |

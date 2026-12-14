@@ -35,7 +35,7 @@ featured image: <URL if I gave one, else leave empty>
 | Section | Use for | Inside |
 |---|---|---|
 | `::: intro` | the bold opening line (once, at the top) | one sentence; `**bold**` words show in colour |
-| `::: key` | one highlighted line | one sentence |
+| `::: key` | the ONE highlighted line of the post (use it once at most) | one sentence |
 | `::: callout Label` | a note, tip or warning | text |
 | `::: box Title` | a grey panel | text, a list or a table |
 | `::: dark Label` | a dark, stand-out panel | text or a list |
@@ -72,7 +72,6 @@ featured image: <URL if I gave one, else leave empty>
 | `::: scorecard Label` | scores (bars) | `- Name · 4.5/5` (or `9/10`, `80%`) |
 | `::: terms` | a glossary, 3–8 terms | `- **Term** — meaning` |
 | `::: spotlight Label` | a mid-post feature with a button | 1–2 sentences + `[Button](url)` |
-| `::: accordion` | long optional detail that opens and closes | `### Title` + text per part (the first opens) |
 | `::: numcards` | 2–6 big-numbered ideas | `### Title` + text per card |
 | `::: split Title` | one short topic of 2–3 sentences | the text (the title shows left) |
 | `::: matrix` | a 2 × 2 grid (priority, effort/value) | exactly 4 × (`### Name` + text) |
@@ -84,10 +83,9 @@ featured image: <URL if I gave one, else leave empty>
 | `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
 | `::: qa` | one question and its answer | line 1 the question, then the answer |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
-| `::: cta Title` | the closing call to action | one line + `[Button text](url)` |
 | `::: faq Frequently asked questions` | the FAQ (always last) | `### Question?` + answer, 3–6 questions |
 
-- Every post: one `::: intro` at the start, `::: takeaways` near the end, `::: faq` last.
+- Every post: one `::: intro` at the start, `::: takeaways` near the end, `::: faq` last. No closing call-to-action section.
 - Use many different sections: **each section name at most 2 times in one post** (the same design never more than twice).
   A short post (under 1,000 words) uses 5–8 different sections; a long post (3,000–6,000 words) uses 15–25 different ones.
   Aim for one designed section for every 200–300 words; never more than 3 plain paragraphs in a row.
@@ -95,7 +93,7 @@ featured image: <URL if I gave one, else leave empty>
   matters → `bignumber`/`stats`; a formula → `formula`; two things compared → `versus`/`compare`/`proscons`;
   before/after → `beforeafter`; a process → `timeline`/`rail`/`steps`; a quote from a person → `expert`; a warning → `warning`.
 - Avoid plain bullet lists. Put a list's points in a section instead (`cards`, `numcards`, `terms`, `checklist`, `dosdonts`,
-  `chips`, `meter`, `accordion` …). Use a bare `-` list only when no section fits and never twice in a post.
+  `chips`, `meter` …). Use a bare `-` list only when no section fits and never twice in a post.
 - Use `::: split`, `::: statement`, `::: qa` or `::: tldr` to turn a lone paragraph into a designed block.
 - Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
 

@@ -1,10 +1,11 @@
 /**
- * FAQ lists → the Rank Math FAQ block with a class, as on dualcube.com: questions are edited in the block and Rank Math
- * adds the FAQ schema. The look is the brand's style.css, opening and closing is assets/kit/faq.js.
+ * FAQ lists → the VuloPilot FAQ block (vulopilot/faq) with a class: questions are edited in the block and VuloPilot
+ * adds the FAQPage schema. It is a dynamic block (<details> items: opening and closing need no script); the first
+ * question starts open and one is open at a time, like the websites' FAQs. The look is the brand's style.css (on
+ * .kit-faq), the shared basics assets/kit/faq.css.
  * An FAQ: an element with a class containing "faq" whose every child is one question (button, summary) and one answer.
  */
 import type { Element } from "domhandler";
-import { createHash } from "node:crypto";
 import { textContent } from "domutils";
 import { decodeHTML } from "entities";
 import { commentAttrs } from "../blocks.ts";
@@ -35,10 +36,8 @@ export function faqBlock(el: Element, ctx: ConvertContext): string {
   const className = ["kit-faq", info.className].filter(Boolean).join(" ");
   const questions = kids(el).map((item) => {
     const [q, a] = kids(item);
-    const title = question(q);
-    const content = kids(a).some((x) => x.name === "p") ? kids(a).map((p) => richText(p, ctx.svgs)).join("<br><br>") : richText(a, ctx.svgs);
-    return { id: `faq-question-${createHash("md5").update(ctx.where + title).digest("hex").slice(0, 12)}`, title: esc(title), content, visible: true };
+    const answer = kids(a).some((x) => x.name === "p") ? kids(a).map((p) => `<p>${richText(p, ctx.svgs)}</p>`).join("") : `<p>${richText(a, ctx.svgs)}</p>`;
+    return { question: esc(question(q)), answer };
   });
-  const html = questions.map((q) => `<div class="rank-math-faq-item"><h3 class="rank-math-question">${q.title}</h3><div class="rank-math-answer">${q.content}</div></div>`).join("");
-  return `<!-- wp:rank-math/faq-block${commentAttrs({ questions, className, ...takePage(ctx) })} -->\n<div class="wp-block-rank-math-faq-block ${className}">${html}</div>\n<!-- /wp:rank-math/faq-block -->`;
+  return `<!-- wp:vulopilot/faq${commentAttrs({ questions, allowMultipleOpen: false, initialOpenIndex: 0, className, ...takePage(ctx) })} /-->`;
 }

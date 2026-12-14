@@ -21,7 +21,7 @@
  *   a list or paragraph of links only                    → .b-links (Spectra Buttons)
  *   tables                                               → .b-compare → .b-compare-alt → .b-compare-lines → plain
  *                                                          (cells "Yes" / "No" / "Partial" … become pills)
- *   dark panels                                          → .b-dark → .b-cta → .b-box → plain
+ *   dark panels                                          → .b-dark → .b-box → plain
  *   other boxes                                          → .b-box → .b-outline → plain
  *   a short title-like p.b-key                           → an H3 heading;   the first plain paragraph → p.b-lead
  * Markdown sections it adds (tools/blog/blog-template.md): ::: pick, ::: links.
@@ -281,10 +281,10 @@
 	class Uses {
 		constructor() { this.m = new Map(); }
 		n(k) { return this.m.get(k) || 0; }
-		has(k) { return this.n(k) >= MAX_USES; }
+		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -357,7 +357,7 @@
 	const oneKeyLine = (code) => {
 		let seen = 0;
 		return code.replace(/<!-- wp:paragraph \{"className":"b-key"\} -->\n<p class="b-key">([\s\S]*?)<\/p>\n<!-- \/wp:paragraph -->/g, (m, h) => {
-			if (++seen <= MAX_USES) return m;
+			if (++seen <= 1) return m;
 			const inner = h.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
 			return P(textOf(inner).length <= 40 ? `<strong>${inner}</strong>` : inner);
 		});
@@ -550,10 +550,10 @@
 				let j = i + 1;
 				while (j < nodes.length && plainPara(nodes[j])) j++;
 				const paras = nodes.slice(i + 1, j);
-				const look = ["cta", "box"].find((x) => !used.has(x));
+				const look = ["tldr", "box"].find((x) => !used.has(x));
 				if (paras.length >= 1 && paras.length <= 5 && look) {
 					used.add(look);
-					out.push(n.raw, SECTION(paras.map((p) => p.raw), look === "cta" ? "b-cta" : "b-box"));
+					out.push(n.raw, SECTION(paras.map((p) => p.raw), look === "tldr" ? "b-tldr" : "b-box"));
 					i = j - 1;
 					continue;
 				}
@@ -658,7 +658,6 @@
 			// Dark panels and other boxes: each look once.
 			if (isBox(n) && hasClass(n, "b-dark")) {
 				if (!used.has("dark")) { used.add("dark"); out.push(n.raw); }
-				else if (!used.has("cta")) { used.add("cta"); out.push(setClass(n.raw, "b-dark", "b-cta")); }
 				else if (!used.has("box")) { used.add("box"); out.push(setClass(n.raw, "b-dark", "b-box")); }
 				else { nodes.splice(i + 1, 0, ...n.children); } // taken apart: its content designed like the rest
 				continue;

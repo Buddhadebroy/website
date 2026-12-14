@@ -27,13 +27,17 @@
 @media (max-width: 1100px) { .kit-posts.feat-post { grid-template-columns: 1fr; } .kit-posts.feat-post > li:first-child { grid-row: auto; } .kit-posts.feat-post > li:first-child .entry-content-wrap { padding: 16px 22px 22px; } }
 @media (max-width: 640px) { .kit-posts.feat-post > li:not(:first-child) .loop-entry { grid-template-columns: 110px 1fr; gap: 14px; } }
 
-/* FAQ (Rank Math FAQ block, class kit-faq): the website's question list (.faq / .qa in the site CSS). */
+/* FAQ (VuloPilot FAQ block, class kit-faq; shared basics assets/kit/faq.css): the website's question list (.faq / .qa). */
 .kit-faq.faq { max-width: 860px; margin: 48px auto 0; border-top: 1px solid var(--ast-global-color-7); }
-.kit-faq .rank-math-list { display: block; }
-.kit-faq .rank-math-list-item, .kit-faq .rank-math-faq-item { margin: 0; border-bottom: 1px solid var(--ast-global-color-7); }
-.kit-faq .rank-math-question { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0; padding: 24px 0; font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--ast-global-color-2); cursor: pointer; }
-.kit-faq .rank-math-question:hover { color: var(--ast-global-color-0); }
-.kit-faq .rank-math-question::after { content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--ast-global-color-7); color: var(--ast-global-color-0); font-size: 18px; line-height: 1; transition: transform .25s, background .25s, color .25s; }
-.kit-faq .active > .rank-math-question::after { transform: rotate(45deg); background: var(--ast-global-color-0); border-color: var(--ast-global-color-0); color: var(--ast-global-color-4); }
-.kit-faq .rank-math-answer { padding: 0 56px 26px 0; font-size: 17px; color: var(--ast-global-color-3); }
-@media (max-width: 767px) { .kit-faq .rank-math-question { font-size: 17px; } .kit-faq .rank-math-answer { padding-right: 0; } }
+.kit-faq {
+  --faq-item-gap: 0; --faq-item-radius: 0; --faq-item-background: transparent;
+  --faq-question-padding-top: 24px; --faq-question-padding-right: 0; --faq-question-padding-bottom: 24px; --faq-question-padding-left: 0;
+  --faq-question-font-size: 19px; --faq-question-font-weight: 500; --faq-expanded-question-color: var(--ast-global-color-2);
+  --faq-icon-size: 36px; --faq-icon-radius: 50%; --faq-icon-background: transparent; --kit-faq-icon-border: 1.5px solid var(--ast-global-color-7); --kit-faq-icon-font-size: 18px;
+  --faq-answer-padding-top: 0; --faq-answer-padding-right: 56px; --faq-answer-padding-bottom: 26px; --faq-answer-padding-left: 0;
+  --faq-answer-font-size: 17px;
+  --kit-faq-open-plus: block; --kit-faq-open-minus: none; --kit-faq-open-turn: 45deg;
+}
+.kit-faq.faq .vulopilot-faq__item { border-width: 0 0 1px; }
+.kit-faq.faq .vulopilot-faq__question:hover { color: var(--ast-global-color-0); }
+@media (max-width: 767px) { .kit-faq { --faq-question-font-size: 17px; --faq-answer-padding-right: 0; } }

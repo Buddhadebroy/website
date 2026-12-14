@@ -9,8 +9,7 @@
  *   ::: dosdonts             .b-dd          do (✓) and don't (✕)         ::: story             .b-story       problem → fix → result
  *   ::: expert Name, Role    .b-expert      quote with a person          ::: bignumber         .b-bignum      one huge number
  *   ::: meter                .b-meter       horizontal bars (… 80%)      ::: terms             .b-terms       term cards (glossary)
- *   ::: spotlight Label      .b-spotlight   mid-post feature + button    ::: accordion         .b-accordion   open/close sections
- *   ::: numcards             .b-numcards    big-number columns           ::: split Title       .b-split       title left, text right
+ *   ::: spotlight Label      .b-spotlight   mid-post feature + button    ::: numcards             .b-numcards    big-number columns           ::: split Title       .b-split       title left, text right
  *   ::: matrix               .b-matrix      2 × 2 quadrants              ::: funnel            .b-funnel      narrowing stages
  *   ::: plans                .b-plans       plan / price cards           ::: tldr Label        .b-tldr        "in short" band
  *   ::: media Title          .b-media       picture beside text          ::: statement         p.b-statement  one big sentence
@@ -138,11 +137,6 @@
 		},
 		/* A feature panel in the middle of a post, with a button. */
 		spotlight: (w, n, t) => [SECTION([P(esc(t || "Worth a look"), "b-label"), ...withButtons(w, n)], "b-spotlight")],
-		/* Open and close: "### Title" + text, the first one open. */
-		accordion: (w, n) => {
-			const g = groupsOf(w, n).filter((x) => x.title);
-			return g.length ? [SECTION(g.map((x, i) => B("details", i ? {} : { showContent: true }, `<details class="wp-block-details"${i ? "" : " open"}><summary>${x.title}</summary>${x.body.join("\n\n")}</details>`)), "b-accordion")] : [];
-		},
 		/* Big-number columns: "### Title" + text. */
 		numcards: (w, n) => {
 			const g = groupsOf(w, n).filter((x) => x.title);
