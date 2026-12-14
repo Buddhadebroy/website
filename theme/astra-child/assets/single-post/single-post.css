@@ -7,7 +7,7 @@
  *
  * Sections: .sp-hero (title, byline) · .sp-body (.sp-content with .sp-cover first, + .sp-toc) · .sp-related. Inside .sp-content: the
  * post's blocks (headings, text, lists, tables, images, quotes, code, Kadence blocks) and the FAQ
- * (VuloPilot FAQ block, .vulopilot-faq). Unlayered: wins over the site CSS (in the "site" layer).
+ * (VuloPilot FAQ block: the plugin's own look, not styled here). Unlayered: wins over the site CSS (in the "site" layer).
  */
 
 .sp {
@@ -112,19 +112,6 @@
 .sp-share-end { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--sp-line); }
 
 /* ---- FAQ (VuloPilot FAQ block) ---------------------------------------------------------------------------------- */
-.sp-content .vulopilot-faq.vulopilot-faq { display: grid; gap: 12px; max-width: none; margin: 0 0 24px; padding: 0; }
-.sp-content .vulopilot-faq__item { margin: 0; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); transition: border-color .2s, box-shadow .2s; }
-.sp-content .vulopilot-faq__item[open] { border-color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); box-shadow: 0 8px 24px color-mix(in srgb, var(--sp-head) 7%, transparent); }
-.sp-content .vulopilot-faq__question { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin: 0; padding: 18px 22px; color: var(--sp-head); font-size: 17px; font-weight: 700; line-height: 1.45; list-style: none; cursor: pointer; }
-.sp-content .vulopilot-faq__question::-webkit-details-marker { display: none; }
-.sp-content .vulopilot-faq__question-text { margin: 0; color: inherit; font: inherit; }
-.sp-content .vulopilot-faq--icon-left .vulopilot-faq__question { flex-direction: row-reverse; justify-content: flex-end; }
-.sp-content .vulopilot-faq__icon { display: inline-grid; flex: none; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--sp-tint); color: var(--sp-accent); font-size: 18px; line-height: 1; }
-.sp-content .vulopilot-faq__item[open] .vulopilot-faq__icon { background: var(--sp-accent); color: var(--sp-bg); }
-.sp-content .vulopilot-faq__icon-open, .sp-content .vulopilot-faq__item[open] .vulopilot-faq__icon-closed { display: none; }
-.sp-content .vulopilot-faq__item[open] .vulopilot-faq__icon-open { display: inline; }
-.sp-content .vulopilot-faq__answer { padding: 0 22px 20px; color: var(--sp-text); font-size: 16px; line-height: 1.7; }
-.sp-content .vulopilot-faq__answer > :last-child { margin-bottom: 0; }
 
 /* ---- Related posts ---------------------------------------------------------------------------------------------- */
 .sp-related { padding: 72px 0; background: var(--sp-soft); }
@@ -646,8 +633,6 @@
 	.sp-related { padding: 52px 0; }
 	.sp-list { padding-bottom: 60px; }
 	.sp-archive .sp-hero { padding-bottom: 40px; }
-	.sp-content .vulopilot-faq__question { padding: 16px 18px; font-size: 16px; }
-	.sp-content .vulopilot-faq__answer { padding: 0 18px 18px; }
 }
 @media (prefers-reduced-motion: reduce) {
 	.sp *, .sp-card { transition: none !important; }
@@ -1003,3 +988,136 @@
 .sp-content .b-mark > .kt-inside-inner-col { position: relative; padding-top: 22px; border-top: 1px solid var(--sp-line); }
 .sp-content .b-mark > .kt-inside-inner-col::before { content: ""; position: absolute; top: -2px; left: 0; width: 44px; height: 4px; border-radius: 4px; background: var(--sp-accent); }
 .sp-content .b-mark :is(h3, h4) { margin: 0 0 8px; color: var(--sp-head); font-size: 19px; font-weight: 800; line-height: 1.3; }
+
+/* Versus: rounded header bars, a stronger seal. */
+.sp-content .b-vs .b-side h3 { border-radius: 0; }
+.sp-content .b-vs > .kt-row-column-wrap::after { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: linear-gradient(135deg, var(--sp-accent), var(--sp-dark)); font-size: 14px; }
+
+/* Duel: one card split in two, a VS seal on the seam. */
+.sp-content .b-duel { margin: 32px 0; }
+.sp-content .b-duel > .kt-row-column-wrap { position: relative; gap: 0; overflow: hidden; border-radius: var(--sp-radius); box-shadow: 0 10px 30px color-mix(in srgb, var(--sp-dark) 12%, transparent); }
+.sp-content .b-duel > .kt-row-column-wrap::after { content: "VS"; position: absolute; top: 50%; left: 50%; z-index: 3; display: grid; place-items: center; width: 54px; height: 54px; margin: -27px 0 0 -27px; border: 5px solid var(--sp-bg); border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; font-weight: 800; }
+.sp-content :is(.b-duel-a, .b-duel-b) > .kt-inside-inner-col { height: 100%; padding: 30px 40px 30px 30px; }
+.sp-content .b-duel-a > .kt-inside-inner-col { background: var(--sp-tint); }
+.sp-content .b-duel-b > .kt-inside-inner-col { padding: 30px 30px 30px 44px; background: var(--sp-dark); color: var(--sp-bg); }
+.sp-content .b-duel .b-duel-t { margin: 0 0 10px; color: var(--sp-accent); font-size: 13px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.sp-content .b-duel-b .b-duel-t { color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-bg)); }
+.sp-content .b-duel p:not(.b-duel-t) { margin: 0 0 8px; color: inherit; font-size: 18px; font-weight: 600; line-height: 1.5; }
+.sp-content .b-duel-a p:not(.b-duel-t) { color: var(--sp-head); }
+@media (max-width: 767px) { .sp-content .b-duel > .kt-row-column-wrap::after { top: 50%; } .sp-content :is(.b-duel-a, .b-duel-b) > .kt-inside-inner-col { padding: 26px 24px; } }
+
+/* Faceoff: A above B, a VS rule between them. */
+.sp-content .b-faceoff { margin: 32px 0; }
+.sp-content .b-faceoff > .kt-inside-inner-col { display: grid; gap: 0; }
+.sp-content :is(.b-face-a, .b-face-b) > .kt-inside-inner-col { padding: 22px 26px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-face-a > .kt-inside-inner-col { border-top: 4px solid var(--sp-accent); }
+.sp-content .b-face-b > .kt-inside-inner-col { border-top: 4px solid var(--sp-dark); }
+.sp-content .b-face-t { margin: 0 0 8px; color: var(--sp-head); font-size: 18px; font-weight: 800; }
+.sp-content :is(.b-face-a, .b-face-b) p:not(.b-face-t) { margin: 0 0 8px; font-size: 16.5px; line-height: 1.6; }
+.sp-content :is(.b-face-a, .b-face-b) > .kt-inside-inner-col > :last-child { margin-bottom: 0; }
+.sp-content .b-faceoff .b-face-vs { position: relative; margin: 0; padding: 14px 0; color: var(--sp-accent); font-size: 14px; font-weight: 800; letter-spacing: .12em; text-align: center; }
+.sp-content .b-faceoff .b-face-vs::before { content: ""; position: absolute; top: 50%; left: 0; right: 0; z-index: -1; height: 1px; background: var(--sp-line); }
+.sp-content .b-faceoff .b-face-vs { background: linear-gradient(var(--sp-bg), var(--sp-bg)) center / 64px 100% no-repeat; isolation: isolate; }
+
+/* Matchup: the weaker side (✕, muted) against the better one (✓, highlighted). */
+.sp-content .b-matchup { margin: 32px 0; }
+.sp-content .b-matchup > .kt-row-column-wrap { gap: 16px; align-items: stretch; }
+.sp-content :is(.b-match-worse, .b-match-better) > .kt-inside-inner-col { position: relative; height: 100%; padding: 24px 24px 22px 70px; border-radius: var(--sp-radius); }
+.sp-content .b-match-worse > .kt-inside-inner-col { border: 1px dashed color-mix(in srgb, var(--sp-bad) 40%, var(--sp-line)); background: color-mix(in srgb, var(--sp-bad) 4%, var(--sp-bg)); }
+.sp-content .b-match-better > .kt-inside-inner-col { border: 2px solid #12b76a; background: color-mix(in srgb, #12b76a 7%, var(--sp-bg)); box-shadow: 0 8px 22px color-mix(in srgb, #12b76a 14%, transparent); }
+.sp-content :is(.b-match-worse, .b-match-better) > .kt-inside-inner-col::before { position: absolute; top: 22px; left: 22px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; color: #fff; font-size: 16px; font-weight: 800; }
+.sp-content .b-match-worse > .kt-inside-inner-col::before { content: "✕"; background: var(--sp-bad); }
+.sp-content .b-match-better > .kt-inside-inner-col::before { content: "✓"; background: #12b76a; }
+.sp-content .b-match-t { margin: 0 0 8px; font-size: 13px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; }
+.sp-content .b-match-worse .b-match-t { color: var(--sp-bad); }
+.sp-content .b-match-better .b-match-t { color: #067647; }
+.sp-content :is(.b-match-worse, .b-match-better) p:not(.b-match-t) { margin: 0 0 6px; color: var(--sp-head); font-size: 17px; line-height: 1.55; }
+.sp-content .b-match-worse p:not(.b-match-t) { color: var(--sp-muted); }
+
+/* Marks: a small number above each title. */
+.sp-content .b-marks { counter-reset: sp-mark; }
+.sp-content .b-mark { counter-increment: sp-mark; }
+.sp-content .b-mark > .kt-inside-inner-col::after { content: counter(sp-mark, decimal-leading-zero); position: absolute; top: 8px; right: 0; color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-bg)); font-size: 13px; font-weight: 800; letter-spacing: .06em; }
+
+/* =========================================================================
+ * Modern layer: one finish for every blog section.
+ * Soft layered shadows in place of flat grey lines, deep gradient panels
+ * with an accent glow, gradient number badges, pill labels and a small lift
+ * on cards. Colours come from the brand variables, so every brand gets it.
+ * ========================================================================= */
+.sp-content {
+	--sp-ring: color-mix(in srgb, var(--sp-line) 55%, transparent);
+	--sp-lift: 0 1px 2px rgb(16 24 40 / .05), 0 16px 36px -18px color-mix(in srgb, var(--sp-accent) 32%, rgb(16 24 40 / .3));
+	--sp-lift-up: 0 2px 4px rgb(16 24 40 / .05), 0 24px 46px -18px color-mix(in srgb, var(--sp-accent) 42%, rgb(16 24 40 / .32));
+	--sp-glow: 0 6px 16px -4px color-mix(in srgb, var(--sp-accent) 60%, transparent);
+	--sp-grad: linear-gradient(135deg, color-mix(in srgb, var(--sp-accent) 88%, #fff), color-mix(in srgb, var(--sp-accent) 72%, var(--sp-dark)));
+	--sp-darkgrad: radial-gradient(90% 140% at 100% 0%, color-mix(in srgb, var(--sp-accent) 60%, transparent), transparent 60%), radial-gradient(70% 120% at 0% 100%, color-mix(in srgb, var(--sp-accent) 28%, transparent), transparent 60%), linear-gradient(135deg, color-mix(in srgb, var(--sp-dark) 90%, var(--sp-accent)), var(--sp-dark));
+	--sp-sheen: linear-gradient(135deg, transparent 35%, color-mix(in srgb, var(--sp-bg) 65%, transparent));
+}
+
+/* Cards: depth from a soft shadow, a lighter hairline. */
+.sp-content :is(.b-box, .b-card, .b-reason, .b-pick-card, .b-listcard, .b-define, .b-formula, .b-stage, .b-plan, .b-howto, .b-fields, .b-meter, .b-score, .background-white-list, .b-stats .b-stat),
+.sp-content :is(.b-step, .b-rail-step, .b-link, .b-topic, .b-face-a, .b-face-b) > .kt-inside-inner-col,
+.sp-content :is(.b-myth, .b-ba, .b-vs, .b-dd, .b-proscons) .wp-block-kadence-column,
+.sp-content .b-matrix > .kt-row-column-wrap,
+.sp-content table { box-shadow: var(--sp-lift); }
+.sp-content :is(.b-box, .b-card, .b-reason, .b-define, .b-formula, .b-plan:not(.is-best), .b-howto, .b-fields, .b-meter, .b-score),
+.sp-content :is(.b-rail-step, .b-topic) > .kt-inside-inner-col,
+.sp-content table { border-color: var(--sp-ring); }
+
+/* Cards in a grid lift a little on hover. */
+.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term) { transition: transform .25s ease, box-shadow .25s ease; }
+.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term):hover { transform: translateY(-3px); box-shadow: var(--sp-lift-up); }
+
+/* Tinted panels: a soft sheen across the brand tint. */
+.sp-content :is(.b-callout, .b-box, .b-notice, .b-example, .b-formula, .b-expert, .b-wall-q, .b-term, .b-qa, .b-point, .b-pick-card, .b-stats .b-stat, .b-topic .b-topic-def) { background-image: var(--sp-sheen); }
+
+/* Dark panels: deep brand gradient with a glow in the corner. */
+.sp-content :is(.b-takeaways, .b-dark, .b-math, .b-tldr, ul.b-band, .b-bignum),
+.sp-content .b-duel-b > .kt-inside-inner-col { background: var(--sp-darkgrad); box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--sp-accent) 55%, rgb(0 0 0 / .5)); }
+.sp-content .b-bignum .b-bignum-n { background: linear-gradient(180deg, var(--sp-bg) 30%, color-mix(in srgb, var(--sp-accent) 35%, var(--sp-bg))); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Number badges and marks: gradient fill with a glow. */
+.sp-content :is(.b-timeline > li, .b-step, .b-rail-step, .b-j-step)::before,
+.sp-content .b-how-row > .kt-inside-inner-col::before,
+.sp-content .b-note > .kt-inside-inner-col::before,
+.sp-content :is(.b-key, .b-plans .b-plan.is-best)::before,
+.sp-content :is(.b-expert .b-avatar, .b-qa .b-qa-mark),
+.sp-content :is(.b-ba, .b-vs, .b-duel) > .kt-row-column-wrap::after { background: var(--sp-grad); box-shadow: var(--sp-glow); }
+.sp-content .list-number { box-shadow: var(--sp-glow); }
+
+/* Big numbers: gradient text. */
+.sp-content .b-numcards .b-card::before,
+.sp-content .b-stair > .kt-inside-inner-col::before,
+.sp-content .b-stat .b-stat-n { background: var(--sp-grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+
+/* Flows: gradient chevrons and funnel. */
+.sp-content .b-proc-step > .kt-inside-inner-col { background: var(--sp-grad); }
+.sp-content .b-proc-step:nth-child(even) > .kt-inside-inner-col { background: linear-gradient(135deg, color-mix(in srgb, var(--sp-accent) 78%, var(--sp-dark)), color-mix(in srgb, var(--sp-accent) 62%, var(--sp-dark))); }
+.sp-content .b-funnel .b-funnel-step { background-image: linear-gradient(90deg, rgb(255 255 255 / .1), transparent 40%, rgb(255 255 255 / .1)); box-shadow: 0 10px 24px -14px color-mix(in srgb, var(--sp-accent) 70%, transparent); }
+.sp-content .b-stair > .kt-inside-inner-col { background-image: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sp-accent) 10%, transparent)); }
+
+/* Labels: small pills. */
+.sp-content .b-label { display: inline-block; padding: 5px 12px; border-radius: 999px; background: color-mix(in srgb, currentColor 10%, transparent); font-size: 11.5px; letter-spacing: .12em; }
+.sp-content :is(.b-callout, .b-point, .b-rail, .b-key) .b-label { padding: 0; background: none; }
+
+/* Tables: gradient header, rounded. */
+.sp-content table { overflow: hidden; border-radius: var(--sp-radius); }
+.sp-content table:not(.b-compare-alt table, .b-compare-alt) thead tr { background: var(--sp-grad); }
+.sp-content table:not(.b-compare-alt table, .b-compare-alt) thead th { background: transparent; }
+
+/* Code: deep panel. */
+.sp-content pre { background: var(--sp-darkgrad); box-shadow: var(--sp-lift); }
+
+/* Versus: gradient header bars. */
+.sp-content .b-vs > .kt-row-column-wrap > :first-child h3 { background: var(--sp-grad); }
+.sp-content .b-vs > .kt-row-column-wrap > :last-child h3 { background: var(--sp-darkgrad); }
+
+/* Faceoff: a round VS badge where the two cards meet. */
+.sp-content .b-faceoff .b-face-vs { position: relative; z-index: 2; display: grid; place-items: center; justify-self: center; width: 48px; height: 48px; margin: -12px auto; padding: 0; border: 4px solid var(--sp-bg); border-radius: 50%; background: var(--sp-grad); box-shadow: var(--sp-glow); color: var(--sp-bg); font-size: 13px; letter-spacing: .02em; isolation: auto; }
+.sp-content .b-faceoff .b-face-vs::before { content: none; }
+
+@media (prefers-reduced-motion: reduce) {
+	.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term) { transition: none; }
+	.sp-content :is(.b-cards .b-card, .b-numcards .b-card, .b-plans .b-plan, .b-story .b-stage, .b-pick-card, .b-reason, .b-terms .b-term):hover { transform: none; }
+}

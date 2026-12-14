@@ -63,6 +63,9 @@ featured image: <URL if I gave one, else leave empty>
 | `::: myth` | a myth and the truth | `### Myth` + text, `### Fact` + text |
 | `::: beforeafter` | how it was and how it is | `### Before` + text, `### After` + text |
 | `::: versus` | two options head to head | `### Option A` + text, `### Option B` + text |
+| `::: duel` | two approaches in one split card (light vs dark) | `### A` + 1 short line, `### B` + 1 short line |
+| `::: faceoff` | two options stacked with a VS rule, for longer sides | `### A` + 1–2 short paragraphs, `### B` + same |
+| `::: matchup` | the worse way (✕) against the better way (✓) | `### Without it` + text, `### With it` + text |
 | `::: dosdonts` | do and don't | `### Do` + `-` items, `### Don't` + `-` items |
 | `::: story` | problem → fix → result | `### The problem`, `### The fix`, `### The result` + text each |
 | `::: expert Name, Role` | a quote from a real person in the draft | the quote |
@@ -91,7 +94,7 @@ featured image: <URL if I gave one, else leave empty>
 | `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
 | `::: qa` | one question and its answer | line 1 the question, then the answer |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
-| `::: faq Frequently asked questions` | the FAQ (always last) | `### Question?` + answer, 3–6 questions |
+| `::: faq Frequently asked questions` | the FAQ (always last; becomes the VuloPilot FAQ widget) | `### Question?` + answer, 3–6 questions |
 
 - Every post: one `::: intro` at the start, `::: takeaways` near the end, `::: faq` last. No closing call-to-action section.
 - Use many different sections: **each section name at most 2 times in one post** (the same design never more than twice).
@@ -107,7 +110,7 @@ featured image: <URL if I gave one, else leave empty>
   put in a design: write it as `###` headings and normal text instead. `rail` only for short steps (a title and one or
   two sentences); for long steps use numbered `###` headings. `cards` and `numcards` hold short text only.
 - Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
-  settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`.
+  settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`/`duel`/`faceoff`; a wrong way vs the right way → `matchup`.
 - Do not build a post out of cards and tables: at most 2 card-style sections in total (`cards`, `numcards`, `terms`,
   `topics`, `plans`, `matrix`) and at most 2 tables (`compare` or a Markdown table) per post. Prefer flowing designs:
   `howto`, `rail`, `process`, `journey`, `split`, `callout`, `tip`, `example`, `define`, `statement`, `dosdonts`, `qa`.

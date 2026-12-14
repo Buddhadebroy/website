@@ -362,7 +362,7 @@
 	/* ---------- the look budget: not a post of cards and tables ---------- */
 	const MAX_BOXES = 2;   // card-like groups (cards, terms, topics, reasons, tiles …) in one post
 	const MAX_TABLES = 2;  // tables with a design (the others become flat text)
-	const BOX_CLASS = /(^|\s)(b-cards|b-numcards|b-terms|b-topics|b-reasons|b-tiles|b-ticks|b-pillars|b-minis|b-layers|b-plans|b-matrix|b-stack)(\s|$)/;
+	const BOX_CLASS = /(^|\s)(b-cards|b-numcards|b-terms|b-topics|b-reasons|b-tiles|b-ticks|b-pillars|b-minis|b-layers|b-plans|b-matrix)(\s|$)/;
 	/** The blocks of a node's content as { title, body[] }: a heading (or a short first line) and what follows. */
 	const itemOf = (col) => {
 		const kids = col.children.filter((c) => c.name !== "kadence/iconlist" && !(isPara(c) && !textOf(pHtml(c))) && !(isList(c) && !listItems(c) && !c.children.length));
@@ -376,9 +376,10 @@
 		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [H(x.title, 3)] : []), ...x.body], "b-edit-row")), "b-edit"),
 		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [P(x.title, "b-rule-t")] : []), ...x.body], "b-rule-item")), "b-ruled"),
 		(it) => SECTION(it.map((x) => SECTION([P(x.title, "b-gloss-t"), ...x.body], "b-gloss-row")), "b-gloss"),
+		(it) => SECTION(it.map((x) => SECTION([...(x.title ? [P(`<strong>${x.title}</strong>`)] : []), ...x.body], "b-line")), "b-lines"),
 	];
 	/** The flat look for a group: numbered rows only when the titles carry no numbers of their own. */
-	const pick = (items, n) => { const numbered = items.some((x) => /^(step\s*\d|\d+[.)]|\d+\s)/i.test(textOf(x.title || ""))); if (items.length >= 2 && items.length <= 10 && items.every((x) => x.title && textOf(x.title).length <= 40 && x.body.length === 1)) return 3; const k = (n === undefined ? 0 : n) % 3; return numbered && k === 1 ? 2 : k; };
+	const pick = (items, n) => { if (items.every((x) => !x.title)) return 4; const numbered = items.some((x) => /^(step\s*\d|\d+[.)]|\d+\s)/i.test(textOf(x.title || ""))); if (items.length >= 2 && items.length <= 10 && items.every((x) => x.title && textOf(x.title).length <= 40 && x.body.length === 1)) return 3; const k = (n === undefined ? 0 : n) % 3; return numbered && k === 1 ? 2 : k; };
 	function balance(code) {
 		const nodes = parse(code);
 		const out = [];

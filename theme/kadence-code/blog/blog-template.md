@@ -204,6 +204,30 @@ What A is best at.
 What B is best at.
 :::
 
+::: duel
+### Manual setup
+Slow, error-prone and hard to repeat.
+
+### Automated setup
+Fast, consistent and easy to audit.
+:::
+
+::: faceoff
+### PHP mail()
+Sends straight from your server with no login, so many inboxes reject it.
+
+### SMTP
+Signs in to a real mail server, so messages are trusted and delivered.
+:::
+
+::: matchup
+### Without it
+Emails land in spam and nobody knows why.
+
+### With it
+Emails reach the inbox and every send is logged.
+:::
+
 ::: dosdonts
 ### Do
 - Do this

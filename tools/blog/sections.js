@@ -6,6 +6,7 @@
  *   ::: define Term          .b-define      definition card              ::: example Label     .b-example     worked example
  *   ::: formula Label        .b-formula     big equation + explanation   ::: myth              .b-myth        myth vs fact
  *   ::: beforeafter          .b-ba          before → after               ::: versus            .b-vs          A  VS  B
+ *   ::: duel / faceoff / matchup   more two-side looks: split card, A above B, worse (✕) vs better (✓)
  *   ::: dosdonts             .b-dd          do (✓) and don't (✕)         ::: story             .b-story       problem → fix → result
  *   ::: expert Name, Role    .b-expert      quote with a person          ::: bignumber         .b-bignum      one huge number
  *   ::: meter                .b-meter       horizontal bars (… 80%)      ::: terms             .b-terms       term cards (glossary)
@@ -100,6 +101,21 @@
 		versus: (w, n) => {
 			const s = sidesOf(w, n);
 			return s.length >= 2 ? [ROW(s.slice(0, 2).map((g) => SECTION([H(g.title, 3), ...g.body], "b-side")), 2, "b-vs")] : [];
+		},
+		/* More looks for two sides ("### A" + text, "### B" + text):
+		   duel: one card split in two, a VS seal on the seam; faceoff: A above B, a VS line between them (long text);
+		   matchup: the weaker side (✕, muted) against the better one (✓, highlighted). */
+		duel: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [ROW(s.slice(0, 2).map((g, i) => SECTION([P(g.title, "b-duel-t"), ...g.body], i ? "b-duel-b" : "b-duel-a")), 2, "b-duel")] : [];
+		},
+		faceoff: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [SECTION([SECTION([P(s[0].title, "b-face-t"), ...s[0].body], "b-face-a"), P("VS", "b-face-vs"), SECTION([P(s[1].title, "b-face-t"), ...s[1].body], "b-face-b")], "b-faceoff")] : [];
+		},
+		matchup: (w, n) => {
+			const s = sidesOf(w, n);
+			return s.length >= 2 ? [ROW([SECTION([P(s[0].title, "b-match-t"), ...s[0].body], "b-match-worse"), SECTION([P(s[1].title, "b-match-t"), ...s[1].body], "b-match-better")], 2, "b-matchup")] : [];
 		},
 		/* Do and don't: items shown as rows with a tick or a cross. */
 		dosdonts: (w, n) => {

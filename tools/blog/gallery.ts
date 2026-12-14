@@ -22,6 +22,7 @@ for (let i = 0; i < lines.length; i++) {
 	while (++i < lines.length) { body.push(lines[i]); if (/^:::\s*$/.test(lines[i])) break; }
 	chunks.push({ name: m[1], md: body.join("\n") });
 }
+for (let i = chunks.length - 1; i >= 0; i--) if (chunks[i].name === "faq") chunks.splice(i, 1);
 chunks.unshift({ name: "plain Markdown (headings, text, lists, table, quote, code, image)", md: rest.join("\n").trim() });
 
 const browser = await puppeteer.launch({ executablePath: chromePath(), headless: true });

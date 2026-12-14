@@ -85,7 +85,7 @@ Yes/No cells of a table become green / red / amber labels.
 | `::: image Title` | Image | `blog-image-background` (framed, caption with a bold title) |
 | `::: video` | Embed (YouTube/Vimeo) or Video | — |
 | `::: takeaways` | Kadence Section | `b-takeaways` (dark card, ✓ list) |
-| `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema) |
+| `::: faq Title` | Kadence Advanced Heading (H2) + **VuloPilot FAQ** | — (the FAQ block also adds FAQ schema; styled by the VuloPilot plugin itself, not the theme) |
 | `::: html` | Custom HTML | — (only when nothing else fits) |
 | `::: pick` | Kadence Section grid of cards | `b-pick`: "If you need … → **Pick**" per `-` item; a `★` first highlights one |
 | `::: links Label` | Kadence Buttons | `b-links`: `-` items, each one `[Text](url)` |
@@ -123,6 +123,9 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: myth` | red/green pair `b-myth` | myth vs fact |
 | `::: beforeafter` | pair joined by an arrow `b-ba` | before / after |
 | `::: versus` | pair with a VS badge `b-vs` | A vs B |
+| `::: duel` | one split card, light/dark halves, VS seal `b-duel` | A vs B, short |
+| `::: faceoff` | stacked sides with a VS rule `b-faceoff` | A vs B, longer text |
+| `::: matchup` | ✕ worse side vs ✓ better side `b-matchup` | wrong way vs right way |
 | `::: dosdonts` | ✓ / ✕ rows `b-dd` | do and don't |
 | `::: story` | problem → fix → result `b-story` | case story |
 | `::: expert Name, Role` | quote with an initial avatar `b-expert` | a person's quote |
