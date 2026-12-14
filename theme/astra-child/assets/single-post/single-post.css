@@ -1531,3 +1531,8 @@
 .sp .sp-content .b-qa .b-qa-mark { top: 25px; left: 24px; width: 26px; height: 26px; font-size: 14px; }
 .sp .sp-content .b-qa .b-qa-q { margin: 0 0 6px; font-size: 19px; line-height: 32px; }
 @media (max-width: 560px) { .sp .sp-content .b-qa { padding: 22px 22px 22px 60px; } .sp .sp-content .b-qa .b-qa-mark { left: 22px; } }
+
+/* Chapter heading: "Part 02" chip on a thin line, title below */
+.sp .sp-content > h2[id] { position: relative; padding-top: 0; border-top: 0; }
+.sp .sp-content > h2[id]::before { content: "Part " counter(sp-ch, decimal-leading-zero); display: flex; align-items: center; justify-content: center; box-sizing: border-box; width: 92px; height: 32px; margin: 0 0 18px; padding: 0; border-radius: 999px; background: var(--sp-tint); color: var(--sp-accent); font-size: 13.5px; font-weight: 800; letter-spacing: .06em; line-height: 1; text-transform: uppercase; }
+.sp .sp-content > h2[id]::after { content: ""; position: absolute; top: 16px; left: 104px; right: 0; width: auto; height: 1px; margin: 0; border-radius: 0; background: var(--sp-hair); }

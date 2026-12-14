@@ -448,8 +448,13 @@
 		const hasLead = nodes.some((n) => isPara(n) && /(^|\s)b-(lead|intro)(\s|$)/.test(classOf(n)));
 		let leadDone = hasLead;
 		const hasH2 = nodes.some((x) => isHead(x) && /<h2/.test(x.inner));
+		// The opening (before the first H2) is a story or a lead-in: it stays running text.
+		const firstH2 = nodes.findIndex((x) => isHead(x) && /<h2/.test(x.inner));
+		// Sentences that carry a story on ("So why …?", "But …", "Naturally, …"): prose, not list rows.
+		const NARR = /^(so|but|and|naturally|after|afterwards|then|however|from|now|yet|still|because|when|while|if|this|that|it|he|she|they|we|here)\b/i;
 		for (let i = 0; i < nodes.length; i++) {
 			const n = nodes[i];
+			const inIntro = hasH2 && i < firstH2;
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
 			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["gloss", "reasons", "defs", "kcards"];
 
@@ -621,8 +626,10 @@
 				// Three or more short paragraphs in a row (instructions, short facts): rows, not loose text.
 				{
 					const rows = [];
-					for (let jj = i; jj < nodes.length && plainPara(nodes[jj]); jj++) { const l = textOf(pHtml(nodes[jj])).length; if (l < 14 || l > 210) break; rows.push(pHtml(nodes[jj])); }
-					if (rows.length >= 3) {
+					for (let jj = i; jj < nodes.length && plainPara(nodes[jj]); jj++) { const tx = textOf(pHtml(nodes[jj])); if (tx.length < 14 || tx.length > 210 || /[:?]$/.test(tx)) break; rows.push(pHtml(nodes[jj])); }
+					// Only parallel facts become rows; a story told in short sentences stays text.
+					const prose = rows.filter((x) => NARR.test(textOf(x))).length;
+					if (rows.length >= 3 && !inIntro && prose * 3 < rows.length) {
 						const d = take(LIST_DESIGNS, ["lines", "stack"], rows, "");
 						if (d) { out.push(...d); i += rows.length - 1; continue; }
 					}
@@ -675,15 +682,21 @@
 					continue;
 				}
 				const t = textOf(pHtml(n));
+				// "What should you do?" and its answer: a callout with the question as its label.
+				if (!inIntro && t.length <= 60 && /\?$/.test(t) && plainPara(nodes[i + 1]) && textOf(pHtml(nodes[i + 1])).length >= 30 && !/\?$/.test(textOf(pHtml(nodes[i + 1])))) {
+					const ans = [];
+					for (let j = i + 1; j < nodes.length && plainPara(nodes[j]) && ans.length < 2 && !/:$/.test(textOf(pHtml(nodes[j]))); j++) ans.push(pHtml(nodes[j]));
+					if (ans.length) { out.push(SECTION([P(pHtml(n).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), "b-label"), ...ans.map((h) => P(h))], "b-callout")); i += ans.length; continue; }
+				}
 				// A section title written as a paragraph (a short line, no full stop, then the section's text): a heading.
-				if (shortTitle(n) && t.length <= 70 && t.split(/\s+/).length >= 2 && longPara(nodes[i + 1]) && !(nodes[i - 1] && isHead(nodes[i - 1]))) { out.push(H(pHtml(n).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), hasH2 ? 3 : 2)); continue; }
+				if (shortTitle(n) && !(inIntro && /\?$/.test(t)) && t.length <= 70 && t.split(/\s+/).length >= 2 && longPara(nodes[i + 1]) && !(nodes[i - 1] && isHead(nodes[i - 1]))) { out.push(H(pHtml(n).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"), hasH2 ? 3 : 2)); continue; }
 				// A small line just above a heading: the heading's label.
 				if (shortTitle(n) && t.length <= 60 && nodes[i + 1] && isHead(nodes[i + 1])) { out.push(P(pHtml(n), "b-label")); continue; }
 				// A paragraph in quotation marks: a pull quote.
 				if (quoted(t) && !used.has("pullquote")) { used.add("pullquote"); out.push(QUOTE([pHtml(n)], "", "is-style-large")); continue; }
 				// A short line between long paragraphs: the post's key line (once).
 				// A short sentence between long paragraphs (a run of text): a key-point band (twice at most).
-				if (t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
+				if (t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
 				if (!used.has("keyline") && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
 			}
 			// The closing section ("Conclusion", "Wrapping up" …): its paragraphs in the closing panel.
