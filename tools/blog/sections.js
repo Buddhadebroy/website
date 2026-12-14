@@ -17,6 +17,9 @@
  *   ::: rail Title         .b-rail        vertical numbered rail with titles and text
  *   ::: scorecard            .b-score       rows "Name · 4.5/5" with a score ring bar
  *   ::: quotewall            .b-wall        several short quotes side by side
+ *   ::: process / journey / stairs / chain   flows of short steps (chevrons, dots on a line, stairs, connected cards)
+ *   ::: howto                .b-howto       numbered instruction rows        ::: fields   .b-fields   setting · meaning · example
+ *   ::: topics               .b-topics      stacked topic cards ("### What is X?" + short paragraphs)
  */
 (function (root) {
 	"use strict";
@@ -60,11 +63,21 @@
 	/** Items of a list section as separate paragraphs (no bullets). */
 	const lines = (n, className) => itemsOf(n).map((h) => P(h, className));
 
+	/** Content too big for a small design (a list, a table, a lot of text): the design is left out, the content stays plain. */
+	const heavy = (blocks, max) => { const j = blocks.join(""); return /<!-- wp:(list|table|code)\b/.test(j) || textOf(j.replace(/<!--[\s\S]*?-->/g, "")).length > max; };
+	/** The same content as numbered headings (no box). */
+	const flat = (groups, numbered) => groups.flatMap((g, i) => [H(numbered ? `${i + 1}. ${g.title}` : g.title, 3), ...g.body]);
+	/** "**Title** — text" or "Title: text" → { t, d }; plain text → { t: "", d }. */
+	const titled = (h) => { const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–.-]*\s*([\s\S]*)$/) || h.match(/^([^—–:<]{2,50}?)\s*[—–:]\s+([\s\S]+)$/); return m ? { t: m[1].replace(/[:.]$/, "").trim(), d: m[2].trim() } : { t: "", d: h }; };
+	/** "### Name" + paragraphs → topic cards (one stacked group): the first paragraph is the short answer. */
+	const TOPICS = (groups) => SECTION(groups.map((g) => { const ps = g.paras; return SECTION([H(g.title, 3), ...(ps[0] ? [P(ps[0], "b-topic-def")] : []), ...ps.slice(1).map((x) => P(x)), ...(g.extra || [])], "b-topic"); }), "b-topics");
+	BB.build = Object.assign(BB.build || {}, { TOPICS });
+
 	const S = {
 		/* A term and its meaning. */
-		define: (w, n, t) => [SECTION([P("Definition", "b-label"), ...(t ? [H(esc(t), 3)] : []), ...body(w, n)], "b-define")],
+		define: (w, n, t) => { const b = body(w, n); return heavy(b, 520) ? [...(t ? [H(esc(t), 3)] : []), ...b] : [SECTION([P("Definition", "b-label"), ...(t ? [H(esc(t), 3)] : []), ...b], "b-define")]; },
 		/* A worked example, a scenario, a case. */
-		example: (w, n, t) => [SECTION([P(esc(t || "Example"), "b-label"), ...body(w, n)], "b-example")],
+		example: (w, n, t) => { const b = body(w, n); return heavy(b, 700) ? [H(esc(t || "Example"), 3), ...b] : [SECTION([P(esc(t || "Example"), "b-label"), ...b], "b-example")]; },
 		/* "Revenue = Traffic × Conversion × Order value": the first line is the formula, the rest explains it. */
 		formula: (w, n, t) => {
 			const ks = elKids(n);
@@ -102,7 +115,9 @@
 		/* Problem → fix → result: stages joined by arrows. */
 		story: (w, n) => {
 			const g = groupsOf(w, n).filter((x) => x.title);
-			return g.length >= 2 ? [ROW(g.slice(0, 4).map((x) => SECTION([H(x.title, 3), ...x.body], "b-stage")), Math.min(3, Math.min(4, g.length)), "b-story")] : [];
+			if (g.length < 2) return [];
+			if (g.some((x) => heavy(x.body, 300))) return flat(g);
+			return [ROW(g.slice(0, 4).map((x) => SECTION([H(x.title, 3), ...x.body], "b-stage")), Math.min(3, Math.min(4, g.length)), "b-story")];
 		},
 		/* A quote from a person: ::: expert Name, Role */
 		expert: (w, n, t) => {
@@ -140,7 +155,9 @@
 		/* Big-number columns: "### Title" + text. */
 		numcards: (w, n) => {
 			const g = groupsOf(w, n).filter((x) => x.title);
-			return g.length >= 2 ? [ROW(g.slice(0, 6).map((x) => SECTION([H(x.title, 3), ...x.body], "b-card")), g.length === 4 ? 2 : Math.min(3, g.length), "b-numcards")] : [];
+			if (g.length < 2) return [];
+			const rich = g.some((x) => heavy(x.body, 260));
+			return [ROW(g.slice(0, 6).map((x) => SECTION([H(x.title, 3), ...x.body], "b-card")), rich ? 2 : g.length === 4 ? 2 : Math.min(3, g.length), rich ? "b-numcards b-cards-rich" : "b-numcards")];
 		},
 		/* The title on the left, the text on the right. */
 		split: (w, n, t) => [ROW([SECTION([...(t ? [H(esc(t), 3)] : [])], "b-split-t"), SECTION(body(w, n), "b-split-b")], 2, "b-split")],
@@ -189,7 +206,10 @@
 		/* A vertical rail of steps: "### Title" + text. */
 		rail: (w, n, t) => {
 			const g = groupsOf(w, n).filter((x) => x.title);
-			return g.length >= 2 ? [SECTION([...label(t), ...g.map((x) => SECTION([H(x.title, 3), ...x.body], "b-rail-step"))], "b-rail")] : [];
+			if (g.length < 2) return [];
+			// Long steps (lists, tables, lots of text) are not a rail: numbered headings, the content as it is.
+			if (g.some((x) => heavy(x.body, 380))) return [...label(t), ...flat(g, true)];
+			return [SECTION([...label(t), ...g.map((x) => SECTION([H(x.title, 3), ...x.body], "b-rail-step"))], "b-rail")];
 		},
 		/* Scores: "- Name · 4.5/5" (or 9/10, 80%): a bar for each. */
 		scorecard: (w, n, t) => {
@@ -205,6 +225,38 @@
 		quotewall: (w, n) => {
 			const g = groupsOf(w, n).filter((x) => x.title).slice(0, 3);
 			return g.length >= 2 ? [ROW(g.map((x) => SECTION([...x.body, P(`— ${x.title}`, "b-wall-by")], "b-wall-q")), g.length, "b-wall")] : [];
+		},
+
+		/* Flows of short steps, four looks: chevrons, dots on a line, stairs, connected cards. "1. Step" or "1. **Title** — text" */
+		process: (w, n, t) => { const it = itemsOf(n); return it.length >= 2 ? [...label(t), SECTION(it.map((h) => SECTION([P(h)], "b-proc-step")), `b-process b-n${Math.min(it.length, 6)}`)] : []; },
+		journey: (w, n, t) => {
+			const it = itemsOf(n).map(titled);
+			return it.length >= 2 ? [...label(t), SECTION(it.map((x) => SECTION([...(x.t ? [P(x.t, "b-j-t")] : []), P(x.d || x.t)], "b-j-step")), `b-journey b-n${Math.min(it.length, 6)}`)] : [];
+		},
+		stairs: (w, n, t) => {
+			const it = itemsOf(n).map(titled);
+			return it.length >= 2 ? [...label(t), SECTION(it.slice(0, 6).map((x) => SECTION([...(x.t ? [P(x.t, "b-st-t")] : []), ...(x.d ? [P(x.d)] : [])], "b-stair")), `b-stairs b-n${Math.min(it.length, 6)}`)] : [];
+		},
+		chain: (w, n, t) => {
+			const it = itemsOf(n).map(titled);
+			return it.length >= 2 ? [...label(t), SECTION(it.map((x) => SECTION([...(x.t ? [P(x.t, "b-ch-t")] : []), ...(x.d ? [P(x.d)] : [])], "b-link")), "b-chain")] : [];
+		},
+		/* Instructions: numbered action rows; **bold** words (menu names, buttons) show as chips. */
+		howto: (w, n, t) => { const it = itemsOf(n); return it.length ? [...label(t), SECTION(it.map((h) => SECTION([P(h)], "b-how-row")), "b-howto")] : []; },
+		/* Settings and fields: "- **From Email** — what it is. Example: `orders@shop.com`" */
+		fields: (w, n, t) => {
+			const rows = itemsOf(n).map((h) => {
+				const m = titled(h);
+				const ex = m.d.match(/^([\s\S]*?)\s*(?:<br>)?\s*(?:e\.g\.|example|for example)[:\s]+([\s\S]+)$/i);
+				return { t: m.t || h, d: ex ? ex[1].trim() : m.d, e: ex ? ex[2].trim() : "" };
+			});
+			return rows.length ? [...label(t), SECTION(rows.map((r) => SECTION([P(r.t, "b-field-t"), ...(r.d ? [P(r.d, "b-field-d")] : []), ...(r.e ? [P(r.e, "b-field-e")] : [])], "b-field")), "b-fields")] : [];
+		},
+		/* Topics: "### What is SPF?" + short paragraphs; the first is the short answer. */
+		topics: (w, n) => {
+			const g = groupsOf(w, n).filter((x) => x.title);
+			if (!g.length) return [];
+			return [TOPICS(g.map((x) => ({ title: x.title, paras: x.els.filter((e) => tag(e) === "p").map((e) => clean(inline(e))).filter((h) => textOf(h)), extra: x.els.filter((e) => tag(e) !== "p").flatMap((e) => w.el(e)) })))];
 		},
 	};
 	BB.sections = Object.assign(BB.sections || {}, S);

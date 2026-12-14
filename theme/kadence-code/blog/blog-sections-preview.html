@@ -268,12 +268,6 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content .b-takeaways li { position: relative; padding-left: 34px; }
 .sp-content .b-takeaways li::before { content: "✓"; position: absolute; top: 2px; left: 0; display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 12px; font-weight: 800; line-height: 1; }
 
-/* Rank Math FAQ (older posts) */
-.sp-content .rank-math-list { display: grid; gap: 12px; }
-.sp-content .rank-math-list-item { padding: 18px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); }
-.sp-content .rank-math-question { margin: 0 0 8px; color: var(--sp-head); font-size: 17px; }
-.sp-content .rank-math-answer > :last-child { margin-bottom: 0; }
-
 /* ==== More sections (tools/blog/blocks.js writes them; Markdown ::: names in tools/blog/blog-template.md) ==========
  *   p.b-lead        larger opening paragraph          p.b-key       highlighted line in the brand colour
  *   .b-box          soft panel (any content)          .b-dark       dark panel (.b-label first)
@@ -374,30 +368,35 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content :is(.wp-block-button__link, .kb-button):hover { background: var(--sp-accent-2); color: var(--sp-bg); }
 .sp-content .wp-block-button + .wp-block-button .wp-block-button__link, .sp-content .is-style-outline .wp-block-button__link, .sp-content .kb-btn-global-outline { border: 1px solid var(--sp-accent); background: transparent; color: var(--sp-accent); }
 
-/* ---- Spectra sections: each has its own look, so a post never repeats one design ------------------------------------
- *   .b-reasons > .b-reason     Spectra Container (grid) of Info Boxes: numbered cards with an icon tile
+/* ---- Designed sections (Kadence blocks): each has its own look, so a post never repeats one design ------------------------------------
+ *   .b-reasons > .b-reason     grid of icon cards (Kadence Sections; the icon a one-icon Kadence Icon List): numbered
  *   table.b-compare-pick       comparison table whose last row is the pick; <mark class="b-yes|b-no|b-meh"> pills
- *   .b-links                   Spectra Buttons: a row of link chips (after a .b-label)
- *   .b-tradeoffs               Spectra Icon List: amber "what you give up" panel
- *   .b-math > .b-counts        dark Spectra Container with Counters (.b-count): the numbers that matter
- *   .b-switch                  Spectra Content Timeline: numbered steps
- *   .b-notice                  Spectra Inline Notice: a tip under a section
- *   .b-pick > .b-pick-card     Spectra Container grid: "if you need … → pick"; .is-best is the highlighted card
- * Spectra's own CSS sits in the "wp" layer, so these unlayered rules win without !important. */
+ *   .b-links                   Kadence Buttons: a row of link chips (after a .b-label)
+ *   .b-tradeoffs               Kadence Icon List: amber "what you give up" panel
+ *   .b-math > .b-counts        dark box of number tiles (.b-count: .b-count-num, .b-count-label): the numbers that matter
+ *   .b-switch                  numbered step cards (.b-step: .b-step-title, .b-step-desc)
+ *   .b-notice                  a tip under a section (.b-notice-title, then paragraphs)
+ *   .b-pick > .b-pick-card     grid of boxes: "if you need … → pick"; .is-best is the highlighted card
+ * Kadence's own CSS sits in the "wp" layer, so these unlayered rules win without !important. */
 .sp-content :is(.b-reasons, .b-pick, .b-math, .b-counts, .b-pick-card) { max-width: none; padding: 0; }
 .sp-content :is(.b-reasons, .b-pick) { margin: 8px 0 28px; }
-.sp-content .b-pick { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.sp-content .b-pick > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 
-.sp-content .b-reasons { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; counter-reset: sp-r; }
+.sp-content .b-reasons { counter-reset: sp-r; }
+.sp-content .b-reasons > .kt-inside-inner-col { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
 .sp-content .b-reason { position: relative; padding: 20px 22px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); counter-increment: sp-r; transition: border-color .2s, transform .2s; }
 .sp-content .b-reason:hover { border-color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); transform: translateY(-2px); }
+.sp-content .b-reason > .kt-inside-inner-col { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 18px; padding-right: 40px; text-align: left; }
+.sp-content .b-reason :is(.b-reason-title, .b-reason-desc) { grid-column: 2; }
+.sp-content .b-reason .b-reason-icon { grid-column: 1; grid-row: 1 / 3; margin: 0; }
+.sp-content .b-reason .b-reason-icon .kt-svg-icon-list { margin: 0; padding: 0; list-style: none; }
+.sp-content .b-reason .b-reason-icon .kt-svg-icon-list-item-wrap { display: grid; place-items: center; width: 46px; height: 46px; margin: 0; padding: 0; border-radius: var(--sp-radius-sm); background: var(--sp-tint); color: var(--sp-accent); }
+.sp-content .b-reason .b-reason-icon .kt-svg-icon-list-item-wrap::before { content: none; }
+.sp-content .b-reason .b-reason-icon .kt-svg-icon-list-text { display: none; }
+.sp-content .b-reason .b-reason-icon svg { width: 20px; height: 20px; margin: 0; fill: currentColor; }
+.sp-content .b-reason .b-reason-title { margin: 0 0 6px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
+.sp-content .b-reason .b-reason-desc { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.65; }
 .sp-content .b-reason::after { content: "0" counter(sp-r); position: absolute; top: 18px; right: 20px; color: var(--sp-line); font-size: 28px; font-weight: 800; line-height: 1; }
-.sp-content .b-reason .uagb-ifb-content { display: grid; grid-template-columns: 46px minmax(0, 1fr); column-gap: 18px; padding-right: 40px; text-align: left; }
-.sp-content .b-reason :is(.uagb-ifb-title-wrap, .uagb-ifb-desc) { grid-column: 2; }
-.sp-content .b-reason .uagb-ifb-icon-wrap { display: inline-grid; place-items: center; width: 46px; height: 46px; grid-row: 1 / 3; margin: 0; border-radius: var(--sp-radius-sm); background: var(--sp-tint); }
-.sp-content .b-reason .uagb-ifb-icon-wrap svg { width: 20px; height: 20px; fill: var(--sp-accent); }
-.sp-content .b-reason .uagb-ifb-title { margin: 0 0 6px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
-.sp-content .b-reason .uagb-ifb-desc { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.65; }
 
 .sp-content :is(.b-yes, .b-no, .b-meh) { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 13px; font-weight: 700; line-height: 1.5; white-space: nowrap; }
 .sp-content .b-yes { background: color-mix(in srgb, #12b76a 14%, var(--sp-bg)); color: #067647; }
@@ -409,76 +408,78 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content .b-compare-pick tbody tr:last-child td { background: var(--sp-tint); }
 .sp-content .b-compare-pick tbody tr:last-child td:first-child { box-shadow: inset 4px 0 0 var(--sp-accent); color: var(--sp-accent); }
 
-.sp-content .b-links { margin: 0 0 28px; }
-.sp-content .b-links .uagb-buttons__wrap { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; }
+.sp-content .b-links { display: flex; flex-wrap: wrap; justify-content: flex-start; gap: 10px; margin: 0 0 28px; }
+.sp-content .b-links .kb-button { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px; border: 1px solid var(--sp-line); border-radius: 999px; background: var(--sp-bg); color: var(--sp-head); font-size: 15px; font-weight: 700; line-height: 1.3; text-decoration: none; transition: border-color .2s, background .2s, color .2s; }
+.sp-content .b-links .kb-button:hover { border-color: var(--sp-accent); background: var(--sp-tint); color: var(--sp-accent); }
+.sp-content .b-links .kb-svg-icon-wrap { display: inline-flex; margin: 0; color: var(--sp-accent); transition: transform .2s; }
+.sp-content .b-links .kb-svg-icon-wrap svg { width: 12px; height: 12px; }
+.sp-content .b-links .kb-button:hover .kb-svg-icon-wrap { transform: translateX(3px); }
 .sp-content .b-links .wp-block-button .wp-block-button__link { gap: 10px; padding: 10px 16px; border: 1px solid var(--sp-line); border-radius: 999px; background: var(--sp-bg); color: var(--sp-head); font-size: 15px; }
 .sp-content .b-links .wp-block-button .wp-block-button__link:hover { border-color: var(--sp-accent); background: var(--sp-tint); color: var(--sp-accent); }
-.sp-content .b-links .uagb-button__link { color: inherit; }
-.sp-content .b-links .uagb-button__icon { display: inline-flex; margin: 0; }
-.sp-content .b-links .uagb-button__icon svg { width: 12px; height: 12px; fill: var(--sp-accent); transition: transform .2s; }
 .sp-content .b-links .wp-block-button__link:hover svg { transform: translateX(3px); }
 
 .sp-content .b-tradeoffs { margin: 0 0 28px; padding: 8px 24px; border: 1px solid color-mix(in srgb, #f79009 35%, var(--sp-line)); border-radius: var(--sp-radius); background: color-mix(in srgb, #f79009 6%, var(--sp-bg)); }
-.sp-content .b-tradeoffs .uagb-icon-list__wrap { display: flex; flex-direction: column; gap: 0; }
-.sp-content .b-tradeoffs .wp-block-uagb-icon-list-child { display: flex; align-items: flex-start; gap: 14px; width: 100%; padding: 16px 0; }
-.sp-content .b-tradeoffs .wp-block-uagb-icon-list-child + .wp-block-uagb-icon-list-child { border-top: 1px dashed color-mix(in srgb, #f79009 35%, var(--sp-line)); }
-.sp-content .b-tradeoffs .uagb-icon-list__source-wrap { flex: none; align-self: flex-start; margin-top: 4px; }
-.sp-content .b-tradeoffs .uagb-icon-list__source-wrap svg { width: 18px; height: 18px; fill: #dc6803; }
-.sp-content .b-tradeoffs .uagb-icon-list__label { color: var(--sp-text); font-size: 16px; line-height: 1.6; }
 .sp-content .b-tradeoffs strong { display: block; color: var(--sp-head); }
+.sp-content :is(.b-tradeoffs, .b-checks) .kt-svg-icon-list { margin: 0; padding: 0; list-style: none; }
+.sp-content :is(.b-tradeoffs, .b-checks) .kt-svg-icon-list-item-wrap::before { content: none; }
+.sp-content :is(.b-tradeoffs, .b-checks) .kt-svg-icon-list-single { flex: none; align-self: flex-start; margin: 4px 0 0; }
+.sp-content :is(.b-tradeoffs, .b-checks) .kt-svg-icon-list-single svg { width: 18px; height: 18px; fill: currentColor; }
+.sp-content .b-tradeoffs .kt-svg-icon-list { display: flex; flex-direction: column; gap: 0; }
+.sp-content .b-tradeoffs .kt-svg-icon-list-item-wrap { display: flex; align-items: flex-start; gap: 14px; width: 100%; margin: 0; padding: 16px 0; color: #dc6803; }
+.sp-content .b-tradeoffs .kt-svg-icon-list-item-wrap + .kt-svg-icon-list-item-wrap { border-top: 1px dashed color-mix(in srgb, #f79009 35%, var(--sp-line)); }
+.sp-content .b-tradeoffs .kt-svg-icon-list-text { color: var(--sp-text); font-size: 16px; line-height: 1.6; }
 
 .sp-content .b-math { display: block; margin: 36px 0; padding: 30px 32px; border-radius: var(--sp-radius); background: var(--sp-dark); color: color-mix(in srgb, var(--sp-bg) 78%, transparent); }
 .sp-content .b-math .b-label { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
-.sp-content .b-counts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; margin: 0; }
+.sp-content .b-counts { margin: 0; }
+.sp-content .b-counts > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; }
+.sp-content .b-counts.b-cols-2 > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.sp-content .b-counts.b-cols-4 > .kt-inside-inner-col { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 .sp-content .b-count { padding: 4px 22px; border-left: 1px solid color-mix(in srgb, var(--sp-bg) 16%, transparent); text-align: left; }
 .sp-content .b-count:first-child { padding-left: 0; border-left: 0; }
-.sp-content .b-count .wp-block-uagb-counter__number { color: var(--sp-bg); font-size: 46px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
-.sp-content .b-count:last-child .wp-block-uagb-counter__number { color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-bg)); }
-.sp-content .b-count .wp-block-uagb-counter__title { margin-top: 6px; color: color-mix(in srgb, var(--sp-bg) 70%, transparent); font-size: 14px; line-height: 1.5; }
-.sp-content .b-math > p:last-child { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--sp-bg) 14%, transparent); font-size: 16px; line-height: 1.7; }
+.sp-content .b-count .b-count-num { margin: 0; color: var(--sp-bg); font-size: 46px; font-weight: 800; line-height: 1.1; letter-spacing: -.02em; }
+.sp-content .b-count:last-child .b-count-num { color: color-mix(in srgb, var(--sp-accent) 45%, var(--sp-bg)); }
+.sp-content .b-count .b-count-label { margin: 6px 0 0; color: color-mix(in srgb, var(--sp-bg) 70%, transparent); font-size: 14px; line-height: 1.5; }
+.sp-content .b-math > .kt-inside-inner-col > p:last-child { margin: 24px 0 0; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--sp-bg) 14%, transparent); font-size: 16px; line-height: 1.7; }
 
 .sp-content .b-switch { margin: 8px 0 24px; counter-reset: sp-s; }
-.sp-content .b-switch :is(.uagb-timeline__date-new, .uagb-timeline__inner-date-new, .uagb-timeline__arrow) { display: none; }
-.sp-content .b-switch .uagb-timeline__line { display: none; }
-.sp-content .b-switch .uagb-timeline__field { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 16px; margin: 0; padding: 0 0 14px; counter-increment: sp-s; }
-.sp-content .b-switch .uagb-timeline__field:last-of-type { padding-bottom: 0; }
-.sp-content .b-switch .uagb-timeline__field:not(:last-of-type)::before { content: ""; position: absolute; top: 40px; bottom: 4px; left: 17px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--sp-accent) 25%, var(--sp-line)); }
-.sp-content .b-switch .uagb-timeline__marker { position: static; display: grid; place-items: center; width: 36px; height: 36px; min-width: 0; margin: 12px 0 0; border: 0; border-radius: 50%; background: var(--sp-accent); box-shadow: 0 0 0 5px var(--sp-tint); }
-.sp-content .b-switch .uagb-timeline__marker svg { width: 14px; height: 14px; fill: var(--sp-bg); color: var(--sp-bg); }
-.sp-content .b-switch .uagb-timeline__events-inner-new { width: auto; max-width: none; margin: 0; padding: 0; }
-.sp-content .b-switch .uagb-timeline__events-inner--content { padding: 16px 20px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
-.sp-content .b-switch .uagb-timeline__heading { margin: 0 0 4px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
-.sp-content .b-switch .uagb-timeline__heading::before { content: "Step " counter(sp-s); display: block; margin-bottom: 4px; color: var(--sp-accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.sp-content .b-switch .uagb-timeline-desc-content { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.6; }
+.sp-content .b-step { position: relative; margin: 0; padding: 0 0 14px 52px; counter-increment: sp-s; }
+.sp-content .b-step:last-child { padding-bottom: 0; }
+.sp-content .b-step::before { content: "✓"; position: absolute; top: 12px; left: 0; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 50%; background: var(--sp-accent); box-shadow: 0 0 0 5px var(--sp-tint); color: var(--sp-bg); font-size: 14px; font-weight: 800; line-height: 1; }
+.sp-content .b-step:not(:last-child)::after { content: ""; position: absolute; top: 52px; bottom: 4px; left: 17px; width: 2px; border-radius: 2px; background: color-mix(in srgb, var(--sp-accent) 25%, var(--sp-line)); }
+.sp-content .b-step > .kt-inside-inner-col { padding: 16px 20px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-step .b-step-title { margin: 0 0 4px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
+.sp-content .b-step .b-step-title::before { content: "Step " counter(sp-s); display: block; margin-bottom: 4px; color: var(--sp-accent); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+.sp-content .b-step .b-step-desc { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.6; }
 
 .sp-content .b-notice { overflow: hidden; margin: 0 0 32px; border: 1px solid color-mix(in srgb, var(--sp-accent) 30%, var(--sp-line)); border-radius: var(--sp-radius); background: var(--sp-tint); }
-.sp-content .b-notice .uagb-notice-close-button { display: none; }
-.sp-content .b-notice .uagb-notice-title { margin: 0; padding: 12px 20px; background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
-.sp-content .b-notice .uagb-notice-title::before { content: "✓"; margin-right: 8px; }
-.sp-content .b-notice .uagb-notice-text { padding: 16px 20px; border: 0; background: none; color: var(--sp-text); }
-.sp-content .b-notice .uagb-notice-text p { margin: 0; font-size: 16px; line-height: 1.65; }
+.sp-content .b-notice > .kt-inside-inner-col { padding: 0 0 16px; }
+.sp-content .b-notice .b-notice-title { margin: 0; padding: 12px 20px; background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sp-content .b-notice .b-notice-title::before { content: "✓"; margin-right: 8px; }
+.sp-content .b-notice p:not(.b-notice-title) { margin: 0; padding: 12px 20px 0; color: var(--sp-text); font-size: 16px; line-height: 1.65; }
+.sp-content .b-notice .b-notice-title + p { padding-top: 16px; }
 
-.sp-content .b-pick-card { position: relative; display: flex; flex-direction: column; justify-content: space-between; gap: 18px; padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
+.sp-content .b-pick-card > .kt-inside-inner-col { display: flex; flex-direction: column; justify-content: space-between; gap: 18px; height: 100%; }
+.sp-content .b-pick-card { position: relative; padding: 22px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-soft); }
 .sp-content .b-pick-card .b-pick-need { margin: 0; color: var(--sp-text); font-size: 16px; line-height: 1.55; }
 .sp-content .b-pick-card .b-pick-need::before { content: "If"; display: block; margin-bottom: 6px; color: var(--sp-muted); font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
-.sp-content .b-pick-card .uagb-heading-text { margin: 0; color: var(--sp-head); font-size: 21px; font-weight: 800; line-height: 1.3; }
-.sp-content .b-pick-card .uagb-heading-text::before { content: "→ "; color: var(--sp-accent); }
-.sp-content .b-pick-card .uagb-heading-text a { color: inherit; text-decoration: none; }
 .sp-content .b-pick-card.is-best { border-color: var(--sp-accent); background: var(--sp-accent); }
+.sp-content .b-pick-card .b-pick-title { margin: 0; color: var(--sp-head); font-size: 21px; font-weight: 800; line-height: 1.3; }
+.sp-content .b-pick-card .b-pick-title::before { content: "→ "; color: var(--sp-accent); }
+.sp-content .b-pick-card .b-pick-title a { color: inherit; text-decoration: none; }
 .sp-content .b-pick-card.is-best::after { content: "Our pick"; position: absolute; top: 16px; right: 16px; padding: 3px 10px; border-radius: 999px; background: var(--sp-bg); color: var(--sp-accent); font-size: 12px; font-weight: 800; }
-.sp-content .b-pick-card.is-best :is(.b-pick-need, .uagb-heading-text), .sp-content .b-pick-card.is-best .uagb-heading-text::before { color: var(--sp-bg); }
+.sp-content .b-pick-card.is-best :is(.b-pick-need, .b-pick-title), .sp-content .b-pick-card.is-best .b-pick-title::before { color: var(--sp-bg); }
 .sp-content .b-pick-card.is-best .b-pick-need::before { color: color-mix(in srgb, var(--sp-bg) 70%, transparent); }
 
 /* More looks of the design step (tools/blog/design.js), each at most once per post:
- *   .b-checks          Spectra Icon List: a grid of ticked lines        ul.b-defs     "<strong>Term</strong> text" rows
- *   .b-listcards       Spectra grid of .b-listcard (title + check list)  .b-outline    a box with an outline only
+ *   .b-checks          Kadence Icon List: a grid of ticked lines         ul.b-defs     "<strong>Term</strong> text" rows
+ *   .b-listcards       grid of .b-listcard (title + check list)      .b-outline    a box with an outline only
  *   .b-compare-alt     table with a dark header                          .b-compare-lines   table of lines only */
 .sp-content .b-checks { margin: 0 0 28px; }
-.sp-content .b-checks .uagb-icon-list__wrap { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }
-.sp-content .b-checks .wp-block-uagb-icon-list-child { display: flex; align-items: flex-start; gap: 12px; padding: 13px 16px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius-sm); background: var(--sp-bg); }
-.sp-content .b-checks .uagb-icon-list__source-wrap { flex: none; align-self: flex-start; margin-top: 3px; }
-.sp-content .b-checks .uagb-icon-list__source-wrap svg { width: 18px; height: 18px; fill: #12b76a; }
-.sp-content .b-checks .uagb-icon-list__label { color: var(--sp-head); font-size: 16px; line-height: 1.55; }
+.sp-content .b-checks .kt-svg-icon-list { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 10px; }
+.sp-content .b-checks .kt-svg-icon-list-item-wrap { display: flex; align-items: flex-start; gap: 12px; margin: 0; padding: 13px 16px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius-sm); background: var(--sp-bg); color: #12b76a; }
+.sp-content .b-checks .kt-svg-icon-list-single { margin-top: 3px; }
+.sp-content .b-checks .kt-svg-icon-list-text { color: var(--sp-head); font-size: 16px; line-height: 1.55; }
 
 .sp-content ul.b-defs { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 14px; margin: 8px 0 30px; padding: 0; list-style: none; }
 .sp-content ul.b-defs > li { position: relative; margin: 0; padding: 20px 20px 20px 24px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); color: var(--sp-text); font-size: 15.5px; line-height: 1.6; box-shadow: 0 1px 2px color-mix(in srgb, var(--sp-head) 6%, transparent); }
@@ -486,7 +487,8 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content ul.b-defs > li::marker { content: none; }
 .sp-content ul.b-defs > li > strong:first-child { display: block; margin-bottom: 6px; color: var(--sp-head); font-size: 17px; line-height: 1.4; }
 
-.sp-content .b-listcards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; margin: 8px 0 28px; padding: 0; }
+.sp-content .b-listcards { margin: 8px 0 28px; padding: 0; }
+.sp-content .b-listcards > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .sp-content .b-listcard { display: block; padding: 20px 22px; border: 1px solid var(--sp-line); border-top: 3px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); }
 .sp-content .b-listcard :is(h3, .wp-block-kadence-advancedheading) { margin: 0 0 8px; font-size: 18px; }
 .sp-content .b-listcard ul.b-checklist { margin: 0; }
@@ -506,7 +508,7 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content .b-compare-lines :is(th, td) { padding-left: 0; }
 .sp-content .b-compare-lines tbody tr:nth-child(even) td { background: transparent; }
 @media (max-width: 767px) {
-	.sp-content :is(.b-counts, .b-pick, .b-listcards) { grid-template-columns: minmax(0, 1fr); }
+	.sp-content :is(.b-counts, .b-pick, .b-listcards) > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr); }
 	.sp-content .b-count, .sp-content .b-count:first-child { padding: 14px 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--sp-bg) 16%, transparent); }
 	.sp-content .b-count:first-child { border-top: 0; padding-top: 0; }
 	.sp-content .b-math { padding: 24px 22px; }
@@ -746,15 +748,10 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content .b-myth-bad .b-label, .sp-content .b-before .b-label, .sp-content .b-dont .b-label { color: var(--sp-bad); }
 .sp-content .b-fact, .sp-content .b-after, .sp-content .b-do { border-color: color-mix(in srgb, #12b76a 35%, var(--sp-line)) !important; background: color-mix(in srgb, #12b76a 6%, var(--sp-bg)) !important; }
 .sp-content .b-fact .b-label, .sp-content .b-after .b-label, .sp-content .b-do .b-label { color: #067647; }
-.sp-content .b-ba > .kt-row-column-wrap > :first-child::after { content: "→"; position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 18px; font-weight: 800; }
-.sp-content .b-vs > .kt-row-column-wrap > :first-child::after { content: "VS"; position: absolute; top: 50%; left: 50%; z-index: 2; display: grid; place-items: center; width: 42px; height: 42px; margin: -21px 0 0 -21px; border-radius: 50%; background: var(--sp-dark); color: var(--sp-bg); font-size: 13px; font-weight: 800; }
-.sp-content .b-vs .wp-block-kadence-column { text-align: center; background: var(--sp-soft); }
-.sp-content .b-vs h3 { margin: 0 0 8px; font-size: 20px; }
 .sp-content .b-dd-item { position: relative; margin: 0 !important; padding: 9px 0 9px 30px; border-top: 1px solid color-mix(in srgb, var(--sp-line) 70%, transparent); font-size: 16px; line-height: 1.5; }
 .sp-content .b-dd-item::before { position: absolute; left: 0; top: 9px; font-weight: 800; }
 .sp-content .b-do .b-dd-item::before { content: "✓"; color: #067647; }
 .sp-content .b-dont .b-dd-item::before { content: "✕"; color: var(--sp-bad); }
-@media (max-width: 767px) { .sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap > :first-child::after { display: none; } }
 
 /* Story: problem → fix → result */
 .sp-content .b-story > .kt-row-column-wrap { counter-reset: sp-stage; gap: 16px; }
@@ -826,14 +823,6 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content .b-funnel .b-funnel-step h3 { font-size: 17px; }
 .sp-content .b-funnel .b-funnel-step p { margin-top: 4px; font-size: 14.5px; opacity: .92; }
 @media (max-width: 560px) { .sp-content .b-funnel .b-funnel-step { width: 100% !important; } }
-.sp-content .b-rail { counter-reset: sp-rail; position: relative; padding-left: 8px; }
-.sp-content .b-rail .b-rail-step { position: relative; margin: 0; padding: 0 0 26px 62px; counter-increment: sp-rail; }
-.sp-content .b-rail .b-rail-step:last-child { padding-bottom: 0; }
-.sp-content .b-rail .b-rail-step::before { content: counter(sp-rail); position: absolute; top: 0; left: 0; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-weight: 800; }
-.sp-content .b-rail .b-rail-step::after { content: ""; position: absolute; top: 40px; bottom: 0; left: 19px; width: 2px; background: var(--sp-line); }
-.sp-content .b-rail .b-rail-step:last-child::after { display: none; }
-.sp-content .b-rail .b-rail-step h3 { margin: 6px 0 6px; font-size: 18px; }
-.sp-content .b-rail .b-rail-step p { font-size: 16px; line-height: 1.6; }
 
 /* Spotlight, split, media, accordion, question and answer */
 .sp-content .b-spotlight { padding: 30px 32px; border: 1px solid color-mix(in srgb, var(--sp-accent) 28%, var(--sp-line)); border-left: 6px solid var(--sp-accent); border-radius: var(--sp-radius); background: linear-gradient(120deg, var(--sp-tint), var(--sp-bg)); }
@@ -864,10 +853,118 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-content :is(.b-tip, .b-warn, .b-danger) .b-label { color: var(--sp-note); }
 .sp-content .b-warn .b-label { color: #b54708; }
 
-/* Drop cap (a long first paragraph under a main heading) */
-.sp-content p.b-drop::first-letter { float: left; margin: 4px 12px 0 0; color: var(--sp-accent); font-size: 3.6em; font-weight: 800; line-height: .85; }
+
+/* ==== Feedback round: sturdier designs ============================================================================ */
+/* Lists inside designed boxes are rows, not bullets. */
+.sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) { display: grid; gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
+.sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) > li { margin: 0; padding: 8px 12px; border-left: 3px solid color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); border-radius: 0 var(--sp-radius-sm) var(--sp-radius-sm) 0; background: var(--sp-soft); font-size: 15px; line-height: 1.5; }
+.sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) > li::marker { content: none; }
+
+/* Rich cards: two to a row, equal height, an odd last card across the row. */
+.sp-content .b-cards-rich > .kt-row-column-wrap { align-items: stretch; }
+.sp-content .b-cards-rich > .kt-row-column-wrap > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+.sp-content .b-cards-rich .b-card { height: 100%; padding: 24px 26px; }
+.sp-content .b-cards-rich .b-card :is(h3, h4) { margin-bottom: 10px; padding-bottom: 10px; border-bottom: 2px solid var(--sp-tint); font-size: 19px; }
+.sp-content .b-cards-rich .b-card p { font-size: 16px; line-height: 1.65; }
+@media (min-width: 768px) { .sp-content .b-cards-rich > .kt-row-column-wrap { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; } }
+
+/* Two sides joined by a badge in the middle (the badge belongs to the row, above both sides). */
+.sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap { position: relative; gap: 20px; }
+.sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap::after { position: absolute; top: 50%; left: 50%; z-index: 3; display: grid; place-items: center; width: 44px; height: 44px; margin: -22px 0 0 -22px; border: 4px solid var(--sp-bg); border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 15px; font-weight: 800; box-shadow: 0 2px 8px rgb(0 0 0 / .15); }
+.sp-content .b-ba > .kt-row-column-wrap::after { content: "→"; font-size: 20px; }
+.sp-content .b-vs > .kt-row-column-wrap::after { content: "VS"; background: var(--sp-dark); font-size: 13px; letter-spacing: .02em; }
+.sp-content .b-vs .wp-block-kadence-column { padding: 0; overflow: hidden; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-vs .b-side > .kt-inside-inner-col { padding: 22px 26px 24px; }
+.sp-content .b-vs .b-side h3 { margin: -22px -26px 16px; padding: 14px 26px; background: var(--sp-accent); color: var(--sp-bg); font-size: 15px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+.sp-content .b-vs > .kt-row-column-wrap > :last-child h3 { background: var(--sp-dark); }
+.sp-content .b-vs .b-side p { font-size: 17px; line-height: 1.6; }
+@media (max-width: 767px) { .sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap::after { top: auto; bottom: auto; position: static; margin: -10px auto; } }
+
+/* Rail: a numbered path, each step a small card. */
+.sp-content .b-rail { counter-reset: sp-rail; display: grid; gap: 12px; padding: 0; }
+.sp-content .b-rail > .kt-inside-inner-col { display: grid; gap: 12px; }
+.sp-content .b-rail .b-label { margin: 0 0 4px; }
+.sp-content .b-rail-step { position: relative; margin: 0; counter-increment: sp-rail; }
+.sp-content .b-rail-step > .kt-inside-inner-col { position: relative; padding: 16px 20px 16px 74px; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-rail-step::before { content: counter(sp-rail); position: absolute; top: 14px; left: 18px; z-index: 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 17px; font-weight: 800; }
+.sp-content .b-rail-step:not(:last-child)::after { content: ""; position: absolute; top: 54px; bottom: -14px; left: 37px; z-index: 1; width: 2px; background: color-mix(in srgb, var(--sp-accent) 30%, var(--sp-line)); }
+.sp-content .b-rail-step :is(h3, h4) { margin: 2px 0 4px; color: var(--sp-head); font-size: 18px; font-weight: 800; line-height: 1.35; }
+.sp-content .b-rail-step p { margin: 0 0 6px; color: var(--sp-text); font-size: 16px; line-height: 1.6; }
+.sp-content .b-rail-step p:last-child { margin-bottom: 0; }
+
+/* Flows of short steps: process (chevrons), journey (dots on a line), stairs, chain (connected cards). */
+.sp-content :is(.b-process, .b-journey, .b-stairs, .b-chain, .b-howto, .b-fields, .b-topics) { margin: 32px 0; }
+.sp-content :is(.b-process, .b-journey, .b-stairs) > .kt-inside-inner-col { display: grid; gap: 10px; grid-auto-flow: column; grid-auto-columns: 1fr; counter-reset: sp-flow; }
+.sp-content .b-process > .kt-inside-inner-col { gap: 0; }
+.sp-content .b-proc-step { counter-increment: sp-flow; margin: 0 -14px 0 0; }
+.sp-content .b-proc-step:last-child { margin-right: 0; }
+.sp-content .b-proc-step > .kt-inside-inner-col { display: flex; align-items: center; justify-content: center; min-height: 92px; padding: 14px 30px 14px 38px; background: var(--sp-accent); color: var(--sp-bg); text-align: center; clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%, 22px 50%); }
+.sp-content .b-proc-step:first-child > .kt-inside-inner-col { padding-left: 22px; border-radius: var(--sp-radius-sm) 0 0 var(--sp-radius-sm); clip-path: polygon(0 0, calc(100% - 22px) 0, 100% 50%, calc(100% - 22px) 100%, 0 100%); }
+.sp-content .b-proc-step:nth-child(2) > .kt-inside-inner-col { background: color-mix(in srgb, var(--sp-accent) 88%, var(--sp-dark)); }
+.sp-content .b-proc-step:nth-child(3) > .kt-inside-inner-col { background: color-mix(in srgb, var(--sp-accent) 76%, var(--sp-dark)); }
+.sp-content .b-proc-step:nth-child(4) > .kt-inside-inner-col { background: color-mix(in srgb, var(--sp-accent) 64%, var(--sp-dark)); }
+.sp-content .b-proc-step:nth-child(5) > .kt-inside-inner-col { background: color-mix(in srgb, var(--sp-accent) 52%, var(--sp-dark)); }
+.sp-content .b-proc-step:nth-child(6) > .kt-inside-inner-col { background: color-mix(in srgb, var(--sp-accent) 40%, var(--sp-dark)); }
+.sp-content .b-proc-step p { margin: 0; color: inherit; font-size: 15px; font-weight: 600; line-height: 1.4; }
+.sp-content .b-proc-step strong { color: inherit; }
+.sp-content .b-journey > .kt-inside-inner-col { position: relative; padding-top: 4px; }
+.sp-content .b-journey > .kt-inside-inner-col::before { content: ""; position: absolute; top: 24px; left: 8%; right: 8%; height: 3px; border-radius: 3px; background: color-mix(in srgb, var(--sp-accent) 30%, var(--sp-line)); }
+.sp-content .b-j-step { position: relative; counter-increment: sp-flow; margin: 0; text-align: center; }
+.sp-content .b-j-step::before { content: counter(sp-flow); position: relative; z-index: 1; display: grid; place-items: center; width: 40px; height: 40px; margin: 0 auto 12px; border: 4px solid var(--sp-bg); border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-weight: 800; box-shadow: 0 0 0 2px var(--sp-accent); }
+.sp-content .b-j-step p { margin: 0; font-size: 15px; line-height: 1.5; }
+.sp-content .b-j-step .b-j-t { margin-bottom: 4px; color: var(--sp-head); font-weight: 800; }
+.sp-content .b-stairs > .kt-inside-inner-col { align-items: end; }
+.sp-content .b-stair { counter-increment: sp-flow; margin: 0; }
+.sp-content .b-stair > .kt-inside-inner-col { height: 100%; padding: 16px 16px 18px; border-radius: var(--sp-radius) var(--sp-radius) 0 0; background: color-mix(in srgb, var(--sp-accent) 12%, var(--sp-bg)); border: 1px solid color-mix(in srgb, var(--sp-accent) 25%, var(--sp-line)); border-bottom: 4px solid var(--sp-accent); }
+.sp-content .b-stair > .kt-inside-inner-col::before { content: counter(sp-flow, decimal-leading-zero); display: block; margin-bottom: 6px; color: var(--sp-accent); font-size: 22px; font-weight: 800; line-height: 1; }
+.sp-content .b-stair:nth-child(1) > .kt-inside-inner-col { min-height: 110px; } .sp-content .b-stair:nth-child(2) > .kt-inside-inner-col { min-height: 140px; } .sp-content .b-stair:nth-child(3) > .kt-inside-inner-col { min-height: 170px; } .sp-content .b-stair:nth-child(4) > .kt-inside-inner-col { min-height: 200px; } .sp-content .b-stair:nth-child(5) > .kt-inside-inner-col { min-height: 230px; } .sp-content .b-stair:nth-child(6) > .kt-inside-inner-col { min-height: 260px; }
+.sp-content .b-stair p { margin: 0 0 4px; font-size: 14.5px; line-height: 1.5; }
+.sp-content .b-stair .b-st-t { color: var(--sp-head); font-weight: 800; }
+@media (max-width: 767px) {
+	.sp-content :is(.b-process, .b-journey, .b-stairs) > .kt-inside-inner-col { grid-auto-flow: row; grid-auto-columns: auto; }
+	.sp-content .b-proc-step { margin: 0; } .sp-content .b-proc-step > .kt-inside-inner-col, .sp-content .b-proc-step:first-child > .kt-inside-inner-col { min-height: 0; padding: 14px 20px 26px; clip-path: polygon(0 0, 100% 0, 100% calc(100% - 14px), 50% 100%, 0 calc(100% - 14px)); }
+	.sp-content .b-journey > .kt-inside-inner-col::before { display: none; }
+	.sp-content .b-stair > .kt-inside-inner-col { min-height: 0 !important; }
+}
+.sp-content .b-chain { counter-reset: sp-chain; }
+.sp-content .b-chain > .kt-inside-inner-col { display: grid; gap: 28px; }
+.sp-content .b-link { position: relative; counter-increment: sp-chain; margin: 0; }
+.sp-content .b-link > .kt-inside-inner-col { display: grid; grid-template-columns: 44px 1fr; gap: 4px 16px; align-items: center; padding: 16px 20px; border: 1px solid var(--sp-line); border-left: 5px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-link > .kt-inside-inner-col::before { content: counter(sp-chain); grid-row: span 2; display: grid; place-items: center; width: 40px; height: 40px; border-radius: var(--sp-radius-sm); background: var(--sp-tint); color: var(--sp-accent); font-weight: 800; }
+.sp-content .b-link:not(:last-child)::after { content: "↓"; position: absolute; left: 36px; bottom: -26px; width: 24px; color: var(--sp-accent); font-size: 20px; font-weight: 800; line-height: 24px; text-align: center; }
+.sp-content .b-link p { grid-column: 2; margin: 0; font-size: 16px; line-height: 1.5; }
+.sp-content .b-link .b-ch-t { color: var(--sp-head); font-weight: 800; }
+
+/* Instructions: numbered rows; **bold** words are the names on the screen. */
+.sp-content .b-howto { counter-reset: sp-how; border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); overflow: hidden; }
+.sp-content .b-howto > .kt-inside-inner-col > .b-label { margin: 0; padding: 14px 20px 0; }
+.sp-content .b-how-row { counter-increment: sp-how; margin: 0; }
+.sp-content .b-how-row + .b-how-row { border-top: 1px solid var(--sp-line); }
+.sp-content .b-how-row > .kt-inside-inner-col { position: relative; padding: 14px 20px 14px 66px; }
+.sp-content .b-how-row > .kt-inside-inner-col::before { content: counter(sp-how); position: absolute; top: 13px; left: 20px; display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg); font-size: 14px; font-weight: 800; }
+.sp-content .b-how-row p { margin: 0; font-size: 16px; line-height: 1.6; }
+.sp-content .b-how-row strong { padding: 1px 8px; border-radius: var(--sp-radius-sm); background: var(--sp-tint); color: var(--sp-accent); font-weight: 700; }
+.sp-content .b-how-row code { font-size: 14px; }
+
+/* Settings and fields: the setting, what it means, an example. */
+.sp-content .b-fields { border: 1px solid var(--sp-line); border-radius: var(--sp-radius); background: var(--sp-bg); overflow: hidden; }
+.sp-content .b-field + .b-field { border-top: 1px solid var(--sp-line); }
+.sp-content .b-field > .kt-inside-inner-col { display: grid; grid-template-columns: minmax(130px, 1fr) minmax(0, 2.2fr) minmax(0, 1.5fr); gap: 4px 20px; align-items: start; padding: 16px 22px; }
+.sp-content .b-field p { margin: 0; font-size: 15.5px; line-height: 1.55; }
+.sp-content .b-field .b-field-t { color: var(--sp-head); font-weight: 800; }
+.sp-content .b-field .b-field-e { align-self: center; padding: 6px 10px; border-radius: var(--sp-radius-sm); background: var(--sp-soft); color: var(--sp-head); font-size: 14px; overflow-wrap: anywhere; }
+.sp-content .b-field .b-field-e code { background: none; padding: 0; }
+@media (max-width: 767px) { .sp-content .b-field > .kt-inside-inner-col { grid-template-columns: 1fr; } }
+
+/* Topics: stacked cards; the first paragraph is the short answer. */
+.sp-content .b-topics > .kt-inside-inner-col { display: grid; gap: 16px; }
+.sp-content .b-topic > .kt-inside-inner-col { padding: 22px 26px; border: 1px solid var(--sp-line); border-left: 5px solid var(--sp-accent); border-radius: var(--sp-radius); background: var(--sp-bg); }
+.sp-content .b-topic h3 { margin: 0 0 10px; font-size: 21px; }
+.sp-content .b-topic .b-topic-def { margin: 0 0 12px; padding: 10px 14px; border-radius: var(--sp-radius-sm); background: var(--sp-tint); color: var(--sp-head); font-size: 17px; font-weight: 600; line-height: 1.55; }
+.sp-content .b-topic p { font-size: 16px; line-height: 1.65; }
+.sp-content .b-topic > .kt-inside-inner-col > :last-child { margin-bottom: 0; }
 </style></head><body>
-<div class="g-top"><h1>Blog sections: every design (52 sections). Tell me the number or name to change, remove or add.</h1><nav><a href="#s0">plain</a><a href="#s1">intro</a><a href="#s2">key</a><a href="#s3">callout</a><a href="#s4">box</a><a href="#s5">dark</a><a href="#s6">checklist</a><a href="#s7">checks</a><a href="#s8">ask</a><a href="#s9">mistakes</a><a href="#s10">numbers</a><a href="#s11">timeline</a><a href="#s12">steps</a><a href="#s13">questions</a><a href="#s14">chips</a><a href="#s15">cards</a><a href="#s16">stats</a><a href="#s17">proscons</a><a href="#s18">compare</a><a href="#s19">image</a><a href="#s20">pick</a><a href="#s21">links</a><a href="#s22">video</a><a href="#s23">tldr</a><a href="#s24">define</a><a href="#s25">example</a><a href="#s26">formula</a><a href="#s27">myth</a><a href="#s28">beforeafter</a><a href="#s29">versus</a><a href="#s30">dosdonts</a><a href="#s31">story</a><a href="#s32">expert</a><a href="#s33">quotewall</a><a href="#s34">bignumber</a><a href="#s35">meter</a><a href="#s36">scorecard</a><a href="#s37">terms</a><a href="#s38">spotlight</a><a href="#s39">numcards</a><a href="#s40">split</a><a href="#s41">matrix</a><a href="#s42">funnel</a><a href="#s43">plans</a><a href="#s44">media</a><a href="#s45">rail</a><a href="#s46">statement</a><a href="#s47">tip</a><a href="#s48">warning</a><a href="#s49">danger</a><a href="#s50">qa</a><a href="#s51">takeaways</a><a href="#s52">faq</a></nav></div>
+<div class="g-top"><h1>Blog sections: every design (59 sections). Tell me the number or name to change, remove or add.</h1><nav><a href="#s0">plain</a><a href="#s1">intro</a><a href="#s2">key</a><a href="#s3">callout</a><a href="#s4">box</a><a href="#s5">dark</a><a href="#s6">checklist</a><a href="#s7">checks</a><a href="#s8">ask</a><a href="#s9">mistakes</a><a href="#s10">numbers</a><a href="#s11">timeline</a><a href="#s12">steps</a><a href="#s13">questions</a><a href="#s14">chips</a><a href="#s15">cards</a><a href="#s16">stats</a><a href="#s17">proscons</a><a href="#s18">compare</a><a href="#s19">image</a><a href="#s20">pick</a><a href="#s21">links</a><a href="#s22">video</a><a href="#s23">tldr</a><a href="#s24">define</a><a href="#s25">example</a><a href="#s26">formula</a><a href="#s27">myth</a><a href="#s28">beforeafter</a><a href="#s29">versus</a><a href="#s30">dosdonts</a><a href="#s31">story</a><a href="#s32">expert</a><a href="#s33">quotewall</a><a href="#s34">bignumber</a><a href="#s35">meter</a><a href="#s36">scorecard</a><a href="#s37">terms</a><a href="#s38">spotlight</a><a href="#s39">numcards</a><a href="#s40">split</a><a href="#s41">matrix</a><a href="#s42">funnel</a><a href="#s43">plans</a><a href="#s44">media</a><a href="#s45">rail</a><a href="#s46">statement</a><a href="#s47">process</a><a href="#s48">journey</a><a href="#s49">stairs</a><a href="#s50">chain</a><a href="#s51">howto</a><a href="#s52">fields</a><a href="#s53">topics</a><a href="#s54">tip</a><a href="#s55">warning</a><a href="#s56">danger</a><a href="#s57">qa</a><a href="#s58">takeaways</a><a href="#s59">faq</a></nav></div>
 <main><section class="g-card" id="s0"><header><b>0. plain Markdown (headings, text, lists, table, quote, code, image)</b><details><summary>Markdown</summary><pre>Normal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).
 
 ## A main section (H2: it appears in "On this page")
@@ -924,7 +1021,7 @@ code goes here
 
 
 
-<h2 class="kt-adv-headingbc88b2b_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0001">A main section (H2: it appears in "On this page")</h2>
+<h2 class="kt-adv-headingbc76094_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0001">A main section (H2: it appears in "On this page")</h2>
 
 
 
@@ -932,7 +1029,7 @@ code goes here
 
 
 
-<h3 class="kt-adv-headingbc88b2b_0002 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0002">A smaller heading (H3)</h3>
+<h3 class="kt-adv-headingbc76094_0002 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0002">A smaller heading (H3)</h3>
 
 
 
@@ -949,12 +1046,17 @@ code goes here
 
 
 
-<ol class="wp-block-list">
-<li>A numbered step</li>
+<div class="wp-block-kadence-column kadence-columnbc76094_0005 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0003 b-how-row"><div class="kt-inside-inner-col">
+<p>A numbered step</p>
+</div></div>
 
 
-<li>Another step</li>
-</ol>
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0004 b-how-row"><div class="kt-inside-inner-col">
+<p>Another step</p>
+</div></div>
+</div></div>
 
 
 
@@ -998,7 +1100,11 @@ One highlighted line in the brand colour.
 <section class="g-card" id="s3"><header><b>3. callout</b><details><summary>Markdown</summary><pre>::: callout Good to know
 A box with a coloured line on the left. The words after "callout" are its small label (leave them out for no label).
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-uagb-inline-notice uagb-inline_notice__align-left uagb-block-bc88b2b_0004 b-notice"><button class="uagb-notice-close-button" type="button" aria-label="Close"></button><h4 class="uagb-notice-title">Good to know</h4><div class="uagb-notice-text">
+<div class="wp-block-kadence-column kadence-columnbc76094_0007 b-notice"><div class="kt-inside-inner-col">
+<p class="b-notice-title">Good to know</p>
+
+
+
 <p>A box with a coloured line on the left. The words after "callout" are its small label (leave them out for no label).</p>
 </div></div>
 
@@ -1008,8 +1114,8 @@ A soft grey panel for anything: text, a list, a table.
 - Point one
 - Point two
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0007 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0006 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0006">Title of the box</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0009 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0008 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0008">Title of the box</h3>
 
 
 
@@ -1029,7 +1135,7 @@ A soft grey panel for anything: text, a list, a table.
 <section class="g-card" id="s5"><header><b>5. dark</b><details><summary>Markdown</summary><pre>::: dark Pro tip
 A dark panel that stands out.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0008 b-dark"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0010 b-dark"><div class="kt-inside-inner-col">
 <p class="b-label">Pro tip</p>
 
 
@@ -1042,7 +1148,7 @@ A dark panel that stands out.
 - Something to check
 - Another thing to check
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0010 background-white-list"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0012 background-white-list"><div class="kt-inside-inner-col">
 <p class="b-label">Before you publish</p>
 
 
@@ -1072,7 +1178,7 @@ A dark panel that stands out.
 - A question the reader should think about?
 - Another question?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0011 b-ask"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0013 b-ask"><div class="kt-inside-inner-col">
 <p class="b-label">Ask yourself</p>
 
 
@@ -1090,7 +1196,7 @@ A dark panel that stands out.
 1. **Mistake 1: Short name** — what goes wrong and why.
 2. **Mistake 2: Short name** — what goes wrong and why.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0012 b-mistakes"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0014 b-mistakes"><div class="kt-inside-inner-col">
 <p class="b-label">Common mistakes</p>
 
 
@@ -1108,12 +1214,17 @@ A dark panel that stands out.
 1. **Term** — what it means.
 2. **Another term** — what it means.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<ol class="wp-block-list list-number">
-<li><strong>Term</strong> — what it means.</li>
+<div class="wp-block-kadence-column kadence-columnbc76094_0017 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0015 b-how-row"><div class="kt-inside-inner-col">
+<p><strong>Term</strong> — what it means.</p>
+</div></div>
 
 
-<li><strong>Another term</strong> — what it means.</li>
-</ol>
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0016 b-how-row"><div class="kt-inside-inner-col">
+<p><strong>Another term</strong> — what it means.</p>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s11"><header><b>11. timeline</b><details><summary>Markdown</summary><pre>::: timeline
@@ -1121,17 +1232,35 @@ A dark panel that stands out.
 2. **Week 2 · Build** — what happens.
 3. **Week 3 · Launch** — what happens.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-uagb-content-timeline uagb-timeline__outer-wrap uagb-block-bc88b2b_0013 uagb-timeline__content-wrap uagb-timeline__left-block uagb-timeline__arrow-center  uagb-timeline b-switch">
-<article class="wp-block-uagb-content-timeline-child uagb-timeline__field uagb-timeline-child-bc88b2b_0014"><div class="uagb-timeline__marker out-view-uagb-timeline__icon"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-timeline__events-inner-new"><div class="uagb-timeline__events-inner--content"><div class="uagb-timeline__date-hide uagb-timeline__inner-date-new">2001</div><h3 class="uagb-timeline__heading">Week 1 · Plan</h3><p class="uagb-timeline-desc-content">what happens.</p><div class="uagb-timeline__arrow"></div></div></div><div class="uagb-timeline__date-new">2001</div></article>
+<div class="wp-block-kadence-column kadence-columnbc76094_0024 b-rail"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0019 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0018 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0018">Week 1 · Plan</h3>
 
 
 
-<article class="wp-block-uagb-content-timeline-child uagb-timeline__field uagb-timeline-child-bc88b2b_0015"><div class="uagb-timeline__marker out-view-uagb-timeline__icon"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-timeline__events-inner-new"><div class="uagb-timeline__events-inner--content"><div class="uagb-timeline__date-hide uagb-timeline__inner-date-new">2001</div><h3 class="uagb-timeline__heading">Week 2 · Build</h3><p class="uagb-timeline-desc-content">what happens.</p><div class="uagb-timeline__arrow"></div></div></div><div class="uagb-timeline__date-new">2001</div></article>
+<p>what happens.</p>
+</div></div>
 
 
 
-<article class="wp-block-uagb-content-timeline-child uagb-timeline__field uagb-timeline-child-bc88b2b_0016"><div class="uagb-timeline__marker out-view-uagb-timeline__icon"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512"><path d="M438.6 105.4C451.1 117.9 451.1 138.1 438.6 150.6L182.6 406.6C170.1 419.1 149.9 419.1 137.4 406.6L9.372 278.6C-3.124 266.1-3.124 245.9 9.372 233.4C21.87 220.9 42.13 220.9 54.63 233.4L159.1 338.7L393.4 105.4C405.9 92.88 426.1 92.88 438.6 105.4H438.6z"></path></svg></div><div class="uagb-timeline__events-inner-new"><div class="uagb-timeline__events-inner--content"><div class="uagb-timeline__date-hide uagb-timeline__inner-date-new">2001</div><h3 class="uagb-timeline__heading">Week 3 · Launch</h3><p class="uagb-timeline-desc-content">what happens.</p><div class="uagb-timeline__arrow"></div></div></div><div class="uagb-timeline__date-new">2001</div></article>
-<div class="uagb-timeline__line"><div class="uagb-timeline__line__inner"></div></div></div>
+<div class="wp-block-kadence-column kadence-columnbc76094_0021 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0020 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0020">Week 2 · Build</h3>
+
+
+
+<p>what happens.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0023 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0022 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0022">Week 3 · Launch</h3>
+
+
+
+<p>what happens.</p>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s12"><header><b>12. steps</b><details><summary>Markdown</summary><pre>::: steps
@@ -1139,27 +1268,40 @@ A dark panel that stands out.
 2. Connect
 3. Send
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<ol class="wp-block-list b-steps">
-<li>Sign up</li>
+<div class="wp-block-kadence-column kadence-columnbc76094_0028 b-process b-n3"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0025 b-proc-step"><div class="kt-inside-inner-col">
+<p>Sign up</p>
+</div></div>
 
 
-<li>Connect</li>
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0026 b-proc-step"><div class="kt-inside-inner-col">
+<p>Connect</p>
+</div></div>
 
 
-<li>Send</li>
-</ol>
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0027 b-proc-step"><div class="kt-inside-inner-col">
+<p>Send</p>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s13"><header><b>13. questions</b><details><summary>Markdown</summary><pre>::: questions
 1. A question readers ask?
 2. Another question readers ask?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<ol class="wp-block-list question-list">
-<li>A question readers ask?</li>
+<div class="wp-block-kadence-column kadence-columnbc76094_0031 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0029 b-how-row"><div class="kt-inside-inner-col">
+<p>A question readers ask?</p>
+</div></div>
 
 
-<li>Another question readers ask?</li>
-</ol>
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0030 b-how-row"><div class="kt-inside-inner-col">
+<p>Another question readers ask?</p>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s14"><header><b>14. chips</b><details><summary>Markdown</summary><pre>::: chips
@@ -1188,17 +1330,53 @@ Card text.
 ### Third card
 Card text.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-uagb-container b-reasons uagb-layout-grid uagb-block-bc88b2b_0027">
-<div class="wp-block-uagb-info-box uagb-block-bc88b2b_0024 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top b-reason"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M0 256C0 114.6 114.6 0 256 0C397.4 0 512 114.6 512 256C512 397.4 397.4 512 256 512C114.6 512 0 397.4 0 256zM371.8 211.8C382.7 200.9 382.7 183.1 371.8 172.2C360.9 161.3 343.1 161.3 332.2 172.2L224 280.4L179.8 236.2C168.9 225.3 151.1 225.3 140.2 236.2C129.3 247.1 129.3 264.9 140.2 275.8L204.2 339.8C215.1 350.7 232.9 350.7 243.8 339.8L371.8 211.8z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Card title</h3></div><p class="uagb-ifb-desc">Card text.</p></div></div>
+<div class="wp-block-kadence-column kadence-columnbc76094_0051 b-reasons b-cols-1"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0042 b-reason"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsbc76094_0039 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-bc76094_0040"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+</ul></div>
 
 
 
-<div class="wp-block-uagb-info-box uagb-block-bc88b2b_0025 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top b-reason"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 384 512"><path d="M112.1 454.3c0 6.297 1.816 12.44 5.284 17.69l17.14 25.69c5.25 7.875 17.17 14.28 26.64 14.28h61.67c9.438 0 21.36-6.401 26.61-14.28l17.08-25.68c2.938-4.438 5.348-12.37 5.348-17.7L272 415.1h-160L112.1 454.3zM191.4 .0132C89.44 .3257 16 82.97 16 175.1c0 44.38 16.44 84.84 43.56 115.8c16.53 18.84 42.34 58.23 52.22 91.45c.0313 .25 .0938 .5166 .125 .7823h160.2c.0313-.2656 .0938-.5166 .125-.7823c9.875-33.22 35.69-72.61 52.22-91.45C351.6 260.8 368 220.4 368 175.1C368 78.61 288.9-.2837 191.4 .0132zM192 96.01c-44.13 0-80 35.89-80 79.1C112 184.8 104.8 192 96 192S80 184.8 80 176c0-61.76 50.25-111.1 112-111.1c8.844 0 16 7.159 16 16S200.8 96.01 192 96.01z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Second card</h3></div><p class="uagb-ifb-desc">Card text.</p></div></div>
+<h3 class="kt-adv-headingbc76094_0041 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0041">Card title</h3>
 
 
 
-<div class="wp-block-uagb-info-box uagb-block-bc88b2b_0026 uagb-infobox__content-wrap  uagb-infobox-icon-above-title uagb-infobox-image-valign-top b-reason"><div class="uagb-ifb-content"><div class="uagb-ifb-icon-wrap"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 576 512"><path d="M381.2 150.3L524.9 171.5C536.8 173.2 546.8 181.6 550.6 193.1C554.4 204.7 551.3 217.3 542.7 225.9L438.5 328.1L463.1 474.7C465.1 486.7 460.2 498.9 450.2 506C440.3 513.1 427.2 514 416.5 508.3L288.1 439.8L159.8 508.3C149 514 135.9 513.1 126 506C116.1 498.9 111.1 486.7 113.2 474.7L137.8 328.1L33.58 225.9C24.97 217.3 21.91 204.7 25.69 193.1C29.46 181.6 39.43 173.2 51.42 171.5L195 150.3L259.4 17.97C264.7 6.954 275.9-.0391 288.1-.0391C300.4-.0391 311.6 6.954 316.9 17.97L381.2 150.3z"></path></svg></div><div class="uagb-ifb-title-wrap"><h3 class="uagb-ifb-title">Third card</h3></div><p class="uagb-ifb-desc">Card text.</p></div></div>
-</div>
+<p class="b-reason-desc">Card text.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0046 b-reason"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsbc76094_0043 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-bc76094_0044"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+</ul></div>
+
+
+
+<h3 class="kt-adv-headingbc76094_0045 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0045">Second card</h3>
+
+
+
+<p class="b-reason-desc">Card text.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0050 b-reason"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsbc76094_0047 kt-svg-icon-list-columns-1 alignnone b-reason-icon"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-bc76094_0048"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"></span></li>
+</ul></div>
+
+
+
+<h3 class="kt-adv-headingbc76094_0049 b-reason-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0049">Third card</h3>
+
+
+
+<p class="b-reason-desc">Card text.</p>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s16"><header><b>16. stats</b><details><summary>Markdown</summary><pre>::: stats
@@ -1206,19 +1384,37 @@ Card text.
 - **3×** faster at something
 - **24 h** to do something
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-uagb-container b-math uagb-block-bc88b2b_0036">
-<div class="wp-block-uagb-container b-counts uagb-layout-grid uagb-block-bc88b2b_0035">
-<div class="wp-block-uagb-counter uagb-block-bc88b2b_0032 wp-block-uagb-counter--number b-count"><div class="wp-block-uagb-counter__number"><span class="uagb-counter-block-number" data-duration="1.5" data-to-value="98" data-from-value="0" data-delimiter=","></span><span class="uagb-counter-block-suffix">%</span></div><div class="wp-block-uagb-counter__title">of something</div></div>
+<div class="wp-block-kadence-column kadence-columnbc76094_0060 b-math"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0059 b-counts b-cols-3"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0056 b-count"><div class="kt-inside-inner-col">
+<p class="b-count-num">98%</p>
 
 
 
-<div class="wp-block-uagb-counter uagb-block-bc88b2b_0033 wp-block-uagb-counter--number b-count"><div class="wp-block-uagb-counter__number"><span class="uagb-counter-block-number" data-duration="1.5" data-to-value="3" data-from-value="0" data-delimiter=","></span><span class="uagb-counter-block-suffix">×</span></div><div class="wp-block-uagb-counter__title">faster at something</div></div>
+<p class="b-count-label">of something</p>
+</div></div>
 
 
 
-<div class="wp-block-uagb-counter uagb-block-bc88b2b_0034 wp-block-uagb-counter--number b-count"><div class="wp-block-uagb-counter__number"><span class="uagb-counter-block-number" data-duration="1.5" data-to-value="24" data-from-value="0" data-delimiter=","></span><span class="uagb-counter-block-suffix">h</span></div><div class="wp-block-uagb-counter__title">to do something</div></div>
-</div>
-</div>
+<div class="wp-block-kadence-column kadence-columnbc76094_0057 b-count"><div class="kt-inside-inner-col">
+<p class="b-count-num">3×</p>
+
+
+
+<p class="b-count-label">faster at something</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0058 b-count"><div class="kt-inside-inner-col">
+<p class="b-count-num">24h</p>
+
+
+
+<p class="b-count-label">to do something</p>
+</div></div>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s17"><header><b>17. proscons</b><details><summary>Markdown</summary><pre>::: proscons
@@ -1231,8 +1427,8 @@ Card text.
 - Another bad point
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-proscons"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0039 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0037 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0037">Pros</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0063 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0061 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0061">Pros</h3>
 
 
 
@@ -1246,8 +1442,8 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0040 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0038 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0038">Cons</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0064 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0062 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0062">Cons</h3>
 
 
 
@@ -1281,25 +1477,25 @@ A line under the picture that explains it.
 - You only send email and want the biggest free feature set → **FluentSMTP**
 - ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-uagb-container b-pick uagb-layout-grid uagb-block-bc88b2b_0046">
-<div class="wp-block-uagb-container b-pick-card uagb-block-bc88b2b_0043">
+<div class="wp-block-kadence-column kadence-columnbc76094_0070 b-pick b-cols-2"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0067 b-pick-card"><div class="kt-inside-inner-col">
 <p class="b-pick-need">You only send email and want the biggest free feature set</p>
 
 
 
-<div class="wp-block-uagb-advanced-heading uagb-block-bc88b2b_0042"><h3 class="uagb-heading-text">FluentSMTP</h3></div>
-</div>
+<h3 class="kt-adv-headingbc76094_0066 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0066">FluentSMTP</h3>
+</div></div>
 
 
 
-<div class="wp-block-uagb-container b-pick-card is-best uagb-block-bc88b2b_0045">
+<div class="wp-block-kadence-column kadence-columnbc76094_0069 b-pick-card is-best"><div class="kt-inside-inner-col">
 <p class="b-pick-need">A WooCommerce store that wants texts about orders</p>
 
 
 
-<div class="wp-block-uagb-advanced-heading uagb-block-bc88b2b_0044"><h3 class="uagb-heading-text"><a href="/features/">VuloMail</a></h3></div>
-</div>
-</div>
+<h3 class="kt-adv-headingbc76094_0068 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0068"><a href="/features/">VuloMail</a></h3>
+</div></div>
+</div></div>
 
 </article></div></section>
 <section class="g-card" id="s21"><header><b>21. links</b><details><summary>Markdown</summary><pre>::: links Compare them directly
@@ -1310,13 +1506,9 @@ A line under the picture that explains it.
 
 
 
-<div class="wp-block-uagb-buttons uagb-buttons__outer-wrap uagb-btn__default-btn uagb-btn-tablet__default-btn uagb-btn-mobile__default-btn uagb-block-bc88b2b_0047 b-links"><div class="uagb-buttons__wrap uagb-buttons-layout-wrap ">
-<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-bc88b2b_0048 wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="/compare-wp-mail-smtp/" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">VuloMail vs WP Mail SMTP</div><span class="uagb-button__icon uagb-button__icon-position-after"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focussable="false"><path d="M438.6 278.6l-160 160C272.4 444.9 264.2 448 256 448s-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L338.8 288H32C14.33 288 .0016 273.7 .0016 256S14.33 224 32 224h306.8l-105.4-105.4c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l160 160C451.1 245.9 451.1 266.1 438.6 278.6z"></path></svg></span></a></div></div>
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsbc76094_0071 b-links"><a class="kb-button kb-btn-global-outline" href="/compare-wp-mail-smtp/">VuloMail vs WP Mail SMTP</a>
 
-
-
-<div class="wp-block-uagb-buttons-child uagb-buttons__outer-wrap uagb-block-bc88b2b_0049 wp-block-button"><div class="uagb-button__wrapper"><a class="uagb-buttons-repeater wp-block-button__link" aria-label="" href="/compare-fluentsmtp/" rel="follow noopener" target="_self" role="button"><div class="uagb-button__link">VuloMail vs FluentSMTP</div><span class="uagb-button__icon uagb-button__icon-position-after"><svg xmlns="https://www.w3.org/2000/svg" viewBox="0 0 448 512" aria-hidden="true" focussable="false"><path d="M438.6 278.6l-160 160C272.4 444.9 264.2 448 256 448s-16.38-3.125-22.62-9.375c-12.5-12.5-12.5-32.75 0-45.25L338.8 288H32C14.33 288 .0016 273.7 .0016 256S14.33 224 32 224h306.8l-105.4-105.4c-12.5-12.5-12.5-32.75 0-45.25s32.75-12.5 45.25 0l160 160C451.1 245.9 451.1 266.1 438.6 278.6z"></path></svg></span></a></div></div>
-</div></div>
+<a class="kb-button kb-btn-global-outline" href="/compare-fluentsmtp/">VuloMail vs FluentSMTP</a></div>
 
 </article></div></section>
 <section class="g-card" id="s22"><header><b>22. video</b><details><summary>Markdown</summary><pre>::: video
@@ -1330,7 +1522,7 @@ https://www.youtube.com/watch?v=VIDEO_ID
 <section class="g-card" id="s23"><header><b>23. tldr</b><details><summary>Markdown</summary><pre>::: tldr In short
 One or two sentences that sum the post up, in a dark band.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0050 b-tldr"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0074 b-tldr"><div class="kt-inside-inner-col">
 <p class="b-label">In short</p>
 
 
@@ -1342,12 +1534,12 @@ One or two sentences that sum the post up, in a dark band.
 <section class="g-card" id="s24"><header><b>24. define</b><details><summary>Markdown</summary><pre>::: define Term
 What the term means, in one or two sentences.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0052 b-define"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0076 b-define"><div class="kt-inside-inner-col">
 <p class="b-label">Definition</p>
 
 
 
-<h3 class="kt-adv-headingbc88b2b_0051 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0051">Term</h3>
+<h3 class="kt-adv-headingbc76094_0075 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0075">Term</h3>
 
 
 
@@ -1358,7 +1550,7 @@ What the term means, in one or two sentences.
 <section class="g-card" id="s25"><header><b>25. example</b><details><summary>Markdown</summary><pre>::: example Example: a small shop
 A worked example or a short scenario with real numbers.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0053 b-example"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0077 b-example"><div class="kt-inside-inner-col">
 <p class="b-label">Example: a small shop</p>
 
 
@@ -1372,7 +1564,7 @@ Traffic × Conversion rate × Order value = Revenue
 
 One line that explains each part.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0054 b-formula"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0078 b-formula"><div class="kt-inside-inner-col">
 <p class="b-label">Revenue</p>
 
 
@@ -1393,7 +1585,7 @@ What many people believe.
 What is true.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-myth"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0055 b-myth-bad"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0079 b-myth-bad"><div class="kt-inside-inner-col">
 <p class="b-label">Myth</p>
 
 
@@ -1403,7 +1595,7 @@ What is true.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0056 b-fact"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0080 b-fact"><div class="kt-inside-inner-col">
 <p class="b-label">Fact</p>
 
 
@@ -1421,7 +1613,7 @@ How it was.
 How it is now.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-ba"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0058 b-before"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0082 b-before"><div class="kt-inside-inner-col">
 <p class="b-label">Before</p>
 
 
@@ -1431,7 +1623,7 @@ How it is now.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0059 b-after"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0083 b-after"><div class="kt-inside-inner-col">
 <p class="b-label">After</p>
 
 
@@ -1449,8 +1641,8 @@ What A is best at.
 What B is best at.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-vs"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0062 b-side"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0061 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0061">Option A</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0086 b-side"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0085 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0085">Option A</h3>
 
 
 
@@ -1459,8 +1651,8 @@ What B is best at.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0064 b-side"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0063 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0063">Option B</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0088 b-side"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0087 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0087">Option B</h3>
 
 
 
@@ -1479,7 +1671,7 @@ What B is best at.
 - Don't do that
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-dd"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0066 b-do"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0090 b-do"><div class="kt-inside-inner-col">
 <p class="b-label">Do</p>
 
 
@@ -1493,7 +1685,7 @@ What B is best at.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0067 b-dont"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0091 b-dont"><div class="kt-inside-inner-col">
 <p class="b-label">Don't</p>
 
 
@@ -1518,8 +1710,8 @@ What was changed.
 What came out of it.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-story"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0070 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0069 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0069">The problem</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0094 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0093 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0093">The problem</h3>
 
 
 
@@ -1528,8 +1720,8 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0072 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0071 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0071">The fix</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0096 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0095 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0095">The fix</h3>
 
 
 
@@ -1538,8 +1730,8 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0074 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0073 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0073">The result</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0098 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0097 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0097">The result</h3>
 
 
 
@@ -1551,7 +1743,7 @@ What came out of it.
 <section class="g-card" id="s32"><header><b>32. expert</b><details><summary>Markdown</summary><pre>::: expert Jane Doe, Head of Growth
 "A short quote from a real person."
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0076 b-expert"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0100 b-expert"><div class="kt-inside-inner-col">
 <p class="b-avatar">J</p>
 
 
@@ -1572,7 +1764,7 @@ What came out of it.
 "Another short quote."
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-wall"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0077 b-wall-q"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0101 b-wall-q"><div class="kt-inside-inner-col">
 <p>"A short quote."</p>
 
 
@@ -1582,7 +1774,7 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0078 b-wall-q"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0102 b-wall-q"><div class="kt-inside-inner-col">
 <p>"Another short quote."</p>
 
 
@@ -1597,7 +1789,7 @@ What came out of it.
 
 of shoppers leave when they cannot see delivery costs early.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0080 b-bignum"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0104 b-bignum"><div class="kt-inside-inner-col">
 <p class="b-bignum-n">73%</p>
 
 
@@ -1611,24 +1803,24 @@ of shoppers leave when they cannot see delivery costs early.
 - Search · 31%
 - Social · 18%
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0084 b-meter"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0108 b-meter"><div class="kt-inside-inner-col">
 <p class="b-label">Share of orders by channel</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0081 b-meter-row b-w-40"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0105 b-meter-row b-w-40"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Email <strong>42%</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0082 b-meter-row b-w-30"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0106 b-meter-row b-w-30"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Search <strong>31%</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0083 b-meter-row b-w-20"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0107 b-meter-row b-w-20"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Social <strong>18%</strong></p>
 </div></div>
 </div></div>
@@ -1639,24 +1831,24 @@ of shoppers leave when they cannot see delivery costs early.
 - Support · 9/10
 - Value · 80%
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0088 b-score"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0112 b-score"><div class="kt-inside-inner-col">
 <p class="b-label">How the tools score</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0085 b-score-row b-w-90"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0109 b-score-row b-w-90"><div class="kt-inside-inner-col">
 <p class="b-score-l">Ease of use <strong>4.5/5</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0086 b-score-row b-w-90"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0110 b-score-row b-w-90"><div class="kt-inside-inner-col">
 <p class="b-score-l">Support <strong>9/10</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0087 b-score-row b-w-80"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0111 b-score-row b-w-80"><div class="kt-inside-inner-col">
 <p class="b-score-l">Value <strong>80%</strong></p>
 </div></div>
 </div></div>
@@ -1669,7 +1861,7 @@ of shoppers leave when they cannot see delivery costs early.
 - **Term four** — what it means
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-terms"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0089 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0113 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term one</p>
 
 
@@ -1679,7 +1871,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0090 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0114 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term two</p>
 
 
@@ -1691,7 +1883,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 <div class="kb-row-layout-wrap b-terms"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0091 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0115 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term three</p>
 
 
@@ -1701,7 +1893,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0092 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0116 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term four</p>
 
 
@@ -1716,7 +1908,7 @@ A mid-post feature: one or two sentences about a tool, a page or an offer.
 
 [See how it works](https://example.com/features/)
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0097 b-spotlight"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0121 b-spotlight"><div class="kt-inside-inner-col">
 <p class="b-label">Worth a look</p>
 
 
@@ -1725,7 +1917,7 @@ A mid-post feature: one or two sentences about a tool, a page or an offer.
 
 
 
-<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsbc88b2b_0095"><a class="kb-button" href="https://example.com/features/">See how it works</a></div>
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsbc76094_0119"><a class="kb-button" href="https://example.com/features/">See how it works</a></div>
 </div></div>
 
 </article></div></section>
@@ -1740,8 +1932,8 @@ Its text.
 Its text.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-numcards"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0099 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0098 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0098">First idea</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0123 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0122 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0122">First idea</h3>
 
 
 
@@ -1750,8 +1942,8 @@ Its text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0101 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0100 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0100">Second idea</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0125 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0124 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0124">Second idea</h3>
 
 
 
@@ -1760,8 +1952,8 @@ Its text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0103 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0102 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0102">Third idea</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0127 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0126 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0126">Third idea</h3>
 
 
 
@@ -1774,13 +1966,13 @@ Its text.
 The text sits on the right of the title: good for one short topic of 2 or 3 sentences.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-split"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0106 b-split-t"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0105 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0105">The title goes here</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0130 b-split-t"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0129 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0129">The title goes here</h3>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0107 b-split-b"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0131 b-split-b"><div class="kt-inside-inner-col">
 <p>The text sits on the right of the title: good for one short topic of 2 or 3 sentences.</p>
 </div></div>
 
@@ -1800,8 +1992,8 @@ Low value, low effort.
 Low value, high effort.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-matrix"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0110 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0109 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0109">Do first</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0134 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0133 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0133">Do first</h3>
 
 
 
@@ -1810,8 +2002,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0112 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0111 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0111">Plan it</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0136 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0135 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0135">Plan it</h3>
 
 
 
@@ -1820,8 +2012,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0114 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0113 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0113">Fit it in</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0138 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0137 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0137">Fit it in</h3>
 
 
 
@@ -1830,8 +2022,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0116 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0115 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0115">Skip it</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0140 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0139 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0139">Skip it</h3>
 
 
 
@@ -1850,9 +2042,9 @@ Low value, high effort.
 ### Buyers
 120 buy.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0124 b-funnel"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0119 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0118 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0118">Visitors</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0148 b-funnel"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0143 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0142 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0142">Visitors</h3>
 
 
 
@@ -1861,8 +2053,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0121 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0120 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0120">Sign-ups</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0145 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0144 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0144">Sign-ups</h3>
 
 
 
@@ -1871,8 +2063,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0123 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0122 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0122">Buyers</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0147 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0146 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0146">Buyers</h3>
 
 
 
@@ -1892,7 +2084,7 @@ For a few sites.
 For many sites.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-plans"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0125 b-plan"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0149 b-plan"><div class="kt-inside-inner-col">
 <p class="b-label">Starter</p>
 
 
@@ -1906,7 +2098,7 @@ For many sites.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0126 b-plan is-best"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0150 b-plan is-best"><div class="kt-inside-inner-col">
 <p class="b-label">Growth</p>
 
 
@@ -1920,7 +2112,7 @@ For many sites.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0127 b-plan"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0151 b-plan"><div class="kt-inside-inner-col">
 <p class="b-label">Agency</p>
 
 
@@ -1939,14 +2131,14 @@ For many sites.
 The text that sits beside the picture.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-media"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0129 b-media-i"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0153 b-media-i"><div class="kt-inside-inner-col">
 <figure class="wp-block-image"><img src="https://example.com/wp-content/uploads/picture.png" alt="What the picture shows"></figure>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0131 b-media-t"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0130 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0130">Title next to the picture</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0155 b-media-t"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0154 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0154">Title next to the picture</h3>
 
 
 
@@ -1965,13 +2157,13 @@ Link your account.
 ### Test
 Send one message.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0139 b-rail"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0163 b-rail"><div class="kt-inside-inner-col">
 <p class="b-label">How to set it up</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0134 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0133 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0133">Install</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0158 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0157 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0157">Install</h3>
 
 
 
@@ -1980,8 +2172,8 @@ Send one message.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0136 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0135 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0135">Connect</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0160 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0159 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0159">Connect</h3>
 
 
 
@@ -1990,8 +2182,8 @@ Send one message.
 
 
 
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0138 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0137 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0137">Test</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0162 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0161 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0161">Test</h3>
 
 
 
@@ -2006,10 +2198,321 @@ One sentence the whole post is built around.
 <p class="b-statement">One sentence the whole post is built around.</p>
 
 </article></div></section>
-<section class="g-card" id="s47"><header><b>47. tip</b><details><summary>Markdown</summary><pre>::: tip Pro tip
+<section class="g-card" id="s47"><header><b>47. process</b><details><summary>Markdown</summary><pre>::: process Request to delivery
+1. Order placed
+2. Payment checked
+3. Packed
+4. Shipped
+5. Delivered
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">Request to delivery</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0169 b-process b-n5"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0164 b-proc-step"><div class="kt-inside-inner-col">
+<p>Order placed</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0165 b-proc-step"><div class="kt-inside-inner-col">
+<p>Payment checked</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0166 b-proc-step"><div class="kt-inside-inner-col">
+<p>Packed</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0167 b-proc-step"><div class="kt-inside-inner-col">
+<p>Shipped</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0168 b-proc-step"><div class="kt-inside-inner-col">
+<p>Delivered</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s48"><header><b>48. journey</b><details><summary>Markdown</summary><pre>::: journey How a visitor becomes a customer
+1. **Visit** — finds the page
+2. **Sign up** — creates an account
+3. **Try** — sends a first message
+4. **Buy** — picks a plan
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">How a visitor becomes a customer</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0174 b-journey b-n4"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0170 b-j-step"><div class="kt-inside-inner-col">
+<p class="b-j-t">Visit</p>
+
+
+
+<p>finds the page</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0171 b-j-step"><div class="kt-inside-inner-col">
+<p class="b-j-t">Sign up</p>
+
+
+
+<p>creates an account</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0172 b-j-step"><div class="kt-inside-inner-col">
+<p class="b-j-t">Try</p>
+
+
+
+<p>sends a first message</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0173 b-j-step"><div class="kt-inside-inner-col">
+<p class="b-j-t">Buy</p>
+
+
+
+<p>picks a plan</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s49"><header><b>49. stairs</b><details><summary>Markdown</summary><pre>::: stairs Maturity levels
+1. **Basic** — one form
+2. **Better** — clear labels
+3. **Smart** — rules and logic
+4. **Pro** — automation
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">Maturity levels</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0179 b-stairs b-n4"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0175 b-stair"><div class="kt-inside-inner-col">
+<p class="b-st-t">Basic</p>
+
+
+
+<p>one form</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0176 b-stair"><div class="kt-inside-inner-col">
+<p class="b-st-t">Better</p>
+
+
+
+<p>clear labels</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0177 b-stair"><div class="kt-inside-inner-col">
+<p class="b-st-t">Smart</p>
+
+
+
+<p>rules and logic</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0178 b-stair"><div class="kt-inside-inner-col">
+<p class="b-st-t">Pro</p>
+
+
+
+<p>automation</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s50"><header><b>50. chain</b><details><summary>Markdown</summary><pre>::: chain What happens to an email
+1. **WooCommerce** creates the order email.
+2. **WordPress** hands it to the mailer.
+3. **The mail server** accepts or rejects it.
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">What happens to an email</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0183 b-chain"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0180 b-link"><div class="kt-inside-inner-col">
+<p class="b-ch-t">WooCommerce</p>
+
+
+
+<p>creates the order email.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0181 b-link"><div class="kt-inside-inner-col">
+<p class="b-ch-t">WordPress</p>
+
+
+
+<p>hands it to the mailer.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0182 b-link"><div class="kt-inside-inner-col">
+<p class="b-ch-t">The mail server</p>
+
+
+
+<p>accepts or rejects it.</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s51"><header><b>51. howto</b><details><summary>Markdown</summary><pre>::: howto Install the plugin
+1. Go to **Plugins → Add New Plugin**.
+2. Search for your chosen plugin.
+3. Click **Install Now**.
+4. Select **Activate**.
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">Install the plugin</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0188 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0184 b-how-row"><div class="kt-inside-inner-col">
+<p>Go to <strong>Plugins → Add New Plugin</strong>.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0185 b-how-row"><div class="kt-inside-inner-col">
+<p>Search for your chosen plugin.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0186 b-how-row"><div class="kt-inside-inner-col">
+<p>Click <strong>Install Now</strong>.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0187 b-how-row"><div class="kt-inside-inner-col">
+<p>Select <strong>Activate</strong>.</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s52"><header><b>52. fields</b><details><summary>Markdown</summary><pre>::: fields Settings to fill in
+- **From Email** — the address shown as the sender. Example: `orders@yourdomain.com`
+- **From Name** — the name shown next to it. Example: `Your Store Name`
+- **Port** — the connection port your provider recommends. Example: `587`
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<p class="b-label">Settings to fill in</p>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0192 b-fields"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0189 b-field"><div class="kt-inside-inner-col">
+<p class="b-field-t">From Email</p>
+
+
+
+<p class="b-field-d">the address shown as the sender.</p>
+
+
+
+<p class="b-field-e"><code>orders@yourdomain.com</code></p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0190 b-field"><div class="kt-inside-inner-col">
+<p class="b-field-t">From Name</p>
+
+
+
+<p class="b-field-d">the name shown next to it.</p>
+
+
+
+<p class="b-field-e"><code>Your Store Name</code></p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0191 b-field"><div class="kt-inside-inner-col">
+<p class="b-field-t">Port</p>
+
+
+
+<p class="b-field-d">the connection port your provider recommends.</p>
+
+
+
+<p class="b-field-e"><code>587</code></p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s53"><header><b>53. topics</b><details><summary>Markdown</summary><pre>::: topics
+### What is SPF?
+SPF is a DNS record that lists the servers allowed to send mail for your domain.
+
+It is checked by the receiving server on every message.
+
+### What is DKIM?
+DKIM adds a digital signature to every outgoing message.
+
+Receiving servers check it against a public key in your DNS.
+:::</pre></details></header><div class="sp"><article class="sp-content entry-content">
+<div class="wp-block-kadence-column kadence-columnbc76094_0197 b-topics"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0194 b-topic"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0193 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0193">What is SPF?</h3>
+
+
+
+<p class="b-topic-def">SPF is a DNS record that lists the servers allowed to send mail for your domain.</p>
+
+
+
+<p>It is checked by the receiving server on every message.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-columnbc76094_0196 b-topic"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0195 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0195">What is DKIM?</h3>
+
+
+
+<p class="b-topic-def">DKIM adds a digital signature to every outgoing message.</p>
+
+
+
+<p>Receiving servers check it against a public key in your DNS.</p>
+</div></div>
+</div></div>
+
+</article></div></section>
+<section class="g-card" id="s54"><header><b>54. tip</b><details><summary>Markdown</summary><pre>::: tip Pro tip
 A tip with a green tick.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0140 b-tip"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0198 b-tip"><div class="kt-inside-inner-col">
 <p class="b-label">Pro tip</p>
 
 
@@ -2018,10 +2521,10 @@ A tip with a green tick.
 </div></div>
 
 </article></div></section>
-<section class="g-card" id="s48"><header><b>48. warning</b><details><summary>Markdown</summary><pre>::: warning Watch out
+<section class="g-card" id="s55"><header><b>55. warning</b><details><summary>Markdown</summary><pre>::: warning Watch out
 A warning with an amber mark.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0141 b-warn"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0199 b-warn"><div class="kt-inside-inner-col">
 <p class="b-label">Watch out</p>
 
 
@@ -2030,10 +2533,10 @@ A warning with an amber mark.
 </div></div>
 
 </article></div></section>
-<section class="g-card" id="s49"><header><b>49. danger</b><details><summary>Markdown</summary><pre>::: danger Never do this
+<section class="g-card" id="s56"><header><b>56. danger</b><details><summary>Markdown</summary><pre>::: danger Never do this
 A serious warning with a red mark.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0142 b-danger"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0200 b-danger"><div class="kt-inside-inner-col">
 <p class="b-label">Never do this</p>
 
 
@@ -2042,12 +2545,12 @@ A serious warning with a red mark.
 </div></div>
 
 </article></div></section>
-<section class="g-card" id="s50"><header><b>50. qa</b><details><summary>Markdown</summary><pre>::: qa
+<section class="g-card" id="s57"><header><b>57. qa</b><details><summary>Markdown</summary><pre>::: qa
 Does it work with any theme?
 
 Yes. It uses the theme's own colours and fonts.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0143 b-qa"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbc76094_0201 b-qa"><div class="kt-inside-inner-col">
 <p class="b-qa-mark">?</p>
 
 
@@ -2060,13 +2563,13 @@ Yes. It uses the theme's own colours and fonts.
 </div></div>
 
 </article></div></section>
-<section class="g-card" id="s51"><header><b>51. takeaways</b><details><summary>Markdown</summary><pre>::: takeaways Key takeaways
+<section class="g-card" id="s58"><header><b>58. takeaways</b><details><summary>Markdown</summary><pre>::: takeaways Key takeaways
 - The first thing to remember.
 - The second thing to remember.
 - The third thing to remember.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnbc88b2b_0145 b-takeaways"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingbc88b2b_0144 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0144">Key takeaways</h3>
+<div class="wp-block-kadence-column kadence-columnbc76094_0203 b-takeaways"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbc76094_0202 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0202">Key takeaways</h3>
 
 
 
@@ -2082,14 +2585,14 @@ Yes. It uses the theme's own colours and fonts.
 </div></div>
 
 </article></div></section>
-<section class="g-card" id="s52"><header><b>52. faq</b><details><summary>Markdown</summary><pre>::: faq Frequently asked questions
+<section class="g-card" id="s59"><header><b>59. faq</b><details><summary>Markdown</summary><pre>::: faq Frequently asked questions
 ### The first question?
 Its answer.
 
 ### The second question?
 Its answer.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<h2 class="kt-adv-headingbc88b2b_0146 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc88b2b_0146">Frequently asked questions</h2>
+<h2 class="kt-adv-headingbc76094_0204 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbc76094_0204">Frequently asked questions</h2>
 
 
 <div class="vulopilot-faq"><details class="vulopilot-faq__item"><summary class="vulopilot-faq__question">The first question?<span class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">−</span></span></summary><div class="vulopilot-faq__answer"><p>Its answer.</p></div></details><details class="vulopilot-faq__item"><summary class="vulopilot-faq__question">The second question?<span class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">−</span></span></summary><div class="vulopilot-faq__answer"><p>Its answer.</p></div></details></div>

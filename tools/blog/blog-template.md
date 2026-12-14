@@ -339,6 +339,59 @@ Send one message.
 One sentence the whole post is built around.
 :::
 
+::: process Request to delivery
+1. Order placed
+2. Payment checked
+3. Packed
+4. Shipped
+5. Delivered
+:::
+
+::: journey How a visitor becomes a customer
+1. **Visit** — finds the page
+2. **Sign up** — creates an account
+3. **Try** — sends a first message
+4. **Buy** — picks a plan
+:::
+
+::: stairs Maturity levels
+1. **Basic** — one form
+2. **Better** — clear labels
+3. **Smart** — rules and logic
+4. **Pro** — automation
+:::
+
+::: chain What happens to an email
+1. **WooCommerce** creates the order email.
+2. **WordPress** hands it to the mailer.
+3. **The mail server** accepts or rejects it.
+:::
+
+::: howto Install the plugin
+1. Go to **Plugins → Add New Plugin**.
+2. Search for your chosen plugin.
+3. Click **Install Now**.
+4. Select **Activate**.
+:::
+
+::: fields Settings to fill in
+- **From Email** — the address shown as the sender. Example: `orders@yourdomain.com`
+- **From Name** — the name shown next to it. Example: `Your Store Name`
+- **Port** — the connection port your provider recommends. Example: `587`
+:::
+
+::: topics
+### What is SPF?
+SPF is a DNS record that lists the servers allowed to send mail for your domain.
+
+It is checked by the receiving server on every message.
+
+### What is DKIM?
+DKIM adds a digital signature to every outgoing message.
+
+Receiving servers check it against a public key in your DNS.
+:::
+
 ::: tip Pro tip
 A tip with a green tick.
 :::

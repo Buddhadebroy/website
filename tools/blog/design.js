@@ -182,7 +182,7 @@
 		mistakes: (cards) => SECTION([LIST(cards.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? "<br>" + c.desc : ""}`)), true)], "b-mistakes"),
 	};
 	const STEP_DESIGNS = {
-		timeline: (steps) => steps.length <= 12 && TIMELINE(steps),
+		rail: (steps) => steps.length >= 2 && steps.length <= 7 && steps.every((c) => textOf(c.desc).length <= 260 && !/</.test(c.desc.replace(/<\/?(strong|em|code|a)\b[^>]*>/g, ""))) && SECTION(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-rail-step")), "b-rail"),
 		ksteps: (steps) => steps.length <= 6 && CARDS(steps.map((c) => SECTION([H(c.title, 3), ...(textOf(c.desc) ? [P(c.desc)] : [])], "b-card")), "b-cards b-cards-steps"),
 		numbers: (steps) => LIST(steps.map((c) => LI(`<strong>${c.title}</strong>${textOf(c.desc) ? " — " + c.desc : ""}`)), true, "list-number"),
 	};
@@ -193,6 +193,12 @@
 		ask: (items, label) => [SECTION([P(label || "Ask yourself", "b-label"), LIST(items.map((x) => LI(x)))], "b-ask")],
 		qlist: (items, label) => [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "question-list")],
 		/* Non-bullet looks, so a post is not a column of bullets (single-post.css). */
+		/* Steps from a numbered list of short items (instructions, flows). */
+		howto: (items, label) => items.length >= 2 && items.length <= 12 && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-how-row")), "b-howto")],
+		process: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-proc-step")), `b-process b-n${items.length}`)],
+		journey: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 90) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-j-step")), `b-journey b-n${items.length}`)],
+		stairs: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-stair")), `b-stairs b-n${items.length}`)],
+		chain: (items, label) => items.length >= 2 && items.length <= 5 && items.every((x) => textOf(x).length <= 150) && [...(label ? [P(label, "b-label")] : []), SECTION(items.map((h) => SECTION([P(h)], "b-link")), "b-chain")],
 		/* More non-bullet looks for lists: rows of cards, big-number cards, a vertical rail. */
 		rows: (items, label) => {
 			if (items.length < 2 || items.length > 12 || items.some((x) => textOf(x).length > 220)) return false;
@@ -202,7 +208,7 @@
 			return [...(label ? [P(label, "b-label")] : []), ...rows];
 		},
 		numrows: (items, label) => items.length >= 2 && items.length <= 6 && items.every((x) => textOf(x).length <= 200) && [...(label ? [P(label, "b-label")] : []), ROW(items.map((x) => SECTION([P(x)], "b-card")), items.length === 4 ? 2 : Math.min(3, items.length), "b-numcards")],
-		railpts: (items, label) => items.length >= 2 && items.length <= 7 && items.every((x) => textOf(x).length <= 240) && [SECTION([...(label ? [P(label, "b-label")] : []), ...items.map((x) => SECTION([P(x)], "b-rail-step"))], "b-rail")],
+		rail: (items, label) => items.length >= 2 && items.length <= 7 && items.every((x) => textOf(x).length <= 240) && [SECTION([...(label ? [P(label, "b-label")] : []), ...items.map((x) => SECTION([P(x)], "b-rail-step"))], "b-rail")],
 		pairs: (items, label) => { const ps = items.map(pairOf); return ps.every(Boolean) && [...(label ? [P(label, "b-label")] : []), LIST(ps.map((x) => LI(`<strong>${x.a}</strong>${x.b}`)), false, "b-pairs")]; },
 		band: (items, label) => items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 32) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), false, "b-band")],
 		pillars: (items, label) => items.length >= 3 && items.length <= 5 && items.every((x) => textOf(x).length <= 45) && [...(label ? [P(label, "b-label")] : []), LIST(items.map((x) => LI(x)), true, "b-pillars")],
@@ -268,7 +274,7 @@
 		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
-	const SEEN = { tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, railpts: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, dropcap: /"b-drop"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
+	const SEEN = { howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/ };
 	/** Boxes the design step may restyle (takeaways, ask, mistakes … keep their look). */
 	const plainBox = (n) => isBox(n) && /^(b-box|background-white-list|b-callout|b-card|)$/.test(classOf(n).trim());
 
@@ -284,7 +290,7 @@
 
 	/** Last pass: a design that is in the post already is taken apart (its content kept, plain). */
 	const SAME_OK = new Set(["paragraph", "kadence/advancedheading", "heading", "image", "separator", "embed", "video", "html", "code", "vulopilot/faq", "kadence/advancedbtn", "details", "list-item", "gallery"]);
-	const TEXT_CLASSES = /^(b-drop|b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
+	const TEXT_CLASSES = /^(b-lead|b-key|b-label|b-intro|b-pick-need|b-stat-n|)$/;
 	function unique(code) {
 		const seen = new Map();
 		const out = [];
@@ -332,8 +338,8 @@
 		if (items.every((x) => /\?\s*$/.test(textOf(x)))) return ["ask", "qlist"];
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
 		if (/b-checklist/.test(source) || TODO.test(textOf(label) + " " + context)) return ["checkbox", "checks", "ticks", "rows"];
-		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
-		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "railpts"];
+		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
+		return ["checks", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
@@ -374,6 +380,22 @@
 			const negative = NEGATIVE.test(lastHeading(nodes, i));
 			const cardOrder = negative ? ["tradeoffs", "mistakes"] : ["reasons", "defs", "kcards"];
 
+			// Topic sections in a row ("What is SPF?", "What is DKIM?" …: an H3 and two to five paragraphs): one group of topic cards.
+			if (isHead(n) && /<h3/.test(n.inner) && !used.has("topics")) {
+				const groups = [];
+				let j = i;
+				while (j < nodes.length && isHead(nodes[j]) && /<h3/.test(nodes[j].inner)) {
+					const ps = [];
+					let k = j + 1;
+					while (k < nodes.length && plainPara(nodes[k]) && ps.length < 5) ps.push(pHtml(nodes[k++]));
+					if (ps.length < 2 || ps.some((x) => textOf(x).length > 620)) break;
+					const extra = [];
+					if (nodes[k] && isBox(nodes[k]) && !/b-(cards|stats)/.test(classOf(nodes[k]))) extra.push(nodes[k++].raw);
+					groups.push({ title: hHtml(nodes[j]), paras: ps, extra });
+					j = k;
+				}
+				if (groups.length >= 2) { used.add("topics"); out.push(BB.build.TOPICS(groups)); i = j - 1; continue; }
+			}
 			// A small section (an H3 and one or two short paragraphs): the title on the left, the text on the right.
 			if (isHead(n) && /<h3/.test(n.inner) && !used.has("split")) {
 				const ps = [];
@@ -473,11 +495,27 @@
 				// "<strong>Term</strong> is …": a definition.
 				const df = h0.match(/^<strong>([^<]{2,40})<\/strong>\s+(?:is|are|refers to|means)\b/i);
 				if (df && t1.length >= 60 && t1.length <= 420 && !used.has("define")) { used.add("define"); out.push(SECTION([P("Definition", "b-label"), P(h0)], "b-define")); continue; }
-				// A long first paragraph after a main heading: a drop cap.
-				if (nodes[i - 1] && isHead(nodes[i - 1]) && /<h2/.test(nodes[i - 1].inner) && t1.length >= 220 && /^[A-Z“"]/.test(t1) && !used.has("dropcap")) { used.add("dropcap"); out.push(P(h0, "b-drop")); continue; }
 			}
 			// Paragraphs: "<strong>Title</strong> text" runs, title/text pairs, runs of short lines → cards and lists.
 			if (plainPara(n)) {
+				// "From Email: …" then "Example: …": settings and fields as rows (setting, meaning, example).
+				{
+					const fl = [];
+					let jj = i;
+					for (; jj < nodes.length && plainPara(nodes[jj]); jj++) {
+						const h = pHtml(nodes[jj]);
+						const m = h.match(/^<strong>([^<]{2,40}?):?<\/strong>\s*:?\s*([\s\S]+)$/);
+						if (m && !/^(example|for example|e\.g\.)$/i.test(m[1].trim())) fl.push({ t: m[1].trim(), d: m[2].trim(), e: "" });
+						else if (fl.length && /^(example|for example|e\.g\.)\b/i.test(textOf(h))) fl[fl.length - 1].e = h.replace(/^(<strong>)?\s*(example|for example|e\.g\.)\s*:?\s*(<\/strong>)?\s*:?\s*/i, "");
+						else break;
+					}
+					if (fl.length >= 2 && !used.has("fields")) {
+						used.add("fields");
+						out.push(SECTION(fl.map((r) => SECTION([P(r.t, "b-field-t"), P(r.d, "b-field-d"), ...(r.e ? [P(r.e, "b-field-e")] : [])], "b-field")), "b-fields"));
+						i = jj - 1;
+						continue;
+					}
+				}
 				let j = i;
 				const leads = [];
 				for (; j < nodes.length && plainPara(nodes[j]); j++) { const l = boldLead(pHtml(nodes[j])); if (!l || textOf(l.desc).length < 12) break; leads.push(l); }
@@ -569,7 +607,7 @@
 				if (cols.length >= 2 && cols.every((s) => s.kind === "card" && s.paras.length <= 2)) {
 					const cards = cols.map((s) => ({ title: s.label, desc: s.paras.map(pHtml).join("<br>") }));
 					const steps = /b-cards-steps/.test(classOf(n));
-					const d = steps ? take(STEP_DESIGNS, ["timeline", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder, cards);
+					const d = steps ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], cards) : take(CARD_DESIGNS, cardOrder, cards);
 					if (d) { out.push(...d); continue; }
 				}
 				out.push(n.raw);
@@ -604,8 +642,14 @@
 					// A to-do list ("Before upgrading, check:"): the checklist, its items as they are.
 					if (TODO.test(before + " " + textOf(label)) && !used.has("checkbox")) { out.push(...take(LIST_DESIGNS, ["checkbox"], items, label)); continue; }
 					if (items.length >= 3 && items.length <= 10 && leads.every((l) => l && textOf(l.desc).length >= 12)) {
-						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["timeline", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder, leads);
+						const d = ordered(list) || /list-number|b-steps|b-timeline/.test(classOf(list)) ? take(STEP_DESIGNS, ["rail", "ksteps", "numbers"], leads) : take(CARD_DESIGNS, cardOrder, leads);
 						if (d) { if (label) out.push(boxed && shape.kind === "listcard" ? H(label, 3) : P(label, "b-label")); out.push(...d); continue; }
+					}
+					// A numbered list of instructions or a flow: step looks (rows, chevrons, dots on a line, stairs, connected cards).
+					if (ordered(list) && !/b-checklist/.test(classOf(list)) && items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 220)) {
+						const flowy = items.length >= 3 && items.length <= 6 && items.every((x) => textOf(x).length <= 70 && !/<strong>/.test(x)) && !items.some((x) => /^(go to|click|select|open|search|enter|choose|add|install|save|press|type|log in|sign in|activate|download|upload|copy|paste|check|review|make sure|create|set|use)\b/i.test(textOf(x)));
+						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "howto", "chain"] : ["howto", "chain"], items, label);
+						if (d) { out.push(...d); continue; }
 					}
 					const short = items.length >= 3 && items.length <= 12 && items.every((x) => textOf(x).length <= 200);
 					const designable = boxed || (short && !ordered(list) && !classOf(list)) || /b-checklist/.test(classOf(list));

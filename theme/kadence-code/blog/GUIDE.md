@@ -140,12 +140,21 @@ Lists are not left as plain bullets: they become a design (cards, tiles, terms, 
 | `::: media Title` | picture beside text `b-media` | picture + text |
 | `::: rail` | vertical numbered rail `b-rail` | a path |
 | `::: statement` | big sentence `b-statement` | the main claim |
+| `::: process` | chevron flow `b-process` | 3–6 very short steps |
+| `::: journey` | dots on a line `b-journey` | stages |
+| `::: stairs` | rising steps `b-stairs` | levels |
+| `::: chain` | connected cards `b-chain` | linked stages |
+| `::: howto` | numbered action rows `b-howto` | instructions |
+| `::: fields` | setting · meaning · example rows `b-fields` | settings, fields |
+| `::: topics` | stacked topic cards `b-topics` | "What is X?" runs |
 | `::: tip` / `warning` / `danger` | green / amber / red note `b-tip` `b-warn` `b-danger` | notes |
 | `::: qa` | question mark card `b-qa` | one question, one answer |
 
+Content that is too big for a design (lists, tables, long text inside a step, example, definition or card) is left as normal headings and text; cards with lists or long text become two-per-row `b-cards-rich`.
+
 Added automatically when converting plain text: "For example …" → `b-example`; "A = B × C" → `b-formula`;
 "Myth: … Fact: …" → `b-myth`; "73% of …" → `b-bignum`; "**Term** is …" → `b-define`; an H3 with one or two short
-paragraphs → `b-split`; a long first paragraph under an H2 → a drop cap (`b-drop`).
+paragraphs → `b-split`; two or more "H3 + short paragraphs" in a row → `b-topics`; "**Setting:** text" + "Example: …" lines → `b-fields`; a numbered list → `b-howto` / `b-process` / `b-journey` / `b-stairs` / `b-chain`.
 
 ## Editing a post later
 

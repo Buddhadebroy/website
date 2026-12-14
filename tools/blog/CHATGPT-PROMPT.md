@@ -80,6 +80,13 @@ featured image: <URL if I gave one, else leave empty>
 | `::: media Title` | a picture beside text | `![alt](url)` + text |
 | `::: rail Label` | a vertical numbered path (2–7 steps) | `### Step title` + text per step |
 | `::: statement` | the one sentence the post is built on | one sentence |
+| `::: process Label` | a flow of 3–6 very short steps (chevrons) | `1. Step` |
+| `::: journey Label` | 3–6 stages on a line | `1. **Stage** — text` |
+| `::: stairs Label` | levels that build up (3–6) | `1. **Level** — text` |
+| `::: chain Label` | 2–5 linked stages, each with a sentence | `1. **Stage** — sentence` |
+| `::: howto Label` | instructions: numbered actions (**bold** = the names on the screen) | `1. Go to **Plugins**.` |
+| `::: fields Label` | settings or fields: name, meaning, example | `- **Name** — meaning. Example: \`value\`` |
+| `::: topics` | a run of "What is X?" explanations (2 or more) | `### Topic` + 2–5 short paragraphs (the first is the short answer) |
 | `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
 | `::: qa` | one question and its answer | line 1 the question, then the answer |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
@@ -95,6 +102,12 @@ featured image: <URL if I gave one, else leave empty>
 - Avoid plain bullet lists. Put a list's points in a section instead (`cards`, `numcards`, `terms`, `checklist`, `dosdonts`,
   `chips`, `meter` …). Use a bare `-` list only when no section fits and never twice in a post.
 - Use `::: split`, `::: statement`, `::: qa` or `::: tldr` to turn a lone paragraph into a designed block.
+- Keep designs for SHORT content. A step, card, example or topic with lists, tables or many paragraphs inside is not
+  put in a design: write it as `###` headings and normal text instead. `rail` only for short steps (a title and one or
+  two sentences); for long steps use numbered `###` headings. `cards` and `numcards` hold short text only.
+- Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
+  settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`.
+- Never leave a list of questions or points as a bare `-` list.
 - Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
 
 My draft:

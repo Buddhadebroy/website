@@ -46,7 +46,13 @@
 	const LIST = (items, ordered, className) => B("list", { ordered: ordered || undefined, className }, `<${ordered ? "ol" : "ul"}${classAttr("wp-block-list", className)}>${items.join("\n")}</${ordered ? "ol" : "ul"}>`);
 	const GROUP = SECTION;
 	/** Cards (each a .b-card Section): 2 or 3 to a row. */
-	const CARDS = (cards, className) => ROW(cards, cards.length === 4 || cards.length === 2 ? 2 : Math.min(3, cards.length), className || "b-cards");
+	const CARDS = (cards, className) => {
+		// Cards with lists, tables or a lot of text: two to a row (narrow cards would break the text).
+		const rich = cards.some((c) => /<!-- wp:(list|table)\b/.test(c) || c.replace(/<!--[\s\S]*?-->|<[^>]+>/g, "").length > 380);
+		const base = className || "b-cards";
+		const cols = rich ? Math.min(2, cards.length) : cards.length === 4 || cards.length === 2 ? 2 : Math.min(3, cards.length);
+		return ROW(cards, cols, rich && /(^|\s)b-cards(\s|$)/.test(base) ? base + " b-cards-rich" : base);
+	};
 	const SEP = () => B("separator", {}, `<hr class="wp-block-separator has-alpha-channel-opacity"/>`);
 	const CODE = (text) => B("code", {}, `<pre class="wp-block-code"><code>${esc(text)}</code></pre>`);
 	const IMG = (src, alt, caption, align) => B("image", { align }, `<figure class="${cls("wp-block-image", align && "align" + align)}"><img src="${escAttr(src)}" alt="${escAttr(alt || "")}"/>${caption ? `<figcaption class="wp-element-caption">${caption}</figcaption>` : ""}</figure>`);
