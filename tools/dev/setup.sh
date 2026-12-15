@@ -53,13 +53,21 @@ fi
 # (created below, as before).
 wp eval '$r = astra_child_import( (string) file_get_contents( "'"$K/$SITE-import.json.gz"'" ), array( "pages" => false, "select" => true ) ); echo is_wp_error( $r ) ? "import: " . $r->get_error_message() . "\n" : "import: settings of " . $r["label"] . "\n";'
 # Pages from the manifest.
-php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach($m["pages"] as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
+# Parents first: a slug like "features/security" is the page "security" under the page "features" (the live address).
+php -r '$m=json_decode(file_get_contents("'$M'"),true); $p=$m["pages"]; usort($p,function($a,$b){return substr_count($a["slug"],"/")<=>substr_count($b["slug"],"/");}); foreach($p as $p) echo $p["slug"],"\t",$p["title"],"\t",$p["file"],"\t",(empty($p["frontPage"])?0:1),"\n";' |
 while IFS=$'\t' read -r slug title file front; do
-  id=$(wp post list --post_type=page --name="$slug" --field=ID --post_status=any | head -1)
-  if [ -n "$id" ]; then
-    wp post update "$id" "$K/$file" --post_title="$title" --post_status=publish >/dev/null
+  name=${slug##*/}
+  parent=0
+  if [ "$name" != "$slug" ]; then
+    parent=$(wp post list --post_type=page --pagename="${slug%/*}" --field=ID --post_status=any | head -1)
+    id=$(wp post list --post_type=page --pagename="$slug" --field=ID --post_status=any | head -1)
   else
-    id=$(wp post create "$K/$file" --post_type=page --post_status=publish --post_name="$slug" --post_title="$title" --porcelain)
+    id=$(wp post list --post_type=page --name="$slug" --field=ID --post_status=any | head -1)
+  fi
+  if [ -n "$id" ]; then
+    wp post update "$id" "$K/$file" --post_title="$title" --post_status=publish ${parent:+--post_parent=$parent} >/dev/null
+  else
+    id=$(wp post create "$K/$file" --post_type=page --post_status=publish --post_name="$name" --post_parent="${parent:-0}" --post_title="$title" --porcelain)
   fi
   if [ "$front" = 1 ]; then wp option update show_on_front page >/dev/null; wp option update page_on_front "$id" >/dev/null; fi
 done

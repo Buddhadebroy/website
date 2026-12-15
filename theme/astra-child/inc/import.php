@@ -94,20 +94,39 @@ function astra_child_import( $raw, $args = array() ) {
 	// only on request. Never duplicated.
 	$done = array();
 	if ( $args['pages'] && current_user_can( 'publish_pages' ) ) {
-		foreach ( (array) ( $file['pages'] ?? array() ) as $page ) {
-			$name = sanitize_title( (string) ( $page['slug'] ?? '' ) );
+		// Parents first: a slug like "features/security" is the page "security" under the page "features".
+		$pages = (array) ( $file['pages'] ?? array() );
+		usort(
+			$pages,
+			function ( $a, $b ) {
+				return substr_count( (string) ( $a['slug'] ?? '' ), '/' ) <=> substr_count( (string) ( $b['slug'] ?? '' ), '/' );
+			}
+		);
+		foreach ( $pages as $page ) {
+			$parts = array_values( array_filter( array_map( 'sanitize_title', explode( '/', (string) ( $page['slug'] ?? '' ) ) ) ) );
+			$name  = $parts ? end( $parts ) : '';
 			if ( '' === $name || ! isset( $page['content'] ) ) {
 				continue;
 			}
-			$found = get_posts(
-				array(
-					'post_type'      => 'page',
-					'name'           => $name,
-					'post_status'    => 'any',
-					'posts_per_page' => 1,
-					'fields'         => 'ids',
-				)
-			);
+			$parent = 0;
+			if ( count( $parts ) > 1 ) {
+				$parent_page = get_page_by_path( implode( '/', array_slice( $parts, 0, -1 ) ) );
+				$parent      = $parent_page ? (int) $parent_page->ID : 0;
+			}
+			if ( $parent ) {
+				$found_page = get_page_by_path( implode( '/', $parts ), OBJECT, 'page' );
+				$found      = $found_page ? array( (int) $found_page->ID ) : array();
+			} else {
+				$found = get_posts(
+					array(
+						'post_type'      => 'page',
+						'name'           => $name,
+						'post_status'    => 'any',
+						'posts_per_page' => 1,
+						'fields'         => 'ids',
+					)
+				);
+			}
 			if ( $found && ! $args['overwrite'] ) {
 				continue;
 			}
@@ -118,6 +137,9 @@ function astra_child_import( $raw, $args = array() ) {
 				'post_status'  => 'publish',
 				'post_content' => wp_slash( (string) $page['content'] ),
 			);
+			if ( $parent ) {
+				$post['post_parent'] = $parent;
+			}
 			if ( $found ) {
 				$post['ID'] = (int) $found[0];
 			}

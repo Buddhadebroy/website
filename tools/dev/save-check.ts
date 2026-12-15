@@ -18,7 +18,7 @@ import { join } from "node:path";
 import puppeteer, { type Browser, type Page } from "puppeteer-core";
 import { buildDir } from "../lib/paths.ts";
 import { chromePath } from "../kadence/capture.ts";
-import { DEV_URL } from "./dev.ts";
+import { DEV_URL, devPageId } from "./dev.ts";
 
 const site = process.argv[2];
 const only = process.argv.slice(3);
@@ -114,7 +114,7 @@ await Promise.all([ed.waitForNavigation({ waitUntil: "networkidle2" }), ed.click
 
 const report: Record<string, unknown>[] = [];
 for (const page of manifest.pages.filter((x) => !only.length || only.includes(x.key))) {
-	const id = ((await (await fetch(`${DEV_URL}/wp-json/wp/v2/pages?slug=${page.slug}&_fields=id`)).json()) as { id: number }[])[0]?.id;
+	const id = await devPageId(page.slug);
 	if (!id) {
 		console.log(`  ✗ ${page.key}: not in WordPress`);
 		continue;

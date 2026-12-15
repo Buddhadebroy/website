@@ -12,6 +12,19 @@ import { log } from "../lib/log.ts";
 
 export const DEV_PORT = Number(process.env.DEV_PORT) || 8088;
 export const DEV_URL = `http://localhost:${DEV_PORT}`;
+
+/**
+ * Id of the local page at a manifest slug. A nested slug ("features/security", a child page) is found by its address,
+ * so a page of the same name under another parent is never taken for it.
+ */
+export async function devPageId(slug: string): Promise<number | undefined> {
+  if (slug.includes("/")) {
+    const html = await (await fetch(`${DEV_URL}/${slug}/`)).text();
+    const m = /\bpage-id-(\d+)\b/.exec(html);
+    return m ? Number(m[1]) : undefined;
+  }
+  return ((await (await fetch(`${DEV_URL}/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&_fields=id`)).json()) as { id: number }[])[0]?.id;
+}
 const compose = ["compose", "-f", join(KIT, "dev", "docker-compose.yml")];
 
 function docker(args: string[]) {

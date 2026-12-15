@@ -13,7 +13,7 @@ import type { Browser, Page } from "puppeteer-core";
 import { SITES, THEME, THEME_SLUG, buildDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { chromePath } from "../kadence/capture.ts";
-import { DEV_URL } from "./dev.ts";
+import { DEV_URL, devPageId } from "./dev.ts";
 
 const STILL = "*,*::before,*::after{transition:none!important;animation-duration:0s!important;animation-delay:0s!important;scroll-behavior:auto!important}#wpadminbar{display:none!important}html{margin-top:0!important}";
 
@@ -77,8 +77,7 @@ async function diff(b: Browser, a: Buffer, c: Buffer): Promise<number> {
 async function editor(b: Browser, slug: string, file: string) {
   const page = await b.newPage();
   await page.setViewport({ width: 1440, height: 900 });
-  const res0 = await fetch(`${DEV_URL}/wp-json/wp/v2/pages?slug=${encodeURIComponent(slug)}&_fields=id`);
-  const id = ((await res0.json()) as { id: number }[])[0]?.id;
+  const id = await devPageId(slug);
   if (!id) return { invalid: -1, blocks: 0, bad: [] as string[] };
   // The editor never goes network-idle (heartbeat): wait for its blocks instead.
   await page.goto(`${DEV_URL}/wp-admin/post.php?post=${id}&action=edit`, { waitUntil: "load", timeout: 120000 });

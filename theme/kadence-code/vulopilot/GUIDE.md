@@ -1,6 +1,6 @@
 # VuloPilot: install guide
 
-Built 2026-12-15 08:57 UTC. The page code is in this folder (`theme/kadence-code/vulopilot/`):
+Built 2026-12-15 09:34 UTC. The page code is in this folder (`theme/kadence-code/vulopilot/`):
 
 | What | File |
 |---|---|
@@ -63,103 +63,103 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 | # | Link Text | URL | Sub item of | Mega menu |
 |---|---|---|---|---|
 | 1 | **Product** | `#` | – | Product |
-| 2 | Search Visibility | `/features-search-visibility/` | Product | – |
-| 3 | AI Search | `/features-ai-search/` | Product | – |
-| 4 | Website Health | `/features-website-health/` | Product | – |
-| 5 | Performance | `/features-performance/` | Product | – |
-| 6 | Security | `/features-security/` | Product | – |
-| 7 | Content | `/features-content/` | Product | – |
-| 8 | WooCommerce | `/features-woocommerce/` | Product | – |
-| 9 | Automation | `/features-automation/` | Product | – |
+| 2 | Search Visibility | `/features/search-visibility/` | Product | – |
+| 3 | AI Search | `/features/ai-search/` | Product | – |
+| 4 | Website Health | `/features/website-health/` | Product | – |
+| 5 | Performance | `/features/performance/` | Product | – |
+| 6 | Security | `/features/security/` | Product | – |
+| 7 | Content | `/features/content/` | Product | – |
+| 8 | WooCommerce | `/features/woocommerce/` | Product | – |
+| 9 | Automation | `/features/automation/` | Product | – |
 | 10 | All features | `/features/` | Product | – |
 | 11 | See how it works | `/how-it-works/` | Product | – |
 | 12 | Compare plans | `/pricing/` | Product | – |
 | 13 | **Solutions** | `#` | – | Solutions |
-| 14 | WordPress SEO | `/solutions-wordpress-seo/` | Solutions | – |
-| 15 | SEO Audit | `/solutions-seo-audit/` | Solutions | – |
-| 16 | Website Audit | `/solutions-website-audit/` | Solutions | – |
-| 17 | AI Search Optimization | `/solutions-ai-search-optimization/` | Solutions | – |
-| 18 | Generative Engine Optimization | `/solutions-generative-engine-optimization/` | Solutions | – |
-| 19 | Answer Engine Optimization | `/solutions-answer-engine-optimization/` | Solutions | – |
-| 20 | Website Performance | `/solutions-website-performance/` | Solutions | – |
-| 21 | Core Web Vitals | `/solutions-core-web-vitals/` | Solutions | – |
-| 22 | WordPress Security | `/solutions-wordpress-security/` | Solutions | – |
-| 23 | Website Health | `/solutions-website-health/` | Solutions | – |
-| 24 | WooCommerce SEO | `/solutions-woocommerce-seo/` | Solutions | – |
-| 25 | Website Automation | `/solutions-website-automation/` | Solutions | – |
+| 14 | WordPress SEO | `/solutions/wordpress-seo/` | Solutions | – |
+| 15 | SEO Audit | `/solutions/seo-audit/` | Solutions | – |
+| 16 | Website Audit | `/solutions/website-audit/` | Solutions | – |
+| 17 | AI Search Optimization | `/solutions/ai-search-optimization/` | Solutions | – |
+| 18 | Generative Engine Optimization | `/solutions/generative-engine-optimization/` | Solutions | – |
+| 19 | Answer Engine Optimization | `/solutions/answer-engine-optimization/` | Solutions | – |
+| 20 | Website Performance | `/solutions/website-performance/` | Solutions | – |
+| 21 | Core Web Vitals | `/solutions/core-web-vitals/` | Solutions | – |
+| 22 | WordPress Security | `/solutions/wordpress-security/` | Solutions | – |
+| 23 | Website Health | `/solutions/website-health/` | Solutions | – |
+| 24 | WooCommerce SEO | `/solutions/woocommerce-seo/` | Solutions | – |
+| 25 | Website Automation | `/solutions/website-automation/` | Solutions | – |
 | 26 | All solutions | `/solutions/` | Solutions | – |
 | 27 | Not sure? Compare plans | `/pricing/` | Solutions | – |
-| 28 | Website Owners | `/for-website-owners/` | Solutions | – |
-| 29 | Businesses | `/for-businesses/` | Solutions | – |
-| 30 | Marketers | `/for-marketers/` | Solutions | – |
-| 31 | Agencies | `/for-agencies/` | Solutions | – |
-| 32 | WooCommerce Stores | `/for-woocommerce-stores/` | Solutions | – |
+| 28 | Website Owners | `/for/website-owners/` | Solutions | – |
+| 29 | Businesses | `/for/businesses/` | Solutions | – |
+| 30 | Marketers | `/for/marketers/` | Solutions | – |
+| 31 | Agencies | `/for/agencies/` | Solutions | – |
+| 32 | WooCommerce Stores | `/for/woocommerce-stores/` | Solutions | – |
 | 33 | All roles | `/for/` | Solutions | – |
-| 34 | Fix SEO Problems | `/use-cases-fix-seo-problems/` | Solutions | – |
-| 35 | Improve AI Visibility | `/use-cases-improve-ai-visibility/` | Solutions | – |
-| 36 | Improve Search Visibility | `/use-cases-improve-search-visibility/` | Solutions | – |
-| 37 | Improve Website Performance | `/use-cases-improve-website-performance/` | Solutions | – |
-| 38 | Monitor Website Health | `/use-cases-monitor-website-health/` | Solutions | – |
-| 39 | Improve Website Security | `/use-cases-improve-website-security/` | Solutions | – |
-| 40 | Optimize Website Content | `/use-cases-optimize-website-content/` | Solutions | – |
-| 41 | Optimize WooCommerce | `/use-cases-optimize-woocommerce/` | Solutions | – |
-| 42 | Automate Website Management | `/use-cases-automate-website-management/` | Solutions | – |
+| 34 | Fix SEO Problems | `/use-cases/fix-seo-problems/` | Solutions | – |
+| 35 | Improve AI Visibility | `/use-cases/improve-ai-visibility/` | Solutions | – |
+| 36 | Improve Search Visibility | `/use-cases/improve-search-visibility/` | Solutions | – |
+| 37 | Improve Website Performance | `/use-cases/improve-website-performance/` | Solutions | – |
+| 38 | Monitor Website Health | `/use-cases/monitor-website-health/` | Solutions | – |
+| 39 | Improve Website Security | `/use-cases/improve-website-security/` | Solutions | – |
+| 40 | Optimize Website Content | `/use-cases/optimize-website-content/` | Solutions | – |
+| 41 | Optimize WooCommerce | `/use-cases/optimize-woocommerce/` | Solutions | – |
+| 42 | Automate Website Management | `/use-cases/automate-website-management/` | Solutions | – |
 | 43 | All use cases | `/use-cases/` | Solutions | – |
-| 44 | Not Showing on Google | `/problems-not-showing-on-google/` | Solutions | – |
-| 45 | Website Too Slow | `/problems-website-too-slow/` | Solutions | – |
-| 46 | Not Appearing in AI Search | `/problems-not-appearing-in-ai-search/` | Solutions | – |
-| 47 | Pages Not Indexed | `/problems-pages-not-indexed/` | Solutions | – |
-| 48 | Poor Core Web Vitals | `/problems-poor-core-web-vitals/` | Solutions | – |
-| 49 | Low Search Traffic | `/problems-low-search-traffic/` | Solutions | – |
-| 50 | Poor Search Rankings | `/problems-poor-search-rankings/` | Solutions | – |
-| 51 | Website Security Issues | `/problems-website-security-issues/` | Solutions | – |
-| 52 | Website Health Issues | `/problems-website-health-issues/` | Solutions | – |
-| 53 | Slow WooCommerce Store | `/problems-slow-woocommerce-store/` | Solutions | – |
-| 54 | Too Much Manual Website Work | `/problems-manual-website-management/` | Solutions | – |
+| 44 | Not Showing on Google | `/problems/not-showing-on-google/` | Solutions | – |
+| 45 | Website Too Slow | `/problems/website-too-slow/` | Solutions | – |
+| 46 | Not Appearing in AI Search | `/problems/not-appearing-in-ai-search/` | Solutions | – |
+| 47 | Pages Not Indexed | `/problems/pages-not-indexed/` | Solutions | – |
+| 48 | Poor Core Web Vitals | `/problems/poor-core-web-vitals/` | Solutions | – |
+| 49 | Low Search Traffic | `/problems/low-search-traffic/` | Solutions | – |
+| 50 | Poor Search Rankings | `/problems/poor-search-rankings/` | Solutions | – |
+| 51 | Website Security Issues | `/problems/website-security-issues/` | Solutions | – |
+| 52 | Website Health Issues | `/problems/website-health-issues/` | Solutions | – |
+| 53 | Slow WooCommerce Store | `/problems/slow-woocommerce-store/` | Solutions | – |
+| 54 | Too Much Manual Website Work | `/problems/manual-website-management/` | Solutions | – |
 | 55 | All problems | `/problems/` | Solutions | – |
 | 56 | See plans | `/#pricing` | Solutions | – |
 | 57 | **Compare** | `#` | – | Compare |
-| 58 | vs Yoast SEO | `/compare-vulopilot-vs-yoast-seo/` | Compare | – |
-| 59 | vs Rank Math | `/compare-vulopilot-vs-rank-math/` | Compare | – |
-| 60 | vs All in One SEO | `/compare-vulopilot-vs-all-in-one-seo/` | Compare | – |
-| 61 | vs SEOPress | `/compare-vulopilot-vs-seopress/` | Compare | – |
-| 62 | vs The SEO Framework | `/compare-vulopilot-vs-the-seo-framework/` | Compare | – |
+| 58 | vs Yoast SEO | `/compare/vulopilot-vs-yoast-seo/` | Compare | – |
+| 59 | vs Rank Math | `/compare/vulopilot-vs-rank-math/` | Compare | – |
+| 60 | vs All in One SEO | `/compare/vulopilot-vs-all-in-one-seo/` | Compare | – |
+| 61 | vs SEOPress | `/compare/vulopilot-vs-seopress/` | Compare | – |
+| 62 | vs The SEO Framework | `/compare/vulopilot-vs-the-seo-framework/` | Compare | – |
 | 63 | All comparisons | `/compare/` | Compare | – |
-| 64 | vs WP Rocket | `/compare-vulopilot-vs-wp-rocket/` | Compare | – |
-| 65 | vs Wordfence | `/compare-vulopilot-vs-wordfence/` | Compare | – |
-| 66 | vs Jetpack | `/compare-vulopilot-vs-jetpack/` | Compare | – |
-| 67 | vs Screaming Frog | `/compare-vulopilot-vs-screaming-frog/` | Compare | – |
-| 68 | vs Semrush | `/compare-vulopilot-vs-semrush/` | Compare | – |
-| 69 | vs Ahrefs | `/compare-vulopilot-vs-ahrefs/` | Compare | – |
-| 70 | vs Surfer SEO | `/compare-vulopilot-vs-surfer-seo/` | Compare | – |
-| 71 | vs Google Search Console | `/compare-vulopilot-vs-google-search-console/` | Compare | – |
-| 72 | vs PageSpeed Insights | `/compare-vulopilot-vs-pagespeed-insights/` | Compare | – |
-| 73 | vs Google Lighthouse | `/compare-vulopilot-vs-google-lighthouse/` | Compare | – |
-| 74 | vs Manual SEO audits | `/compare-vulopilot-vs-manual-seo-audits/` | Compare | – |
-| 75 | vs SEO plugins | `/compare-vulopilot-vs-seo-plugins/` | Compare | – |
-| 76 | vs SEO tools | `/compare-vulopilot-vs-seo-tools/` | Compare | – |
-| 77 | vs AI SEO tools | `/compare-vulopilot-vs-ai-seo-tools/` | Compare | – |
+| 64 | vs WP Rocket | `/compare/vulopilot-vs-wp-rocket/` | Compare | – |
+| 65 | vs Wordfence | `/compare/vulopilot-vs-wordfence/` | Compare | – |
+| 66 | vs Jetpack | `/compare/vulopilot-vs-jetpack/` | Compare | – |
+| 67 | vs Screaming Frog | `/compare/vulopilot-vs-screaming-frog/` | Compare | – |
+| 68 | vs Semrush | `/compare/vulopilot-vs-semrush/` | Compare | – |
+| 69 | vs Ahrefs | `/compare/vulopilot-vs-ahrefs/` | Compare | – |
+| 70 | vs Surfer SEO | `/compare/vulopilot-vs-surfer-seo/` | Compare | – |
+| 71 | vs Google Search Console | `/compare/vulopilot-vs-google-search-console/` | Compare | – |
+| 72 | vs PageSpeed Insights | `/compare/vulopilot-vs-pagespeed-insights/` | Compare | – |
+| 73 | vs Google Lighthouse | `/compare/vulopilot-vs-google-lighthouse/` | Compare | – |
+| 74 | vs Manual SEO audits | `/compare/vulopilot-vs-manual-seo-audits/` | Compare | – |
+| 75 | vs SEO plugins | `/compare/vulopilot-vs-seo-plugins/` | Compare | – |
+| 76 | vs SEO tools | `/compare/vulopilot-vs-seo-tools/` | Compare | – |
+| 77 | vs AI SEO tools | `/compare/vulopilot-vs-ai-seo-tools/` | Compare | – |
 | 78 | How it works | `/how-it-works/` | Compare | – |
 | 79 | **Learn** | `#` | – | Learn |
-| 80 | WordPress SEO | `/guides-wordpress-seo/` | Learn | – |
-| 81 | Technical SEO | `/guides-technical-seo/` | Learn | – |
-| 82 | AI Search | `/guides-ai-search/` | Learn | – |
-| 83 | GEO: Generative Engine Optimization | `/guides-geo/` | Learn | – |
-| 84 | AEO: Answer Engine Optimization | `/guides-aeo/` | Learn | – |
-| 85 | Website Audit | `/guides-website-audit/` | Learn | – |
-| 86 | Website Performance | `/guides-website-performance/` | Learn | – |
-| 87 | Core Web Vitals | `/guides-core-web-vitals/` | Learn | – |
-| 88 | Website Security | `/guides-website-security/` | Learn | – |
-| 89 | Website Health | `/guides-website-health/` | Learn | – |
-| 90 | Content Optimization | `/guides-content-optimization/` | Learn | – |
-| 91 | WooCommerce SEO | `/guides-woocommerce-seo/` | Learn | – |
+| 80 | WordPress SEO | `/guides/wordpress-seo/` | Learn | – |
+| 81 | Technical SEO | `/guides/technical-seo/` | Learn | – |
+| 82 | AI Search | `/guides/ai-search/` | Learn | – |
+| 83 | GEO: Generative Engine Optimization | `/guides/geo/` | Learn | – |
+| 84 | AEO: Answer Engine Optimization | `/guides/aeo/` | Learn | – |
+| 85 | Website Audit | `/guides/website-audit/` | Learn | – |
+| 86 | Website Performance | `/guides/website-performance/` | Learn | – |
+| 87 | Core Web Vitals | `/guides/core-web-vitals/` | Learn | – |
+| 88 | Website Security | `/guides/website-security/` | Learn | – |
+| 89 | Website Health | `/guides/website-health/` | Learn | – |
+| 90 | Content Optimization | `/guides/content-optimization/` | Learn | – |
+| 91 | WooCommerce SEO | `/guides/woocommerce-seo/` | Learn | – |
 | 92 | All guides | `/guides/` | Learn | – |
 | 93 | Install and first scan | `/docs/` | Learn | – |
-| 94 | SEO Checklist | `/checklist-seo-checklist/` | Learn | – |
-| 95 | Website Audit Checklist | `/checklist-website-audit-checklist/` | Learn | – |
-| 96 | Core Web Vitals Checklist | `/checklist-core-web-vitals-checklist/` | Learn | – |
-| 97 | AI Search Optimization Checklist | `/checklist-ai-search-optimization-checklist/` | Learn | – |
-| 98 | Website Health Checklist | `/checklist-website-health-checklist/` | Learn | – |
+| 94 | SEO Checklist | `/checklist/seo-checklist/` | Learn | – |
+| 95 | Website Audit Checklist | `/checklist/website-audit-checklist/` | Learn | – |
+| 96 | Core Web Vitals Checklist | `/checklist/core-web-vitals-checklist/` | Learn | – |
+| 97 | AI Search Optimization Checklist | `/checklist/ai-search-optimization-checklist/` | Learn | – |
+| 98 | Website Health Checklist | `/checklist/website-health-checklist/` | Learn | – |
 | 99 | All checklists | `/checklist/` | Learn | – |
 | 100 | Blog | `/blog/` | Learn | – |
 | 101 | About us | `/about/` | Learn | – |
@@ -203,105 +203,105 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 3 | VuloPilot Blog | `blog` | `blog.html` | 5 | 1 |
 | 4 | VuloPilot Brand Guidelines, Logo & Brand Assets | `brand` | `brand.html` | 3 | 0 |
 | 5 | Changelog | `changelog` | `changelog.html` | 4 | 2 |
-| 6 | AI Search Optimization Checklist | `checklist-ai-search-optimization-checklist` | `checklist-ai-search-optimization-checklist.html` | 3 | 2 |
-| 7 | Core Web Vitals Checklist | `checklist-core-web-vitals-checklist` | `checklist-core-web-vitals-checklist.html` | 3 | 2 |
-| 8 | WordPress SEO Checklist | `checklist-seo-checklist` | `checklist-seo-checklist.html` | 3 | 2 |
-| 9 | Website Audit Checklist | `checklist-website-audit-checklist` | `checklist-website-audit-checklist.html` | 3 | 2 |
-| 10 | Website Health Checklist | `checklist-website-health-checklist` | `checklist-website-health-checklist.html` | 3 | 2 |
+| 6 | AI Search Optimization Checklist | `checklist/ai-search-optimization-checklist` | `checklist-ai-search-optimization-checklist.html` | 3 | 2 |
+| 7 | Core Web Vitals Checklist | `checklist/core-web-vitals-checklist` | `checklist-core-web-vitals-checklist.html` | 3 | 2 |
+| 8 | WordPress SEO Checklist | `checklist/seo-checklist` | `checklist-seo-checklist.html` | 3 | 2 |
+| 9 | Website Audit Checklist | `checklist/website-audit-checklist` | `checklist-website-audit-checklist.html` | 3 | 2 |
+| 10 | Website Health Checklist | `checklist/website-health-checklist` | `checklist-website-health-checklist.html` | 3 | 2 |
 | 11 | Free WordPress Checklists | `checklist` | `checklist.html` | 8 | 1 |
-| 12 | VuloPilot vs Ahrefs (2026) | `compare-vulopilot-vs-ahrefs` | `compare-vulopilot-vs-ahrefs.html` | 7 | 1 |
-| 13 | VuloPilot vs AI SEO Tools | `compare-vulopilot-vs-ai-seo-tools` | `compare-vulopilot-vs-ai-seo-tools.html` | 7 | 1 |
-| 14 | VuloPilot vs AIOSEO | `compare-vulopilot-vs-all-in-one-seo` | `compare-vulopilot-vs-all-in-one-seo.html` | 10 | 1 |
-| 15 | VuloPilot vs Google Lighthouse (2026) | `compare-vulopilot-vs-google-lighthouse` | `compare-vulopilot-vs-google-lighthouse.html` | 7 | 1 |
-| 16 | VuloPilot vs Google Search Console | `compare-vulopilot-vs-google-search-console` | `compare-vulopilot-vs-google-search-console.html` | 7 | 1 |
-| 17 | VuloPilot vs Jetpack (2026) | `compare-vulopilot-vs-jetpack` | `compare-vulopilot-vs-jetpack.html` | 7 | 1 |
-| 18 | VuloPilot vs Manual SEO Audits (2026) | `compare-vulopilot-vs-manual-seo-audits` | `compare-vulopilot-vs-manual-seo-audits.html` | 7 | 1 |
-| 19 | VuloPilot vs PageSpeed Insights (2026) | `compare-vulopilot-vs-pagespeed-insights` | `compare-vulopilot-vs-pagespeed-insights.html` | 7 | 1 |
-| 20 | VuloPilot vs Rank Math (2026) | `compare-vulopilot-vs-rank-math` | `compare-vulopilot-vs-rank-math.html` | 10 | 1 |
-| 21 | VuloPilot vs Screaming Frog (2026) | `compare-vulopilot-vs-screaming-frog` | `compare-vulopilot-vs-screaming-frog.html` | 7 | 1 |
-| 22 | VuloPilot vs Semrush (2026) | `compare-vulopilot-vs-semrush` | `compare-vulopilot-vs-semrush.html` | 7 | 1 |
-| 23 | VuloPilot vs SEO Plugins (2026) | `compare-vulopilot-vs-seo-plugins` | `compare-vulopilot-vs-seo-plugins.html` | 7 | 1 |
-| 24 | VuloPilot vs SEO tools | `compare-vulopilot-vs-seo-tools` | `compare-vulopilot-vs-seo-tools.html` | 7 | 1 |
-| 25 | VuloPilot vs SEOPress (2026) | `compare-vulopilot-vs-seopress` | `compare-vulopilot-vs-seopress.html` | 10 | 1 |
-| 26 | VuloPilot vs Surfer SEO (2026) | `compare-vulopilot-vs-surfer-seo` | `compare-vulopilot-vs-surfer-seo.html` | 7 | 1 |
-| 27 | VuloPilot vs The SEO Framework (2026) | `compare-vulopilot-vs-the-seo-framework` | `compare-vulopilot-vs-the-seo-framework.html` | 10 | 1 |
-| 28 | VuloPilot vs Wordfence (2026) | `compare-vulopilot-vs-wordfence` | `compare-vulopilot-vs-wordfence.html` | 7 | 1 |
-| 29 | VuloPilot vs WP Rocket (2026) | `compare-vulopilot-vs-wp-rocket` | `compare-vulopilot-vs-wp-rocket.html` | 7 | 1 |
-| 30 | VuloPilot vs Yoast SEO (2026) | `compare-vulopilot-vs-yoast-seo` | `compare-vulopilot-vs-yoast-seo.html` | 10 | 1 |
+| 12 | VuloPilot vs Ahrefs (2026) | `compare/vulopilot-vs-ahrefs` | `compare-vulopilot-vs-ahrefs.html` | 7 | 1 |
+| 13 | VuloPilot vs AI SEO Tools | `compare/vulopilot-vs-ai-seo-tools` | `compare-vulopilot-vs-ai-seo-tools.html` | 7 | 1 |
+| 14 | VuloPilot vs AIOSEO | `compare/vulopilot-vs-all-in-one-seo` | `compare-vulopilot-vs-all-in-one-seo.html` | 10 | 1 |
+| 15 | VuloPilot vs Google Lighthouse (2026) | `compare/vulopilot-vs-google-lighthouse` | `compare-vulopilot-vs-google-lighthouse.html` | 7 | 1 |
+| 16 | VuloPilot vs Google Search Console | `compare/vulopilot-vs-google-search-console` | `compare-vulopilot-vs-google-search-console.html` | 7 | 1 |
+| 17 | VuloPilot vs Jetpack (2026) | `compare/vulopilot-vs-jetpack` | `compare-vulopilot-vs-jetpack.html` | 7 | 1 |
+| 18 | VuloPilot vs Manual SEO Audits (2026) | `compare/vulopilot-vs-manual-seo-audits` | `compare-vulopilot-vs-manual-seo-audits.html` | 7 | 1 |
+| 19 | VuloPilot vs PageSpeed Insights (2026) | `compare/vulopilot-vs-pagespeed-insights` | `compare-vulopilot-vs-pagespeed-insights.html` | 7 | 1 |
+| 20 | VuloPilot vs Rank Math (2026) | `compare/vulopilot-vs-rank-math` | `compare-vulopilot-vs-rank-math.html` | 10 | 1 |
+| 21 | VuloPilot vs Screaming Frog (2026) | `compare/vulopilot-vs-screaming-frog` | `compare-vulopilot-vs-screaming-frog.html` | 7 | 1 |
+| 22 | VuloPilot vs Semrush (2026) | `compare/vulopilot-vs-semrush` | `compare-vulopilot-vs-semrush.html` | 7 | 1 |
+| 23 | VuloPilot vs SEO Plugins (2026) | `compare/vulopilot-vs-seo-plugins` | `compare-vulopilot-vs-seo-plugins.html` | 7 | 1 |
+| 24 | VuloPilot vs SEO tools | `compare/vulopilot-vs-seo-tools` | `compare-vulopilot-vs-seo-tools.html` | 7 | 1 |
+| 25 | VuloPilot vs SEOPress (2026) | `compare/vulopilot-vs-seopress` | `compare-vulopilot-vs-seopress.html` | 10 | 1 |
+| 26 | VuloPilot vs Surfer SEO (2026) | `compare/vulopilot-vs-surfer-seo` | `compare-vulopilot-vs-surfer-seo.html` | 7 | 1 |
+| 27 | VuloPilot vs The SEO Framework (2026) | `compare/vulopilot-vs-the-seo-framework` | `compare-vulopilot-vs-the-seo-framework.html` | 10 | 1 |
+| 28 | VuloPilot vs Wordfence (2026) | `compare/vulopilot-vs-wordfence` | `compare-vulopilot-vs-wordfence.html` | 7 | 1 |
+| 29 | VuloPilot vs WP Rocket (2026) | `compare/vulopilot-vs-wp-rocket` | `compare-vulopilot-vs-wp-rocket.html` | 7 | 1 |
+| 30 | VuloPilot vs Yoast SEO (2026) | `compare/vulopilot-vs-yoast-seo` | `compare-vulopilot-vs-yoast-seo.html` | 10 | 1 |
 | 31 | VuloPilot vs Yoast, Rank Math, Semrush & More | `compare` | `compare.html` | 7 | 0 |
 | 32 | Contact VuloPilot | `contact-us` | `contact-us.html` | 5 | 1 |
 | 33 | Archives | `docs` | `docs.html` | 0 | 0 |
-| 34 | AI Search Optimization for WordPress | `features-ai-search` | `features-ai-search.html` | 12 | 5 |
-| 35 | AI Visibility for WordPress | `features-ai-visibility` | `features-ai-visibility.html` | 8 | 4 |
-| 36 | Scheduled WordPress Site Scans & Email Reports | `features-automation` | `features-automation.html` | 12 | 5 |
-| 37 | WordPress AI Content Writer & Content Audit Plugin | `features-content` | `features-content.html` | 12 | 5 |
-| 38 | WordPress Speed Test & Core Web Vitals Plugin | `features-performance` | `features-performance.html` | 12 | 5 |
-| 39 | WordPress SEO Audit & Search Visibility Plugin | `features-search-visibility` | `features-search-visibility.html` | 12 | 5 |
-| 40 | WordPress Security Scan & Login Protection Plugin | `features-security` | `features-security.html` | 12 | 5 |
-| 41 | WordPress Site Health Check & Backup Plugin | `features-website-health` | `features-website-health.html` | 12 | 5 |
-| 42 | WooCommerce Store Audit Plugin | `features-woocommerce` | `features-woocommerce.html` | 12 | 5 |
+| 34 | AI Search Optimization for WordPress | `features/ai-search` | `features-ai-search.html` | 12 | 5 |
+| 35 | AI Visibility for WordPress | `features/ai-visibility` | `features-ai-visibility.html` | 8 | 4 |
+| 36 | Scheduled WordPress Site Scans & Email Reports | `features/automation` | `features-automation.html` | 12 | 5 |
+| 37 | WordPress AI Content Writer & Content Audit Plugin | `features/content` | `features-content.html` | 12 | 5 |
+| 38 | WordPress Speed Test & Core Web Vitals Plugin | `features/performance` | `features-performance.html` | 12 | 5 |
+| 39 | WordPress SEO Audit & Search Visibility Plugin | `features/search-visibility` | `features-search-visibility.html` | 12 | 5 |
+| 40 | WordPress Security Scan & Login Protection Plugin | `features/security` | `features-security.html` | 12 | 5 |
+| 41 | WordPress Site Health Check & Backup Plugin | `features/website-health` | `features-website-health.html` | 12 | 5 |
+| 42 | WooCommerce Store Audit Plugin | `features/woocommerce` | `features-woocommerce.html` | 12 | 5 |
 | 43 | VuloPilot Features | `features` | `features.html` | 7 | 2 |
-| 44 | WordPress SEO Audit Tool for Agencies | `for-agencies` | `for-agencies.html` | 12 | 5 |
-| 45 | All-in-One WordPress Plugin for Small Business | `for-businesses` | `for-businesses.html` | 12 | 5 |
-| 46 | WordPress SEO & AI Visibility Tool for Marketers | `for-marketers` | `for-marketers.html` | 12 | 5 |
-| 47 | WordPress Plugin for Non-Technical Owners | `for-website-owners` | `for-website-owners.html` | 12 | 5 |
-| 48 | Find What Is Hurting Your WooCommerce Sales | `for-woocommerce-stores` | `for-woocommerce-stores.html` | 12 | 5 |
+| 44 | WordPress SEO Audit Tool for Agencies | `for/agencies` | `for-agencies.html` | 12 | 5 |
+| 45 | All-in-One WordPress Plugin for Small Business | `for/businesses` | `for-businesses.html` | 12 | 5 |
+| 46 | WordPress SEO & AI Visibility Tool for Marketers | `for/marketers` | `for-marketers.html` | 12 | 5 |
+| 47 | WordPress Plugin for Non-Technical Owners | `for/website-owners` | `for-website-owners.html` | 12 | 5 |
+| 48 | Find What Is Hurting Your WooCommerce Sales | `for/woocommerce-stores` | `for-woocommerce-stores.html` | 12 | 5 |
 | 49 | Who VuloPilot Is For | `for` | `for.html` | 5 | 2 |
-| 50 | Answer Engine Optimization (AEO) | `guides-aeo` | `guides-aeo.html` | 5 | 1 |
-| 51 | AI Search Optimization for WordPress | `guides-ai-search` | `guides-ai-search.html` | 5 | 1 |
-| 52 | Content Optimization | `guides-content-optimization` | `guides-content-optimization.html` | 5 | 1 |
-| 53 | Core Web Vitals for WordPress | `guides-core-web-vitals` | `guides-core-web-vitals.html` | 5 | 1 |
-| 54 | Generative Engine Optimization (GEO) | `guides-geo` | `guides-geo.html` | 5 | 1 |
-| 55 | Technical SEO for WordPress | `guides-technical-seo` | `guides-technical-seo.html` | 5 | 1 |
-| 56 | How to Audit a WordPress Website | `guides-website-audit` | `guides-website-audit.html` | 4 | 1 |
-| 57 | WordPress Website Health Check | `guides-website-health` | `guides-website-health.html` | 4 | 1 |
-| 58 | WordPress Performance Optimization | `guides-website-performance` | `guides-website-performance.html` | 5 | 1 |
-| 59 | How to Secure a WordPress Website | `guides-website-security` | `guides-website-security.html` | 5 | 1 |
-| 60 | WooCommerce SEO | `guides-woocommerce-seo` | `guides-woocommerce-seo.html` | 5 | 1 |
-| 61 | WordPres SEO | `guides-wordpres-seo` | `guides-wordpres-seo.html` | 0 | 0 |
-| 62 | WordPress SEO Basics | `guides-wordpress-seo` | `guides-wordpress-seo.html` | 5 | 1 |
+| 50 | Answer Engine Optimization (AEO) | `guides/aeo` | `guides-aeo.html` | 5 | 1 |
+| 51 | AI Search Optimization for WordPress | `guides/ai-search` | `guides-ai-search.html` | 5 | 1 |
+| 52 | Content Optimization | `guides/content-optimization` | `guides-content-optimization.html` | 5 | 1 |
+| 53 | Core Web Vitals for WordPress | `guides/core-web-vitals` | `guides-core-web-vitals.html` | 5 | 1 |
+| 54 | Generative Engine Optimization (GEO) | `guides/geo` | `guides-geo.html` | 5 | 1 |
+| 55 | Technical SEO for WordPress | `guides/technical-seo` | `guides-technical-seo.html` | 5 | 1 |
+| 56 | How to Audit a WordPress Website | `guides/website-audit` | `guides-website-audit.html` | 4 | 1 |
+| 57 | WordPress Website Health Check | `guides/website-health` | `guides-website-health.html` | 4 | 1 |
+| 58 | WordPress Performance Optimization | `guides/website-performance` | `guides-website-performance.html` | 5 | 1 |
+| 59 | How to Secure a WordPress Website | `guides/website-security` | `guides-website-security.html` | 5 | 1 |
+| 60 | WooCommerce SEO | `guides/woocommerce-seo` | `guides-woocommerce-seo.html` | 5 | 1 |
+| 61 | WordPres SEO | `guides/wordpres-seo` | `guides-wordpres-seo.html` | 0 | 0 |
+| 62 | WordPress SEO Basics | `guides/wordpress-seo` | `guides-wordpress-seo.html` | 5 | 1 |
 | 63 | WordPress SEO & AI Search Guides | `guides` | `guides.html` | 9 | 1 |
 | 64 | How VuloPilot Works | `how-it-works` | `how-it-works.html` | 6 | 1 |
 | 65 | VuloPilot Pricing | `pricing` | `pricing.html` | 9 | 1 |
 | 66 | VuloPilot Privacy Policy and Data Protection | `privacy` | `privacy.html` | 175 | 0 |
-| 67 | Why Did My Website Traffic Drop? Find the Cause | `problems-low-search-traffic` | `problems-low-search-traffic.html` | 13 | 5 |
-| 68 | Too Much Manual WordPress Work? Automate It | `problems-manual-website-management` | `problems-manual-website-management.html` | 13 | 5 |
-| 69 | Not Showing Up in ChatGPT or AI Search? 8 Fixes | `problems-not-appearing-in-ai-search` | `problems-not-appearing-in-ai-search.html` | 13 | 5 |
-| 70 | WordPress Site Not Showing on Google? 7 Causes & Fixes | `problems-not-showing-on-google` | `problems-not-showing-on-google.html` | 13 | 5 |
-| 71 | WordPress Pages Not Indexed? How to Fix It | `problems-pages-not-indexed` | `problems-pages-not-indexed.html` | 13 | 5 |
-| 72 | Failing Core Web Vitals in WordPress? How to Fix Them | `problems-poor-core-web-vitals` | `problems-poor-core-web-vitals.html` | 13 | 5 |
-| 73 | Why Is My WordPress Site Not Ranking? 10 Fixes | `problems-poor-search-rankings` | `problems-poor-search-rankings.html` | 13 | 5 |
-| 74 | Why Is My WooCommerce Store Slow? Causes & Fixes | `problems-slow-woocommerce-store` | `problems-slow-woocommerce-store.html` | 13 | 5 |
-| 75 | WordPress Site Health Issues | `problems-website-health-issues` | `problems-website-health-issues.html` | 13 | 5 |
-| 76 | Common WordPress Security Issues and How to Fix Them | `problems-website-security-issues` | `problems-website-security-issues.html` | 13 | 5 |
-| 77 | Why Is My WordPress Site So Slow? Causes & Fixes | `problems-website-too-slow` | `problems-website-too-slow.html` | 13 | 5 |
+| 67 | Why Did My Website Traffic Drop? Find the Cause | `problems/low-search-traffic` | `problems-low-search-traffic.html` | 13 | 5 |
+| 68 | Too Much Manual WordPress Work? Automate It | `problems/manual-website-management` | `problems-manual-website-management.html` | 13 | 5 |
+| 69 | Not Showing Up in ChatGPT or AI Search? 8 Fixes | `problems/not-appearing-in-ai-search` | `problems-not-appearing-in-ai-search.html` | 13 | 5 |
+| 70 | WordPress Site Not Showing on Google? 7 Causes & Fixes | `problems/not-showing-on-google` | `problems-not-showing-on-google.html` | 13 | 5 |
+| 71 | WordPress Pages Not Indexed? How to Fix It | `problems/pages-not-indexed` | `problems-pages-not-indexed.html` | 13 | 5 |
+| 72 | Failing Core Web Vitals in WordPress? How to Fix Them | `problems/poor-core-web-vitals` | `problems-poor-core-web-vitals.html` | 13 | 5 |
+| 73 | Why Is My WordPress Site Not Ranking? 10 Fixes | `problems/poor-search-rankings` | `problems-poor-search-rankings.html` | 13 | 5 |
+| 74 | Why Is My WooCommerce Store Slow? Causes & Fixes | `problems/slow-woocommerce-store` | `problems-slow-woocommerce-store.html` | 13 | 5 |
+| 75 | WordPress Site Health Issues | `problems/website-health-issues` | `problems-website-health-issues.html` | 13 | 5 |
+| 76 | Common WordPress Security Issues and How to Fix Them | `problems/website-security-issues` | `problems-website-security-issues.html` | 13 | 5 |
+| 77 | Why Is My WordPress Site So Slow? Causes & Fixes | `problems/website-too-slow` | `problems-website-too-slow.html` | 13 | 5 |
 | 78 | Common WordPress Problems and How to Fix Them | `problems` | `problems.html` | 5 | 2 |
 | 79 | Refund Policy | `refund-policy` | `refund-policy.html` | 38 | 0 |
 | 80 | VuloPilot Refund Request | `refund-request` | `refund-request.html` | 2 | 0 |
-| 81 | AI Search Optimization Tool for WordPress | `solutions-ai-search-optimization` | `solutions-ai-search-optimization.html` | 14 | 5 |
-| 82 | AEO Tool for WordPress | `solutions-answer-engine-optimization` | `solutions-answer-engine-optimization.html` | 14 | 5 |
-| 83 | Core Web Vitals Plugin for WordPress | `solutions-core-web-vitals` | `solutions-core-web-vitals.html` | 14 | 5 |
-| 84 | GEO Tool for WordPress | `solutions-generative-engine-optimization` | `solutions-generative-engine-optimization.html` | 14 | 5 |
-| 85 | Free WordPress SEO Audit Tool | `solutions-seo-audit` | `solutions-seo-audit.html` | 14 | 5 |
-| 86 | WordPress Website Audit Tool | `solutions-website-audit` | `solutions-website-audit.html` | 14 | 5 |
-| 87 | Automate WordPress Maintenance | `solutions-website-automation` | `solutions-website-automation.html` | 14 | 5 |
-| 88 | WordPress Site Health Monitoring & Backups | `solutions-website-health` | `solutions-website-health.html` | 14 | 5 |
-| 89 | WordPress Performance Plugin | `solutions-website-performance` | `solutions-website-performance.html` | 14 | 5 |
-| 90 | WooCommerce SEO Audit | `solutions-woocommerce-seo` | `solutions-woocommerce-seo.html` | 14 | 5 |
-| 91 | WordPress Site Health Monitoring & Backups | `solutions-wordpress-security` | `solutions-wordpress-security.html` | 14 | 5 |
-| 92 | WordPress SEO Tool | `solutions-wordpress-seo` | `solutions-wordpress-seo.html` | 14 | 5 |
+| 81 | AI Search Optimization Tool for WordPress | `solutions/ai-search-optimization` | `solutions-ai-search-optimization.html` | 14 | 5 |
+| 82 | AEO Tool for WordPress | `solutions/answer-engine-optimization` | `solutions-answer-engine-optimization.html` | 14 | 5 |
+| 83 | Core Web Vitals Plugin for WordPress | `solutions/core-web-vitals` | `solutions-core-web-vitals.html` | 14 | 5 |
+| 84 | GEO Tool for WordPress | `solutions/generative-engine-optimization` | `solutions-generative-engine-optimization.html` | 14 | 5 |
+| 85 | Free WordPress SEO Audit Tool | `solutions/seo-audit` | `solutions-seo-audit.html` | 14 | 5 |
+| 86 | WordPress Website Audit Tool | `solutions/website-audit` | `solutions-website-audit.html` | 14 | 5 |
+| 87 | Automate WordPress Maintenance | `solutions/website-automation` | `solutions-website-automation.html` | 14 | 5 |
+| 88 | WordPress Site Health Monitoring & Backups | `solutions/website-health` | `solutions-website-health.html` | 14 | 5 |
+| 89 | WordPress Performance Plugin | `solutions/website-performance` | `solutions-website-performance.html` | 14 | 5 |
+| 90 | WooCommerce SEO Audit | `solutions/woocommerce-seo` | `solutions-woocommerce-seo.html` | 14 | 5 |
+| 91 | WordPress Site Health Monitoring & Backups | `solutions/wordpress-security` | `solutions-wordpress-security.html` | 14 | 5 |
+| 92 | WordPress SEO Tool | `solutions/wordpress-seo` | `solutions-wordpress-seo.html` | 14 | 5 |
 | 93 | Fix Common WordPress Website Problems | `solutions` | `solutions.html` | 5 | 2 |
 | 94 | Support policy | `support-policy` | `support-policy.html` | 90 | 0 |
 | 95 | Terms and Conditions | `terms-condition` | `terms-condition.html` | 54 | 0 |
-| 96 | Automate WordPress Website Management | `use-cases-automate-website-management` | `use-cases-automate-website-management.html` | 13 | 5 |
-| 97 | Fix WordPress SEO Problems in the Right Order | `use-cases-fix-seo-problems` | `use-cases-fix-seo-problems.html` | 13 | 5 |
-| 98 | Improve AI Visibility | `use-cases-improve-ai-visibility` | `use-cases-improve-ai-visibility.html` | 13 | 5 |
-| 99 | Improve Search Visibility on Google & Bing | `use-cases-improve-search-visibility` | `use-cases-improve-search-visibility.html` | 13 | 5 |
-| 100 | Speed Up WordPress Quickly | `use-cases-improve-website-performance` | `use-cases-improve-website-performance.html` | 13 | 5 |
-| 101 | First Steps to Improve WordPress Security | `use-cases-improve-website-security` | `use-cases-improve-website-security.html` | 13 | 5 |
-| 102 | Monitor WordPress Site Health Automatically | `use-cases-monitor-website-health` | `use-cases-monitor-website-health.html` | 13 | 5 |
-| 103 | Optimize Website Content in WordPress | `use-cases-optimize-website-content` | `use-cases-optimize-website-content.html` | 13 | 5 |
-| 104 | Optimize Your WooCommerce Store | `use-cases-optimize-woocommerce` | `use-cases-optimize-woocommerce.html` | 13 | 5 |
+| 96 | Automate WordPress Website Management | `use-cases/automate-website-management` | `use-cases-automate-website-management.html` | 13 | 5 |
+| 97 | Fix WordPress SEO Problems in the Right Order | `use-cases/fix-seo-problems` | `use-cases-fix-seo-problems.html` | 13 | 5 |
+| 98 | Improve AI Visibility | `use-cases/improve-ai-visibility` | `use-cases-improve-ai-visibility.html` | 13 | 5 |
+| 99 | Improve Search Visibility on Google & Bing | `use-cases/improve-search-visibility` | `use-cases-improve-search-visibility.html` | 13 | 5 |
+| 100 | Speed Up WordPress Quickly | `use-cases/improve-website-performance` | `use-cases-improve-website-performance.html` | 13 | 5 |
+| 101 | First Steps to Improve WordPress Security | `use-cases/improve-website-security` | `use-cases-improve-website-security.html` | 13 | 5 |
+| 102 | Monitor WordPress Site Health Automatically | `use-cases/monitor-website-health` | `use-cases-monitor-website-health.html` | 13 | 5 |
+| 103 | Optimize Website Content in WordPress | `use-cases/optimize-website-content` | `use-cases-optimize-website-content.html` | 13 | 5 |
+| 104 | Optimize Your WooCommerce Store | `use-cases/optimize-woocommerce` | `use-cases-optimize-woocommerce.html` | 13 | 5 |
 | 105 | Improve Your WordPress Website | `use-cases` | `use-cases.html` | 5 | 2 |
 
 ## 10. Sections of every page (for reference)
@@ -372,7 +372,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 3 | On the way, not shipped yet. | `kb-row-layout-id350_12938c-bb kt-row-has-bg` | – | – |
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### AI Search Optimization Checklist (`checklist-ai-search-optimization-checklist`)
+### AI Search Optimization Checklist (`checklist/ai-search-optimization-checklist`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -381,7 +381,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 2 | Work through it | `vp-scope vp-chk wp-block-vulopilot-checklist vp-post-2314-vp-scope` | `checklist-ai-search-optimization-checklist-1` | – |
 | 3 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Core Web Vitals Checklist (`checklist-core-web-vitals-checklist`)
+### Core Web Vitals Checklist (`checklist/core-web-vitals-checklist`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -390,7 +390,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 2 | Work through it | `vp-scope vp-chk wp-block-vulopilot-checklist vp-post-2253-vp-scope` | `checklist-ai-search-optimization-checklist-1` | – |
 | 3 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress SEO Checklist (`checklist-seo-checklist`)
+### WordPress SEO Checklist (`checklist/seo-checklist`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -399,7 +399,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 2 | Work through it | `vp-scope vp-chk wp-block-vulopilot-checklist vp-post-2286-vp-scope` | `checklist-ai-search-optimization-checklist-1` | – |
 | 3 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Website Audit Checklist (`checklist-website-audit-checklist`)
+### Website Audit Checklist (`checklist/website-audit-checklist`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -408,7 +408,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 2 | Work through it | `vp-scope vp-chk wp-block-vulopilot-checklist vp-post-2311-vp-scope` | `checklist-ai-search-optimization-checklist-1` | – |
 | 3 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Website Health Checklist (`checklist-website-health-checklist`)
+### Website Health Checklist (`checklist/website-health-checklist`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -431,7 +431,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 7 | Checklists: frequently asked questions | `kb-row-layout-id2250_f23a75-71` | – | – |
 | 8 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Ahrefs (2026) (`compare-vulopilot-vs-ahrefs`)
+### VuloPilot vs Ahrefs (2026) (`compare/vulopilot-vs-ahrefs`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -444,7 +444,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2484_bf7c71-b0` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs AI SEO Tools (`compare-vulopilot-vs-ai-seo-tools`)
+### VuloPilot vs AI SEO Tools (`compare/vulopilot-vs-ai-seo-tools`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -457,7 +457,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2600_c00101-e9` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs AIOSEO (`compare-vulopilot-vs-all-in-one-seo`)
+### VuloPilot vs AIOSEO (`compare/vulopilot-vs-all-in-one-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -473,7 +473,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 9 | VuloPilot vs All in One SEO: frequently asked questions | `kb-row-layout-id2487_6f5bb2-1e` | – | – |
 | 10 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Google Lighthouse (2026) (`compare-vulopilot-vs-google-lighthouse`)
+### VuloPilot vs Google Lighthouse (2026) (`compare/vulopilot-vs-google-lighthouse`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -486,7 +486,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2486_370c0a-a8` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Google Search Console (`compare-vulopilot-vs-google-search-console`)
+### VuloPilot vs Google Search Console (`compare/vulopilot-vs-google-search-console`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -499,7 +499,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2485_58c218-f2` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Jetpack (2026) (`compare-vulopilot-vs-jetpack`)
+### VuloPilot vs Jetpack (2026) (`compare/vulopilot-vs-jetpack`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -512,7 +512,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2479_39459f-e3` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Manual SEO Audits (2026) (`compare-vulopilot-vs-manual-seo-audits`)
+### VuloPilot vs Manual SEO Audits (2026) (`compare/vulopilot-vs-manual-seo-audits`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -525,7 +525,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2488_6c4695-4e` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs PageSpeed Insights (2026) (`compare-vulopilot-vs-pagespeed-insights`)
+### VuloPilot vs PageSpeed Insights (2026) (`compare/vulopilot-vs-pagespeed-insights`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -538,7 +538,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2487_516d33-f7` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Rank Math (2026) (`compare-vulopilot-vs-rank-math`)
+### VuloPilot vs Rank Math (2026) (`compare/vulopilot-vs-rank-math`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -554,7 +554,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 9 | Still have a question? | `kb-row-layout-id2485_1eee81-55` | – | – |
 | 10 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Screaming Frog (2026) (`compare-vulopilot-vs-screaming-frog`)
+### VuloPilot vs Screaming Frog (2026) (`compare/vulopilot-vs-screaming-frog`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -567,7 +567,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2481_33ac26-3a` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Semrush (2026) (`compare-vulopilot-vs-semrush`)
+### VuloPilot vs Semrush (2026) (`compare/vulopilot-vs-semrush`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -580,7 +580,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2482_321ee2-42` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs SEO Plugins (2026) (`compare-vulopilot-vs-seo-plugins`)
+### VuloPilot vs SEO Plugins (2026) (`compare/vulopilot-vs-seo-plugins`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -593,7 +593,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2490_489bf2-0f` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs SEO tools (`compare-vulopilot-vs-seo-tools`)
+### VuloPilot vs SEO tools (`compare/vulopilot-vs-seo-tools`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -606,7 +606,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2489_479829-cc` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs SEOPress (2026) (`compare-vulopilot-vs-seopress`)
+### VuloPilot vs SEOPress (2026) (`compare/vulopilot-vs-seopress`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -622,7 +622,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 9 | Still have a question? | `kb-row-layout-id2489_78466d-d8` | – | – |
 | 10 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Surfer SEO (2026) (`compare-vulopilot-vs-surfer-seo`)
+### VuloPilot vs Surfer SEO (2026) (`compare/vulopilot-vs-surfer-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -635,7 +635,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2483_3968d5-aa` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs The SEO Framework (2026) (`compare-vulopilot-vs-the-seo-framework`)
+### VuloPilot vs The SEO Framework (2026) (`compare/vulopilot-vs-the-seo-framework`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -651,7 +651,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 9 | Still have a question? | `kb-row-layout-id2491_33a22e-0d` | – | – |
 | 10 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Wordfence (2026) (`compare-vulopilot-vs-wordfence`)
+### VuloPilot vs Wordfence (2026) (`compare/vulopilot-vs-wordfence`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -664,7 +664,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2480_3e9667-a6` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs WP Rocket (2026) (`compare-vulopilot-vs-wp-rocket`)
+### VuloPilot vs WP Rocket (2026) (`compare/vulopilot-vs-wp-rocket`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -677,7 +677,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | More comparisons | `kb-row-layout-id2478_e810da-20` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### VuloPilot vs Yoast SEO (2026) (`compare-vulopilot-vs-yoast-seo`)
+### VuloPilot vs Yoast SEO (2026) (`compare/vulopilot-vs-yoast-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -722,7 +722,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 
-### AI Search Optimization for WordPress (`features-ai-search`)
+### AI Search Optimization for WordPress (`features/ai-search`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -740,7 +740,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id1380_f69bde-02` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### AI Visibility for WordPress (`features-ai-visibility`)
+### AI Visibility for WordPress (`features/ai-visibility`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -754,7 +754,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 7 | Still have a question? | `kb-row-layout-id608_dae180-83` | – | – |
 | 8 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Scheduled WordPress Site Scans & Email Reports (`features-automation`)
+### Scheduled WordPress Site Scans & Email Reports (`features/automation`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -772,7 +772,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id2604_24649d-b1` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress AI Content Writer & Content Audit Plugin (`features-content`)
+### WordPress AI Content Writer & Content Audit Plugin (`features/content`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -790,7 +790,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id750_d74f51-06` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Speed Test & Core Web Vitals Plugin (`features-performance`)
+### WordPress Speed Test & Core Web Vitals Plugin (`features/performance`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -808,7 +808,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id766_7493d8-f9` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress SEO Audit & Search Visibility Plugin (`features-search-visibility`)
+### WordPress SEO Audit & Search Visibility Plugin (`features/search-visibility`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -826,7 +826,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id608_e034eb-be footer-fqa-section-wrapper` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Security Scan & Login Protection Plugin (`features-security`)
+### WordPress Security Scan & Login Protection Plugin (`features/security`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -844,7 +844,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id2191_8f7113-37` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Site Health Check & Backup Plugin (`features-website-health`)
+### WordPress Site Health Check & Backup Plugin (`features/website-health`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -862,7 +862,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Still have a question? | `kb-row-layout-id2196_fa7b81-e6` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WooCommerce Store Audit Plugin (`features-woocommerce`)
+### WooCommerce Store Audit Plugin (`features/woocommerce`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -893,7 +893,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 6 | Features: frequently asked questions | `kb-row-layout-id2178_76ccf9-66` | – | – |
 | 7 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress SEO Audit Tool for Agencies (`for-agencies`)
+### WordPress SEO Audit Tool for Agencies (`for/agencies`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -911,7 +911,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Website Owners → No dashboards full of jargon. See what is f | `kb-row-layout-id2555_71ed58-26` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### All-in-One WordPress Plugin for Small Business (`for-businesses`)
+### All-in-One WordPress Plugin for Small Business (`for/businesses`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -929,7 +929,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Website Owners → No dashboards full of jargon. See what is f | `kb-row-layout-id2551_1e46ee-c7` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress SEO & AI Visibility Tool for Marketers (`for-marketers`)
+### WordPress SEO & AI Visibility Tool for Marketers (`for/marketers`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -947,7 +947,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Website Owners → No dashboards full of jargon. See what is f | `kb-row-layout-id2553_8ec39b-0e` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Plugin for Non-Technical Owners (`for-website-owners`)
+### WordPress Plugin for Non-Technical Owners (`for/website-owners`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -965,7 +965,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 11 | Businesses → Help customers find you in search and AI answer | `kb-row-layout-id2549_b16aa8-c7` | – | – |
 | 12 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Find What Is Hurting Your WooCommerce Sales (`for-woocommerce-stores`)
+### Find What Is Hurting Your WooCommerce Sales (`for/woocommerce-stores`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -993,7 +993,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | The full map, by role. | `kb-row-layout-id1892_7835bb-3c` | – | – |
 | 5 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Answer Engine Optimization (AEO) (`guides-aeo`)
+### Answer Engine Optimization (AEO) (`guides/aeo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1004,7 +1004,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### AI Search Optimization for WordPress (`guides-ai-search`)
+### AI Search Optimization for WordPress (`guides/ai-search`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1015,7 +1015,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### Content Optimization (`guides-content-optimization`)
+### Content Optimization (`guides/content-optimization`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1026,7 +1026,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### Core Web Vitals for WordPress (`guides-core-web-vitals`)
+### Core Web Vitals for WordPress (`guides/core-web-vitals`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1037,7 +1037,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### Generative Engine Optimization (GEO) (`guides-geo`)
+### Generative Engine Optimization (GEO) (`guides/geo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1048,7 +1048,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### Technical SEO for WordPress (`guides-technical-seo`)
+### Technical SEO for WordPress (`guides/technical-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1059,7 +1059,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### How to Audit a WordPress Website (`guides-website-audit`)
+### How to Audit a WordPress Website (`guides/website-audit`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1069,7 +1069,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 3 | More guides | `kb-row-layout-id2468_c058cd-29` | – | – |
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Website Health Check (`guides-website-health`)
+### WordPress Website Health Check (`guides/website-health`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1079,7 +1079,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 3 | More guides | `kb-row-layout-id2474_db2fee-1a` | – | – |
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Performance Optimization (`guides-website-performance`)
+### WordPress Performance Optimization (`guides/website-performance`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1090,7 +1090,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### How to Secure a WordPress Website (`guides-website-security`)
+### How to Secure a WordPress Website (`guides/website-security`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1101,7 +1101,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### WooCommerce SEO (`guides-woocommerce-seo`)
+### WooCommerce SEO (`guides/woocommerce-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1112,12 +1112,12 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 | 5 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPres SEO (`guides-wordpres-seo`)
+### WordPres SEO (`guides/wordpres-seo`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 
-### WordPress SEO Basics (`guides-wordpress-seo`)
+### WordPress SEO Basics (`guides/wordpress-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1351,7 +1351,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 174 | Frequently asked questions about VuloPilot privacy policy | `wp-block-uagb-advanced-heading uagb-block-45739c88` | – | – |
 | 175 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vp-post-3338-vulopilot-faq` | – | – |
 
-### Why Did My Website Traffic Drop? Find the Cause (`problems-low-search-traffic`)
+### Why Did My Website Traffic Drop? Find the Cause (`problems/low-search-traffic`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1370,7 +1370,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2592_063666-99` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Too Much Manual WordPress Work? Automate It (`problems-manual-website-management`)
+### Too Much Manual WordPress Work? Automate It (`problems/manual-website-management`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1389,7 +1389,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2602_59b382-f7` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Not Showing Up in ChatGPT or AI Search? 8 Fixes (`problems-not-appearing-in-ai-search`)
+### Not Showing Up in ChatGPT or AI Search? 8 Fixes (`problems/not-appearing-in-ai-search`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1408,7 +1408,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Poor Core Web Vitals → See which of the three vitals is fail | `kb-row-layout-id2586_7e4f1c-b5` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Site Not Showing on Google? 7 Causes & Fixes (`problems-not-showing-on-google`)
+### WordPress Site Not Showing on Google? 7 Causes & Fixes (`problems/not-showing-on-google`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1427,7 +1427,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Poor Core Web Vitals → See which of the three vitals is fail | `kb-row-layout-id2579_c8ca8c-9e` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Pages Not Indexed? How to Fix It (`problems-pages-not-indexed`)
+### WordPress Pages Not Indexed? How to Fix It (`problems/pages-not-indexed`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1446,7 +1446,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Poor Core Web Vitals → See which of the three vitals is fail | `kb-row-layout-id2588_2693ba-ee` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Failing Core Web Vitals in WordPress? How to Fix Them (`problems-poor-core-web-vitals`)
+### Failing Core Web Vitals in WordPress? How to Fix Them (`problems/poor-core-web-vitals`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1465,7 +1465,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2590_9e4318-d9` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Why Is My WordPress Site Not Ranking? 10 Fixes (`problems-poor-search-rankings`)
+### Why Is My WordPress Site Not Ranking? 10 Fixes (`problems/poor-search-rankings`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1484,7 +1484,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2594_ee0d80-11` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Why Is My WooCommerce Store Slow? Causes & Fixes (`problems-slow-woocommerce-store`)
+### Why Is My WooCommerce Store Slow? Causes & Fixes (`problems/slow-woocommerce-store`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1503,7 +1503,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2600_f9dbbd-4c` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Site Health Issues (`problems-website-health-issues`)
+### WordPress Site Health Issues (`problems/website-health-issues`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1522,7 +1522,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2598_006aa3-a0` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Common WordPress Security Issues and How to Fix Them (`problems-website-security-issues`)
+### Common WordPress Security Issues and How to Fix Them (`problems/website-security-issues`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1541,7 +1541,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Pages Not Indexed → Check the sitemap, robots.txt, redirects | `kb-row-layout-id2596_e58ff9-02` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Why Is My WordPress Site So Slow? Causes & Fixes (`problems-website-too-slow`)
+### Why Is My WordPress Site So Slow? Causes & Fixes (`problems/website-too-slow`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1620,7 +1620,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 1 | Request a Refund | `kb-row-layout-id3296_f171cb-68 has-ast-global-color-4-background-color kt-row-has-bg` | – | – |
 | 2 | – | `vuloform-wrap vuloform\u002d\u002dlabels-top vuloform\u002d\u002dspacing-normal vuloform\u002d\u002dbutton-left` | – | – |
 
-### AI Search Optimization Tool for WordPress (`solutions-ai-search-optimization`)
+### AI Search Optimization Tool for WordPress (`solutions/ai-search-optimization`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1640,7 +1640,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2539_47ffc0-5b` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### AEO Tool for WordPress (`solutions-answer-engine-optimization`)
+### AEO Tool for WordPress (`solutions/answer-engine-optimization`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1660,7 +1660,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2535_3a655b-f5` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Core Web Vitals Plugin for WordPress (`solutions-core-web-vitals`)
+### Core Web Vitals Plugin for WordPress (`solutions/core-web-vitals`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1680,7 +1680,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2531_387ea6-53` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### GEO Tool for WordPress (`solutions-generative-engine-optimization`)
+### GEO Tool for WordPress (`solutions/generative-engine-optimization`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1700,7 +1700,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2537_049c46-0d` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Free WordPress SEO Audit Tool (`solutions-seo-audit`)
+### Free WordPress SEO Audit Tool (`solutions/seo-audit`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1720,7 +1720,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2543_0f4e1b-63` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Website Audit Tool (`solutions-website-audit`)
+### WordPress Website Audit Tool (`solutions/website-audit`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1740,7 +1740,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2541_45e33c-61` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Automate WordPress Maintenance (`solutions-website-automation`)
+### Automate WordPress Maintenance (`solutions/website-automation`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1760,7 +1760,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2523_0756d7-74` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Site Health Monitoring & Backups (`solutions-website-health`)
+### WordPress Site Health Monitoring & Backups (`solutions/website-health`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1780,7 +1780,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2527_8838c1-25` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Performance Plugin (`solutions-website-performance`)
+### WordPress Performance Plugin (`solutions/website-performance`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1800,7 +1800,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2533_7ca9d8-cc` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WooCommerce SEO Audit (`solutions-woocommerce-seo`)
+### WooCommerce SEO Audit (`solutions/woocommerce-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1820,7 +1820,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2525_763311-5c` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress Site Health Monitoring & Backups (`solutions-wordpress-security`)
+### WordPress Site Health Monitoring & Backups (`solutions/wordpress-security`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -1840,7 +1840,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 13 | Stay safe and healthy | `kb-row-layout-id2529_8af422-0b` | – | – |
 | 14 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### WordPress SEO Tool (`solutions-wordpress-seo`)
+### WordPress SEO Tool (`solutions/wordpress-seo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2024,7 +2024,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 53 | – | `wp-block-spacer vp-post-774-box` | – | – |
 | 54 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
-### Automate WordPress Website Management (`use-cases-automate-website-management`)
+### Automate WordPress Website Management (`use-cases/automate-website-management`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2043,7 +2043,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Improve Website Performance → Find the biggest speed opportu | `kb-row-layout-id2575_63857b-1a` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Fix WordPress SEO Problems in the Right Order (`use-cases-fix-seo-problems`)
+### Fix WordPress SEO Problems in the Right Order (`use-cases/fix-seo-problems`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2062,7 +2062,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Monitor Website Health → Schedule scans, get the visibility  | `kb-row-layout-id2561_406b78-b3` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Improve AI Visibility (`use-cases-improve-ai-visibility`)
+### Improve AI Visibility (`use-cases/improve-ai-visibility`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2081,7 +2081,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Monitor Website Health → Schedule scans, get the visibility  | `kb-row-layout-id2563_e081fe-36` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Improve Search Visibility on Google & Bing (`use-cases-improve-search-visibility`)
+### Improve Search Visibility on Google & Bing (`use-cases/improve-search-visibility`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2100,7 +2100,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Monitor Website Health → Schedule scans, get the visibility  | `kb-row-layout-id3185_1774a9-4a` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Speed Up WordPress Quickly (`use-cases-improve-website-performance`)
+### Speed Up WordPress Quickly (`use-cases/improve-website-performance`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2119,7 +2119,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Monitor Website Health → Schedule scans, get the visibility  | `kb-row-layout-id2565_c1bdbd-5d` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### First Steps to Improve WordPress Security (`use-cases-improve-website-security`)
+### First Steps to Improve WordPress Security (`use-cases/improve-website-security`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2138,7 +2138,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Improve Website Performance → Find the biggest speed opportu | `kb-row-layout-id2569_2d46bc-75` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Monitor WordPress Site Health Automatically (`use-cases-monitor-website-health`)
+### Monitor WordPress Site Health Automatically (`use-cases/monitor-website-health`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2157,7 +2157,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Improve Website Performance → Find the biggest speed opportu | `kb-row-layout-id2567_a35835-1d` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Optimize Website Content in WordPress (`use-cases-optimize-website-content`)
+### Optimize Website Content in WordPress (`use-cases/optimize-website-content`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
@@ -2176,7 +2176,7 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Improve Website Performance → Find the biggest speed opportu | `kb-row-layout-id2571_098858-41` | – | – |
 | 13 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
-### Optimize Your WooCommerce Store (`use-cases-optimize-woocommerce`)
+### Optimize Your WooCommerce Store (`use-cases/optimize-woocommerce`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |

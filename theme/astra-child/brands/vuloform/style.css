@@ -40,7 +40,7 @@
 	border-top: 1px solid color-mix(in srgb, var(--ast-global-color-7) 70%, transparent);
 	background: linear-gradient(180deg, color-mix(in srgb, var(--ast-global-color-0) 3%, var(--ast-global-color-4)), var(--ast-global-color-4) 60%);
 }
-.kb-row-layout-wrap:has(> .kt-row-column-wrap .vf-ft-card) > .kt-row-column-wrap { padding-top: 0; padding-bottom: 0; }
+.kb-row-layout-wrap:has(> .kt-row-column-wrap .vf-ft-card) > .kt-row-column-wrap { max-width: none; padding: 0 24px; }
 .vf-ft-card.vf-ft-card { width: 100%; max-width: var(--ast-normal-container-width, 1200px); margin-inline: auto; }
 .vf-ft-card.vf-ft-card > .kt-inside-inner-col { padding: 64px 0 28px; border: 0; border-radius: 0; background: none; box-shadow: none; }
 .vf-ft-top.vf-ft-top > .kt-inside-inner-col { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 48px; align-items: start; }
@@ -74,18 +74,19 @@
 .vf-ft-card .vf-ft-by.vf-ft-by { margin: 0; font-size: 13px; }
 .vf-ft-by a { color: var(--ast-global-color-3); text-decoration: none; }
 .vf-ft-by a:hover { color: var(--ast-global-color-0); }
+.vf-ft-by a::after { content: " \2197"; color: var(--ast-global-color-0); }
 .vf-ft-products.vf-ft-products { margin: 14px -10px 0; }
 .vf-ft-products.vf-ft-products > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 4px; }
 .vf-ft-product.vf-ft-product { position: relative; }
 .vf-ft-product.vf-ft-product > .kt-inside-inner-col { position: static; height: 100%; padding: 10px; border-radius: 12px; transition: background-color .2s; }
 .vf-ft-product.vf-ft-product:hover > .kt-inside-inner-col { background: color-mix(in srgb, var(--ast-global-color-0) 6%, var(--ast-global-color-4)); }
 .vf-ft-card .vf-ft-product-name.vf-ft-product-name.vf-ft-product-name { margin: 0; color: var(--ast-global-color-2); font-size: 14px; font-weight: 700; line-height: 1.3; }
-.vf-ft-product-name a { display: grid; grid-template-columns: 32px minmax(0, 1fr); align-items: center; column-gap: 10px; color: inherit; text-decoration: none; }
+.vf-ft-product-name a { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; color: inherit; text-decoration: none; }
 .vf-ft-product-name a::after { content: ""; position: absolute; inset: 0; border-radius: 12px; }
 .vf-ft-product-name a:focus-visible::after { outline: 2px solid var(--ast-global-color-0); }
 .vf-ft-product:hover .vf-ft-product-name a { color: var(--ast-global-color-0); }
-.vf-ft-product-icon { grid-row: span 2; display: block; box-sizing: border-box; width: 32px; height: 32px; padding: 4px; border: 1px solid color-mix(in srgb, var(--ast-global-color-7) 80%, transparent); border-radius: 9px; background: var(--ast-global-color-4); object-fit: contain; }
-.vf-ft-card .vf-ft-product-text.vf-ft-product-text.vf-ft-product-text { margin: 2px 0 0 42px; color: var(--ast-global-color-3); font-size: 12.5px; line-height: 1.4; }
+.vf-ft-product-icon { display: block; box-sizing: border-box; width: 32px; height: 32px; padding: 4px; border: 1px solid color-mix(in srgb, var(--ast-global-color-7) 80%, transparent); border-radius: 9px; background: var(--ast-global-color-4); object-fit: contain; }
+.vf-ft-card .vf-ft-product-text.vf-ft-product-text.vf-ft-product-text { margin: 3px 0 0; color: var(--ast-global-color-3); font-size: 12.5px; line-height: 1.4; }
 
 /* Bottom bar */
 .vf-ft-bottom.vf-ft-bottom { margin-top: 24px; padding-top: 20px; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-7) 60%, transparent); }
@@ -101,6 +102,6 @@
 @media (max-width: 640px) {
 	.vf-ft-card.vf-ft-card > .kt-inside-inner-col { padding: 48px 0 24px; }
 	.vf-ft-groups.vf-ft-groups > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-	.vf-ft-products.vf-ft-products > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr); }
+	.vf-ft-products.vf-ft-products > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.vf-ft-bottom.vf-ft-bottom > .kt-inside-inner-col { flex-direction: column; align-items: flex-start; }
 }
