@@ -62,10 +62,18 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .nav a:hover{background:var(--p-50);color:var(--p)}
 
-.eyebrow .ch{font-weight:800;color:#fff;background:var(--p);border-radius:99px;padding:1px 8px;margin-left:-6px}
+.eyebrow .ch{font-weight:800;color:#fff;background:var(--p);border-radius:99px;padding:1px 8px;margin-left:-6px;letter-spacing:.04em}
 .dark .eyebrow .ch{background:var(--p);color:#fff}
 .eyebrow:has(.ch)::before{display:none}
 .story{font-style:italic;color:var(--ink-2)}
+
+.bridge{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:56px auto 0;font-size:17px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:12px 14px 12px 22px;box-shadow:var(--sh);transition:border-color .2s,transform .2s}
+.bridge span{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:15px;animation:nudge 1.8s ease-in-out infinite}
+.bridge:hover{border-color:var(--p-300);transform:translateY(-2px)}
+.bridge-d{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+@keyframes nudge{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.bridge span{animation:none}}
+@media (max-width:760px){.bridge{width:auto;font-size:15px;text-align:left}}
 
 /* Hero */
 .hero{padding:72px 0 80px;background:radial-gradient(900px 460px at 92% 8%,rgba(255,108,48,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(4,92,180,.10),transparent 60%),linear-gradient(180deg,#fffaf6 0%,#fff 100%);position:relative;overflow:hidden}
@@ -383,7 +391,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You keep every payment</li>
       </ul>
       </div>
-      <div class="lm" role="img" aria-label="Sample animation in two steps. Your knowledge becomes a course: your lectures, class tests and homework turn into online video lessons, quizzes and assignments, and the course is published. Your academy opens to anyone, anytime: a student finds you at 11pm, pays 4,999 rupees and starts lesson one from her phone.">
+      <div class="lm" role="img" aria-label="Sample animation in two steps. Your knowledge becomes a course: your lectures, class tests and homework turn into online video lessons, quizzes and assignments, and the course is published. Your academy opens to anyone, anytime: a student finds you at 11pm, pays 4,999 rupees and starts lesson one from their phone.">
         <div class="lm-bg" aria-hidden="true"><i></i><i></i></div>
         <div class="lm-steps" aria-hidden="true">
           <div class="lm-step" style="--d:0s"><b><span>1</span>Your knowledge</b><small>Becomes a course</small></div>
@@ -403,7 +411,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
             <div class="lm-buy"><span class="lm-thumb"></span><div><h5>Accounting Fundamentals</h5><small>6 lessons · quiz · certificate</small><strong>₹4,999</strong></div></div>
             <div class="lm-pay"><span>Card</span><span>UPI</span><span>Net banking</span></div>
             <span class="lm-btn">Pay and enrol</span>
-            <div class="lm-toast"><span class="lm-ico" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></span><div><p>Priya is in lesson one</p><small>From her phone · the payment went to you</small></div></div>
+            <div class="lm-toast"><span class="lm-ico" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></span><div><p>New student, already in lesson one</p><small>From their phone · the payment went to you</small></div></div>
             <span class="lm-cursor" style="--cx:50%;--cy:62%"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#0f172a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           </div>
         </div>
@@ -413,12 +421,12 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   </section>
 
   <!-- 1b. Product scene -->
-  <section class="scene-sec">
+  <section class="scene-sec" id="picture">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 1</b>Picture this</span>
-        <h2>It’s 6am. <span class="hl">Ananya’s academy never slept.</span></h2>
-        <p class="lead">Overnight, a student paid ₹4,999 and started lesson one. Another finished a quiz. Ananya sees all of it over her first coffee, on one dashboard.</p>
+        <span class="eyebrow"><b class="ch">01</b>Picture this</span>
+        <h2>It’s 6am. <span class="hl">Your academy worked all night.</span></h2>
+        <p class="lead">While you slept, a new student paid and started lesson one. Another finished a quiz. You see all of it over your first coffee, on one dashboard.</p>
       </div>
       <div class="scene" role="img" aria-label="A sample academy dashboard showing enrolments, progress and a student paying for a course. A learner's phone shows the lesson on the go.">
         <div class="win">
@@ -429,7 +437,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
               <a class="on">Dashboard</a><a>Courses</a><a>Learners</a><a>Sales</a><a>Reports</a>
             </div>
             <div class="main">
-              <div class="main-top"><h4>Good morning, Ananya</h4><small>This week</small></div>
+              <div class="main-top"><h4>Good morning</h4><small>This week</small></div>
               <div class="kpis">
                 <div class="kpi"><small>Active learners</small><b>1,284</b><em>▲ 12%</em></div>
                 <div class="kpi"><small>Course sales</small><b>₹2.4L</b><em>▲ 8%</em></div>
@@ -441,9 +449,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
                   <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i class="lo" style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:100%"></i></div>
                 </div>
                 <div class="roster">
-                  <div class="row"><div class="av" style="background:#ff6c30">PS</div><div><b>Priya Sharma</b><small>Accounting Fundamentals</small></div><div class="ring" style="background:conic-gradient(#ff6c30 0 68%,#ffe4d1 0)"><span></span></div></div>
-                  <div class="row"><div class="av" style="background:#0f172a">AK</div><div><b>Arjun Kumar</b><small>Business English</small></div><div class="ring" style="background:conic-gradient(#14915a 0 91%,#e3f6ec 0)"><span></span></div></div>
-                  <div class="row"><div class="av" style="background:#045cb4">MR</div><div><b>Meera Rao</b><small>Data Literacy · needs help</small></div><div class="ring" style="background:conic-gradient(#b26b00 0 42%,#fff1d6 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#ff6c30">+</div><div><b>New enrolment</b><small>Accounting Fundamentals</small></div><div class="ring" style="background:conic-gradient(#ff6c30 0 68%,#ffe4d1 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#14915a">✓</div><div><b>Quiz completed</b><small>Business English</small></div><div class="ring" style="background:conic-gradient(#14915a 0 91%,#e3f6ec 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#045cb4">!</div><div><b>Needs a nudge</b><small>Data Literacy</small></div><div class="ring" style="background:conic-gradient(#b26b00 0 42%,#fff1d6 0)"><span></span></div></div>
                 </div>
               </div>
             </div>
@@ -451,8 +459,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         </div>
 
         <div class="float f1">
-          <div class="av" style="background:#ff6c30;width:36px;height:36px">PS</div>
-          <p><b>Priya paid ₹4,999</b> and is enrolled in Accounting Fundamentals.<small>Just now</small></p>
+          <div class="av" style="background:#ff6c30;width:36px;height:36px">₹</div>
+          <p><b>New student paid ₹4,999</b> and is enrolled in Accounting Fundamentals.<small>Just now</small></p>
         </div>
         <div class="float f2">
           <div class="tick-circle">✓</div>
@@ -468,7 +476,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
           </div>
         </div>
       </div>
-      <span class="scene-cap">Ananya is a sample teacher. This is a sample dashboard.</span>
+      <span class="scene-cap">Sample dashboard</span>
+      <a class="bridge" href="#paths">That’s the morning we build for. But first: what kind of teaching do you do?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -476,9 +485,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec sec-soft" id="paths">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 2</b>Your story</span>
-        <h2>Every teacher’s story <span class="hl">starts somewhere different.</span></h2>
-        <p class="lead">Find yours. Each one has its own platform, pricing and examples.</p>
+        <span class="eyebrow"><b class="ch">02</b>Who it’s for</span>
+        <h2>Whatever you teach, <span class="hl">the story starts the same way.</span></h2>
+        <p class="lead">Great teaching, stuck inside four walls. Find your world below. Each one has its own platform, pricing and examples.</p>
       </div>
       <div class="paths">
         <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Schools and colleges</h3><p>Live classes students can rewatch. Gradebooks parents can actually read.</p><a class="link" href="https://dualcube.com/education/">See the platform →</a></div>
@@ -487,22 +496,24 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p>Audit-ready records and renewal reminders that never slip through.</p><a class="link" href="https://dualcube.com/healthcare/">See the platform →</a></div>
         <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government and nonprofits</h3><p>Secure, accessible portals for everyone you serve.</p><a class="link" href="https://dualcube.com/government/">See the platform →</a></div>
       </div>
+      <a class="bridge" href="#problem">Different rooms, same problem. Here’s what it’s costing you.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 3. Cost of staying stuck -->
-  <section class="sec dark">
+  <section class="sec dark" id="problem">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 3</b>The struggle</span>
-        <h2>But most stories <span class="hl">start like this.</span></h2>
+        <span class="eyebrow"><b class="ch">03</b>The problem</span>
+        <h2>Right now, your teaching is <span class="hl">leaking money and time.</span></h2>
       </div>
       <div class="costs">
-        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Sunday, 11pm</h3><p>A student finally decides to buy. The checkout breaks. She never comes back.</p></div>
+        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Sunday, 11pm</h3><p>A student finally decides to buy. The checkout breaks. They never come back.</p></div>
         <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><h3>Every single sale</h3><p>The marketplace takes its cut. Then again on the next one. For as long as you sell.</p></div>
         <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><h3>Every evening</h3><p>Instead of preparing tomorrow’s class, you’re fixing a plugin. Again.</p></div>
       </div>
       <p class="cost-close">You built the expertise. <span class="hl">You should keep what it earns.</span></p>
+      <a class="bridge bridge-d" href="#solution">So what would it look like if all three disappeared?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -510,9 +521,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec" id="solution">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 4</b>The turning point</span>
-        <h2>Your own academy. <span class="hl">Your name on it. Your money in it.</span></h2>
-        <p class="lead">That’s where DualCube comes in. Here’s Ananya’s week now.</p>
+        <span class="eyebrow"><b class="ch">04</b>The solution</span>
+        <h2>Your own online academy. <span class="hl">Built, branded and run for you.</span></h2>
+        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s what a normal week looks like.</p>
       </div>
       <div class="example">
         <div class="ex-row">
@@ -530,14 +541,15 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <div class="pillar"><span class="word">Run</span><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div>
       </div>
       <p class="fit">Right for you if you offer courses online and would rather teach than manage software.</p>
+      <a class="bridge" href="#how">Sounds like a big project? It isn’t.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 5. How it works -->
-  <section class="sec sec-soft">
+  <section class="sec sec-soft" id="how">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 5</b>How it happens</span>
+        <span class="eyebrow"><b class="ch">05</b>How it works</span>
         <h2>From first call to first student <span class="hl">in 2–4 weeks.</span></h2>
       </div>
       <div class="steps">
@@ -545,16 +557,17 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <div class="step"><span class="num">02</span><h3>The build</h3><p>We build. You approve every draft. Nothing goes live without your yes.</p><div class="time">Typically 2–4 weeks</div></div>
         <div class="step"><span class="num">03</span><h3>The launch</h3><p>Your academy opens. We show you around, then stay one message away.</p><div class="time">Ongoing support included</div></div>
       </div>
+      <a class="bridge" href="#proof">You won’t be the first to make this move.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 6. Proof -->
-  <section class="sec">
+  <section class="sec" id="proof">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 6</b>Real endings</span>
-        <h2>Trusted <span class="hl">in 30+ countries.</span></h2>
-        <p class="lead">Schools, colleges and businesses are already living this story, on platforms our team built.</p>
+        <span class="eyebrow"><b class="ch">06</b>Proof</span>
+        <h2>Schools, colleges and businesses <span class="hl">in 30+ countries made the move.</span></h2>
+        <p class="lead">Whichever path fits you, the platform is built by the same team.</p>
       </div>
       <div class="stat-band">
         <div class="stat"><b><i class="ph">[Years]</i></b><span>Building LMS platforms</span></div>
@@ -574,6 +587,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
           <figcaption><span class="av">?</span><i class="ph">[Name, role, with permission]</i></figcaption>
         </figure>
       </div>
+      <a class="bridge" href="#products">Already running Moodle? You can start smaller.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -581,8 +595,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec sec-soft" id="products">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow"><b class="ch">Chapter 7</b>Already on Moodle?</span>
-        <h2>Add a new chapter <span class="hl">to the platform you have.</span></h2>
+        <span class="eyebrow"><b class="ch">07</b>For Moodle users</span>
+        <h2>Already on Moodle? <span class="hl">Add the pieces you’re missing.</span></h2>
       </div>
       <div class="products">
         <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><h3>MooWoodle</h3><p>They buy. They’re enrolled. Automatically.</p></div></div>
@@ -593,6 +607,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><div><h3>Inactive User Cleaner</h3><p>Keeps your platform fast as your community grows.</p></div></div>
       </div>
       <p class="more"><a class="link" href="https://dualcube.com/solutions/">Explore all products →</a></p>
+      <a class="bridge" href="#faq">Still have questions? Good. Here are straight answers.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -600,7 +615,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec" id="faq">
     <div class="wrap faq-split">
       <div>
-        <span class="eyebrow"><b class="ch">Chapter 8</b>Before you ask</span>
+        <span class="eyebrow"><b class="ch">08</b>Questions</span>
         <h2>Questions? <span class="hl">Straight answers.</span></h2>
       </div>
       <div class="faq">
