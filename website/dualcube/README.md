@@ -11,7 +11,7 @@ There is no `site.config.ts` yet, so the build tools skip this folder. Open `ind
 ## Files
 - `assets/img/logo/logo.png`: the logo (one colour, 2560 × 515, transparent background)
 - `assets/css/brand.css`: theme colours (`--dc-*`) and the font
-- `assets/fonts/`: Nunito Sans (variable weight 200–1000, normal and italic) and Source Serif 4 (variable weight 400–700, normal and italic, SIL Open Font License), both self-hosted
+- `assets/fonts/`: Nunito Sans, self-hosted (variable weight 200–1000, normal and italic)
 
 ## Theme colours
 | Name | Colour | Use |
@@ -29,4 +29,4 @@ There is no `site.config.ts` yet, so the build tools skip this folder. Open `ind
 ## Font
 **Nunito Sans** for headings and body text.
 
-The homepage (`index.html`) uses **Source Serif 4** for headings and **Nunito Sans** for body text. Its look is formal, for teachers, professors and senior officials: navy as the lead colour, with DualCube orange as a fine accent only.
+The homepage (`index.html`) uses **Nunito Sans** throughout. Its look is formal, for teachers, professors and senior officials: navy as the lead colour, with DualCube orange as a fine accent only.
