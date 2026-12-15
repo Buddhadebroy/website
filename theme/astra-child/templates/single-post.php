@@ -7,7 +7,7 @@
  *   hero      the title and the byline. sidebar: centred, "By <author> / <date>". guide: in the article's column
  *             beside the table of contents, "Blog / <category>", "By <author> · <date> · <n> min read". feature:
  *             "Home / Blog / <category>", category, date and reading time, the excerpt, an author card with share links
- *   body      the article (the featured image, when the post has one, then the post and the share links) + on its
+ *   body      the article (the featured image, when the post has one, the post, then the author box) + on its
  *             right the table of contents "On this page" (made from the post's <h2> headings, the FAQ heading included)
  *   related   three related posts
  *   end       the synced pattern "<Brand>: Blog post end", when the brand has one
@@ -115,13 +115,29 @@ while ( have_posts() ) :
 				<figure class="sp-cover"><?php the_post_thumbnail( 'large', array( 'fetchpriority' => 'high' ) ); ?></figure>
 			<?php endif; ?>
 			<?php echo $astra_child_content; // phpcs:ignore WordPress.Security.EscapeOutput -- the post content, filtered by the_content. ?>
-			<div class="sp-share sp-share-end" aria-label="<?php esc_attr_e( 'Share this article', 'astra-child' ); ?>"><small><?php esc_html_e( 'Share this article', 'astra-child' ); ?></small><?php $astra_child_share(); ?></div>
-			<?php if ( 'feature' === $astra_child_style && get_the_author_meta( 'description' ) ) : ?>
-				<div class="sp-author">
-					<?php echo get_avatar( (int) get_the_author_meta( 'ID' ), 112, '', '', array( 'class' => 'sp-avatar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core avatar. ?>
-					<div><b><a href="<?php echo esc_url( $astra_child_aurl ); ?>"><?php echo esc_html( $astra_child_author ); ?></a></b><p><?php echo esc_html( get_the_author_meta( 'description' ) ); ?></p></div>
+			<?php
+			// About the author: every style, at the end of the article (Users → Profile → Biographical Info).
+			$astra_child_aid   = (int) get_the_author_meta( 'ID' );
+			$astra_child_bio   = get_the_author_meta( 'description' );
+			$astra_child_count = (int) count_user_posts( $astra_child_aid, 'post', true );
+			?>
+			<aside class="sp-author" aria-label="<?php esc_attr_e( 'About the author', 'astra-child' ); ?>">
+				<a class="sp-author-pic" href="<?php echo esc_url( $astra_child_aurl ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_avatar( $astra_child_aid, 144, '', '', array( 'class' => 'sp-avatar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core avatar. ?></a>
+				<div class="sp-author-text">
+					<small><?php esc_html_e( 'Written by', 'astra-child' ); ?></small>
+					<b><a href="<?php echo esc_url( $astra_child_aurl ); ?>"><?php echo esc_html( $astra_child_author ); ?></a></b>
+					<?php if ( $astra_child_bio ) : ?>
+						<p><?php echo esc_html( $astra_child_bio ); ?></p>
+					<?php endif; ?>
+					<a class="sp-author-more" href="<?php echo esc_url( $astra_child_aurl ); ?>">
+						<?php
+						/* translators: %d: number of posts */
+						echo esc_html( sprintf( _n( 'View %d article', 'View all %d articles', $astra_child_count, 'astra-child' ), $astra_child_count ) );
+						?>
+						<span aria-hidden="true">→</span>
+					</a>
 				</div>
-			<?php endif; ?>
+			</aside>
 		</article>
 		<?php if ( $astra_child_toc ) : ?>
 			<aside class="sp-toc">
@@ -146,7 +162,10 @@ while ( have_posts() ) :
 	if ( $astra_child_related->have_posts() ) :
 		?>
 		<section class="sp-related"><div class="sp-container">
-			<h2><?php esc_html_e( 'Keep reading', 'astra-child' ); ?></h2>
+			<div class="sp-related-head">
+				<h2><?php esc_html_e( 'Keep reading', 'astra-child' ); ?></h2>
+				<a href="<?php echo esc_url( $astra_child_blog ); ?>"><?php esc_html_e( 'All articles', 'astra-child' ); ?> <span aria-hidden="true">→</span></a>
+			</div>
 			<div class="sp-cards">
 				<?php
 				while ( $astra_child_related->have_posts() ) :
@@ -155,7 +174,11 @@ while ( have_posts() ) :
 					$astra_child_rm = astra_child_reading_minutes( get_the_ID() );
 					?>
 					<a class="sp-card" href="<?php the_permalink(); ?>">
-						<span class="sp-card-img"><?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?></span>
+						<?php if ( has_post_thumbnail() ) : ?>
+							<span class="sp-card-img"><?php the_post_thumbnail( 'medium_large', array( 'loading' => 'lazy' ) ); ?></span>
+						<?php else : ?>
+							<span class="sp-card-img sp-card-img-none" aria-hidden="true"><i><?php echo esc_html( $astra_child_rc ? $astra_child_rc[0]->name : get_bloginfo( 'name' ) ); ?></i></span>
+						<?php endif; ?>
 						<span class="sp-card-body">
 							<?php if ( $astra_child_rc ) : ?>
 								<span class="sp-cat"><?php echo esc_html( $astra_child_rc[0]->name ); ?></span>
@@ -173,7 +196,10 @@ while ( have_posts() ) :
 	endif;
 
 	// The end of every post: the synced pattern "<Brand>: Blog post end".
-	echo astra_child_post_end(); // phpcs:ignore WordPress.Security.EscapeOutput -- block markup.
+	$astra_child_end = astra_child_post_end();
+	if ( '' !== trim( $astra_child_end ) ) {
+		echo '<div class="sp-end">' . $astra_child_end . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- block markup.
+	}
 
 endwhile;
 ?>

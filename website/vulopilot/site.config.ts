@@ -147,4 +147,19 @@ ${s.content}
 </html>
 `;
   },
+
+  theme: {
+    prefix: "vp",
+    // vp-header-on pads the page for the fixed header; in WordPress the header is the theme's.
+    dropBodyClasses: ["vp-header-on"],
+    // The header's dropdowns (Product, Solutions, Compare, Learn) → mega menus.
+    navPanel: "vp-pop",
+    // Category archives are WordPress's own pages (the Blog Archive block), not pages to convert.
+    skipPages: ["category-seo-search-visibility.html", "category-seo-search-optimization.html", "category-wordpress-optimization.html", "category-uncategorized.html"],
+    singlePost: {
+      page: "wordpress-website-optimization-complete-guide-for-2027.html",
+      more: ["wordpress-seo-the-complete-guide-to-improving-search-visibility-in-2027.html", "ai-seo-the-complete-guide-to-ai-search-optimization-geo-aeo-in-2027.html", "how-to-check-your-website-seo-for-free-a-10-minute-audit-guide.html"],
+      content: ".entry-content",
+    },
+  },
 });
