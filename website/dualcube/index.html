@@ -553,85 +553,153 @@ footer{background:var(--ice-2)}
 @media (max-width:560px){.xp-feats{grid-template-columns:1fr}.lx .lx-card:last-child{display:none}}
 @media (max-width:760px){.stat+.stat{border-left:0}.stat:nth-child(even){border-left:1px solid var(--line)}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* ===== Colour system: orange-led, complementary blue accent =====
-   Orange #ff6c30 (hue 17) is the brand colour. Blue #045cb4 (hue 210) is its complement on the wheel.
-   60 / 30 / 10: neutrals (white, a soft orange tint, dark slate #0f172a for the one dark band),
-   orange for brand, emphasis and actions, blue only as a small accent (links, labels, progress).
-   Green and amber appear only as status colours inside sample screens. */
-:root{--o:#ff6c30;--o-d:#e5571d;--o-dd:#b8410f;--o-t:#fff6f1;--o-t2:#ffe5d6;--o-lt:#ffb38f;--slate:#0f172a;--slate-2:#1e293b}
-:root{--line:#efe3da;--line-2:#f6eee8;--soft:#fffaf7;--rule:#f0d9ca}
+/* ===== Modern colour system (2026): orange-led, electric blue as backup =====
+   Based on current UI trends: tinted ("elevated") neutrals instead of flat white, soft blurred
+   gradient meshes in hero areas, one saturated lead colour for actions, a vivid secondary used
+   sparingly, and blue-tinted midnight instead of grey for dark sections.
+   Lead:    orange  #ff6c30 -> amber #ff9f43 (gradient)
+   Backup:  electric blue #2f6bff (variant of the brand blue #045cb4), deep #1a3fd1
+   Dark:    midnight #0b1430
+   Neutral: warm off-white #fffaf6, white cards, ink #0f172a */
+:root{
+  --o:#ff6c30;--o2:#ff9f43;--o-d:#e85a1f;--o-dd:#c2410c;--o-t:#fff3ec;--o-t2:#ffe2d1;--o-lt:#ffb38f;
+  --b:#2f6bff;--b-d:#1a3fd1;--b-t:#eef3ff;--b-t2:#dbe5ff;--b-lt:#9db8ff;
+  --mid:#0b1430;--mid-2:#142150;
+  --grad-o:linear-gradient(120deg,#ff6c30 0%,#ff9f43 100%);
+  --grad-ob:linear-gradient(120deg,#ff6c30 0%,#ff8f5a 45%,#2f6bff 100%);
+  --line:#f0e6de;--line-2:#f7f0ea;--soft:#fffaf6;--rule:#f1dccd;
+}
+body{background:#fffaf6}
+/* Hero: soft gradient mesh */
+.hero{background:radial-gradient(620px 420px at 88% 8%,rgba(255,108,48,.22),transparent 62%),radial-gradient(520px 380px at 70% 70%,rgba(47,107,255,.14),transparent 62%),radial-gradient(520px 360px at 0% 100%,rgba(255,159,67,.14),transparent 62%),#fffaf6}
+.hero h1 .hl{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
+.hero h1 .hl::after{background:var(--grad-ob);height:4px;border-radius:99px}
+.hl{color:var(--o)}
+.eyebrow{color:var(--b)}
+.eyebrow::before,.eyebrow:has(.ch)::before{background:var(--grad-o);height:3px;border-radius:99px}
 /* Surfaces */
-.hero{background:radial-gradient(760px 440px at 92% 0%,rgba(255,108,48,.14),transparent 62%),linear-gradient(180deg,var(--o-t),#fff)}
-.sec-soft,#paths,#how,#products{background:var(--o-t);border-color:var(--line)}
-#learners,#solution,#proof,#faq{background:#fff}
-footer{background:var(--o-t);border-top-color:var(--line)}
-/* Emphasis: orange */
-.hl,.hero h1 .hl{color:var(--o)}
-.hero h1 .hl::after{background:var(--o)}
-.eyebrow{color:var(--o-dd)}
-.eyebrow::before,.eyebrow:has(.ch)::before{background:var(--o)}
-.foot h4{color:var(--o-dd)}
-.stat b{color:var(--o)}
-.bridge span{color:var(--o)}
-/* Actions: orange */
-.btn-p{background:var(--o)}
-.btn-p:hover{background:var(--o-d)}
-.btn-o:hover{background:var(--o-t);border-color:var(--o)}
-.pv-join,.mp-v u.p{background:var(--o);border-color:var(--o)}
-.mp-btn{background:var(--o)}
-/* Icons, badges and markers: orange tint + orange */
-.ico,.bc-top .ico,.xp-f .ico,.product .ico{background:var(--o-t2);color:var(--o-dd)}
+.sec,#learners,#solution,#proof,#faq{background:#fffaf6}
+.sec-soft,#paths,#how,#products{background:#fff;border-color:var(--line)}
+footer{background:#fff;border-top-color:var(--line)}
+.clients{border-top-color:var(--line)}
+.clients-row li,.bc,.step,.product,.quote:not(.feat),.faq details,.sl-step,.stat-band{border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
+/* Actions: orange gradient */
+.btn-p{background:var(--grad-o);box-shadow:0 10px 24px -10px rgba(255,108,48,.7)}
+.btn-p:hover{background:linear-gradient(120deg,#f25d22,#ff8f2e)}
+.btn-o{border-color:var(--ink)}
+.btn-o:hover{background:#fff;border-color:var(--o);color:var(--o-dd)}
+.pv-join,.mp-v u.p,.mp-btn{background:var(--grad-o);border-color:transparent}
+/* Numbers: gradient */
+.stat b{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat:nth-child(even) b{background:linear-gradient(120deg,#2f6bff,#6a8dff);-webkit-background-clip:text;background-clip:text}
+/* Icons alternate orange / blue chips */
+.ico,.bc-top .ico,.xp-f .ico,.product .ico{background:var(--o-t);color:var(--o-dd)}
+.bc:nth-child(even) .bc-top .ico,.xp-f:nth-child(even) .ico,.product:nth-child(even) .ico{background:var(--b-t);color:var(--b)}
 .chk{background:var(--o-t2);color:var(--o-dd)}
-.sl-k::before,.num{background:var(--o)}
+/* Badges, markers, UI mocks */
+.sl-k::before,.num{background:var(--grad-o)}
+.sl-step:nth-child(2) .sl-k::before,.step:nth-child(2) .num{background:linear-gradient(120deg,#2f6bff,#5b86ff)}
 .sl-k b{color:var(--o-dd)}
-.pv-logo i,.sl-logo,.side .s-logo i{background:var(--o)}
-.lx-card li.on{background:var(--o-t);color:var(--o-dd)}
-.lx-card li.on::before{background:var(--o)}
-.side a.on{background:var(--o-t);color:var(--o-dd)}
-.bars i{background:var(--o)}
-.bars i.lo{background:var(--o-t2)}
-.f1 .av{background:var(--o)!important}
-.sl-vis,.lx,#learners .lx{background:var(--o-t);border-color:var(--line)}
+.sl-step:nth-child(2) .sl-k b{color:var(--b)}
+.sl-vis{background:linear-gradient(160deg,var(--o-t),#fff);border-bottom-color:var(--line)}
+.sl-step:nth-child(2) .sl-vis{background:linear-gradient(160deg,var(--b-t),#fff)}
 .sl-journey::before{background:repeating-linear-gradient(90deg,var(--o-lt) 0 6px,transparent 6px 12px)}
 .steps::before{border-top:2px dashed var(--o-t2)}
 .time{background:var(--o-t);color:var(--o-dd)}
-.fit{background:var(--o-t);border-color:var(--line);border-left:3px solid var(--o);color:var(--ink)}
-.faq summary::after{background:var(--o-t);color:var(--o-dd)}
-.faq details[open]{border-left-color:var(--o)}
-.faq details[open] summary::after{background:var(--o)}
+.step:nth-child(2) .time{background:var(--b-t);color:var(--b-d)}
+.pv-logo i,.sl-logo,.side .s-logo i{background:var(--grad-o)}
+.pv-video,.video,.mp-v i{background:linear-gradient(135deg,var(--mid),var(--b-d))}
+.pv-prog span i,.meter i,.mp-pg s{background:linear-gradient(90deg,#2f6bff,#6a8dff)}
+.pv-nav b{border-bottom-color:var(--o)}
+.lx{background:radial-gradient(420px 260px at 0% 0%,rgba(255,108,48,.14),transparent 65%),radial-gradient(420px 260px at 100% 100%,rgba(47,107,255,.14),transparent 65%),#fff;border-color:var(--line)}
+.lx .phone{background:var(--mid)}
+.lx-card li.on{background:var(--o-t);color:var(--o-dd)}
+.lx-card li.on::before{background:var(--o)}
+.lx-card small,.pv-crs small,.pv-card h5,.bc .mp-h em{color:var(--b)}
+.side a.on{background:var(--o-t);color:var(--o-dd)}
+.bars i{background:linear-gradient(180deg,#ff9f43,#ff6c30)}
+.bars i.lo{background:var(--b-t2)}
+.f1 .av{background:var(--grad-o)!important}
 .bc{border-top:1px solid var(--line)}
 .bc:nth-child(n){--c:var(--o);--c-bg:var(--o-t)}
-.bc .mp-bar{background:var(--o-t)}
+.bc .mp-bar{background:var(--soft)}
 .bc-one{color:var(--ink)}
-.ph,.stat b .ph{background:var(--o-t);color:var(--o-dd);border-color:var(--o-lt)}
-/* Blue: the small complementary accent */
-.link{color:var(--blue)}
-.bc .mp-h em,.pv-crs small,.lx-card small,.pv-card h5{color:var(--blue)}
-.pv-prog span i,.meter i,.mp-pg s{background:var(--blue)}
-.pv-nav b{border-bottom-color:var(--o)}
-/* Media frames: dark slate */
-.pv-video,.video,.mp-v i{background:linear-gradient(135deg,var(--slate),var(--slate-2))}
-.lx .phone{background:var(--slate)}
-/* The one dark band (teachers): slate with orange emphasis */
-#teachers{background:radial-gradient(700px 380px at 100% 0%,rgba(255,108,48,.22),transparent 60%),var(--slate);border:0;color:#fff}
+.fit{background:linear-gradient(120deg,var(--o-t),var(--b-t));border-color:var(--line);border-left:3px solid var(--o);color:var(--ink)}
+.link{color:var(--b)}
+.link:hover{color:var(--b-d)}
+.bridge{color:var(--ink)}
+.bridge span{color:var(--o)}
+.faq summary::after{background:var(--o-t);color:var(--o-dd)}
+.faq details[open]{border-left-color:var(--o)}
+.faq details[open] summary::after{background:var(--grad-o)}
+.ph,.stat b .ph{background:var(--b-t);color:var(--b-d);border-color:var(--b-lt);-webkit-text-fill-color:currentColor}
+.foot h4{color:var(--o-dd)}
+/* Midnight band (teachers) with orange + blue glow */
+#teachers{background:radial-gradient(640px 380px at 100% 0%,rgba(255,108,48,.30),transparent 60%),radial-gradient(640px 420px at 0% 100%,rgba(47,107,255,.30),transparent 60%),var(--mid);border:0;color:#fff}
 #teachers h2,#teachers .xp-f h3{color:#fff}
 #teachers .win,#teachers .float{color:var(--ink)}
-#teachers .hl{color:var(--o)}
+#teachers .hl{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
 #teachers .lead,#teachers .xp-f p{color:rgba(255,255,255,.78)}
-#teachers .eyebrow{color:var(--o-lt)}
+#teachers .eyebrow{color:var(--b-lt)}
 #teachers .scene-cap{color:rgba(255,255,255,.55)}
-#teachers .xp-f .ico{background:rgba(255,108,48,.16);color:var(--o-lt)}
+#teachers .xp-f .ico{background:rgba(255,108,48,.18);color:var(--o-lt)}
+#teachers .xp-f:nth-child(even) .ico{background:rgba(47,107,255,.22);color:var(--b-lt)}
 #teachers .bridge{color:#fff;border-top-color:rgba(255,255,255,.2)}
-#teachers .win{box-shadow:0 30px 70px -30px rgba(0,0,0,.7)}
-.quote.feat{background:var(--slate);border-color:var(--slate)}
-.quote.feat::after{color:rgba(255,108,48,.35)}
-/* Final call to action: full orange */
-.cta-in{background:radial-gradient(520px 300px at 100% 100%,rgba(255,255,255,.14),transparent 65%),linear-gradient(135deg,#ff7a3d,#ec4e12)}
+#teachers .win{box-shadow:0 30px 80px -30px rgba(0,0,0,.75)}
+.quote.feat{background:radial-gradient(360px 220px at 100% 0%,rgba(255,108,48,.35),transparent 65%),linear-gradient(150deg,var(--mid-2),var(--mid));border-color:var(--mid)}
+.quote.feat::after{color:rgba(255,159,67,.4)}
+/* Final call to action: orange-to-blue gradient */
+.cta-in{background:radial-gradient(520px 320px at 100% 100%,rgba(255,255,255,.16),transparent 65%),radial-gradient(520px 320px at 0% 0%,rgba(255,159,67,.45),transparent 65%),linear-gradient(120deg,#ff6c30,#f2541c)}
 .cta-in::before{display:none}
-.cta-in .btn-p{background:#fff;color:var(--o-dd)}
-.cta-in .btn-p:hover{background:var(--o-t)}
-.cta-in .btn-ow{border-color:rgba(255,255,255,.75);color:#fff}
+.cta-in .btn-p{background:#fff;color:var(--o-dd);box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
+.cta-in .btn-p:hover{background:#fff7f2}
+.cta-in .btn-ow{border-color:rgba(255,255,255,.8);color:#fff}
 .cta-in p{color:rgba(255,255,255,.95)}
+/* Header navigation: mega menus (hover / keyboard focus), mobile drawer without JavaScript */
+.site-head{background:rgba(255,250,246,.86);border-bottom:1px solid var(--line)}
+.head-in{gap:20px}
+.nav{display:flex;align-items:center;gap:2px;flex:1}
+.nv{position:relative}
+.nv-t,.nv-l{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font:600 15px/1 var(--dc-font);color:var(--ink);cursor:pointer}
+.nv-t .chev{width:12px;height:12px;transition:transform .2s;color:var(--mut)}
+.nv-t:hover,.nv-l:hover,.nv:focus-within .nv-t{background:var(--o-t);color:var(--o-dd)}
+.nv:hover .nv-t .chev,.nv:focus-within .nv-t .chev{transform:rotate(180deg);color:var(--o)}
+.mm{position:absolute;top:calc(100% + 10px);left:-12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.28);padding:18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.mm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nv:hover .mm,.nv:focus-within .mm{opacity:1;visibility:visible;transform:none}
+.mm-wide{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;width:640px}
+.mm-side{background:linear-gradient(160deg,var(--o-t),var(--b-t));border-radius:10px;padding:12px}
+.mm-h{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b);margin:2px 10px 8px}
+.nav .mm a{display:flex;height:auto;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:inherit}
+.nav .mm a:hover{background:var(--o-t);color:var(--ink)}
+.mm a:hover{background:var(--o-t)}
+.mm-side a:hover{background:rgba(255,255,255,.7)}
+.mm a b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+.mm a small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.mm a:hover b{color:var(--o-dd)}
+.mm-ic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--o-t);color:var(--o-dd)}
+.mm-col a:nth-of-type(even) .mm-ic{background:var(--b-t);color:var(--b)}
+.mm-ic svg{width:18px;height:18px}
+.mm a.mm-cta{display:inline-flex;margin-top:6px;font-size:14px;font-weight:800;color:var(--o-dd)}
+.mm-prod{width:560px}
+.mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.head-quote{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.head-quote:hover{color:var(--o-dd)}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;background:#fff}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav-p{position:absolute;right:0;top:52px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.3);padding:14px;display:flex;flex-direction:column}
+.mnav-p a:not(.btn){padding:10px;border-radius:8px;font-weight:600;color:var(--ink)}
+.mnav-p a:not(.btn):hover{background:var(--o-t)}
+.mnav-p .mm-h{margin:10px 10px 4px}
+.mnav-p .btn{margin-top:12px}
+@media (max-width:1080px){.head-quote{display:none}}
+@media (max-width:980px){.nav{display:none}.mnav{display:block}.head-in{justify-content:space-between}.head-cta{margin-left:auto}}
+@media (max-width:760px){.head-cta{display:none}}
 </style>
 </head>
 <body>
@@ -642,14 +710,42 @@ footer{background:var(--o-t);border-top-color:var(--line)}
       <img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515">
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#paths">Who it's for</a>
-      <a href="#learners">Learners</a>
-      <a href="#teachers">Teachers</a>
-      <a href="#solution">Solution</a>
-      <a href="#products">Products</a>
-      <a href="#faq">FAQ</a>
+      <div class="nv">
+        <button class="nv-t" type="button" aria-haspopup="true">Solutions<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm mm-wide">
+          <div class="mm-col"><p class="mm-h">By audience</p><a href="https://dualcube.com/education/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Schools and colleges</b><small>Rewatchable classes, readable gradebooks</small></span></a><a href="https://dualcube.com/education/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span><b>Coaching centres</b><small>Sell courses, spot who falls behind</small></span></a><a href="https://dualcube.com/corporate-training/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>Companies</b><small>Training that gets finished and proven</small></span></a><a href="https://dualcube.com/healthcare/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span><b>Healthcare</b><small>Audit-ready records and renewals</small></span></a><a href="https://dualcube.com/government/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span><span><b>Government and nonprofits</b><small>Secure, accessible portals</small></span></a></div>
+          <div class="mm-col mm-side"><p class="mm-h">The platform</p>
+            <a href="#learners"><span><b>For learners</b><small>Any device, any hour</small></span></a>
+            <a href="#teachers"><span><b>For teachers and admins</b><small>One dashboard for every course</small></span></a>
+            <a href="#solution"><span><b>Built, branded and run</b><small>Build, earn, run</small></span></a>
+            <a class="mm-cta" href="#paths">See who it’s for →</a>
+          </div>
+        </div>
+      </div>
+      <a class="nv-l" href="#how">How it works</a>
+      <div class="nv">
+        <button class="nv-t" type="button" aria-haspopup="true">Moodle products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm mm-prod">
+          <p class="mm-h">Add the pieces you’re missing</p>
+          <div class="mm-grid"><a href="#products"><span><b>MooWoodle</b><small>They buy. They’re enrolled. Automatically.</small></span></a><a href="#products"><span><b>Stripe Payment Pro</b><small>Secure payments from anywhere in the world.</small></span></a><a href="#products"><span><b>Quiz Analytics</b><small>See exactly where students struggle.</small></span></a><a href="#products"><span><b>Drag and Drop</b><small>Interactive lessons, no code needed.</small></span></a><a href="#products"><span><b>Roshni Lite</b><small>A clean, modern look your students will enjoy.</small></span></a><a href="#products"><span><b>Inactive User Cleaner</b><small>Keeps your platform fast as your community grows.</small></span></a></div>
+          <a class="mm-cta" href="https://dualcube.com/solutions/">Explore all products →</a>
+        </div>
+      </div>
+      <a class="nv-l" href="#proof">Clients</a>
+      <a class="nv-l" href="#faq">FAQ</a>
     </nav>
+    <a href="/get-a-quote/" class="head-quote">Get a quote</a>
     <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p btn-sm head-cta">Book a free call</a>
+    <details class="mnav">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="mnav-p">
+        <p class="mm-h">Solutions</p>
+        <a href="https://dualcube.com/education/">Schools and colleges</a><a href="https://dualcube.com/education/">Coaching centres</a><a href="https://dualcube.com/corporate-training/">Companies</a><a href="https://dualcube.com/healthcare/">Healthcare</a><a href="https://dualcube.com/government/">Government and nonprofits</a>
+        <p class="mm-h">Explore</p>
+        <a href="#learners">For learners</a><a href="#teachers">For teachers and admins</a><a href="#how">How it works</a><a href="#products">Moodle products</a><a href="#proof">Clients</a><a href="#faq">FAQ</a>
+        <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free call</a>
+      </div>
+    </details>
   </div>
 </header>
 
