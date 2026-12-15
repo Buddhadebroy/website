@@ -1303,6 +1303,40 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 .v4-trust .z-mq li:hover img{filter:none;opacity:1}
 .z-sl-vis{background:linear-gradient(160deg,#f1f5f9,#fff)}
 .fit{background:#f8fafc;border-color:#e2e8f0}
+/* v5: prominent hero call to action, logos first, compact numbers */
+.v4-hero .btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 26px;margin-top:30px}
+.v5-cta{font-size:17.5px;font-weight:600;padding:18px 30px;border-radius:12px;background:#ff6c30;color:#fff;box-shadow:0 18px 34px -14px rgba(255,108,48,.75);transition:transform .2s,box-shadow .2s,background .2s}
+.v5-cta:hover{background:#f05a1c;transform:translateY(-2px);box-shadow:0 22px 40px -14px rgba(255,108,48,.85)}
+.v5-cta span{display:inline-block;margin-left:4px;transition:transform .2s}.v5-cta:hover span{transform:translateX(4px)}
+.v5-link{font-size:16.5px;font-weight:600;color:var(--ink);text-decoration:none;border-bottom:2px solid #e2e8f0;padding:2px 0;transition:border-color .2s,color .2s}
+.v5-link:hover{color:var(--o-dd);border-color:var(--o)}
+.v4-hero .hero-meta{margin-top:22px}
+.v4-hero .hero-meta li+li::before{content:"";width:0;height:0;margin:0}
+.v4-hero .hero-meta li{gap:6px;margin-right:18px}
+.v4-hero .hero-meta li::before{content:"✓"!important;display:inline-grid!important;place-items:center;width:18px!important;height:18px!important;border-radius:50%;background:#e8f7ee!important;color:#15803d;font-size:10px;font-weight:700;margin:0!important}
+.v4-trust{padding:30px 0 28px}
+.v4-trust .v4-th{margin:0 0 14px;color:var(--ink-2);font-size:13px}
+.v4-trust .z-mq li{height:64px}.v4-trust .z-mq img{height:48px;filter:none;opacity:1}
+@media (min-width:1081px){
+  .v4-trust .z-mq{-webkit-mask-image:none;mask-image:none}
+  .v4-trust .z-mq-t{animation:none;width:100%}
+  .v4-trust .z-mq ul{width:100%;justify-content:space-between;gap:20px;padding:0}
+  .v4-trust .z-mq ul[aria-hidden]{display:none}
+}
+.v5-nums{margin-top:20px;gap:0;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:14px 6px}
+.v5-nums .z-stat{display:flex;align-items:center;justify-content:center;gap:12px;text-align:left;padding:2px 14px}
+.v5-nums .z-stat+.z-stat::before{left:0;top:15%;bottom:15%}
+.v5-nums .z-stat b{font-size:28px;line-height:1;margin:0;color:var(--o)}
+.v5-nums .z-stat b::after{display:none}
+.v5-nums .z-stat span{font-size:13px;line-height:1.3;max-width:140px}
+@media (max-width:640px){
+  .v4-hero .btns{gap:16px 22px}.v5-cta{width:100%;text-align:center;justify-content:center}
+  .v4-trust .z-mq img{height:40px}
+  .v5-nums{grid-template-columns:1fr 1fr;row-gap:14px;padding:14px 4px}
+  .v5-nums .z-stat{flex-direction:column;gap:2px;text-align:center}
+  .v5-nums .z-stat span{max-width:none}
+  .v5-nums .z-stat:nth-child(3)::before{display:none}
+}
 @media (max-width:1080px){.v4-show{justify-self:center;margin-top:10px}}
 @media (max-width:640px){
   .v4-hero{padding:40px 0 40px}
@@ -1322,6 +1356,7 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   .v4-nums .z-stat:nth-child(3)::before{display:none}
   .v4-th{font-size:11px;gap:10px}
 }
+@media (max-width:640px){.v4-nums.v5-nums{row-gap:8px;padding:10px 4px}.v5-nums .z-stat{padding:6px 8px}.v5-nums .z-stat b{font-size:24px}.v5-nums .z-stat span{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.v4-tags li,.v4-lap,.v4-phone,.v4-prog s{animation:none}}
 </style>
 </head>
@@ -1384,8 +1419,8 @@ html:not(.js) .z-panel:not(:first-child){display:none}
         <h1>Your knowledge deserves more than <span class="hl">a classroom.</span></h1>
         <p class="lead">Give it an online academy of its own. We build it, brand it and run it for you.</p>
         <div class="btns">
-          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free 30-minute call →</a>
-          <a href="#paths" class="btn btn-o">Find my path</a>
+          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p v5-cta">Book a free 30-minute call <span aria-hidden="true">→</span></a>
+          <a href="#paths" class="v5-link">Find my path <span aria-hidden="true">↓</span></a>
         </div>
         <ul class="hero-meta"><li>Live in days</li><li>No upfront payment</li><li>Pay only when you scale</li></ul>
       </div>
@@ -1420,17 +1455,17 @@ html:not(.js) .z-panel:not(:first-child){display:none}
     </div>
   </section>
 
-  <!-- 2. Trust: numbers first, then the logos, on one light band -->
-  <section class="v4-trust" aria-label="DualCube in numbers">
+  <!-- 2. Trust: client logos first, then the numbers in one compact row -->
+  <section class="v4-trust" aria-label="Clients and DualCube in numbers">
     <div class="wrap">
-      <div class="v4-nums">
+      <p class="v4-th"><span>Trusted by schools, academies and companies in 30+ countries</span></p>
+        <div class="z-mq"><div class="z-mq-t"><ul><li><img src="assets/img/clients/aracy.png" alt="Every Child Thriving (ARACY)" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="Australian Institute of Accreditation" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="edutony" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="Club Argentino del Estómago y Duodeno" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="FormaçãOnline" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="Child Australia: Early Childhood Learning and Development" width="230" height="75" loading="lazy"></li></ul><ul aria-hidden="true"><li><img src="assets/img/clients/aracy.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="" width="230" height="75" loading="lazy"></li></ul></div></div>
+      <div class="v4-nums v5-nums">
         <div class="z-stat"><b data-count>12+</b><span>Years building LMS platforms</span></div>
         <div class="z-stat"><b data-count>600+</b><span>Educators using our solutions</span></div>
         <div class="z-stat"><b data-count>30+</b><span>Countries served</span></div>
         <div class="z-stat"><b data-count>35k+</b><span>Learners on DualCube platforms</span></div>
       </div>
-      <p class="v4-th"><span>Trusted by schools and companies in 30+ countries</span></p>
-        <div class="z-mq"><div class="z-mq-t"><ul><li><img src="assets/img/clients/aracy.png" alt="Every Child Thriving (ARACY)" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="Australian Institute of Accreditation" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="edutony" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="Club Argentino del Estómago y Duodeno" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="FormaçãOnline" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="Child Australia: Early Childhood Learning and Development" width="230" height="75" loading="lazy"></li></ul><ul aria-hidden="true"><li><img src="assets/img/clients/aracy.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="" width="230" height="75" loading="lazy"></li></ul></div></div>
     </div>
   </section>
 
