@@ -160,7 +160,7 @@ ${s.scripts ?? ""}
     // Not in the brand, loaded by WordPress, the plugins or the theme's global assets: the live site's Astra
     // Customizer CSS (Astra prints its own from Customize, set by the import), Kadence's Posts block CSS (the blog;
     // blog archive and posts: assets/single-post/), VuloForm's (assets/vuloform/) and BetterDocs' (assets/betterdocs/).
-    dropAssets: ["css/inline/astra-theme-css-", "plugins/kadence-blocks/dist/style-blocks-posts", "plugins/vuloform/", "plugins/betterdocs/"],
+    dropAssets: ["css/inline/astra-theme-css-", "plugins/kadence-blocks/dist/style-blocks-posts", "plugins/kadence-blocks/includes/assets/js/", "plugins/vuloform/", "plugins/betterdocs/"],
     // The live site's addresses are nested (/features/security/): the pages are children of their section page.
     slugs: {
       "features-search-visibility": "features/search-visibility",
@@ -247,8 +247,6 @@ ${s.scripts ?? ""}
       "use-cases-improve-search-visibility": "use-cases/improve-search-visibility",
       "compare-vulopilot-vs-ai-seo-tools": "compare/vulopilot-vs-ai-seo-tools",
     },
-    // vp-header-on pads the page for the fixed header; in WordPress the header is the theme's.
-    dropBodyClasses: ["vp-header-on"],
     // The header's dropdowns (Product, Solutions, Compare, Learn) → mega menus.
     navPanel: "vp-pop",
     // Category archives are WordPress's own pages (the Blog Archive block), not pages to convert.

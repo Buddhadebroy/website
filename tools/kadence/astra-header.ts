@@ -192,12 +192,22 @@ export function astraHeader(
   const c = (el?: Element | null) => (el?.attribs["data-kid"] ? computed.get(el.attribs["data-kid"]) : undefined);
   // Not shown on the site: hidden (a phone menu the JS opens), aria-hidden, toggles.
   const hidden = (e: Element) => e.attribs.hidden != null || e.attribs["aria-hidden"] === "true" || e.name === "button" || classList(e).some((x) => /drawer|burger|toggle/.test(x));
+  // A decoration with nothing to show or use (VuloPilot's scroll-progress line: empty boxes) is not an action.
+  const decoration = (e: Element) => !textContent(e).trim() && !findOne((x) => ["a", "button", "img", "input", "svg", "picture"].includes(x.name), e.children, true) && !["a", "button", "img", "input", "svg"].includes(e.name);
 
-  let bar = (nav.parent as Element) ?? hdr;
+  // The element that holds the menu links: the nav, or, when the nav is the whole bar (VuloPilot: the logo, the links
+  // in <div class="vp-nav-links"> and the buttons, all inside <nav>), the wrapper in it that holds the links.
+  const linkish = (e: Element) => e.name === "a" || e.name === "button";
+  const kids = (e: Element) => e.children.filter(isElement).filter((x) => x.attribs["aria-hidden"] !== "true");
+  const menuEl =
+    !findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false) && kids(nav).filter(linkish).length < 2
+      ? (findOne((e) => e.name !== "svg" && !linkish(e) && kids(e).filter(linkish).length >= 3, nav.children, true) ?? nav)
+      : nav;
+  let bar = (menuEl.parent as Element) ?? hdr;
   // A "Skip to content" link (shown only on keyboard focus) is not a top bar: Astra prints its own.
   const skipLink = (e: Element) => e.name === "a" && /^#/.test(e.attribs.href ?? "") && (classList(e).some((x) => /skip|screen-reader|sr-only/.test(x)) || /^skip\b/i.test(label(e)));
   const topbar = before.find((e) => e !== hdr && !hidden(e) && !skipLink(e) && !isInside(hdr, e));
-  const logoLink = findOne((e) => e.name === "a" && !!findOne((i) => i.name === "img", e.children, true) && !isInside(e, nav), hdr.children, true);
+  const logoLink = findOne((e) => e.name === "a" && !!findOne((i) => i.name === "img", e.children, true) && !isInside(e, menuEl), hdr.children, true);
   const logoImg = logoLink ? findOne((e) => e.name === "img", logoLink.children, true) : null;
 
   // Actions: what follows the nav in its row (icon links, buttons); the last button becomes Button 1. When the nav
@@ -205,11 +215,11 @@ export function astraHeader(
   // something shown after it.
   const following = (el: Element) => {
     const sibs = ((el.parent as Element | null)?.children ?? []).filter(isElement);
-    return sibs.slice(sibs.indexOf(el) + 1).filter((e) => !hidden(e));
+    return sibs.slice(sibs.indexOf(el) + 1).filter((e) => !hidden(e) && !decoration(e));
   };
-  let after = following(nav);
-  let menuBox: Element = nav;
-  for (let box = nav.parent as Element | null; !after.length && box && box !== hdr; box = box.parent as Element | null) (after = following(box)), (menuBox = box);
+  let after = following(menuEl);
+  let menuBox: Element = menuEl;
+  for (let box = menuEl.parent as Element | null; !after.length && box && box !== hdr; box = box.parent as Element | null) (after = following(box)), (menuBox = box);
   // A row that spreads logo, menu and buttons apart (justify-content: space-between) has the menu in the middle:
   // Astra's centre section. Otherwise the menu follows the logo.
   // Or the menu takes the free space on both sides (margin: 0 auto in a flex row: equal used margins).
@@ -219,13 +229,20 @@ export function astraHeader(
   // The bar is the row that holds the menu and the actions (for a nav in a wrapper of its own, that wrapper's row;
   // a Kadence Section's inner box stands for the Section), so its rules (height, background, pointer-events …) go
   // to Astra's header row.
-  if (menuBox !== nav && menuBox.parent && menuBox.parent !== hdr) {
+  if (menuBox !== menuEl && menuBox.parent && menuBox.parent !== hdr) {
     const row = menuBox.parent as Element;
     bar = classList(row).includes("kt-inside-inner-col") && row.parent && row.parent !== hdr ? (row.parent as Element) : row;
   }
   const actionBox = after.length === 1 && !["a", "button"].includes(after[0].name) ? after[0] : null;
   const actions = (actionBox ? actionBox.children.filter(isElement) : after).filter((e) => !hidden(e));
-  const buttons = actions.filter((e) => e.name === "a" && classList(e).some((x) => /^btn\b|^button\b/.test(x)));
+  // A link with a solid background counts as the button when no link has a button class (VuloPilot's
+  // "SuperPower your Website": Tailwind classes only).
+  const solid = (e: Element) => {
+    const b = c(e)?.desktop.backgroundColor;
+    return !!b && !/^(transparent|rgba\(0, 0, 0, 0\))$/.test(b);
+  };
+  const classed = actions.filter((e) => e.name === "a" && classList(e).some((x) => /^btn\b|^button\b/.test(x)));
+  const buttons = classed.length ? classed : actions.filter((e) => e.name === "a" && solid(e));
   const button = buttons[buttons.length - 1];
   // The other actions become Astra's own elements where it has one: a cart link → Cart (WooCommerce mini cart), an
   // account link → Account. What is left (other links, more buttons: free Astra has one header button) stays HTML
@@ -367,7 +384,7 @@ export function astraHeader(
   // The bar's own layout (gap included) is not copied: Astra spaces its header sections and elements itself.
   if (bar !== hdr) add(bar, ".ast-primary-header-bar", new RegExp(`^(${layout}|height|min-height|background-color)$`));
   add(topbar, ".ast-above-header-bar", /^(height|min-height|background-color|border-bottom(-.*)?)$/);
-  add(nav, "#ast-desktop-header .main-header-menu");
+  add(menuEl, "#ast-desktop-header .main-header-menu");
   add(logoLink, ".custom-logo-link");
   // The wrappers between the bar and the header element. One that is fixed (The Grey Parrots' .top-wrap: the bar
   // floats over the page) is Astra's #masthead. The others' classes, when the page uses them too (a scope such as
@@ -385,10 +402,18 @@ export function astraHeader(
     const re = new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])[^{}]*\\{[^}]*display:\\s*contents`);
     return sources.some((css) => re.test(css));
   };
+  // The elements around the header element up to #page count too (VuloPilot: <div class="vp-scope"> around its
+  // <header>, and every rule of the site is ".vp-scope .x"). A class is a scope only when the site's CSS uses it for
+  // what is inside it (".v3 .dd-panel"): the header's own layout classes (fixed, flex, px-4 …) would lay the panel out.
+  const outer: Element[] = [];
+  for (let p = hdr.parent as Element | null; p && p.type === "tag" && p.name !== "body" && p.attribs.id !== "page"; p = p.parent as Element | null) outer.push(p);
+  const usedAsScope = (c: string) => {
+    const re = new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])[^{},]*?\\s+[^\\s{},>+~]`);
+    return sources.some((css) => re.test(css));
+  };
   const scopes = new Set(
-    wrappers
-      .filter((w) => w !== fixedWrap)
-      .flatMap((w) => classList(w).filter((x) => !own.has(x) && !/^(kt-|kb-|wp-block-)/.test(x) && !passThrough(x))),
+    [...wrappers.filter((w) => w !== fixedWrap), ...outer]
+      .flatMap((w) => classList(w).filter((x) => !own.has(x) && !/^(kt-|kb-|wp-block-)/.test(x) && !passThrough(x) && usedAsScope(x))),
   );
   // A mega menu panel keeps the scope classes (class "v3 dd-panel"): the site CSS for its content (rewritten for the
   // Kadence blocks) and the scope's variables then apply as on the site. Its content's rules are not copied here.

@@ -17,7 +17,7 @@ defined( 'ABSPATH' ) || exit;
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->
-								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--ast-global-color-0) 0%, color-mix(in srgb, var(--kit-color-38) 76%, var(--ast-global-color-3)) 100%)">
+								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--ast-global-color-0) 0%, color-mix(in srgb, var(--kit-color-31) 76%, var(--ast-global-color-3)) 100%)">
 									<div class="vp-drift absolute -right-6 -top-6 h-36 w-36 rounded-full bg-white/20 blur-2xl" style="--dx:20px;--dy:-10px;--dd:7s"></div>
 
 									<div class="absolute inset-0 opacity-30 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]"></div>
@@ -57,7 +57,7 @@ defined( 'ABSPATH' ) || exit;
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->
-								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--kit-color-6) 0%, color-mix(in srgb, var(--kit-color-6) 53%, var(--ast-global-color-6)) 100%)">
+								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--kit-color-7) 0%, color-mix(in srgb, var(--kit-color-7) 53%, var(--ast-global-color-6)) 100%)">
 									<div class="vp-drift absolute -right-6 -top-6 h-36 w-36 rounded-full bg-white/20 blur-2xl" style="--dx:20px;--dy:-10px;--dd:8s"></div>
 
 									<div class="absolute inset-0 opacity-30 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]"></div>
@@ -97,7 +97,7 @@ defined( 'ABSPATH' ) || exit;
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->
-								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--ast-global-color-2) 0%, color-mix(in srgb, var(--kit-color-8) 17%, var(--ast-global-color-0)) 100%)">
+								<div class="relative h-48 overflow-hidden" style="background:linear-gradient(135deg, var(--ast-global-color-2) 0%, color-mix(in srgb, var(--kit-color-5) 17%, var(--ast-global-color-0)) 100%)">
 									<div class="vp-drift absolute -right-6 -top-6 h-36 w-36 rounded-full bg-white/20 blur-2xl" style="--dx:20px;--dy:-10px;--dd:9s"></div>
 
 									<div class="absolute inset-0 opacity-30 [background-image:radial-gradient(white_1px,transparent_1px)] [background-size:20px_20px]"></div>
