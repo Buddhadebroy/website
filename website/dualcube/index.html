@@ -60,14 +60,52 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .nav a:hover{background:var(--p-50);color:var(--p)}
 
 /* Hero */
-.hero{padding:84px 0 40px;background:radial-gradient(1000px 420px at 85% 0%,var(--p-100),transparent 60%),radial-gradient(800px 380px at 5% 10%,#fff1e4,transparent 60%),linear-gradient(180deg,var(--p-50) 0%,#fff 100%);text-align:center;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(40px,5.6vw,68px);max-width:880px;margin:22px auto 0;letter-spacing:-.035em}
-.hero .lead{margin:24px auto 0;font-size:19px;max-width:640px}
-.hero .btns{justify-content:center;margin-top:34px}
-.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:600}
+.hero{padding:72px 0 72px;background:radial-gradient(1000px 420px at 85% 0%,var(--p-100),transparent 60%),radial-gradient(800px 380px at 5% 10%,#fff1e4,transparent 60%),linear-gradient(180deg,var(--p-50) 0%,#fff 100%);position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5vw,62px);margin:22px 0 0;letter-spacing:-.035em}
+.hero .lead{margin:24px 0 0;font-size:19px;max-width:560px}
+.hero .btns{margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:600}
 .hero-meta li{display:flex;align-items:center;gap:8px}
 .chk{width:18px;height:18px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
 .chk svg{width:10px;height:10px}
+
+/* Hero graphic: a sample branded academy going live */
+.hg{position:relative;max-width:580px;margin-left:auto;padding:34px 0 44px 130px}
+.hg-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden}
+.hg-top{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid var(--line-2)}
+.hg-brand{display:flex;align-items:center;gap:10px;font-weight:800;font-size:14px;color:var(--ink)}
+.hg-brand i{width:28px;height:28px;border-radius:8px;background:linear-gradient(135deg,var(--p),#ff9566);display:grid;place-items:center;color:#fff;font-style:normal;font-size:13px}
+.hg-live{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--ok);background:var(--ok-bg);padding:3px 10px;border-radius:99px}
+.hg-live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ok);animation:pulse 2s infinite}
+.hg-cover{height:150px;margin:16px 18px 0;border-radius:14px;background:linear-gradient(135deg,var(--dark),#2a2140 60%,var(--p-dd));position:relative;display:grid;place-items:center;overflow:hidden}
+.hg-cover::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.12) 1px,transparent 1px);background-size:16px 16px}
+.hg-play{width:52px;height:52px;border-radius:50%;background:var(--p);display:grid;place-items:center;position:relative;box-shadow:0 0 0 8px rgba(255,108,48,.25)}
+.hg-play::after{content:"";border-left:15px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
+.hg-body{padding:16px 18px 18px}
+.hg-body small{font-size:11.5px;font-weight:700;color:var(--p);letter-spacing:.06em;text-transform:uppercase}
+.hg-body h3{font-size:20px;margin:4px 0 6px;color:var(--ink)}
+.hg-meta{display:flex;gap:14px;font-size:12.5px;color:var(--mut);font-weight:600}
+.hg-buy{display:flex;align-items:center;justify-content:space-between;margin-top:14px;padding-top:14px;border-top:1px solid var(--line-2)}
+.hg-buy b{font-size:22px;font-weight:800;color:var(--ink);letter-spacing:-.02em}
+.hg-buy span{display:inline-flex;align-items:center;height:38px;padding:0 16px;border-radius:10px;background:var(--p);color:#fff;font-weight:700;font-size:14px}
+.hg-steps{position:absolute;left:0;top:118px;width:184px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:12px 14px}
+.hg-steps p{font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase;margin-bottom:8px}
+.hg-steps li{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--ink);padding:5px 0;opacity:0;animation:stepin .5s ease forwards}
+.hg-steps li:nth-child(1){animation-delay:.3s}.hg-steps li:nth-child(2){animation-delay:.9s}.hg-steps li:nth-child(3){animation-delay:1.5s}
+.hg-steps li em{font-style:normal;margin-left:auto;font-size:10.5px;font-weight:800;color:var(--p);letter-spacing:.06em;text-transform:uppercase}
+.hg-pay{position:absolute;right:-14px;bottom:4px;background:var(--dark);color:#fff;border-radius:14px;padding:12px 16px;display:flex;align-items:center;gap:12px;box-shadow:0 24px 40px -18px rgba(7,6,20,.6);animation:bob 6s ease-in-out infinite}
+.hg-pay .tick-circle{background:rgba(20,145,90,.2);color:#5fd49c}
+.hg-pay p{font-size:13px;font-weight:700;line-height:1.35}
+.hg-pay small{display:block;font-size:11.5px;color:#c9c5d8;font-weight:600}
+.hg-ok{position:absolute;right:24px;top:0;background:#fff;border:1px solid var(--line);border-radius:99px;box-shadow:var(--sh);padding:7px 14px 7px 8px;display:flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;color:var(--ink);animation:bob 6s ease-in-out infinite;animation-delay:-3s}
+.hg-ok .chk{width:22px;height:22px}
+.hg-cap{position:absolute;left:130px;bottom:6px;font-size:11px;font-weight:700;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
+@keyframes stepin{from{opacity:0;transform:translateX(-6px)}to{opacity:1;transform:none}}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(20,145,90,.5)}70%{box-shadow:0 0 0 7px rgba(20,145,90,0)}100%{box-shadow:0 0 0 0 rgba(20,145,90,0)}}
+@media (prefers-reduced-motion:reduce){.hg-steps li{animation:none;opacity:1}.hg-pay,.hg-ok,.hg-live::before{animation:none}}
+@media (max-width:1080px){.hero-in{grid-template-columns:1fr;gap:40px}.hg{margin:0 auto}}
+@media (max-width:760px){.hg{padding:30px 0 76px}.hg-steps{position:relative;top:auto;left:auto;width:auto;margin-top:14px}.hg-pay{right:0}.hg-ok{right:0}.hg-cap{left:0}}
 
 /* Product scene */
 .scene-sec{padding:40px 0 96px;background:linear-gradient(180deg,#fff 0%,#fff 100%)}
@@ -290,7 +328,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
 
   <!-- 1. Hero -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-in">
+      <div>
       <span class="eyebrow">For schools, colleges, coaching institutes and companies</span>
       <h1>Your knowledge deserves more than <span class="hl">a classroom.</span></h1>
       <p class="lead">We build, brand and run the online learning platform for schools, colleges, coaching institutes and companies. Start with the path that fits you below.</p>
@@ -303,6 +342,30 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You approve every step</li>
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You keep every payment</li>
       </ul>
+      </div>
+      <div class="hg" role="img" aria-label="Sample graphic: a branded academy course page going live, with launch steps Build, Earn and Run ticked off, approved by you, and a course payment paid straight to you.">
+        <div class="hg-ok" aria-hidden="true"><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Approved by you</div>
+        <div class="hg-card" aria-hidden="true">
+          <div class="hg-top"><span class="hg-brand"><i>YA</i>Your Academy</span><span class="hg-live">Live</span></div>
+          <div class="hg-cover"><span class="hg-play"></span></div>
+          <div class="hg-body">
+            <small>Course · 6 lessons</small>
+            <h3>Accounting Fundamentals</h3>
+            <div class="hg-meta"><span>Video lessons</span><span>Quizzes</span><span>Certificate</span></div>
+            <div class="hg-buy"><b>₹4,999</b><span>Enrol now</span></div>
+          </div>
+        </div>
+        <div class="hg-steps" aria-hidden="true">
+          <p>Your launch</p>
+          <ul>
+            <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Platform<em>Build</em></li>
+            <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Store<em>Earn</em></li>
+            <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Always on<em>Run</em></li>
+          </ul>
+        </div>
+        <div class="hg-pay" aria-hidden="true"><span class="tick-circle">✓</span><p>₹4,999 paid to you<small>Priya is enrolled · Just now</small></p></div>
+        <span class="hg-cap" aria-hidden="true">Sample</span>
+      </div>
     </div>
   </section>
 
