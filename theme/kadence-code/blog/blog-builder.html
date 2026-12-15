@@ -90,8 +90,9 @@
 .sp-share a:hover { border-color: var(--sp-accent); background: var(--sp-accent); color: var(--sp-bg); }
 .sp-i { flex: none; }
 
-/* ---- Body: the article (featured image first) + the table of contents on its right --------------------------- */
-.sp-body { display: grid; grid-template-columns: minmax(0, var(--sp-read)) 264px; justify-content: space-between; gap: 72px; padding-top: 16px; padding-bottom: 72px; }
+/* ---- Body: the table of contents on the left + the article (featured image first) ----------------------------- */
+.sp-body { display: grid; grid-template-columns: 264px minmax(0, var(--sp-read)); justify-content: space-between; gap: 72px; padding-top: 16px; padding-bottom: 72px; }
+.sp-body > .sp-toc { order: -1; }
 .sp-body:not(:has(.sp-toc)) { grid-template-columns: minmax(0, var(--sp-read)); justify-content: center; }
 .sp-content .sp-cover { overflow: hidden; margin: 0 0 40px; border-radius: var(--sp-radius); box-shadow: none; }
 .sp-cover img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: var(--sp-radius); }
@@ -1823,6 +1824,23 @@
 	.sp-content .b-impacts .b-imp::before { left: -36px; }
 	.sp-content .b-impacts .b-imp:not(:last-child)::after { left: -22px; }
 }
+
+/* Process steps (4 or more, stacked): the number is a fixed round badge at the top-left of each card and the text lines
+   up beside it, also when a step runs to two or three lines (the badge never shrinks into an oval; "10" fits). */
+.sp .sp-content .b-proc-step > .kt-inside-inner-col::before { flex: none; width: 30px; min-width: 30px; height: 30px; font-size: 13px; line-height: 1; letter-spacing: -.02em; }
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step > .kt-inside-inner-col { align-items: flex-start; text-align: left; }
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step p { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 4px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+@media (max-width: 767px) {
+	.sp .sp-content .b-process .b-proc-step > .kt-inside-inner-col { align-items: flex-start; text-align: left; }
+	.sp .sp-content .b-process .b-proc-step p { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+}
+
+/* Key line: no icon and no marker underline: the sentence large and bold on a soft tinted card, a short accent bar above it. */
+.sp .sp-content > p.b-key, .sp .sp-content p.b-key { position: relative; margin: 40px 0; padding: 30px 30px 26px; border: 1px solid color-mix(in srgb, var(--sp-accent) 18%, var(--sp-line)); border-radius: 16px; background: linear-gradient(135deg, var(--sp-tint), color-mix(in srgb, var(--sp-tint) 35%, var(--sp-bg))); color: var(--sp-head); font-size: clamp(20px, 2.3vw, 24px); font-weight: 800; line-height: 1.45; letter-spacing: -.015em; text-decoration: none; text-wrap: balance; }
+.sp .sp-content p.b-key::before { content: ""; position: static; display: block; width: 36px; height: 4px; margin: 0 0 16px; padding: 0; border-radius: 4px; background: var(--sp-accent); outline: 0; transform: none; }
+.sp .sp-content p.b-key :is(strong, a) { color: var(--sp-accent); text-decoration: none; }
+.sp .sp-content .b-dark p.b-key { border-color: color-mix(in srgb, var(--sp-bg) 14%, transparent); background: color-mix(in srgb, var(--sp-bg) 8%, transparent); color: var(--sp-bg); }
+@media (max-width: 560px) { .sp .sp-content > p.b-key, .sp .sp-content p.b-key { padding: 24px 22px 22px; } }
 </style>
 </head>
 <body>

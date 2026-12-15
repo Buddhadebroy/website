@@ -66,8 +66,9 @@ main{max-width:860px;margin:0 auto;padding:24px}
 .sp-share a:hover { border-color: var(--sp-accent); background: var(--sp-accent); color: var(--sp-bg); }
 .sp-i { flex: none; }
 
-/* ---- Body: the article (featured image first) + the table of contents on its right --------------------------- */
-.sp-body { display: grid; grid-template-columns: minmax(0, var(--sp-read)) 264px; justify-content: space-between; gap: 72px; padding-top: 16px; padding-bottom: 72px; }
+/* ---- Body: the table of contents on the left + the article (featured image first) ----------------------------- */
+.sp-body { display: grid; grid-template-columns: 264px minmax(0, var(--sp-read)); justify-content: space-between; gap: 72px; padding-top: 16px; padding-bottom: 72px; }
+.sp-body > .sp-toc { order: -1; }
 .sp-body:not(:has(.sp-toc)) { grid-template-columns: minmax(0, var(--sp-read)); justify-content: center; }
 .sp-content .sp-cover { overflow: hidden; margin: 0 0 40px; border-radius: var(--sp-radius); box-shadow: none; }
 .sp-cover img { display: block; width: 100%; height: auto; max-height: 520px; object-fit: cover; border-radius: var(--sp-radius); }
@@ -1799,6 +1800,23 @@ main{max-width:860px;margin:0 auto;padding:24px}
 	.sp-content .b-impacts .b-imp::before { left: -36px; }
 	.sp-content .b-impacts .b-imp:not(:last-child)::after { left: -22px; }
 }
+
+/* Process steps (4 or more, stacked): the number is a fixed round badge at the top-left of each card and the text lines
+   up beside it, also when a step runs to two or three lines (the badge never shrinks into an oval; "10" fits). */
+.sp .sp-content .b-proc-step > .kt-inside-inner-col::before { flex: none; width: 30px; min-width: 30px; height: 30px; font-size: 13px; line-height: 1; letter-spacing: -.02em; }
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step > .kt-inside-inner-col { align-items: flex-start; text-align: left; }
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step p { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 4px; font-size: 16px; font-weight: 600; line-height: 1.5; }
+@media (max-width: 767px) {
+	.sp .sp-content .b-process .b-proc-step > .kt-inside-inner-col { align-items: flex-start; text-align: left; }
+	.sp .sp-content .b-process .b-proc-step p { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 4px; font-size: 15.5px; font-weight: 600; line-height: 1.5; }
+}
+
+/* Key line: no icon and no marker underline: the sentence large and bold on a soft tinted card, a short accent bar above it. */
+.sp .sp-content > p.b-key, .sp .sp-content p.b-key { position: relative; margin: 40px 0; padding: 30px 30px 26px; border: 1px solid color-mix(in srgb, var(--sp-accent) 18%, var(--sp-line)); border-radius: 16px; background: linear-gradient(135deg, var(--sp-tint), color-mix(in srgb, var(--sp-tint) 35%, var(--sp-bg))); color: var(--sp-head); font-size: clamp(20px, 2.3vw, 24px); font-weight: 800; line-height: 1.45; letter-spacing: -.015em; text-decoration: none; text-wrap: balance; }
+.sp .sp-content p.b-key::before { content: ""; position: static; display: block; width: 36px; height: 4px; margin: 0 0 16px; padding: 0; border-radius: 4px; background: var(--sp-accent); outline: 0; transform: none; }
+.sp .sp-content p.b-key :is(strong, a) { color: var(--sp-accent); text-decoration: none; }
+.sp .sp-content .b-dark p.b-key { border-color: color-mix(in srgb, var(--sp-bg) 14%, transparent); background: color-mix(in srgb, var(--sp-bg) 8%, transparent); color: var(--sp-bg); }
+@media (max-width: 560px) { .sp .sp-content > p.b-key, .sp .sp-content p.b-key { padding: 24px 22px 22px; } }
 </style></head><body>
 <div class="g-top"><h1>Blog sections: every design (79 sections). Tell me the number or name to change, remove or add.</h1><nav><a href="#s0">plain</a><a href="#s1">intro</a><a href="#s2">key</a><a href="#s3">callout</a><a href="#s4">box</a><a href="#s5">dark</a><a href="#s6">checklist</a><a href="#s7">checks</a><a href="#s8">ask</a><a href="#s9">mistakes</a><a href="#s10">numbers</a><a href="#s11">timeline</a><a href="#s12">steps</a><a href="#s13">questions</a><a href="#s14">chips</a><a href="#s15">cards</a><a href="#s16">stats</a><a href="#s17">proscons</a><a href="#s18">compare</a><a href="#s19">image</a><a href="#s20">pick</a><a href="#s21">links</a><a href="#s22">video</a><a href="#s23">tldr</a><a href="#s24">define</a><a href="#s25">example</a><a href="#s26">formula</a><a href="#s27">myth</a><a href="#s28">beforeafter</a><a href="#s29">versus</a><a href="#s30">duel</a><a href="#s31">faceoff</a><a href="#s32">matchup</a><a href="#s33">dosdonts</a><a href="#s34">story</a><a href="#s35">expert</a><a href="#s36">quotewall</a><a href="#s37">bignumber</a><a href="#s38">meter</a><a href="#s39">scorecard</a><a href="#s40">terms</a><a href="#s41">glossary</a><a href="#s42">spotlight</a><a href="#s43">numcards</a><a href="#s44">split</a><a href="#s45">matrix</a><a href="#s46">funnel</a><a href="#s47">plans</a><a href="#s48">media</a><a href="#s49">rail</a><a href="#s50">statement</a><a href="#s51">process</a><a href="#s52">journey</a><a href="#s53">stairs</a><a href="#s54">chain</a><a href="#s55">howto</a><a href="#s56">fields</a><a href="#s57">topics</a><a href="#s58">tip</a><a href="#s59">warning</a><a href="#s60">danger</a><a href="#s61">qa</a><a href="#s62">guide</a><a href="#s63">impacts</a><a href="#s64">stages</a><a href="#s65">codenote</a><a href="#s66">causes</a><a href="#s67">ifthen</a><a href="#s68">outcomes</a><a href="#s69">routes</a><a href="#s70">numgrid</a><a href="#s71">record</a><a href="#s72">important</a><a href="#s73">ticket</a><a href="#s74">pull</a><a href="#s75">toggles</a><a href="#s76">trio</a><a href="#s77">checkpoints</a><a href="#s78">dashboard</a><a href="#s79">takeaways</a></nav></div>
 <main><section class="g-card" id="s0"><header><b>0. plain Markdown (headings, text, lists, table, quote, code, image)</b><details><summary>Markdown</summary><pre>Normal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).
@@ -1857,7 +1875,7 @@ code goes here
 
 
 
-<h2 class="kt-adv-headingb81f9d1_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0001">A main section (H2: it appears in "On this page")</h2>
+<h2 class="kt-adv-headingbe4a2d0_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0001">A main section (H2: it appears in "On this page")</h2>
 
 
 
@@ -1865,7 +1883,7 @@ code goes here
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0002 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0002">A smaller heading (H3)</h3>
+<h3 class="kt-adv-headingbe4a2d0_0002 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0002">A smaller heading (H3)</h3>
 
 
 
@@ -1882,14 +1900,14 @@ code goes here
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0005 b-chain"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0003 b-link"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0005 b-chain"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0003 b-link"><div class="kt-inside-inner-col">
 <p>A numbered step</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0004 b-link"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0004 b-link"><div class="kt-inside-inner-col">
 <p>Another step</p>
 </div></div>
 </div></div>
@@ -1936,7 +1954,7 @@ One highlighted line in the brand colour.
 <section class="g-card" id="s3"><header><b>3. callout</b><details><summary>Markdown</summary><pre>::: callout Good to know
 A box with a coloured line on the left. The words after "callout" are its small label (leave them out for no label).
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0007 b-notice"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0007 b-notice"><div class="kt-inside-inner-col">
 <p class="b-notice-title">Good to know</p>
 
 
@@ -1950,8 +1968,8 @@ A soft grey panel for anything: text, a list, a table.
 - Point one
 - Point two
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0009 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0008 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0008">Title of the box</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0009 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0008 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0008">Title of the box</h3>
 
 
 
@@ -1971,7 +1989,7 @@ A soft grey panel for anything: text, a list, a table.
 <section class="g-card" id="s5"><header><b>5. dark</b><details><summary>Markdown</summary><pre>::: dark Pro tip
 A dark panel that stands out.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0010 b-dark"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0010 b-dark"><div class="kt-inside-inner-col">
 <p class="b-label">Pro tip</p>
 
 
@@ -1984,7 +2002,7 @@ A dark panel that stands out.
 - Something to check
 - Another thing to check
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0012 background-white-list"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0012 background-white-list"><div class="kt-inside-inner-col">
 <p class="b-label">Before you publish</p>
 
 
@@ -2014,7 +2032,7 @@ A dark panel that stands out.
 - A question the reader should think about?
 - Another question?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0013 b-ask"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0013 b-ask"><div class="kt-inside-inner-col">
 <p class="b-label">Ask yourself</p>
 
 
@@ -2032,7 +2050,7 @@ A dark panel that stands out.
 1. **Mistake 1: Short name** — what goes wrong and why.
 2. **Mistake 2: Short name** — what goes wrong and why.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0014 b-mistakes"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0014 b-mistakes"><div class="kt-inside-inner-col">
 <p class="b-label">Common mistakes</p>
 
 
@@ -2050,14 +2068,14 @@ A dark panel that stands out.
 1. **Term** — what it means.
 2. **Another term** — what it means.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0017 b-howto"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0015 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0017 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0015 b-how-row"><div class="kt-inside-inner-col">
 <p><strong>Term</strong> — what it means.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0016 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0016 b-how-row"><div class="kt-inside-inner-col">
 <p><strong>Another term</strong> — what it means.</p>
 </div></div>
 </div></div>
@@ -2084,20 +2102,20 @@ A dark panel that stands out.
 2. Connect
 3. Send
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0021 b-journey b-n3"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0018 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0021 b-journey b-n3"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0018 b-j-step"><div class="kt-inside-inner-col">
 <p>Sign up</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0019 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0019 b-j-step"><div class="kt-inside-inner-col">
 <p>Connect</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0020 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0020 b-j-step"><div class="kt-inside-inner-col">
 <p>Send</p>
 </div></div>
 </div></div>
@@ -2107,14 +2125,14 @@ A dark panel that stands out.
 1. A question readers ask?
 2. Another question readers ask?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0024 b-howto"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0022 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0024 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0022 b-how-row"><div class="kt-inside-inner-col">
 <p>A question readers ask?</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0023 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0023 b-how-row"><div class="kt-inside-inner-col">
 <p>Another question readers ask?</p>
 </div></div>
 </div></div>
@@ -2147,8 +2165,8 @@ Card text.
 Card text.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-cards"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0033 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0032 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0032">Card title</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0033 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0032 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0032">Card title</h3>
 
 
 
@@ -2157,8 +2175,8 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0035 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0034 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0034">Second card</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0035 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0034 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0034">Second card</h3>
 
 
 
@@ -2167,8 +2185,8 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0037 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0036 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0036">Third card</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0037 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0036 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0036">Third card</h3>
 
 
 
@@ -2182,9 +2200,9 @@ Card text.
 - **3×** faster at something
 - **24 h** to do something
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0047 b-math"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0046 b-counts b-cols-3"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0043 b-count"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0047 b-math"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0046 b-counts b-cols-3"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0043 b-count"><div class="kt-inside-inner-col">
 <p class="b-count-num">98%</p>
 
 
@@ -2194,7 +2212,7 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0044 b-count"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0044 b-count"><div class="kt-inside-inner-col">
 <p class="b-count-num">3×</p>
 
 
@@ -2204,7 +2222,7 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0045 b-count"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0045 b-count"><div class="kt-inside-inner-col">
 <p class="b-count-num">24h</p>
 
 
@@ -2225,8 +2243,8 @@ Card text.
 - Another bad point
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-proscons"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0050 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0048 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0048">Pros</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0050 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0048 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0048">Pros</h3>
 
 
 
@@ -2240,8 +2258,8 @@ Card text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0051 b-box"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0049 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0049">Cons</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0051 b-box"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0049 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0049">Cons</h3>
 
 
 
@@ -2275,23 +2293,23 @@ A line under the picture that explains it.
 - You only send email and want the biggest free feature set → **FluentSMTP**
 - ★ A WooCommerce store that wants texts about orders → **[VuloMail](/features/)**
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0057 b-pick b-cols-2"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0054 b-pick-card"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0057 b-pick b-cols-2"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0054 b-pick-card"><div class="kt-inside-inner-col">
 <p class="b-pick-need">You only send email and want the biggest free feature set</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0053 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0053">FluentSMTP</h3>
+<h3 class="kt-adv-headingbe4a2d0_0053 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0053">FluentSMTP</h3>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0056 b-pick-card is-best"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0056 b-pick-card is-best"><div class="kt-inside-inner-col">
 <p class="b-pick-need">A WooCommerce store that wants texts about orders</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0055 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0055"><a href="/features/">VuloMail</a></h3>
+<h3 class="kt-adv-headingbe4a2d0_0055 b-pick-title wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0055"><a href="/features/">VuloMail</a></h3>
 </div></div>
 </div></div>
 
@@ -2304,7 +2322,7 @@ A line under the picture that explains it.
 
 
 
-<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsb81f9d1_0058 b-links"><a class="kb-button kb-btn-global-outline" href="/compare-wp-mail-smtp/">VuloMail vs WP Mail SMTP</a>
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsbe4a2d0_0058 b-links"><a class="kb-button kb-btn-global-outline" href="/compare-wp-mail-smtp/">VuloMail vs WP Mail SMTP</a>
 
 <a class="kb-button kb-btn-global-outline" href="/compare-fluentsmtp/">VuloMail vs FluentSMTP</a></div>
 
@@ -2320,7 +2338,7 @@ https://www.youtube.com/watch?v=VIDEO_ID
 <section class="g-card" id="s23"><header><b>23. tldr</b><details><summary>Markdown</summary><pre>::: tldr In short
 One or two sentences that sum the post up, in a dark band.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0061 b-tldr"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0061 b-tldr"><div class="kt-inside-inner-col">
 <p class="b-label">In short</p>
 
 
@@ -2332,12 +2350,12 @@ One or two sentences that sum the post up, in a dark band.
 <section class="g-card" id="s24"><header><b>24. define</b><details><summary>Markdown</summary><pre>::: define Term
 What the term means, in one or two sentences.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0063 b-define"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0063 b-define"><div class="kt-inside-inner-col">
 <p class="b-label">Definition</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0062 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0062">Term</h3>
+<h3 class="kt-adv-headingbe4a2d0_0062 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0062">Term</h3>
 
 
 
@@ -2348,7 +2366,7 @@ What the term means, in one or two sentences.
 <section class="g-card" id="s25"><header><b>25. example</b><details><summary>Markdown</summary><pre>::: example Example: a small shop
 A worked example or a short scenario with real numbers.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0064 b-example"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0064 b-example"><div class="kt-inside-inner-col">
 <p class="b-label">Example: a small shop</p>
 
 
@@ -2362,7 +2380,7 @@ Traffic × Conversion rate × Order value = Revenue
 
 One line that explains each part.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0065 b-formula"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0065 b-formula"><div class="kt-inside-inner-col">
 <p class="b-label">Revenue</p>
 
 
@@ -2383,7 +2401,7 @@ What many people believe.
 What is true.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-myth"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0066 b-myth-bad"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0066 b-myth-bad"><div class="kt-inside-inner-col">
 <p class="b-label">Myth</p>
 
 
@@ -2393,7 +2411,7 @@ What is true.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0067 b-fact"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0067 b-fact"><div class="kt-inside-inner-col">
 <p class="b-label">Fact</p>
 
 
@@ -2411,7 +2429,7 @@ How it was.
 How it is now.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-ba"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0069 b-before"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0069 b-before"><div class="kt-inside-inner-col">
 <p class="b-label">Before</p>
 
 
@@ -2421,7 +2439,7 @@ How it is now.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0070 b-after"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0070 b-after"><div class="kt-inside-inner-col">
 <p class="b-label">After</p>
 
 
@@ -2439,8 +2457,8 @@ What A is best at.
 What B is best at.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-vs"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0073 b-side"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0072 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0072">Option A</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0073 b-side"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0072 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0072">Option A</h3>
 
 
 
@@ -2449,8 +2467,8 @@ What B is best at.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0075 b-side"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0074 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0074">Option B</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0075 b-side"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0074 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0074">Option B</h3>
 
 
 
@@ -2467,7 +2485,7 @@ Slow, error-prone and hard to repeat.
 Fast, consistent and easy to audit.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-duel"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0077 b-duel-a"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0077 b-duel-a"><div class="kt-inside-inner-col">
 <p class="b-duel-t">Manual setup</p>
 
 
@@ -2477,7 +2495,7 @@ Fast, consistent and easy to audit.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0078 b-duel-b"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0078 b-duel-b"><div class="kt-inside-inner-col">
 <p class="b-duel-t">Automated setup</p>
 
 
@@ -2494,8 +2512,8 @@ Sends straight from your server with no login, so many inboxes reject it.
 ### SMTP
 Signs in to a real mail server, so messages are trusted and delivered.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0082 b-faceoff"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0080 b-face-a"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0082 b-faceoff"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0080 b-face-a"><div class="kt-inside-inner-col">
 <p class="b-face-t">PHP mail()</p>
 
 
@@ -2509,7 +2527,7 @@ Signs in to a real mail server, so messages are trusted and delivered.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0081 b-face-b"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0081 b-face-b"><div class="kt-inside-inner-col">
 <p class="b-face-t">SMTP</p>
 
 
@@ -2527,7 +2545,7 @@ Emails land in spam and nobody knows why.
 Emails reach the inbox and every send is logged.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-matchup"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0083 b-match-worse"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0083 b-match-worse"><div class="kt-inside-inner-col">
 <p class="b-match-t">Without it</p>
 
 
@@ -2537,7 +2555,7 @@ Emails reach the inbox and every send is logged.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0084 b-match-better"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0084 b-match-better"><div class="kt-inside-inner-col">
 <p class="b-match-t">With it</p>
 
 
@@ -2557,7 +2575,7 @@ Emails reach the inbox and every send is logged.
 - Don't do that
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-dd"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0086 b-do"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0086 b-do"><div class="kt-inside-inner-col">
 <p class="b-label">Do</p>
 
 
@@ -2571,7 +2589,7 @@ Emails reach the inbox and every send is logged.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0087 b-dont"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0087 b-dont"><div class="kt-inside-inner-col">
 <p class="b-label">Don't</p>
 
 
@@ -2596,8 +2614,8 @@ What was changed.
 What came out of it.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-story"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0090 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0089 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0089">The problem</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0090 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0089 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0089">The problem</h3>
 
 
 
@@ -2606,8 +2624,8 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0092 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0091 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0091">The fix</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0092 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0091 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0091">The fix</h3>
 
 
 
@@ -2616,8 +2634,8 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0094 b-stage"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0093 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0093">The result</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0094 b-stage"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0093 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0093">The result</h3>
 
 
 
@@ -2629,7 +2647,7 @@ What came out of it.
 <section class="g-card" id="s35"><header><b>35. expert</b><details><summary>Markdown</summary><pre>::: expert Jane Doe, Head of Growth
 "A short quote from a real person."
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0096 b-expert"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0096 b-expert"><div class="kt-inside-inner-col">
 <p class="b-avatar">J</p>
 
 
@@ -2650,7 +2668,7 @@ What came out of it.
 "Another short quote."
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-wall"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0097 b-wall-q"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0097 b-wall-q"><div class="kt-inside-inner-col">
 <p>"A short quote."</p>
 
 
@@ -2660,7 +2678,7 @@ What came out of it.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0098 b-wall-q"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0098 b-wall-q"><div class="kt-inside-inner-col">
 <p>"Another short quote."</p>
 
 
@@ -2675,7 +2693,7 @@ What came out of it.
 
 of shoppers leave when they cannot see delivery costs early.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0100 b-bignum"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0100 b-bignum"><div class="kt-inside-inner-col">
 <p class="b-bignum-n">73%</p>
 
 
@@ -2689,24 +2707,24 @@ of shoppers leave when they cannot see delivery costs early.
 - Search · 31%
 - Social · 18%
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0104 b-meter"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0104 b-meter"><div class="kt-inside-inner-col">
 <p class="b-label">Share of orders by channel</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0101 b-meter-row b-w-40"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0101 b-meter-row b-w-40"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Email <strong>42%</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0102 b-meter-row b-w-30"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0102 b-meter-row b-w-30"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Search <strong>31%</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0103 b-meter-row b-w-20"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0103 b-meter-row b-w-20"><div class="kt-inside-inner-col">
 <p class="b-meter-l">Social <strong>18%</strong></p>
 </div></div>
 </div></div>
@@ -2717,24 +2735,24 @@ of shoppers leave when they cannot see delivery costs early.
 - Support · 9/10
 - Value · 80%
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0108 b-score"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0108 b-score"><div class="kt-inside-inner-col">
 <p class="b-label">How the tools score</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0105 b-score-row b-w-90"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0105 b-score-row b-w-90"><div class="kt-inside-inner-col">
 <p class="b-score-l">Ease of use <strong>4.5/5</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0106 b-score-row b-w-90"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0106 b-score-row b-w-90"><div class="kt-inside-inner-col">
 <p class="b-score-l">Support <strong>9/10</strong></p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0107 b-score-row b-w-80"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0107 b-score-row b-w-80"><div class="kt-inside-inner-col">
 <p class="b-score-l">Value <strong>80%</strong></p>
 </div></div>
 </div></div>
@@ -2747,7 +2765,7 @@ of shoppers leave when they cannot see delivery costs early.
 - **Term four** — what it means
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-terms"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0109 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0109 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term one</p>
 
 
@@ -2757,7 +2775,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0110 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0110 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term two</p>
 
 
@@ -2769,7 +2787,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 <div class="kb-row-layout-wrap b-terms"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0111 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0111 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term three</p>
 
 
@@ -2779,7 +2797,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0112 b-term"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0112 b-term"><div class="kt-inside-inner-col">
 <p class="b-term-t">Term four</p>
 
 
@@ -2798,8 +2816,8 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0118 b-gloss"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0115 b-gloss-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0118 b-gloss"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0115 b-gloss-row"><div class="kt-inside-inner-col">
 <p class="b-gloss-t">Sent</p>
 
 
@@ -2809,7 +2827,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0116 b-gloss-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0116 b-gloss-row"><div class="kt-inside-inner-col">
 <p class="b-gloss-t">Accepted</p>
 
 
@@ -2819,7 +2837,7 @@ of shoppers leave when they cannot see delivery costs early.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0117 b-gloss-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0117 b-gloss-row"><div class="kt-inside-inner-col">
 <p class="b-gloss-t">Delivered</p>
 
 
@@ -2834,7 +2852,7 @@ A mid-post feature: one or two sentences about a tool, a page or an offer.
 
 [See how it works](https://example.com/features/)
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0121 b-spotlight"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0121 b-spotlight"><div class="kt-inside-inner-col">
 <p class="b-label">Worth a look</p>
 
 
@@ -2843,7 +2861,7 @@ A mid-post feature: one or two sentences about a tool, a page or an offer.
 
 
 
-<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsb81f9d1_0119"><a class="kb-button" href="https://example.com/features/">See how it works</a></div>
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btnsbe4a2d0_0119"><a class="kb-button" href="https://example.com/features/">See how it works</a></div>
 </div></div>
 
 </article></div></section>
@@ -2858,8 +2876,8 @@ Its text.
 Its text.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-numcards"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0123 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0122 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0122">First idea</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0123 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0122 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0122">First idea</h3>
 
 
 
@@ -2868,8 +2886,8 @@ Its text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0125 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0124 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0124">Second idea</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0125 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0124 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0124">Second idea</h3>
 
 
 
@@ -2878,8 +2896,8 @@ Its text.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0127 b-card"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0126 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0126">Third idea</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0127 b-card"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0126 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0126">Third idea</h3>
 
 
 
@@ -2892,13 +2910,13 @@ Its text.
 The text sits on the right of the title: good for one short topic of 2 or 3 sentences.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-split"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0130 b-split-t"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0129 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0129">The title goes here</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0130 b-split-t"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0129 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0129">The title goes here</h3>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0131 b-split-b"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0131 b-split-b"><div class="kt-inside-inner-col">
 <p>The text sits on the right of the title: good for one short topic of 2 or 3 sentences.</p>
 </div></div>
 
@@ -2918,8 +2936,8 @@ Low value, low effort.
 Low value, high effort.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-matrix"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0134 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0133 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0133">Do first</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0134 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0133 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0133">Do first</h3>
 
 
 
@@ -2928,8 +2946,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0136 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0135 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0135">Plan it</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0136 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0135 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0135">Plan it</h3>
 
 
 
@@ -2938,8 +2956,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0138 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0137 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0137">Fit it in</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0138 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0137 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0137">Fit it in</h3>
 
 
 
@@ -2948,8 +2966,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0140 b-quad"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0139 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0139">Skip it</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0140 b-quad"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0139 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0139">Skip it</h3>
 
 
 
@@ -2968,9 +2986,9 @@ Low value, high effort.
 ### Buyers
 120 buy.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0148 b-funnel"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0143 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0142 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0142">Visitors</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0148 b-funnel"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0143 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0142 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0142">Visitors</h3>
 
 
 
@@ -2979,8 +2997,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0145 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0144 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0144">Sign-ups</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0145 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0144 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0144">Sign-ups</h3>
 
 
 
@@ -2989,8 +3007,8 @@ Low value, high effort.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0147 b-funnel-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0146 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0146">Buyers</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0147 b-funnel-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0146 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0146">Buyers</h3>
 
 
 
@@ -3010,7 +3028,7 @@ For a few sites.
 For many sites.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-plans"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0149 b-plan"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0149 b-plan"><div class="kt-inside-inner-col">
 <p class="b-label">Starter</p>
 
 
@@ -3024,7 +3042,7 @@ For many sites.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0150 b-plan is-best"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0150 b-plan is-best"><div class="kt-inside-inner-col">
 <p class="b-label">Growth</p>
 
 
@@ -3038,7 +3056,7 @@ For many sites.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0151 b-plan"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0151 b-plan"><div class="kt-inside-inner-col">
 <p class="b-label">Agency</p>
 
 
@@ -3057,14 +3075,14 @@ For many sites.
 The text that sits beside the picture.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-media"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0153 b-media-i"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0153 b-media-i"><div class="kt-inside-inner-col">
 <figure class="wp-block-image"><img src="https://example.com/wp-content/uploads/picture.png" alt="What the picture shows"></figure>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0155 b-media-t"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0154 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0154">Title next to the picture</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0155 b-media-t"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0154 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0154">Title next to the picture</h3>
 
 
 
@@ -3083,13 +3101,13 @@ Link your account.
 ### Test
 Send one message.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0163 b-rail"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0163 b-rail"><div class="kt-inside-inner-col">
 <p class="b-label">How to set it up</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0158 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0157 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0157">Install</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0158 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0157 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0157">Install</h3>
 
 
 
@@ -3098,8 +3116,8 @@ Send one message.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0160 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0159 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0159">Connect</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0160 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0159 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0159">Connect</h3>
 
 
 
@@ -3108,8 +3126,8 @@ Send one message.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0162 b-rail-step"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0161 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0161">Test</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0162 b-rail-step"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0161 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0161">Test</h3>
 
 
 
@@ -3135,32 +3153,32 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0169 b-process b-n5"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0164 b-proc-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0169 b-process b-n5"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0164 b-proc-step"><div class="kt-inside-inner-col">
 <p>Order placed</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0165 b-proc-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0165 b-proc-step"><div class="kt-inside-inner-col">
 <p>Payment checked</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0166 b-proc-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0166 b-proc-step"><div class="kt-inside-inner-col">
 <p>Packed</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0167 b-proc-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0167 b-proc-step"><div class="kt-inside-inner-col">
 <p>Shipped</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0168 b-proc-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0168 b-proc-step"><div class="kt-inside-inner-col">
 <p>Delivered</p>
 </div></div>
 </div></div>
@@ -3176,8 +3194,8 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0174 b-journey b-n4"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0170 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0174 b-journey b-n4"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0170 b-j-step"><div class="kt-inside-inner-col">
 <p class="b-j-t">Visit</p>
 
 
@@ -3187,7 +3205,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0171 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0171 b-j-step"><div class="kt-inside-inner-col">
 <p class="b-j-t">Sign up</p>
 
 
@@ -3197,7 +3215,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0172 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0172 b-j-step"><div class="kt-inside-inner-col">
 <p class="b-j-t">Try</p>
 
 
@@ -3207,7 +3225,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0173 b-j-step"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0173 b-j-step"><div class="kt-inside-inner-col">
 <p class="b-j-t">Buy</p>
 
 
@@ -3227,8 +3245,8 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0179 b-stairs b-n4"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0175 b-stair"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0179 b-stairs b-n4"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0175 b-stair"><div class="kt-inside-inner-col">
 <p class="b-st-t">Basic</p>
 
 
@@ -3238,7 +3256,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0176 b-stair"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0176 b-stair"><div class="kt-inside-inner-col">
 <p class="b-st-t">Better</p>
 
 
@@ -3248,7 +3266,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0177 b-stair"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0177 b-stair"><div class="kt-inside-inner-col">
 <p class="b-st-t">Smart</p>
 
 
@@ -3258,7 +3276,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0178 b-stair"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0178 b-stair"><div class="kt-inside-inner-col">
 <p class="b-st-t">Pro</p>
 
 
@@ -3277,8 +3295,8 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0183 b-chain"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0180 b-link"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0183 b-chain"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0180 b-link"><div class="kt-inside-inner-col">
 <p class="b-ch-t">WooCommerce</p>
 
 
@@ -3288,7 +3306,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0181 b-link"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0181 b-link"><div class="kt-inside-inner-col">
 <p class="b-ch-t">WordPress</p>
 
 
@@ -3298,7 +3316,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0182 b-link"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0182 b-link"><div class="kt-inside-inner-col">
 <p class="b-ch-t">The mail server</p>
 
 
@@ -3318,26 +3336,26 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0188 b-howto"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0184 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0188 b-howto"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0184 b-how-row"><div class="kt-inside-inner-col">
 <p>Go to <strong>Plugins → Add New Plugin</strong>.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0185 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0185 b-how-row"><div class="kt-inside-inner-col">
 <p>Search for your chosen plugin.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0186 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0186 b-how-row"><div class="kt-inside-inner-col">
 <p>Click <strong>Install Now</strong>.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0187 b-how-row"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0187 b-how-row"><div class="kt-inside-inner-col">
 <p>Select <strong>Activate</strong>.</p>
 </div></div>
 </div></div>
@@ -3352,8 +3370,8 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0192 b-fields"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0189 b-field"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0192 b-fields"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0189 b-field"><div class="kt-inside-inner-col">
 <p class="b-field-t">From Email</p>
 
 
@@ -3367,7 +3385,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0190 b-field"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0190 b-field"><div class="kt-inside-inner-col">
 <p class="b-field-t">From Name</p>
 
 
@@ -3381,7 +3399,7 @@ One sentence the whole post is built around.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0191 b-field"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0191 b-field"><div class="kt-inside-inner-col">
 <p class="b-field-t">Port</p>
 
 
@@ -3406,9 +3424,9 @@ DKIM adds a digital signature to every outgoing message.
 
 Receiving servers check it against a public key in your DNS.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0197 b-topics"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0194 b-topic"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0193 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0193">What is SPF?</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0197 b-topics"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0194 b-topic"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0193 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0193">What is SPF?</h3>
 
 
 
@@ -3421,8 +3439,8 @@ Receiving servers check it against a public key in your DNS.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0196 b-topic"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0195 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0195">What is DKIM?</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0196 b-topic"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0195 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0195">What is DKIM?</h3>
 
 
 
@@ -3438,7 +3456,7 @@ Receiving servers check it against a public key in your DNS.
 <section class="g-card" id="s58"><header><b>58. tip</b><details><summary>Markdown</summary><pre>::: tip Pro tip
 A tip with a green tick.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0198 b-tip"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0198 b-tip"><div class="kt-inside-inner-col">
 <p class="b-label">Pro tip</p>
 
 
@@ -3450,7 +3468,7 @@ A tip with a green tick.
 <section class="g-card" id="s59"><header><b>59. warning</b><details><summary>Markdown</summary><pre>::: warning Watch out
 A warning with an amber mark.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0199 b-warn"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0199 b-warn"><div class="kt-inside-inner-col">
 <p class="b-label">Watch out</p>
 
 
@@ -3462,7 +3480,7 @@ A warning with an amber mark.
 <section class="g-card" id="s60"><header><b>60. danger</b><details><summary>Markdown</summary><pre>::: danger Never do this
 A serious warning with a red mark.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0200 b-danger"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0200 b-danger"><div class="kt-inside-inner-col">
 <p class="b-label">Never do this</p>
 
 
@@ -3476,7 +3494,7 @@ Does it work with any theme?
 
 Yes. It uses the theme's own colours and fonts.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0201 b-qa"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0201 b-qa"><div class="kt-inside-inner-col">
 <p class="b-qa-mark">?</p>
 
 
@@ -3495,7 +3513,7 @@ Yes. It uses the theme's own colours and fonts.
 - [10 fixes](#fixes)
 - [Checklist](#checklist)
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0202 b-guide"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0202 b-guide"><div class="kt-inside-inner-col">
 <p class="b-label">In this guide</p>
 
 
@@ -3521,7 +3539,7 @@ Yes. It uses the theme's own colours and fonts.
 - Visitors submit contact forms, but your team never receives their inquiries.
 - Website administrators remain unaware of important activities.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0203 b-impacts"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0203 b-impacts"><div class="kt-inside-inner-col">
 <p class="b-imp">Customers don't receive order confirmations and start contacting support.</p>
 
 
@@ -3561,18 +3579,18 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 `Inbox` `Spam` `Rejected`
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0217 b-stages"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0217 b-stages"><div class="kt-inside-inner-col">
 <p class="b-legend"><span class="b-lg b-lg-1">Inside WordPress</span> <span class="b-lg b-lg-2">Outside WordPress</span></p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0216 b-stage-grid"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0205 b-stagecard"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0216 b-stage-grid"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0205 b-stagecard"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 1</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0204 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0204">An action happens</h3>
+<h3 class="kt-adv-headingbe4a2d0_0204 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0204">An action happens</h3>
 
 
 
@@ -3581,12 +3599,12 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0207 b-stagecard"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0207 b-stagecard"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 2</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0206 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0206">WordPress generates an email</h3>
+<h3 class="kt-adv-headingbe4a2d0_0206 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0206">WordPress generates an email</h3>
 
 
 
@@ -3595,12 +3613,12 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0209 b-stagecard"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0209 b-stagecard"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 3</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0208 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0208">The message enters the sending process</h3>
+<h3 class="kt-adv-headingbe4a2d0_0208 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0208">The message enters the sending process</h3>
 
 
 
@@ -3609,12 +3627,12 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0211 b-stagecard is-out"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0211 b-stagecard is-out"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 4</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0210 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0210">The sending server processes it</h3>
+<h3 class="kt-adv-headingbe4a2d0_0210 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0210">The sending server processes it</h3>
 
 
 
@@ -3623,12 +3641,12 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0213 b-stagecard is-out"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0213 b-stagecard is-out"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 5</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0212 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0212">The recipient's server evaluates it</h3>
+<h3 class="kt-adv-headingbe4a2d0_0212 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0212">The recipient's server evaluates it</h3>
 
 
 
@@ -3637,12 +3655,12 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0215 b-stagecard is-out"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0215 b-stagecard is-out"><div class="kt-inside-inner-col">
 <p class="b-stage-n">Stage 6</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0214 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0214">The message reaches its destination</h3>
+<h3 class="kt-adv-headingbe4a2d0_0214 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0214">The message reaches its destination</h3>
 
 
 
@@ -3661,7 +3679,7 @@ It may appear in the inbox, the spam folder, or be rejected.
 
 A successful return does not mean the recipient received the message. It means the sending method processed the request without reporting an error.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0218 b-codenote"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0218 b-codenote"><div class="kt-inside-inner-col">
 <p class="b-codenote-h"><code>wp_mail()</code> returns <strong>true</strong></p>
 
 
@@ -3683,13 +3701,13 @@ The sending domain cannot be properly authenticated.
 ### Plugin conflicts · Plugins
 Another plugin interferes with email generation or sending.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0227 b-causes"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0220 b-cause"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0227 b-causes"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0220 b-cause"><div class="kt-inside-inner-col">
 <p class="b-cause-tag">Connection</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0219 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0219">Incorrect SMTP settings</h3>
+<h3 class="kt-adv-headingbe4a2d0_0219 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0219">Incorrect SMTP settings</h3>
 
 
 
@@ -3698,12 +3716,12 @@ Another plugin interferes with email generation or sending.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0222 b-cause"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0222 b-cause"><div class="kt-inside-inner-col">
 <p class="b-cause-tag">Hosting</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0221 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0221">Hosting restrictions</h3>
+<h3 class="kt-adv-headingbe4a2d0_0221 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0221">Hosting restrictions</h3>
 
 
 
@@ -3712,12 +3730,12 @@ Another plugin interferes with email generation or sending.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0224 b-cause"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0224 b-cause"><div class="kt-inside-inner-col">
 <p class="b-cause-tag">Authentication</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0223 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0223">Missing SPF or DKIM</h3>
+<h3 class="kt-adv-headingbe4a2d0_0223 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0223">Missing SPF or DKIM</h3>
 
 
 
@@ -3726,12 +3744,12 @@ Another plugin interferes with email generation or sending.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0226 b-cause"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0226 b-cause"><div class="kt-inside-inner-col">
 <p class="b-cause-tag">Plugins</p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0225 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0225">Plugin conflicts</h3>
+<h3 class="kt-adv-headingbe4a2d0_0225 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0225">Plugin conflicts</h3>
 
 
 
@@ -3744,13 +3762,13 @@ Another plugin interferes with email generation or sending.
 - If emails reach one provider but not another, investigate recipient-side filtering, authentication and sender reputation.
 - If nobody receives emails, investigate the WordPress sending configuration first.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0231 b-ifthen"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0231 b-ifthen"><div class="kt-inside-inner-col">
 <p class="b-ifthen-t">What the result tells you:</p>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0230 b-if-grid"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0228 b-if-card"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0230 b-if-grid"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0228 b-if-card"><div class="kt-inside-inner-col">
 <p class="b-if">If</p>
 
 
@@ -3760,7 +3778,7 @@ Another plugin interferes with email generation or sending.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0229 b-if-card"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0229 b-if-card"><div class="kt-inside-inner-col">
 <p class="b-if">If</p>
 
 
@@ -3792,13 +3810,13 @@ Investigate the form plugin and its email configuration.
 
 Nothing to fix: keep monitoring.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0240 b-outcomes"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0233 b-out is-bad"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0240 b-outcomes"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0233 b-out is-bad"><div class="kt-inside-inner-col">
 <p class="b-out-st"><span class="b-st b-st-no">✕ Test</span></p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0232 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0232">Test email fails</h3>
+<h3 class="kt-adv-headingbe4a2d0_0232 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0232">Test email fails</h3>
 
 
 
@@ -3811,12 +3829,12 @@ Nothing to fix: keep monitoring.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0235 b-out is-mid"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0235 b-out is-mid"><div class="kt-inside-inner-col">
 <p class="b-out-st"><span class="b-st b-st-ok">✓ Test</span> <span class="b-st b-st-no">✕ Inbox</span></p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0234 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0234">Test succeeds but no email arrives</h3>
+<h3 class="kt-adv-headingbe4a2d0_0234 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0234">Test succeeds but no email arrives</h3>
 
 
 
@@ -3829,12 +3847,12 @@ Nothing to fix: keep monitoring.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0237 b-out is-info"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0237 b-out is-info"><div class="kt-inside-inner-col">
 <p class="b-out-st"><span class="b-st b-st-ok">✓ Test</span> <span class="b-st b-st-ok">✓ Inbox</span> <span class="b-st b-st-no">✕ Forms</span></p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0236 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0236">Test email arrives but contact forms fail</h3>
+<h3 class="kt-adv-headingbe4a2d0_0236 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0236">Test email arrives but contact forms fail</h3>
 
 
 
@@ -3847,12 +3865,12 @@ Nothing to fix: keep monitoring.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0239 b-out"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0239 b-out"><div class="kt-inside-inner-col">
 <p class="b-out-st"><span class="b-st b-st-ok">✓ Test</span> <span class="b-st b-st-ok">✓ Inbox</span> <span class="b-st b-st-ok">✓ Forms</span></p>
 
 
 
-<h3 class="kt-adv-headingb81f9d1_0238 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0238">Everything arrives</h3>
+<h3 class="kt-adv-headingbe4a2d0_0238 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0238">Everything arrives</h3>
 
 
 
@@ -3877,7 +3895,7 @@ WordPress → SMTP service → ✉
 Uses a configured external email connection to handle sending.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-routes"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0241 b-route"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0241 b-route"><div class="kt-inside-inner-col">
 <p class="b-route-t">Default WordPress email sending</p>
 
 
@@ -3891,7 +3909,7 @@ Uses a configured external email connection to handle sending.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0242 b-route is-best"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0242 b-route is-best"><div class="kt-inside-inner-col">
 <p class="b-route-t">SMTP-based email sending</p>
 
 
@@ -3914,44 +3932,44 @@ Uses a configured external email connection to handle sending.
 6. Save the connection.
 7. Send a test email.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0251 b-numgrid"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0244 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0251 b-numgrid"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0244 b-ng"><div class="kt-inside-inner-col">
 <p>Install and activate an SMTP plugin.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0245 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0245 b-ng"><div class="kt-inside-inner-col">
 <p>Open its connection settings.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0246 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0246 b-ng"><div class="kt-inside-inner-col">
 <p>Select SMTP or your provider's connection method.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0247 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0247 b-ng"><div class="kt-inside-inner-col">
 <p>Enter the required credentials.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0248 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0248 b-ng"><div class="kt-inside-inner-col">
 <p>Configure the sender name and email address.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0249 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0249 b-ng"><div class="kt-inside-inner-col">
 <p>Save the connection.</p>
 </div></div>
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0250 b-ng"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0250 b-ng"><div class="kt-inside-inner-col">
 <p>Send a test email.</p>
 </div></div>
 </div></div>
@@ -3964,7 +3982,7 @@ Host: _dmarc.example.com
 Value: v=DMARC1; p=none; rua=mailto:dmarc@example.com
 ```
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0252 b-recordwin"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0252 b-recordwin"><div class="kt-inside-inner-col">
 <p class="b-record-t">DNS record</p>
 
 
@@ -3978,7 +3996,7 @@ Value: v=DMARC1; p=none; rua=mailto:dmarc@example.com
 <section class="g-card" id="s72"><header><b>72. important</b><details><summary>Markdown</summary><pre>::: important Important
 Don't create multiple SPF records for the same domain. Update the existing SPF policy rather than publishing a separate one.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0253 b-important"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0253 b-important"><div class="kt-inside-inner-col">
 <p class="b-label">Important</p>
 
 
@@ -3993,7 +4011,7 @@ Don't create multiple SPF records for the same domain. Update the existing SPF p
 - Which SMTP ports are supported?
 - Are there outgoing email limits?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0254 b-ticket"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0254 b-ticket"><div class="kt-inside-inner-col">
 <p class="b-ticket-h"><strong>New support ticket</strong> <span class="b-ticket-to">To: Hosting support</span></p>
 
 
@@ -4025,7 +4043,7 @@ A good form collects the right information from the right person with the least 
 - Button styling
 - Completed order emails (off)
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0255 b-toggles"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0255 b-toggles"><div class="kt-inside-inner-col">
 <p class="b-toggles-h"><span>Form appearance</span><span>Settings</span></p>
 
 
@@ -4057,7 +4075,7 @@ Adds a signature that receiving servers can verify.
 Tells servers how to handle messages that fail the checks.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content"><div class="kb-row-layout-wrap b-trio"><div class="kt-row-column-wrap" style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr))">
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0256 b-trio-c"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0256 b-trio-c"><div class="kt-inside-inner-col">
 <p class="b-trio-a">SPF</p>
 
 
@@ -4071,7 +4089,7 @@ Tells servers how to handle messages that fail the checks.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0257 b-trio-c"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0257 b-trio-c"><div class="kt-inside-inner-col">
 <p class="b-trio-a">DKIM</p>
 
 
@@ -4085,7 +4103,7 @@ Tells servers how to handle messages that fail the checks.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0258 b-trio-c"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0258 b-trio-c"><div class="kt-inside-inner-col">
 <p class="b-trio-a">DMARC</p>
 
 
@@ -4105,8 +4123,8 @@ Tells servers how to handle messages that fail the checks.
 - **Provider acceptance** — Did the provider accept the request?
 - **Inbox placement** — Did the message reach the inbox or spam folder?
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0264 b-checkpoints"><div class="kt-inside-inner-col">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0260 b-cp"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0264 b-checkpoints"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0260 b-cp"><div class="kt-inside-inner-col">
 <p class="b-cp-t">Email generation</p>
 
 
@@ -4116,7 +4134,7 @@ Tells servers how to handle messages that fail the checks.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0261 b-cp"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0261 b-cp"><div class="kt-inside-inner-col">
 <p class="b-cp-t">Sending connection</p>
 
 
@@ -4126,7 +4144,7 @@ Tells servers how to handle messages that fail the checks.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0262 b-cp"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0262 b-cp"><div class="kt-inside-inner-col">
 <p class="b-cp-t">Provider acceptance</p>
 
 
@@ -4136,7 +4154,7 @@ Tells servers how to handle messages that fail the checks.
 
 
 
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0263 b-cp"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0263 b-cp"><div class="kt-inside-inner-col">
 <p class="b-cp-t">Inbox placement</p>
 
 
@@ -4152,7 +4170,7 @@ Tells servers how to handle messages that fail the checks.
 - Account suspension or verification notices.
 - SMTP authentication failures.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0265 b-dash"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0265 b-dash"><div class="kt-inside-inner-col">
 <p class="b-dash-h"><span>Provider dashboard</span><span>Check for</span></p>
 
 
@@ -4178,8 +4196,8 @@ Tells servers how to handle messages that fail the checks.
 - The second thing to remember.
 - The third thing to remember.
 :::</pre></details></header><div class="sp"><article class="sp-content entry-content">
-<div class="wp-block-kadence-column kadence-columnb81f9d1_0267 b-takeaways"><div class="kt-inside-inner-col">
-<h3 class="kt-adv-headingb81f9d1_0266 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb81f9d1_0266">Key takeaways</h3>
+<div class="wp-block-kadence-column kadence-columnbe4a2d0_0267 b-takeaways"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-headingbe4a2d0_0266 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingbe4a2d0_0266">Key takeaways</h3>
 
 
 
