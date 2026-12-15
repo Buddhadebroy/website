@@ -73,78 +73,96 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .chk{width:18px;height:18px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
 .chk svg{width:10px;height:10px}
 
-/* Hero graphic (sample): the classroom walls open and one lesson reaches learners everywhere.
-   Everything is sized in container units (cqw) so the stage scales as one piece. */
-.hx{position:relative;width:100%;max-width:600px;margin-left:auto;aspect-ratio:1/1;container-type:inline-size;border-radius:28px;overflow:hidden;
-  background:radial-gradient(60% 50% at 50% 46%,rgba(255,108,48,.28),transparent 70%),radial-gradient(50% 40% at 100% 100%,rgba(4,92,180,.45),transparent 70%),linear-gradient(160deg,#16203a,#0b0a1c 70%);
-  box-shadow:0 40px 80px -30px rgba(7,6,20,.55),inset 0 0 0 1px rgba(255,255,255,.06)}
-.hx::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.09) 1px,transparent 1px);background-size:4cqw 4cqw;mask-image:radial-gradient(circle at 50% 46%,#000 20%,transparent 75%)}
-.hx-svg{position:absolute;inset:0;width:100%;height:100%}
-.hx-svg .orb{fill:none;stroke:rgba(255,255,255,.14);stroke-width:.25;stroke-dasharray:1 1.6}
-.hx-svg .beam{fill:none;stroke:rgba(255,180,143,.16);stroke-width:.25}
-.hx-svg .spark{fill:#ffb48f;filter:drop-shadow(0 0 1.2px #ff6c30)}
-.hx-svg .beam:nth-of-type(2){animation-delay:-.8s}.hx-svg .beam:nth-of-type(3){animation-delay:-1.6s}.hx-svg .beam:nth-of-type(4){animation-delay:-2.4s}.hx-svg .beam:nth-of-type(5){animation-delay:-1.2s}.hx-svg .beam:nth-of-type(6){animation-delay:-2s}
-.hx-svg .pulse{fill:none;stroke:#ff6c30;stroke-width:.35;transform-origin:50px 46px;animation:hxpulse 3.6s ease-out infinite;opacity:0}
-.hx-svg .pulse.b{animation-delay:1.2s;stroke:#4aa3ff}.hx-svg .pulse.c{animation-delay:2.4s}
-/* classroom: walls that break open */
-.hx-room{position:absolute;left:50%;top:46%;width:52cqw;height:40cqw;transform:translate(-50%,-50%);z-index:2}
-.hx-room i{position:absolute;background:rgba(255,255,255,.55);border-radius:1cqw;animation-duration:7s;animation-iteration-count:infinite;animation-timing-function:cubic-bezier(.6,0,.2,1)}
-.hx-room .wt{left:0;right:0;top:0;height:.5cqw;animation-name:wt}.hx-room .wb{left:0;right:0;bottom:0;height:.5cqw;animation-name:wb}
-.hx-room .wl{top:0;bottom:0;left:0;width:.5cqw;animation-name:wl}.hx-room .wr{top:0;bottom:0;right:0;width:.5cqw;animation-name:wr}
-.hx-board{position:absolute;left:50%;top:46%;width:44cqw;transform:translate(-50%,-50%);z-index:3}
-.hx-frame{background:linear-gradient(160deg,#2a3b39,#15211f);border:1.4cqw solid #9a6a45;border-radius:2cqw;padding:3cqw 3.2cqw 3.6cqw;box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.6);position:relative}
-.hx-frame small{display:block;font-size:2.1cqw;font-weight:800;letter-spacing:.1em;color:#ffb48f;text-transform:uppercase}
-.hx-chalk{font-size:4cqw;font-weight:700;font-style:italic;color:#f2f5f1;line-height:1.35;white-space:nowrap;overflow:hidden;width:0;animation:write 7s steps(13) infinite}
-.hx-chalk.l2{font-size:2.8cqw;font-weight:600;opacity:.85;animation-name:write2}
-.hx-frame::after{content:"";position:absolute;left:8%;right:8%;bottom:-2.6cqw;height:1.2cqw;border-radius:.6cqw;background:#7a5235}
-.hx-you{position:absolute;left:50%;top:100%;transform:translate(-50%,3.8cqw);display:flex;align-items:center;gap:1.4cqw;background:#fff;border-radius:99px;padding:.8cqw 2.2cqw .8cqw .8cqw;font-size:2.4cqw;font-weight:800;color:var(--ink);white-space:nowrap;box-shadow:0 2cqw 4cqw -1.5cqw rgba(0,0,0,.5)}
-.hx-you b{width:5cqw;height:5cqw;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:2cqw}
-.hx-you em{font-style:normal;font-size:2cqw;font-weight:700;color:var(--ok);display:inline-flex;align-items:center;gap:.8cqw}
-.hx-you em::before{content:"";width:1.4cqw;height:1.4cqw;border-radius:50%;background:var(--ok);animation:hxblink 1.4s infinite}
-/* orbiting learners */
-.hx-orbit{position:absolute;left:50%;top:46%;width:0;height:0;z-index:4;animation:spin 36s linear infinite}
-.hx-orbit.o2{animation-duration:52s;animation-direction:reverse}
-.hx-orbit span{position:absolute;left:0;top:0;width:7cqw;height:7cqw;margin:-3.5cqw 0 0 -3.5cqw;transform:rotate(var(--a)) translate(var(--r)) rotate(calc(-1 * var(--a)))}
-.hx-orbit span i{display:grid;place-items:center;width:100%;height:100%;border-radius:50%;font-style:normal;font-size:2.2cqw;font-weight:800;color:#fff;border:.5cqw solid rgba(255,255,255,.9);box-shadow:0 1.5cqw 3cqw -1cqw rgba(0,0,0,.6);animation:spin 36s linear infinite reverse}
-.hx-orbit.o2 span i{animation-duration:52s;animation-direction:normal}
-.hx-orbit span.ic i{border-radius:2cqw;background:#fff!important;color:var(--p)}
-.hx-orbit span.ic svg{width:3.6cqw;height:3.6cqw}
-/* chips */
-.hx-chip{position:absolute;z-index:6;display:flex;align-items:center;gap:1.4cqw;background:rgba(255,255,255,.1);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.18);color:#fff;border-radius:99px;padding:1.3cqw 2.4cqw;font-size:2.4cqw;font-weight:700}
-.hx-chip.k1{left:4%;top:4%}
-.hx-chip.k2{right:4%;top:4%}
-.hx-live{display:inline-flex;align-items:center;gap:.9cqw;font-weight:800;color:#ff8f8f;letter-spacing:.06em}
-.hx-live::before{content:"";width:1.6cqw;height:1.6cqw;border-radius:50%;background:#ff5a5a;animation:hxblink 1.2s infinite}
-@property --n{syntax:"<integer>";initial-value:0;inherits:false}
-.hx-count{--n:0;counter-reset:n var(--n);animation:count 3s .3s cubic-bezier(.2,.8,.2,1) forwards;font-weight:800;color:#ffb48f}
-.hx-count::after{content:counter(n)}
-/* notification slot */
-.hx-toasts{position:absolute;left:50%;bottom:5%;transform:translateX(-50%);width:62cqw;height:12cqw;z-index:6}
-.hx-t{position:absolute;inset:0;display:flex;align-items:center;gap:2cqw;background:#fff;border-radius:3cqw;padding:0 2.6cqw;box-shadow:0 3cqw 6cqw -2cqw rgba(0,0,0,.6);opacity:0;animation:toast 9s infinite}
-.hx-t:nth-child(2){animation-delay:3s}.hx-t:nth-child(3){animation-delay:6s}
-.hx-t b{width:7cqw;height:7cqw;border-radius:2cqw;display:grid;place-items:center;flex:none;font-size:3cqw}
-.hx-t b svg{width:3.8cqw;height:3.8cqw}
-.hx-t p{font-size:2.7cqw;font-weight:800;color:var(--ink);line-height:1.25}
-.hx-t small{display:block;font-size:2.2cqw;font-weight:600;color:var(--mut)}
-.hx-t em{margin-left:auto;font-style:normal;font-size:2cqw;font-weight:700;color:var(--mut)}
-.hx-cap{position:absolute;right:3.4%;bottom:1.6%;z-index:6;font-size:1.8cqw;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.45)}
-@keyframes spin{to{transform:rotate(360deg)}}
-@keyframes beam{from{stroke-dashoffset:66}to{stroke-dashoffset:0}}
-@keyframes hxpulse{0%{transform:scale(.5);opacity:.7}100%{transform:scale(1.8);opacity:0}}
-@keyframes hxblink{50%{opacity:.25}}
-@keyframes count{to{--n:128}}
-@keyframes write{0%,4%{width:0}26%,88%{width:100%}100%{width:100%;opacity:0}}
-@keyframes write2{0%,26%{width:0}46%,88%{width:100%}100%{width:100%;opacity:0}}
-@keyframes wt{0%,40%{transform:none;opacity:1}62%{transform:translateY(-14cqw) rotate(-6deg);opacity:0}92%{transform:none;opacity:0}100%{opacity:1}}
-@keyframes wb{0%,40%{transform:none;opacity:1}62%{transform:translateY(14cqw) rotate(5deg);opacity:0}92%{transform:none;opacity:0}100%{opacity:1}}
-@keyframes wl{0%,40%{transform:none;opacity:1}62%{transform:translateX(-14cqw) rotate(8deg);opacity:0}92%{transform:none;opacity:0}100%{opacity:1}}
-@keyframes wr{0%,40%{transform:none;opacity:1}62%{transform:translateX(14cqw) rotate(-7deg);opacity:0}92%{transform:none;opacity:0}100%{opacity:1}}
-@keyframes toast{0%{opacity:0;transform:translateY(40%) scale(.96)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-30%) scale(.96)}}
+/* Hero graphic (sample): your branded academy, on every screen.
+   A clean product composition on a soft animated colour mesh. Sized in container units so it scales as one piece. */
+.hz{position:relative;width:100%;max-width:600px;margin-left:auto;aspect-ratio:600/560;container-type:inline-size;font-size:2.3cqw}
+.hz-mesh{position:absolute;left:9%;right:3%;top:5%;bottom:6%;border-radius:6cqw;overflow:hidden;background:#fff5ee;box-shadow:inset 0 0 0 1px rgba(255,255,255,.7)}
+.hz-mesh i{position:absolute;border-radius:50%;filter:blur(6cqw);opacity:.9;animation:drift 18s ease-in-out infinite alternate}
+.hz-mesh i:nth-child(1){width:60cqw;height:60cqw;left:-12cqw;top:-18cqw;background:#ffc6a3}
+.hz-mesh i:nth-child(2){width:52cqw;height:52cqw;right:-14cqw;top:8cqw;background:#9cc6f2;animation-delay:-6s}
+.hz-mesh i:nth-child(3){width:46cqw;height:46cqw;left:18cqw;bottom:-22cqw;background:#ffd8b8;animation-delay:-12s}
+.hz-mesh::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(15,23,42,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.05) 1px,transparent 1px);background-size:5cqw 5cqw;mask-image:linear-gradient(180deg,transparent,#000 30%,#000 70%,transparent)}
+.hz-card{position:absolute;background:#fff;border-radius:3cqw;box-shadow:0 .3cqw .8cqw rgba(15,23,42,.06),0 4cqw 9cqw -3cqw rgba(15,23,42,.28)}
+/* browser */
+.hz-win{left:0;top:11cqw;width:72cqw;overflow:hidden;animation:rise .9s .1s cubic-bezier(.2,.8,.2,1) both}
+.hz-bar{display:flex;align-items:center;gap:1cqw;padding:1.8cqw 2.4cqw;border-bottom:1px solid #f0ece4}
+.hz-bar i{width:1.4cqw;height:1.4cqw;border-radius:50%;background:#e8e3da}
+.hz-bar span{margin-left:1.6cqw;display:flex;align-items:center;gap:1cqw;font-size:1.9cqw;font-weight:600;color:var(--mut);background:#f7f5f0;border-radius:99px;padding:.5cqw 2cqw}
+.hz-bar span::before{content:"";width:1.3cqw;height:1.5cqw;border-radius:.3cqw;border:.35cqw solid #14915a;border-top-width:.5cqw}
+.hz-body{padding:2.4cqw}
+.hz-video{position:relative;height:27cqw;border-radius:2cqw;overflow:hidden;background:linear-gradient(140deg,#0f172a,#1b2a4a 60%,#23407a)}
+.hz-video svg{position:absolute;inset:0;width:100%;height:100%}
+.hz-video .grid line{stroke:rgba(255,255,255,.08);stroke-width:.4}
+.hz-video .area{fill:url(#hzA)}
+.hz-video .line{fill:none;stroke:#ff8a55;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:140;animation:draw 6s ease-in-out infinite}
+.hz-video .pt{fill:#fff;stroke:#ff6c30;stroke-width:1;animation:ptin 6s ease-in-out infinite}
+.hz-play{position:absolute;left:50%;top:50%;width:8.4cqw;height:8.4cqw;margin:-4.2cqw 0 0 -4.2cqw;border-radius:50%;background:rgba(255,255,255,.16);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);display:grid;place-items:center}
+.hz-play::before{content:"";position:absolute;inset:-1.4cqw;border-radius:50%;border:1px solid rgba(255,255,255,.3);animation:ping 2.6s ease-out infinite}
+.hz-play::after{content:"";border-left:2.4cqw solid #fff;border-top:1.5cqw solid transparent;border-bottom:1.5cqw solid transparent;margin-left:.6cqw}
+.hz-vtag{position:absolute;left:2cqw;top:2cqw;font-size:1.7cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.14);border-radius:99px;padding:.5cqw 1.6cqw}
+.hz-time{position:absolute;left:2cqw;right:2cqw;bottom:1.8cqw;height:.7cqw;border-radius:99px;background:rgba(255,255,255,.2);overflow:hidden}
+.hz-time b{display:block;height:100%;width:0;background:#ff6c30;border-radius:99px;animation:fill 6s linear infinite}
+.hz-head{display:flex;align-items:flex-end;justify-content:space-between;margin:2.2cqw 0 1.6cqw}
+.hz-head h4{font-size:3cqw;font-weight:800;color:var(--ink);letter-spacing:-.02em;line-height:1.2}
+.hz-head small{display:block;font-size:1.9cqw;font-weight:600;color:var(--mut);margin-top:.3cqw}
+.hz-head span{font-size:1.9cqw;font-weight:800;color:var(--p);background:var(--p-50);border-radius:99px;padding:.6cqw 1.8cqw;white-space:nowrap}
+.hz-list{display:grid;gap:1cqw}
+.hz-row{display:flex;align-items:center;gap:1.6cqw;padding:1.2cqw 1.4cqw;border-radius:1.6cqw;background:#faf8f4;font-size:2.1cqw;font-weight:700;color:var(--ink)}
+.hz-row em{margin-left:auto;font-style:normal;font-size:1.8cqw;font-weight:600;color:var(--mut)}
+.hz-ck{width:3.2cqw;height:3.2cqw;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--ok);color:#fff}
+.hz-ck svg{width:1.8cqw;height:1.8cqw}
+.hz-row.now{background:#fff;box-shadow:inset 0 0 0 1px var(--p-200)}
+.hz-row.now .hz-ck{background:var(--p-50);color:var(--p);box-shadow:inset 0 0 0 .4cqw var(--p)}
+.hz-row.now .hz-ck::after{content:"";width:1.2cqw;height:1.2cqw;border-radius:50%;background:var(--p);animation:hzblink 1.4s infinite}
+.hz-row .mini{margin-left:auto;width:12cqw;height:.8cqw;border-radius:99px;background:var(--p-100);overflow:hidden}
+.hz-row .mini b{display:block;height:100%;width:0;background:var(--p);animation:fill 6s linear infinite}
+/* phone */
+.hz-phone{position:absolute;right:0;top:27cqw;width:27cqw;padding:1cqw;border-radius:5cqw;background:#0f172a;box-shadow:0 5cqw 9cqw -3cqw rgba(15,23,42,.55);animation:rise .9s .35s cubic-bezier(.2,.8,.2,1) both}
+.hz-scr{background:#fff;border-radius:4cqw;padding:3.4cqw 2.4cqw 2.6cqw;text-align:center;position:relative;overflow:hidden}
+.hz-scr::before{content:"";position:absolute;left:50%;top:1.2cqw;width:8cqw;height:1.4cqw;margin-left:-4cqw;border-radius:99px;background:#0f172a}
+.hz-scr small{display:block;font-size:1.6cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p);margin-top:1.4cqw}
+.hz-scr h5{font-size:2.3cqw;font-weight:800;color:var(--ink);line-height:1.25;margin:.6cqw 0 2cqw}
+.hz-ring{position:relative;width:15cqw;height:15cqw;margin:0 auto}
+.hz-ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.hz-ring circle{fill:none;stroke-width:3.2}
+.hz-ring .bg{stroke:var(--p-100)}
+.hz-ring .fg{stroke:url(#hzR);stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:ring 6s cubic-bezier(.4,0,.2,1) infinite}
+.hz-ring b{position:absolute;inset:0;display:grid;place-items:center;font-size:3.4cqw;font-weight:800;color:var(--ink)}
+.hz-ring b span{display:block;font-size:1.5cqw;font-weight:600;color:var(--mut);margin-top:-.6cqw}
+.hz-cta{margin-top:2.4cqw;font-size:1.9cqw;font-weight:800;color:#fff;background:var(--p);border-radius:1.6cqw;padding:1.3cqw 0}
+.hz-dots{display:flex;justify-content:center;gap:.8cqw;margin-top:1.8cqw}
+.hz-dots i{width:1cqw;height:1cqw;border-radius:50%;background:#e8e3da}.hz-dots i:first-child{width:3cqw;border-radius:99px;background:var(--ink)}
+/* floating chips */
+.hz-live{position:absolute;right:6cqw;top:3cqw;display:flex;align-items:center;gap:1.4cqw;padding:1.2cqw 2cqw 1.2cqw 1.2cqw;border-radius:99px;background:#fff;box-shadow:0 3cqw 6cqw -2.5cqw rgba(15,23,42,.35);font-size:2cqw;font-weight:700;color:var(--ink);animation:rise .9s .6s cubic-bezier(.2,.8,.2,1) both,bob 7s 1.5s ease-in-out infinite}
+.hz-avs{display:flex}
+.hz-avs i{width:4cqw;height:4cqw;border-radius:50%;border:.45cqw solid #fff;margin-left:-1.3cqw;display:grid;place-items:center;font-style:normal;font-size:1.4cqw;font-weight:800;color:#fff}
+.hz-avs i:first-child{margin-left:0}
+.hz-live b{display:inline-flex;align-items:center;gap:.8cqw;color:#e0412c;font-size:1.7cqw;letter-spacing:.08em}
+.hz-live b::before{content:"";width:1.2cqw;height:1.2cqw;border-radius:50%;background:#e0412c;box-shadow:0 0 0 0 rgba(224,65,44,.5);animation:livepulse 1.6s infinite}
+.hz-toasts{position:absolute;left:5cqw;bottom:0;width:52cqw;height:10cqw}
+.hz-t{position:absolute;inset:0;display:flex;align-items:center;gap:1.8cqw;padding:0 2.2cqw;background:rgba(15,23,42,.92);backdrop-filter:blur(10px);border-radius:2.6cqw;color:#fff;box-shadow:0 4cqw 8cqw -3cqw rgba(15,23,42,.6);opacity:0;animation:toast 9s infinite}
+.hz-t:nth-child(2){animation-delay:3s}.hz-t:nth-child(3){animation-delay:6s}
+.hz-t b{width:6cqw;height:6cqw;border-radius:1.8cqw;display:grid;place-items:center;flex:none;font-size:2.6cqw;font-weight:800}
+.hz-t b svg{width:3cqw;height:3cqw}
+.hz-t p{font-size:2.2cqw;font-weight:800;line-height:1.25}
+.hz-t small{display:block;font-size:1.8cqw;font-weight:600;color:#aab3c5}
+.hz-t em{margin-left:auto;font-style:normal;font-size:1.7cqw;color:#8a93a6;font-weight:700}
+.hz-cap{position:absolute;right:4.5%;bottom:7.5%;font-size:1.6cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(15,23,42,.35)}
+@keyframes drift{0%{transform:translate(0,0) scale(1)}50%{transform:translate(4cqw,3cqw) scale(1.08)}100%{transform:translate(-3cqw,5cqw) scale(.95)}}
+@keyframes rise{from{opacity:0;transform:translateY(4cqw)}to{opacity:1;transform:none}}
+@keyframes draw{0%{stroke-dashoffset:140}45%,85%{stroke-dashoffset:0}100%{stroke-dashoffset:0;opacity:0}}
+@keyframes ptin{0%,40%{opacity:0}48%,85%{opacity:1}100%{opacity:0}}
+@keyframes fill{from{width:0}to{width:100%}}
+@keyframes ring{0%{stroke-dashoffset:100}55%,85%{stroke-dashoffset:32}100%{stroke-dashoffset:32;opacity:.0}}
+@keyframes ping{0%{transform:scale(.85);opacity:.9}100%{transform:scale(1.35);opacity:0}}
+@keyframes hzblink{50%{opacity:.3}}
+@keyframes livepulse{70%{box-shadow:0 0 0 1.2cqw rgba(224,65,44,0)}100%{box-shadow:0 0 0 0 rgba(224,65,44,0)}}
+@keyframes toast{0%{opacity:0;transform:translateY(30%)}5%,30%{opacity:1;transform:none}36%,100%{opacity:0;transform:translateY(-20%)}}
 @media (prefers-reduced-motion:reduce){
-  .hx *,.hx *::before,.hx *::after{animation:none!important}
-  .hx-chalk{width:100%}.hx-t:first-child{opacity:1}.hx-count{--n:128}.hx-room{display:none}.hero h1 .hl::after{animation:none}
+  .hz *,.hz *::before,.hz *::after{animation:none!important}
+  .hz-t:first-child{opacity:1}.hz-video .line{stroke-dashoffset:0}.hz-video .pt{opacity:1}.hz-ring .fg{stroke-dashoffset:32}.hz-time b,.hz-row .mini b{width:60%}
 }
-@media (max-width:1080px){.hero-in{grid-template-columns:1fr;gap:40px}.hx{margin:0 auto}}
+@media (max-width:1080px){.hero-in{grid-template-columns:1fr;gap:40px}.hz{margin:0 auto}}
 
 /* Product scene */
 .scene-sec{padding:40px 0 96px;background:linear-gradient(180deg,#fff 0%,#fff 100%)}
@@ -382,25 +400,45 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You keep every payment</li>
       </ul>
       </div>
-      <div class="hx" role="img" aria-label="Sample animation: the four walls of a classroom break open, a lesson is written on the chalkboard, and learners orbit around it while notifications appear: a course payment paid to you, a certificate earned and a lesson replayed late at night.">
-        <svg class="hx-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ff6c30" stop-opacity="0"/><stop offset="1" stop-color="#ffb48f"/></linearGradient></defs>
-          <circle class="pulse" cx="50" cy="46" r="20"/><circle class="pulse b" cx="50" cy="46" r="20"/><circle class="pulse c" cx="50" cy="46" r="20"/>
-          <circle class="orb" cx="50" cy="46" r="31"/><circle class="orb" cx="50" cy="46" r="40"/><path class="beam" d="M50 46 L 8 10"/><path class="beam" d="M50 46 L 92 8"/><path class="beam" d="M50 46 L 98 52"/><path class="beam" d="M50 46 L 86 92"/><path class="beam" d="M50 46 L 14 88"/><path class="beam" d="M50 46 L 2 50"/><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="8" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="10" dur="2.4s" begin="0s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.4s" begin="0s" repeatCount="indefinite"/></circle><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="92" dur="2.8s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="8" dur="2.8s" begin="0.5s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.8s" begin="0.5s" repeatCount="indefinite"/></circle><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="98" dur="2.2s" begin="1s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="52" dur="2.2s" begin="1s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.2s" begin="1s" repeatCount="indefinite"/></circle><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="86" dur="2.6s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="92" dur="2.6s" begin="0.3s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.6s" begin="0.3s" repeatCount="indefinite"/></circle><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="14" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="88" dur="3s" begin="1.4s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="3s" begin="1.4s" repeatCount="indefinite"/></circle><circle class="spark" r=".9"><animate attributeName="cx" from="50" to="2" dur="2.5s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="cy" from="46" to="50" dur="2.5s" begin="0.8s" repeatCount="indefinite"/><animate attributeName="opacity" values="0;1;1;0" dur="2.5s" begin="0.8s" repeatCount="indefinite"/></circle></svg>
-        <div class="hx-room" aria-hidden="true"><i class="wt"></i><i class="wb"></i><i class="wl"></i><i class="wr"></i></div>
-        <div class="hx-board" aria-hidden="true">
-          <div class="hx-frame"><small>Lesson 4</small><div class="hx-chalk">Trial balance</div><div class="hx-chalk l2">Debits = Credits ✓</div></div>
-          <div class="hx-you"><b>You</b>Teaching<em>online</em></div>
+      <div class="hz" role="img" aria-label="Sample: a branded academy website showing a video lesson, a lesson list with progress, the same course on a phone at 68 percent complete, a live class with learners watching, and notifications for a payment, a certificate and a new enrolment.">
+        <div class="hz-mesh" aria-hidden="true"><i></i><i></i><i></i></div>
+        <div class="hz-card hz-win" aria-hidden="true">
+          <div class="hz-bar"><i></i><i></i><i></i><span>youracademy.com</span></div>
+          <div class="hz-body">
+            <div class="hz-video">
+              <svg viewBox="0 0 100 50" preserveAspectRatio="none"><defs><linearGradient id="hzA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff6c30" stop-opacity=".35"/><stop offset="1" stop-color="#ff6c30" stop-opacity="0"/></linearGradient></defs>
+                <g class="grid"><line x1="0" y1="12" x2="100" y2="12"/><line x1="0" y1="24" x2="100" y2="24"/><line x1="0" y1="36" x2="100" y2="36"/></g>
+                <path class="area" d="M6 40 L22 33 L36 35 L50 24 L64 27 L78 15 L94 10 L94 50 L6 50Z"/>
+                <path class="line" d="M6 40 L22 33 L36 35 L50 24 L64 27 L78 15 L94 10"/>
+                <circle class="pt" cx="94" cy="10" r="1.6"/></svg>
+              <span class="hz-vtag">Lesson 3</span>
+              <span class="hz-play"></span>
+              <span class="hz-time"><b></b></span>
+            </div>
+            <div class="hz-head"><div><h4>Accounting Fundamentals</h4><small>Your Academy · 6 lessons</small></div><span>₹4,999</span></div>
+            <div class="hz-list">
+              <div class="hz-row"><span class="hz-ck"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-5.5"/></svg></span>Getting started<em>8 min</em></div>
+              <div class="hz-row"><span class="hz-ck"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 6.5 5 9l4.5-5.5"/></svg></span>Debits and credits<em>12 min</em></div>
+              <div class="hz-row now"><span class="hz-ck"></span>Trial balance, step by step<span class="mini"><b></b></span></div>
+            </div>
+          </div>
         </div>
-        <div class="hx-orbit" aria-hidden="true"><span style="--a:200deg;--r:31cqw"><i style="background:#ff6c30">PS</i></span><span style="--a:290deg;--r:31cqw"><i style="background:#045cb4">AK</i></span><span class="ic" style="--a:20deg;--r:31cqw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z"/></svg></i></span><span style="--a:110deg;--r:31cqw"><i style="background:#14915a">MR</i></span></div>
-        <div class="hx-orbit o2" aria-hidden="true"><span style="--a:240deg;--r:40cqw"><i style="background:#7c4dff">RN</i></span><span class="ic" style="--a:150deg;--r:40cqw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></i></span><span style="--a:330deg;--r:40cqw"><i style="background:#e0457b">SJ</i></span><span class="ic" style="--a:60deg;--r:40cqw"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v6a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9"/></svg></i></span></div>
-        <div class="hx-chip k1" aria-hidden="true"><span class="hx-live">LIVE</span>Saturday class</div>
-        <div class="hx-chip k2" aria-hidden="true"><span class="hx-count"></span>learning now</div>
-        <div class="hx-toasts" aria-hidden="true">
-          <div class="hx-t"><b style="background:var(--ok-bg);color:var(--ok)">₹</b><p>₹4,999 paid to you<small>Priya enrolled in Accounting Fundamentals</small></p><em>now</em></div>
-          <div class="hx-t"><b style="background:var(--warn-bg);color:var(--warn)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></b><p>Certificate earned<small>Meera finished Data Literacy</small></p><em>2m</em></div>
-          <div class="hx-t"><b style="background:var(--blue-bg);color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></b><p>Replay watched at 11:40 pm<small>Arjun · Business English</small></p><em>late</em></div>
+        <div class="hz-phone" aria-hidden="true">
+          <div class="hz-scr">
+            <small>Your progress</small>
+            <h5>Accounting Fundamentals</h5>
+            <div class="hz-ring"><svg viewBox="0 0 36 36"><defs><linearGradient id="hzR" x1="0" x2="1"><stop offset="0" stop-color="#ff6c30"/><stop offset="1" stop-color="#ffa36b"/></linearGradient></defs><circle class="bg" cx="18" cy="18" r="15.9"/><circle class="fg" cx="18" cy="18" r="15.9" pathLength="100"/></svg><b>68%<span>complete</span></b></div>
+            <div class="hz-cta">Continue lesson</div>
+            <div class="hz-dots"><i></i><i></i><i></i></div>
+          </div>
         </div>
-        <span class="hx-cap" aria-hidden="true">Sample</span>
+        <div class="hz-live" aria-hidden="true"><span class="hz-avs"><i style="background:linear-gradient(135deg,#ff9566,#ff6c30)"></i><i style="background:linear-gradient(135deg,#4aa3ff,#045cb4)"></i><i style="background:linear-gradient(135deg,#5fd49c,#14915a)"></i><i style="background:linear-gradient(135deg,#334155,#0f172a)"></i></span><span><b>LIVE</b> 32 watching</span></div>
+        <div class="hz-toasts" aria-hidden="true">
+          <div class="hz-t"><b style="background:rgba(20,145,90,.22);color:#5fd49c">₹</b><p>₹4,999 paid to you<small>Priya enrolled · Accounting</small></p><em>now</em></div>
+          <div class="hz-t"><b style="background:rgba(255,108,48,.2);color:#ff9566"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></b><p>Certificate earned<small>Meera · Data Literacy</small></p><em>2m</em></div>
+          <div class="hz-t"><b style="background:rgba(74,163,255,.2);color:#7cbcff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg></b><p>New student enrolled<small>Arjun · Business English</small></p><em>5m</em></div>
+        </div>
+        <span class="hz-cap" aria-hidden="true">Sample</span>
       </div>
     </div>
   </section>
