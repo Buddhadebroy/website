@@ -27,6 +27,9 @@ ul{list-style:none}
 h1,h2,h3,h4{font-weight:800;letter-spacing:-.02em;color:inherit;line-height:1.12}
 h2{font-size:clamp(30px,3.8vw,44px)}
 .hl{color:var(--p)}
+.hero h1 .hl{background:linear-gradient(90deg,#ff6c30,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;white-space:nowrap}
+.hero h1 .hl::after{content:"";position:absolute;left:2%;right:4%;bottom:.02em;height:.11em;border-radius:99px;background:linear-gradient(90deg,var(--blue),#3b8fe0);transform-origin:left;animation:underline 1s .4s cubic-bezier(.2,.8,.2,1) both}
+@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
 .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--p);background:var(--p-50);border:1px solid var(--p-100);padding:5px 12px;border-radius:99px}
 .eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
 .lead{font-size:18px;color:var(--mut);max-width:640px}
@@ -39,7 +42,7 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .btn:hover{transform:translateY(-1px)}
 .btn-p{background:var(--p);color:#fff;box-shadow:0 6px 18px -6px rgba(255,108,48,.6)}
 .btn-p:hover{background:var(--p-d)}
-.btn-o{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn-o{background:#fff;color:var(--ink);border-color:rgba(15,23,42,.2)}
 .btn-o:hover{border-color:var(--p-300)}
 .btn-w{background:#fff;color:var(--p)}
 .btn-ow{color:#fff;border-color:rgba(255,255,255,.5)}
@@ -59,15 +62,98 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;font-weight:600;font-size:15px;color:var(--ink-2)}
 .nav a:hover{background:var(--p-50);color:var(--p)}
 
+.eyebrow .ch{font-weight:800;color:#fff;background:var(--p);border-radius:99px;padding:1px 8px;margin-left:-6px;letter-spacing:.04em}
+.dark .eyebrow .ch{background:var(--p);color:#fff}
+.eyebrow:has(.ch)::before{display:none}
+.story{font-style:italic;color:var(--ink-2)}
+
+.bridge{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:56px auto 0;font-size:17px;font-weight:700;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:12px 14px 12px 22px;box-shadow:var(--sh);transition:border-color .2s,transform .2s}
+.bridge span{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:15px;animation:nudge 1.8s ease-in-out infinite}
+.bridge:hover{border-color:var(--p-300);transform:translateY(-2px)}
+.bridge-d{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
+@keyframes nudge{50%{transform:translateY(4px)}}
+@media (prefers-reduced-motion:reduce){.bridge span{animation:none}}
+@media (max-width:760px){.bridge{width:auto;font-size:15px;text-align:left}}
+
 /* Hero */
-.hero{padding:84px 0 40px;background:radial-gradient(1000px 420px at 85% 0%,var(--p-100),transparent 60%),radial-gradient(800px 380px at 5% 10%,#fff1e4,transparent 60%),linear-gradient(180deg,var(--p-50) 0%,#fff 100%);text-align:center;position:relative;overflow:hidden}
-.hero h1{font-size:clamp(40px,5.6vw,68px);max-width:880px;margin:22px auto 0;letter-spacing:-.035em}
-.hero .lead{margin:24px auto 0;font-size:19px;max-width:640px}
-.hero .btns{justify-content:center;margin-top:34px}
-.hero-meta{display:flex;flex-wrap:wrap;justify-content:center;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:600}
+.hero{padding:72px 0 80px;background:radial-gradient(900px 460px at 92% 8%,rgba(255,108,48,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(4,92,180,.10),transparent 60%),linear-gradient(180deg,#fffaf6 0%,#fff 100%);position:relative;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
+.hero h1{font-size:clamp(40px,5vw,62px);margin:22px 0 0;letter-spacing:-.035em}
+.hero .lead{margin:24px 0 0;font-size:19px;max-width:560px}
+.hero .btns{margin-top:34px}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:600}
 .hero-meta li{display:flex;align-items:center;gap:8px}
 .chk{width:18px;height:18px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
 .chk svg{width:10px;height:10px}
+
+/* Hero graphic (sample): how an LMS works, as a 10s looping walkthrough in two scenes:
+   1 Build the course, 2 Student pays and is enrolled.
+   Both scenes run on the same 10s clock, offset by --d; each scene animates inside its 0-50% window. */
+.lm{position:relative;width:100%;max-width:600px;margin-left:auto;aspect-ratio:600/430;container-type:inline-size;font-size:2.3cqw;color:var(--ink)}
+.lm-bg{position:absolute;left:6%;right:0;top:8%;bottom:0;border-radius:6cqw;overflow:hidden;background:linear-gradient(160deg,#f3f9ff,#e2f0fc)}
+.lm-bg i{position:absolute;border-radius:50%;filter:blur(6cqw);animation:drift 18s ease-in-out infinite alternate}
+.lm-bg i:nth-child(1){width:50cqw;height:50cqw;right:-14cqw;top:-16cqw;background:#ffd2b8}
+.lm-bg i:nth-child(2){width:46cqw;height:46cqw;left:-14cqw;bottom:-18cqw;background:#bfe0fb;animation-delay:-8s}
+.lm-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(4,92,180,.14) 1px,transparent 1px);background-size:3.6cqw 3.6cqw;mask-image:linear-gradient(180deg,#000,transparent 85%)}
+/* stepper */
+.lm-steps{position:absolute;left:0;right:3%;top:0;display:grid;grid-template-columns:repeat(2,1fr);gap:1.4cqw;z-index:3}
+.lm-step{position:relative;background:#fff;border-radius:2.4cqw;padding:1.4cqw 1.6cqw 1.8cqw;box-shadow:0 2cqw 4cqw -2.4cqw rgba(4,92,180,.45);overflow:hidden;animation:stepon 10s infinite;animation-delay:var(--d)}
+.lm-step b{display:flex;align-items:center;gap:1cqw;font-size:2.2cqw;font-weight:800}
+.lm-step b span{width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font-size:1.7cqw;background:#e6f1fc;color:var(--blue);animation:numon 10s infinite;animation-delay:var(--d)}
+.lm-step small{display:block;font-size:1.65cqw;font-weight:600;color:var(--mut);margin-top:.3cqw}
+.lm-step::after{content:"";position:absolute;left:0;bottom:0;height:.6cqw;width:0;background:linear-gradient(90deg,var(--p),#ffa36b);animation:stepbar 10s linear infinite;animation-delay:var(--d)}
+/* scene card */
+.lm-stage{position:absolute;left:12%;right:6%;top:21%;bottom:5%;z-index:2}
+.lm-sc{position:absolute;inset:0;background:#fff;border-radius:3.4cqw;box-shadow:0 .3cqw .8cqw rgba(15,23,42,.05),0 5cqw 10cqw -4cqw rgba(4,92,180,.45);padding:2.6cqw 3cqw;opacity:0;animation:scene 10s infinite;animation-delay:var(--d)}
+.lm .lm-sc *{animation-delay:var(--d)!important}
+.lm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8cqw}
+.lm-h p{font-size:1.7cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
+.lm-h h4{font-size:3.1cqw;font-weight:800;letter-spacing:-.02em;margin-top:.3cqw}
+.lm-tag{font-size:1.8cqw;font-weight:800;border-radius:99px;padding:.6cqw 1.8cqw;white-space:nowrap}
+/* 1 build */
+.lm-mod{display:flex;align-items:center;gap:1.8cqw;padding:1.1cqw 1.6cqw;border-radius:2cqw;background:#f4f9fe;margin-bottom:1cqw;font-weight:700;font-size:2.2cqw;opacity:0;animation:kin 10s infinite}
+.lm-mod:nth-of-type(2){animation-name:kin2}.lm-mod:nth-of-type(3){animation-name:kin3}
+.lm-was{font-size:1.8cqw;font-weight:700;color:var(--mut);background:#fff;border:1px dashed #c9d9ea;border-radius:99px;padding:.4cqw 1.4cqw;width:14cqw;text-align:center;flex:none}
+.lm-arr{color:var(--p);font-weight:800;margin:0 .2cqw}
+.lm-mod em{color:var(--ok)!important;font-weight:700!important;margin-left:auto;font-style:normal;font-size:1.8cqw;font-weight:600;color:var(--mut)}
+.lm-ico{width:4.4cqw;height:4.4cqw;border-radius:1.6cqw;display:grid;place-items:center;flex:none}
+.lm-ico svg{width:2.8cqw;height:2.8cqw}
+.lm-row{display:flex;align-items:center;justify-content:space-between;margin-top:1.6cqw}
+.lm-btn{position:relative;font-size:2.1cqw;font-weight:800;color:#fff;background:var(--p);border-radius:1.8cqw;padding:1.5cqw 3cqw;box-shadow:0 1.6cqw 3cqw -1.6cqw rgba(255,108,48,.8);animation:press 10s infinite}
+.lm-pub{font-size:2cqw;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:99px;padding:.8cqw 2cqw;opacity:0;animation:pop 10s infinite}
+.lm-cursor{position:absolute;width:3.6cqw;height:3.6cqw;z-index:5;opacity:0;animation:cursor 10s infinite}
+.lm-cursor svg{width:100%;height:100%;filter:drop-shadow(0 .6cqw .8cqw rgba(15,23,42,.3))}
+/* 2 enrol */
+.lm-buy{display:flex;gap:2.4cqw;align-items:center;padding:1.6cqw;border-radius:2.4cqw;background:#f4f9fe}
+.lm-thumb{width:12cqw;height:8.6cqw;border-radius:1.8cqw;background:linear-gradient(140deg,#cfe5fa,#9cc8f2);display:grid;place-items:center;flex:none}
+.lm-thumb::after{content:"";border-left:2cqw solid #fff;border-top:1.3cqw solid transparent;border-bottom:1.3cqw solid transparent;margin-left:.6cqw}
+.lm-buy h5{font-size:2.5cqw;font-weight:800}
+.lm-buy small{display:block;font-size:1.8cqw;color:var(--mut);font-weight:600}
+.lm-buy strong{display:block;font-size:3.2cqw;font-weight:800;margin-top:.6cqw}
+.lm-pay{display:flex;gap:1.4cqw;margin-top:1.4cqw}
+.lm-pay span{flex:1;text-align:center;font-size:1.8cqw;font-weight:700;color:var(--mut);border:1px solid #dbe8f5;border-radius:1.6cqw;padding:1.2cqw 0}
+.lm-pay span:first-child{border-color:var(--blue);color:var(--blue);background:#eef6fe}
+.lm-sc.s2 .lm-btn{display:block;text-align:center;margin-top:1.4cqw;padding:1.2cqw 0}
+.lm-toast{position:absolute;left:3cqw;right:3cqw;bottom:-3cqw;box-shadow:0 3cqw 6cqw -3cqw rgba(20,145,90,.5);display:flex;align-items:center;gap:1.8cqw;padding:1.8cqw 2cqw;border-radius:2.2cqw;background:#effaf4;border:1px solid #c9ecd9;opacity:0;animation:pop 10s infinite}
+.lm-toast p{font-size:2.1cqw;font-weight:800}
+.lm-toast small{display:block;font-size:1.75cqw;color:var(--mut);font-weight:600}
+.lm-cap{position:absolute;left:12%;bottom:-6%;font-size:1.6cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(4,92,180,.4)}
+/* the clock (10s, each scene owns 0-25%) */
+@keyframes scene{0%{opacity:0;transform:translateY(2.4cqw) scale(.98)}6%,44%{opacity:1;transform:none}50%,100%{opacity:0;transform:translateY(-1.6cqw) scale(.98)}}
+@keyframes stepon{0%,50%{box-shadow:0 0 0 .4cqw var(--p-100),0 2cqw 4cqw -2.4cqw rgba(255,108,48,.6)}52%,100%{box-shadow:0 2cqw 4cqw -2.4cqw rgba(4,92,180,.45)}}
+@keyframes numon{0%,50%{background:var(--p);color:#fff}52%,100%{background:#e6f1fc;color:var(--blue)}}
+@keyframes stepbar{0%{width:0}50%{width:100%}50.02%,100%{width:0}}
+@keyframes kin{0%,8%{opacity:0;transform:translateX(-2cqw)}12%,50%{opacity:1;transform:none}52%,100%{opacity:0}}
+@keyframes kin2{0%,14%{opacity:0;transform:translateX(-2cqw)}18%,50%{opacity:1;transform:none}52%,100%{opacity:0}}
+@keyframes kin3{0%,20%{opacity:0;transform:translateX(-2cqw)}24%,50%{opacity:1;transform:none}52%,100%{opacity:0}}
+@keyframes press{0%,26%{transform:none}28%{transform:scale(.94)}31%,100%{transform:none}}
+@keyframes pop{0%,30%{opacity:0;transform:translateY(1.2cqw) scale(.96)}34%,48%{opacity:1;transform:none}52%,100%{opacity:0}}
+@keyframes cursor{0%,10%{opacity:0;left:30%;top:40%}16%{opacity:1}26%{left:var(--cx);top:var(--cy)}28%{transform:scale(.85)}30%{transform:none}44%{opacity:1;left:var(--cx);top:var(--cy)}50%,100%{opacity:0;left:var(--cx);top:var(--cy)}}
+@media (prefers-reduced-motion:reduce){
+  .lm *,.lm *::before,.lm *::after{animation:none!important}
+  .lm-sc.s1,.lm-sc.s1 .lm-mod,.lm-sc.s1 .lm-pub{opacity:1}.lm-step:first-child::after{width:100%}.lm-cursor{display:none}
+}
+@media (max-width:1080px){.hero-in{grid-template-columns:1fr;gap:40px}.lm{margin:0 auto}}
 
 /* Product scene */
 .scene-sec{padding:40px 0 96px;background:linear-gradient(180deg,#fff 0%,#fff 100%)}
@@ -115,7 +201,7 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .meter{height:6px;border-radius:99px;background:var(--p-100);margin-top:14px;overflow:hidden}
 .meter i{display:block;height:100%;width:60%;background:var(--p)}
 .next{margin-top:12px;font-size:11.5px;font-weight:700;padding:9px 10px;border-radius:10px;background:var(--p-50);color:var(--p-d)}
-.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:12px 14px;display:flex;align-items:center;gap:12px;animation:bob 6s ease-in-out infinite}
+.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:12px 14px;display:flex;align-items:center;gap:12px;animation:bob 10s ease-in-out infinite}
 .float.f1{top:0;right:8%;max-width:300px}
 .float.f2{left:-20px;bottom:56px;animation-delay:-3s}
 .float p{font-size:13px;font-weight:600;line-height:1.35}
@@ -158,14 +244,14 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .example{max-width:860px;margin:0 auto 40px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden}
 .ex-row{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:22px 28px;align-items:center}
 .ex-row+.ex-row{border-top:1px solid var(--line-2)}
-.when{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--p);background:var(--p-50);border:1px solid var(--p-100);padding:6px 12px;border-radius:99px;justify-self:start;white-space:nowrap}
+.when{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-bg);border:1px solid #cfe0f5;padding:6px 12px;border-radius:99px;justify-self:start;white-space:nowrap}
 .when svg{width:14px;height:14px}
 .example p{font-size:17px;font-weight:600;color:var(--ink-2)}
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
 .pillar{border-radius:var(--r-lg);padding:32px 28px;background:#fff;border:1px solid var(--line)}
-.pillar.hot{background:linear-gradient(135deg,#e04e12,var(--p) 55%,#ff8a55);color:#fff;border-color:transparent;box-shadow:0 24px 50px -24px rgba(255,108,48,.8)}
+.pillar.hot{background:radial-gradient(400px 220px at 100% 0%,rgba(255,108,48,.35),transparent 60%),linear-gradient(160deg,#0f172a,var(--dark));color:#fff;border-color:transparent;box-shadow:0 24px 50px -24px rgba(7,6,20,.7)}
 .word{display:inline-flex;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--p);background:var(--p-50);padding:4px 10px;border-radius:99px}
-.pillar.hot .word{background:rgba(255,255,255,.16);color:#fff}
+.pillar.hot .word{background:var(--p);color:#fff}
 .pillar h3{font-size:24px;margin:18px 0 10px}
 .pillar p{color:var(--mut)}
 .pillar.hot p{color:rgba(255,255,255,.9)}
@@ -178,12 +264,12 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .num{width:36px;height:36px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:800;font-size:14px;box-shadow:0 0 0 6px var(--p-50)}
 .step h3{font-size:21px;margin:20px 0 8px}
 .step p{color:var(--mut);font-size:15.5px}
-.time{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--ok);background:var(--ok-bg);padding:4px 10px;border-radius:99px}
+.time{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:13px;color:var(--blue);background:var(--blue-bg);padding:4px 10px;border-radius:99px}
 
 /* Proof */
-.stat-band{background:linear-gradient(135deg,#e04e12,var(--p) 55%,#ff8a55);border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;color:#fff;box-shadow:0 24px 50px -24px rgba(255,108,48,.7)}
+.stat-band{background:radial-gradient(500px 220px at 0% 0%,rgba(255,108,48,.35),transparent 60%),radial-gradient(500px 220px at 100% 100%,rgba(4,92,180,.45),transparent 60%),linear-gradient(135deg,#0f172a,var(--dark));border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;color:#fff;box-shadow:0 24px 50px -24px rgba(7,6,20,.7)}
 .stat{padding:26px 16px;text-align:center;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.stat b{display:block;font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
+.stat b{display:block;color:#ff8a55;font-size:clamp(28px,3.2vw,38px);font-weight:800;letter-spacing:-.03em;line-height:1.1}
 .stat b .ph{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.7);font-size:.8em}
 .stat span{display:block;margin-top:8px;color:rgba(255,255,255,.82);font-weight:600;font-size:14px}
 .quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
@@ -218,7 +304,7 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 
 /* CTA */
 .cta-band{padding:0 0 88px}
-.cta-in{background:linear-gradient(135deg,#e04e12,var(--p) 55%,#ff8a55);border-radius:24px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden}
+.cta-in{background:radial-gradient(600px 300px at 15% 0%,rgba(255,108,48,.45),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(4,92,180,.5),transparent 60%),linear-gradient(135deg,#0f172a,var(--dark));border-radius:24px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden}
 .cta-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
 .cta-in>*{position:relative}
 .cta-in h2{font-size:clamp(32px,4.4vw,50px);max-width:760px;margin:0 auto}
@@ -290,10 +376,11 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
 
   <!-- 1. Hero -->
   <section class="hero">
-    <div class="wrap">
+    <div class="wrap hero-in">
+      <div>
       <span class="eyebrow">For schools, colleges, coaching institutes and companies</span>
       <h1>Your knowledge deserves more than <span class="hl">a classroom.</span></h1>
-      <p class="lead">We build, brand and run the online learning platform for schools, colleges, coaching institutes and companies. Start with the path that fits you below.</p>
+      <p class="lead">Give it an online academy of its own. We build it, brand it and run it for you.</p>
       <div class="btns">
         <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free 30-minute call →</a>
         <a href="#paths" class="btn btn-o">Find my path</a>
@@ -303,16 +390,43 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You approve every step</li>
         <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>You keep every payment</li>
       </ul>
+      </div>
+      <div class="lm" role="img" aria-label="Sample animation in two steps. Your knowledge becomes a course: your lectures, class tests and homework turn into online video lessons, quizzes and assignments, and the course is published. Your academy opens to anyone, anytime: a student finds you at 11pm, pays 4,999 rupees and starts lesson one from their phone.">
+        <div class="lm-bg" aria-hidden="true"><i></i><i></i></div>
+        <div class="lm-steps" aria-hidden="true">
+          <div class="lm-step" style="--d:0s"><b><span>1</span>Your knowledge</b><small>Becomes a course</small></div>
+          <div class="lm-step" style="--d:5s"><b><span>2</span>Your academy</b><small>Open to anyone, anytime</small></div>
+        </div>
+        <div class="lm-stage" aria-hidden="true">
+          <div class="lm-sc s1" style="--d:0s">
+            <div class="lm-h"><div><p>From your classroom</p><h4>To your online course</h4></div><span class="lm-tag" style="background:#e6f1fc;color:var(--blue)">Your Academy</span></div>
+            <div class="lm-mod"><span class="lm-was">Lectures</span><span class="lm-arr">→</span><span class="lm-ico" style="background:var(--p-50);color:var(--p)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="15" height="14" rx="2"/><path d="m17 10 5-3v10l-5-3"/></svg></span>Video lessons<em>online</em></div>
+            <div class="lm-mod"><span class="lm-was">Class tests</span><span class="lm-arr">→</span><span class="lm-ico" style="background:#e6f1fc;color:var(--blue)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6M12 17h.01"/></svg></span>Quizzes<em>online</em></div>
+            <div class="lm-mod"><span class="lm-was">Homework</span><span class="lm-arr">→</span><span class="lm-ico" style="background:var(--ok-bg);color:var(--ok)"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span>Assignments<em>online</em></div>
+            <div class="lm-row"><span class="lm-pub">✓ Course is live</span><span class="lm-btn">Publish course</span></div>
+            <span class="lm-cursor" style="--cx:80%;--cy:67%"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#0f172a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          </div>
+          <div class="lm-sc s2" style="--d:5s">
+            <div class="lm-h"><div><p>youracademy.com</p><h4>A student finds you at 11pm</h4></div><span class="lm-tag" style="background:var(--ok-bg);color:var(--ok)">Secure</span></div>
+            <div class="lm-buy"><span class="lm-thumb"></span><div><h5>Accounting Fundamentals</h5><small>6 lessons · quiz · certificate</small><strong>₹4,999</strong></div></div>
+            <div class="lm-pay"><span>Card</span><span>UPI</span><span>Net banking</span></div>
+            <span class="lm-btn">Pay and enrol</span>
+            <div class="lm-toast"><span class="lm-ico" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></span><div><p>New student, already in lesson one</p><small>From their phone · the payment went to you</small></div></div>
+            <span class="lm-cursor" style="--cx:50%;--cy:62%"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#0f172a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
+          </div>
+        </div>
+        <span class="lm-cap" aria-hidden="true">Sample</span>
+      </div>
     </div>
   </section>
 
   <!-- 1b. Product scene -->
-  <section class="scene-sec">
+  <section class="scene-sec" id="picture">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">See it in action</span>
-        <h2>Your platform, <span class="hl">running every day.</span></h2>
-        <p class="lead">Enrolments, progress and lessons in one place, on any device.</p>
+        <span class="eyebrow"><b class="ch">01</b>Picture this</span>
+        <h2>It’s 6am. <span class="hl">Your academy worked all night.</span></h2>
+        <p class="lead">While you slept, a new student paid and started lesson one. Another finished a quiz. You see all of it over your first coffee, on one dashboard.</p>
       </div>
       <div class="scene" role="img" aria-label="A sample academy dashboard showing enrolments, progress and a student paying for a course. A learner's phone shows the lesson on the go.">
         <div class="win">
@@ -323,7 +437,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
               <a class="on">Dashboard</a><a>Courses</a><a>Learners</a><a>Sales</a><a>Reports</a>
             </div>
             <div class="main">
-              <div class="main-top"><h4>Good morning, Ananya</h4><small>This week</small></div>
+              <div class="main-top"><h4>Good morning</h4><small>This week</small></div>
               <div class="kpis">
                 <div class="kpi"><small>Active learners</small><b>1,284</b><em>▲ 12%</em></div>
                 <div class="kpi"><small>Course sales</small><b>₹2.4L</b><em>▲ 8%</em></div>
@@ -335,9 +449,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
                   <div class="bars"><i style="height:38%"></i><i style="height:52%"></i><i class="lo" style="height:44%"></i><i style="height:66%"></i><i style="height:58%"></i><i style="height:82%"></i><i style="height:100%"></i></div>
                 </div>
                 <div class="roster">
-                  <div class="row"><div class="av" style="background:#ff6c30">PS</div><div><b>Priya Sharma</b><small>Accounting Fundamentals</small></div><div class="ring" style="background:conic-gradient(#ff6c30 0 68%,#ffe4d1 0)"><span></span></div></div>
-                  <div class="row"><div class="av" style="background:#0f172a">AK</div><div><b>Arjun Kumar</b><small>Business English</small></div><div class="ring" style="background:conic-gradient(#14915a 0 91%,#e3f6ec 0)"><span></span></div></div>
-                  <div class="row"><div class="av" style="background:#045cb4">MR</div><div><b>Meera Rao</b><small>Data Literacy · needs help</small></div><div class="ring" style="background:conic-gradient(#b26b00 0 42%,#fff1d6 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#ff6c30">+</div><div><b>New enrolment</b><small>Accounting Fundamentals</small></div><div class="ring" style="background:conic-gradient(#ff6c30 0 68%,#ffe4d1 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#14915a">✓</div><div><b>Quiz completed</b><small>Business English</small></div><div class="ring" style="background:conic-gradient(#14915a 0 91%,#e3f6ec 0)"><span></span></div></div>
+                  <div class="row"><div class="av" style="background:#045cb4">!</div><div><b>Needs a nudge</b><small>Data Literacy</small></div><div class="ring" style="background:conic-gradient(#b26b00 0 42%,#fff1d6 0)"><span></span></div></div>
                 </div>
               </div>
             </div>
@@ -345,8 +459,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         </div>
 
         <div class="float f1">
-          <div class="av" style="background:#ff6c30;width:36px;height:36px">PS</div>
-          <p><b>Priya paid ₹4,999</b> and is enrolled in Accounting Fundamentals.<small>Just now</small></p>
+          <div class="av" style="background:#ff6c30;width:36px;height:36px">₹</div>
+          <p><b>New student paid ₹4,999</b> and is enrolled in Accounting Fundamentals.<small>Just now</small></p>
         </div>
         <div class="float f2">
           <div class="tick-circle">✓</div>
@@ -363,6 +477,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         </div>
       </div>
       <span class="scene-cap">Sample dashboard</span>
+      <a class="bridge" href="#paths">That’s the morning we build for. But first: what kind of teaching do you do?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -370,33 +485,35 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec sec-soft" id="paths">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Who it’s for</span>
-        <h2>Which one <span class="hl">describes you?</span></h2>
-        <p class="lead">Each path has its own platform, pricing and examples. Start with yours.</p>
+        <span class="eyebrow"><b class="ch">02</b>Who it’s for</span>
+        <h2>Whatever you teach, <span class="hl">the story starts the same way.</span></h2>
+        <p class="lead">Great teaching, stuck inside four walls. Find your world below. Each one has its own platform, pricing and examples.</p>
       </div>
       <div class="paths">
-        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Schools and colleges</h3><p>A digital campus with gradebooks parents can read and live classes students can revisit.</p><a class="link" href="https://dualcube.com/education/">See the platform →</a></div>
-        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><h3>Coaching centres</h3><p>Sell courses, enrol students automatically and see every learner’s progress at a glance.</p><a class="link" href="https://dualcube.com/education/">See the platform →</a></div>
+        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Schools and colleges</h3><p>Live classes students can rewatch. Gradebooks parents can actually read.</p><a class="link" href="https://dualcube.com/education/">See the platform →</a></div>
+        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><h3>Coaching centres</h3><p>Sell courses online. Students enrol themselves. You spot who’s falling behind.</p><a class="link" href="https://dualcube.com/education/">See the platform →</a></div>
         <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Companies</h3><p>Training your team actually finishes, with compliance records you can prove.</p><a class="link" href="https://dualcube.com/corporate-training/">See the platform →</a></div>
-        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p>Audit-ready training records and renewal reminders that never get missed.</p><a class="link" href="https://dualcube.com/healthcare/">See the platform →</a></div>
-        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government and nonprofits</h3><p>Accessible, secure portals that serve every member of your community.</p><a class="link" href="https://dualcube.com/government/">See the platform →</a></div>
+        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p>Audit-ready records and renewal reminders that never slip through.</p><a class="link" href="https://dualcube.com/healthcare/">See the platform →</a></div>
+        <div class="path"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government and nonprofits</h3><p>Secure, accessible portals for everyone you serve.</p><a class="link" href="https://dualcube.com/government/">See the platform →</a></div>
       </div>
+      <a class="bridge" href="#problem">Different rooms, same problem. Here’s what it’s costing you.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 3. Cost of staying stuck -->
-  <section class="sec dark">
+  <section class="sec dark" id="problem">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">The cost of staying stuck</span>
-        <h2>Every month on the wrong setup <span class="hl">costs you.</span></h2>
+        <span class="eyebrow"><b class="ch">03</b>The problem</span>
+        <h2>Right now, your teaching is <span class="hl">leaking money and time.</span></h2>
       </div>
       <div class="costs">
-        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Lost sales after hours</h3><p>A checkout that fails on a Sunday night is a sale you don’t get back.</p></div>
-        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><h3>A cut you pay forever</h3><p>Marketplaces take a percentage of every course you sell, for as long as you sell.</p></div>
-        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><h3>Teaching time, lost</h3><p>Every hour spent troubleshooting plugins is an hour not spent teaching.</p></div>
+        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></span><h3>Sunday, 11pm</h3><p>A student finally decides to buy. The checkout breaks. They never come back.</p></div>
+        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 5 5 19"/><circle cx="7" cy="7" r="2.5"/><circle cx="17" cy="17" r="2.5"/></svg></span><h3>Every single sale</h3><p>The marketplace takes its cut. Then again on the next one. For as long as you sell.</p></div>
+        <div class="cost"><span class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2M9 2h6"/></svg></span><h3>Every evening</h3><p>Instead of preparing tomorrow’s class, you’re fixing a plugin. Again.</p></div>
       </div>
-      <p class="cost-close">Your expertise should earn for you, <span class="hl">not cost you.</span></p>
+      <p class="cost-close">You built the expertise. <span class="hl">You should keep what it earns.</span></p>
+      <a class="bridge bridge-d" href="#solution">So what would it look like if all three disappeared?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -404,50 +521,52 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec" id="solution">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">The solution</span>
-        <h2>Yes, DualCube is the solution if you want <span class="hl">your own online academy.</span></h2>
-        <p class="lead">Here is what it looks like in practice.</p>
+        <span class="eyebrow"><b class="ch">04</b>The solution</span>
+        <h2>Your own online academy. <span class="hl">Built, branded and run for you.</span></h2>
+        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s what a normal week looks like.</p>
       </div>
       <div class="example">
         <div class="ex-row">
           <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Friday, 6pm</span>
-          <p>A student finds your course, pays, and is in lesson one that evening. No setup, no checkout bug, no commission.</p>
+          <p>A student finds your course, pays, and starts lesson one that evening. You didn’t lift a finger. No checkout bug, no commission.</p>
         </div>
         <div class="ex-row">
           <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Monday, 9am</span>
-          <p>You open your dashboard and see who is progressing, who is stuck, and who needs you.</p>
+          <p>Coffee, then your dashboard. Who’s flying, who’s stuck, who needs a nudge: it’s all there.</p>
         </div>
       </div>
       <div class="pillars">
-        <div class="pillar"><span class="word">Build</span><h3>Your platform</h3><p>We design the platform around how you teach, with your name, logo and colours.</p></div>
-        <div class="pillar hot"><span class="word">Earn</span><h3>Your store</h3><p>Students pay you directly through your own store and are enrolled instantly. You keep every payment.</p></div>
-        <div class="pillar"><span class="word">Run</span><h3>Your academy, always on</h3><p>We host, update and support the platform, so it keeps working long after launch.</p></div>
+        <div class="pillar"><span class="word">Build</span><h3>Your platform</h3><p>Designed around how you teach, with your name, logo and colours on every page.</p></div>
+        <div class="pillar hot"><span class="word">Earn</span><h3>Your store</h3><p>Students pay you directly and get access instantly. No middleman. You keep every payment.</p></div>
+        <div class="pillar"><span class="word">Run</span><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div>
       </div>
-      <p class="fit">DualCube is a good match if you sell or offer courses online and would rather spend your time teaching than managing software.</p>
+      <p class="fit">Right for you if you offer courses online and would rather teach than manage software.</p>
+      <a class="bridge" href="#how">Sounds like a big project? It isn’t.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 5. How it works -->
-  <section class="sec sec-soft">
+  <section class="sec sec-soft" id="how">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">How it works</span>
+        <span class="eyebrow"><b class="ch">05</b>How it works</span>
         <h2>From first call to first student <span class="hl">in 2–4 weeks.</span></h2>
       </div>
       <div class="steps">
-        <div class="step"><span class="num">01</span><h3>Free 30-minute call</h3><p>We ask how you teach, who your students are and what you want to achieve. You leave with a clear next step.</p><div class="time">No cost, no commitment</div></div>
-        <div class="step"><span class="num">02</span><h3>We build, you approve</h3><p>You review drafts as we go. Nothing goes live without your okay.</p><div class="time">Typically 2–4 weeks</div></div>
-        <div class="step"><span class="num">03</span><h3>Launch and support</h3><p>We walk you through the platform, then stay one message away.</p><div class="time">Ongoing support included</div></div>
+        <div class="step"><span class="num">01</span><h3>The call</h3><p>30 minutes, free. Tell us how you teach and who you teach. Leave with a clear plan.</p><div class="time">No cost, no commitment</div></div>
+        <div class="step"><span class="num">02</span><h3>The build</h3><p>We build. You approve every draft. Nothing goes live without your yes.</p><div class="time">Typically 2–4 weeks</div></div>
+        <div class="step"><span class="num">03</span><h3>The launch</h3><p>Your academy opens. We show you around, then stay one message away.</p><div class="time">Ongoing support included</div></div>
       </div>
+      <a class="bridge" href="#proof">You won’t be the first to make this move.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
   <!-- 6. Proof -->
-  <section class="sec">
+  <section class="sec" id="proof">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Proof</span>
-        <h2>Trusted by schools, colleges and businesses <span class="hl">in 30+ countries.</span></h2>
+        <span class="eyebrow"><b class="ch">06</b>Proof</span>
+        <h2>Schools, colleges and businesses <span class="hl">in 30+ countries made the move.</span></h2>
         <p class="lead">Whichever path fits you, the platform is built by the same team.</p>
       </div>
       <div class="stat-band">
@@ -468,6 +587,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
           <figcaption><span class="av">?</span><i class="ph">[Name, role, with permission]</i></figcaption>
         </figure>
       </div>
+      <a class="bridge" href="#products">Already running Moodle? You can start smaller.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -475,18 +595,19 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec sec-soft" id="products">
     <div class="wrap">
       <div class="head">
-        <span class="eyebrow">Already running Moodle?</span>
-        <h2>Add the tools we built for <span class="hl">the platforms we create.</span></h2>
+        <span class="eyebrow"><b class="ch">07</b>For Moodle users</span>
+        <h2>Already on Moodle? <span class="hl">Add the pieces you’re missing.</span></h2>
       </div>
       <div class="products">
-        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><h3>MooWoodle</h3><p>Students are enrolled automatically when they buy.</p></div></div>
-        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Stripe Payment Pro</h3><p>Accept secure payments from anywhere in the world.</p></div></div>
+        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><div><h3>MooWoodle</h3><p>They buy. They’re enrolled. Automatically.</p></div></div>
+        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Stripe Payment Pro</h3><p>Secure payments from anywhere in the world.</p></div></div>
         <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><div><h3>Quiz Analytics</h3><p>See exactly where students struggle.</p></div></div>
-        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L9 14"/></svg></span><div><h3>Drag and Drop</h3><p>Build interactive lessons without writing code.</p></div></div>
+        <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L9 14"/></svg></span><div><h3>Drag and Drop</h3><p>Interactive lessons, no code needed.</p></div></div>
         <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h3>Roshni Lite</h3><p>A clean, modern look your students will enjoy.</p></div></div>
         <div class="product"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><div><h3>Inactive User Cleaner</h3><p>Keeps your platform fast as your community grows.</p></div></div>
       </div>
       <p class="more"><a class="link" href="https://dualcube.com/solutions/">Explore all products →</a></p>
+      <a class="bridge" href="#faq">Still have questions? Good. Here are straight answers.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -494,13 +615,13 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="sec" id="faq">
     <div class="wrap faq-split">
       <div>
-        <span class="eyebrow">Questions</span>
-        <h2>Good questions, <span class="hl">straight answers.</span></h2>
+        <span class="eyebrow"><b class="ch">08</b>Questions</span>
+        <h2>Questions? <span class="hl">Straight answers.</span></h2>
       </div>
       <div class="faq">
         <details open><summary>Do I need technical skills?</summary><p>No. You bring the teaching. We bring the technology.</p></details>
         <details><summary>Am I locked into one system?</summary><p>No. We recommend the platform that fits your goals and build around it.</p></details>
-        <details><summary>Can you connect Moodle and WooCommerce?</summary><p>Yes. Students buy a course, and access opens automatically.</p></details>
+        <details><summary>Can you connect Moodle and WooCommerce?</summary><p>Yes. A student buys a course and access opens instantly, with no manual step.</p></details>
         <details><summary>Who owns my platform and content?</summary><p><i class="ph">[Confirm before publishing.]</i></p></details>
         <details><summary>What happens after launch?</summary><p>We keep your platform running and support you whenever you need it.</p></details>
       </div>
@@ -511,10 +632,10 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   <section class="cta-band">
     <div class="wrap">
       <div class="cta-in">
-        <h2>Ready to launch your academy?</h2>
-        <p>Book a free 30-minute call. We’ll ask how you teach, show you the platform that fits, and tell you honestly if we’re not the right fit.</p>
+        <h2>Your academy’s story starts with one call.</h2>
+        <p>30 minutes. Free. We’ll show you the platform that fits, or tell you honestly if we’re not the right fit.</p>
         <div class="btns">
-          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-w">Book a free call →</a>
+          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free call →</a>
           <a href="/get-a-quote/" class="btn btn-ow">Get a quote</a>
         </div>
       </div>
