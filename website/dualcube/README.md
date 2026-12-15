@@ -1,7 +1,12 @@
-# DualCube (brand assets only)
+# DualCube
 
-Not a website yet: no pages and no `site.config.ts`, so the build tools skip this folder. `index.html` shows the brand (logo, colours, font) on the GitHub Pages site.
-Taken from dualcube.com.
+A draft homepage and the brand assets, taken from dualcube.com.
+
+There is no `site.config.ts` yet, so the build tools skip this folder. Open `index.html` in a browser; no build step is needed.
+
+## Pages
+- `index.html`: homepage draft (single file, inline CSS). It uses the theme colours, Nunito Sans and the logo from `assets/`. Placeholders in square brackets are highlighted in blue and must be filled in before publishing: `[Years]`, `[500+]`, `[40k]`, `[Name, role, with permission]` (two testimonials) and `[Confirm before publishing.]` (the content-ownership FAQ answer).
+- `brand.html`: the brand sheet (logo, colours, font).
 
 ## Files
 - `assets/img/logo/logo.png`: the logo (one colour, 2560 × 515, transparent background)
