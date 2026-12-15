@@ -2,8 +2,7 @@ import { defineSite, type Page } from "../../tools/lib/types.ts";
 
 // Mirror of the live https://vulopilot.com (Astra + Kadence Blocks + vulopilot-astra-child 2.7.0).
 // Live URL → file: / → index.html, /features/security/ → features-security.html, /blog/<slug>/ → <slug>.html,
-// /blog/category/<slug>/ → category-<slug>.html. Each src/pages/<name>.html has <!--vp:head-->, <!--vp:body--> (body classes)
-// and <!--vp:content--> (everything inside <body>: header, page, footer, popup, scripts).
+// /blog/category/<slug>/ → category-<slug>.html. In WordPress the pages keep the live addresses (theme.slugs).
 const PAGES: Page[] = [
   { file: "index.html", src: "index", title: "VuloPilot – AI-Powered WordPress Website Optimization", desc: "Stop guessing what&#039;s wrong with your WordPress site. VuloPilot finds SEO, AI search, performance, and website health issues and helps you fix them.", nav: "" },
   { file: "about.html", src: "about", title: "About Us | VuloPilot", desc: "About Your website should get better on its own. Search engines change. AI assistants change. Your site changes every time [&hellip;]", nav: "" },
@@ -133,6 +132,8 @@ export default defineSite({
   navKeys: [],
   pages: () => PAGES,
 
+  // head: the page's <head>; body: its body classes; pre: Astra's opening markup before the header; content: the page
+  // between the header and the footer; scripts: after the footer (consult popup, WordPress scripts).
   render(page, ctx) {
     const s = sections(ctx.read(`pages/${page.src}.html`));
     return `<!DOCTYPE html>
@@ -142,7 +143,11 @@ export default defineSite({
 ${s.head}
 </head>
 <body class="${s.body}">
+${s.pre}
+${ctx.read("header.html")}
 ${s.content}
+${ctx.read("footer.html")}
+${s.scripts ?? ""}
 </body>
 </html>
 `;
