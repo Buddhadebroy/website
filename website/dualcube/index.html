@@ -73,80 +73,80 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .chk{width:18px;height:18px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
 .chk svg{width:10px;height:10px}
 
-/* Hero graphic (sample): how an LMS works, as a 16s looping walkthrough in four scenes:
+/* Hero graphic (sample): how an LMS works, as a 12s looping walkthrough in four scenes:
    1 Build the course, 2 Student pays and is enrolled, 3 Student learns, 4 You track and certify.
-   Every scene runs on the same 16s clock, offset by --d; its parts animate inside the scene's 0-25% window. */
-.lm{position:relative;width:100%;max-width:600px;margin-left:auto;aspect-ratio:600/560;container-type:inline-size;font-size:2.3cqw;color:var(--ink)}
-.lm-bg{position:absolute;left:6%;right:0;top:9%;bottom:2%;border-radius:6cqw;overflow:hidden;background:linear-gradient(160deg,#f3f9ff,#e2f0fc)}
+   Every scene runs on the same 12s clock, offset by --d; its parts animate inside the scene's 0-25% window. */
+.lm{position:relative;width:100%;max-width:600px;margin-left:auto;aspect-ratio:600/430;container-type:inline-size;font-size:2.3cqw;color:var(--ink)}
+.lm-bg{position:absolute;left:6%;right:0;top:8%;bottom:0;border-radius:6cqw;overflow:hidden;background:linear-gradient(160deg,#f3f9ff,#e2f0fc)}
 .lm-bg i{position:absolute;border-radius:50%;filter:blur(6cqw);animation:drift 18s ease-in-out infinite alternate}
 .lm-bg i:nth-child(1){width:50cqw;height:50cqw;right:-14cqw;top:-16cqw;background:#ffd2b8}
 .lm-bg i:nth-child(2){width:46cqw;height:46cqw;left:-14cqw;bottom:-18cqw;background:#bfe0fb;animation-delay:-8s}
 .lm-bg::after{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(4,92,180,.14) 1px,transparent 1px);background-size:3.6cqw 3.6cqw;mask-image:linear-gradient(180deg,#000,transparent 85%)}
 /* stepper */
 .lm-steps{position:absolute;left:0;right:3%;top:0;display:grid;grid-template-columns:repeat(4,1fr);gap:1.4cqw;z-index:3}
-.lm-step{position:relative;background:#fff;border-radius:2.4cqw;padding:1.4cqw 1.6cqw 1.8cqw;box-shadow:0 2cqw 4cqw -2.4cqw rgba(4,92,180,.45);overflow:hidden;animation:stepon 16s infinite;animation-delay:var(--d)}
+.lm-step{position:relative;background:#fff;border-radius:2.4cqw;padding:1.4cqw 1.6cqw 1.8cqw;box-shadow:0 2cqw 4cqw -2.4cqw rgba(4,92,180,.45);overflow:hidden;animation:stepon 12s infinite;animation-delay:var(--d)}
 .lm-step b{display:flex;align-items:center;gap:1cqw;font-size:2.2cqw;font-weight:800}
-.lm-step b span{width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font-size:1.7cqw;background:#e6f1fc;color:var(--blue);animation:numon 16s infinite;animation-delay:var(--d)}
+.lm-step b span{width:3.6cqw;height:3.6cqw;border-radius:50%;display:grid;place-items:center;font-size:1.7cqw;background:#e6f1fc;color:var(--blue);animation:numon 12s infinite;animation-delay:var(--d)}
 .lm-step small{display:block;font-size:1.65cqw;font-weight:600;color:var(--mut);margin-top:.3cqw}
-.lm-step::after{content:"";position:absolute;left:0;bottom:0;height:.6cqw;width:0;background:linear-gradient(90deg,var(--p),#ffa36b);animation:stepbar 16s linear infinite;animation-delay:var(--d)}
+.lm-step::after{content:"";position:absolute;left:0;bottom:0;height:.6cqw;width:0;background:linear-gradient(90deg,var(--p),#ffa36b);animation:stepbar 12s linear infinite;animation-delay:var(--d)}
 /* scene card */
-.lm-stage{position:absolute;left:12%;right:6%;top:21%;bottom:13%;z-index:2}
-.lm-sc{position:absolute;inset:0;background:#fff;border-radius:3.4cqw;box-shadow:0 .3cqw .8cqw rgba(15,23,42,.05),0 5cqw 10cqw -4cqw rgba(4,92,180,.45);padding:3.2cqw;opacity:0;animation:scene 16s infinite;animation-delay:var(--d)}
+.lm-stage{position:absolute;left:12%;right:6%;top:21%;bottom:5%;z-index:2}
+.lm-sc{position:absolute;inset:0;background:#fff;border-radius:3.4cqw;box-shadow:0 .3cqw .8cqw rgba(15,23,42,.05),0 5cqw 10cqw -4cqw rgba(4,92,180,.45);padding:2.6cqw 3cqw;opacity:0;animation:scene 12s infinite;animation-delay:var(--d)}
 .lm .lm-sc *{animation-delay:var(--d)!important}
-.lm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:2.4cqw}
+.lm-h{display:flex;align-items:center;justify-content:space-between;margin-bottom:1.8cqw}
 .lm-h p{font-size:1.7cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--blue)}
 .lm-h h4{font-size:3.1cqw;font-weight:800;letter-spacing:-.02em;margin-top:.3cqw}
 .lm-tag{font-size:1.8cqw;font-weight:800;border-radius:99px;padding:.6cqw 1.8cqw;white-space:nowrap}
 /* 1 build */
-.lm-mod{display:flex;align-items:center;gap:1.8cqw;padding:1.6cqw 1.8cqw;border-radius:2cqw;background:#f4f9fe;margin-bottom:1.3cqw;font-weight:700;font-size:2.2cqw;opacity:0;animation:kin 16s infinite}
+.lm-mod{display:flex;align-items:center;gap:1.8cqw;padding:1.1cqw 1.6cqw;border-radius:2cqw;background:#f4f9fe;margin-bottom:1cqw;font-weight:700;font-size:2.2cqw;opacity:0;animation:kin 12s infinite}
 .lm-mod:nth-of-type(2){animation-name:kin2}.lm-mod:nth-of-type(3){animation-name:kin3}
 .lm-mod em{margin-left:auto;font-style:normal;font-size:1.8cqw;font-weight:600;color:var(--mut)}
-.lm-ico{width:5cqw;height:5cqw;border-radius:1.6cqw;display:grid;place-items:center;flex:none}
+.lm-ico{width:4.4cqw;height:4.4cqw;border-radius:1.6cqw;display:grid;place-items:center;flex:none}
 .lm-ico svg{width:2.8cqw;height:2.8cqw}
-.lm-row{display:flex;align-items:center;justify-content:space-between;margin-top:2.2cqw}
-.lm-btn{position:relative;font-size:2.1cqw;font-weight:800;color:#fff;background:var(--p);border-radius:1.8cqw;padding:1.5cqw 3cqw;box-shadow:0 1.6cqw 3cqw -1.6cqw rgba(255,108,48,.8);animation:press 16s infinite}
-.lm-pub{font-size:2cqw;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:99px;padding:.8cqw 2cqw;opacity:0;animation:pop 16s infinite}
-.lm-cursor{position:absolute;width:3.6cqw;height:3.6cqw;z-index:5;opacity:0;animation:cursor 16s infinite}
+.lm-row{display:flex;align-items:center;justify-content:space-between;margin-top:1.6cqw}
+.lm-btn{position:relative;font-size:2.1cqw;font-weight:800;color:#fff;background:var(--p);border-radius:1.8cqw;padding:1.5cqw 3cqw;box-shadow:0 1.6cqw 3cqw -1.6cqw rgba(255,108,48,.8);animation:press 12s infinite}
+.lm-pub{font-size:2cqw;font-weight:800;color:var(--ok);background:var(--ok-bg);border-radius:99px;padding:.8cqw 2cqw;opacity:0;animation:pop 12s infinite}
+.lm-cursor{position:absolute;width:3.6cqw;height:3.6cqw;z-index:5;opacity:0;animation:cursor 12s infinite}
 .lm-cursor svg{width:100%;height:100%;filter:drop-shadow(0 .6cqw .8cqw rgba(15,23,42,.3))}
 /* 2 enrol */
-.lm-buy{display:flex;gap:2.4cqw;align-items:center;padding:2cqw;border-radius:2.4cqw;background:#f4f9fe}
-.lm-thumb{width:14cqw;height:10cqw;border-radius:1.8cqw;background:linear-gradient(140deg,#cfe5fa,#9cc8f2);display:grid;place-items:center;flex:none}
+.lm-buy{display:flex;gap:2.4cqw;align-items:center;padding:1.6cqw;border-radius:2.4cqw;background:#f4f9fe}
+.lm-thumb{width:12cqw;height:8.6cqw;border-radius:1.8cqw;background:linear-gradient(140deg,#cfe5fa,#9cc8f2);display:grid;place-items:center;flex:none}
 .lm-thumb::after{content:"";border-left:2cqw solid #fff;border-top:1.3cqw solid transparent;border-bottom:1.3cqw solid transparent;margin-left:.6cqw}
 .lm-buy h5{font-size:2.5cqw;font-weight:800}
 .lm-buy small{display:block;font-size:1.8cqw;color:var(--mut);font-weight:600}
 .lm-buy strong{display:block;font-size:3.2cqw;font-weight:800;margin-top:.6cqw}
-.lm-pay{display:flex;gap:1.4cqw;margin-top:2cqw}
+.lm-pay{display:flex;gap:1.4cqw;margin-top:1.4cqw}
 .lm-pay span{flex:1;text-align:center;font-size:1.8cqw;font-weight:700;color:var(--mut);border:1px solid #dbe8f5;border-radius:1.6cqw;padding:1.2cqw 0}
 .lm-pay span:first-child{border-color:var(--blue);color:var(--blue);background:#eef6fe}
-.lm-sc.s2 .lm-btn{display:block;text-align:center;margin-top:2cqw}
-.lm-toast{position:absolute;left:3.2cqw;right:3.2cqw;bottom:3.2cqw;display:flex;align-items:center;gap:1.8cqw;padding:1.8cqw 2cqw;border-radius:2.2cqw;background:#effaf4;border:1px solid #c9ecd9;opacity:0;animation:pop 16s infinite}
+.lm-sc.s2 .lm-btn{display:block;text-align:center;margin-top:1.4cqw;padding:1.2cqw 0}
+.lm-toast{position:absolute;left:3cqw;right:3cqw;bottom:-3cqw;box-shadow:0 3cqw 6cqw -3cqw rgba(20,145,90,.5);display:flex;align-items:center;gap:1.8cqw;padding:1.8cqw 2cqw;border-radius:2.2cqw;background:#effaf4;border:1px solid #c9ecd9;opacity:0;animation:pop 12s infinite}
 .lm-toast p{font-size:2.1cqw;font-weight:800}
 .lm-toast small{display:block;font-size:1.75cqw;color:var(--mut);font-weight:600}
 /* 3 learn */
-.lm-video{position:relative;height:17cqw;border-radius:2.2cqw;background:linear-gradient(140deg,#e9f4fe,#cfe5fa);overflow:hidden}
+.lm-video{position:relative;height:13cqw;border-radius:2.2cqw;background:linear-gradient(140deg,#e9f4fe,#cfe5fa);overflow:hidden}
 .lm-video svg{position:absolute;inset:0;width:100%;height:100%}
-.lm-video .ln{fill:none;stroke:var(--p);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 16s infinite}
+.lm-video .ln{fill:none;stroke:var(--p);stroke-width:1.4;stroke-linecap:round;stroke-dasharray:120;stroke-dashoffset:120;animation:draw 12s infinite}
 .lm-video .bar{position:absolute;left:2cqw;right:2cqw;bottom:1.6cqw;height:.7cqw;border-radius:99px;background:rgba(4,92,180,.15);overflow:hidden}
-.lm-video .bar b{display:block;height:100%;width:0;background:var(--p);animation:vfill 16s linear infinite}
-.lm-quiz{margin-top:2.2cqw;opacity:0;animation:pop 16s infinite}
+.lm-video .bar b{display:block;height:100%;width:0;background:var(--p);animation:vfill 12s linear infinite}
+.lm-quiz{margin-top:1.6cqw;opacity:0;animation:pop 12s infinite}
 .lm-quiz p{font-size:2.2cqw;font-weight:800;margin-bottom:1.2cqw}
 .lm-opts{display:grid;grid-template-columns:1fr 1fr;gap:1.2cqw}
 .lm-opts span{font-size:1.9cqw;font-weight:700;border:1px solid #dbe8f5;border-radius:1.6cqw;padding:1.2cqw 1.6cqw;color:var(--ink-2)}
-.lm-opts span.ok{animation:right 16s infinite}
+.lm-opts span.ok{animation:right 12s infinite}
 /* 4 track */
 .lm-l{display:flex;align-items:center;gap:1.6cqw;margin-bottom:1.5cqw;font-size:2.1cqw;font-weight:700}
 .lm-av{width:4.6cqw;height:4.6cqw;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:1.6cqw;font-weight:800;flex:none}
 .lm-l .nm{width:15cqw}
 .lm-l .tr{flex:1;height:1.2cqw;border-radius:99px;background:#e6f1fc;overflow:hidden}
-.lm-l .tr b{display:block;height:100%;width:0;border-radius:99px;animation:grow 16s cubic-bezier(.3,.8,.3,1) infinite}
+.lm-l .tr b{display:block;height:100%;width:0;border-radius:99px;animation:grow 12s cubic-bezier(.3,.8,.3,1) infinite}
 .lm-l em{width:6cqw;text-align:right;font-style:normal;font-size:1.8cqw;font-weight:800;color:var(--mut)}
-.lm-cert{position:absolute;right:-4cqw;bottom:-3cqw;width:30cqw;padding:2.2cqw 2.4cqw;border-radius:2.4cqw;background:linear-gradient(150deg,#fff,#fff6ef);border:1px solid #ffd9c4;box-shadow:0 4cqw 8cqw -3cqw rgba(255,108,48,.55);opacity:0;animation:certpop 16s infinite}
+.lm-cert{position:absolute;right:-4cqw;bottom:-4cqw;width:30cqw;padding:2.2cqw 2.4cqw;border-radius:2.4cqw;background:linear-gradient(150deg,#fff,#fff6ef);border:1px solid #ffd9c4;box-shadow:0 4cqw 8cqw -3cqw rgba(255,108,48,.55);opacity:0;animation:certpop 12s infinite}
 .lm-cert small{font-size:1.6cqw;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
 .lm-cert p{font-size:2.6cqw;font-weight:800;margin:.4cqw 0 .2cqw}
 .lm-cert span{font-size:1.8cqw;color:var(--mut);font-weight:600}
 .lm-cert i{position:absolute;right:2cqw;top:2cqw;width:5.4cqw;height:5.4cqw;border-radius:50%;background:radial-gradient(circle,#ffb48f 0 40%,var(--p) 41% 100%);box-shadow:0 0 0 .6cqw #ffe3d6}
-.lm-cap{position:absolute;right:3%;bottom:3.4%;font-size:1.6cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(4,92,180,.4)}
-/* the clock (16s, each scene owns 0-25%) */
+.lm-cap{position:absolute;left:12%;bottom:-6%;font-size:1.6cqw;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:rgba(4,92,180,.4)}
+/* the clock (12s, each scene owns 0-25%) */
 @keyframes scene{0%{opacity:0;transform:translateY(2.4cqw) scale(.98)}3%,22%{opacity:1;transform:none}25%,100%{opacity:0;transform:translateY(-1.6cqw) scale(.98)}}
 @keyframes stepon{0%,25%{box-shadow:0 0 0 .4cqw var(--p-100),0 2cqw 4cqw -2.4cqw rgba(255,108,48,.6)}26%,100%{box-shadow:0 2cqw 4cqw -2.4cqw rgba(4,92,180,.45)}}
 @keyframes numon{0%,25%{background:var(--p);color:#fff}26%,100%{background:#e6f1fc;color:var(--blue)}}
@@ -408,9 +408,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
         <div class="lm-bg" aria-hidden="true"><i></i><i></i></div>
         <div class="lm-steps" aria-hidden="true">
           <div class="lm-step" style="--d:0s"><b><span>1</span>Build</b><small>Your course</small></div>
-          <div class="lm-step" style="--d:4s"><b><span>2</span>Enrol</b><small>Students pay</small></div>
-          <div class="lm-step" style="--d:8s"><b><span>3</span>Learn</b><small>Any device</small></div>
-          <div class="lm-step" style="--d:12s"><b><span>4</span>Track</b><small>And certify</small></div>
+          <div class="lm-step" style="--d:3s"><b><span>2</span>Enrol</b><small>Students pay</small></div>
+          <div class="lm-step" style="--d:6s"><b><span>3</span>Learn</b><small>Any device</small></div>
+          <div class="lm-step" style="--d:9s"><b><span>4</span>Track</b><small>And certify</small></div>
         </div>
         <div class="lm-stage" aria-hidden="true">
           <div class="lm-sc s1" style="--d:0s">
@@ -421,7 +421,7 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
             <div class="lm-row"><span class="lm-pub">✓ Published</span><span class="lm-btn">Publish course</span></div>
             <span class="lm-cursor" style="--cx:80%;--cy:67%"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#0f172a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="lm-sc s2" style="--d:4s">
+          <div class="lm-sc s2" style="--d:3s">
             <div class="lm-h"><div><p>Your store</p><h4>Checkout</h4></div><span class="lm-tag" style="background:var(--ok-bg);color:var(--ok)">Secure</span></div>
             <div class="lm-buy"><span class="lm-thumb"></span><div><h5>Accounting Fundamentals</h5><small>6 lessons · quiz · certificate</small><strong>₹4,999</strong></div></div>
             <div class="lm-pay"><span>Card</span><span>UPI</span><span>Net banking</span></div>
@@ -429,12 +429,12 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
             <div class="lm-toast"><span class="lm-ico" style="background:var(--ok);color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17l9-10"/></svg></span><div><p>Priya is enrolled</p><small>Payment went to you · access opened instantly</small></div></div>
             <span class="lm-cursor" style="--cx:50%;--cy:62%"><svg viewBox="0 0 24 24"><path d="M4 2l16 10-7 1.5L9.5 21z" fill="#0f172a" stroke="#fff" stroke-width="1.5" stroke-linejoin="round"/></svg></span>
           </div>
-          <div class="lm-sc s3" style="--d:8s">
+          <div class="lm-sc s3" style="--d:6s">
             <div class="lm-h"><div><p>Lesson 4 of 6</p><h4>Trial balance, step by step</h4></div><span class="lm-tag" style="background:var(--p-50);color:var(--p)">Priya</span></div>
             <div class="lm-video"><svg viewBox="0 0 100 40" preserveAspectRatio="none"><path class="ln" d="M6 32 L22 26 L36 28 L50 18 L64 21 L78 11 L94 7"/></svg><span class="bar"><b></b></span></div>
             <div class="lm-quiz"><p>Quiz: a trial balance checks that…</p><div class="lm-opts"><span>Profit is positive</span><span class="ok">Debits equal credits</span><span>Cash is in the bank</span><span>Tax is paid</span></div></div>
           </div>
-          <div class="lm-sc s4" style="--d:12s">
+          <div class="lm-sc s4" style="--d:9s">
             <div class="lm-h"><div><p>Your dashboard</p><h4>Learner progress</h4></div><span class="lm-tag" style="background:#e6f1fc;color:var(--blue)">This week</span></div>
             <div class="lm-l"><span class="lm-av" style="background:var(--p)">PS</span><span class="nm">Priya</span><span class="tr"><b style="--w:100%;background:var(--ok)"></b></span><em>100%</em></div>
             <div class="lm-l"><span class="lm-av" style="background:var(--blue)">AK</span><span class="nm">Arjun</span><span class="tr"><b style="--w:72%;background:var(--p)"></b></span><em>72%</em></div>
