@@ -192,7 +192,14 @@ export interface RewriteOptions {
 }
 
 export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
-  const root = postcss.parse(css);
+  let root: postcss.Root;
+  try {
+    root = postcss.parse(css);
+  } catch (e) {
+    // A stylesheet that does not parse (a copied site's broken CSS): kept as it is, the build goes on.
+    console.warn(`  ! CSS that does not parse, kept unchanged: ${(e as Error).message}`);
+    return css;
+  }
   const changedTags = new Set(entries.filter((e) => e.classes.includes(`kit-${e.tag}`)).map((e) => e.tag));
   const typesOf = (c: Compound): Set<BlockType | "any"> => {
     if (!c.tag && !c.classes.length && !c.ids.length) return new Set(["any"]);
