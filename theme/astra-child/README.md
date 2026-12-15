@@ -71,8 +71,7 @@ No colour or font is hardcoded in a brand's CSS or block code (`tools/kadence/to
 |---|---|---|
 | The 9 main colours, and shades of them | Customize → Global → Colors | `var(--ast-global-color-N)`, `color-mix(…)` |
 | Other brand colours | Customize → *Brand* colours & fonts | `var(--kit-color-N)` |
-| Body / heading font | Customize → Global → Typography (wins when set), else *Brand* colours & fonts | `var(--kit-font-body)`, `var(--kit-font-heading)` |
-| Code and other fonts | Customize → *Brand* colours & fonts | `var(--kit-font-mono)`, `var(--kit-font-N)` |
+| Fonts | Customize → Global → Typography only (Inherit). The theme sets no font-family. | none |
 | Primary button (`.btn-primary`, `.btn-p` …) | Customize → Global → Buttons | `var(--kit-btn-bg)`, `--kit-btn-color`, `--kit-btn-radius` … |
 
 The import file's `tokens` and `buttons` hold the site's own values (the defaults). The button values are

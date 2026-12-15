@@ -140,12 +140,6 @@ function tokenize(site: string, stage: string, pdir: string, palette: string[], 
   writeFileSync(svgFile, JSON.stringify(svgs) + "\n");
   const tokens = tok.tokens();
   writeFileSync(join(stage, "data", "tokens.json"), JSON.stringify(tokens, null, 1) + "\n");
-  // The body and heading fonts as Google Fonts names, for Astra's typography settings (inc/class-brand.php).
-  const google = (stack?: string) => {
-    const fam = (stack ?? "").split(",")[0].trim().replace(/^["']|["']$/g, "");
-    return fam ? (fontFiles.get(fam.toLowerCase()) ?? fam) : "";
-  };
-  writeFileSync(join(stage, "data", "fonts.json"), JSON.stringify({ body: google(tokens.fonts.body), heading: google(tokens.fonts.heading ?? tokens.fonts.body) }, null, 1) + "\n");
   log.ok(`tokens: ${Object.keys(tokens.colors).length} brand colours, fonts ${Object.keys(tokens.fonts).join(", ") || "none"}`);
 }
 

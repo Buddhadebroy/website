@@ -8,8 +8,7 @@
  * A colour no mix of the palette comes close to (a green tick, a partner's logo colour) becomes a brand colour
  * var(--kit-color-N): data/tokens.json holds its value and the brand's Customizer section edits it.
  *
- * Fonts → var(--kit-font-body | heading | mono | font-N): body and heading follow Astra's Global → Typography
- * settings, the others the brand's Customizer section (data/tokens.json holds the site's own stacks).
+ * Fonts → none: every font-family declaration is removed, text inherits Astra's Global → Typography.
  *
  * Change a colour or font in the Customizer and every rule that used it follows.
  */
@@ -267,7 +266,8 @@ export class Tokenizer {
         return;
       }
       if (this.isStack(d.prop, d.value)) {
-        d.value = `var(--kit-font-${this.font(d.value)})`;
+        // No font family anywhere: text inherits Astra's Global → Typography (Inherit = the system font).
+        d.remove();
         return;
       }
       const value = this.value(d.value);
@@ -301,13 +301,6 @@ export class Tokenizer {
   /** The brand colours and fonts the Customizer section edits (data/tokens.json). */
   tokens(): Tokens {
     const fonts: Record<string, string> = {};
-    for (const [fam, name] of this.fontNames) {
-      const stacks = [...(this.fontStacks.get(fam) ?? new Map()).entries()].sort((a, b) => b[1] - a[1]);
-      // The most used stack that ends in a generic family; else the most used one with one added.
-      const full = stacks.find(([st]) => GENERIC.test(st))?.[0];
-      const top = stacks[0]?.[0] ?? fam;
-      fonts[name] = full ?? `${top}, ${name === "mono" ? "monospace" : "sans-serif"}`;
-    }
     return { colors: Object.fromEntries(this.extras.map((e) => [e.name, hex(e.rgb)])), fonts };
   }
 }

@@ -458,12 +458,11 @@ final class Astra_Child_Brand {
 	}
 
 	/**
-	 * The site CSS has no hardcoded colours or fonts (tools/kadence/tokens.ts, buttons.ts): it uses
+	 * The site CSS has no hardcoded colours and no font families (fonts: Customize → Global → Typography only) (tools/kadence/tokens.ts, buttons.ts): it uses
 	 *   --ast-global-color-N          Customize → Global → Colors (Astra prints these)
 	 *   --kit-color-N                 Customize → <Brand> colours & fonts (brand colours outside the palette)
-	 *   --kit-font-body | heading     Customize → Global → Typography when set there, else the brand section
-	 *   --kit-font-mono | font-N      Customize → <Brand> colours & fonts
-	 *   --kit-btn-*                   Customize → Global → Buttons (the site's primary button)
+	
+		 *   --kit-btn-*                   Customize → Global → Buttons (the site's primary button)
 	 * This prints their values.
 	 */
 	public function tokens_css() {
@@ -473,20 +472,6 @@ final class Astra_Child_Brand {
 		foreach ( (array) ( $tokens['colors'] ?? array() ) as $name => $default ) {
 			$value = sanitize_hex_color( (string) get_theme_mod( $p . '_' . $name, $default ) );
 			$out[] = '--' . $name . ':' . ( $value ? $value : $default );
-		}
-		$astra_font = array(
-			'body'    => 'body-font-family',
-			'heading' => 'headings-font-family',
-		);
-		foreach ( (array) ( $tokens['fonts'] ?? array() ) as $name => $default ) {
-			$value = (string) get_theme_mod( $p . '_font_' . $name, $default );
-			if ( isset( $astra_font[ $name ] ) ) {
-				$astra = self::astra( $astra_font[ $name ], 'inherit' );
-				// Astra's font, with the site's own stack after it (Astra stores just "Mulish" for some fonts).
-				$value = 'inherit' === $astra ? $value : $astra . ', ' . $default;
-			}
-			$value = self::css_value( $value );
-			$out[] = '--kit-font-' . $name . ':' . ( '' !== $value ? $value : $default );
 		}
 		$button = $this->data( 'buttons' );
 		if ( ! empty( $button['primary'] ) ) {
@@ -520,7 +505,7 @@ final class Astra_Child_Brand {
 		return $out ? ':root{' . implode( ';', $out ) . '}' : '';
 	}
 
-	/** Customize → "<Brand> colours & fonts": the brand colours and fonts that are not Astra global settings. */
+	/** Customize → "<Brand> colours & fonts": the brand colours that are not Astra global settings. */
 	private function register_tokens() {
 		add_action(
 			'wp_head',
@@ -536,7 +521,7 @@ final class Astra_Child_Brand {
 			'customize_register',
 			function ( $wp_customize ) {
 				$tokens = $this->data( 'tokens' );
-				if ( empty( $tokens['colors'] ) && empty( $tokens['fonts'] ) ) {
+				if ( empty( $tokens['colors'] ) ) {
 					return;
 				}
 				$p       = $this->prefix;
@@ -569,30 +554,6 @@ final class Astra_Child_Brand {
 								'label'   => sprintf( __( 'Brand colour %d', 'astra-child' ), $i ),
 								'section' => $section,
 							)
-						)
-					);
-				}
-				$labels = array(
-					'body'    => __( 'Body font', 'astra-child' ),
-					'heading' => __( 'Heading font', 'astra-child' ),
-					'mono'    => __( 'Code font', 'astra-child' ),
-				);
-				foreach ( (array) ( $tokens['fonts'] ?? array() ) as $name => $default ) {
-					$wp_customize->add_setting(
-						$p . '_font_' . $name,
-						array(
-							'default'           => $default,
-							'sanitize_callback' => array( __CLASS__, 'css_value' ),
-						)
-					);
-					$wp_customize->add_control(
-						$p . '_font_' . $name,
-						array(
-							/* translators: %s: token name */
-							'label'       => $labels[ $name ] ?? sprintf( __( 'Font %s', 'astra-child' ), $name ),
-							'description' => esc_html__( 'A CSS font stack, e.g. "Inter", sans-serif', 'astra-child' ),
-							'section'     => $section,
-							'type'        => 'text',
 						)
 					);
 				}
@@ -1206,30 +1167,6 @@ final class Astra_Child_Brand {
 		return true;
 	}
 
-	/**
-	 * The site's fonts as Astra's typography (Customize → Global → Typography, once): body and heading font family
-	 * from data/fonts.json, loaded by Astra from Google Fonts and served from this site (Astra's "Load Google Fonts
-	 * Locally"). The brand CSS uses them through --kit-font-body / --kit-font-heading (tokens_css()).
-	 */
-	private function setup_fonts() {
-		$fonts = $this->data( 'fonts' );
-		if ( empty( $fonts['body'] ) || get_option( $this->prefix . '_fonts_done' ) ) {
-			return false;
-		}
-		$astra = (array) get_option( 'astra-settings', array() );
-		$stack = static function ( $family ) {
-			return "'" . sanitize_text_field( (string) $family ) . "', sans-serif";
-		};
-		$astra['body-font-family']     = $stack( $fonts['body'] );
-		$astra['headings-font-family'] = $stack( ! empty( $fonts['heading'] ) ? $fonts['heading'] : $fonts['body'] );
-		update_option( 'astra-settings', $astra );
-		if ( class_exists( 'Astra_API_Init' ) && method_exists( 'Astra_API_Init', 'update_admin_settings_option' ) ) {
-			Astra_API_Init::update_admin_settings_option( 'self_hosted_gfonts', true );
-		}
-		update_option( $this->prefix . '_fonts_done', 1, false );
-		return true;
-	}
-
 	/** The site's primary button as Astra's button settings (Customize → Global → Buttons, once), see tokens_css(). */
 	private function setup_buttons() {
 		$button = $this->data( 'buttons' );
@@ -1432,9 +1369,6 @@ final class Astra_Child_Brand {
 		}
 		if ( $this->setup_buttons() ) {
 			$created[] = __( 'Astra button settings', 'astra-child' );
-		}
-		if ( $this->setup_fonts() ) {
-			$created[] = __( 'Astra fonts', 'astra-child' );
 		}
 		if ( $this->setup_logo() ) {
 			$created[] = __( 'Logo', 'astra-child' );
@@ -1659,19 +1593,6 @@ final class Astra_Child_Brand {
 				if ( $this === self::active() && current_user_can( 'edit_theme_options' ) ) {
 					$this->setup_logo();
 				}
-			}
-		);
-		// Astra loads only the weights picked in its typography settings; the brand CSS uses 400–800.
-		add_filter(
-			'astra_render_fonts',
-			function ( $fonts ) {
-				$mine = array_filter( array_map( 'strval', (array) $this->data( 'fonts' ) ) );
-				foreach ( (array) $fonts as $name => $font ) {
-					if ( in_array( trim( (string) $name, "'\" " ), $mine, true ) ) {
-						$fonts[ $name ]['variants'] = array_values( array_unique( array_merge( (array) ( $font['variants'] ?? array() ), array( '400', '500', '600', '700', '800' ) ) ) );
-					}
-				}
-				return $fonts;
 			}
 		);
 		add_action(
