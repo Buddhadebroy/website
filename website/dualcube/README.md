@@ -28,3 +28,5 @@ There is no `site.config.ts` yet, so the build tools skip this folder. Open `ind
 
 ## Font
 **Nunito Sans** for headings and body text.
+
+The homepage (`index.html`) uses **Nunito Sans** throughout. Its look is formal, for teachers, professors and senior officials: navy as the lead colour, with DualCube orange as a fine accent only.
