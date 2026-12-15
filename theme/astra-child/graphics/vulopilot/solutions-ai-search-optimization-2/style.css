@@ -1,0 +1,48 @@
+@layer site {
+.vpg-flip-panel.is-on { display: block; animation: vpgPanelIn .35s var(--vp-ease) both; }
+@keyframes vpgPanelIn { from { opacity: 0; transform: translateY(0.625rem); } to { opacity: 1; transform: none; } }
+.vpg-tab.is-on { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.vpg-tab.is-on .vpg-tab-count { background: color-mix(in srgb, var(--flare) 85%, var(--ast-global-color-4)); color: var(--ast-global-color-4); }
+.vp-scope [data-vpg].is-playing .vpg-tab.is-on::after { animation: vpgTabTime var(--vpg-ms, 3.8s) linear forwards; }
+@keyframes vpgTabTime { to { width: 100%; } }
+.vpg-panel.is-on { display: block; }
+
+@media (prefers-reduced-motion: reduce) {
+	.vpg-flip-panel.is-on { animation: none; }
+}
+.vpg-day.is-on { border-color: var(--sage); background: color-mix(in srgb, var(--sage) 10%, var(--surface)); color: var(--ink); box-shadow: 0 0 0 0.125rem color-mix(in srgb, var(--sage) 25%, transparent); }
+.vpg-switch.is-on { background: var(--ink); }
+.vpg-switch.is-on::after { transform: translateX(1.125rem); }
+
+}
+@layer site {
+
+.vpx { overflow: hidden; display: flex; flex-direction: column; font-size: 0.8125rem; color: var(--ink); text-align: left; }
+.vpx *, .vpx *::before, .vpx *::after { box-sizing: border-box; }
+.vpx-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; padding: 0.75rem 1.125rem; border-bottom: 0.0625rem solid var(--line); }
+.vpx-title { display: flex; align-items: center; gap: 0.625rem; font-size: 0.875rem; font-weight: 600; line-height: 1.3; }
+.vpx-ic { display: grid; place-items: center; width: 1.75rem; height: 1.75rem; flex: none; border-radius: var(--radius-sm, 0.25rem); background: var(--sage-soft); color: var(--sage); }
+.vpx-path { font-size: 0.6875rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.vpx-body { padding: 1.125rem; flex: 1 1 auto; display: flex; flex-direction: column; gap: 0.875rem; min-width: 0; }
+.vpx-foot { display: flex; align-items: center; gap: 0.5rem; border-top: 0.0625rem solid var(--line); background: var(--bg); padding: 0.6875rem 1.125rem; font-size: 0.75rem; color: var(--muted); }
+.vpx-foot-ic { color: var(--sage); display: inline-flex; }
+.vpx-muted { color: var(--muted); }
+.vpx-small { font-size: 0.6875rem; }
+.vpx-row { display: flex; align-items: center; gap: 0.625rem; min-width: 0; }
+.vpx-grow { flex: 1 1 auto; min-width: 0; }
+.vpx-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 0.5rem; }
+.vpx-list > :where(li, .kit-li) { margin: 0; }
+.vpx-line { border: 0.0625rem solid var(--line); border-radius: var(--radius-sm, 0.25rem); background: var(--surface); padding: 0.5625rem 0.75rem; }
+.vpx-tag { display: inline-flex; align-items: center; gap: 0.25rem; flex: none; white-space: nowrap; border-radius: 62.4375rem; padding: 0.125rem 0.5rem; font-size: 0.6563rem; font-weight: 600; line-height: 1.6; }
+.vpx-body { justify-content: space-evenly; gap: 1.125rem; padding: 1.375rem; }
+.vp-graphic:has(> .vpx-hero), .vp-graphic-block:has(.vpx-hero) { height: 100%; }
+.vp-graphic-block:has(.vpx-hero) > .vp-graphic { height: 100%; }
+.kt-inside-inner-col:has(.vpx-hero) > :is(.vp-graphic, .vp-graphic-block, .wp-block-shortcode, p:has(.vpx-hero), div:has(.vpx-hero)), .wp-block-column:has(.vpx-hero) > :is(.vp-graphic, .vp-graphic-block, .wp-block-shortcode, p:has(.vpx-hero), div:has(.vpx-hero)) { flex: 1 1 auto; margin-bottom: 0; }
+.vp-scope .vpx-code-tabs :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span).is-on { color: var(--ast-global-color-4); }
+.vpx-toggle { width: 2rem; height: 1.125rem; border-radius: 62.4375rem; background: var(--line); position: relative; flex: none; transition: background .3s; }
+.vpx-toggle::after { content: ""; position: absolute; top: 0.125rem; left: 0.125rem; width: 0.875rem; height: 0.875rem; border-radius: 62.4375rem; background: var(--ast-global-color-4); box-shadow: 0 0.0625rem 0.125rem color-mix(in srgb, var(--kit-color-1) 20%, transparent); transition: transform .3s var(--vp-ease); }
+.vpx-toggle.is-on { background: var(--sage); }
+.vpx-toggle.is-on::after { transform: translateX(0.875rem); }
+.vpx { container-type: inline-size; container-name: vpx; }
+
+}

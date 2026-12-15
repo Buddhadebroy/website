@@ -69,7 +69,15 @@ const slug = (s: string) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(
 /** The items of a <nav>: its element children, or the <li>s of its list. Decorations (aria-hidden) are skipped. */
 function items(nav: Element): Element[] {
   const list = findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false);
-  return (list ?? nav).children.filter(isElement).filter((e) => e.attribs["aria-hidden"] !== "true");
+  const visible = (el: Element) => el.children.filter(isElement).filter((e) => e.attribs["aria-hidden"] !== "true");
+  const isLink = (e: Element) => e.name === "a" || e.name === "button";
+  // No list and hardly any links in the nav itself (VuloPilot: the logo, then <div class="vp-nav-links"> with the links
+  // and buttons): the nav's items are the links of the first wrapper that holds several.
+  if (!list && visible(nav).filter(isLink).length < 2) {
+    const wrap = findOne((e) => e.name !== "svg" && e.name !== "button" && e.name !== "a" && visible(e).filter(isLink).length >= 3, nav.children, true);
+    if (wrap) return visible(wrap);
+  }
+  return visible(list ?? nav);
 }
 
 function href(el: Element, rw: Rewriter) {
@@ -107,7 +115,15 @@ function panelOf(item: Element, panelClass?: string): Element | null {
   if (mega) return mega;
   const opener = item.name === "a" ? null : findOne((e) => (e.name === "button" || e.name === "a") && !!e.attribs["aria-controls"], item.children, true);
   const id = opener?.attribs["aria-controls"];
-  return id ? findOne((e) => e.attribs.id === id, item.children, true) : null;
+  if (id) return findOne((e) => e.attribs.id === id, item.children, true);
+  // A button that opens a panel kept elsewhere in the header: data-vp-open="x" ↔ data-vp-pop="x" (VuloPilot).
+  const key = item.attribs["data-vp-open"];
+  if (key) {
+    let top: Element = item;
+    while (top.parent && (top.parent as Element).type === "tag") top = top.parent as Element;
+    return findOne((e) => e.attribs["data-vp-pop"] === key, top.children, true);
+  }
+  return null;
 }
 
 export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, nodes: ChildNode[]) => string, opts: NavigationOptions = {}): Navigation {
@@ -120,7 +136,7 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
     }
     const panel = panelOf(item, opts.panelClass);
     const inPanel = (e: Element) => !!panel && isInside(e, panel);
-    const link = item.name === "a" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
+    const link = item.name === "a" || item.name === "button" ? item : findOne((e) => (e.name === "a" || e.name === "button") && !inPanel(e), item.children, true);
     if (!link) continue;
     // The link whose look becomes the menu's normal look: the first one that is not the current page's (Notifima's
     // home page marks "Home" active with class "on"); the active one only when every link is active.
