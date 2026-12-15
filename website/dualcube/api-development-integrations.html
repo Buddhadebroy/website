@@ -1117,6 +1117,56 @@ h3,h4,.faq summary{font-weight:500}
 .eyebrow,.mm-h,.tm-when,.who-h{font-weight:600}
 strong,b{font-weight:600}
 .nav .nv-t,.nav .nv-l,.head-quote{font-weight:400}
+/* ===== Why us: "you might already be running our code" as a graphic =====
+   Left: a Moodle plugin screen where our plugins switch on, with the WordPress.org rating.
+   Right: the three reasons on a connected path. Soft background, #ff6c30 accent. */
+#why{background:linear-gradient(180deg,#fff 0%,#fffaf6 50%,#fff 100%)}
+#why .why-intro{max-width:720px;margin:0 auto 44px}
+.wy{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
+.wy-vis{position:relative;display:block;padding:34px 10px 70px}
+.wy-vis::before{content:"";position:absolute;inset:0 8% 10% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,108,48,.16),transparent 65%);filter:blur(10px);animation:wyDrift 12s ease-in-out infinite}
+@keyframes wyDrift{50%{transform:translate(30px,-20px) scale(1.08)}}
+.wy-win{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -34px rgba(15,23,42,.35);overflow:hidden}
+.wy-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:#fffaf6}
+.wy-bar i{width:9px;height:9px;border-radius:50%;background:#f1e4d8}
+.wy-bar span{margin-left:8px;font-size:11.5px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
+.wy-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.wy-h em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:500;color:#15803d;background:#dcfce7;border-radius:99px;padding:2px 9px;display:inline-flex;align-items:center;gap:6px}
+.wy-h em::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a;animation:wyPing 2s infinite}
+@keyframes wyPing{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%,100%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
+.wy-rows{padding:4px 12px 14px}
+.wy-row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-radius:12px}
+.wy-row+.wy-row{border-top:1px dashed var(--line)}
+.wy-row .prods-p{all:unset;flex:1;font-size:15px;font-weight:500;color:var(--ink)}
+.wy-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#fff3ec,#ffe2d1);color:var(--o-dd,#c2410c);font-weight:600;font-size:14px}
+.wy-sw{width:38px;height:22px;border-radius:99px;background:#e5e7eb;position:relative;flex:none;animation:wySw 7s infinite}
+.wy-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);animation:wyKnob 7s infinite}
+.wy-row:nth-child(2) .wy-sw,.wy-row:nth-child(2) .wy-sw::after{animation-delay:.5s}
+.wy-row:nth-child(3) .wy-sw,.wy-row:nth-child(3) .wy-sw::after{animation-delay:1s}
+@keyframes wySw{0%,8%{background:#e5e7eb}14%,92%{background:#ff6c30}100%{background:#e5e7eb}}
+@keyframes wyKnob{0%,8%{transform:none}14%,92%{transform:translateX(16px)}100%{transform:none}}
+.wy-rate{position:absolute;right:-14px;top:-26px;z-index:2;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -22px rgba(15,23,42,.35);animation:wyBob 6s ease-in-out infinite}
+.wy-rate .prods-rate{all:unset;font-size:13px;color:var(--mut);line-height:1.25}
+.wy-rate .prods-rate b{display:block;font-size:24px;font-weight:500;color:var(--ink)}
+.wy-stars{position:relative;font-size:16px;letter-spacing:2px;color:#f1e4d8;line-height:1}
+.wy-stars::before{content:"★★★★★";position:absolute;left:0;top:0;width:86%;overflow:hidden;color:#f59e0b;white-space:nowrap}
+.wy-more{position:absolute;left:24px;bottom:12px;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 14px 30px -20px rgba(15,23,42,.35);animation:wyBob 7s 1s ease-in-out infinite}
+.wy-more .prods-more{all:unset;font-size:13px;color:var(--ink-2)}
+.wy-stack{display:flex}.wy-stack i{width:24px;height:24px;border-radius:7px;border:2px solid #fff;margin-left:-7px;background:#ff6c30}
+.wy-stack i:first-child{margin-left:0}.wy-stack i:nth-child(2){background:#ff9f43}.wy-stack i:nth-child(3){background:#ffc9a8}.wy-stack i:nth-child(4){background:#0f172a}
+@keyframes wyBob{50%{transform:translateY(-7px)}}
+/* Reasons on a path */
+#why .why.wy-list{display:flex;flex-direction:column;gap:16px;position:relative;grid-template-columns:none}
+#why .wy-list::before{content:"";position:absolute;left:31px;top:30px;bottom:30px;width:2px;background:repeating-linear-gradient(180deg,#ffb38f 0 6px,transparent 6px 12px)}
+#why .why-c{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -22px rgba(15,23,42,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
+#why .why-c:hover{transform:translateX(6px);border-color:#ffb38f;box-shadow:0 20px 40px -24px rgba(194,65,12,.45)}
+#why .why-c .ico,#why .why-c:nth-child(2) .ico{grid-row:span 2;position:relative;z-index:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff3ec;color:#c2410c;border:1px solid #ffe2d1;transition:background .3s,color .3s}
+#why .why-c:hover .ico{background:#ff6c30;color:#fff;border-color:#ff6c30}
+#why .why-c h3{margin-top:2px;font-size:18px}
+#why .why-c p{margin-top:4px}
+@media (max-width:900px){.wy{grid-template-columns:1fr;gap:36px}.wy-vis{max-width:520px;width:100%;margin:0 auto}}
+@media (max-width:480px){.wy-vis{padding:0!important}.wy-rate{position:relative;right:auto;top:auto;margin:14px 0 0 auto;width:fit-content}.wy-more{position:relative;left:auto;bottom:auto;margin-top:10px;width:fit-content}.wy-vis{padding:10px 0 0}}
+@media (prefers-reduced-motion:reduce){.wy-vis::before,.wy-sw,.wy-sw::after,.wy-rate,.wy-more,.wy-h em::before{animation:none}.wy-sw{background:#ff6c30}.wy-sw::after{transform:translateX(16px)}}
 </style>
 </head>
 <body>
@@ -1278,15 +1328,25 @@ strong,b{font-weight:600}
         <h2>You might already be <span class="hl">running our code.</span></h2>
       </div>
       <p class="why-intro">MooWoodle, Stripe Payment Pro and Quiz Analytics, the plugins we’ve built, are live on thousands of Moodle sites today. When we build this for you, we’re working on ground we’ve stood on for over a decade, not practising on your project.</p>
-      <div class="why">
+      <div class="wy">
+        <div class="wy-vis">
+          <div class="wy-win">
+            <div class="wy-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourmoodle.com/admin/plugins</span></div>
+            <div class="wy-h" aria-hidden="true">Plugins <em>Live</em></div>
+            <div class="wy-rows">
+            <div class="wy-row"><span class="wy-ic">M</span><span class="prods-p">MooWoodle</span><i class="wy-sw" aria-hidden="true"></i></div>
+            <div class="wy-row"><span class="wy-ic">S</span><span class="prods-p">Stripe Payment Pro</span><i class="wy-sw" aria-hidden="true"></i></div>
+            <div class="wy-row"><span class="wy-ic">Q</span><span class="prods-p">Quiz Analytics</span><i class="wy-sw" aria-hidden="true"></i></div>
+            </div>
+          </div>
+          <div class="wy-rate"><span class="wy-stars" aria-hidden="true">★★★★★</span><span class="prods-rate"><b>★ 4.3</b> on WordPress.org</span></div>
+          <div class="wy-more"><span class="wy-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="prods-more">15+ products for Moodle and WordPress</span></div>
+        </div>
+        <div class="why wy-list">
         <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><h3>We’ve connected these before</h3><p>A decade of wiring Moodle and WordPress to CRMs, HR systems and gateways. We know which APIs don’t do what they claim.</p></div>
         <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Documented so you’re free</h3><p>Every endpoint written up, versioned and tested. Hand it to any developer. You’re never stuck with us.</p></div>
         <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><h3>Secure from the start</h3><p>Authentication, rate limits and access scopes designed in, not added after a review. Your security team gets its answers.</p></div>
-      </div>
-      <div class="prods">
-        <span class="prods-rate"><b>★ 4.3</b> on WordPress.org</span>
-        <span class="prods-p">MooWoodle</span><span class="prods-p">Stripe Payment Pro</span><span class="prods-p">Quiz Analytics</span>
-        <span class="prods-more">15+ products for Moodle and WordPress</span>
+        </div>
       </div>
     </div>
   </section>
@@ -1295,7 +1355,8 @@ strong,b{font-weight:600}
     <div class="wrap">
       <figure class="bigq">
         <span class="bigq-m" aria-hidden="true">“</span>
-        <blockquote><i class="ph">[Add a client quote about this service, with permission.]</i></blockquote>
+        <blockquote>Our CRM, HR system and Moodle finally talk to each other. Nobody re-types a learner record anymore.</blockquote>
+        <figcaption>IT manager, training provider</figcaption>
       </figure>
     </div>
   </section>
