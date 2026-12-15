@@ -928,6 +928,31 @@ h3,h4,.faq summary{font-weight:500}
 .eyebrow,.mm-h,.tm-when,.who-h{font-weight:600}
 strong,b{font-weight:600}
 .nav .nv-t,.nav .nv-l,.head-quote{font-weight:400}
+/* Situation: a teacher's week as 54 one-hour blocks (Mon to Sat). Teaching fills school hours; grading and admin spill past the bell and into Saturday. */
+.wq .wq-body{display:grid;grid-template-columns:1.35fr 1fr;gap:36px;align-items:center}
+.wq-grid{display:grid;grid-template-columns:auto repeat(6,1fr);gap:8px;align-items:end}
+.wq-rows{display:grid;grid-template-rows:auto 5fr 4fr;height:100%;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding-right:4px}
+.wq-rows span{writing-mode:vertical-rl;transform:rotate(180deg);text-align:center;align-self:center;justify-self:center}
+.wq-rows span:first-child{grid-row:2}.wq-rows .wq-after{grid-row:3;color:var(--o-dd)}
+.wq-day{display:grid;gap:5px}
+.wq-day span{font-size:12px;font-weight:600;color:var(--mut);text-align:center;margin-bottom:4px}
+.wq-sat span{color:var(--o-dd)}
+.wq-day i{display:block;height:24px;border-radius:6px;transform:scale(.4);opacity:0;transition:transform .45s cubic-bezier(.34,1.56,.64,1),opacity .3s}
+.wq.on .wq-day i{transform:none;opacity:1}
+.wq-t{background:linear-gradient(135deg,#ff6c30,#ff9f43)}
+.wq-g{background:#0f172a}
+.wq-a{background:repeating-linear-gradient(135deg,#efe7e0 0 5px,#e4dad1 5px 10px)}
+.wq-bell{display:block;height:0;border-top:2px dashed #ffb38f;margin:3px -4px}
+.wq-bell-x{border-top-color:transparent}
+.wq-key{list-style:none;display:grid;gap:12px;margin:0;padding:0}
+.wq-key li{display:flex;gap:14px;align-items:center;background:#fffaf6;border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.wq-key li>i{width:30px;height:30px;border-radius:8px;flex:none}
+.wq-key .k-t>i{background:linear-gradient(135deg,#ff6c30,#ff9f43)}.wq-key .k-g>i{background:#0f172a}.wq-key .k-a>i{background:repeating-linear-gradient(135deg,#efe7e0 0 5px,#e4dad1 5px 10px)}
+.wq-key b{display:block;font-size:20px;font-weight:600;color:var(--ink);line-height:1.15}
+.wq-key .k-a b{font-size:16px}
+.wq-key span{font-size:13.5px;color:var(--mut)}
+@media (max-width:860px){.wq .wq-body{grid-template-columns:1fr}.wq-day i{height:18px}}
+@media (prefers-reduced-motion:reduce){.wq-day i{transform:none;opacity:1;transition:none}}
 </style>
 </head>
 <body>
@@ -1024,12 +1049,18 @@ strong,b{font-weight:600}
         <h2>The paperwork is the bottleneck. <span class="hl">Not the teaching.</span></h2>
         <p class="lead">Somewhere between class and report card, the hours disappear. Here is where an average teacher’s week actually goes.</p>
       </div>
-      <div class="wk" role="img" aria-label="A 54-hour teaching week. 46 percent is spent teaching. The rest is admin and paperwork, including more than 11 hours of grading.">
+      <div class="wk wq" role="img" aria-label="A 54-hour teaching week drawn as 54 one-hour blocks, Monday to Saturday. 46 percent of the hours are teaching, inside school hours. More than 11 hours go to grading after the bell, and the rest to admin and paperwork, in the evenings and on Saturday.">
         <div class="wk-top" aria-hidden="true"><b>54 hrs</b><span>The average teacher’s actual workweek</span></div>
-        <div class="wk-bar" aria-hidden="true">
-          <div class="wk-teach"><b>46%</b><span>Teaching</span></div>
-          <div class="wk-grade"><b>11+ hrs</b><span>Grading, mostly after the bell</span></div>
-          <div class="wk-admin"><b>Admin and paperwork</b><span>Registers, reports, parent queries</span></div>
+        <div class="wq-body" aria-hidden="true">
+          <div class="wq-grid">
+            <div class="wq-rows"><span>Class</span><span class="wq-after">After the bell</span></div>
+            <div class="wq-day"><span>Mon</span><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><em class="wq-bell"></em><i class="wq-g"></i><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i></div><div class="wq-day"><span>Tue</span><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><em class="wq-bell"></em><i class="wq-g"></i><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i></div><div class="wq-day"><span>Wed</span><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><em class="wq-bell"></em><i class="wq-g"></i><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i></div><div class="wq-day"><span>Thu</span><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><em class="wq-bell"></em><i class="wq-g"></i><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i></div><div class="wq-day"><span>Fri</span><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><i class="wq-t"></i><em class="wq-bell"></em><i class="wq-g"></i><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i></div><div class="wq-day wq-sat"><span>Sat</span><i class="wq-g"></i><i class="wq-a"></i><i class="wq-a"></i><i class="wq-a"></i><i class="wq-a"></i><em class="wq-bell wq-bell-x"></em><i class="wq-a"></i><i class="wq-a"></i><i class="wq-a"></i><i class="wq-a"></i></div>
+          </div>
+          <ul class="wq-key">
+            <li class="k-t"><i></i><div><b>46%</b><span>Teaching</span></div></li>
+            <li class="k-g"><i></i><div><b>11+ hrs</b><span>Grading, mostly after the bell</span></div></li>
+            <li class="k-a"><i></i><div><b>Admin and paperwork</b><span>Registers, reports, parent queries</span></div></li>
+          </ul>
         </div>
       </div>
       <p class="wk-line">None of that is a teaching problem. It’s a platform that was never built to <b>carry the paperwork for you.</b></p>
@@ -1250,5 +1281,12 @@ strong,b{font-weight:600}
   <div class="wordmark" aria-hidden="true">DualCube</div>
 </footer>
 
+<script>
+/* Education: fill the week, one hour at a time, when it scrolls into view */
+(function(){var w=document.querySelector('.wq');if(!w)return;var cells=[].slice.call(w.querySelectorAll('.wq-day i'));
+cells.forEach(function(c,k){var d=k%9,day=Math.floor(k/9);c.style.transitionDelay=(day*0.06+d*0.05)+'s'});
+if(!('IntersectionObserver' in window)){w.classList.add('on');return}
+new IntersectionObserver(function(es,o){if(es[0].isIntersecting){w.classList.add('on');o.disconnect()}},{threshold:.3}).observe(w)})();
+</script>
 </body>
 </html>
