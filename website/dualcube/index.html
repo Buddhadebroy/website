@@ -257,20 +257,43 @@ h2{font-size:clamp(30px,3.8vw,44px)}
 .cost-close{margin-top:44px;text-align:center;font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.02em}
 
 /* Solution */
-.example{max-width:860px;margin:0 auto 40px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh);overflow:hidden}
-.ex-row{display:grid;grid-template-columns:170px 1fr;gap:22px;padding:22px 28px;align-items:center}
-.ex-row+.ex-row{border-top:1px solid var(--line-2)}
-.when{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:700;color:var(--blue);background:var(--blue-bg);border:1px solid #cfe0f5;padding:6px 12px;border-radius:99px;justify-self:start;white-space:nowrap}
-.when svg{width:14px;height:14px}
-.example p{font-size:17px;font-weight:600;color:var(--ink-2)}
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.pillar{border-radius:var(--r-lg);padding:32px 28px;background:#fff;border:1px solid var(--line)}
-.pillar.hot{background:radial-gradient(400px 220px at 100% 0%,rgba(255,108,48,.35),transparent 60%),linear-gradient(160deg,#0f172a,var(--dark));color:#fff;border-color:transparent;box-shadow:0 24px 50px -24px rgba(7,6,20,.7)}
-.word{display:inline-flex;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--p);background:var(--p-50);padding:4px 10px;border-radius:99px}
-.pillar.hot .word{background:var(--p);color:#fff}
-.pillar h3{font-size:24px;margin:18px 0 10px}
-.pillar p{color:var(--mut)}
-.pillar.hot p{color:rgba(255,255,255,.9)}
+.sl-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:0 auto;position:relative;counter-reset:st}
+.sl-journey::before{content:"";position:absolute;left:12%;right:12%;top:118px;height:2px;background:repeating-linear-gradient(90deg,#9cc1ea 0 8px,transparent 8px 16px);z-index:0}
+.sl-step{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
+.sl-vis{background:linear-gradient(165deg,#f3f8ff,#e3eefc);border-bottom:1px solid #d6e4f7;padding:22px;height:236px;display:flex;flex-direction:column;justify-content:center}
+.sl-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
+.sl-k{display:flex;align-items:center;gap:10px}
+.sl-k::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;font-size:13px;font-weight:800}
+.sl-k b{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
+.sl-body h3{font-size:22px;margin:12px 0 8px}
+.sl-body>p{color:var(--mut);margin:0}
+.sl-ui{background:#fff;border-radius:16px;box-shadow:0 18px 40px -22px rgba(4,92,180,.45),0 1px 2px rgba(15,23,42,.06);padding:15px;display:flex;flex-direction:column;gap:10px}
+.sl-ui-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:800;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
+.sl-ui-h i{font-style:normal;color:var(--blue);background:var(--blue-bg);padding:3px 8px;border-radius:99px;letter-spacing:0;text-transform:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
+.sl-flow{display:flex;align-items:center;gap:5px}
+.sl-flow span{flex:1;text-align:center;font-size:12px;font-weight:700;color:var(--ink);background:#fff7f1;border:1px solid #fbdcc8;border-radius:10px;padding:9px 4px;opacity:.35;animation:flowIn 6s infinite}
+.sl-flow span:nth-child(3){animation-delay:.8s}.sl-flow span:nth-child(5){animation-delay:1.6s}
+.sl-flow b{color:#f3a47c;font-size:13px}
+.sl-flow span.sl-ok{background:#e7f6ef;border-color:#bfe6d2;color:#0f7a4b}
+@keyframes flowIn{0%,8%{opacity:.35;transform:translateY(4px)}16%,90%{opacity:1;transform:none}100%{opacity:.35}}
+.sl-note{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:700;color:var(--ink-2);background:var(--soft);border-radius:10px;padding:9px 11px}
+.sl-note em{font-style:normal;margin-left:auto;font-weight:800;color:#0f7a4b;white-space:nowrap}
+.sl-row{display:grid;grid-template-columns:72px 1fr 54px;align-items:center;gap:8px;font-size:12px;font-weight:700;color:var(--ink)}
+.sl-bar{height:8px;border-radius:99px;background:#edf2f9;overflow:hidden}
+.sl-bar i{display:block;height:100%;border-radius:99px;width:var(--w);background:var(--c);transform-origin:left;animation:grow 6s infinite}
+@keyframes grow{0%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}
+.sl-tag{font-size:10.5px;font-weight:800;text-align:center;border-radius:99px;padding:3px 0;color:var(--c);background:var(--cb)}
+.sl-r1{--c:#0f9d63;--cb:#e7f6ef;--w:86%}.sl-r2{--c:#d97706;--cb:#fef3e2;--w:38%}.sl-r3{--c:#ff6c30;--cb:#fff0e3;--w:18%}
+.sl-r3 .sl-tag{animation:slNudge 2s infinite}
+@keyframes slNudge{0%,70%,100%{transform:none}80%{transform:translateX(-2px)}90%{transform:translateX(2px)}}
+.sl-live{width:7px;height:7px;border-radius:50%;background:#0f9d63;animation:ping 2s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,157,99,.5)}70%,100%{box-shadow:0 0 0 7px rgba(15,157,99,0)}}
+.sl-brandbar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:800;color:var(--ink);background:var(--soft);border-radius:10px;padding:8px 10px}
+.sl-logo{width:22px;height:22px;border-radius:7px;background:#ff6c30;animation:sw 6s infinite}
+@keyframes sw{0%,30%{background:#ff6c30}35%,63%{background:#045cb4}68%,96%{background:#0f9d63}100%{background:#ff6c30}}
+.sl-sws{display:flex;gap:6px}.sl-sws i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d6e4f7}
+.sl-lines i{display:block;height:7px;border-radius:99px;background:#edf2f9;margin-top:6px}.sl-lines i:nth-child(2){width:70%}
+@media (prefers-reduced-motion:reduce){.sl-flow span,.sl-bar i,.sl-r3 .sl-tag,.sl-logo,.sl-live{animation:none;opacity:1}}
 .fit{margin:36px auto 0;max-width:760px;text-align:center;font-size:17px;font-weight:600;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:18px 24px}
 
 /* Steps */
@@ -356,7 +379,8 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
   .hero{padding:56px 0 24px}
   .costs,.pillars,.steps,.products,.quotes,.paths{grid-template-columns:1fr}
   .steps::before{display:none}
-  .ex-row{grid-template-columns:1fr;gap:10px;padding:20px}
+  .sl-journey{grid-template-columns:minmax(0,1fr)}
+  .sl-journey::before{display:none}
   .stat-band{grid-template-columns:1fr 1fr}
   .cta-in{padding:44px 22px;border-radius:18px}
   .foot{grid-template-columns:1fr}
@@ -554,22 +578,35 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
       <div class="head">
         <span class="eyebrow"><b class="ch">04</b>The solution</span>
         <h2>Your own online academy. <span class="hl">Built, branded and run for you.</span></h2>
-        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s what a normal week looks like.</p>
+        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s how it comes together.</p>
       </div>
-      <div class="example">
-        <div class="ex-row">
-          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Friday, 6pm</span>
-          <p>A student finds your course, pays, and starts lesson one that evening. You didn’t lift a finger. No checkout bug, no commission.</p>
+      <div class="sl-journey">
+        <div class="sl-step">
+          <div class="sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your academy <i>Your brand</i></div>
+            <div class="sl-brandbar"><span class="sl-logo"></span>youracademy.com</div>
+            <div class="sl-sws"><i style="background:#ff6c30"></i><i style="background:#045cb4"></i><i style="background:#0f9d63"></i></div>
+            <div class="sl-lines"><i></i><i></i></div>
+          </div></div>
+          <div class="sl-body"><div class="sl-k"><b>Build</b></div><h3>Your platform</h3><p>Designed around how you teach, with your name, logo and colours on every page.</p></div>
         </div>
-        <div class="ex-row">
-          <span class="when"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Monday, 9am</span>
-          <p>Coffee, then your dashboard. Who’s flying, who’s stuck, who needs a nudge: it’s all there.</p>
+        <div class="sl-step">
+          <div class="sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your store <i>New sale</i></div>
+            <div class="sl-flow"><span>Finds course</span><b>→</b><span>Pays you</span><b>→</b><span class="sl-ok">Lesson one</span></div>
+            <div class="sl-note">New student enrolled <em>0% commission</em></div>
+          </div></div>
+          <div class="sl-body"><div class="sl-k"><b>Earn</b></div><h3>Your store</h3><p>Students pay you directly and get access instantly. No middleman. You keep every payment.</p></div>
         </div>
-      </div>
-      <div class="pillars">
-        <div class="pillar"><span class="word">Build</span><h3>Your platform</h3><p>Designed around how you teach, with your name, logo and colours on every page.</p></div>
-        <div class="pillar hot"><span class="word">Earn</span><h3>Your store</h3><p>Students pay you directly and get access instantly. No middleman. You keep every payment.</p></div>
-        <div class="pillar"><span class="word">Run</span><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div>
+        <div class="sl-step">
+          <div class="sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your dashboard <i><span class="sl-live"></span>Live</i></div>
+            <div class="sl-row sl-r1"><span>Student A</span><div class="sl-bar"><i></i></div><span class="sl-tag">Flying</span></div>
+            <div class="sl-row sl-r2"><span>Student B</span><div class="sl-bar"><i></i></div><span class="sl-tag">Stuck</span></div>
+            <div class="sl-row sl-r3"><span>Student C</span><div class="sl-bar"><i></i></div><span class="sl-tag">Nudge</span></div>
+          </div></div>
+          <div class="sl-body"><div class="sl-k"><b>Run</b></div><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div>
+        </div>
       </div>
       <p class="fit">Right for you if you offer courses online and would rather teach than manage software.</p>
       <a class="bridge" href="#how">Sounds like a big project? It isn’t.<span aria-hidden="true">↓</span></a>
