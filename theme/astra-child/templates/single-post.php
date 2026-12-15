@@ -10,7 +10,6 @@
  *   body      the article (the featured image, when the post has one, the post, then the author box) + on its
  *             right the table of contents "On this page" (made from the post's <h2> headings, the FAQ heading included)
  *   related   three related posts
- *   end       the synced pattern "<Brand>: Blog post end", when the brand has one
  *
  * The article is what the editor holds: the Kadence code from theme/kadence-code/<site>/posts/ (tools/cli.ts post),
  * ending with the FAQ section (the VuloPilot FAQ block). Used by Astra_Child_Brand::single_template().
@@ -122,21 +121,30 @@ while ( have_posts() ) :
 			$astra_child_count = (int) count_user_posts( $astra_child_aid, 'post', true );
 			?>
 			<aside class="sp-author" aria-label="<?php esc_attr_e( 'About the author', 'astra-child' ); ?>">
-				<a class="sp-author-pic" href="<?php echo esc_url( $astra_child_aurl ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_avatar( $astra_child_aid, 144, '', '', array( 'class' => 'sp-avatar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core avatar. ?></a>
+				<a class="sp-author-pic" href="<?php echo esc_url( $astra_child_aurl ); ?>" tabindex="-1" aria-hidden="true"><?php echo get_avatar( $astra_child_aid, 160, '', '', array( 'class' => 'sp-avatar' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- core avatar. ?></a>
 				<div class="sp-author-text">
-					<small><?php esc_html_e( 'Written by', 'astra-child' ); ?></small>
-					<b><a href="<?php echo esc_url( $astra_child_aurl ); ?>"><?php echo esc_html( $astra_child_author ); ?></a></b>
+					<span class="sp-author-label"><?php esc_html_e( 'Written by', 'astra-child' ); ?></span>
+					<b class="sp-author-name"><a href="<?php echo esc_url( $astra_child_aurl ); ?>"><?php echo esc_html( $astra_child_author ); ?></a></b>
+					<span class="sp-author-stats">
+						<span>
+						<?php
+						/* translators: %d: number of posts */
+						echo esc_html( sprintf( _n( '%d article', '%d articles', $astra_child_count, 'astra-child' ), $astra_child_count ) );
+						?>
+						</span>
+						<span><?php echo esc_html( $astra_child_mins ); ?></span>
+						<span>
+						<?php
+						/* translators: %s: date */
+						echo esc_html( sprintf( __( 'Updated %s', 'astra-child' ), get_the_modified_date() ) );
+						?>
+						</span>
+					</span>
 					<?php if ( $astra_child_bio ) : ?>
 						<p><?php echo esc_html( $astra_child_bio ); ?></p>
 					<?php endif; ?>
-					<a class="sp-author-more" href="<?php echo esc_url( $astra_child_aurl ); ?>">
-						<?php
-						/* translators: %d: number of posts */
-						echo esc_html( sprintf( _n( 'View %d article', 'View all %d articles', $astra_child_count, 'astra-child' ), $astra_child_count ) );
-						?>
-						<span aria-hidden="true">→</span>
-					</a>
 				</div>
+				<a class="sp-author-more" href="<?php echo esc_url( $astra_child_aurl ); ?>"><?php esc_html_e( 'More articles', 'astra-child' ); ?> <span aria-hidden="true">→</span></a>
 			</aside>
 		</article>
 		<?php if ( $astra_child_toc ) : ?>
@@ -194,12 +202,6 @@ while ( have_posts() ) :
 		<?php
 		wp_reset_postdata();
 	endif;
-
-	// The end of every post: the synced pattern "<Brand>: Blog post end".
-	$astra_child_end = astra_child_post_end();
-	if ( '' !== trim( $astra_child_end ) ) {
-		echo '<div class="sp-end">' . $astra_child_end . '</div>'; // phpcs:ignore WordPress.Security.EscapeOutput -- block markup.
-	}
 
 endwhile;
 ?>

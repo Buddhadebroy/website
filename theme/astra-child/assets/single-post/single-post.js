@@ -36,6 +36,18 @@
 		if (box && window.matchMedia('(max-width: 1024px)').matches) box.open = false;
 	}));
 
+	// A list taller than the screen scrolls inside the sticky box: it follows the page, so the active heading stays in
+	// view (the box's own scroll, never the window's).
+	let shown = null;
+	const follow = (a) => {
+		if (!a || a === shown || toc.scrollHeight <= toc.clientHeight + 1) return;
+		shown = a;
+		const t = toc.getBoundingClientRect();
+		const r = a.getBoundingClientRect();
+		const y = toc.scrollTop + (r.top - t.top) - (toc.clientHeight - r.height) / 2;
+		toc.scrollTo({ top: Math.max(0, y), behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+	};
+
 	let ticking = false;
 	const update = () => {
 		ticking = false;
@@ -45,6 +57,7 @@
 			if (h.getBoundingClientRect().top - top - 16 <= 0) current = i;
 		});
 		links.forEach((a, i) => a.classList.toggle('is-active', i === current));
+		follow(links[current]);
 		if (bar) {
 			const r = article.getBoundingClientRect();
 			const done = Math.min(1, Math.max(0, (window.innerHeight - r.top) / (r.height || 1)));
