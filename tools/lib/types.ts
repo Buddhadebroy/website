@@ -84,6 +84,17 @@ export interface ThemeOptions {
    * pages and graphics use that address; the image is not one of the files to upload.
    */
   media?: Record<string, string>;
+  /**
+   * Brand assets as CatalogX has them: css/site.css + css/pages/<page>.css (and js/ the same), no css/<group>.css.
+   * Stylesheets and scripts that several pages (not all) load are merged into site.css / site.js, in their order and
+   * cascade layer. A script over 200 KB stays its own file, loaded only by its pages (default false: groups).
+   */
+  oneSiteFile?: boolean;
+  /**
+   * Stylesheets of a copied WordPress site that do not go into the theme: a part of their path, e.g.
+   * "css/inline/astra-theme-css-" (the live site's Astra Customizer CSS: Astra prints its own from Customize).
+   */
+  dropCss?: string[];
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
 }

@@ -155,6 +155,10 @@ ${s.scripts ?? ""}
 
   theme: {
     prefix: "vp",
+    // Brand files as the other brands have them: css/site.css + css/pages/ (and js/), no group files.
+    oneSiteFile: true,
+    // The live site's Astra Customizer CSS: Astra prints its own from Customize (set by the import), once.
+    dropCss: ["css/inline/astra-theme-css-"],
     // The live site's addresses are nested (/features/security/): the pages are children of their section page.
     slugs: {
       "features-search-visibility": "features/search-visibility",

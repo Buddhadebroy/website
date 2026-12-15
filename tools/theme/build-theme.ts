@@ -244,6 +244,9 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const info = readPage(readFileSync(join(SITES, site, file), "utf8"));
     const drop = new Set(config.theme.dropBodyClasses ?? []);
     info.body = info.body.filter((c) => !drop.has(c));
+    // Copied stylesheets that stay out of the theme (theme.dropCss), e.g. the live site's Astra Customizer CSS.
+    const dropCss = config.theme.dropCss ?? [];
+    if (dropCss.length) info.css = info.css.filter((c) => !dropCss.some((d) => c.includes(d)));
     const nav = navOf.get(file);
     pages[pageKey(file)] = { ...info, ...(nav ? { nav } : {}) };
   }
@@ -318,7 +321,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
       writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
     }
-    normalizeAssets(site, stage, pages, shared);
+    normalizeAssets(site, stage, pages, shared, config.theme.oneSiteFile);
     const sp = config.theme.singlePost;
     singlePostAssets(site, stage, sp ? pageKey(sp.page) : "", (sp?.more ?? []).map(pageKey));
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
@@ -431,7 +434,10 @@ function guardWpClasses(css: string): string {
   return root.toString();
 }
 
-function normalizeAssets(site: string, stage: string, pages: Record<string, PageAssets>, shared: PageAssets | { css: string[]; js: string[] }) {
+/** theme.oneSiteFile: a script larger than this keeps its own file (only its pages download it). */
+const BIG_SCRIPT = 200 * 1024;
+
+function normalizeAssets(site: string, stage: string, pages: Record<string, PageAssets>, shared: PageAssets | { css: string[]; js: string[] }, oneSiteFile = false) {
   const local = (f: string) => !isExternal(f) && existsSync(join(stage, f));
   const framework = (f: string) => /^assets\/(themes\/astra|plugins\/kadence-blocks|wp-includes)\//.test(f);
   const dropped = (f: string) => /^assets\/themes\/astra\/.+\.js$/.test(f);
@@ -466,8 +472,6 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
   const temp = (f: string) => f.replace(/^assets\//, "assets/.merge/");
   const lists = [shared, ...Object.values(pages)];
   for (const l of lists) for (const f of [...l.css, ...l.js]) if (local(f)) all.add(f);
-  if (commonCss.length) writeCss(temp(SITE_CSS), commonCss, (f) => (framework(f) ? "vendor" : ""));
-  if (commonJs.length) writeJs(temp(SITE_JS), commonJs);
   // The others: a page's own file when one page loads them; files loaded by the same several pages share one file,
   // named after the first of them (without the hash some copied sites have: astra-theme-css-2a22b6e3 → astra-theme-css).
   const entries = Object.entries(pages);
@@ -482,9 +486,11 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
       const users = entries.filter(([, p]) => p[kind].includes(f)).map(([k]) => k);
       let to: string;
       if (users.length === 1) to = `assets/${kind}/pages/${sanitizeName(users[0])}.${kind}`;
+      // theme.oneSiteFile: into site.css / site.js (a large script keeps its own file, see ThemeOptions).
+      else if (oneSiteFile && (kind === "css" || statSync(join(stage, f)).size <= BIG_SCRIPT)) to = kind === "css" ? SITE_CSS : SITE_JS;
       else {
         const key = kind + ":" + users.join("|");
-        const existing = [...target.entries()].find(([g]) => groups.get(target.get(g) ?? "")?.[0] === key);
+        const existing = [...target.entries()].find(([, t]) => t !== SITE_CSS && t !== SITE_JS && groups.get(t)?.[0] === key);
         if (existing) to = existing[1];
         else {
           const base = sanitizeName(posix.basename(f).replace(/\.(css|js)$/, "").replace(/(\.min)?$/, "").replace(/-[0-9a-f]{6,}$/, ""));
@@ -506,8 +512,14 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
     const first = p ? p.css.findIndex((x) => commonCss.includes(x)) : -1;
     return p && first >= 0 && p.css.indexOf(f) < first ? "page" : "";
   };
+  // site.css / site.js: what every page loads, then (theme.oneSiteFile) what several pages load, in that order.
+  const siteCss = [...commonCss, ...(groups.get(SITE_CSS)?.slice(1) ?? [])];
+  const siteJs = [...commonJs, ...(groups.get(SITE_JS)?.slice(1) ?? [])];
+  if (siteCss.length) writeCss(temp(SITE_CSS), siteCss, (f) => (commonCss.includes(f) ? (framework(f) ? "vendor" : "") : layerOf(f)));
+  if (siteJs.length) writeJs(temp(SITE_JS), siteJs);
   const pageFiles: [string, string][] = [];
   for (const [to, [, ...files]] of groups) {
+    if (to === SITE_CSS || to === SITE_JS) continue;
     if (to.endsWith(".css")) writeCss(temp(to), files, layerOf);
     else writeJs(temp(to), files);
     pageFiles.push([temp(to), to]);
