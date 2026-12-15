@@ -358,9 +358,9 @@ footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;
    square-ish corners, quiet backgrounds and no playful motion. Overrides the styles above. */
 :root{
   /* Colours from dualcube.com (Astra global colours): #ff6c30 primary, #045cb4 secondary, #0f172a heading, #364151 text, #faf4e6 cream, #070614 dark */
-  --navy:var(--dc-heading,#0f172a);--navy-2:#1e293b;--navy-3:var(--dc-secondary,#045cb4);--ice:#e8f0fa;--ice-2:#fcf9f2;--rule:#e2dccd;
+  --navy:var(--dc-heading,#0f172a);--navy-2:#1e293b;--navy-3:var(--dc-secondary,#045cb4);--ice:#e8f0fa;--ice-2:#f1f6fd;--rule:#d6e2f0;
   --serif:var(--dc-font);
-  --line:#e9e3d6;--line-2:#f2eee5;--soft:#fcf9f2;--mut:#5b6578;
+  --line:#e1e8f0;--line-2:#edf2f8;--soft:#f6f9fc;--mut:#5b6578;
   --r-sm:4px;--r:6px;--r-lg:8px;
   --sh:0 1px 2px rgba(11,37,69,.06);--sh-lg:0 1px 2px rgba(11,37,69,.06),0 10px 30px -12px rgba(11,37,69,.18);
 }
@@ -553,95 +553,79 @@ footer{background:var(--ice-2)}
 @media (max-width:560px){.xp-feats{grid-template-columns:1fr}.lx .lx-card:last-child{display:none}}
 @media (max-width:760px){.stat+.stat{border-left:0}.stat:nth-child(even){border-left:1px solid var(--line)}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
 
-/* ===== Colour pass: a deliberate rhythm of DualCube orange (#ff6c30) and blue (#045cb4) =====
-   white hero with warm/cool washes -> cream -> light blue -> deep blue band -> white -> cream -> white -> light blue -> orange CTA */
-:root{--blue-d:#063f7e;--blue-dd:#062c59;--blue-t:#eef5fd;--blue-t2:#dcebfb;--org-t:#fff1e8;--org-t2:#ffe0cc;--teal:#0f8a7e;--teal-t:#e3f5f2;--amber:#c97a06;--amber-t:#fdf1dc;--violet:#5b4bc4;--violet-t:#eeebfb}
-.hero{background:radial-gradient(720px 420px at 88% 4%,rgba(255,108,48,.16),transparent 62%),radial-gradient(620px 420px at -4% 96%,rgba(4,92,180,.12),transparent 62%),linear-gradient(180deg,#fffaf5,#fff)}
-.hero h1 .hl{color:var(--blue)}
-.hero h1 .hl::after{background:linear-gradient(90deg,var(--p),#ffa36b)}
-.eyebrow{color:var(--p)}
-.eyebrow::before,.eyebrow:has(.ch)::before{background:var(--blue)}
-.chk{background:var(--org-t);color:var(--p)}
-.pv-logo i{background:var(--blue)}
-.pv-video{background:linear-gradient(135deg,var(--blue-dd),var(--blue))}
-/* Trust numbers: blue figures, orange plus */
+/* ===== Colour system: complementary pair from the colour wheel =====
+   Blue #045cb4 (hue 210) and orange #ff6c30 (hue 17) sit opposite each other.
+   60 / 30 / 10: neutrals (white, cool blue tint) for surfaces, blue for structure and emphasis,
+   orange only for actions (buttons, links' arrows, section-label rules). Green and amber appear
+   only as status colours inside sample screens. */
+:root{--blue-d:#063f7e;--blue-dd:#062c59;--blue-t:#f1f6fd;--blue-t2:#dce9f8;--blue-lt:#9cc8f5}
+/* Surfaces: white, blue tint, one deep blue band. No warm creams. */
+.hero{background:radial-gradient(760px 440px at 92% 0%,rgba(4,92,180,.10),transparent 62%),linear-gradient(180deg,var(--blue-t),#fff)}
+.sec-soft,#paths,#how,#products,.scene-sec{background:var(--blue-t);border-color:var(--blue-t2)}
+#learners,#solution,#proof,#faq{background:#fff}
+footer{background:var(--blue-t);border-top-color:var(--blue-t2)}
+/* Type and emphasis: blue */
+.hl,.hero h1 .hl{color:var(--blue)}
+.hero h1 .hl::after{background:var(--p)}
+.eyebrow{color:var(--blue)}
+.eyebrow::before,.eyebrow:has(.ch)::before{background:var(--p)}
+.foot h4{color:var(--blue)}
+.link{color:var(--blue)}
+.bridge span{color:var(--p)}
+/* Actions: orange */
+.btn-p{background:var(--p)}
+.btn-p:hover{background:var(--p-d)}
+.pv-join,.mp-v u.p{background:var(--p);border-color:var(--p)}
+/* Icons and accents: blue tint + blue */
+.ico,.bc-top .ico,.xp-f .ico,.product .ico{background:var(--blue-t2);color:var(--blue)}
+.chk{background:var(--blue-t2);color:var(--blue)}
 .stat b{color:var(--blue)}
-.stat:nth-child(2) b,.stat:nth-child(4) b{color:var(--p)}
-/* Who it's for: one colour per audience, used on icon, top edge and preview tag */
-#paths{background:#fdf8f1}
-.bc{border-top:3px solid var(--c)}
-.bc:nth-child(1){--c:var(--p);--c-bg:var(--org-t)}
-.bc:nth-child(2){--c:var(--blue);--c-bg:var(--blue-t)}
-.bc:nth-child(3){--c:var(--teal);--c-bg:var(--teal-t)}
-.bc:nth-child(4){--c:var(--amber);--c-bg:var(--amber-t)}
-.bc:nth-child(5){--c:var(--violet);--c-bg:var(--violet-t)}
-.bc-top .ico{background:var(--c-bg);color:var(--c)}
-.bc .mp-h em{color:var(--c)}
-.bc .mp-bar{background:var(--c-bg)}
+.bc{border-top:1px solid var(--line)}
+.bc:nth-child(n){--c:var(--blue);--c-bg:var(--blue-t)}
+.bc .mp-bar{background:var(--blue-t)}
+.bc .mp-h em{color:var(--blue)}
 .bc-one{color:var(--ink)}
-.bc-one::before{content:"";display:inline-block;width:8px;height:8px;border-radius:2px;background:var(--c);margin-right:9px;vertical-align:1px}
-/* Feature icons alternate orange / blue */
-.xp-f:nth-child(odd) .ico{background:var(--org-t);color:var(--p)}
-.xp-f:nth-child(even) .ico{background:var(--blue-t);color:var(--blue)}
-/* Learners: light blue band */
-#learners{background:var(--blue-t)}
-#learners .lx{background:linear-gradient(160deg,#fff,var(--blue-t2));border-color:var(--blue-t2)}
-.lx-card li.on{background:var(--org-t);color:var(--ink)}
-.lx-card li.on::before{background:var(--p)}
+.mp-btn{background:var(--blue)}
+.pv-logo i,.sl-logo,.side .s-logo i{background:var(--blue)}
+.pv-video,.video,.mp-v i{background:linear-gradient(135deg,var(--blue-dd),var(--blue))}
+.lx{background:var(--blue-t);border-color:var(--blue-t2)}
+#learners .lx{background:var(--blue-t)}
 .lx .phone{background:var(--blue-dd)}
-/* Teachers: the deep blue band, the page's colour anchor */
-#teachers{background:radial-gradient(700px 380px at 100% 0%,rgba(255,108,48,.28),transparent 60%),linear-gradient(160deg,var(--blue-d),var(--blue-dd));border:0;color:#fff}
+.lx-card li.on{background:var(--blue-t);color:var(--blue)}
+.lx-card li.on::before{background:var(--blue)}
+.side a.on{background:var(--blue-t);color:var(--blue)}
+.bars i{background:var(--blue)}
+.bars i.lo{background:var(--blue-t2)}
+.f1 .av{background:var(--blue)!important}
+.sl-vis{background:var(--blue-t);border-bottom-color:var(--blue-t2)}
+.sl-k::before,.num{background:var(--blue)}
+.sl-k b{color:var(--blue)}
+.sl-journey::before{background:repeating-linear-gradient(90deg,var(--blue-lt) 0 6px,transparent 6px 12px)}
+.steps::before{border-top:2px dashed var(--blue-t2)}
+.time{background:var(--blue-t);color:var(--blue)}
+.fit{background:var(--blue-t);border-color:var(--blue-t2);border-left:3px solid var(--blue);color:var(--ink)}
+.faq summary::after{background:var(--blue-t);color:var(--blue)}
+.faq details[open]{border-left-color:var(--blue)}
+.faq details[open] summary::after{background:var(--blue)}
+.quote.feat{background:linear-gradient(150deg,var(--blue),var(--blue-dd));border-color:var(--blue)}
+.stat b .ph,.ph{background:var(--blue-t);color:var(--blue);border-color:var(--blue-lt)}
+/* The one deep blue band (teachers) and the closing CTA share the same deep blue */
+#teachers{background:linear-gradient(160deg,var(--blue-d),var(--blue-dd));border:0;color:#fff}
 #teachers h2,#teachers .xp-f h3{color:#fff}
 #teachers .win,#teachers .float{color:var(--ink)}
-#teachers .hl{color:#ffb38f}
-#teachers .lead,#teachers .xp-f p{color:rgba(255,255,255,.8)}
-#teachers .eyebrow{color:#ffb38f}
-#teachers .eyebrow::before{background:#ffb38f}
+#teachers .hl{color:var(--blue-lt)}
+#teachers .lead,#teachers .xp-f p{color:rgba(255,255,255,.82)}
+#teachers .eyebrow{color:var(--blue-lt)}
 #teachers .scene-cap{color:rgba(255,255,255,.6)}
-#teachers .xp-f .ico{background:rgba(255,255,255,.12);color:#ffb38f}
+#teachers .xp-f .ico{background:rgba(255,255,255,.12);color:#fff}
 #teachers .bridge{color:#fff;border-top-color:rgba(255,255,255,.22)}
 #teachers .win{box-shadow:0 30px 70px -30px rgba(0,0,0,.6)}
-.bars i{background:var(--blue)}
-.bars i:last-child{background:var(--p)}
-.side .s-logo i{background:var(--p)}
-.side a.on{background:var(--org-t);color:var(--p)}
-/* Solution: one tint per step */
-.sl-step:nth-child(1) .sl-vis{background:var(--org-t);border-bottom-color:var(--org-t2)}
-.sl-step:nth-child(2) .sl-vis{background:var(--blue-t);border-bottom-color:var(--blue-t2)}
-.sl-step:nth-child(3) .sl-vis{background:var(--teal-t);border-bottom-color:#c6ebe5}
-.sl-step:nth-child(1) .sl-k::before{background:var(--p)}
-.sl-step:nth-child(2) .sl-k::before{background:var(--blue)}
-.sl-step:nth-child(3) .sl-k::before{background:var(--teal)}
-.sl-step:nth-child(1) .sl-k b{color:var(--p)}
-.sl-step:nth-child(3) .sl-k b{color:var(--teal)}
-.sl-logo{background:var(--p)}
-.fit{border-left-color:var(--p);background:var(--org-t);border-color:var(--org-t2)}
-/* How it works */
-#how{background:#fdf8f1}
-.num{background:var(--p)}
-.step:nth-child(2) .num{background:var(--blue)}
-.step:nth-child(3) .num{background:var(--teal)}
-.steps::before{border-top:2px dashed var(--org-t2)}
-.time{background:var(--org-t);color:#b4410f}
-/* Proof */
-.quote.feat{background:linear-gradient(150deg,var(--blue),var(--blue-dd));border-color:var(--blue)}
-.quote:not(.feat){border-top:3px solid var(--p)}
-/* Moodle products: light blue band, alternating icons */
-#products{background:var(--blue-t);border-color:var(--blue-t2)}
-.product:nth-child(odd) .ico{background:var(--org-t);color:var(--p)}
-.product:nth-child(even) .ico{background:var(--blue-t);color:var(--blue)}
-/* FAQ */
-.faq details[open]{border-left-color:var(--p)}
-.faq details[open] summary::after{background:var(--p)}
-.faq summary::after{background:var(--org-t);color:var(--p)}
-/* Final call to action: the warm finish */
-.cta-in{background:radial-gradient(520px 300px at 100% 100%,rgba(255,255,255,.16),transparent 65%),linear-gradient(135deg,#ff7a3d,#ef4f12)}
-.cta-in .btn-p{background:#fff;color:#c23f0b}
-.cta-in .btn-p:hover{background:#fff4ee}
-.cta-in .btn-ow{border-color:rgba(255,255,255,.75)}
-.cta-in p{color:rgba(255,255,255,.95)}
-footer{background:#fdf8f1}
-.foot h4{color:var(--blue)}
+.cta-in{background:linear-gradient(160deg,var(--blue-d),var(--blue-dd))}
+.cta-in::before{display:none}
+.cta-in .btn-p{background:var(--p);color:#fff}
+.cta-in .btn-p:hover{background:var(--p-d)}
+.cta-in .btn-ow{border-color:rgba(255,255,255,.6);color:#fff}
+.cta-in p{color:rgba(255,255,255,.85)}
 </style>
 </head>
 <body>
