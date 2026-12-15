@@ -655,6 +655,51 @@ footer{background:#fff;border-top-color:var(--line)}
 .cta-in .btn-p:hover{background:#fff7f2}
 .cta-in .btn-ow{border-color:rgba(255,255,255,.8);color:#fff}
 .cta-in p{color:rgba(255,255,255,.95)}
+/* Header navigation: mega menus (hover / keyboard focus), mobile drawer without JavaScript */
+.site-head{background:rgba(255,250,246,.86);border-bottom:1px solid var(--line)}
+.head-in{gap:20px}
+.nav{display:flex;align-items:center;gap:2px;flex:1}
+.nv{position:relative}
+.nv-t,.nv-l{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font:600 15px/1 var(--dc-font);color:var(--ink);cursor:pointer}
+.nv-t .chev{width:12px;height:12px;transition:transform .2s;color:var(--mut)}
+.nv-t:hover,.nv-l:hover,.nv:focus-within .nv-t{background:var(--o-t);color:var(--o-dd)}
+.nv:hover .nv-t .chev,.nv:focus-within .nv-t .chev{transform:rotate(180deg);color:var(--o)}
+.mm{position:absolute;top:calc(100% + 10px);left:-12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.28);padding:18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
+.mm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+.nv:hover .mm,.nv:focus-within .mm{opacity:1;visibility:visible;transform:none}
+.mm-wide{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;width:640px}
+.mm-side{background:linear-gradient(160deg,var(--o-t),var(--b-t));border-radius:10px;padding:12px}
+.mm-h{font-size:11.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--b);margin:2px 10px 8px}
+.nav .mm a{display:flex;height:auto;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:inherit}
+.nav .mm a:hover{background:var(--o-t);color:var(--ink)}
+.mm a:hover{background:var(--o-t)}
+.mm-side a:hover{background:rgba(255,255,255,.7)}
+.mm a b{display:block;font-size:14.5px;font-weight:700;line-height:1.3}
+.mm a small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
+.mm a:hover b{color:var(--o-dd)}
+.mm-ic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--o-t);color:var(--o-dd)}
+.mm-col a:nth-of-type(even) .mm-ic{background:var(--b-t);color:var(--b)}
+.mm-ic svg{width:18px;height:18px}
+.mm a.mm-cta{display:inline-flex;margin-top:6px;font-size:14px;font-weight:800;color:var(--o-dd)}
+.mm-prod{width:560px}
+.mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.head-quote{font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+.head-quote:hover{color:var(--o-dd)}
+.mnav{display:none;position:relative}
+.mnav summary{list-style:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;background:#fff}
+.mnav summary::-webkit-details-marker{display:none}
+.mnav summary span{width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
+.mnav[open] summary span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.mnav[open] summary span:nth-child(2){opacity:0}
+.mnav[open] summary span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+.mnav-p{position:absolute;right:0;top:52px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.3);padding:14px;display:flex;flex-direction:column}
+.mnav-p a:not(.btn){padding:10px;border-radius:8px;font-weight:600;color:var(--ink)}
+.mnav-p a:not(.btn):hover{background:var(--o-t)}
+.mnav-p .mm-h{margin:10px 10px 4px}
+.mnav-p .btn{margin-top:12px}
+@media (max-width:1080px){.head-quote{display:none}}
+@media (max-width:980px){.nav{display:none}.mnav{display:block}.head-in{justify-content:space-between}.head-cta{margin-left:auto}}
+@media (max-width:760px){.head-cta{display:none}}
 </style>
 </head>
 <body>
@@ -665,14 +710,42 @@ footer{background:#fff;border-top-color:var(--line)}
       <img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515">
     </a>
     <nav class="nav" aria-label="Main">
-      <a href="#paths">Who it's for</a>
-      <a href="#learners">Learners</a>
-      <a href="#teachers">Teachers</a>
-      <a href="#solution">Solution</a>
-      <a href="#products">Products</a>
-      <a href="#faq">FAQ</a>
+      <div class="nv">
+        <button class="nv-t" type="button" aria-haspopup="true">Solutions<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm mm-wide">
+          <div class="mm-col"><p class="mm-h">By audience</p><a href="https://dualcube.com/education/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Schools and colleges</b><small>Rewatchable classes, readable gradebooks</small></span></a><a href="https://dualcube.com/education/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span><b>Coaching centres</b><small>Sell courses, spot who falls behind</small></span></a><a href="https://dualcube.com/corporate-training/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>Companies</b><small>Training that gets finished and proven</small></span></a><a href="https://dualcube.com/healthcare/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span><b>Healthcare</b><small>Audit-ready records and renewals</small></span></a><a href="https://dualcube.com/government/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span><span><b>Government and nonprofits</b><small>Secure, accessible portals</small></span></a></div>
+          <div class="mm-col mm-side"><p class="mm-h">The platform</p>
+            <a href="#learners"><span><b>For learners</b><small>Any device, any hour</small></span></a>
+            <a href="#teachers"><span><b>For teachers and admins</b><small>One dashboard for every course</small></span></a>
+            <a href="#solution"><span><b>Built, branded and run</b><small>Build, earn, run</small></span></a>
+            <a class="mm-cta" href="#paths">See who it’s for →</a>
+          </div>
+        </div>
+      </div>
+      <a class="nv-l" href="#how">How it works</a>
+      <div class="nv">
+        <button class="nv-t" type="button" aria-haspopup="true">Moodle products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div class="mm mm-prod">
+          <p class="mm-h">Add the pieces you’re missing</p>
+          <div class="mm-grid"><a href="#products"><span><b>MooWoodle</b><small>They buy. They’re enrolled. Automatically.</small></span></a><a href="#products"><span><b>Stripe Payment Pro</b><small>Secure payments from anywhere in the world.</small></span></a><a href="#products"><span><b>Quiz Analytics</b><small>See exactly where students struggle.</small></span></a><a href="#products"><span><b>Drag and Drop</b><small>Interactive lessons, no code needed.</small></span></a><a href="#products"><span><b>Roshni Lite</b><small>A clean, modern look your students will enjoy.</small></span></a><a href="#products"><span><b>Inactive User Cleaner</b><small>Keeps your platform fast as your community grows.</small></span></a></div>
+          <a class="mm-cta" href="https://dualcube.com/solutions/">Explore all products →</a>
+        </div>
+      </div>
+      <a class="nv-l" href="#proof">Clients</a>
+      <a class="nv-l" href="#faq">FAQ</a>
     </nav>
+    <a href="/get-a-quote/" class="head-quote">Get a quote</a>
     <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p btn-sm head-cta">Book a free call</a>
+    <details class="mnav">
+      <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
+      <div class="mnav-p">
+        <p class="mm-h">Solutions</p>
+        <a href="https://dualcube.com/education/">Schools and colleges</a><a href="https://dualcube.com/education/">Coaching centres</a><a href="https://dualcube.com/corporate-training/">Companies</a><a href="https://dualcube.com/healthcare/">Healthcare</a><a href="https://dualcube.com/government/">Government and nonprofits</a>
+        <p class="mm-h">Explore</p>
+        <a href="#learners">For learners</a><a href="#teachers">For teachers and admins</a><a href="#how">How it works</a><a href="#products">Moodle products</a><a href="#proof">Clients</a><a href="#faq">FAQ</a>
+        <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free call</a>
+      </div>
+    </details>
   </div>
 </header>
 
