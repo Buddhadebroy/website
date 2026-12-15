@@ -244,9 +244,12 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const info = readPage(readFileSync(join(SITES, site, file), "utf8"));
     const drop = new Set(config.theme.dropBodyClasses ?? []);
     info.body = info.body.filter((c) => !drop.has(c));
-    // Copied stylesheets that stay out of the theme (theme.dropCss), e.g. the live site's Astra Customizer CSS.
-    const dropCss = config.theme.dropCss ?? [];
-    if (dropCss.length) info.css = info.css.filter((c) => !dropCss.some((d) => c.includes(d)));
+    // Copied stylesheets and scripts that stay out of the theme (theme.dropAssets): WordPress, a plugin or the
+    // theme's global assets load them.
+    const dropAssets = config.theme.dropAssets ?? [];
+    const kept = (f: string) => !dropAssets.some((d) => f.includes(d));
+    info.css = info.css.filter(kept);
+    info.js = info.js.filter(kept);
     const nav = navOf.get(file);
     pages[pageKey(file)] = { ...info, ...(nav ? { nav } : {}) };
   }

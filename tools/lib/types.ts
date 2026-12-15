@@ -91,10 +91,11 @@ export interface ThemeOptions {
    */
   oneSiteFile?: boolean;
   /**
-   * Stylesheets of a copied WordPress site that do not go into the theme: a part of their path, e.g.
-   * "css/inline/astra-theme-css-" (the live site's Astra Customizer CSS: Astra prints its own from Customize).
+   * Stylesheets and scripts of a copied WordPress site that do not go into the theme, by a part of their path: what
+   * WordPress, a plugin or the theme's global assets already load, e.g. "css/inline/astra-theme-css-" (the live
+   * site's Astra Customizer CSS: Astra prints its own from Customize) or "plugins/vuloform/" (assets/vuloform/).
    */
-  dropCss?: string[];
+  dropAssets?: string[];
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
 }

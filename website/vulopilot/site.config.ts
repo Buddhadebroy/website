@@ -157,8 +157,10 @@ ${s.scripts ?? ""}
     prefix: "vp",
     // Brand files as the other brands have them: css/site.css + css/pages/ (and js/), no group files.
     oneSiteFile: true,
-    // The live site's Astra Customizer CSS: Astra prints its own from Customize (set by the import), once.
-    dropCss: ["css/inline/astra-theme-css-"],
+    // Not in the brand, loaded by WordPress, the plugins or the theme's global assets: the live site's Astra
+    // Customizer CSS (Astra prints its own from Customize, set by the import), Kadence's Posts block CSS (the blog;
+    // blog archive and posts: assets/single-post/), VuloForm's (assets/vuloform/) and BetterDocs' (assets/betterdocs/).
+    dropAssets: ["css/inline/astra-theme-css-", "plugins/kadence-blocks/dist/style-blocks-posts", "plugins/vuloform/", "plugins/betterdocs/"],
     // The live site's addresses are nested (/features/security/): the pages are children of their section page.
     slugs: {
       "features-search-visibility": "features/search-visibility",
@@ -250,7 +252,8 @@ ${s.scripts ?? ""}
     // The header's dropdowns (Product, Solutions, Compare, Learn) → mega menus.
     navPanel: "vp-pop",
     // Category archives are WordPress's own pages (the Blog Archive block), not pages to convert.
-    skipPages: ["category-seo-search-visibility.html", "category-seo-search-optimization.html", "category-wordpress-optimization.html", "category-uncategorized.html"],
+    // docs.html: the BetterDocs archive, made by BetterDocs (styled by assets/betterdocs/), not a Kadence page.
+    skipPages: ["docs.html", "category-seo-search-visibility.html", "category-seo-search-optimization.html", "category-wordpress-optimization.html", "category-uncategorized.html"],
     singlePost: {
       page: "wordpress-website-optimization-complete-guide-for-2027.html",
       more: ["wordpress-seo-the-complete-guide-to-improving-search-visibility-in-2027.html", "ai-seo-the-complete-guide-to-ai-search-optimization-geo-aeo-in-2027.html", "how-to-check-your-website-seo-for-free-a-10-minute-audit-guide.html"],
