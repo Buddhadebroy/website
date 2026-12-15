@@ -1156,6 +1156,90 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 #teachers .eyebrow{background:var(--o-t);border-color:var(--o-t2);color:var(--o-dd)}
 #teachers .bridge{color:var(--ink);border-top-color:var(--line)}
 #teachers .scene-cap{color:var(--mut)}
+/* ===== Homepage v3: clean hero, one compact trust band, clearer audience picker, learner evening ===== */
+.v3-hero{padding:64px 0 40px}
+.v3-hero .z-hero-in{grid-template-columns:1fr 1.05fr;gap:56px}
+.v3-hero h1{font-size:clamp(40px,4.8vw,60px)}
+.v3-hero .hero-meta{display:flex;flex-wrap:wrap;gap:6px 0;margin-top:20px;font-size:14px;color:var(--mut)}
+.v3-hero .hero-meta li{display:flex;align-items:center}
+.v3-hero .hero-meta li+li::before{content:"";width:4px;height:4px;border-radius:50%;background:#ffb38f;margin:0 12px}
+.v3-stage{position:relative;padding:10px 0 34px}
+.v3-stage .z-portal{position:relative;right:auto;top:auto;width:100%;container-type:inline-size;color:var(--ink);animation:zRise 1s .2s var(--ez) both}
+.v3-stage .z-toast{left:-28px;right:auto;bottom:-22px;top:auto}
+/* Trust: one band */
+.v3-trust{padding:8px 0 56px;background:#fff}
+.v3-tb{border:1px solid var(--line);border-radius:22px;background:linear-gradient(180deg,#fffaf6,#fff);padding:22px 26px 18px;box-shadow:0 14px 34px -26px rgba(15,23,42,.25)}
+.v3-tb-top{display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;padding-bottom:16px;border-bottom:1px dashed var(--line);margin-bottom:14px}
+.v3-tb .z-trust-h{text-align:left;margin:0;font-size:14.5px;line-height:1.45;color:var(--ink-2)}
+.v3-nums{display:grid;grid-template-columns:repeat(4,1fr)}
+.v3-nums .z-stat{all:unset;display:block;padding:0 18px;border-left:1px solid var(--line)}
+.v3-nums .z-stat b{display:block;font-size:30px;font-weight:500;line-height:1.1;color:var(--o);font-variant-numeric:tabular-nums}
+.v3-nums .z-stat span{font-size:13px;color:var(--mut);line-height:1.35;display:block}
+.v3-tb .z-mq ul{gap:48px;padding-right:48px}
+.v3-tb .z-mq li{height:48px}.v3-tb .z-mq img{height:38px}
+/* Who it's for: pills on top, story + screen below */
+.v3-paths .z-switch{grid-template-columns:1fr;gap:18px}
+.v3-paths .z-tabs{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:10px}
+.v3-paths .z-tab{padding:9px 16px 9px 9px;border-radius:99px;gap:10px;font-size:15px;font-weight:500;color:var(--ink-2)}
+.v3-paths .z-tab:hover{transform:translateY(-2px)}
+.v3-paths .z-tab .ico{width:34px;height:34px;border-radius:50%}
+.v3-paths .z-tab .ico svg{width:18px;height:18px}
+.v3-paths .z-tab.on{color:var(--ink);background:#fff}
+.v3-paths .z-panels{padding:36px;min-height:0}
+.v3-paths .z-panel{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.v3-p-ic{display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--grad-o);color:#fff;box-shadow:0 14px 28px -14px rgba(255,108,48,.8)}
+.v3-p-ic svg{width:26px;height:26px}
+.v3-p-k{display:block;margin-top:18px;font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:600;color:var(--o-dd)}
+.v3-p-txt h3{font-size:clamp(22px,2.4vw,28px);font-weight:400;line-height:1.25;margin:8px 0 16px}
+.v3-p-txt ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:10px}
+.v3-p-txt li{display:flex;gap:10px;align-items:center;font-size:15.5px;color:var(--ink-2)}
+.v3-p-txt li::before{content:"✓";flex:none;width:22px;height:22px;border-radius:50%;background:var(--o-t);color:var(--o-dd);display:grid;place-items:center;font-size:12px;font-weight:700}
+.z-panel.on .v3-p-txt li{animation:zItem .5s var(--ez) both}
+.z-panel.on .v3-p-txt li:nth-child(2){animation-delay:.1s}.z-panel.on .v3-p-txt li:nth-child(3){animation-delay:.2s}
+.v3-p-vis{position:relative;background:linear-gradient(160deg,#fff3ec,#fffaf6);border-radius:20px;padding:34px 26px 26px}
+.v3-p-cap{position:absolute;top:10px;left:26px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
+.v3-p-vis .mp{box-shadow:0 24px 50px -28px rgba(15,23,42,.4)}
+/* Learners: one evening, four moments */
+.v3-eve{position:relative;display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.v3-line{position:absolute;left:16px;right:16px;top:15px;height:3px;border-radius:3px;background:#ffe2d1;overflow:hidden}
+.v3-line i{display:block;height:100%;width:0;background:var(--grad-o);transition:width 2s var(--ez)}
+.v3-eve:has(.z-step.in) .v3-line i{width:100%}
+.v3-st{text-align:left;padding:0}
+.v3-t{display:flex;align-items:center;gap:10px;position:relative;z-index:1;margin-bottom:16px}
+.v3-t time{font-size:13px;font-weight:600;color:var(--o-dd);background:#fff;padding:2px 8px;border-radius:99px;border:1px solid var(--o-t2)}
+.v3-st h3{font-size:18px;margin:16px 0 6px}.v3-st p{font-size:14.5px;color:var(--mut)}
+.v3-v{height:224px;border-radius:18px;border:1px solid var(--line);background:#fff;box-shadow:0 18px 36px -26px rgba(15,23,42,.35);padding:16px;display:flex;flex-direction:column;gap:9px;font-size:13px;overflow:hidden;transition:transform .35s var(--ez)}
+.v3-st:hover .v3-v{transform:translateY(-4px)}
+.v3-pay{justify-content:center;background:linear-gradient(160deg,#fff3ec,#fff)}
+.v3-pay-r{display:flex;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.v3-pay-r b{font-weight:600}
+.v3-pay-btn{text-align:center;padding:9px;border-radius:10px;background:var(--grad-o);color:#fff;font-weight:600}
+.v3-pay-ok{display:flex;gap:8px;align-items:center;padding:9px 12px;border-radius:12px;background:#dcfce7;color:#15803d;font-weight:600;opacity:0;transform:translateY(6px)}
+.v3-pay-ok i{font-style:normal}
+.z-step.in .v3-pay-ok{animation:zItem .6s .6s var(--ez) forwards}
+.v3-ph{align-items:center;justify-content:center;background:linear-gradient(160deg,#fff3ec,#fff)}
+.v3-ph-scr{width:128px;height:190px;margin-top:22px;border-radius:20px;border:6px solid var(--ink);background:#fff;padding:10px 8px;display:flex;flex-direction:column;gap:6px}
+.v3-ph-scr small{font-size:8px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--o)}
+.v3-ph-scr b{font-size:10.5px;font-weight:600;line-height:1.2}
+.v3-vid{display:block;height:52px;border-radius:8px;background:radial-gradient(60px 40px at 70% 20%,rgba(255,108,48,.6),transparent),#1e293b}
+.v3-bar{display:block;height:4px;border-radius:4px;background:#f1f5f9;overflow:hidden}.v3-bar s{display:block;height:100%;width:40%;background:var(--o);animation:zPlay 5s linear infinite}
+.v3-res{font-size:8.5px;color:#15803d;background:#dcfce7;border-radius:6px;padding:3px 5px;text-align:center}
+.v3-rw-h,.v3-qz-h span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--o-dd)}
+.v3-rw-r{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:12px;border:1px solid var(--line)}
+.v3-rw-r i{width:34px;height:24px;border-radius:6px;background:radial-gradient(30px 20px at 70% 20%,rgba(255,108,48,.6),transparent),#1e293b;flex:none}
+.v3-rw-r span{flex:1;font-weight:500;line-height:1.2}.v3-rw-r small{display:block;font-weight:400;color:var(--mut);font-size:11.5px}
+.v3-rw-r em{font-style:normal;color:var(--o);font-size:12px}
+.v3-rw-r.on{border-color:var(--o-lt);background:var(--o-t)}
+.v3-qz-h b{display:block;font-size:15px;font-weight:500;margin-top:2px}
+.v3-qz-o{display:flex;justify-content:space-between;padding:7px 12px;border-radius:10px;border:1px solid var(--line)}
+.v3-qz-o em{font-style:normal}
+.v3-qz-o.ok{transition:all .4s .8s}
+.z-step.in .v3-qz-o.ok{border-color:#16a34a;background:#dcfce7;color:#15803d;font-weight:600}
+.v3-qz-s{margin-top:auto;font-size:12px;color:var(--mut)}.v3-qz-s b{color:var(--ink)}
+.v3-learn .scene-cap{margin-top:26px}
+@media (max-width:1080px){.v3-hero .z-hero-in{grid-template-columns:1fr}.v3-stage{max-width:620px;margin:0 auto;width:100%}.v3-tb-top{grid-template-columns:1fr}.v3-tb .z-trust-h{text-align:center}.v3-paths .z-panel{grid-template-columns:1fr;gap:26px}.v3-eve{grid-template-columns:1fr 1fr;row-gap:36px}.v3-line{display:none}}
+@media (max-width:760px){.v3-paths .z-tab{flex:none}}
+@media (max-width:640px){.v3-hero .hero-meta{gap:6px 16px}.v3-hero .hero-meta li+li::before{display:none}.v3-nums{grid-template-columns:1fr 1fr;row-gap:14px}.v3-nums .z-stat:nth-child(3){border-left:0}.v3-nums .z-stat{padding:0 12px}.v3-paths .z-tabs{flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;padding-bottom:4px}.v3-paths .z-tab{flex:none}.v3-paths .z-panels{padding:20px}.v3-eve{grid-template-columns:1fr}.v3-stage .z-toast{left:0}.v3-tb{padding:18px}}
 </style>
 </head>
 <body>
@@ -1209,9 +1293,8 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 
 <main id="top">
 
-  <!-- 1. Hero: from one classroom to an academy online -->
-  <section class="z-hero">
-    <div class="z-hero-bg" aria-hidden="true"><i class="z-blob b1"></i><i class="z-blob b2"></i></div>
+  <!-- 1. Hero: one message, one picture -->
+  <section class="z-hero v3-hero">
     <div class="wrap z-hero-in">
       <div class="z-hero-copy">
         <span class="eyebrow">Online learning platforms, built for educators</span>
@@ -1221,19 +1304,9 @@ html:not(.js) .z-panel:not(:first-child){display:none}
           <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free 30-minute call →</a>
           <a href="#paths" class="btn btn-o">Find my path</a>
         </div>
-        <ul class="hero-meta">
-          <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Live in days</li>
-          <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>No upfront payment</li>
-          <li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Pay only when you scale</li>
-        </ul>
+        <ul class="hero-meta"><li>Live in days</li><li>No upfront payment</li><li>Pay only when you scale</li></ul>
       </div>
-      <div class="z-stage" role="img" aria-label="Illustration: one classroom becomes an online academy. The institution's own portal shows a recorded lecture, progress, the next live class, a gradebook and a certificate, while new learners enrol from their phones.">
-        <div class="z-room" aria-hidden="true">
-          <div class="z-board"><i></i><i></i><i></i></div>
-          <div class="z-desks"><b></b><b></b><b></b><b></b><b></b><b></b></div>
-          <span class="z-tag">Classroom</span><i class="z-go">↗</i>
-        </div>
-        <svg class="z-beam" viewBox="0 0 200 120" aria-hidden="true" preserveAspectRatio="none"><path id="zbeam" d="M10 100 C 80 100, 90 20, 190 20" fill="none"/><circle r="4"><animateMotion dur="2.4s" repeatCount="indefinite"><mpath href="#zbeam"/></animateMotion></circle><circle r="4" class="c2"><animateMotion dur="2.4s" begin="1.2s" repeatCount="indefinite"><mpath href="#zbeam"/></animateMotion></circle></svg>
+      <div class="v3-stage" role="img" aria-label="Sample of an institution's own learning portal: a recorded lecture, course progress, the next live class, a gradebook and a certificate, all under the institution's name. A notification shows a new enrolment.">
         <div class="z-portal" aria-hidden="true">
           <div class="pv-win" aria-hidden="true">
           <div class="pv-bar"><i></i><i></i><i></i><span>youracademy.com/courses</span></div>
@@ -1257,31 +1330,33 @@ html:not(.js) .z-panel:not(:first-child){display:none}
           </div>
         </div>
         
-          <span class="z-tag z-tag-o">Your academy</span>
+          
         </div>
         <div class="z-toast" aria-hidden="true"><span class="z-toast-i">+</span><p><b>New enrolment</b><small>Accounting Fundamentals</small></p></div>
-        <div class="z-phone" aria-hidden="true"><div class="z-ph-scr"><small>Lesson 4 of 6</small><i class="z-ph-vid"></i><i class="z-ph-bar"><s></s></i></div></div>
-        <div class="z-brand" aria-hidden="true"><i></i><i></i><i></i><p>Your name, logo and colours<small>on every page</small></p></div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Trust: who already teaches with DualCube -->
-  <section class="z-trust" aria-label="DualCube in numbers">
+  <!-- 2. Trust: logos and numbers in one compact band -->
+  <section class="v3-trust" aria-label="DualCube in numbers">
     <div class="wrap">
-      <p class="z-trust-h">Schools and companies in 30+ countries trust DualCube</p>
-      <div class="z-mq"><div class="z-mq-t"><ul><li><img src="assets/img/clients/aracy.png" alt="Every Child Thriving (ARACY)" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="Australian Institute of Accreditation" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="edutony" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="Club Argentino del Estómago y Duodeno" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="FormaçãOnline" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="Child Australia: Early Childhood Learning and Development" width="230" height="75" loading="lazy"></li></ul><ul aria-hidden="true"><li><img src="assets/img/clients/aracy.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="" width="230" height="75" loading="lazy"></li></ul></div></div>
-      <div class="z-stats">
-        <div class="z-stat"><div class="z-g z-g-years" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><b data-count>12+</b><span>Years building LMS platforms</span></div>
-        <div class="z-stat"><div class="z-g z-g-people" aria-hidden="true"><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><i><svg viewBox="0 0 24 24"><circle cx="12" cy="9" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></i><em>+</em></div><b data-count>600+</b><span>Educators using our solutions</span></div>
-        <div class="z-stat"><div class="z-g z-g-globe" aria-hidden="true"><div class="z-globe"><i></i><i></i><i></i><u></u><u></u><s></s><s></s><s></s></div></div><b data-count>30+</b><span>Countries served</span></div>
-        <div class="z-stat"><div class="z-g z-g-line" aria-hidden="true"><svg viewBox="0 0 120 44" preserveAspectRatio="none"><path class="ar" d="M0 40 L15 37 L30 38 L45 31 L60 29 L75 22 L90 18 L105 10 L120 4 L120 44 L0 44Z"/><path class="ln" d="M0 40 L15 37 L30 38 L45 31 L60 29 L75 22 L90 18 L105 10 L120 4"/></svg></div><b data-count>35k+</b><span>Learners on DualCube platforms</span></div>
+      <div class="v3-tb">
+        <div class="v3-tb-top">
+          <p class="z-trust-h">Schools and companies in 30+ countries trust DualCube</p>
+          <div class="v3-nums">
+            <div class="z-stat"><b data-count>12+</b><span>Years building LMS platforms</span></div>
+            <div class="z-stat"><b data-count>600+</b><span>Educators using our solutions</span></div>
+            <div class="z-stat"><b data-count>30+</b><span>Countries served</span></div>
+            <div class="z-stat"><b data-count>35k+</b><span>Learners on DualCube platforms</span></div>
+          </div>
+        </div>
+        <div class="z-mq"><div class="z-mq-t"><ul><li><img src="assets/img/clients/aracy.png" alt="Every Child Thriving (ARACY)" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="Australian Institute of Accreditation" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="edutony" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="Club Argentino del Estómago y Duodeno" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="FormaçãOnline" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="Child Australia: Early Childhood Learning and Development" width="230" height="75" loading="lazy"></li></ul><ul aria-hidden="true"><li><img src="assets/img/clients/aracy.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/australian-institute-of-accreditation.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/edutony.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/club-argentino-del-estomago-y-duodeno.png" alt="" width="257" height="75" loading="lazy"></li><li><img src="assets/img/clients/formacaonline.png" alt="" width="159" height="75" loading="lazy"></li><li><img src="assets/img/clients/child-australia.png" alt="" width="230" height="75" loading="lazy"></li></ul></div></div>
       </div>
     </div>
   </section>
 
-  <!-- 3. Who it's for: pick your world, see your platform -->
-  <section class="sec z-paths" id="paths">
+  <!-- 3. Who it's for: pick your world, see what you get -->
+  <section class="sec z-paths v3-paths" id="paths">
     <div class="wrap">
       <div class="z-head ">
         <span class="eyebrow"><em class="z-n">01</em>Who it’s for</span>
@@ -1290,32 +1365,62 @@ html:not(.js) .z-panel:not(:first-child){display:none}
       </div>
       <div class="z-switch">
         <div class="z-tabs" role="tablist" aria-label="Who it’s for">
-          <button class="z-tab on" type="button" role="tab" aria-selected="true" aria-controls="zp0" id="zt0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="z-tab-t"><h3>Schools and colleges</h3><small>Rewatchable classes. Gradebooks parents can read.</small></span><i class="z-tab-bar"></i></button>
-          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp1" id="zt1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span class="z-tab-t"><h3>Coaching centres</h3><small>Students enrol and pay online, on their own.</small></span><i class="z-tab-bar"></i></button>
-          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp2" id="zt2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="z-tab-t"><h3>Companies</h3><small>Training that gets finished, and proof that it did.</small></span><i class="z-tab-bar"></i></button>
-          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp3" id="zt3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span class="z-tab-t"><h3>Healthcare</h3><small>Audit-ready records. Renewals that never slip.</small></span><i class="z-tab-bar"></i></button>
-          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp4" id="zt4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><span class="z-tab-t"><h3>Government and nonprofits</h3><small>Secure, accessible portals for everyone you serve.</small></span><i class="z-tab-bar"></i></button>
+          <button class="z-tab on" type="button" role="tab" aria-selected="true" aria-controls="zp0" id="zt0"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span>Schools and colleges</span><i class="z-tab-bar"></i></button>
+          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp1" id="zt1"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span>Coaching centres</span><i class="z-tab-bar"></i></button>
+          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp2" id="zt2"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span>Companies</span><i class="z-tab-bar"></i></button>
+          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp3" id="zt3"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span>Healthcare</span><i class="z-tab-bar"></i></button>
+          <button class="z-tab" type="button" role="tab" aria-selected="false" aria-controls="zp4" id="zt4"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><span>Government and nonprofits</span><i class="z-tab-bar"></i></button>
         </div>
-        <div class="z-panels"><div class="z-panels-glow" aria-hidden="true"></div>
+        <div class="z-panels">
           <div class="z-panel on" role="tabpanel" id="zp0" aria-labelledby="zt0">
-            <div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>yourschool.com/parents</span></div><div class="mp-h"><b>Gradebook · Class 8</b><em>Parent view</em></div><div class="mp-b"><div class="mp-r"><span>Mathematics</span><b class="ok">A</b></div><div class="mp-r"><span>Science</span><b class="ok">B+</b></div><div class="mp-r"><span>English</span><b class="ok">A</b></div><div class="mp-v"><i></i><span>Recorded class<small>Fractions, lesson 3</small></span><u>Rewatch</u></div></div></div>
-            <a class="link z-panel-link" href="education.html">See the platform →</a>
+            <div class="v3-p-txt">
+              <span class="v3-p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>
+              <small class="v3-p-k">For schools and colleges</small>
+              <h3>Rewatchable classes. Gradebooks parents can read.</h3>
+              <ul><li>Recorded classes students can rewatch</li><li>Gradebooks parents can read</li><li>Homework and class tests online</li></ul>
+              <a class="btn btn-p btn-sm" href="education.html">See the platform →</a>
+            </div>
+            <div class="v3-p-vis"><span class="v3-p-cap">What your platform looks like</span><div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>yourschool.com/parents</span></div><div class="mp-h"><b>Gradebook · Class 8</b><em>Parent view</em></div><div class="mp-b"><div class="mp-r"><span>Mathematics</span><b class="ok">A</b></div><div class="mp-r"><span>Science</span><b class="ok">B+</b></div><div class="mp-r"><span>English</span><b class="ok">A</b></div><div class="mp-v"><i></i><span>Recorded class<small>Fractions, lesson 3</small></span><u>Rewatch</u></div></div></div></div>
           </div>
           <div class="z-panel" role="tabpanel" id="zp1" aria-labelledby="zt1">
-            <div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>yourinstitute.com/courses</span></div><div class="mp-h"><b>Class 12 Physics</b><em>Enrolling</em></div><div class="mp-b"><div class="mp-v"><i></i><span>Online course<small>Video lessons · tests · notes</small></span><u class="p">Enrol</u></div><div class="mp-r"><span>Paid online, enrolled</span><b class="ok">Today</b></div><div class="mp-r"><span>Falling behind</span><b class="warn">3 students</b></div></div></div>
-            <a class="link z-panel-link" href="education.html">See the platform →</a>
+            <div class="v3-p-txt">
+              <span class="v3-p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span>
+              <small class="v3-p-k">For coaching centres</small>
+              <h3>Students enrol and pay online, on their own.</h3>
+              <ul><li>Students enrol and pay online</li><li>Video lessons, tests and notes</li><li>See who is falling behind</li></ul>
+              <a class="btn btn-p btn-sm" href="education.html">See the platform →</a>
+            </div>
+            <div class="v3-p-vis"><span class="v3-p-cap">What your platform looks like</span><div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>yourinstitute.com/courses</span></div><div class="mp-h"><b>Class 12 Physics</b><em>Enrolling</em></div><div class="mp-b"><div class="mp-v"><i></i><span>Online course<small>Video lessons · tests · notes</small></span><u class="p">Enrol</u></div><div class="mp-r"><span>Paid online, enrolled</span><b class="ok">Today</b></div><div class="mp-r"><span>Falling behind</span><b class="warn">3 students</b></div></div></div></div>
           </div>
           <div class="z-panel" role="tabpanel" id="zp2" aria-labelledby="zt2">
-            <div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span></div><div class="mp-h"><b>Compliance training</b><em>This quarter</em></div><div class="mp-b"><div class="mp-r"><span>Data protection</span><b class="ok">Completed</b></div><div class="mp-r"><span>Workplace safety</span><b class="ok">Completed</b></div><div class="mp-pg"><span>Team completion</span><i><s style="width:86%"></s></i></div><div class="mp-btn">Export report</div></div></div>
-            <a class="link z-panel-link" href="corporate-training.html">See the platform →</a>
+            <div class="v3-p-txt">
+              <span class="v3-p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
+              <small class="v3-p-k">For companies</small>
+              <h3>Training that gets finished, and proof that it did.</h3>
+              <ul><li>Compliance training people finish</li><li>Team completion at a glance</li><li>Reports ready to export</li></ul>
+              <a class="btn btn-p btn-sm" href="corporate-training.html">See the platform →</a>
+            </div>
+            <div class="v3-p-vis"><span class="v3-p-cap">What your platform looks like</span><div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span></div><div class="mp-h"><b>Compliance training</b><em>This quarter</em></div><div class="mp-b"><div class="mp-r"><span>Data protection</span><b class="ok">Completed</b></div><div class="mp-r"><span>Workplace safety</span><b class="ok">Completed</b></div><div class="mp-pg"><span>Team completion</span><i><s style="width:86%"></s></i></div><div class="mp-btn">Export report</div></div></div></div>
           </div>
           <div class="z-panel" role="tabpanel" id="zp3" aria-labelledby="zt3">
-            <div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span></div><div class="mp-h"><b>Certifications</b><em>Ward staff</em></div><div class="mp-b"><div class="mp-r"><span>Infection control</span><b class="ok">Valid</b></div><div class="mp-r"><span>Life support renewal</span><b class="warn">Due in 30 days</b></div><div class="mp-al">Reminder sent to staff and manager</div></div></div>
-            <a class="link z-panel-link" href="healthcare.html">See the platform →</a>
+            <div class="v3-p-txt">
+              <span class="v3-p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span>
+              <small class="v3-p-k">For healthcare</small>
+              <h3>Audit-ready records. Renewals that never slip.</h3>
+              <ul><li>Every certification tracked</li><li>Reminders before renewals are due</li><li>Audit-ready records</li></ul>
+              <a class="btn btn-p btn-sm" href="healthcare.html">See the platform →</a>
+            </div>
+            <div class="v3-p-vis"><span class="v3-p-cap">What your platform looks like</span><div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span></div><div class="mp-h"><b>Certifications</b><em>Ward staff</em></div><div class="mp-b"><div class="mp-r"><span>Infection control</span><b class="ok">Valid</b></div><div class="mp-r"><span>Life support renewal</span><b class="warn">Due in 30 days</b></div><div class="mp-al">Reminder sent to staff and manager</div></div></div></div>
           </div>
           <div class="z-panel" role="tabpanel" id="zp4" aria-labelledby="zt4">
-            <div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>portal.yourorganisation.org</span></div><div class="mp-h"><b>Programme application</b><em>Accessible</em></div><div class="mp-b"><div class="mp-acc"><span>Text size</span><b>A</b><b class="m">A</b><b class="l">A</b><span class="g">Language: English · हिन्दी</span></div><div class="mp-f">Full name</div><div class="mp-f">Mobile number</div><div class="mp-btn">Submit securely</div></div></div>
-            <a class="link z-panel-link" href="government.html">See the platform →</a>
+            <div class="v3-p-txt">
+              <span class="v3-p-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span>
+              <small class="v3-p-k">For government and nonprofits</small>
+              <h3>Secure, accessible portals for everyone you serve.</h3>
+              <ul><li>Larger text and local languages</li><li>Secure application forms</li><li>Works on any phone</li></ul>
+              <a class="btn btn-p btn-sm" href="government.html">See the platform →</a>
+            </div>
+            <div class="v3-p-vis"><span class="v3-p-cap">What your platform looks like</span><div class="mp" aria-hidden="true"><div class="mp-bar"><i></i><i></i><i></i><span>portal.yourorganisation.org</span></div><div class="mp-h"><b>Programme application</b><em>Accessible</em></div><div class="mp-b"><div class="mp-acc"><span>Text size</span><b>A</b><b class="m">A</b><b class="l">A</b><span class="g">Language: English · हिन्दी</span></div><div class="mp-f">Full name</div><div class="mp-f">Mobile number</div><div class="mp-btn">Submit securely</div></div></div></div>
           </div>
         </div>
       </div>
@@ -1323,38 +1428,22 @@ html:not(.js) .z-panel:not(:first-child){display:none}
     </div>
   </section>
 
-  <!-- 4. Learners: an evening with your academy -->
-  <section class="sec z-learn" id="learners">
+  <!-- 4. Learners: one evening, four moments -->
+  <section class="sec z-learn v3-learn" id="learners">
     <div class="wrap">
       <div class="z-head ">
         <span class="eyebrow"><em class="z-n">02</em>For learners</span>
         <h2>Learning that <span class="hl">fits around their lives.</span></h2>
         <p class="lead">Your lectures, class tests and homework become video lessons, quizzes and assignments. Students learn from any device, at any hour, and pick up where they left off.</p>
       </div>
-      <div class="z-lx"><div class="lx" aria-hidden="true">
-        <div class="lx-card">
-          <small>Course outline</small>
-          <h4>Accounting Fundamentals</h4>
-          <ol><li class="d">Introduction</li><li class="d">Journal entries</li><li class="d">Ledgers</li><li class="on">Trial balance</li><li>Quiz · 10 questions</li><li>Assignment</li></ol>
-        </div>
-        <div class="phone">
-          <div class="phone-screen">
-            <small>Lesson 4 of 6</small>
-            <h5>Trial balance, step by step</h5>
-            <div class="video"></div>
-            <div class="meter"><i></i></div>
-            <div class="next">Next: Quiz · 10 questions</div>
-          </div>
-        </div>
-        <div class="lx-card">
-          <small>Quiz</small>
-          <h4>Question 3 of 10</h4>
-          <div class="lx-opt">Debit</div><div class="lx-opt on">Credit ✓</div><div class="lx-opt">Neither</div>
-        </div>
+      <div class="v3-eve">
+        <div class="v3-line" aria-hidden="true"><i></i></div>
+        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">1</span><time>7:02 pm</time></div><div class="v3-v v3-pay"><div class="v3-pay-r"><span>Accounting Fundamentals</span><b>₹4,999</b></div><div class="v3-pay-btn">Pay now</div><div class="v3-pay-ok"><i>✓</i>Paid. Course unlocked</div></div><h3>Instant access</h3><p>Students pay and get access instantly. No waiting for a reply.</p></div>
+        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">2</span><time>9:30 pm</time></div><div class="v3-v v3-ph"><div class="v3-ph-scr"><small>Lesson 4 of 6</small><b>Trial balance, step by step</b><i class="v3-vid"></i><i class="v3-bar"><s></s></i><span class="v3-res">Resumed where they left off</span></div></div><h3>Any device, any hour</h3><p>A student can find you at 11pm and be in lesson one from their phone.</p></div>
+        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">3</span><time>10:15 pm</time></div><div class="v3-v v3-rw"><div class="v3-rw-h">Recorded classes</div><div class="v3-rw-r"><i></i><span>Journal entries<small>Tuesday, live</small></span><em>✓</em></div><div class="v3-rw-r on"><i></i><span>Ledgers<small>Missed it, rewatching</small></span><em>▶</em></div><div class="v3-rw-r"><i></i><span>Trial balance<small>Up next</small></span></div></div><h3>Classes they can rewatch</h3><p>Live classes students can rewatch, so missing a class no longer means missing the lesson.</p></div>
+        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">4</span><time>11:00 pm</time></div><div class="v3-v v3-qz"><div class="v3-qz-h"><span>Quiz</span><b>Question 3 of 10</b></div><div class="v3-qz-o">Debit</div><div class="v3-qz-o ok">Credit<em>✓</em></div><div class="v3-qz-o">Neither</div><div class="v3-qz-s">Score so far <b>3 / 3</b></div></div><h3>Quizzes and assignments</h3><p>Class tests become quizzes. Homework becomes assignments, submitted online.</p></div>
       </div>
-      </div>
-      <span class="scene-cap">Sample learner view</span>
-      <div class="z-flow"><div class="z-step"><span class="z-dot">1</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg></span><h3>Any device, any hour</h3><p>A student can find you at 11pm and be in lesson one from their phone.</p></div><div class="z-step"><span class="z-dot">2</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 20 12 6 20 6 4"/></svg></span><h3>Classes they can rewatch</h3><p>Live classes students can rewatch, so missing a class no longer means missing the lesson.</p></div><div class="z-step"><span class="z-dot">3</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>Quizzes and assignments</h3><p>Class tests become quizzes. Homework becomes assignments, submitted online.</p></div><div class="z-step"><span class="z-dot">4</span><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>Instant access</h3><p>Students pay and get access instantly. No waiting for a reply.</p></div></div>
+      <span class="scene-cap">A sample evening for one learner</span>
       <a class="bridge" href="#teachers">And on your side of the screen?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
