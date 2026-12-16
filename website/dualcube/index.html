@@ -2285,32 +2285,88 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 .n-whos .n-panel-foot p{color:#64748b!important}
 .n-whos .n-panel-foot a{background:#ff6c30!important;color:#fff!important;box-shadow:0 12px 24px -14px rgba(255,108,48,.9)}
 .n-whos .n-panel-foot a:hover{background:#e85a1f!important}
-/* who it's for: a scroll story. Left: the five audiences one under another; right: a preview that stays in view
-   and changes to the audience in the middle of the screen. Phones: each audience with its own preview. */
+/* who it's for: five cards, all visible. Each: a small preview of that academy, then who it is for and a link.
+   The whole card is the link; a card fades up and its preview plays when it scrolls into view. */
 .sec.n-whos{overflow:clip!important}
 .n-whos .n-story{display:block;max-width:1180px}
-.n-whos .n-story .n-panels{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:72px;background:none;border:0;padding:0;min-height:0}
-.n-whos .n-story .n-panel,.n-whos .n-story .n-panel.on{display:contents!important;animation:none}
-.n-whos .n-story .n-panel-info{grid-column:1;min-height:72vh;justify-content:center;padding:24px 0 24px 32px;border-left:2px solid #eef1f5;opacity:.35;transition:opacity .4s,border-color .4s}
-.n-whos .n-story .n-panel.on .n-panel-info{opacity:1;border-left-color:#ff6c30}
+.n-whos .n-story .n-panels{display:grid!important;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px;background:none;border:0;padding:0;min-height:0}
+.n-whos .n-story .n-panel{display:flex!important;flex-direction:column;grid-column:span 2;position:relative;overflow:hidden;border-radius:22px;background:#fff;border:1px solid #eceef3;box-shadow:0 1px 2px rgba(15,23,42,.04);opacity:0;transform:translateY(24px);transition:opacity .6s cubic-bezier(.2,.7,.2,1),transform .6s cubic-bezier(.2,.7,.2,1),box-shadow .3s,border-color .3s;animation:none!important}
+.n-whos .n-story .n-panel:nth-child(-n+2){grid-column:span 3}
+.n-whos .n-story .n-panel.on{opacity:1;transform:none}
+.n-whos .n-story .n-panel:nth-child(2){transition-delay:.08s}.n-whos .n-story .n-panel:nth-child(4){transition-delay:.08s}.n-whos .n-story .n-panel:nth-child(5){transition-delay:.16s}
+.n-whos .n-story .n-panel:hover{border-color:#ffd2bd;box-shadow:0 24px 48px -28px rgba(255,108,48,.45)}
+.n-whos .n-story .n-mock{position:relative;flex:none;align-self:stretch;margin:18px 18px 0;height:230px;overflow:hidden;border-radius:14px 14px 0 0;opacity:1;visibility:visible;transform:none!important;box-shadow:0 0 0 1px #eef1f5!important;-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent);transition:transform .4s}
+.n-whos .n-story .n-panel:nth-child(-n+2) .n-mock{height:260px}
+.n-whos .n-story .n-panel:hover .n-mock{transform:translateY(-4px)!important}
+.n-whos .n-story .n-panel-info{flex:1;align-self:stretch;display:grid;grid-template-columns:auto 1fr;column-gap:14px;align-items:center;align-content:start;padding:18px 24px 24px;min-height:0;border:0;opacity:1}
 .n-whos .n-story .n-panel.on .n-panel-info>*{animation:none}
-.n-whos .n-story .n-panel:nth-child(1) .n-panel-info{grid-row:1}.n-whos .n-story .n-panel:nth-child(2) .n-panel-info{grid-row:2}
-.n-whos .n-story .n-panel:nth-child(3) .n-panel-info{grid-row:3}.n-whos .n-story .n-panel:nth-child(4) .n-panel-info{grid-row:4}
-.n-whos .n-story .n-panel:nth-child(5) .n-panel-info{grid-row:5}
-.n-whos .n-story .n-pi-ic{width:46px;height:46px;border-radius:13px;margin-bottom:18px;box-shadow:none}
-.n-whos .n-story .n-panel-info h3{font-size:30px}
-.n-whos .n-story .n-mock{grid-column:2;grid-row:1/span 5;align-self:start;position:sticky;top:calc(50vh - 230px);opacity:0;visibility:hidden;transform:translateY(16px)!important;transition:opacity .45s,transform .45s,visibility 0s .45s}
-.n-whos .n-story .n-panel.on .n-mock{opacity:1;visibility:visible;transform:none!important;transition:opacity .45s,transform .45s,visibility 0s}
-@media (max-width:980px){
-.n-whos .n-story .n-panels{display:block!important}
-.n-whos .n-story .n-panel{display:block!important;margin-bottom:56px}
-.n-whos .n-story .n-mock{position:static;opacity:1;visibility:visible;transform:none!important}
-.n-whos .n-story .n-panel-info{min-height:0;opacity:1;border-left:0;padding:24px 0 0}
-}
+.n-whos .n-story .n-pi-ic{grid-row:1;width:40px;height:40px;border-radius:12px;margin:0;box-shadow:none;background:#fff1e8;color:#ff6c30}
+.n-whos .n-story .n-pi-ic svg{width:20px;height:20px}
+.n-whos .n-story .n-panel-info h3{grid-row:1;margin:0;font-size:21px;letter-spacing:-.01em}
+.n-whos .n-story .n-pi-who{grid-column:1/-1;margin:12px 0 0;font-size:15px;line-height:1.55;color:#475569!important}
+.n-whos .n-story .n-panel-foot{grid-column:1/-1;flex-direction:row;justify-content:space-between;align-items:center;gap:12px;margin-top:16px;padding-top:16px;border-top:1px solid #f1f3f7!important}
+.n-whos .n-story .n-panel-foot p{font-size:13.5px}
+.n-whos .n-story .n-panel-foot a{background:none!important;color:#ea580c!important;box-shadow:none!important;padding:0;font-size:14.5px;white-space:nowrap}
+.n-whos .n-story .n-panel-foot a::after{content:"";position:absolute;inset:0;border-radius:22px}
+.n-whos .n-story .n-panel-foot a:focus-visible{outline:none}.n-whos .n-story .n-panel:has(a:focus-visible){outline:2px solid #ff6c30;outline-offset:3px}
+.n-whos .n-story .n-panel-foot a span{display:inline-block;transition:transform .25s}
+.n-whos .n-story .n-panel:hover .n-panel-foot a span{transform:translateX(4px)}
+@media (max-width:980px){.n-whos .n-story .n-panels{grid-template-columns:repeat(2,minmax(0,1fr))}.n-whos .n-story .n-panel,.n-whos .n-story .n-panel:nth-child(-n+2){grid-column:span 1}.n-whos .n-story .n-panel:nth-child(5){grid-column:1/-1}}
+@media (max-width:640px){.n-whos .n-story .n-panels{grid-template-columns:1fr}.n-whos .n-story .n-panel:nth-child(5){grid-column:auto}.n-whos .n-story .n-mock,.n-whos .n-story .n-panel:nth-child(-n+2) .n-mock{height:210px}.n-whos .n-story .n-panel-foot{flex-direction:column;align-items:flex-start}}
+@media (max-width:980px){.n-whos .n-story .n-pi-ic{display:grid}.n-whos .n-story .n-panel-info{justify-items:start;text-align:left}.n-whos .n-story .n-panel-info h3{font-size:20px}.n-whos .n-story .n-panel-foot a{width:auto;text-align:left}}
+@media (prefers-reduced-motion:reduce){.n-whos .n-story .n-panel{opacity:1;transform:none;transition:none}}
 /* hero: what you can count on, under the buttons */
 .v7-assure{list-style:none;margin:18px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px;font-size:15px;font-weight:600;color:#334155}
 .v7-assure li{display:flex;align-items:center;gap:8px}
 .v7-assure li::before{content:"";flex:none;width:18px;height:18px;border-radius:50%;background:#fff1e8 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ff6c30' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12l5 5 9-10'/%3E%3C/svg%3E") center/11px no-repeat}
+/* ===== redesign: the problem (x-prob) and how it works (x-how) ===== */
+.x-head{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:end;margin-bottom:44px}
+.x-head h2{margin:14px 0 0;font-size:clamp(32px,4vw,48px);line-height:1.08;letter-spacing:-.035em;font-weight:700;color:var(--ink)}
+.x-head h2 .hl{color:#64748b}
+.x-head>p{margin:0;font-size:18px;line-height:1.6;color:#475569}
+.x-head-c{grid-template-columns:1fr;justify-items:center;text-align:center;max-width:760px;margin-inline:auto}
+.x-head-c>p{max-width:560px}
+.sec.x-prob{background:#fff}
+.x-pains{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.x-pain{position:relative;padding:26px 26px 24px;border-radius:20px;background:#fbfbfd;border:1px solid #eef0f4;transition:transform .3s,box-shadow .3s,border-color .3s}
+.x-pain:hover{transform:translateY(-4px);background:#fff;border-color:#fde0d2;box-shadow:0 24px 44px -30px rgba(15,23,42,.35)}
+.x-pain-ic{display:grid;place-items:center;width:46px;height:46px;border-radius:13px;background:#fff;color:#475569;box-shadow:0 0 0 1px #e6eaf0,0 8px 18px -12px rgba(15,23,42,.35)}
+.x-pain-ic svg{width:22px;height:22px}
+.x-pain-x{position:absolute;top:22px;right:22px;display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fee2e2;color:#dc2626}
+.x-pain-x svg{width:13px;height:13px;stroke-width:2.6}
+.x-pain h3{margin:20px 0 8px;font-size:18.5px;line-height:1.3;font-weight:700;color:var(--ink)}
+.x-pain p{margin:0;font-size:15px;line-height:1.6;color:#64748b}
+.x-tag{display:inline-block;margin-top:16px;font-size:12.5px;font-weight:600;color:#475569;background:#f1f5f9;border-radius:99px;padding:4px 10px}
+.x-prob-sum{display:flex;align-items:center;justify-content:space-between;gap:24px;margin-top:22px;padding:24px 28px;border-radius:20px;background:#0f172a;color:#cbd5e1}
+.x-prob-sum p{margin:0;font-size:17px;line-height:1.55}.x-prob-sum b{color:#fff}
+.x-prob-sum a{flex:none;font-weight:600;color:#fff;text-decoration:none;background:#ff6c30;padding:11px 18px;border-radius:12px;transition:background .25s}
+.x-prob-sum a:hover{background:#e85a1f}
+.sec.x-how{position:relative;background:#0b1120!important;color:#cbd5e1;overflow:clip;isolation:isolate}
+.x-how::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(45% 55% at 85% 0%,rgba(255,108,48,.22),transparent 70%),radial-gradient(40% 50% at 0% 100%,rgba(59,130,246,.14),transparent 70%)}
+.x-how .x-head h2{color:#fff}.x-how .x-head h2 .hl{color:#94a3b8}.x-how .x-head>p{color:#94a3b8}
+.x-how .eyebrow{color:#ffb38f!important}
+.x-steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;position:relative}
+.x-steps::before{content:"";position:absolute;top:21px;left:22px;right:calc((100% - 54px) / 4 - 22px);height:2px;background:linear-gradient(90deg,rgba(255,108,48,.7),rgba(255,108,48,.15))}
+.x-step{position:relative;display:flex;flex-direction:column;align-items:flex-start}
+.x-num{position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#ff6c30;color:#fff;font-weight:700;font-size:17px;box-shadow:0 0 0 6px #0b1120,0 10px 24px -8px rgba(255,108,48,.8)}
+.x-step h3{margin:22px 0 14px;font-size:20px;font-weight:700;color:#fff}
+.x-who{width:100%;box-sizing:border-box;padding:14px 16px;border-radius:14px;margin-top:10px}
+.x-who b{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.02em;border-radius:99px;padding:3px 10px;margin-bottom:8px}
+.x-who p{margin:0;font-size:14.5px;line-height:1.55}
+.x-you{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}.x-you b{background:rgba(255,255,255,.1);color:#e2e8f0}.x-you p{color:#cbd5e1}
+.x-we{flex:1;background:rgba(255,108,48,.08);border:1px solid rgba(255,108,48,.25)}.x-we b{background:#ff6c30;color:#fff}.x-we p{color:#f1f5f9}
+.x-after{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:12px 16px;margin-top:40px;padding:18px 22px;border-radius:16px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08)}
+.x-after span{font-weight:600;color:#fff}
+.x-after ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.x-after li{font-size:14px;color:#e2e8f0;padding:6px 12px;border-radius:99px;background:rgba(255,255,255,.07)}
+.x-after li::before{content:"✓ ";color:#4ade80;font-weight:700}
+.x-how-cta{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:16px 28px;margin-top:34px}
+.x-link{color:#ffb38f;font-weight:600;text-decoration:none}.x-link:hover{color:#fff}
+/* comparison table: readable column headings */
+.v14-head span[role=columnheader]{font-size:14px!important;font-weight:700!important;color:var(--ink)!important;opacity:1!important}
+.v14-head span.v14-us{background:#ff6c30!important;color:#fff!important;border-radius:14px 14px 0 0}
+@media (max-width:980px){.x-head{grid-template-columns:1fr;gap:16px}.x-pains{grid-template-columns:repeat(2,minmax(0,1fr))}.x-steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:34px}.x-steps::before{display:none}}
+@media (max-width:640px){.x-pains,.x-steps{grid-template-columns:1fr}.x-prob-sum{flex-direction:column;align-items:flex-start}}
 /* section labels: flat, sentence case (no pill, no capitals), a short orange line before the text */
 .sec .eyebrow,.z-hero .eyebrow{background:none!important;border:0!important;border-radius:0;padding:0!important;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:#ea580c!important}
 .sec .eyebrow::before,.z-hero .eyebrow::before{display:block;content:"";width:22px;height:2px;border-radius:2px;background:#ff6c30;box-shadow:none;animation:none}
@@ -2467,18 +2523,15 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
     </div>
   </section>
 
-  <!-- 4. The problem -->
-  <section class="sec n-prob" id="problem">
+  <!-- 4. The problem: what goes wrong today, one card per pain -->
+  <section class="sec x-prob" id="problem">
     <div class="wrap">
-      <div class="z-head">
-        <span class="eyebrow">The problem</span>
-        <h2>Your teaching is brilliant. <span class="hl">The setup around it is scattered.</span></h2>
+      <div class="x-head">
+        <div><span class="eyebrow">The problem</span><h2>Great teaching. <span class="hl">A messy setup around it.</span></h2></div>
+        <p>Most educators we meet run their teaching across five or six tools that don’t talk to each other. Sound familiar?</p>
       </div>
-      <div class="n-prob-g">
-        <article class="n-pc"><div class="n-mess" aria-hidden="true"><span style="--r:-6deg">Hard drive</span><span style="--r:4deg">WhatsApp notes</span><span style="--r:-3deg">Printed tests</span><span style="--r:7deg">Phone calls</span><span style="--r:-8deg">Midnight marking</span></div><h3>If you teach on your own</h3><p>Lectures on a hard drive. Notes on WhatsApp. Tests printed and marked at midnight. Fees chased by phone.</p></article>
-        <article class="n-pc"><div class="n-mess" aria-hidden="true"><span style="--r:5deg">Attendance sheet</span><span style="--r:-5deg">Marks file</span><span style="--r:3deg">Someone’s laptop</span><span style="--r:-7deg">Five tools</span><span style="--r:4deg">“Where are the results?”</span></div><h3>If you run a school, college or centre</h3><p>Every teacher has their own tool. Attendance in one sheet, marks in another, recordings on someone’s laptop. Parents ask where to see results, and no one has a single answer.</p></article>
-      </div>
-      <p class="n-br">The talent was never the problem. It just has no home. It doesn’t have to stay that way.</p>
+      <div class="x-pains"><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Lectures sit on a hard drive</h3><p>Students who miss a class can’t watch it again.</p><span class="x-tag">Solo teachers</span></article><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Notes go out on WhatsApp</h3><p>Files get buried in chats and lost in old messages.</p><span class="x-tag">Solo teachers</span></article><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Tests are marked at midnight</h3><p>Printing, collecting and marking paper eats your evenings.</p><span class="x-tag">Solo teachers</span></article><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Fees are chased by phone</h3><p>Reminder calls and cash just to get paid for your work.</p><span class="x-tag">Solo teachers</span></article><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Five tools, no single record</h3><p>Attendance in one sheet, marks in another, recordings on someone’s laptop.</p><span class="x-tag">Schools &amp; centres</span></article><article class="x-pain"><span class="x-pain-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span><span class="x-pain-x"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg></span><h3>Parents ask, “Where are the results?”</h3><p>And no one has one place to show them.</p><span class="x-tag">Schools &amp; centres</span></article></div>
+      <div class="x-prob-sum"><p><b>The talent was never the problem.</b> It just has no home. Your own academy puts all of this in one place.</p><a href="#change">See what changes <span aria-hidden="true">↓</span></a></div>
     </div>
   </section>
 
@@ -2523,23 +2576,17 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
     </div>
   </section>
 
-  <!-- 6. You teach, we do the rest -->
-  <section class="sec n-roles" id="how">
+  <!-- 6. How it works: four steps, what you do and what we do in each -->
+  <section class="sec x-how" id="how">
     <div class="wrap">
-      <div class="z-head">
-        <span class="eyebrow">You teach, we do the rest</span>
-        <h2>Your job is the teaching. <span class="hl">Everything else is ours.</span></h2>
+      <div class="x-head x-head-c">
+        <span class="eyebrow">How it works</span>
+        <h2>You teach. <span class="hl">We do the rest.</span></h2>
+        <p>Four steps from the first call to your own academy. Here is who does what.</p>
       </div>
-      <div class="n-split">
-        <div class="n-lane n-you"><h3>You <span>(or your faculty)</span></h3><ul><li>Tell us what and who you teach</li><li>Approve the design</li><li>Upload lectures, notes and tests</li><li>Teach</li></ul></div>
-        <div class="n-lane n-us"><h3>We</h3><ul><li>Build your academy with your name, logo and web address</li><li>Set up payments that go straight to you</li><li>Move your courses and records from another system</li><li>Host, update and secure it</li><li>Train your staff and answer whenever you message</li></ul></div>
-      </div>
-      <ol class="n-steps">
-        <li><b>1</b><div><h4>Free call</h4></div></li>
-        <li><b>2</b><div><h4>We build, you approve</h4></div></li>
-        <li><b>3</b><div><h4>You launch</h4></div></li>
-      </ol>
-      <p class="n-br">“Move your courses” is the part people ask about most, so here is how it works.</p>
+      <ol class="x-steps"><li class="x-step"><span class="x-num">1</span><h3>Free 30-minute call</h3><div class="x-who x-you"><b>You</b><p>Tell us what you teach and who you teach.</p></div><div class="x-who x-we"><b>We</b><p>Recommend the setup that fits and give you a clear quote.</p></div></li><li class="x-step"><span class="x-num">2</span><h3>We build your academy</h3><div class="x-who x-you"><b>You</b><p>Approve the design.</p></div><div class="x-who x-we"><b>We</b><p>Build it with your name, logo and web address, with payments that go straight to you.</p></div></li><li class="x-step"><span class="x-num">3</span><h3>Add your teaching</h3><div class="x-who x-you"><b>You</b><p>Upload lectures, notes and tests.</p></div><div class="x-who x-we"><b>We</b><p>Move courses and records from your old system and train your staff.</p></div></li><li class="x-step"><span class="x-num">4</span><h3>Launch</h3><div class="x-who x-you"><b>You</b><p>Teach.</p></div><div class="x-who x-we"><b>We</b><p>Host, update and secure it, and answer whenever you message.</p></div></li></ol>
+      <div class="x-after"><span>After launch, always on us:</span><ul><li>Hosting</li><li>Updates</li><li>Security</li><li>Staff training</li><li>Support when you message</li></ul></div>
+      <div class="x-how-cta"><a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="v7-btn v7-btn-p">Book a free 30-minute call</a><a href="#move" class="x-link">Already on another system? See how moving works <span aria-hidden="true">→</span></a></div>
     </div>
   </section>
 
@@ -2779,10 +2826,9 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 <script>
 /* n6: audience tabs: click or arrow keys; auto-advance every 6s while visible until the visitor picks one */
 (function(){var w=document.querySelector('.n-story');if(!w)return;var p=[].slice.call(w.querySelectorAll('.n-panel'));
-function go(i){p.forEach(function(x,k){x.classList.toggle('on',k===i)})}
-go(0);if(!('IntersectionObserver' in window))return;
-var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(p.indexOf(e.target.closest('.n-panel')))})},{rootMargin:'-50% 0px -50% 0px'});
-p.forEach(function(x){io.observe(x.querySelector('.n-panel-info'))})})();
+if(!('IntersectionObserver' in window)){p.forEach(function(x){x.classList.add('on')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.2});
+p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
 </script>
 </body>
 </html>
