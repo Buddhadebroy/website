@@ -5,7 +5,7 @@ import { column, SECTION_TAGS } from "../blocks.ts";
 import { columnAttrs } from "../style-map.ts";
 import { isEmpty, VOID_TAGS } from "./classify.ts";
 import { blockInfo } from "./attrs.ts";
-import { takePage, type ConvertContext } from "./context.ts";
+import { inSection, pageWidth, takePage, type ConvertContext } from "./context.ts";
 import { childBlocks } from "./index.ts";
 
 export function columnBlock(el: Element, ctx: ConvertContext): string {
@@ -17,7 +17,7 @@ export function columnBlock(el: Element, ctx: ConvertContext): string {
   const isLink = el.name === "a" && el.attribs.href != null;
   const info = blockInfo(el, ctx, "column", tag, isLink ? ["href", "target", "rel"] : []);
   const uid = ctx.nextId();
-  const attrs = { ...columnAttrs(info.computed, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) };
+  const attrs = { ...columnAttrs(info.computed, info.dynamic), ...pageWidth(el, ctx), kitAttrs: info.kitAttrs, ...takePage(ctx) };
   return column(
     uid,
     {
@@ -28,6 +28,6 @@ export function columnBlock(el: Element, ctx: ConvertContext): string {
       linkTarget: isLink && el.attribs.target === "_blank",
       attrs,
     },
-    VOID_TAGS.has(el.name) || isEmpty(el) ? [] : childBlocks(el, ctx),
+    VOID_TAGS.has(el.name) || isEmpty(el) ? [] : inSection(ctx, () => childBlocks(el, ctx)),
   );
 }

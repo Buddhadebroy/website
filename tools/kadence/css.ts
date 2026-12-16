@@ -116,6 +116,8 @@ export interface RowWidths {
   desktop?: number[];
   tablet?: number[];
   mobile?: number[];
+  /** column-gap per device: a Kadence gap size (none, xs, sm, md, lg) or a px number. */
+  gap?: { desktop?: string | number; tablet?: string | number; mobile?: string | number };
 }
 
 /**
@@ -137,13 +139,20 @@ export function kadenceRowWidths(css: string[]): Map<string, RowWidths> {
       const id = /\.kb-row-layout-id([\w-]+)\s*>\s*\.kt-row-column-wrap\s*$/.exec(rule.selector.trim())?.[1];
       if (!id) return;
       let cols: string | undefined;
+      let gap: string | undefined;
       rule.walkDecls("grid-template-columns", (d) => void (cols = d.value));
-      if (cols === undefined) return;
+      rule.walkDecls("column-gap", (d) => void (gap = d.value));
       const media = rule.parent?.type === "atrule" ? (rule.parent as unknown as { params: string }).params : "";
       const max = Number(/max-width:\s*(\d+)px/.exec(media)?.[1] ?? 0);
       const dev = !max ? "desktop" : max < 768 ? "mobile" : "tablet";
-      const pct = [...cols.matchAll(/(\d+(?:\.\d+)?)%/g)].map((m) => Number(m[1]));
       const w = out.get(id) ?? {};
+      if (gap !== undefined) {
+        const v = /--global-kb-gap-(none|xs|sm|md|lg)\b/.exec(gap)?.[1] ?? (/^\s*(\d+(?:\.\d+)?)px\s*$/.test(gap) ? parseFloat(gap) : undefined);
+        if (v !== undefined) (w.gap ??= {})[dev] = v;
+        out.set(id, w);
+      }
+      if (cols === undefined) return;
+      const pct = [...cols.matchAll(/(\d+(?:\.\d+)?)%/g)].map((m) => Number(m[1]));
       // A later rule for the same device replaces it; no percentages (1fr, repeat(…)): no custom widths there.
       if (pct.length >= 2) w[dev] = pct;
       else delete w[dev];

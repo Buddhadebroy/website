@@ -33,6 +33,8 @@ export interface ConvertContext {
   entries: Entry[];
   /** Inside a Row Layout (rows are not nested). */
   inRow?: boolean;
+  /** Inside a copied Kadence Section (mappers/kadence-src.ts). */
+  inSection?: boolean;
   /** Readable class (mvx-hero-title …) → the inline style it replaces (mappers/attrs.ts styleClass). */
   inlineCss: Map<string, string>;
   /** Custom column widths of a copied Kadence site's rows, by row id (kb-row-layout-id319_e11423-11 → 319_e11423-11). */
@@ -44,4 +46,29 @@ export function takePage(ctx: ConvertContext) {
   const page = ctx.page;
   ctx.page = undefined;
   return page ? { kitPage: page } : {};
+}
+
+/**
+ * A Section straight on the page (not in a row or another Section) that the old site capped at one width (a copied
+ * WordPress site: Astra's .entry-content > * rule, 1200px): that cap as the Section's own max width (Kadence centres
+ * it). A converted page is full width and that rule is gone. Only a cap that is the same px value on every device,
+ * so the one Kadence value is exact.
+ */
+export function pageWidth(el: import("domhandler").Element, ctx: ConvertContext) {
+  if (ctx.inRow || ctx.inSection) return {};
+  const c = ctx.computed.get(el.attribs["data-kid"] ?? "");
+  const max = c?.desktop.maxWidth;
+  if (!c || !max || !/^\d+(\.\d+)?px$/.test(max) || c.tablet.maxWidth !== max || c.mobile.maxWidth !== max) return {};
+  return { maxWidth: [parseFloat(max), "", ""], maxWidthUnit: "px" };
+}
+
+/** Runs f with ctx.inSection set (the blocks inside a Section). */
+export function inSection<T>(ctx: ConvertContext, f: () => T): T {
+  const was = ctx.inSection;
+  ctx.inSection = true;
+  try {
+    return f();
+  } finally {
+    ctx.inSection = was;
+  }
 }

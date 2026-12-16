@@ -11,7 +11,7 @@ import { column, commentAttrs, SECTION_TAGS } from "../blocks.ts";
 import { blockInfo } from "./attrs.ts";
 import { columnAttrs } from "../style-map.ts";
 import { isElement } from "./classify.ts";
-import { takePage, type ConvertContext } from "./context.ts";
+import { inSection, pageWidth, takePage, type ConvertContext } from "./context.ts";
 import { childBlocks, elementBlock } from "./index.ts";
 
 const kids = (el: Element) => el.children.filter(isElement);
@@ -36,9 +36,9 @@ export function kadenceColumnBlock(el: Element, ctx: ConvertContext): string {
       anchor: info.anchor,
       link: overlay?.attribs.href ? decodeHTML(overlay.attribs.href) : undefined,
       linkTarget: overlay?.attribs.target === "_blank",
-      attrs: { ...layoutOf(inner, ctx, info.dynamic), kitAttrs: info.kitAttrs, ...takePage(ctx) },
+      attrs: { ...layoutOf(inner, ctx, info.dynamic), ...pageWidth(el, ctx), kitAttrs: info.kitAttrs, ...takePage(ctx) },
     },
-    childBlocks(inner, ctx),
+    inSection(ctx, () => childBlocks(inner, ctx)),
   );
 }
 
@@ -76,7 +76,19 @@ const ORD = ["first", "second", "third", "fourth", "fifth", "sixth"];
 function columnWidths(el: Element, ctx: ConvertContext, columns: number) {
   const id = /\bkb-row-layout-id([\w-]+)/.exec(el.attribs.class ?? "")?.[1];
   const w = id ? ctx.rowWidths?.get(id) : undefined;
-  const out: Record<string, number> = {};
+  const out: Record<string, unknown> = {};
+  // The old gap: Kadence subtracts its own gutter from the widths, and prints it as column-gap.
+  const names = { desktop: "columnGutter", tablet: "tabletGutter", mobile: "mobileGutter" } as const;
+  const custom: (number | string)[] = ["", "", ""];
+  (["desktop", "tablet", "mobile"] as const).forEach((d, i) => {
+    const g = w?.gap?.[d];
+    if (g === undefined) return;
+    if (typeof g === "number") {
+      out[names[d]] = "custom";
+      custom[i] = g;
+    } else out[names[d]] = g;
+  });
+  if (custom.some((x) => x !== "")) Object.assign(out, { customGutter: custom, gutterType: "px" });
   const set = (pct: number[] | undefined, suffix: string) => {
     if (!pct || pct.length !== columns || pct.every((x) => Math.abs(x - pct[0]) < 0.5)) return;
     pct.forEach((x, i) => (out[`${ORD[i]}ColumnWidth${suffix}`] = Math.round(x * 100) / 100));
