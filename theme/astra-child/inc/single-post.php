@@ -14,6 +14,10 @@ defined( 'ABSPATH' ) || exit;
  * and not WooCommerce or other post types): the shared blog design.
  */
 function astra_child_is_blog_view() {
+	// A standalone brand's blog is its own theme's (astra_child_standalone()).
+	if ( astra_child_standalone() ) {
+		return false;
+	}
 	if ( is_singular( 'post' ) ) {
 		return true;
 	}

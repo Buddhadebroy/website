@@ -111,6 +111,48 @@ export interface DynamicRule {
 }
 
 /** Rules that change something on hover/focus/JS state. */
+/** A copied Kadence row's custom column widths in % per device (Row Layout firstColumnWidth …). */
+export interface RowWidths {
+  desktop?: number[];
+  tablet?: number[];
+  mobile?: number[];
+}
+
+/**
+ * Kadence prints custom column widths as grid-template-columns:minmax(0, calc(40% - …))minmax(0, calc(60% - …)) on
+ * .kb-row-layout-id<id> > .kt-row-column-wrap. The converted row needs them as its own settings: Kadence's CSS for the
+ * new row (equal columns) would beat the old rule.
+ */
+export function kadenceRowWidths(css: string[]): Map<string, RowWidths> {
+  const out = new Map<string, RowWidths>();
+  for (const text of css) {
+    if (!text.includes("kt-row-column-wrap")) continue;
+    let root: Root;
+    try {
+      root = postcss.parse(text);
+    } catch {
+      continue;
+    }
+    root.walkRules((rule) => {
+      const id = /\.kb-row-layout-id([\w-]+)\s*>\s*\.kt-row-column-wrap\s*$/.exec(rule.selector.trim())?.[1];
+      if (!id) return;
+      let cols: string | undefined;
+      rule.walkDecls("grid-template-columns", (d) => void (cols = d.value));
+      if (cols === undefined) return;
+      const media = rule.parent?.type === "atrule" ? (rule.parent as unknown as { params: string }).params : "";
+      const max = Number(/max-width:\s*(\d+)px/.exec(media)?.[1] ?? 0);
+      const dev = !max ? "desktop" : max < 768 ? "mobile" : "tablet";
+      const pct = [...cols.matchAll(/(\d+(?:\.\d+)?)%/g)].map((m) => Number(m[1]));
+      const w = out.get(id) ?? {};
+      // A later rule for the same device replaces it; no percentages (1fr, repeat(…)): no custom widths there.
+      if (pct.length >= 2) w[dev] = pct;
+      else delete w[dev];
+      out.set(id, w);
+    });
+  }
+  return out;
+}
+
 export function dynamicRules(css: string[], toggled: Set<string>): DynamicRule[] {
   const out: DynamicRule[] = [];
   for (const text of css) {

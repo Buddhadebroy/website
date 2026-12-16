@@ -47,10 +47,11 @@ if ( Astra_Child_Brand::active() ) {
  * shared ones (templates/, assets/single-post/, assets/betterdocs/), as on the converted websites.
  */
 $astra_child_plain = astra_child_brands()[ astra_child_active_brand() ] ?? null;
-if ( ! Astra_Child_Brand::active() && $astra_child_plain ) {
+// Not for a standalone brand (astra_child_standalone()): its own theme code has its blog and its menus.
+if ( ! Astra_Child_Brand::active() && $astra_child_plain && ! $astra_child_plain['standalone'] ) {
 	Astra_Child_Brand::register_plain_blog();
 }
-if (! Astra_Child_Brand::active() && $astra_child_plain && '' !== $astra_child_plain['prefix'] ) {
+if ( ! Astra_Child_Brand::active() && $astra_child_plain && ! $astra_child_plain['standalone'] && '' !== $astra_child_plain['prefix'] ) {
 	$astra_child_meta = '_' . $astra_child_plain['prefix'] . '_mega_class';
 	Astra_Child_Brand::register_mega_menus(
 		$astra_child_plain['prefix'],

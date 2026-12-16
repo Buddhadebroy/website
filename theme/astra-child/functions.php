@@ -28,9 +28,10 @@ foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/
 }
 
 // Plugin add-ons: loaded only on a site that has the plugin active (plugins load before the theme).
-if ( class_exists( 'WooCommerce' ) ) {
+// Not for a standalone brand (astra_child_standalone()): its own theme code styles those pages.
+if ( class_exists( 'WooCommerce' ) && ! astra_child_standalone() ) {
 	require_once __DIR__ . '/assets/woocommerce/woocommerce.php';
 }
-if ( defined( 'BETTERDOCS_VERSION' ) || class_exists( 'WPDeveloper\BetterDocs\Plugin' ) ) {
+if ( ( defined( 'BETTERDOCS_VERSION' ) || class_exists( 'WPDeveloper\BetterDocs\Plugin' ) ) && ! astra_child_standalone() ) {
 	require_once __DIR__ . '/assets/betterdocs/betterdocs.php';
 }

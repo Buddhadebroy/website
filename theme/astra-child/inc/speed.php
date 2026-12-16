@@ -29,7 +29,8 @@ defined( 'ABSPATH' ) || exit;
 
 /** A page of the site being shown to a visitor (from the "wp" action on): the speed changes for every page apply. */
 function astra_child_speed_front() {
-	return did_action( 'wp' ) && ! is_admin() && ! is_feed() && ! is_embed() && ! is_customize_preview() && ! wp_doing_ajax() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
+	// A standalone brand's pages are sent as its own theme sent them (astra_child_standalone()).
+	return ! astra_child_standalone() && did_action( 'wp' ) && ! is_admin() && ! is_feed() && ! is_embed() && ! is_customize_preview() && ! wp_doing_ajax() && ! ( defined( 'REST_REQUEST' ) && REST_REQUEST );
 }
 
 /*

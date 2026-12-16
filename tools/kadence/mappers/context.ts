@@ -2,7 +2,7 @@ import type { NextId } from "../ids.ts";
 import type { GraphicRegistry } from "../../graphics/registry.ts";
 import type { SvgStore } from "../svg-store.ts";
 import type { Computed } from "../capture.ts";
-import type { DynamicRule, Entry } from "../css.ts";
+import type { DynamicRule, Entry, RowWidths } from "../css.ts";
 
 /** Shared state while converting one page or fragment. */
 export interface ConvertContext {
@@ -35,6 +35,8 @@ export interface ConvertContext {
   inRow?: boolean;
   /** Readable class (mvx-hero-title …) → the inline style it replaces (mappers/attrs.ts styleClass). */
   inlineCss: Map<string, string>;
+  /** Custom column widths of a copied Kadence site's rows, by row id (kb-row-layout-id319_e11423-11 → 319_e11423-11). */
+  rowWidths?: Map<string, RowWidths>;
 }
 
 /** kitPage goes on the first block of a page, then is cleared. */

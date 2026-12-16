@@ -68,6 +68,24 @@ function layout(wrap: Element) {
   };
 }
 
+/**
+ * The old row's custom column widths (40/60 …, from the old block CSS): Kadence's settings for them, else Kadence's
+ * CSS for the new row (equal columns) beats the old rule. Desktop widths also apply on tablet, as they did.
+ */
+const ORD = ["first", "second", "third", "fourth", "fifth", "sixth"];
+function columnWidths(el: Element, ctx: ConvertContext, columns: number) {
+  const id = /\bkb-row-layout-id([\w-]+)/.exec(el.attribs.class ?? "")?.[1];
+  const w = id ? ctx.rowWidths?.get(id) : undefined;
+  const out: Record<string, number> = {};
+  const set = (pct: number[] | undefined, suffix: string) => {
+    if (!pct || pct.length !== columns || pct.every((x) => Math.abs(x - pct[0]) < 0.5)) return;
+    pct.forEach((x, i) => (out[`${ORD[i]}ColumnWidth${suffix}`] = Math.round(x * 100) / 100));
+  };
+  set(w?.desktop, "");
+  if (w?.tablet && JSON.stringify(w.tablet) !== JSON.stringify(w.desktop)) set(w.tablet, "Tablet");
+  return out;
+}
+
 /** The row had no max-width on the old site at desktop width (measured). */
 function unboxed(el: Element, ctx: ConvertContext) {
   const c = ctx.computed.get(el.attribs["data-kid"] ?? "");
@@ -92,6 +110,7 @@ export function kadenceRowBlock(el: Element, ctx: ConvertContext): string {
   const attrs = {
     uniqueID: uid,
     ...l,
+    ...columnWidths(el, ctx, l.columns),
     tabletLayout: l.tabletLayout === "inherit" ? undefined : l.tabletLayout,
     // The source's own setting (kt-has-N-columns): Kadence lays more Sections than columns out in rows (vulomail.com:
     // six cards in a 2-column row), so the count of Sections is only the fallback.

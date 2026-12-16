@@ -37,7 +37,8 @@ add_action(
  */
 function astra_child_brand_file( $name ) {
 	$brand = astra_child_brands()[ astra_child_active_brand() ] ?? null;
-	if ( ! $brand ) {
+	// A standalone brand loads its own files (its functions.php), as its own theme did.
+	if ( ! $brand || $brand['standalone'] ) {
 		return null;
 	}
 	$places = array(
@@ -92,7 +93,7 @@ add_action(
  * registered), on the site and in the editor. It will move into the VuloForm plugin as its design templates.
  */
 function astra_child_vuloform_css( $handle ) {
-	if ( ! function_exists( 'VuloForm' ) && ! shortcode_exists( 'vuloform' ) ) {
+	if ( ( ! function_exists( 'VuloForm' ) && ! shortcode_exists( 'vuloform' ) ) || astra_child_standalone() ) {
 		return;
 	}
 	$path = get_stylesheet_directory() . '/assets/vuloform/vuloform.css';

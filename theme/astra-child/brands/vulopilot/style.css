@@ -1,0 +1,54 @@
+/*
+ * VuloPilot: brand-only CSS (loaded only when Customize → Website Brand is VuloPilot).
+ */
+
+/* Mega menu panels (Product, Solutions, Compare, Learn): the live site's .vp-pop drop-and-fade, opened by the theme's
+   header.js, which puts .open on the menu item (assets/kit/mega.css). The live rule needs a .vp-scope around the
+   panel; in WordPress the panel itself carries .vp-scope, so it is set here on the panel. */
+#ast-desktop-header .kit-mega-panel.vp-pop {
+	position: absolute; left: 0; right: 0; top: 100%; padding-top: .75rem;
+	opacity: 0; visibility: hidden; pointer-events: none;
+	transform: translateY(-.375rem) scale(.99); transform-origin: 50% 0;
+	transition: opacity .2s ease, transform .2s var(--vp-ease), visibility 0s linear .2s;
+}
+#ast-desktop-header .kit-has-mega.open > .kit-mega-panel.vp-pop {
+	opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+	transition: opacity .3s var(--vp-ease), transform .42s var(--vp-soft-spring), visibility 0s;
+}
+
+/*
+ * Links of the live PHP templates (Home, Pricing …) that the conversion made Kadence buttons, with their own Tailwind
+ * look (rounded-sm bg-ink px-7 py-3.5 …). The live site's custom CSS gives every .kb-button its button look with
+ * !important (background, padding, border, font size); on live these were plain links, so it never reached them.
+ * Here their own classes decide again, as on the live site. In the site layer, where that rule is (an unlayered
+ * !important would lose to it); more specific, so it wins.
+ */
+@layer site {
+	.vp-scope .kb-button.rounded-sm.rounded-sm {
+		background: var(--vp-btn-bg, transparent) !important;
+		padding: var(--vp-btn-py, 0) var(--vp-btn-px, 0) !important;
+		border: var(--vp-btn-bw, 0) solid var(--vp-btn-bc, transparent) !important;
+		font-size: var(--vp-btn-fs, 1rem) !important;
+	}
+	.vp-scope .kb-button.rounded-sm.rounded-sm:hover {
+		background: var(--vp-btn-bg-h, var(--vp-btn-bg, transparent)) !important;
+		border-color: var(--vp-btn-bc-h, var(--vp-btn-bc, transparent)) !important;
+	}
+	.kb-button.bg-ink { --vp-btn-bg: var(--ink); }
+	.kb-button.bg-sage { --vp-btn-bg: var(--sage); }
+	.kb-button.bg-bg { --vp-btn-bg: var(--bg); }
+	.kb-button.bg-surface { --vp-btn-bg: var(--surface); }
+	.kb-button.bg-surface\/70 { --vp-btn-bg: color-mix(in oklab, var(--surface) 70%, transparent); }
+	.kb-button.hover\:bg-ink { --vp-btn-bg-h: var(--ink); }
+	.kb-button.hover\:bg-sage { --vp-btn-bg-h: var(--sage); }
+	.kb-button.hover\:bg-flare { --vp-btn-bg-h: var(--flare); }
+	.kb-button.border { --vp-btn-bw: 0.0625rem; --vp-btn-bc: var(--line); }
+	.kb-button.hover\:border-ink { --vp-btn-bc-h: var(--ink); }
+	.kb-button.px-4 { --vp-btn-px: calc(var(--spacing) * 4); }
+	.kb-button.px-5 { --vp-btn-px: calc(var(--spacing) * 5); }
+	.kb-button.px-7 { --vp-btn-px: calc(var(--spacing) * 7); }
+	.kb-button.py-2\.5 { --vp-btn-py: calc(var(--spacing) * 2.5); }
+	.kb-button.py-3 { --vp-btn-py: calc(var(--spacing) * 3); }
+	.kb-button.py-3\.5 { --vp-btn-py: calc(var(--spacing) * 3.5); }
+	.kb-button.text-sm { --vp-btn-fs: var(--text-sm); }
+}

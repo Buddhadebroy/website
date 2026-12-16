@@ -33,7 +33,7 @@ import { matcher } from "../graphics/selector.ts";
 import { blogBlocks } from "../blog/node.ts";
 import { SvgStore, iconSprite } from "./svg-store.ts";
 import { capture, closeBrowser, chromePath, revive, DEVICES, type Computed } from "./capture.ts";
-import { dynamicRules, jsClasses, type DynamicRule, type Entry } from "./css.ts";
+import { dynamicRules, jsClasses, kadenceRowWidths, type DynamicRule, type Entry, type RowWidths } from "./css.ts";
 import { navigation, type MegaMenu, type MenuItem } from "./navigation.ts";
 import { astraHeader, type AstraHeader } from "./astra-header.ts";
 import { shareSections, type SharedSection } from "./shared.ts";
@@ -97,6 +97,7 @@ interface Shared {
   entries: Entry[];
   inlineCss: Map<string, string>;
   posts: Map<string, (el: Element) => boolean>;
+  rowWidths: Map<string, RowWidths>;
   themeBlocks: Map<string, (el: Element) => string | undefined>;
 }
 
@@ -116,6 +117,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     dynamic: s.dynamic,
     entries: s.entries,
     inlineCss: s.inlineCss,
+    rowWidths: s.rowWidths,
     isPosts: page ? s.posts.get(page) : undefined,
     themeBlock: page ? s.themeBlocks.get(page) : undefined,
   };
@@ -239,6 +241,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   }
   const read = (f: string) => (existsSync(join(dir, f)) ? readFileSync(join(dir, f), "utf8") : "");
   const dynamic = dynamicRules([...cssFiles].map(read), jsClasses([...jsFiles].map(read)));
+  const rowWidths = kadenceRowWidths([...cssFiles].map(read));
 
   const s: Shared = {
     prefix,
@@ -248,6 +251,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     dynamic,
     entries: [],
     inlineCss: new Map(),
+    rowWidths,
     // Only the listed selectors (not data-graphic or aria-hidden, which matcher() also accepts).
     // Also a wrapper whose only element is the list (a copied site's graphic block around its blog list).
     posts: new Map(

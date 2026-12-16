@@ -157,10 +157,11 @@ ${s.scripts ?? ""}
     prefix: "vp",
     // Brand files as the other brands have them: css/site.css + css/pages/ (and js/), no group files.
     oneSiteFile: true,
-    // Not in the brand, loaded by WordPress, the plugins or the theme's global assets: the live site's Astra
+    // Not in the brand, loaded by WordPress, the plugins or the theme's global assets: Astra's own CSS (a copy; with it in
+    // the site layer its reset html{font-size:100%} would beat Astra's typography), the live site's Astra
     // Customizer CSS (Astra prints its own from Customize, set by the import), Kadence's Posts block CSS (the blog;
     // blog archive and posts: assets/single-post/), VuloForm's (assets/vuloform/) and BetterDocs' (assets/betterdocs/).
-    dropAssets: ["css/inline/astra-theme-css-", "plugins/kadence-blocks/dist/style-blocks-posts", "plugins/kadence-blocks/includes/assets/js/", "plugins/vuloform/", "plugins/betterdocs/"],
+    dropAssets: ["themes/astra/assets/css/", "css/inline/astra-theme-css-", "plugins/kadence-blocks/dist/style-blocks-posts", "plugins/kadence-blocks/includes/assets/js/", "plugins/vuloform/", "plugins/betterdocs/"],
     // The live site's addresses are nested (/features/security/): the pages are children of their section page.
     slugs: {
       "features-search-visibility": "features/search-visibility",

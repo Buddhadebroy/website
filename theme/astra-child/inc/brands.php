@@ -39,14 +39,27 @@ function astra_child_brands() {
 			'prefix'     => (string) ( $meta['prefix'] ?? '' ),
 			'dir'        => $root . '/' . $slug,
 			'uri'        => get_stylesheet_directory_uri() . '/brands/' . $slug,
-			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
+			// A standalone brand (its own theme code) never runs the converted websites' runtime.
+			'integrated' => empty( $meta['standalone'] ) && '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
 			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
 			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
 			'speed'      => array_values( array_map( 'strval', (array) ( $meta['speed'] ?? array() ) ) ),
+			// A whole child theme of its own (brand.json "standalone": true, e.g. VuloPilot): see astra_child_standalone().
+			'standalone' => ! empty( $meta['standalone'] ),
 		);
 	}
 	ksort( $brands );
 	return $brands;
+}
+
+/**
+ * Is the selected brand a whole child theme of its own (brand.json "standalone": true)? Its functions.php then does
+ * everything its own theme did, and nothing of the theme's shared front end applies to it: no shared blog, docs,
+ * forms or WooCommerce design, no mega menus, no speed changes, no brand style.css / script.js loaded by the theme.
+ * Its site looks exactly as it did with its own theme.
+ */
+function astra_child_standalone() {
+	return ! empty( astra_child_brands()[ astra_child_active_brand() ]['standalone'] );
 }
 
 /** Brand slug => label, for the selector. */

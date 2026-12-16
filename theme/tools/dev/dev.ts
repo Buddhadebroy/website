@@ -6,9 +6,23 @@
  * Run it again after changes: pages are updated in place.
  */
 import { spawnSync } from "node:child_process";
+import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { KIT } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
+
+/**
+ * Per-checkout settings, in tools/dev/.env (not committed): KEY=value lines such as DEV_PORT and
+ * COMPOSE_PROJECT_NAME. A second clone of this repo sets its own there, so its WordPress, database and volumes never
+ * share the first clone's `website-dev` project. Docker Compose reads the same file; a real environment variable wins.
+ */
+const localEnv = join(KIT, "dev", ".env");
+if (existsSync(localEnv)) {
+  for (const line of readFileSync(localEnv, "utf8").split("\n")) {
+    const m = /^\s*([A-Z_][A-Z0-9_]*)\s*=\s*(.*?)\s*$/.exec(line);
+    if (m && process.env[m[1]] === undefined) process.env[m[1]] = m[2];
+  }
+}
 
 export const DEV_PORT = Number(process.env.DEV_PORT) || 8088;
 export const DEV_URL = `http://localhost:${DEV_PORT}`;

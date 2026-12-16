@@ -250,6 +250,8 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const kept = (f: string) => !dropAssets.some((d) => f.includes(d));
     info.css = info.css.filter(kept);
     info.js = info.js.filter(kept);
+    // Nor a <head> link to one of them (a preload of a dropped stylesheet).
+    info.head = info.head.filter((t) => !/<link\b/.test(t) || kept(/href="([^"]*)"/.exec(t)?.[1] ?? ""));
     const nav = navOf.get(file);
     pages[pageKey(file)] = { ...info, ...(nav ? { nav } : {}) };
   }
@@ -313,7 +315,11 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, m] of Object.entries(h.megas)) writeFileSync(join(pdir, "mega", `${k}.html`), m.code);
     }
     if (h.astra) {
-      writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: h.astra.settings, logo: h.astra.logo ?? null, palette: kadence.palette }, null, 1) + "\n");
+      // A copied WordPress site whose Astra Customizer CSS is dropped (theme.dropAssets): its typography becomes
+      // Astra's settings, so Astra prints the same CSS from Customize (astraTypography()).
+      const dropsAstra = (config.theme.dropAssets ?? []).some((d) => d.includes("astra-theme-css"));
+      const typography = dropsAstra ? astraTypography(site, files) : {};
+      writeFileSync(join(hdir, "astra.json"), JSON.stringify({ settings: { ...h.astra.settings, ...typography }, logo: h.astra.logo ?? null, palette: kadence.palette }, null, 1) + "\n");
       writeFileSync(join(stage, "assets", "kit", "header-site.css"), headerBlockCss(h.astra.css, kadence.svgs.iconWraps, []));
     }
     if (h.footer) writeFileSync(join(pdir, "footer.html"), h.footer);
@@ -437,6 +443,66 @@ function guardWpClasses(css: string): string {
   return root.toString();
 }
 
+/**
+ * The typography of a copied WordPress site's Astra Customizer CSS (assets/css/inline/astra-theme-css-*.css, the one
+ * most pages load) as Astra's settings: the body's size (html{font-size:…%}), family, weight and line height, and each
+ * heading's size (desktop, tablet, mobile), weight, family, line height and letter spacing. Astra then prints the same
+ * CSS from Customize → Global → Typography, where it can be changed.
+ */
+export function astraTypography(site: string, files: string[]): Record<string, unknown> {
+  const dir = join(SITES, site, "assets", "css", "inline");
+  if (!existsSync(dir)) return {};
+  const candidates = readdirSync(dir).filter((f) => /^astra-theme-css-[0-9a-f]+\.css$/.test(f));
+  if (!candidates.length) return {};
+  const uses = (f: string) => files.filter((p) => readFileSync(join(SITES, site, p), "utf8").includes(f)).length;
+  const file = candidates.map((f) => [f, uses(f)] as const).sort((a, b) => b[1] - a[1])[0][0];
+  const css = readFileSync(join(dir, file), "utf8");
+  const decl = (body: string, prop: string) => [...body.matchAll(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, "g"))].map((m) => m[1].trim());
+  const num = (v: string | undefined, unit = "px") => {
+    const m = v ? /^(-?[\d.]+)(px|em|rem|%)?$/.exec(v) : null;
+    return m ? { value: Number(m[1]), unit: m[2] ?? unit } : null;
+  };
+  const sizes = (list: string[]) => {
+    const px = list.map((v) => num(v)).map((n) => (n && n.unit === "px" ? n.value : ""));
+    return { desktop: px[0] ?? "", tablet: px[1] ?? "", mobile: px[2] ?? "", "desktop-unit": "px", "tablet-unit": "px", "mobile-unit": "px" };
+  };
+  const extras = (lineHeight?: string, letterSpacing?: string) => {
+    const lh = num(lineHeight, "");
+    const ls = num(letterSpacing);
+    return { "line-height": lh ? lh.value : "", "line-height-unit": lh ? lh.unit : "", "letter-spacing": ls ? ls.value : "", "letter-spacing-unit": ls ? ls.unit : "px", "text-transform": "", "text-decoration": "" };
+  };
+  const out: Record<string, unknown> = {};
+  // The body: html{font-size:112.5%} is Astra's body size (16px × 112.5% = 18px), on desktop, tablet and mobile.
+  const html = [...css.matchAll(/html\{font-size:([\d.]+)%;?\}/g)].map((m) => `${(16 * Number(m[1])) / 100}px`);
+  if (html.length) out["font-size-body"] = sizes(html);
+  const body = /body,button,input,select,textarea,\.ast-button,\.ast-custom-button\{([^}]*)\}/.exec(css)?.[1] ?? "";
+  if (body) {
+    const family = decl(body, "font-family")[0];
+    const weight = decl(body, "font-weight")[0];
+    const lh = /var\(--ast-body-line-height,\s*([^)]+)\)/.exec(decl(body, "line-height")[0] ?? "")?.[1] ?? decl(body, "line-height")[0];
+    if (family) out["body-font-family"] = family;
+    if (weight) out["body-font-weight"] = weight;
+    if (lh) out["body-font-extras"] = extras(lh);
+  }
+  for (let n = 1; n <= 6; n++) {
+    const rules = [...css.matchAll(new RegExp(`h${n},\\.entry-content :where\\(h${n}\\)\\{([^}]*)\\}`, "g"))].map((m) => m[1]);
+    if (!rules.length) continue;
+    const first = rules[0];
+    out[`font-size-h${n}`] = sizes(rules.map((r) => decl(r, "font-size")[0] ?? ""));
+    const family = decl(first, "font-family")[0];
+    const weight = decl(first, "font-weight")[0];
+    if (family) out[`font-family-h${n}`] = family;
+    if (weight) out[`font-weight-h${n}`] = weight;
+    out[`font-extras-h${n}`] = extras(decl(first, "line-height")[0], decl(first, "letter-spacing")[0]);
+    if (n === 1) {
+      if (family) out["headings-font-family"] = family;
+      if (weight) out["headings-font-weight"] = weight;
+    }
+  }
+  if (Object.keys(out).length) log.ok(`typography: ${file} → Astra settings (body ${(out["font-size-body"] as { desktop?: unknown })?.desktop ?? "?"}px, h1–h6)`);
+  return out;
+}
+
 /** theme.oneSiteFile: a script larger than this keeps its own file (only its pages download it). */
 const BIG_SCRIPT = 200 * 1024;
 
@@ -478,6 +544,8 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
   // The others: a page's own file when one page loads them; files loaded by the same several pages share one file,
   // named after the first of them (without the hash some copied sites have: astra-theme-css-2a22b6e3 → astra-theme-css).
   const entries = Object.entries(pages);
+  const pageWide = (f: string) =>
+    existsSync(join(stage, f)) && /(^|[{},;]|\*\/)\s*(html|body)(?![\w-])[^{}]*\{/.test(readFileSync(join(stage, f), "utf8"));
   const target = new Map<string, string>();
   const groups = new Map<string, string[]>();
   const usedNames = new Set<string>();
@@ -490,7 +558,9 @@ function normalizeAssets(site: string, stage: string, pages: Record<string, Page
       let to: string;
       if (users.length === 1) to = `assets/${kind}/pages/${sanitizeName(users[0])}.${kind}`;
       // theme.oneSiteFile: into site.css / site.js (a large script keeps its own file, see ThemeOptions).
-      else if (oneSiteFile && (kind === "css" || statSync(join(stage, f)).size <= BIG_SCRIPT)) to = kind === "css" ? SITE_CSS : SITE_JS;
+      // A stylesheet that styles the page itself (an html/body selector, e.g. body.x #content{…}) keeps its own file:
+      // in site.css it would reach the pages that do not load it.
+      else if (oneSiteFile && (kind === "css" ? !pageWide(f) : statSync(join(stage, f)).size <= BIG_SCRIPT)) to = kind === "css" ? SITE_CSS : SITE_JS;
       else {
         const key = kind + ":" + users.join("|");
         const existing = [...target.entries()].find(([, t]) => t !== SITE_CSS && t !== SITE_JS && groups.get(t)?.[0] === key);
