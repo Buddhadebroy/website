@@ -2841,6 +2841,33 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 @media (max-width:980px){.bx{grid-template-columns:1fr 1fr}.bx-1{grid-column:span 2}.bx-2,.bx-3,.bx-4{grid-column:span 1}.bx-5{grid-column:span 2}}
 @media (max-width:640px){.bx-vid{aspect-ratio:16/10}.bx{grid-template-columns:1fr;gap:14px}.bx-t,.bx-1,.bx-2,.bx-3,.bx-4,.bx-5{grid-column:auto;min-height:0;padding:24px 22px 0}.bx-t h3{font-size:19px}}
 @media (prefers-reduced-motion:reduce){.n-js .bx .bx-t{opacity:1;animation:none!important}.bx-t:hover{transform:none}}
+
+/* n16: problem as a scattered desk of five pain cards */
+.pm-head{text-align:center;max-width:760px;margin:0 auto}
+.pm .pm-lead{margin:16px 0 0;font-size:19px;color:#475569}
+.pm-desk{list-style:none;margin:56px auto 0;padding:0;max-width:1120px;display:flex;justify-content:center;align-items:flex-start;gap:0}
+.pm-c{position:relative;flex:0 0 220px;margin:0 -6px;padding:22px 22px 24px;background:#fff;border-radius:22px;box-shadow:0 1px 2px rgba(15,23,42,.05),0 24px 48px -26px rgba(15,23,42,.3);transform:rotate(var(--r));transition:transform .35s cubic-bezier(.2,.7,.2,1),box-shadow .35s;display:flex;flex-direction:column;gap:6px}
+.pm-c:nth-child(even){margin-top:38px}
+.pm-c:hover{transform:rotate(0) translateY(-8px);z-index:2;box-shadow:0 30px 60px -28px rgba(15,23,42,.35)}
+.pm-ic{width:44px;height:44px;border-radius:14px;background:var(--bg);color:var(--fg);display:grid;place-items:center;margin-bottom:10px}.pm-ic svg{width:22px;height:22px}
+.pm-c small{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--fg)}
+.pm-c b{font-size:19px;line-height:1.3;letter-spacing:-.015em;color:#0f172a;font-weight:700}
+@keyframes pmDrop{from{opacity:0;transform:translateY(-30px) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+.n-js .pm-desk .pm-c{opacity:0}
+.n-js .pm-desk.n-on .pm-c{animation:pmDrop .7s cubic-bezier(.2,.8,.2,1.15) both}
+.n-js .pm-desk.n-on .pm-c:nth-child(2){animation-delay:.1s}.n-js .pm-desk.n-on .pm-c:nth-child(3){animation-delay:.2s}.n-js .pm-desk.n-on .pm-c:nth-child(4){animation-delay:.3s}.n-js .pm-desk.n-on .pm-c:nth-child(5){animation-delay:.4s}
+@media (max-width:1100px){.pm-desk{flex-wrap:wrap;gap:18px 0}.pm-c{flex-basis:200px}}
+@media (max-width:640px){.pm-desk{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:36px}.pm-c{margin:0;padding:18px 16px}.pm-c:nth-child(even){margin-top:0}.pm-c:last-child{grid-column:span 2;justify-self:center;width:70%}.pm-c b{font-size:16px}.pm-ic{width:38px;height:38px;margin-bottom:6px}}
+@media (prefers-reduced-motion:reduce){.n-js .pm-desk .pm-c{opacity:1;animation:none!important}}
+.pm .pb-sum{margin:72px auto 0;max-width:760px;text-align:center;font-size:clamp(22px,2.4vw,30px);line-height:1.35;letter-spacing:-.02em;color:#64748b}
+.pm .pb-sum b{color:#0f172a;font-weight:700}
+
+/* n17: pricing promise */
+.v13-free{display:inline-flex;align-items:center;gap:10px;margin:22px 0 0;padding:10px 20px 10px 10px;border-radius:99px;background:#f0fdf4;border:1px solid #bbf7d0;color:#14532d;font-size:16px;font-weight:600}
+.v13-free span{flex:none;width:26px;height:26px;border-radius:50%;background:#22c55e;color:#fff;display:grid;place-items:center;font-size:13px;font-weight:800}
+@media (max-width:640px){.v13-free{font-size:14px;text-align:left}}
+.v13-s .v13-n{z-index:2}
+.v13-s{isolation:isolate}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -2973,17 +3000,14 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
   </section>
 
   <!-- 4. The problem: what goes wrong today -->
-  <section class="sec x-prob pb" id="problem">
+  <section class="sec x-prob pb pm" id="problem">
     <div class="wrap">
-      <div class="pb-in">
-        <div class="pb-l">
-          <span class="eyebrow">Where it usually starts</span>
-          <h2>Great teaching. <span class="hl">A messy setup around it.</span></h2>
-          <p class="pb-lead">Five or six tools that don’t talk to each other.</p>
-          <ul class="pb-list"><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg></span>Lectures sit on a hard drive.</li><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>Notes get lost in WhatsApp.</li><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span>Tests are marked at midnight.</li><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span>Fees are chased by phone.</li><li><span class="pb-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span>Parents ask, “Where are the results?”</li></ul>
-        </div>
-        <div class="pb-r"><div class="x-mess" aria-hidden="true"><svg class="x-tangle" viewBox="0 0 400 260" preserveAspectRatio="none"><path d="M60 50 C 160 10, 220 120, 260 30 S 330 120, 320 110 M60 50 C 40 120, 120 140, 140 120 S 60 180, 50 170 M140 120 C 200 160, 180 220, 200 200 S 300 200, 330 210 M260 30 C 240 100, 170 80, 140 120"/></svg><span class="x-chip" style="left:8%;top:14%;--d:0.0s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg>Hard drive</span><span class="x-chip" style="left:52%;top:4%;--d:0.6s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>WhatsApp</span><span class="x-chip" style="left:70%;top:34%;--d:1.2s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M3 15h18M9 3v18"/></svg>Spreadsheets</span><span class="x-chip" style="left:4%;top:58%;--d:1.7999999999999998s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg>Paper tests</span><span class="x-chip" style="left:40%;top:70%;--d:2.4s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>Phone calls</span><span class="x-chip" style="left:78%;top:72%;--d:3.0s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>Email</span><span class="x-chip" style="left:30%;top:36%;--d:3.5999999999999996s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m23 7-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>Video calls</span></div></div>
+      <div class="pm-head">
+        <span class="eyebrow">Where it usually starts</span>
+        <h2>Great teaching. <span class="hl">A messy setup around it.</span></h2>
+        <p class="pm-lead">Five or six tools that don’t talk to each other.</p>
       </div>
+      <ul class="pm-desk"><li class="pm-c" style="--r:-5deg;--bg:#fff1ea;--fg:#ff6c30"><span class="pm-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12H2M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/><path d="M6 16h.01M10 16h.01"/></svg></span><small>Hard drive</small><b>Lectures sit on a hard drive.</b></li><li class="pm-c" style="--r:3deg;--bg:#ecfdf5;--fg:#16a34a"><span class="pm-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span><small>WhatsApp</small><b>Notes get lost in chats.</b></li><li class="pm-c" style="--r:-2deg;--bg:#eef6ff;--fg:#2563eb"><span class="pm-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M9 13h6M9 17h4"/></svg></span><small>Paper tests</small><b>Tests are marked at midnight.</b></li><li class="pm-c" style="--r:4deg;--bg:#f4f1ff;--fg:#7c3aed"><span class="pm-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg></span><small>Phone calls</small><b>Fees are chased by phone.</b></li><li class="pm-c" style="--r:-3deg;--bg:#fff8e7;--fg:#d97706"><span class="pm-ic" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3M12 17h.01"/></svg></span><small>Parents</small><b>“Where are the results?”</b></li></ul>
       <p class="pb-sum"><b>The talent was never the problem.</b> It just has no home.</p>
     </div>
   </section>
@@ -3015,7 +3039,7 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
         <span class="eyebrow">Ways to get there</span>
         <h2>Three roads to that home. <span class="hl">Only one lets you just teach.</span></h2>
       </div>
-      <div class="x-cmp" role="list"><div class="x-col" role="listitem"><span class="x-col-n">1</span><h3>Course marketplace</h3><p>Renting a stall in someone else’s market. They own the crowd, the brand and a cut of every sale.</p><ul><li class="no"><small>Your name and brand</small>Their brand</li><li class="no"><small>Student payments</small>They take a cut</li><li class="no"><small>Your students and their data</small>On their platform</li><li class="ok"><small>Setup, hosting and updates</small>Done for you</li><li class="no"><small>Gradebooks, attendance, live classes</small>Limited</li><li class="no"><small>Departments, batches and staff</small>Not built for it</li><li class="no"><small>Help when you need it</small>A ticket queue</li></ul></div><div class="x-col" role="listitem"><span class="x-col-n">2</span><h3>Run an LMS yourself</h3><p>Building the platform at midnight, then fixing it when it breaks. Hard for one teacher, heavy for a school’s IT team.</p><ul><li class="ok"><small>Your name and brand</small>Yours</li><li class="ok"><small>Student payments</small>Straight to you</li><li class="ok"><small>Your students and their data</small>Yours</li><li class="no"><small>Setup, hosting and updates</small>You do it all</li><li class="ok"><small>Gradebooks, attendance, live classes</small>If you set them up</li><li class="no"><small>Departments, batches and staff</small>If you build it</li><li class="no"><small>Help when you need it</small>You are on your own</li></ul></div><div class="x-col x-col-us" role="listitem"><span class="x-badge">Recommended</span><span class="x-col-n">3</span><h3>Your DualCube academy</h3><p>You own the shop. We keep the lights on.</p><ul><li class="ok"><small>Your name and brand</small>Yours</li><li class="ok"><small>Student payments</small>Straight to you</li><li class="ok"><small>Your students and their data</small>Yours</li><li class="ok"><small>Setup, hosting and updates</small>Done for you</li><li class="ok"><small>Gradebooks, attendance, live classes</small>Set up for you</li><li class="ok"><small>Departments, batches and staff</small>Built in</li><li class="ok"><small>Help when you need it</small>Our team, one message away</li></ul></div></div>
+      <div class="x-cmp" role="list"><div class="x-col" role="listitem"><span class="x-col-n">1</span><h3>Course marketplace</h3><p>Renting a stall in someone else’s market. They own the crowd, the brand and a cut of every sale.</p><ul><li class="no"><small>Your name and brand</small><b>Their brand</b></li><li class="no"><small>Student payments</small><b>They take a cut</b></li><li class="no"><small>Your students and their data</small><b>On their platform</b></li><li class="ok"><small>Setup, hosting and updates</small><b>Done for you</b></li><li class="no"><small>Gradebooks, attendance, live classes</small><b>Limited</b></li><li class="no"><small>Departments, batches and staff</small><b>Not built for it</b></li><li class="no"><small>Help when you need it</small><b>A ticket queue</b></li></ul></div><div class="x-col" role="listitem"><span class="x-col-n">2</span><h3>Run an LMS yourself</h3><p>Building the platform at midnight, then fixing it when it breaks. Hard for one teacher, heavy for a school’s IT team.</p><ul><li class="ok"><small>Your name and brand</small><b>Yours</b></li><li class="ok"><small>Student payments</small><b>Straight to you</b></li><li class="ok"><small>Your students and their data</small><b>Yours</b></li><li class="no"><small>Setup, hosting and updates</small><b>You do it all</b></li><li class="ok"><small>Gradebooks, attendance, live classes</small><b>If you set them up</b></li><li class="no"><small>Departments, batches and staff</small><b>If you build it</b></li><li class="no"><small>Help when you need it</small><b>You are on your own</b></li></ul></div><div class="x-col x-col-us" role="listitem"><span class="x-badge">Recommended</span><span class="x-col-n">3</span><h3>Your DualCube academy</h3><p>You own the shop. We keep the lights on.</p><ul><li class="ok"><small>Your name and brand</small><b>Yours</b></li><li class="ok"><small>Student payments</small><b>Straight to you</b></li><li class="ok"><small>Your students and their data</small><b>Yours</b></li><li class="ok"><small>Setup, hosting and updates</small><b>Done for you</b></li><li class="ok"><small>Gradebooks, attendance, live classes</small><b>Set up for you</b></li><li class="ok"><small>Departments, batches and staff</small><b>Built in</b></li><li class="ok"><small>Help when you need it</small><b>One message away</b></li></ul></div></div>
       <p class="n-br">That sounds like a lot of work. It isn’t, for you.</p>
     </div>
   </section>
@@ -3064,6 +3088,7 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
         <span class="eyebrow">Pricing</span>
         <h2>You’ll know the price <span class="hl">before we build anything.</span></h2>
         <p class="lead">A solo teacher and a college need very different things, so we quote each one.</p>
+        <p class="v13-free"><span aria-hidden="true">✓</span>No upfront payment. You only pay when you grow.</p>
       </div>
       <ol class="v13-steps">
         <li class="v13-s"><span class="v13-n">1</span><h3>Tell us what you need</h3><p>And how many learners you serve.</p></li>
@@ -3107,38 +3132,7 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
     </div>
   </section>
 
-  <!-- 8. Why not the other roads -->
-  <section class="sec v14-why" id="why">
-    <div class="wrap">
-      <div class="z-head">
-        <span class="eyebrow">Why not the other roads</span>
-        <h2>Three roads <span class="hl">you’ve probably considered.</span></h2>
-      </div>
-      <div class="x-cmp" role="list"><div class="x-col" role="listitem"><span class="x-col-n">1</span><h3>Course marketplace</h3><p>Renting a stall in someone else’s market. They own the crowd, the brand and a cut of every sale.</p><ul><li class="no"><small>Your name and brand</small><b>Their brand</b></li><li class="no"><small>Student payments</small><b>They take a cut</b></li><li class="no"><small>Your students and their data</small><b>On their platform</b></li><li class="ok"><small>Setup, hosting and updates</small><b>Done for you</b></li><li class="no"><small>Gradebooks, attendance, live classes</small><b>Limited</b></li><li class="no"><small>Departments, batches and staff</small><b>Not built for it</b></li><li class="no"><small>Help when you need it</small><b>A ticket queue</b></li></ul></div><div class="x-col" role="listitem"><span class="x-col-n">2</span><h3>Run an LMS yourself</h3><p>Building the platform at midnight, then fixing it when it breaks. Hard for one teacher, heavy for a school’s IT team.</p><ul><li class="ok"><small>Your name and brand</small><b>Yours</b></li><li class="ok"><small>Student payments</small><b>Straight to you</b></li><li class="ok"><small>Your students and their data</small><b>Yours</b></li><li class="no"><small>Setup, hosting and updates</small><b>You do it all</b></li><li class="ok"><small>Gradebooks, attendance, live classes</small><b>If you set them up</b></li><li class="no"><small>Departments, batches and staff</small><b>If you build it</b></li><li class="no"><small>Help when you need it</small><b>You are on your own</b></li></ul></div><div class="x-col x-col-us" role="listitem"><span class="x-badge">Recommended</span><span class="x-col-n">3</span><h3>Your DualCube academy</h3><p>You own the shop. We keep the lights on.</p><ul><li class="ok"><small>Your name and brand</small><b>Yours</b></li><li class="ok"><small>Student payments</small><b>Straight to you</b></li><li class="ok"><small>Your students and their data</small><b>Yours</b></li><li class="ok"><small>Setup, hosting and updates</small><b>Done for you</b></li><li class="ok"><small>Gradebooks, attendance, live classes</small><b>Set up for you</b></li><li class="ok"><small>Departments, batches and staff</small><b>Built in</b></li><li class="ok"><small>Help when you need it</small><b>One message away</b></li></ul></div></div>
-      <p class="n-br">So what does your own academy cost?</p>
-    </div>
-  </section>
 
-  <!-- 9. Pricing -->
-  <section class="sec v13-price" id="pricing">
-    <div class="wrap">
-      <div class="z-head">
-        <span class="eyebrow">Pricing</span>
-        <h2>You’ll know the price <span class="hl">before we build anything.</span></h2>
-        <p class="lead">A solo teacher and a college need very different things, so we quote each one.</p>
-      </div>
-      <ol class="v13-steps">
-        <li class="v13-s"><span class="v13-n">1</span><h3>Tell us what you need</h3><p>And how many learners you serve.</p></li>
-        <li class="v13-s"><span class="v13-n">2</span><h3>Get a clear quote</h3><p>Before anything is built.</p></li>
-        <li class="v13-s v13-hi"><span class="v13-n">3</span><h3>Go live first</h3><p>And pay only as you scale.</p></li>
-      </ol>
-      <div class="v13-btns">
-        <a href="/get-a-quote/" class="v7-btn v7-btn-p">Get a quote <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
-        <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="v7-btn v7-btn-g">Book a free call</a>
-      </div>
-      <p class="n-br">Still have questions? These come up most.</p>
-    </div>
-  </section>
 
   <!-- 10. FAQ -->
   <section class="sec z-faq" id="faq">
@@ -3284,7 +3278,7 @@ idx(document.querySelectorAll('.n-row'));
 [].forEach.call(document.querySelectorAll('.n-lane'),function(l,li){idx(l.querySelectorAll('li'));[].forEach.call(l.querySelectorAll('li'),function(x){x.style.setProperty('--l',li)})});
 idx(document.querySelectorAll('.n-steps li'));idx(document.querySelectorAll('.n-road'));idx(document.querySelectorAll('.v14-row'));idx(document.querySelectorAll('.v13-s'));
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('n-on');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
-[].forEach.call(document.querySelectorAll('.n-whos .n-who-g,.n-sw,.n-bento,.n-prob-g,.n-tr,.bx,.n-roles .wrap,.v12-grid,.v14-why .wrap,.v13-price .wrap,.n-br'),function(el){io.observe(el)});
+[].forEach.call(document.querySelectorAll('.n-whos .n-who-g,.n-sw,.n-bento,.n-prob-g,.n-tr,.bx,.pm-desk,.n-roles .wrap,.v12-grid,.v14-why .wrap,.v13-price .wrap,.n-br'),function(el){io.observe(el)});
 })();
 </script>
 <script>
