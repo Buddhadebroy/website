@@ -2740,6 +2740,31 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 .w-avs i:first-child{margin-left:0}.w-avs i:nth-child(2){animation-delay:.15s;background:#0f172a}.w-avs i:nth-child(3){animation-delay:.3s;background:#64748b}.w-avs i:nth-child(4){animation-delay:.45s;background:#e2e8f0;color:#334155}
 @media (max-width:980px){.w5{grid-template-columns:1fr 1fr}.w-card,.w-card:nth-child(-n+2){grid-column:span 1}.w-card:last-child{grid-column:1/-1}}
 @media (max-width:640px){.w5{grid-template-columns:1fr}.w-card:last-child{grid-column:auto}.w-vis,.w-card:nth-child(-n+2) .w-vis{height:236px}}
+
+/* why: compact rows, label left and answer right */
+.x-col li{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:11px 0 11px 30px;font-size:14px;text-align:right}
+.x-col li small{margin:0;font-size:13.5px;font-weight:500;color:#64748b;text-align:left}
+.x-col li.no small{color:#94a3b8}
+.x-col>p{margin-bottom:18px}
+/* faq: a help card under the heading, stays in view */
+.z-faq .faq-split>div:first-child{position:sticky;top:110px}
+.fq-help{margin-top:32px;padding:24px;border-radius:20px;background:linear-gradient(180deg,#fff7f2,#fff);border:1px solid #fde4d6}
+.fq-avs{display:flex;margin-bottom:14px}
+.fq-avs i{display:grid;place-items:center;width:36px;height:36px;margin-left:-8px;border-radius:50%;border:2px solid #fff;background:#0b1d3a;color:#fff;font-style:normal;font-size:13px;font-weight:700}
+.fq-avs i:first-child{margin-left:0;background:#ff6c30}.fq-avs i:last-child{background:#fff1ea;color:#ea580c}
+.fq-t{margin:0 0 6px;font-size:17px;font-weight:600;color:var(--ink)}
+.fq-help p:not(.fq-t){margin:0 0 18px;font-size:14.5px;line-height:1.6;color:#475569}
+.fq-help .v7-btn{display:inline-flex}
+.fq-link{display:block;margin-top:14px;font-size:14.5px;font-weight:600;color:var(--ink)}
+.fq-link:hover{color:#ea580c}
+@media (max-width:980px){.z-faq .faq-split>div:first-child{position:static}.fq-help{display:none}}
+/* pricing: one line colour, filled step by step */
+.v13-hi{border-top-color:#fde0d2!important}
+.v13-s::after{content:"";position:absolute;left:0;right:0;top:-2px;height:2px;background:#ff6c30;transform:scaleX(0);transform-origin:left}
+.n-on .v13-s::after{animation:vFill .7s ease forwards}
+.n-on .v13-s:nth-child(2)::after{animation-delay:.6s}.n-on .v13-s:nth-child(3)::after{animation-delay:1.2s}
+@keyframes vFill{to{transform:scaleX(1)}}
+@media (max-width:640px){.v13-s::after{display:none}}
 /* buttons: calmer size everywhere */
 .v7-btn{height:46px!important;padding:0 20px!important;font-size:15px!important;font-weight:600!important;border-radius:10px!important}
 .v7-btn svg{width:16px;height:16px}
@@ -2965,6 +2990,33 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
     </div>
   </section>
 
+  <section class="sec z-prod" id="products">
+    <div class="wrap">
+      <div class="z-head ">
+        <span class="eyebrow">For Moodle users</span>
+        <h2>Already on Moodle? <span class="hl">Add only what’s missing.</span></h2>
+      </div>
+      <p class="v16-lead">Moodle teaches. Our plugins cover the rest of a student’s journey. <span>Live on thousands of Moodle sites.</span></p>
+      <div class="v17">
+        <div class="v17-hub" aria-hidden="true">
+          <svg class="v17-ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="7"/><line x1="50" y1="50" x2="86" y2="28"/><line x1="50" y1="50" x2="86" y2="72"/><line x1="50" y1="50" x2="50" y2="93"/><line x1="50" y1="50" x2="14" y2="72"/><line x1="50" y1="50" x2="14" y2="28"/></svg>
+          <div class="v17-ring"></div>
+          <div class="v17-core"><b>Your<br>Moodle</b><small>+ what’s missing</small></div>
+          <span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></i>Enrolment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i>Payment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></i>Lessons</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></i>Analytics</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></i>Theme</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i>Cleanup</span>
+        </div>
+        <ul class="v17-list">
+          <li><a class="v17-r" href="https://dualcube.com/product/moowoodle-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></span><div><h3>MooWoodle <span>Enrolment</span></h3><p>A student buys a course and is enrolled automatically.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/product/moodle-stripe-payment-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Stripe Payment Pro <span>Payment</span></h3><p>Secure payments from students anywhere in the world.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></span><div><h3>Drag and Drop <span>Lessons</span></h3><p>Interactive lessons, built without code.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span><div><h3>Quiz Analytics <span>Assessment</span></h3><p>See exactly where students struggle.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><div><h3>Roshni Lite <span>Experience</span></h3><p>A clean, modern look for your Moodle.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><div><h3>Inactive User Cleaner <span>Upkeep</span></h3><p>Keeps your platform fast as your community grows.</p></div><span aria-hidden="true">→</span></a></li>
+        </ul>
+      </div>
+      <p class="v16-more"><a class="v16-all" href="https://dualcube.com/solutions/">Explore all products <span aria-hidden="true">→</span></a></p>
+    </div>
+  </section>
+
   <!-- 8. Why not the other roads -->
   <section class="sec v14-why" id="why">
     <div class="wrap">
@@ -3004,6 +3056,13 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
       <div>
         <span class="eyebrow">FAQ</span>
         <h2>Still have questions? <span class="hl">These come up most.</span></h2>
+        <div class="fq-help">
+          <div class="fq-avs" aria-hidden="true"><i>D</i><i>C</i><i>?</i></div>
+          <p class="fq-t">Didn’t find your answer?</p>
+          <p>Ask us on a free 30-minute call. We’ll show you what fits, or tell you honestly if we’re not the right fit.</p>
+          <a class="v7-btn v7-btn-p" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call</a>
+          <a class="fq-link" href="contact-us.html">Or send us a message <span aria-hidden="true">→</span></a>
+        </div>
       </div>
       <div class="faq">
         <details open><summary>How much does it cost?</summary><p>It depends on what you need and how many learners you serve. You get a clear quote before anything is built, and you pay only as you scale. <a href="/get-a-quote/">Get a quote</a>.</p></details>
@@ -3046,32 +3105,6 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
   </section>
 
   <!-- 12. Moodle add-ons: pieces that plug into your Moodle -->
-  <section class="sec z-prod" id="products">
-    <div class="wrap">
-      <div class="z-head ">
-        <span class="eyebrow">For Moodle users</span>
-        <h2>Already on Moodle? <span class="hl">Add only what’s missing.</span></h2>
-      </div>
-      <p class="v16-lead">Moodle teaches. Our plugins cover the rest of a student’s journey. <span>Live on thousands of Moodle sites.</span></p>
-      <div class="v17">
-        <div class="v17-hub" aria-hidden="true">
-          <svg class="v17-ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="7"/><line x1="50" y1="50" x2="86" y2="28"/><line x1="50" y1="50" x2="86" y2="72"/><line x1="50" y1="50" x2="50" y2="93"/><line x1="50" y1="50" x2="14" y2="72"/><line x1="50" y1="50" x2="14" y2="28"/></svg>
-          <div class="v17-ring"></div>
-          <div class="v17-core"><b>Your<br>Moodle</b><small>+ what’s missing</small></div>
-          <span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></i>Enrolment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i>Payment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></i>Lessons</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></i>Analytics</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></i>Theme</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i>Cleanup</span>
-        </div>
-        <ul class="v17-list">
-          <li><a class="v17-r" href="https://dualcube.com/product/moowoodle-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></span><div><h3>MooWoodle <span>Enrolment</span></h3><p>A student buys a course and is enrolled automatically.</p></div><span aria-hidden="true">→</span></a></li>
-          <li><a class="v17-r" href="https://dualcube.com/product/moodle-stripe-payment-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Stripe Payment Pro <span>Payment</span></h3><p>Secure payments from students anywhere in the world.</p></div><span aria-hidden="true">→</span></a></li>
-          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></span><div><h3>Drag and Drop <span>Lessons</span></h3><p>Interactive lessons, built without code.</p></div><span aria-hidden="true">→</span></a></li>
-          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span><div><h3>Quiz Analytics <span>Assessment</span></h3><p>See exactly where students struggle.</p></div><span aria-hidden="true">→</span></a></li>
-          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><div><h3>Roshni Lite <span>Experience</span></h3><p>A clean, modern look for your Moodle.</p></div><span aria-hidden="true">→</span></a></li>
-          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><div><h3>Inactive User Cleaner <span>Upkeep</span></h3><p>Keeps your platform fast as your community grows.</p></div><span aria-hidden="true">→</span></a></li>
-        </ul>
-      </div>
-      <p class="v16-more"><a class="v16-all" href="https://dualcube.com/solutions/">Explore all products <span aria-hidden="true">→</span></a></p>
-    </div>
-  </section>
 
 </main>
 
