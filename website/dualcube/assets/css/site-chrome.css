@@ -1,0 +1,47 @@
+/* DualCube: header and footer, shared by every page.
+   Linked after each page's own <style>, so these rules win over the older inline ones. */
+
+/* ---------- Header ---------- */
+body .site-head{background:#fff;border-bottom:1px solid #e6eaf0;-webkit-backdrop-filter:none;backdrop-filter:none;transition:box-shadow .2s}
+body .site-head.scrolled{box-shadow:0 10px 30px -22px rgba(11,29,58,.45)}
+body .head-in{height:76px;gap:20px}
+body .site-head .logo img{height:32px}
+body .nav{justify-content:center;gap:4px}
+body .nav .nv-t,body .nav .nv-l{position:relative;height:76px;padding:0 16px;border-radius:0;background:none;box-shadow:none;font-size:15px;font-weight:600;color:#1e293b}
+body .nav .nv-t::after,body .nav .nv-l::after{content:"";position:absolute;left:16px;right:16px;bottom:-1px;height:2px;border-radius:2px;background:#ff6c30;transform:scaleX(0);transform-origin:left;transition:transform .2s}
+body .nav .nv:hover .nv-t,body .nav .nv:focus-within .nv-t,body .nav .nv-l:hover{background:none;box-shadow:none;color:#0b1d3a}
+body .nav .nv:hover .nv-t::after,body .nav .nv:focus-within .nv-t::after,body .nav .nv-l:hover::after{transform:scaleX(1)}
+body .nav .nv-t .chev{color:#94a3b8}
+body .nav .mm{top:calc(100% - 6px)}
+body .nav .mm-sol{top:calc(100% - 1px)}
+body .head-quote{display:inline-flex;align-items:center;height:42px;padding:0 18px;border:1px solid #cbd5e1;border-radius:10px;font-size:14.5px;font-weight:600;color:#0b1d3a;transition:border-color .15s,background .15s}
+body .head-quote:hover{border-color:#0b1d3a;background:#f8fafc;color:#0b1d3a}
+body .head-cta{height:42px;padding:0 18px;border-radius:10px;font-size:14.5px;font-weight:700;background:#ff6c30;color:#fff;box-shadow:0 8px 18px -10px rgba(255,108,48,.9)}
+body .head-cta:hover{background:#f05a1c}
+body .mnav summary{border-color:#cbd5e1}
+@media (max-width:980px){body .head-in{height:68px}}
+
+/* ---------- Footer ---------- */
+body footer.site-foot{position:relative;background:#0b1d3a;color:#c7d2e3;padding:72px 0 0;border:0;overflow:hidden}
+.site-foot::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(520px 300px at 92% 0%,rgba(4,92,180,.35),transparent 70%)}
+.site-foot .wrap{position:relative}
+.sf-main{display:grid;grid-template-columns:1.7fr repeat(4,1fr);gap:40px}
+.sf-logo{display:inline-flex}
+.sf-logo img{height:32px;width:auto;filter:brightness(0) invert(1)}
+.sf-brand p{margin:18px 0 0;max-width:330px;font-size:15px;line-height:1.6;font-weight:400;color:#9fb0c8}
+.sf-facts{display:flex;flex-wrap:wrap;gap:6px 18px;margin:20px 0 0;padding:0;list-style:none;font-size:13.5px;color:#9fb0c8}
+.sf-facts b{color:#fff;font-weight:700}
+.sf-btns{display:flex;flex-wrap:wrap;align-items:center;gap:14px 20px;margin-top:26px}
+.sf-btn{display:inline-flex;align-items:center;height:44px;padding:0 20px;border-radius:10px;background:#ff6c30;color:#fff;font-size:14.5px;font-weight:700;transition:background .15s}
+.sf-btn:hover{background:#f05a1c;color:#fff}
+.sf-link{font-size:14.5px;font-weight:600;color:#fff;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:2px}
+.sf-link:hover{color:#fff;border-color:#ff6c30}
+.sf-col h4{margin:6px 0 18px;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+.sf-col ul{display:grid;gap:11px;margin:0;padding:0;list-style:none}
+.sf-col a{font-size:14.5px;font-weight:400;color:#9fb0c8;transition:color .15s}
+.sf-col a:hover{color:#fff}
+.sf-legal{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;margin-top:56px;padding:22px 0;border-top:1px solid rgba(255,255,255,.1);font-size:13.5px;color:#7f8fa8}
+.sf-legal span:last-child{display:flex;gap:20px}
+.sf-legal a{color:#9fb0c8}.sf-legal a:hover{color:#fff}
+@media (max-width:1080px){.sf-main{grid-template-columns:repeat(4,1fr)}.sf-brand{grid-column:1/-1}}
+@media (max-width:760px){.sf-main{grid-template-columns:1fr 1fr;gap:34px 24px}body footer.site-foot{padding-top:56px}.sf-legal{flex-direction:column}}
