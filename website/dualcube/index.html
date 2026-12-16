@@ -2679,6 +2679,67 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
   .x-mv2 .x-pk{display:none}
 }
 
+
+/* who it's for v3: one colour per industry, one idea per card */
+.w5{display:grid;grid-template-columns:repeat(6,1fr);gap:20px;max-width:1160px;margin:0 auto}
+.w-card{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border:1px solid #e8ebf0;border-radius:22px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.w-card:nth-child(-n+2){grid-column:span 3}
+.w-card:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--c) 35%,#fff);box-shadow:0 24px 50px -30px color-mix(in srgb,var(--c) 60%,transparent)}
+.w-vis{position:relative;height:236px;display:grid;place-items:center;background:radial-gradient(circle at 1px 1px,color-mix(in srgb,var(--c) 14%,transparent) 1px,transparent 0) 0 0/16px 16px,var(--cb);overflow:hidden}
+.w-card:nth-child(-n+2) .w-vis{height:236px}
+#np-gov .w-chip{top:9%;bottom:auto;right:5%}
+#np-npo .w-chip{right:auto;left:6%;bottom:auto;top:12%}
+#np-npo .w-phone{left:14%}
+#np-health .w-chip{bottom:9%}
+.w-body{display:flex;flex-direction:column;flex:1;padding:22px 24px 24px}
+.w-ttl{display:flex;align-items:center;gap:12px}
+.w-ic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px;background:var(--cb);color:var(--c)}
+.w-ic svg{width:22px;height:22px}
+.w-ttl h3{margin:0;font-size:20px;font-weight:600;color:var(--ink)}
+.w-for{margin:12px 0 0;font-size:13.5px;font-weight:600;color:var(--c)}
+.w-do{margin:6px 0 18px;font-size:15.5px;line-height:1.55;color:#334155}
+.w-go{margin-top:auto;font-size:14.5px;font-weight:600;color:var(--ink);transition:color .2s}
+.w-go span{display:inline-block;transition:transform .2s}
+.w-card:hover .w-go{color:var(--c)}.w-card:hover .w-go span{transform:translateX(4px)}
+.w-win{width:min(270px,76%);background:#fff;border:1px solid rgba(15,23,42,.06);border-radius:16px;padding:14px;box-shadow:0 20px 40px -26px rgba(15,23,42,.4);font-size:13px;color:#334155}
+.w-vid{display:grid;place-items:center;height:84px;border-radius:10px;background:linear-gradient(135deg,var(--c),color-mix(in srgb,var(--c) 45%,#fff))}
+.w-vid span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#fff;color:var(--c);font-size:12px;padding-left:2px;animation:wPulseW 2s infinite}
+@keyframes wPulseW{0%{box-shadow:0 0 0 0 rgba(255,255,255,.7)}100%{box-shadow:0 0 0 12px rgba(255,255,255,0)}}
+.w-bar{position:relative;height:5px;margin:12px 0 8px;border-radius:5px;background:#eef1f5;overflow:hidden}
+.w-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px;background:var(--c);animation:wPlay 6s linear infinite}
+.w-line{display:flex;justify-content:space-between;align-items:center}
+.w-line b{font-weight:600;color:var(--ink)}
+.w-line small{font-size:11.5px;font-weight:600;color:var(--c)}
+.w-chip{position:absolute;right:7%;bottom:12%;display:flex;align-items:center;gap:8px;padding:8px 12px 8px 8px;border-radius:12px;background:#fff;box-shadow:0 14px 30px -16px rgba(15,23,42,.45);font-size:12.5px;font-weight:600;color:var(--ink);white-space:nowrap;animation:wToast 5s ease infinite}
+.w-chip i{display:grid;place-items:center;width:22px;height:22px;border-radius:7px;background:var(--cb);color:var(--c);font-style:normal;font-size:11px}
+.w-ringw{display:flex;align-items:center;gap:14px;width:auto;padding:16px 22px}
+.w-ringw svg{width:84px;height:84px;transform:rotate(-90deg)}
+.w-ringw circle{fill:none;stroke:#f1f5f9;stroke-width:8}
+.w-ringw circle.v{stroke:var(--c);stroke-linecap:round;stroke-dasharray:201;animation:wRing 5s cubic-bezier(.3,.7,.3,1) infinite}
+.w-ringw b{display:block;font-size:28px;font-weight:700;color:var(--ink);line-height:1}
+.w-ringw small{display:block;margin-top:4px;font-size:12.5px;color:#64748b}
+.w-rows p{display:flex;justify-content:space-between;align-items:center;gap:10px;margin:0;padding:9px 0}
+.w-rows p+p{border-top:1px solid #f1f5f9}
+.w-rows em{font-style:normal;font-size:11.5px;font-weight:700;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.w-rows .ok{background:#dcfce7;color:#15803d}
+.w-rows .due{background:#ffe4e6;color:#be123c;animation:wNudge 2.5s ease infinite}
+.w-gov small{display:block;font-size:11.5px;font-weight:600;color:#64748b;margin-bottom:6px}
+.w-seg{display:flex;gap:6px;margin-bottom:12px}.w-seg:last-child{margin-bottom:0}
+.w-seg i{display:grid;place-items:center;min-width:34px;height:32px;padding:0 8px;border-radius:8px;background:#f1f5f9;font-style:normal;font-weight:600;color:#334155;animation:wSel 4.5s infinite}
+.w-seg i:nth-child(2){animation-delay:1.5s}.w-seg i:nth-child(3){animation-delay:3s}
+.w-lang i{font-size:12.5px}
+@keyframes wSel{0%,30%{background:var(--c);color:#fff}34%,100%{background:#f1f5f9;color:#334155}}
+.w-phone{width:150px;padding:16px 14px;border-radius:24px;background:#fff;border:1px solid rgba(15,23,42,.08);box-shadow:0 20px 40px -26px rgba(15,23,42,.4);position:relative;top:22px;height:200px}
+.w-phone::before{content:"";display:block;width:40px;height:5px;margin:0 auto 12px;border-radius:5px;background:#e2e8f0}
+.w-phone small{display:block;font-size:11px;font-weight:600;color:#64748b}
+.w-phone b{display:block;margin-top:6px;font-size:24px;font-weight:700;color:var(--ink)}
+.w-phone b span{font-size:11.5px;font-weight:500;color:#64748b}
+.w-phone .w-bar i{animation:wBarX 5s cubic-bezier(.3,.7,.3,1) infinite;width:80%;transform-origin:left}
+.w-avs{display:flex;margin-top:12px}
+.w-avs i{display:grid;place-items:center;width:28px;height:28px;margin-left:-6px;border-radius:50%;border:2px solid #fff;background:var(--c);color:#fff;font-style:normal;font-size:11px;font-weight:700;animation:wPop 5s cubic-bezier(.3,1.4,.5,1) infinite}
+.w-avs i:first-child{margin-left:0}.w-avs i:nth-child(2){animation-delay:.15s;background:#0f172a}.w-avs i:nth-child(3){animation-delay:.3s;background:#64748b}.w-avs i:nth-child(4){animation-delay:.45s;background:#e2e8f0;color:#334155}
+@media (max-width:980px){.w5{grid-template-columns:1fr 1fr}.w-card,.w-card:nth-child(-n+2){grid-column:span 1}.w-card:last-child{grid-column:1/-1}}
+@media (max-width:640px){.w5{grid-template-columns:1fr}.w-card:last-child{grid-column:auto}.w-vis,.w-card:nth-child(-n+2) .w-vis{height:236px}}
 /* buttons: calmer size everywhere */
 .v7-btn{height:46px!important;padding:0 20px!important;font-size:15px!important;font-weight:600!important;border-radius:10px!important}
 .v7-btn svg{width:16px;height:16px}
@@ -2808,43 +2869,28 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
         <span class="eyebrow">Who it’s for</span>
         <h2>One teacher or a thousand. <span class="hl">Your own academy fits either.</span></h2>
       </div>
-      <p class="n-lead">Find the one that sounds like you. Each preview shows what your learners and staff see on day one, and the list shows what you get.</p>
-      <div class="n-sw n-story">
-        <div class="n-panels">
-          <div class="n-panel on" id="np-edu">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>yourschool.edu/class-8</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Class 8 · Mathematics</small><b>This week</b></div><span class="m-pill">Parent view on</span></div>
-<div class="m-g2"><div class="m-card m-vid"><div class="m-thumb"><span>▶</span></div><b>Fractions, lesson 3</b><small>Recorded · rewatch anytime</small></div>
-<div class="m-card"><small>Attendance</small><div class="m-big">94%</div><div class="m-bars"><i style="--h:70%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:90%"></i></div></div></div>
-<div class="m-card m-list"><small>Gradebook</small><p><span>Mathematics</span><em class="g">A</em></p><p><span>Science</span><em class="g">B+</em></p><p><span>Homework</span><em class="o">9 / 10 done</em></p></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Traditional Education</h3><p class="n-pi-who">For teachers, faculty &amp; academic coordinators</p><ul class="n-get" aria-label="What you get"><li>Recorded lessons students can rewatch</li><li>Attendance and gradebook in one place</li><li>A parent view for every student</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Schools, colleges &amp; coaching centres</p><a href="education.html">Explore Traditional Education <span aria-hidden="true">→</span></a></div></div>
-          </div>
-          <div class="n-panel" id="np-corp">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Compliance training</small><b>This quarter</b></div><span class="m-pill dk">Export report</span></div>
-<div class="m-g2"><div class="m-card m-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle class="v" cx="40" cy="40" r="32" style="--p:86"/></svg><div><div class="m-big">86%</div><small>Team completion</small></div></div>
-<div class="m-card m-list"><small>Courses</small><p><span>Data protection</span><em class="g">Done</em></p><p><span>Workplace safety</span><em class="g">Done</em></p><p><span>Code of conduct</span><em class="o">In progress</em></p></div></div>
-<div class="m-card m-team"><small>Teams</small><p><span>Sales</span><i style="--w:92%"></i></p><p><span>Operations</span><i style="--w:81%"></i></p><p><span>Support</span><i style="--w:74%"></i></p></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Corporate Training</h3><p class="n-pi-who">For HR, L&amp;D and Ops teams</p><ul class="n-get" aria-label="What you get"><li>Compliance courses assigned by team</li><li>Live completion tracking</li><li>Reports you can export for audits</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Companies &amp; organisations</p><a href="corporate-training.html">Explore Corporate Training <span aria-hidden="true">→</span></a></div></div>
-          </div>
-          <div class="n-panel" id="np-health">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Certifications · Ward staff</small><b>Audit-ready</b></div><span class="m-pill">All records</span></div>
-<div class="m-card m-list m-cert"><small>Staff certifications</small><p><span>Infection control</span><em class="g">Valid</em></p><p><span>Basic life support</span><em class="o">Renews in 30 days</em></p><p><span>Medication safety</span><em class="g">Valid</em></p><p><span>Fire safety</span><em class="g">Valid</em></p></div>
-<div class="m-card m-toast"><span class="m-bell">🔔</span><div><b>Reminder sent</b><small>To staff member and ward manager</small></div></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p class="n-pi-who">For clinical educators, compliance leads &amp; hospital admins</p><ul class="n-get" aria-label="What you get"><li>Staff certifications with expiry dates</li><li>Automatic renewal reminders</li><li>Audit-ready training records</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Hospitals, clinics &amp; healthcare training providers</p><a href="healthcare.html">Explore Healthcare <span aria-hidden="true">→</span></a></div></div>
-          </div>
-          <div class="n-panel" id="np-gov">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>portal.youragency.gov</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Programme application</small><b>Accessible by design</b></div><span class="m-pill">🔒 Secure</span></div>
-<div class="m-card m-a11y"><div><small>Text size</small><span class="m-aa"><i>A</i><i class="on">A</i><i>A</i></span></div><div><small>Language</small><span class="m-lang"><i class="on">English</i><i>हिन्दी</i></span></div></div>
-<div class="m-card m-form"><label>Full name<span></span></label><label>Mobile number<span></span></label><b class="m-btn">Submit securely</b></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government</h3><p class="n-pi-who">For agency L&amp;D leads, IT and procurement teams</p><ul class="n-get" aria-label="What you get"><li>Accessible design and adjustable text size</li><li>Multiple languages</li><li>Secure forms and sign-in</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Public sector departments &amp; agencies</p><a href="government.html">Explore Government <span aria-hidden="true">→</span></a></div></div>
-          </div>
-          <div class="n-panel" id="np-npo">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcause.org</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Volunteer onboarding</small><b>Spring programme</b></div><span class="m-pill">Works on any phone</span></div>
-<div class="m-g2"><div class="m-card"><small>Orientation</small><div class="m-big">24 <span>of 30</span></div><div class="m-prog"><i style="--w:80%"></i></div><small class="m-mut">volunteers finished</small></div>
-<div class="m-card m-list"><small>Modules</small><p><span>Welcome &amp; values</span><em class="g">✓</em></p><p><span>Safeguarding</span><em class="g">✓</em></p><p><span>Field basics</span><em class="o">Next</em></p></div></div>
-<div class="m-card m-avs"><small>New this week</small><div><i>A</i><i>R</i><i>S</i><i>M</i><i>K</i><em>+7</em></div></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M1.5 19c.4-2 1.7-3.3 3.5-3.3M22.5 19c-.4-2-1.7-3.3-3.5-3.3"/></svg></span><h3>Nonprofits</h3><p class="n-pi-who">For program leads, volunteer coordinators &amp; small ops teams</p><ul class="n-get" aria-label="What you get"><li>Volunteer onboarding courses</li><li>See who has finished</li><li>Works on any phone</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Nonprofits &amp; community organisations</p><a href="nonprofits.html">Explore Nonprofits <span aria-hidden="true">→</span></a></div></div>
-          </div>
-        </div>
+      <p class="n-lead">Pick the one that sounds like you. Each card shows the main thing your academy does for you.</p>
+      <div class="w5">
+        <a class="w-card" id="np-edu" href="education.html" style="--c:#2563eb;--cb:#eff6ff">
+          <div class="w-vis" aria-hidden="true"><div class="w-win"><div class="w-vid"><span>▶</span></div><div class="w-bar"><i></i></div><div class="w-line"><b>Lesson 3 · Fractions</b><small>Rewatch</small></div></div><div class="w-chip"><i>✓</i>Parent sees: grade A</div></div>
+          <div class="w-body"><div class="w-ttl"><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Traditional Education</h3></div><p class="w-for">For schools, colleges and coaching centres</p><p class="w-do">Students rewatch every lesson. Parents see how their child is doing.</p><span class="w-go">Explore Traditional Education <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="w-card" id="np-corp" href="corporate-training.html" style="--c:#7c3aed;--cb:#f5f3ff">
+          <div class="w-vis" aria-hidden="true"><div class="w-win w-ringw"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle class="v" cx="40" cy="40" r="32" style="--p:86"/></svg><div><b>86%</b><small>of the team finished</small></div></div><div class="w-chip"><i>✓</i>Report ready to export</div></div>
+          <div class="w-body"><div class="w-ttl"><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Corporate Training</h3></div><p class="w-for">For HR, L&amp;D and operations teams</p><p class="w-do">Assign training to each team and see who has finished.</p><span class="w-go">Explore Corporate Training <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="w-card" id="np-health" href="healthcare.html" style="--c:#e11d48;--cb:#fff1f2">
+          <div class="w-vis" aria-hidden="true"><div class="w-win w-rows"><p><span>Infection control</span><em class="ok">Valid</em></p><p><span>Basic life support</span><em class="due">Renews in 30 days</em></p></div><div class="w-chip"><i>🔔</i>Reminder sent</div></div>
+          <div class="w-body"><div class="w-ttl"><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3></div><p class="w-for">For hospitals, clinics and care providers</p><p class="w-do">Track every staff certificate. Reminders go out before one expires.</p><span class="w-go">Explore Healthcare <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="w-card" id="np-gov" href="government.html" style="--c:#0d9488;--cb:#f0fdfa">
+          <div class="w-vis" aria-hidden="true"><div class="w-win w-gov"><small>Text size</small><div class="w-seg"><i style="font-size:12px">A</i><i style="font-size:15px">A</i><i style="font-size:19px">A</i></div><small>Language</small><div class="w-seg w-lang"><i>English</i><i>हिन्दी</i><i>বাংলা</i></div></div><div class="w-chip"><i>🔒</i>Secure sign-in</div></div>
+          <div class="w-body"><div class="w-ttl"><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government</h3></div><p class="w-for">For public departments and agencies</p><p class="w-do">Easy for everyone to use: bigger text, more languages, secure sign-in.</p><span class="w-go">Explore Government <span aria-hidden="true">→</span></span></div>
+        </a>
+        <a class="w-card" id="np-npo" href="nonprofits.html" style="--c:#d97706;--cb:#fffbeb">
+          <div class="w-vis" aria-hidden="true"><div class="w-phone"><small>Volunteer training</small><b>24 <span>of 30 finished</span></b><div class="w-bar"><i></i></div><div class="w-avs"><i>A</i><i>R</i><i>S</i><i>+</i></div></div><div class="w-chip"><i>✓</i>3 joined today</div></div>
+          <div class="w-body"><div class="w-ttl"><span class="w-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M1.5 19c.4-2 1.7-3.3 3.5-3.3M22.5 19c-.4-2-1.7-3.3-3.5-3.3"/></svg></span><h3>Nonprofits</h3></div><p class="w-for">For nonprofits and community groups</p><p class="w-do">Train new volunteers on their own phones and see who has finished.</p><span class="w-go">Explore Nonprofits <span aria-hidden="true">→</span></span></div>
+        </a>
       </div>
       <p class="n-br">Whichever you are, the story usually starts the same way.</p>
     </div>
