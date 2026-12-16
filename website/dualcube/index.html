@@ -2855,6 +2855,31 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 @media (max-width:1100px){.ps-body{grid-template-columns:1fr 260px}.ps-side{display:none}.ps-toast{right:-10px;bottom:-20px}.ps-legend{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:760px){.ps{margin-top:32px}.ps-body{grid-template-columns:1fr;padding:16px;gap:14px}.ps-rail{grid-template-columns:1fr 1fr}.ps-grade .ps-tabs span{font-size:10px}.ps-bars{height:54px}.ps-quiz{flex-direction:column;align-items:flex-start}.ps-read{grid-template-columns:auto 1fr}.ps-toast{position:static;margin:0 16px 16px}.ps-legend{grid-template-columns:1fr;gap:4px}.ps-k{padding:12px 6px}.ps-bar span{font-size:11px;margin-left:6px;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}}
 @media (prefers-reduced-motion:reduce){.n-js .ps .ps-win,.n-js .ps .ps-toast,.n-js .ps .ps-pin,.n-js .ps .ps-k{opacity:1;animation:none!important}}
+
+/* n12: spotlight one feature at a time in the "Same teaching" window */
+.ps-legend{gap:12px}
+.ps-k{flex-direction:column;gap:10px;padding:18px;background:#fff;border:1px solid #eef1f5;border-radius:18px;cursor:pointer;position:relative;overflow:hidden;outline:none}
+.ps-k h3{font-size:16px;margin:0}
+.ps-k p{display:flex;flex-direction:column;gap:3px;font-size:13.5px;color:#64748b}
+.ps-was{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+.ps-k s{color:#64748b;text-decoration-color:#f87171;text-decoration-thickness:1.5px}
+.ps-k::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:0;background:#ff6c30}
+.ps-k.on{border-color:#ffb38f;box-shadow:0 16px 36px -20px rgba(255,108,48,.45)}
+.ps-k.on .ps-n{background:#ff6c30;color:#fff;border-color:#ff6c30}
+.ps-k.on::after{animation:psProg 3.6s linear both}
+.ps.paused .ps-k.on::after{animation-play-state:paused}
+.ps-k:focus-visible{outline:2px solid #ff6c30;outline-offset:2px}
+@keyframes psProg{to{width:100%}}
+.ps-z{transition:opacity .35s,filter .35s,box-shadow .35s,transform .35s}
+.ps[data-on] .ps-z{opacity:.35;filter:saturate(.4)}
+.ps[data-on="1"] .z1,.ps[data-on="2"] .z2,.ps[data-on="3"] .z3,.ps[data-on="4"] .z4,.ps[data-on="5"] .z5{opacity:1;filter:none;box-shadow:0 0 0 3px #ff6c30,0 24px 48px -20px rgba(255,108,48,.5);transform:scale(1.02);z-index:3}
+.ps[data-on="1"] .p1,.ps[data-on="2"] .p2,.ps[data-on="3"] .p3,.ps[data-on="4"] .p4,.ps[data-on="5"] .p5{transform:scale(1.2)}
+.ps[data-on="1"] .p1::after,.ps[data-on="2"] .p2::after,.ps[data-on="3"] .p3::after,.ps[data-on="4"] .p4::after,.ps[data-on="5"] .p5::after{animation:nRing 1.2s infinite}
+.ps-cap{position:absolute;left:50%;bottom:-18px;transform:translateX(-50%);z-index:4;display:flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;background:#fff;border:1px solid #ffd2bd;color:#0f172a;font-size:13.5px;font-weight:600;white-space:nowrap;box-shadow:0 12px 30px -12px rgba(255,108,48,.45)}
+.ps-cap b{width:20px;height:20px;border-radius:50%;background:#ff6c30;color:#fff;display:grid;place-items:center;font-size:11px}
+@media (max-width:760px){.ps-cap{display:none}.ps-k{flex-direction:row;padding:14px}.ps-legend{gap:8px}.ps[data-on="1"] .z1,.ps[data-on="2"] .z2,.ps[data-on="3"] .z3,.ps[data-on="4"] .z4,.ps[data-on="5"] .z5{transform:none}}
+@media (prefers-reduced-motion:reduce){.ps-k.on::after{animation:none;width:100%}.ps-z{transition:none}}
+.ps[data-on]:not([data-on="3"]) .ps-toast{opacity:.35!important;filter:saturate(.4)}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -3020,17 +3045,18 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
               <div class="ps-prog"><span>Course progress</span><em><i></i></em><small>62%</small></div>
             </aside>
             <div class="ps-main">
-              <div class="ps-vid"><span class="ps-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><div class="ps-vbar"><i></i></div><span class="ps-vt">Resume from 12:40</span><span class="ps-pin p1">1</span></div>
-              <div class="ps-read"><span class="ps-pdf">PDF</span><div><b>Lecture 4 notes</b><small>Attached to lecture 4</small></div><span class="ps-pdf">PDF</span><div><b>Question paper</b><small>Practice set</small></div><span class="ps-pin p4">4</span></div>
+              <div class="ps-vid ps-z z1"><span class="ps-play"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5v14l11-7z" fill="currentColor"/></svg></span><div class="ps-vbar"><i></i></div><span class="ps-vt">Resume from 12:40</span><span class="ps-pin p1">1</span></div>
+              <div class="ps-read ps-z z4"><span class="ps-pdf">PDF</span><div><b>Lecture 4 notes</b><small>Attached to lecture 4</small></div><span class="ps-pdf">PDF</span><div><b>Question paper</b><small>Practice set</small></div><span class="ps-pin p4">4</span></div>
             </div>
             <div class="ps-rail">
-              <div class="ps-quiz"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ffe2d1" stroke-width="5"/><circle class="ps-ring" cx="22" cy="22" r="18" fill="none" stroke="#ff6c30" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="23" transform="rotate(-90 22 22)"/></svg><div><b>Quiz 3 · 8/10</b><small>✓ Marked automatically</small></div><span class="ps-pin p2">2</span></div>
-              <div class="ps-grade"><div class="ps-tabs"><span class="on">Learners</span><span>Teachers</span><span>Parents</span></div><div class="ps-bars"><i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:70%"></i></div><small>Gradebook · Lecture 1 to 4</small><span class="ps-pin p5">5</span></div>
+              <div class="ps-quiz ps-z z2"><svg viewBox="0 0 44 44"><circle cx="22" cy="22" r="18" fill="none" stroke="#ffe2d1" stroke-width="5"/><circle class="ps-ring" cx="22" cy="22" r="18" fill="none" stroke="#ff6c30" stroke-width="5" stroke-linecap="round" stroke-dasharray="113" stroke-dashoffset="23" transform="rotate(-90 22 22)"/></svg><div><b>Quiz 3 · 8/10</b><small>✓ Marked automatically</small></div><span class="ps-pin p2">2</span></div>
+              <div class="ps-grade ps-z z5"><div class="ps-tabs"><span class="on">Learners</span><span>Teachers</span><span>Parents</span></div><div class="ps-bars"><i style="--h:62%"></i><i style="--h:78%"></i><i style="--h:54%"></i><i style="--h:88%"></i><i style="--h:70%"></i></div><small>Gradebook · Lecture 1 to 4</small><span class="ps-pin p5">5</span></div>
             </div>
           </div>
-          <div class="ps-toast"><span>✓</span><div><b>Fee received</b><small>New student enrolled</small></div><span class="ps-pin p3">3</span></div>
+          <div class="ps-cap" aria-hidden="true"><b>1</b><span>Video lessons students can pause and resume</span></div>
+          <div class="ps-toast ps-z z3"><span>✓</span><div><b>Fee received</b><small>New student enrolled</small></div><span class="ps-pin p3">3</span></div>
         </div>
-        <ol class="ps-legend"><li class="ps-k ps-k1"><span class="ps-n" aria-hidden="true">1</span><div><h3>Video lessons students can pause and resume</h3><p><span class="x-sr">Instead of: </span><s>Recordings on a drive or laptop</s></p></div></li><li class="ps-k ps-k2"><span class="ps-n" aria-hidden="true">2</span><div><h3>Online quizzes that mark themselves</h3><p><span class="x-sr">Instead of: </span><s>Paper tests and spreadsheets</s></p></div></li><li class="ps-k ps-k3"><span class="ps-n" aria-hidden="true">3</span><div><h3>Online enrolment and payment</h3><p><span class="x-sr">Instead of: </span><s>Forms, phone calls and cash</s></p></div></li><li class="ps-k ps-k4"><span class="ps-n" aria-hidden="true">4</span><div><h3>Reading beside the lesson it belongs to</h3><p><span class="x-sr">Instead of: </span><s>Notes on WhatsApp and email</s></p></div></li><li class="ps-k ps-k5"><span class="ps-n" aria-hidden="true">5</span><div><h3>One gradebook for learners, teachers and parents</h3><p><span class="x-sr">Instead of: </span><s>Results scattered across staff</s></p></div></li></ol>
+        <ol class="ps-legend"><li class="ps-k ps-k1" tabindex="0"><span class="ps-n" aria-hidden="true">1</span><div><h3>Video lessons students can pause and resume</h3><p><span class="ps-was">Instead of</span><s>Recordings on a drive or laptop</s></p></div></li><li class="ps-k ps-k2" tabindex="0"><span class="ps-n" aria-hidden="true">2</span><div><h3>Online quizzes that mark themselves</h3><p><span class="ps-was">Instead of</span><s>Paper tests and spreadsheets</s></p></div></li><li class="ps-k ps-k3" tabindex="0"><span class="ps-n" aria-hidden="true">3</span><div><h3>Online enrolment and payment</h3><p><span class="ps-was">Instead of</span><s>Forms, phone calls and cash</s></p></div></li><li class="ps-k ps-k4" tabindex="0"><span class="ps-n" aria-hidden="true">4</span><div><h3>Reading beside the lesson it belongs to</h3><p><span class="ps-was">Instead of</span><s>Notes on WhatsApp and email</s></p></div></li><li class="ps-k ps-k5" tabindex="0"><span class="ps-n" aria-hidden="true">5</span><div><h3>One gradebook for learners, teachers and parents</h3><p><span class="ps-was">Instead of</span><s>Results scattered across staff</s></p></div></li></ol>
       </div>
       
       <p class="n-br">There is more than one way to build that home.</p>
@@ -3292,5 +3318,13 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
 </script>
 <script>(function(){var r=document.querySelectorAll('.x-sh-row');if(!r.length)return;if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('on')});return}document.documentElement.classList.add('x-io');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{threshold:.4});r.forEach(function(e){o.observe(e)})})();</script>
+<script>/* n12: spotlight cycle for the "Same teaching" window */
+(function(){var ps=document.querySelector('.ps');if(!ps)return;var ks=ps.querySelectorAll('.ps-k'),cap=ps.querySelector('.ps-cap'),i=0,t=null,stopped=false;
+function show(n){i=n;ps.setAttribute('data-on',n+1);[].forEach.call(ks,function(k,j){k.classList.remove('on');if(j===n){void k.offsetWidth;k.classList.add('on')}});if(cap){cap.querySelector('b').textContent=n+1;cap.querySelector('span').textContent=ks[n].querySelector('h3').textContent}}
+function run(){clearInterval(t);if(stopped)return;t=setInterval(function(){show((i+1)%ks.length)},3600)}
+[].forEach.call(ks,function(k,j){k.addEventListener('click',function(){stopped=true;clearInterval(t);ps.classList.add('paused');show(j)});k.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();k.click()}});k.addEventListener('mouseenter',function(){if(!stopped){clearInterval(t);ps.classList.add('paused');show(j)}});k.addEventListener('mouseleave',function(){if(!stopped){ps.classList.remove('paused');run()}})});
+show(0);
+if('IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion: reduce)').matches){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)run();else clearInterval(t)})},{threshold:.3}).observe(ps)}})();
+</script>
 </body>
 </html>
