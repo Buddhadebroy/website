@@ -1,4 +1,3 @@
-@layer site {
 /*
 Theme Name:   VuloPilot Astra Child
 Theme URI:    https://vulopilot.com/
@@ -65,7 +64,8 @@ body:not(.home.wp-singular.page-template):not(.single-post) :is(h1, h2, h3, h4, 
 }
 
 /* Gutenberg headings and paragraphs (single blog + block pages) */
-.entry-content .wp-block-heading, .entry-content .wp-block-paragraph {
+.entry-content .wp-block-heading,
+.entry-content .wp-block-paragraph {
 	margin: 0.938rem 0 0.5rem 0 !important;
 }
 
@@ -79,30 +79,25 @@ body:not(.home.wp-singular.page-template):not(.single-post) :is(h1, h2, h3, h4, 
 
 /* Quote: speech-bubble look */
 blockquote {
+	padding: 0 !important;
 	margin-top: -1.25rem !important;
 	margin-bottom: 0.4375rem !important;
 }
-blockquote:where(:not(.wp-block-kadence-column)), blockquote > :where(.kt-inside-inner-col) {
-	padding: 0 !important;
-}
-blockquote :where(p, .kit-p) {
+blockquote p {
 	position: relative;
 	display: inline-block;
 	max-width: 34rem;
 	margin: 0 !important;
+	padding: 0.3125rem 0.625rem;
+	border: 0.0625rem solid var(--line);
+	border-radius: var(--b-radius);
+	background: var(--surface);
 	color: var(--sage);
 	font-size: 0.913rem;
 	font-style: italic;
 	font-weight: 500;
 }
-blockquote :where(p, .kit-p):where(:not(.wp-block-kadence-column)), blockquote :where(p, .kit-p) > :where(.kt-inside-inner-col) {
-	display: inline-block;
-	padding: 0.3125rem 0.625rem;
-	border: 0.0625rem solid var(--line);
-	border-radius: var(--b-radius);
-	background: var(--surface);
-}
-blockquote :where(p, .kit-p)::after {
+blockquote p::after {
 	content: "";
 	position: absolute;
 	bottom: -0.4375rem;
@@ -158,7 +153,7 @@ blockquote :where(p, .kit-p)::after {
 .main-header-menu {
 	min-height: 2rem;
 }
-.main-header-menu :where(a, .kit-a) {
+.main-header-menu a {
 	max-height: 1rem;
 }
 .main-header-menu .single-section.menu-item.menu-item-type-custom {
@@ -176,19 +171,19 @@ blockquote :where(p, .kit-p)::after {
 	top: 100% !important;
 	transform: translatex(-40%) !important;
 }
-.docs-template-default .mega-menu-content :where(p, .kit-p) {
+.docs-template-default .mega-menu-content p {
 	font-size: 0.9375rem !important;
 	line-height: 1.25rem !important;
 }
 
 /* Mega menu items */
-.mega-menu-item :where(h6, .kit-h6), .mega-menu-item-bg-white, .mega-menu-item-bg-white :where(h6, .kit-h6) {
+.mega-menu-item h6,
+.mega-menu-item-bg-white,
+.mega-menu-item-bg-white h6 {
 	transition: all 0.5s ease;
 }
-.mega-menu-item :where(h6, .kit-h6):where(:not(.wp-block-kadence-column)), .mega-menu-item :where(h6, .kit-h6) > :where(.kt-inside-inner-col), .mega-menu-item-bg-white :where(h6, .kit-h6):where(:not(.wp-block-kadence-column)), .mega-menu-item-bg-white :where(h6, .kit-h6) > :where(.kt-inside-inner-col), .mega-menu-item-bg-white {
-	transition: all 0.5s ease;
-}
-.mega-menu-item:hover :where(h6, .kit-h6), .mega-menu-item-bg-white:hover :where(h6, .kit-h6) {
+.mega-menu-item:hover h6,
+.mega-menu-item-bg-white:hover h6 {
 	color: var(--theme-color);
 }
 .mega-menu-item-bg-white {
@@ -262,13 +257,15 @@ blockquote :where(p, .kit-p)::after {
 	line-height: 1;
 	text-transform: capitalize !important;
 }
-.single-docs :where(p, .kit-p).wp-block-paragraph, .single-docs :where(li, .kit-li), .single-docs .toc-list.betterdocs-hierarchial-toc :where(a, .kit-a) {
+.single-docs p.wp-block-paragraph,
+.single-docs li,
+.single-docs .toc-list.betterdocs-hierarchial-toc a {
 	margin: 0.125rem 0 !important;
 	font-size: 1.25rem !important;
 	font-weight: 300 !important;
 	line-height: 2.1875rem !important;
 }
-.betterdocs-content-wrapper blockquote:where(:not(.wp-block-kadence-column)), .betterdocs-content-wrapper blockquote > :where(.kt-inside-inner-col) {
+.betterdocs-content-wrapper blockquote {
 	background: var(--theme-background);
 	border-left: 0.125rem solid var(--theme-color) !important;
 }
@@ -293,15 +290,16 @@ blockquote :where(p, .kit-p)::after {
 	font-size: 1.5rem !important;
 	font-weight: 500;
 }
-.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc > .toc-list :where(li, .kit-li) :where(a, .kit-a), .betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc > .toc-list :where(li, .kit-li) :where(a, .kit-a)::before {
+.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc > .toc-list li a,
+.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc > .toc-list li a::before {
 	margin: 0;
 	color: #000 !important;
 	font-size: 1rem !important;
 }
-.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc .toc-list :where(li, .kit-li) :where(a, .kit-a) {
+.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc .toc-list li a {
 	font-size: 1rem !important;
 }
-.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc .toc-list :where(li, .kit-li) :where(a, .kit-a):hover {
+.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc .toc-list li a:hover {
 	color: var(--theme-color) !important;
 }
 
@@ -316,26 +314,24 @@ blockquote :where(p, .kit-p)::after {
 .betterdocs-sidebar.betterdocs-sidebar-layout-1 .betterdocs-sidebar-content .betterdocs-single-category-wrapper.active .betterdocs-single-category-inner .betterdocs-category-header {
 	border-color: var(--theme-color) !important;
 }
-.betterdocs-sidebar.betterdocs-sidebar-layout-1 .betterdocs-single-category-wrapper .betterdocs-single-category-inner .betterdocs-articles-list :where(li, .kit-li) :where(a, .kit-a) {
+.betterdocs-sidebar.betterdocs-sidebar-layout-1 .betterdocs-single-category-wrapper .betterdocs-single-category-inner .betterdocs-articles-list li a {
 	font-size: 1rem !important;
 }
-.betterdocs-sidebar.betterdocs-sidebar-layout-1 .betterdocs-single-category-wrapper .betterdocs-single-category-inner .betterdocs-articles-list :where(li, .kit-li) svg {
+.betterdocs-sidebar.betterdocs-sidebar-layout-1 .betterdocs-single-category-wrapper .betterdocs-single-category-inner .betterdocs-articles-list li svg {
 	margin-top: 0.125rem;
 }
-.betterdocs-articles-list :where(li, .kit-li) {
-	display: flex !important;
-}
-.betterdocs-articles-list :where(li, .kit-li):where(:not(.wp-block-kadence-column)), .betterdocs-articles-list :where(li, .kit-li) > :where(.kt-inside-inner-col) {
+.betterdocs-articles-list li {
 	display: flex !important;
 	align-items: start !important;
 }
-.betterdocs-articles-list :where(li, .kit-li) svg {
+.betterdocs-articles-list li svg {
 	margin-top: 0.4rem;
 }
-.betterdocs-single-category-inner .betterdocs-articles-list :where(li, .kit-li) :where(a, .kit-a) {
+.betterdocs-single-category-inner .betterdocs-articles-list li a {
 	color: #000 !important;
 }
-.betterdocs-single-category-inner .betterdocs-articles-list :where(li, .kit-li) :where(a, .kit-a).active, .betterdocs-single-category-inner .betterdocs-articles-list :where(li, .kit-li) :where(a, .kit-a):hover {
+.betterdocs-single-category-inner .betterdocs-articles-list li a.active,
+.betterdocs-single-category-inner .betterdocs-articles-list li a:hover {
 	color: var(--theme-color) !important;
 }
 .single-docs .betterdocs-category-title {
@@ -362,7 +358,7 @@ blockquote :where(p, .kit-p)::after {
 .betterdocs-category-grid-inner-wrapper .betterdocs-single-category-wrapper:first-child {
 	margin: 0 !important;
 }
-.betterdocs-category-header :where(figure) > img, .betterdocs-category-header img {
+.betterdocs-category-header img {
 	margin: 0 !important;
 }
 .betterdocs-category-header-inner {
@@ -370,7 +366,7 @@ blockquote :where(p, .kit-p)::after {
 	border: none !important;
 	letter-spacing: 0.063rem !important;
 }
-.betterdocs-category-header-inner :where(h2, .kit-h2) {
+.betterdocs-category-header-inner h2 {
 	font-size: 1.125rem !important;
 	font-weight: 400 !important;
 	letter-spacing: 0;
@@ -378,16 +374,16 @@ blockquote :where(p, .kit-p)::after {
 .betterdocs-category-items-counts {
 	padding: 0.063rem !important;
 }
-.betterdocs-category-items-counts :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span):where(:not(.wp-block-kadence-column)), .betterdocs-category-items-counts :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) > :where(.kt-inside-inner-col), .betterdocs-category-header-inner .betterdocs-category-items-counts {
+.betterdocs-category-items-counts span,
+.betterdocs-category-header-inner .betterdocs-category-items-counts {
 	background: var(--theme-color) !important;
 }
-.archive .betterdocs-category-items-counts :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span), .archive .betterdocs-category-header-inner .betterdocs-category-items-counts {
+.archive .betterdocs-category-items-counts span,
+.archive .betterdocs-category-header-inner .betterdocs-category-items-counts {
+	background: none !important;
 	color: var(--theme-color) !important;
 }
-.archive .betterdocs-category-items-counts :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span):where(:not(.wp-block-kadence-column)), .archive .betterdocs-category-items-counts :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) > :where(.kt-inside-inner-col), .archive .betterdocs-category-header-inner .betterdocs-category-items-counts {
-	background: none !important;
-}
-.post-type-archive-docs .betterdocs-mkb-wrapper .betterdocs-content-wrapper :where(a, .kit-a).category-box:hover {
+.post-type-archive-docs .betterdocs-mkb-wrapper .betterdocs-content-wrapper a.category-box:hover {
 	background: #f7f7fd !important;
 }
 
@@ -444,30 +440,29 @@ select.betterdocs-search-category {
 	border: none !important;
 	color: #000 !important;
 }
-.docs-search-result :where(li, .kit-li):hover:where(:not(.wp-block-kadence-column)), .docs-search-result :where(li, .kit-li):hover > :where(.kt-inside-inner-col) {
+.docs-search-result li:hover {
 	background: #fff !important;
 }
-.betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result :where(li, .kit-li) :where(a, .kit-a) .betterdocs-search-category, .betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result :where(li, .kit-li) :where(a, .kit-a) .betterdocs-search-title {
+.betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result li a .betterdocs-search-category,
+.betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result li a .betterdocs-search-title {
 	color: #000 !important;
 }
-.betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result :where(li, .kit-li) :where(a, .kit-a) .betterdocs-search-title {
+.betterdocs-live-search .betterdocs-searchform .betterdocs-search-result-wrap .docs-search-result li a .betterdocs-search-title {
 	font-size: 0.75rem;
 }
 
 /* 5h. Footer navigation */
-.docs-navigation :where(a, .kit-a) {
+.docs-navigation a {
 	width: auto;
 }
-.betterdocs-footer :where(a, .kit-a) {
-	color: #fff !important;
-}
-.betterdocs-footer :where(a, .kit-a):where(:not(.wp-block-kadence-column)), .betterdocs-footer :where(a, .kit-a) > :where(.kt-inside-inner-col) {
+.betterdocs-footer a {
 	padding: 0.313rem 0.875rem !important;
 	border: none !important;
 	border-radius: 0.25rem !important;
 	background: var(--theme-color) !important;
+	color: #fff !important;
 }
-.betterdocs-footer :where(a, .kit-a):hover:where(:not(.wp-block-kadence-column)), .betterdocs-footer :where(a, .kit-a):hover > :where(.kt-inside-inner-col) {
+.betterdocs-footer a:hover {
 	background: #000 !important;
 }
 
@@ -480,10 +475,10 @@ select.betterdocs-search-category {
 	position: sticky;
 	top: 6rem;
 }
-.single-post :where(p, .kit-p) {
+.single-post p {
 	margin-bottom: 1.25rem;
 }
-.single-post :where(h2, .kit-h2) {
+.single-post h2 {
 	margin: 3.5rem 0 1.25rem 0 !important;
 }
 .wp-block-kadence-posts .entry-taxonomies {
@@ -526,7 +521,7 @@ select.betterdocs-search-category {
 }
 
 /* 6c. Simple lists */
-.background-white-list :where(li, .kit-li):where(:not(.wp-block-kadence-column)), .background-white-list :where(li, .kit-li) > :where(.kt-inside-inner-col) {
+.background-white-list li {
 	padding: 0.5rem 0.8125rem !important;
 	border-radius: 0.313rem !important;
 	background: #fff !important;
@@ -605,28 +600,25 @@ select.betterdocs-search-category {
 	line-height: 1.2 !important;
 	letter-spacing: -0.02em;
 }
-:where(ol, .kit-ol).vp-tk-list {
+ol.vp-tk-list {
 	margin: 0 !important;
 	padding: 0 !important;
 	list-style: none !important;
 	counter-reset: tk;
 }
-:where(ol, .kit-ol).vp-tk-list :where(li, .kit-li) {
+ol.vp-tk-list li {
 	display: flex;
+	align-items: flex-start;
+	gap: 1.125rem;
 	margin: 0;
+	padding: 0.875rem 0;
+	border-top: 0.0625rem solid rgba(255, 255, 255, 0.1);
 	color: #cfd3e2;
 	font-size: 1.0625rem;
 	line-height: 1.75;
 	counter-increment: tk;
 }
-:where(ol, .kit-ol).vp-tk-list :where(li, .kit-li):where(:not(.wp-block-kadence-column)), :where(ol, .kit-ol).vp-tk-list :where(li, .kit-li) > :where(.kt-inside-inner-col) {
-	display: flex;
-	align-items: flex-start;
-	gap: 1.125rem;
-	padding: 0.875rem 0;
-	border-top: 0.0625rem solid rgba(255, 255, 255, 0.1);
-}
-:where(ol, .kit-ol).vp-tk-list :where(li, .kit-li)::before {
+ol.vp-tk-list li::before {
 	content: counter(tk, decimal-leading-zero);
 	flex: 0 0 auto;
 	margin-top: 0.1875rem;
@@ -915,7 +907,10 @@ select.betterdocs-search-category {
 /* ==========================================================================
    8. FAQ BLOCK (vulopilot/faq, Vercel style)
    ========================================================================== */
-.vulopilot-faq.wp-block-vulopilot-faq, .vulopilot-faq.wp-block-vulopilot-faq *, .vulopilot-faq.wp-block-vulopilot-faq *::before, .vulopilot-faq.wp-block-vulopilot-faq *::after {
+.vulopilot-faq.wp-block-vulopilot-faq,
+.vulopilot-faq.wp-block-vulopilot-faq *,
+.vulopilot-faq.wp-block-vulopilot-faq *::before,
+.vulopilot-faq.wp-block-vulopilot-faq *::after {
 	box-sizing: border-box;
 }
 .vulopilot-faq.wp-block-vulopilot-faq {
@@ -1002,10 +997,7 @@ select.betterdocs-search-category {
 	line-height: 0;
 	transition: transform 0.15s cubic-bezier(0.4, 0, 0.2, 1);
 }
-.vulopilot-faq.wp-block-vulopilot-faq .vulopilot-faq__icon > :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) {
-	display: none;
-}
-.vulopilot-faq.wp-block-vulopilot-faq .vulopilot-faq__icon > :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span):where(:not(.wp-block-kadence-column)), .vulopilot-faq.wp-block-vulopilot-faq .vulopilot-faq__icon > :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) > :where(.kt-inside-inner-col) {
+.vulopilot-faq.wp-block-vulopilot-faq .vulopilot-faq__icon > span {
 	display: none;
 }
 .vulopilot-faq.wp-block-vulopilot-faq .vulopilot-faq__icon::before,
@@ -1080,58 +1072,45 @@ select.betterdocs-search-category {
 	--section-padding: 2rem;
 	position: relative;
 }
-.page .scroll-section-wrapper, .page .scroll-section-wrapper * {
+.page .scroll-section-wrapper,
+.page .scroll-section-wrapper * {
 	box-sizing: border-box;
 }
 
 /* Sticky track */
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) {
+.page .scroll-section-wrapper > div {
 	position: sticky;
 	top: 0;
-	display: flex !important;
-	width: 78%;
-	max-width: none !important;
-	height: 100vh;
-	height: 100svh;
-	overflow: hidden;
-}
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(.kit-grid) > :where(.kt-row-column-wrap) {
-	display: flex !important;
-}
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) {
 	display: flex !important;
 	flex-wrap: nowrap !important;
 	align-items: center !important;
 	gap: var(--card-gap) !important;
+	width: 78%;
+	max-width: none !important;
+	height: 100vh;
+	height: 100svh;
 	padding: 3rem var(--section-padding) !important;
 	overflow: hidden;
 	counter-reset: scroll-step;
-	flex-shrink: 0;
 }
 
 /* Intro column */
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child {
+.page .scroll-section-wrapper > div > div:first-child {
 	position: relative;
 	z-index: 2;
 	display: flex;
 	flex: 0 0 var(--intro-width);
 	align-self: stretch;
-}
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(.kit-grid) > :where(.kt-row-column-wrap), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(.kit-grid) > :where(.kt-row-column-wrap), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(.kit-grid) > :where(.kt-row-column-wrap) {
-	display: flex;
-}
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col) {
-	display: flex;
 	align-items: center;
 }
-.page .scroll-section-wrapper :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child {
+.page .scroll-section-wrapper > div > div:first-child > div > div:first-child {
 	margin-bottom: 1.25rem;
 	color: #176b36;
 	font-size: 0.9rem;
 }
 
 /* Cards */
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
+.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
 	position: relative;
 	flex: 0 0 var(--card-width);
 	width: var(--card-width);
@@ -1139,28 +1118,23 @@ select.betterdocs-search-category {
 	height: min(30rem, 78svh);
 	min-height: 25rem;
 	overflow: hidden;
+	border-radius: 2rem;
 	transform-origin: center;
 	will-change: transform;
 	counter-increment: scroll-step;
 }
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) {
-	overflow: hidden;
-	border-radius: 2rem;
-	will-change: transform;
-	flex-shrink: 0;
-}
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) {
+.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) > div {
 	position: relative;
 	height: 100%;
 }
-.page .scroll-section-wrapper :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) :is([class^="section-"], [class*=" section-"]):not(:first-child) :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) {
+.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) > div > div {
 	color: #585653;
 	font-size: 1.05rem;
 	line-height: 1.65;
 }
 
 /* Automatic number watermark */
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child)::after, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child)::after, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child)::after {
+.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child)::after {
 	content: counter(scroll-step, decimal-leading-zero);
 	position: absolute;
 	top: -2rem;
@@ -1175,7 +1149,7 @@ select.betterdocs-search-category {
 }
 
 /* Scroll progress line */
-.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div)::after {
+.page .scroll-section-wrapper > div::after {
 	content: "";
 	position: absolute;
 	right: var(--section-padding);
@@ -1205,32 +1179,22 @@ select.betterdocs-search-category {
 	.page .scroll-section-wrapper {
 		height: auto !important;
 	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) {
+	.page .scroll-section-wrapper > div {
 		position: relative;
-		display: flex !important;
-		height: auto;
-		overflow: visible;
-	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(.kit-grid) > :where(.kt-row-column-wrap) {
-		display: flex !important;
-	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) {
 		display: flex !important;
 		flex-direction: column;
 		align-items: stretch !important;
 		gap: 1.25rem !important;
+		height: auto;
 		padding: 2rem 1.25rem !important;
 		overflow: visible;
-		flex-shrink: 0;
 	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child, .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child {
+	.page .scroll-section-wrapper > div > div:first-child {
 		flex: none;
 		width: 100%;
-	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child:where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):first-child > :where(.kt-inside-inner-col) {
 		box-shadow: none;
 	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
+	.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
 		flex: none;
 		width: 100%;
 		height: auto;
@@ -1238,21 +1202,15 @@ select.betterdocs-search-category {
 		transform: none !important;
 		will-change: auto;
 	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) {
-		will-change: auto;
-	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) {
+	.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) > div {
 		padding: 1.75rem !important;
 	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div)::after {
+	.page .scroll-section-wrapper > div::after {
 		display: none;
 	}
 }
 @media (prefers-reduced-motion: reduce) {
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
-		will-change: auto;
-	}
-	.page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-inside-inner-col) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child):where(:not(.wp-block-kadence-column)), .page .scroll-section-wrapper > :where(div:not(.kt-inside-inner-col, .kt-row-column-wrap, .kb-buttons-wrap, .kadence-inner-column-inner, .innerblocks-wrap, .kit-list), .kit-div) > :where(.kt-row-column-wrap) > :is([class^="section-"], [class*=" section-"]):not(:first-child) > :where(.kt-inside-inner-col) {
+	.page .scroll-section-wrapper > div > :is([class^="section-"], [class*=" section-"]):not(:first-child) {
 		will-change: auto;
 	}
 }
@@ -1346,7 +1304,7 @@ select.betterdocs-search-category {
 .hero-section-desc {
 	padding-top: 1.0625rem;
 }
-.hero-section-buttons:where(:not(.wp-block-kadence-column)), .hero-section-buttons > :where(.kt-inside-inner-col) {
+.hero-section-buttons {
 	padding-top: 2rem;
 }
 
@@ -1480,27 +1438,21 @@ select.betterdocs-search-category {
 /* ==========================================================================
    16. KADENCE TABLE OF CONTENTS (active item is set by vp-site.js)
    ========================================================================== */
-.kb-table-of-content-nav :where(ul, .kit-ul) {
+.kb-table-of-content-nav ul {
 	max-height: 78vh;
 	overflow: auto;
 	scrollbar-width: thin;
 	scrollbar-color: var(--line) transparent;
 }
-.kb-table-of-content-nav :where(ul, .kit-ul):where(:not(.wp-block-kadence-column)), .kb-table-of-content-nav :where(ul, .kit-ul) > :where(.kt-inside-inner-col) {
-	overflow: auto;
-	flex-shrink: 0;
-}
 .kb-table-of-content-list {
 	border-left: 0.063rem solid var(--border-color);
 }
-.kb-table-of-content-list :where(li, .kit-li) {
+.kb-table-of-content-list li {
 	position: relative;
 	margin-bottom: 0 !important;
-}
-.kb-table-of-content-list :where(li, .kit-li):where(:not(.wp-block-kadence-column)), .kb-table-of-content-list :where(li, .kit-li) > :where(.kt-inside-inner-col) {
 	padding: 0.375rem 0 0.375rem 1rem;
 }
-.kb-table-of-content-list :where(li, .kit-li).active::before {
+.kb-table-of-content-list li.active::before {
 	content: "";
 	position: absolute;
 	top: 0;
@@ -1518,31 +1470,25 @@ select.betterdocs-search-category {
 }
 .vp-step-progress {
 	display: flex;
-	margin: 0 0 1.5rem !important;
-}
-.vp-step-progress:where(:not(.wp-block-kadence-column)), .vp-step-progress > :where(.kt-inside-inner-col) {
-	display: flex;
 	flex-wrap: wrap;
 	gap: 0.5rem;
+	margin: 0 0 1.5rem !important;
 	padding: 0 !important;
 	list-style: none;
 }
-.vp-step-progress :where(li, .kit-li) {
-	display: inline-flex;
-	margin: 0;
-	color: #4b5768;
-	font-size: 0.8125rem;
-	font-weight: 600;
-	line-height: 1;
-}
-.vp-step-progress :where(li, .kit-li):where(:not(.wp-block-kadence-column)), .vp-step-progress :where(li, .kit-li) > :where(.kt-inside-inner-col) {
+.vp-step-progress li {
 	display: inline-flex;
 	align-items: center;
 	gap: 0.5rem;
+	margin: 0;
 	padding: 0.375rem 0.875rem 0.375rem 0.375rem;
 	border: 0.0625rem solid #dce2ec;
 	border-radius: 0.3125rem;
 	background: #ffffff;
+	color: #4b5768;
+	font-size: 0.8125rem;
+	font-weight: 600;
+	line-height: 1;
 }
 .vp-step-progress .vp-step-num {
 	display: inline-flex;
@@ -1562,23 +1508,23 @@ select.betterdocs-search-category {
 }
 
 /* Current step */
-.vp-step-progress :where(li, .kit-li).is-current {
+.vp-step-progress li.is-current {
 	border-color: #1e4fd8;
 	background: #fff;
 	color: #1e4fd8;
 }
-.vp-step-progress :where(li, .kit-li).is-current .vp-step-num {
+.vp-step-progress li.is-current .vp-step-num {
 	background: #1e4fd8;
 	color: #fff;
 }
 
 /* Finished step */
-.vp-step-progress :where(li, .kit-li).is-done {
+.vp-step-progress li.is-done {
 	border-color: #bfdcc6;
 	background: #e9f5ec;
 	color: #1c6b35;
 }
-.vp-step-progress :where(li, .kit-li).is-done .vp-step-num {
+.vp-step-progress li.is-done .vp-step-num {
 	background: #1c6b35;
 	color: #ffffff;
 }
@@ -1646,11 +1592,12 @@ select.betterdocs-search-category {
 
 /* ---------- Screenshot ---------- */
 
-.image-slider-wrapper .slider-image, .image-slider-wrapper .slider-image figure {
+.image-slider-wrapper .slider-image,
+.image-slider-wrapper .slider-image figure {
 	margin: 0 !important;
 }
 
-.image-slider-wrapper .slider-image :where(figure) > img, .image-slider-wrapper .slider-image img {
+.image-slider-wrapper .slider-image img {
 	display: block;
 	width: 100%;
 	height: auto;
@@ -1728,7 +1675,8 @@ select.betterdocs-search-category {
 }
 
 /* Reset theme button styles (Astra/Kadence) */
-.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn, .image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-dot {
+.image-slider-wrapper .vp-slider-controls button.vp-slider-btn,
+.image-slider-wrapper .vp-slider-controls button.vp-slider-dot {
 	-webkit-appearance: none !important;
 	appearance: none !important;
 	margin: 0 !important;
@@ -1742,7 +1690,7 @@ select.betterdocs-search-category {
 }
 
 /* Arrow buttons */
-.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn {
+.image-slider-wrapper .vp-slider-controls button.vp-slider-btn {
 	flex: none;
 	display: inline-flex;
 	align-items: center;
@@ -1762,7 +1710,8 @@ select.betterdocs-search-category {
 		transform 0.2s ease;
 }
 
-.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn:hover, .image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn:focus-visible {
+.image-slider-wrapper .vp-slider-controls button.vp-slider-btn:hover,
+.image-slider-wrapper .vp-slider-controls button.vp-slider-btn:focus-visible {
 	background: var(--vp-slider-accent) !important;
 	border-color: var(--vp-slider-accent) !important;
 	color: #fff !important;
@@ -1788,7 +1737,7 @@ select.betterdocs-search-category {
 	gap: 0.25rem;
 }
 
-.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-dot {
+.image-slider-wrapper .vp-slider-controls button.vp-slider-dot {
 	position: relative;
 	width: 1.75rem !important;
 	height: 1.75rem !important;
@@ -1835,7 +1784,7 @@ select.betterdocs-search-category {
 		padding: 0.75rem !important;
 	}
 
-	.image-slider-wrapper .slider-image :where(figure) > img, .image-slider-wrapper .slider-image img {
+	.image-slider-wrapper .slider-image img {
 		border-radius: 0.625rem !important;
 	}
 
@@ -1844,7 +1793,7 @@ select.betterdocs-search-category {
 		margin-top: 1rem;
 	}
 
-	.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn {
+	.image-slider-wrapper .vp-slider-controls button.vp-slider-btn {
 		width: 2.75rem !important;
 		height: 2.75rem !important;
 	}
@@ -1865,11 +1814,9 @@ select.betterdocs-search-category {
 	}
 }
 
-.image-slider-wrapper .vp-slider-controls :where(button, .kit-button).vp-slider-btn svg {
+.image-slider-wrapper .vp-slider-controls button.vp-slider-btn svg {
 	display: block;
 	width: 1.25rem;
 	height: 1.25rem;
 	pointer-events: none;
-}
-
 }

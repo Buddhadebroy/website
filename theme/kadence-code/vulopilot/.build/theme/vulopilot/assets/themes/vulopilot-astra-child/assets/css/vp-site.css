@@ -1,4 +1,3 @@
-@layer site {
 /* ==========================================================================
    VuloPilot – site styles that sit next to the compiled Tailwind file.
    1. Design tokens            5. Consultation popup
@@ -114,7 +113,6 @@ body.vp-template .vp-template-extra { max-width: 72rem; margin: 0 auto; padding:
 
 /* left rail */
 .vp-scope.vp-scope .vp-rail-pill { left: 0.625rem; right: 0.625rem; top: 0; height: 0; opacity: 0; transition: transform .44s var(--vp-soft-spring), height .44s var(--vp-soft-spring), opacity .2s; }
-.vp-scope.vp-scope .vp-rail-pill:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-rail-pill > :where(.kt-inside-inner-col) { transition: transform .44s var(--vp-soft-spring), height .44s var(--vp-soft-spring), opacity .2s; }
 .vp-scope.vp-scope .vp-rail-pill.is-on { opacity: 1; }
 .vp-scope.vp-scope .vp-rail-btn.is-on .vp-rail-ic { background: var(--sage); color: #fff; }
 .vp-scope.vp-scope .vp-rail-btn.is-on .vp-rail-count { background: color-mix(in oklab, var(--flare) 15%, transparent); color: var(--flare); }
@@ -122,16 +120,12 @@ body.vp-template .vp-template-extra { max-width: 72rem; margin: 0 auto; padding:
 /* category panels + rows */
 /* All categories share one grid cell, so the panel keeps the height of the tallest one
    and never jumps when you hover another category. */
-.vp-scope.vp-scope .vp-cats { display: grid; }
-.vp-scope.vp-scope .vp-cats:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-cats > :where(.kt-inside-inner-col) { display: grid; grid-template-columns: minmax(0, 1fr); }
+.vp-scope.vp-scope .vp-cats { display: grid; grid-template-columns: minmax(0, 1fr); }
 .vp-scope.vp-scope .vp-cat { display: flex; grid-area: 1 / 1; opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .16s ease, visibility 0s linear .16s; }
-.vp-scope.vp-scope .vp-cat:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-cat > :where(.kt-inside-inner-col) { display: flex; transition: opacity .16s ease, visibility 0s linear .16s; }
 .vp-scope.vp-scope .vp-cat.is-active { opacity: 1; visibility: inherit; pointer-events: inherit; transition: opacity .26s ease .03s, visibility 0s; }
-.vp-scope.vp-scope .vp-cat.is-active:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-cat.is-active > :where(.kt-inside-inner-col) { transition: opacity .26s ease .03s, visibility 0s; }
 /* Original rows-slide-in-from-the-right, on every open and every category change, eased. */
 .vp-scope.vp-scope .vp-pop.is-open .vp-cat.is-active .vp-row-li { animation: vpRowIn .38s var(--vp-ease) both; animation-delay: calc(var(--i, 0) * 22ms); }
 .vp-scope.vp-scope .vp-row-hl { top: 0; left: 0; width: 0; height: 0; opacity: 0; z-index: 0; pointer-events: none; transition: transform .4s var(--vp-soft-spring), width .4s var(--vp-soft-spring), height .4s var(--vp-soft-spring), opacity .16s; }
-.vp-scope.vp-scope .vp-row-hl:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-row-hl > :where(.kt-inside-inner-col) { transition: transform .4s var(--vp-soft-spring), width .4s var(--vp-soft-spring), height .4s var(--vp-soft-spring), opacity .16s; }
 .vp-scope.vp-scope .vp-row-hl.is-on { opacity: 1; }
 .vp-scope.vp-scope .vp-row-ic { transition: transform .45s var(--vp-soft-spring), background-color .2s, color .2s, border-color .2s; }
 .vp-scope.vp-scope .vp-row.is-on .vp-row-ic { border-color: var(--sage); background: var(--sage); color: #fff; transform: scale(1.1) rotate(-6deg); }
@@ -148,8 +142,8 @@ body.vp-template .vp-template-extra { max-width: 72rem; margin: 0 auto; padding:
 .vp-scope.vp-scope .vp-mobile { opacity: 0; visibility: hidden; transform: translateY(-0.5rem); transition: opacity .2s, transform .2s var(--vp-ease), visibility 0s linear .2s; }
 .vp-scope.vp-scope .vp-mobile.is-open { opacity: 1; visibility: visible; transform: none; transition: opacity .2s, transform .25s var(--vp-ease), visibility 0s; }
 .vp-scope .vp-burger-close { display: none; }
-.vp-scope [aria-expanded="true"] > .vp-burger-open, .vp-scope [aria-expanded="true"] > :where(.kt-inside-inner-col) > .vp-burger-open { display: none; }
-.vp-scope [aria-expanded="true"] > .vp-burger-close, .vp-scope [aria-expanded="true"] > :where(.kt-inside-inner-col) > .vp-burger-close { display: inline; }
+.vp-scope [aria-expanded="true"] > .vp-burger-open { display: none; }
+.vp-scope [aria-expanded="true"] > .vp-burger-close { display: inline; }
 .vp-scope summary::-webkit-details-marker { display: none; }
 .vp-scope .vp-burger-open, .vp-scope .vp-burger-close { line-height: 0; }
 
@@ -194,17 +188,13 @@ html.vp-lock, html.vp-lock body { overflow: hidden; }
 html.vp-js:not(.vp-noanim) :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item):not(.vp-in) {
 	opacity: 0;
 }
-html.vp-js:not(.vp-noanim) .vp-reveal:not(.vp-in), html.vp-js:not(.vp-noanim) .vp-reveal-item:not(.vp-in) { transform: translate3d(0, 1.5rem, 0); }
+html.vp-js:not(.vp-noanim) .vp-reveal:not(.vp-in),
+html.vp-js:not(.vp-noanim) .vp-reveal-item:not(.vp-in) { transform: translate3d(0, 1.5rem, 0); }
 html.vp-js:not(.vp-noanim) .vp-reveal-left:not(.vp-in) { transform: translate3d(-2.5rem, 0, 0); }
 html.vp-js:not(.vp-noanim) .vp-reveal-right:not(.vp-in) { transform: translate3d(2.5rem, 0, 0); }
 html.vp-js:not(.vp-noanim) .vp-reveal-zoom:not(.vp-in) { transform: scale(.94); }
 html.vp-js:not(.vp-noanim) .vp-reveal-down:not(.vp-in) { transform: translate3d(0, -1.5rem, 0); }
 html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item):not(.vp-done) {
-	transition: opacity var(--vp-dur, .8s) var(--vp-ease), transform var(--vp-dur, .8s) var(--vp-ease);
-	transition-delay: var(--vp-delay, 0s);
-	will-change: opacity, transform;
-}
-html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item):not(.vp-done):where(:not(.wp-block-kadence-column)), html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item):not(.vp-done) > :where(.kt-inside-inner-col) {
 	transition: opacity var(--vp-dur, .8s) var(--vp-ease), transform var(--vp-dur, .8s) var(--vp-ease);
 	transition-delay: var(--vp-delay, 0s);
 	will-change: opacity, transform;
@@ -215,7 +205,6 @@ html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .
 .vp-delay-5 { --vp-delay: .5s; } .vp-delay-6 { --vp-delay: .6s; } .vp-delay-7 { --vp-delay: .7s; } .vp-delay-8 { --vp-delay: .8s; }
 @media (prefers-reduced-motion: reduce) {
 	html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item) { opacity: 1 !important; transform: none !important; transition: none !important; }
-	html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item):where(:not(.wp-block-kadence-column)), html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .vp-reveal-fade, .vp-reveal-down, .vp-reveal-item) > :where(.kt-inside-inner-col) { transition: none !important; }
 	.marquee, .floaty, .vp-blob-a, .vp-blob-b, .vp-blob-c, .vp-blob-d, .vp-bob { animation: none; }
 }
 
@@ -232,7 +221,7 @@ html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .
      vp-shadow   the soft blue shadow used under every screenshot
    Put the class on the Image block (Advanced → Additional CSS class). */
 .vp-zoom-target { position: relative; display: block; cursor: zoom-in; }
-.vp-zoom-target :where(figure) > img, .vp-zoom-target img { display: block; }
+.vp-zoom-target img { display: block; }
 .vp-zoom-btn {
 	position: absolute; right: 0.75rem; top: 0.75rem; z-index: 2;
 	display: grid; place-items: center; width: 2rem; height: 2rem; border-radius: 624.9375rem;
@@ -249,11 +238,11 @@ html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .
 }
 @media (min-width: 40rem) { .vp-lightbox { padding: 2.5rem; } }
 .vp-lightbox.is-open { opacity: 1; }
-.vp-lightbox :where(figure) > img, .vp-lightbox img {
+.vp-lightbox img {
 	display: block; margin: 0 auto; width: 100%; height: auto; max-width: 87.5rem;
 	border-radius: 0.25rem; background: var(--surface); box-shadow: 0 1.5625rem 3.125rem -0.75rem rgba(0, 0, 0, .25); cursor: default;
 }
-.vp-lightbox.is-open :where(figure) > img, .vp-lightbox.is-open img { animation: vpZoomIn .35s var(--vp-ease) both; }
+.vp-lightbox.is-open img { animation: vpZoomIn .35s var(--vp-ease) both; }
 .vp-lightbox-close {
 	position: fixed; right: 1.25rem; top: 1.25rem; z-index: 2; display: grid; place-items: center;
 	width: 2.5rem; height: 2.5rem; border: 0; padding: 0; border-radius: 624.9375rem; cursor: pointer;
@@ -275,17 +264,14 @@ html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .
 .vp-frame-bar i:nth-child(1) { background: color-mix(in oklab, var(--rose) 70%, transparent); }
 .vp-frame-bar i:nth-child(2) { background: color-mix(in oklab, var(--flare) 60%, transparent); }
 .vp-frame-bar i:nth-child(3) { background: color-mix(in oklab, var(--sage) 70%, transparent); }
-.vp-frame-bar :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) {
-	margin-left: 0.75rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: 0.625rem; color: var(--muted); font-family: var(--font-jakarta), system-ui, sans-serif;
+.vp-frame-bar span {
+	margin-left: 0.75rem; overflow: hidden; white-space: nowrap; text-overflow: ellipsis;
+	border-radius: 0.125rem; background: var(--surface); padding: 0.1875rem 0.75rem; font-size: 0.625rem; color: var(--muted);
+	box-shadow: 0 0 0 0.0625rem var(--line); font-family: var(--font-jakarta), system-ui, sans-serif;
 }
-.vp-frame-bar :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span):where(:not(.wp-block-kadence-column)), .vp-frame-bar :where(span:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button), .kit-span) > :where(.kt-inside-inner-col) { overflow: hidden;
-	border-radius: 0.125rem; background: var(--surface); padding: 0.1875rem 0.75rem;
-	box-shadow: 0 0 0 0.0625rem var(--line);
-	flex-shrink: 0;
-}
-.vp-frame-box :where(figure) > img, .vp-frame-box img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
-.vp-shadow :where(figure) > img, .vp-shadow img, img.vp-shadow { box-shadow: 0 1.875rem 4.375rem -2.25rem rgba(0, 41, 145, .5); border-radius: 0.25rem; }
-.vp-frame :where(figcaption, .kit-figcaption), figure.vp-frame :where(figcaption, .kit-figcaption) { margin-top: 0.75rem; text-align: center; font-size: 0.875rem; color: var(--muted); }
+.vp-frame-box img { display: block; width: 100%; height: auto; margin: 0; border-radius: 0; }
+.vp-shadow img, img.vp-shadow { box-shadow: 0 1.875rem 4.375rem -2.25rem rgba(0, 41, 145, .5); border-radius: 0.25rem; }
+.vp-frame figcaption, figure.vp-frame figcaption { margin-top: 0.75rem; text-align: center; font-size: 0.875rem; color: var(--muted); }
 
 /* 8. Helpers ------------------------------------------------------------------ */
 .vp-card { background: var(--surface); border: 0.0625rem solid var(--line); border-radius: 0.25rem; box-shadow: 0 0.0625rem 0 #fff inset, 0 1.25rem 3.125rem -1.75rem rgba(0, 41, 145, .18); }
@@ -296,9 +282,7 @@ html.vp-js :is(.vp-reveal, .vp-reveal-left, .vp-reveal-right, .vp-reveal-zoom, .
 
 /* Smooth menu: respect reduced motion */
 @media (prefers-reduced-motion: reduce) {
-	.vp-scope.vp-scope .vp-pop, .vp-scope.vp-scope .vp-cat, .vp-scope.vp-scope .vp-nav-pill, .vp-scope.vp-scope .vp-rail-pill, .vp-scope.vp-scope .vp-row-hl { transition: none !important; }
-	.vp-scope.vp-scope .vp-cat:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-cat > :where(.kt-inside-inner-col), .vp-scope.vp-scope .vp-rail-pill:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-rail-pill > :where(.kt-inside-inner-col), .vp-scope.vp-scope .vp-row-hl:where(:not(.wp-block-kadence-column)), .vp-scope.vp-scope .vp-row-hl > :where(.kt-inside-inner-col), .vp-scope.vp-scope .vp-pop, .vp-scope.vp-scope .vp-nav-pill { transition: none !important; }
+	.vp-scope.vp-scope .vp-pop, .vp-scope.vp-scope .vp-cat, .vp-scope.vp-scope .vp-nav-pill,
+	.vp-scope.vp-scope .vp-rail-pill, .vp-scope.vp-scope .vp-row-hl { transition: none !important; }
 	.vp-scope.vp-scope .vp-cat .vp-row-li { animation: none !important; }
-}
-
 }
