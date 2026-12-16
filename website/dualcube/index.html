@@ -1724,6 +1724,31 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 @media (max-width:1080px){.v12-grid{grid-template-columns:1fr}}
 @media (max-width:760px){.v12-main{grid-template-columns:1fr}.v13-steps{grid-template-columns:1fr}}
 @media (max-width:640px){.v12-c{padding:20px}}
+/* v14: why DualCube comparison */
+.v14-why{background:#f8fafc;border-top:1px solid #eef1f5;border-bottom:1px solid #eef1f5}
+.v14-cmp{max-width:1040px;margin:0 auto;background:#fff;border:1px solid #e6eaf0;border-radius:18px;overflow:hidden;box-shadow:0 24px 48px -36px rgba(15,23,42,.35)}
+.v14-row{display:grid;grid-template-columns:1.3fr 1fr 1fr 1.15fr;align-items:stretch}
+.v14-row+.v14-row{border-top:1px solid #eef1f5}
+.v14-row>span{padding:16px 20px;font-size:14.5px;color:#334155;display:flex;align-items:center;gap:10px;text-align:left}
+.v14-row>span[role=rowheader]{font-weight:600;color:var(--ink)}
+.v14-head>span{font-size:13px;font-weight:700;letter-spacing:.04em;color:#64748b;padding-top:20px;padding-bottom:20px}
+.v14-head .v14-us{color:#fff!important;background:#ff6c30}
+.v14-us{background:#fff7f2;font-weight:600;color:var(--ink)!important}
+.v14-row>span.ok::before,.v14-row>span.no::before{flex:none;display:grid;place-items:center;width:20px;height:20px;border-radius:50%;font-size:11px;font-weight:700}
+.v14-row>span.ok::before{content:"✓";background:#e8f7ee;color:#15803d}
+.v14-row>span.no::before{content:"✕";background:#f1f5f9;color:#94a3b8}
+.v14-row>span.no{color:#64748b}
+@media (max-width:760px){
+  .v14-head{display:none}
+  .v14-row{grid-template-columns:1fr 1fr 1fr}
+  .v14-row>span[role=rowheader]{grid-column:1/-1;padding:14px 14px 4px;font-size:14px}
+  .v14-row>span[role=cell]{padding:6px 10px 14px;font-size:12.5px;flex-direction:column;align-items:flex-start;gap:4px}
+  .v14-row>span[role=cell]:nth-child(2)::after{content:"Marketplace";order:-1}
+  .v14-row>span[role=cell]:nth-child(3)::after{content:"DIY LMS";order:-1}
+  .v14-row>span[role=cell]:nth-child(4)::after{content:"DualCube";order:-1}
+  .v14-row>span[role=cell]::after{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
+  .v14-row>span.v14-us::after{color:#c2410c}
+}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -1926,6 +1951,26 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
           <p>Recorded lectures, slides, PDFs and question papers all become lessons, notes and quizzes in your academy.</p>
           <ul><li>You upload your material</li><li>We help you set up your first course</li></ul>
         </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3d. Why DualCube: your own academy compared with the other ways to teach online -->
+  <section class="sec v14-why" id="why">
+    <div class="wrap">
+      <div class="z-head">
+        <span class="eyebrow">Why DualCube</span>
+        <h2>Three ways to teach online. <span class="hl">Only one is fully yours.</span></h2>
+        <p class="lead">Most educators choose between a course marketplace and running an LMS themselves. Here is how your own academy compares.</p>
+      </div>
+      <div class="v14-cmp" role="table" aria-label="Comparison of a course marketplace, running your own LMS, and a DualCube academy">
+        <div class="v14-row v14-head" role="row"><span role="columnheader"></span><span role="columnheader">Course marketplace</span><span role="columnheader">Run an LMS yourself</span><span role="columnheader" class="v14-us">Your DualCube academy</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Your name and brand</span><span role="cell" class="no">Their brand</span><span role="cell" class="ok">Yours</span><span role="cell" class="ok v14-us">Yours</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Student payments</span><span role="cell" class="no">They take a cut</span><span role="cell" class="ok">Straight to you</span><span role="cell" class="ok v14-us">Straight to you</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Your students and their data</span><span role="cell" class="no">On their platform</span><span role="cell" class="ok">Yours</span><span role="cell" class="ok v14-us">Yours</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Setup, hosting and updates</span><span role="cell" class="ok">Done for you</span><span role="cell" class="no">You do it all</span><span role="cell" class="ok v14-us">Done for you</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Gradebooks, attendance, live classes</span><span role="cell" class="no">Limited</span><span role="cell" class="ok">If you set them up</span><span role="cell" class="ok v14-us">Set up for you</span></div>
+        <div class="v14-row" role="row"><span role="rowheader">Help when you need it</span><span role="cell" class="no">A ticket queue</span><span role="cell" class="no">You are on your own</span><span role="cell" class="ok v14-us">Our team, one message away</span></div>
       </div>
     </div>
   </section>
