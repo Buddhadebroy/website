@@ -2285,25 +2285,28 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 .n-whos .n-panel-foot p{color:#64748b!important}
 .n-whos .n-panel-foot a{background:#ff6c30!important;color:#fff!important;box-shadow:0 12px 24px -14px rgba(255,108,48,.9)}
 .n-whos .n-panel-foot a:hover{background:#e85a1f!important}
-/* who it's for: flat tabs, five equal columns on one line, name + who it's for, orange underline on the open one */
-.n-whos .n-sw{gap:44px}
-.n-whos .n-tabs{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:0;width:100%;justify-self:stretch;padding:0;border-radius:0;background:none!important;border:0!important;border-bottom:1px solid #e6eaf0!important}
-.n-whos .n-tab{flex-direction:column;align-items:flex-start;gap:12px;padding:18px 20px 20px;border-radius:0;background:none!important;box-shadow:none!important}
-.n-whos .n-tab+.n-tab{box-shadow:inset 1px 0 0 #f1f3f7!important}
-.n-whos .n-tab:hover{background:#f8fafc!important}
-.n-whos .n-tab.on{background:none!important;box-shadow:none!important}
-.n-whos .n-tab.on+.n-tab,.n-whos .n-tab+.n-tab.on{box-shadow:inset 1px 0 0 #f1f3f7!important}
-.n-whos .n-tab-ic{width:38px;height:38px;border-radius:10px;background:#f4f5f8!important;color:#64748b!important;box-shadow:none!important}
-.n-whos .n-tab-ic svg{width:19px;height:19px}
-.n-whos .n-tab.on .n-tab-ic{background:#fff1e8!important;color:#ff6c30!important}
-.n-whos .n-tab-t b{font-size:15.5px;white-space:normal;color:#475569!important}
-.n-whos .n-tab.on .n-tab-t b{color:#ff6c30!important}
-.n-whos .n-tab-t small{display:block;max-height:none;margin-top:4px;font-size:13px;line-height:1.45;color:#94a3b8}
-.n-whos .n-tab.on .n-tab-t small{color:#64748b}
-.n-whos .n-tab-bar{left:0;right:0;width:auto;bottom:-1px;height:3px;border-radius:0}
-.n-whos .n-tab.on .n-tab-bar{transform:scaleX(1)}
-@media (max-width:980px){.n-whos .n-tabs{display:flex!important;overflow-x:auto;scrollbar-width:none}.n-whos .n-tab{flex:0 0 210px}}
-@media (max-width:560px){.n-whos .n-tab{flex-basis:170px;padding:14px 14px 16px}.n-whos .n-tab-t small{display:none}}
+/* who it's for: a scroll story. Left: the five audiences one under another; right: a preview that stays in view
+   and changes to the audience in the middle of the screen. Phones: each audience with its own preview. */
+.sec.n-whos{overflow:clip!important}
+.n-whos .n-story{display:block;max-width:1180px}
+.n-whos .n-story .n-panels{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);column-gap:72px;background:none;border:0;padding:0;min-height:0}
+.n-whos .n-story .n-panel,.n-whos .n-story .n-panel.on{display:contents!important;animation:none}
+.n-whos .n-story .n-panel-info{grid-column:1;min-height:72vh;justify-content:center;padding:24px 0 24px 32px;border-left:2px solid #eef1f5;opacity:.35;transition:opacity .4s,border-color .4s}
+.n-whos .n-story .n-panel.on .n-panel-info{opacity:1;border-left-color:#ff6c30}
+.n-whos .n-story .n-panel.on .n-panel-info>*{animation:none}
+.n-whos .n-story .n-panel:nth-child(1) .n-panel-info{grid-row:1}.n-whos .n-story .n-panel:nth-child(2) .n-panel-info{grid-row:2}
+.n-whos .n-story .n-panel:nth-child(3) .n-panel-info{grid-row:3}.n-whos .n-story .n-panel:nth-child(4) .n-panel-info{grid-row:4}
+.n-whos .n-story .n-panel:nth-child(5) .n-panel-info{grid-row:5}
+.n-whos .n-story .n-pi-ic{width:46px;height:46px;border-radius:13px;margin-bottom:18px;box-shadow:none}
+.n-whos .n-story .n-panel-info h3{font-size:30px}
+.n-whos .n-story .n-mock{grid-column:2;grid-row:1/span 5;align-self:start;position:sticky;top:calc(50vh - 230px);opacity:0;visibility:hidden;transform:translateY(16px)!important;transition:opacity .45s,transform .45s,visibility 0s .45s}
+.n-whos .n-story .n-panel.on .n-mock{opacity:1;visibility:visible;transform:none!important;transition:opacity .45s,transform .45s,visibility 0s}
+@media (max-width:980px){
+.n-whos .n-story .n-panels{display:block!important}
+.n-whos .n-story .n-panel{display:block!important;margin-bottom:56px}
+.n-whos .n-story .n-mock{position:static;opacity:1;visibility:visible;transform:none!important}
+.n-whos .n-story .n-panel-info{min-height:0;opacity:1;border-left:0;padding:24px 0 0}
+}
 /* section labels: flat, sentence case (no pill, no capitals), a short orange line before the text */
 .sec .eyebrow,.z-hero .eyebrow{background:none!important;border:0!important;border-radius:0;padding:0!important;gap:10px;text-transform:none;letter-spacing:0;font-size:15px;font-weight:600;color:#ea580c!important}
 .sec .eyebrow::before,.z-hero .eyebrow::before{display:block;content:"";width:22px;height:2px;border-radius:2px;background:#ff6c30;box-shadow:none;animation:none}
@@ -2419,42 +2422,35 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <span class="eyebrow">Who it’s for</span>
         <h2>One teacher or a thousand. <span class="hl">Your own academy fits either.</span></h2>
       </div>
-      <div class="n-sw">
-        <div class="n-tabs" role="tablist" aria-label="Who it’s for">
-          <button type="button" class="n-tab on" role="tab" aria-selected="true" aria-controls="np-edu" id="nt-edu"><span class="n-tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="n-tab-t"><b>Traditional Education</b><small>For teachers, faculty &amp; academic coordinators</small></span><i class="n-tab-bar"></i></button>
-          <button type="button" class="n-tab" role="tab" aria-selected="false" aria-controls="np-corp" id="nt-corp"><span class="n-tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="n-tab-t"><b>Corporate Training</b><small>For HR, L&amp;D and Ops teams</small></span><i class="n-tab-bar"></i></button>
-          <button type="button" class="n-tab" role="tab" aria-selected="false" aria-controls="np-health" id="nt-health"><span class="n-tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span class="n-tab-t"><b>Healthcare</b><small>For clinical educators, compliance leads &amp; hospital admins</small></span><i class="n-tab-bar"></i></button>
-          <button type="button" class="n-tab" role="tab" aria-selected="false" aria-controls="np-gov" id="nt-gov"><span class="n-tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><span class="n-tab-t"><b>Government</b><small>For agency L&amp;D leads, IT and procurement teams</small></span><i class="n-tab-bar"></i></button>
-          <button type="button" class="n-tab" role="tab" aria-selected="false" aria-controls="np-npo" id="nt-npo"><span class="n-tab-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M1.5 19c.4-2 1.7-3.3 3.5-3.3M22.5 19c-.4-2-1.7-3.3-3.5-3.3"/></svg></span><span class="n-tab-t"><b>Nonprofits</b><small>For program leads, volunteer coordinators &amp; small ops teams</small></span><i class="n-tab-bar"></i></button>
-        </div>
+      <div class="n-sw n-story">
         <div class="n-panels">
-          <div class="n-panel on" role="tabpanel" id="np-edu" aria-labelledby="nt-edu">
+          <div class="n-panel on" id="np-edu">
             <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>yourschool.edu/class-8</span></div><div class="n-mock-body"><div class="m-h"><div><small>Class 8 · Mathematics</small><b>This week</b></div><span class="m-pill">Parent view on</span></div>
 <div class="m-g2"><div class="m-card m-vid"><div class="m-thumb"><span>▶</span></div><b>Fractions, lesson 3</b><small>Recorded · rewatch anytime</small></div>
 <div class="m-card"><small>Attendance</small><div class="m-big">94%</div><div class="m-bars"><i style="--h:70%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:90%"></i></div></div></div>
 <div class="m-card m-list"><small>Gradebook</small><p><span>Mathematics</span><em class="g">A</em></p><p><span>Science</span><em class="g">B+</em></p><p><span>Homework</span><em class="o">9 / 10 done</em></p></div></div></div>
             <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Traditional Education</h3><p class="n-pi-who">For teachers, faculty &amp; academic coordinators</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Schools, colleges &amp; coaching centres</p><a href="education.html">Explore Traditional Education <span aria-hidden="true">→</span></a></div></div>
           </div>
-          <div class="n-panel" role="tabpanel" id="np-corp" aria-labelledby="nt-corp">
+          <div class="n-panel" id="np-corp">
             <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span></div><div class="n-mock-body"><div class="m-h"><div><small>Compliance training</small><b>This quarter</b></div><span class="m-pill dk">Export report</span></div>
 <div class="m-g2"><div class="m-card m-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle class="v" cx="40" cy="40" r="32" style="--p:86"/></svg><div><div class="m-big">86%</div><small>Team completion</small></div></div>
 <div class="m-card m-list"><small>Courses</small><p><span>Data protection</span><em class="g">Done</em></p><p><span>Workplace safety</span><em class="g">Done</em></p><p><span>Code of conduct</span><em class="o">In progress</em></p></div></div>
 <div class="m-card m-team"><small>Teams</small><p><span>Sales</span><i style="--w:92%"></i></p><p><span>Operations</span><i style="--w:81%"></i></p><p><span>Support</span><i style="--w:74%"></i></p></div></div></div>
             <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Corporate Training</h3><p class="n-pi-who">For HR, L&amp;D and Ops teams</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Companies &amp; organisations</p><a href="corporate-training.html">Explore Corporate Training <span aria-hidden="true">→</span></a></div></div>
           </div>
-          <div class="n-panel" role="tabpanel" id="np-health" aria-labelledby="nt-health">
+          <div class="n-panel" id="np-health">
             <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span></div><div class="n-mock-body"><div class="m-h"><div><small>Certifications · Ward staff</small><b>Audit-ready</b></div><span class="m-pill">All records</span></div>
 <div class="m-card m-list m-cert"><small>Staff certifications</small><p><span>Infection control</span><em class="g">Valid</em></p><p><span>Basic life support</span><em class="o">Renews in 30 days</em></p><p><span>Medication safety</span><em class="g">Valid</em></p><p><span>Fire safety</span><em class="g">Valid</em></p></div>
 <div class="m-card m-toast"><span class="m-bell">🔔</span><div><b>Reminder sent</b><small>To staff member and ward manager</small></div></div></div></div>
             <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p class="n-pi-who">For clinical educators, compliance leads &amp; hospital admins</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Hospitals, clinics &amp; healthcare training providers</p><a href="healthcare.html">Explore Healthcare <span aria-hidden="true">→</span></a></div></div>
           </div>
-          <div class="n-panel" role="tabpanel" id="np-gov" aria-labelledby="nt-gov">
+          <div class="n-panel" id="np-gov">
             <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>portal.youragency.gov</span></div><div class="n-mock-body"><div class="m-h"><div><small>Programme application</small><b>Accessible by design</b></div><span class="m-pill">🔒 Secure</span></div>
 <div class="m-card m-a11y"><div><small>Text size</small><span class="m-aa"><i>A</i><i class="on">A</i><i>A</i></span></div><div><small>Language</small><span class="m-lang"><i class="on">English</i><i>हिन्दी</i></span></div></div>
 <div class="m-card m-form"><label>Full name<span></span></label><label>Mobile number<span></span></label><b class="m-btn">Submit securely</b></div></div></div>
             <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government</h3><p class="n-pi-who">For agency L&amp;D leads, IT and procurement teams</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Public sector departments &amp; agencies</p><a href="government.html">Explore Government <span aria-hidden="true">→</span></a></div></div>
           </div>
-          <div class="n-panel" role="tabpanel" id="np-npo" aria-labelledby="nt-npo">
+          <div class="n-panel" id="np-npo">
             <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcause.org</span></div><div class="n-mock-body"><div class="m-h"><div><small>Volunteer onboarding</small><b>Spring programme</b></div><span class="m-pill">Works on any phone</span></div>
 <div class="m-g2"><div class="m-card"><small>Orientation</small><div class="m-big">24 <span>of 30</span></div><div class="m-prog"><i style="--w:80%"></i></div><small class="m-mut">volunteers finished</small></div>
 <div class="m-card m-list"><small>Modules</small><p><span>Welcome &amp; values</span><em class="g">✓</em></p><p><span>Safeguarding</span><em class="g">✓</em></p><p><span>Field basics</span><em class="o">Next</em></p></div></div>
@@ -2778,13 +2774,11 @@ var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isInter
 </script>
 <script>
 /* n6: audience tabs: click or arrow keys; auto-advance every 6s while visible until the visitor picks one */
-(function(){var w=document.querySelector('.n-sw');if(!w)return;var t=[].slice.call(w.querySelectorAll('.n-tab')),p=[].slice.call(w.querySelectorAll('.n-panel')),cur=0,timer=null,stop=false;
-function go(i,focus){cur=(i+t.length)%t.length;t.forEach(function(b,k){var on=k===cur;b.classList.toggle('on',on);b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1});p.forEach(function(x,k){x.classList.toggle('on',k===cur)});if(focus)t[cur].focus();var bar=t[cur].querySelector('.n-tab-bar');if(bar){bar.style.animation='none';bar.offsetWidth;bar.style.animation=''}}
-function halt(){stop=true;w.classList.remove('auto');clearInterval(timer);timer=null}
-t.forEach(function(b,k){b.addEventListener('click',function(){halt();go(k)});b.addEventListener('keydown',function(e){if(e.key==='ArrowRight'||e.key==='ArrowDown'){e.preventDefault();halt();go(cur+1,true)}if(e.key==='ArrowLeft'||e.key==='ArrowUp'){e.preventDefault();halt();go(cur-1,true)}})});
-go(0);
-if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window))return;
-new IntersectionObserver(function(es){es.forEach(function(e){if(stop)return;if(e.isIntersecting&&!timer){w.classList.add('auto');go(cur);timer=setInterval(function(){go(cur+1)},6000)}else if(!e.isIntersecting&&timer){clearInterval(timer);timer=null;w.classList.remove('auto')}})},{threshold:.35}).observe(w)})();
+(function(){var w=document.querySelector('.n-story');if(!w)return;var p=[].slice.call(w.querySelectorAll('.n-panel'));
+function go(i){p.forEach(function(x,k){x.classList.toggle('on',k===i)})}
+go(0);if(!('IntersectionObserver' in window))return;
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)go(p.indexOf(e.target.closest('.n-panel')))})},{rootMargin:'-50% 0px -50% 0px'});
+p.forEach(function(x){io.observe(x.querySelector('.n-panel-info'))})})();
 </script>
 </body>
 </html>
