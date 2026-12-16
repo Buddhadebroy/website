@@ -1,0 +1,768 @@
+<!--vp:head-->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+	<link rel="profile" href="https://gmpg.org/xfn/11"> 
+	<title>Failing Core Web Vitals in WordPress? How to Fix Them</title>
+<link rel='preload' href='assets/uploads/2026/10/brand-logo.png' as='image' />
+<link rel='preload' href='assets/themes/astra/assets/css/minified/main.min.css' as='style' />
+<meta name='robots' content='max-image-preview:large, max-snippet:-1, max-video-preview:-1' />
+<script>document.documentElement.classList.add('vp-js');setTimeout(function(){if(!window.VP_REVEAL_READY)document.documentElement.classList.add('vp-noanim')},3000);</script>
+<link rel='dns-prefetch' href='//unpkg.com' />
+<link rel='dns-prefetch' href='//fonts.googleapis.com' />
+<link href='https://fonts.googleapis.com' rel='preconnect' />
+<link href='https://fonts.gstatic.com' crossorigin='anonymous' rel='preconnect' />
+<link rel="alternate" type="application/rss+xml" title="VuloPilot &raquo; Feed" href="https://vulopilot.com/feed/" />
+<link rel="alternate" type="application/rss+xml" title="VuloPilot &raquo; Comments Feed" href="https://vulopilot.com/comments/feed/" />
+<link rel="alternate" title="oEmbed (JSON)" type="application/json+oembed" href="https://vulopilot.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fvulopilot.com%2Fproblems%2Fpoor-core-web-vitals%2F" />
+<link rel="alternate" title="oEmbed (XML)" type="text/xml+oembed" href="https://vulopilot.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fvulopilot.com%2Fproblems%2Fpoor-core-web-vitals%2F&#038;format=xml" />
+<link rel="canonical" href="problems-poor-core-web-vitals.html" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:type" content="article" />
+<meta property="og:title" content="Poor core web vitals" />
+<meta property="og:description" content="Failing Core Web Vitals? See which one is failing (LCP, INP or CLS), why it happens on WordPress, and the fix that helps most. Then re-test to confirm." />
+<meta property="og:url" content="problems-poor-core-web-vitals.html" />
+<meta property="og:site_name" content="VuloPilot" />
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Poor core web vitals" />
+<meta name="twitter:description" content="Failing Core Web Vitals? See which one is failing (LCP, INP or CLS), why it happens on WordPress, and the fix that helps most. Then re-test to confirm." />
+<meta name="twitter:site" content="@vulopilot" />
+<meta name="twitter:creator" content="@vulopilot" />
+<meta property="og:updated_time" content="2026-11-03T10:47:39+00:00" />
+<meta property="article:published_time" content="2026-10-26T11:47:19+00:00" />
+<meta property="article:modified_time" content="2026-11-03T10:47:39+00:00" />
+<meta name="twitter:label1" content="Time to read" />
+<meta name="twitter:data1" content="3 minutes" />
+<meta name="description" content="Failing Core Web Vitals? See which one is failing (LCP, INP or CLS), why it happens on WordPress, and the fix that helps most. Then re-test to confirm." />
+<link rel='stylesheet' id='wp-img-auto-sizes-contain-inline-css' href='assets/css/inline/wp-img-auto-sizes-contain-a656989e.css' media='all' />
+<link rel='stylesheet' id='astra-theme-css-css' href='assets/themes/astra/assets/css/minified/main.min.css?ver=4.14.4' media='all' />
+<link rel="stylesheet" id="astra-theme-css-inline-css" href="assets/css/inline/astra-theme-css-33314620.css" media="all" />
+<link rel='stylesheet' id='astra-google-fonts-css' href='https://fonts.googleapis.com/css?family=Plus+Jakarta+Sans:400%2C300%2C500%2C600%2C700&#038;display=swap&#038;ver=4.14.4' media='all' />
+<link rel="stylesheet" id="wp-block-library-inline-css" href="assets/css/inline/wp-block-library-ea1ad2f3.css" media="all" />
+
+<link rel='stylesheet' id='material-icons-css' href='https://fonts.googleapis.com/icon?family=Material+Icons' media='1' />
+<link rel='stylesheet' id='vulopilot-blocks-css' href='assets/plugins/vulopilot/assets/styles/public/vulopilot-blocks.min.css?ver=1.0.1' media='all' />
+<link rel="stylesheet" id="global-styles-inline-css" href="assets/css/inline/global-styles-5129a1f8.css" media="all" />
+
+<link rel="stylesheet" id="wp-block-library-theme-inline-css" href="assets/css/inline/wp-block-library-theme-8e3b7da1.css" media="all" />
+<link rel='stylesheet' id='mega-menu-plugin-style-css' href='assets/plugins/multivendorx-kit/mega-menu-plugin/css/style.css?ver=7.2' media='all' />
+<link rel='stylesheet' id='kadence-blocks-rowlayout-css' href='assets/plugins/kadence-blocks/dist/style-blocks-rowlayout.css?ver=3.9.3' media='all' />
+<link rel='stylesheet' id='kadence-blocks-column-css' href='assets/plugins/kadence-blocks/dist/style-blocks-column.css?ver=3.9.3' media='all' />
+<link rel='stylesheet' id='kadence-blocks-advancedheading-inline-css' href='assets/css/inline/kadence-blocks-advancedheading-d7525692.css' media='all' />
+<link rel='stylesheet' id='kadence-blocks-advancedbtn-css' href='assets/plugins/kadence-blocks/dist/style-blocks-advancedbtn.css?ver=3.9.3' media='all' />
+<link rel='stylesheet' id='kadence-blocks-iconlist-css' href='assets/plugins/kadence-blocks/dist/style-blocks-iconlist.css?ver=3.9.3' media='all' />
+<link rel='stylesheet' id='vp-tailwind-css' href='assets/themes/vulopilot-astra-child/assets/css/vp-tailwind.css?ver=2.7.0.1793710338' media='all' />
+<link rel='stylesheet' id='vp-site-css' href='assets/themes/vulopilot-astra-child/assets/css/vp-site.css?ver=2.7.0.1793710338' media='all' />
+<link rel='stylesheet' id='vp-motion-css' href='assets/themes/vulopilot-astra-child/assets/css/vp-motion.css?ver=2.7.0.1793710338' media='all' />
+<link rel='stylesheet' id='vp-graphics-css' href='assets/themes/vulopilot-astra-child/graphic/css/vp-graphics.css?ver=2.7.0.1793710338' media='all' />
+<link rel='stylesheet' id='vp-page-graphics-css' href='assets/themes/vulopilot-astra-child/graphic/css/vp-page-graphics.css?ver=2.7.0.1793710338' media='all' />
+<link rel="stylesheet" id="kadence-blocks-global-variables-inline-css" href="assets/css/inline/kadence-blocks-global-variables-307b8ff7.css" media="all" />
+<link rel='stylesheet' id='kadence_blocks_css-inline-css' href='assets/css/inline/kadence_blocks_css-01c9c063.css' media='all' />
+<link rel="stylesheet" id="kadence_blocks_palette_css" href="assets/css/inline/kadence_blocks_palette_css-0ae3df90.css" media="all" />
+<script id="wp-mcw-tabs-block-js" src="assets/plugins/multivendorx-kit/tab-scroller/main.js?ver=7.2"></script>
+<script id="jquery-core-js" src="assets/wp-includes/js/jquery/jquery.min.js?ver=3.7.1"></script>
+<script id="jquery-migrate-js" src="assets/wp-includes/js/jquery/jquery-migrate.min.js?ver=3.6.0"></script>
+<link rel="https://api.w.org/" href="https://vulopilot.com/wp-json/" /><link rel="alternate" title="JSON" type="application/json" href="https://vulopilot.com/wp-json/wp/v2/pages/2590" /><link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://vulopilot.com/xmlrpc.php?rsd" />
+<meta name="generator" content="WordPress 7.2" />
+<link rel='shortlink' href='index.html?p=2590' />
+<link rel="icon" href="assets/uploads/2026/10/brand-icon-150x150.png" sizes="32x32" />
+<link rel="icon" href="assets/uploads/2026/10/brand-icon.png" sizes="192x192" />
+<link rel="apple-touch-icon" href="assets/uploads/2026/10/brand-icon.png" />
+<meta name="msapplication-TileImage" content="assets/uploads/2026/10/brand-icon.png" />
+<link rel="stylesheet" id="wp-custom-css" href="assets/css/inline/wp-custom-css-9bf99225.css" media="all" />
+<link rel='stylesheet' id='vp-child-css' href='assets/themes/vulopilot-astra-child/style.css?ver=2.7.0.1793710338' media='all' />
+<!--vp:body-->
+wp-singular page-template-default page page-id-2590 page-child parent-pageid-2577 wp-custom-logo wp-embed-responsive wp-theme-astra wp-child-theme-vulopilot-astra-child vp-site grain vp-header-on ast-desktop ast-plain-container ast-no-sidebar astra-4.14.4 ast-single-post ast-inherit-site-logo-transparent ast-hfb-header
+<!--vp:pre-->
+<script data-cfasync="false">
+			(function(){var mq=window.matchMedia('(max-width:921.98px)');function apply(isMobile){var b=document.body.classList;if(isMobile){b.add('ast-header-break-point');b.remove('ast-desktop');}else{b.remove('ast-header-break-point');b.add('ast-desktop');}}apply(mq.matches);if(mq.addEventListener){mq.addEventListener('change',function(e){apply(e.matches);});}else if(mq.addListener){mq.addListener(function(e){apply(e.matches);});}})();
+			</script>
+			
+
+<a
+	class="skip-link screen-reader-text"
+	href="#content">
+		Skip to content</a>
+
+<div
+class="hfeed site" id="page">
+		<div class="vp-scope vp-header-wrap">
+	
+<!--vp:content-->
+
+	</div>
+		<div id="content" class="site-content">
+		<div class="ast-container">
+		
+
+	<div id="primary" class="content-area primary">
+
+		
+					<main id="main" class="site-main">
+				<article
+class="post-2590 page type-page status-publish ast-article-single" id="post-2590" itemtype="https://schema.org/CreativeWork" itemscope="itemscope">
+	
+	
+<div class="entry-content clear"
+	data-ast-blocks-layout="true" itemprop="text">
+
+	
+	<div class="kb-row-layout-wrap kb-row-layout-id2590_40e42c-31 alignfull background-effect wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_3f41be-94 vp-stagger"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_356378-72 title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_356378-72">Problem · Poor Core Web Vitals</div>
+
+
+
+<h1 class="kt-adv-heading2590_fa846d-3d wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_fa846d-3d">Your Core Web Vitals&nbsp;<mark true="true" class="kt-highlight">are failing.</mark></h1>
+
+
+
+<div class="kt-adv-heading2590_5cac7e-5a wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_5cac7e-5a">See which of the three vitals is failing, and exactly which pages are behind it.</div>
+
+
+
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btns2590_b80c62-f5"><a class="kb-button kt-button button kb-btn2590_a2906a-47 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-fill kt-btn-has-text-true kt-btn-has-svg-true wp-block-kadence-singlebtn" href="/#pricing"><span class="kt-btn-inner-text">SuperPower your Website</span><span class="kb-svg-icon-wrap kb-svg-icon-fe_arrowRight kt-btn-icon-side-right"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></a>
+
+<a class="kb-button kt-button button kb-btn2590_dad5a8-e5 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-fill kt-btn-has-text-true kt-btn-has-svg-false white-border-btn wp-block-kadence-singlebtn" href="/pricing/"><span class="kt-btn-inner-text">Compare plans</span></a></div>
+
+
+
+<div class="kt-adv-heading2590_f9b13f-07 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_f9b13f-07">Free to start · No credit card required</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_2ddd52-d8 vp-reveal vp-delay-3"><div class="kt-inside-inner-col"><div style="--radius-sm:4px" class="vp-scope vp-graphic-block wp-block-vulopilot-graphic">
+	<div class="vp-scope vp-graphic vp-graphic-poor-core-web-vitals-1"><div class="card vpx vpx-hero"><div class="vpx-head"><div class="vpx-title"><span class="vpx-ic"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-timer " aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg></span>Your page loading</div><span class="vpx-path">Mobile · 4G</span></div><div class="vpx-body"><div  data-m="view" style="--fo:0;--fy:8px;--mt:0.45s;--md:0s">
+	<div class="vpx-row" style="justify-content:space-between;margin-bottom:6px"><span class="vpx-cap" style="color:var(--rose)">Today</span><span class="vpx-small vpx-muted">Main image appears at 4.4 s</span></div>
+	<div class="vpx-film">
+				<div><div class="vpx-frame is-blank"><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">0.5s</div></div>
+				<div><div class="vpx-frame is-blank"><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">1.0s</div></div>
+				<div><div class="vpx-frame is-blank"><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">2.0s</div></div>
+				<div><div class="vpx-frame is-part"><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">3.0s</div></div>
+				<div><div class="vpx-frame "><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">4.5s</div></div>
+			</div>
+</div>
+<div  data-m="view" style="--fo:0;--fy:8px;--mt:0.45s;--md:0.3s">
+	<div class="vpx-row" style="justify-content:space-between;margin-bottom:6px"><span class="vpx-cap" style="color:var(--sage)">After the fix</span><span class="vpx-small vpx-muted">Main image appears at 1.7 s</span></div>
+	<div class="vpx-film">
+				<div><div class="vpx-frame is-part"><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">0.5s</div></div>
+				<div><div class="vpx-frame "><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">1.0s</div></div>
+				<div><div class="vpx-frame "><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">2.0s</div></div>
+				<div><div class="vpx-frame "><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">3.0s</div></div>
+				<div><div class="vpx-frame "><i style="height:8px;width:60%;background:var(--sage-soft)"></i><i style="height:5px;width:90%"></i><i style="flex:1;background:linear-gradient(135deg,var(--sage-soft),var(--lilac-soft))"></i><i style="height:5px;width:80%"></i></div><div class="vpx-small vpx-muted" style="text-align:center;margin-top:3px">4.5s</div></div>
+			</div>
+</div>
+</div><div class="vpx-foot"><span class="vpx-foot-ic"><svg xmlns="http://www.w3.org/2000/svg" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-timer " aria-hidden="true"><line x1="10" x2="14" y1="2" y2="2"></line><line x1="12" x2="15" y1="14" y2="11"></line><circle cx="12" cy="14" r="8"></circle></svg></span><span>Visitors judge speed by when the main thing shows, not when loading ends.</span></div></div></div></div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_e6b4e3-3b alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_9bd362-70 vp-stagger"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_3fe647-48 title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_3fe647-48">Short answer</div>
+
+
+
+<h3 class="kt-adv-heading2590_73d03e-6d wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_73d03e-6d">How do I fix failing Core Web Vitals?</h3>
+
+
+
+<div class="kt-adv-heading2590_55cbb1-f1 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_55cbb1-f1">Last updated October 22, 2026</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_328621-79 vp-reveal vp-delay-3"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_7e1181-46 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_7e1181-46">Start by finding the failing vital. A slow Largest Contentful Paint usually means a heavy hero image or a slow server. A poor Interaction to Next Paint usually means heavy JavaScript. A high Cumulative Layout Shift usually comes from images, ads or fonts without reserved space. VuloPilot shows which vital fails, on which pages, and the fix for each.</div>
+
+
+
+<div class="kt-adv-heading2590_827dec-fc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_827dec-fc">Sources: <a href="https://web.dev/articles/vitals" target="_blank" rel="noreferrer noopener">Google, “Web Vitals”, web.dev</a></div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_f5a9d8-8b alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-row kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_ff46bd-e6 title-wrapper vp-reveal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_042944-9a title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_042944-9a">Sound familiar?</div>
+
+
+
+<h3 class="kt-adv-heading2590_865c96-fb title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_865c96-fb">The problem you are probably <mark true="true" class="kt-highlight">living with.</mark></h3>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_3da8a5-f2 title-wrapper full vp-stagger"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-column2590_409714-85 kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_8dfece-66 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_8dfece-66">01</div>
+
+
+
+<h4 class="kt-adv-heading2590_4a37aa-68 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_4a37aa-68">The main content takes too long to appear.</h4>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_85bf8d-dc kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_dbaf68-43 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_dbaf68-43">02</div>
+
+
+
+<h4 class="kt-adv-heading2590_25d379-dc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_25d379-dc">Taps and clicks feel laggy, as if the page is ignoring them.</h4>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_5ada67-6f kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_25e960-16 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_25e960-16">03</div>
+
+
+
+<h4 class="kt-adv-heading2590_0dd859-db wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_0dd859-db">The layout jumps around as the page loads, and visitors tap the wrong thing.</h4>
+</div></div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_ccae6f-5d alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-3-columns kt-row-layout-row kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_8622f0-ec title-wrapper vp-reveal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_28830d-1b title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_28830d-1b">How it works</div>
+
+
+
+<h3 class="kt-adv-heading2590_e308fe-55 title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_e308fe-55">From found to fixed,&nbsp;<mark true="true" class="kt-highlight">and proven.</mark></h3>
+
+
+
+<div class="kt-adv-heading2590_be1e87-3e title-desc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_be1e87-3e">Each vital has a clear pass mark and a usual cause. VuloPilot shows which one you are missing, points you to the fix, then confirms the result.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_625e91-3e"><div class="kt-inside-inner-col"><div class="kb-row-layout-wrap kb-row-layout-id2590_091b94-a3 alignfull wp-block-kadence-rowlayout" id="see-what-it-checks"><div class="kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kt-inner-column-height-full kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_31621a-b0 features-number-card  vp-stagger vp-lift"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-column2590_36d503-36 kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<h2 class="kt-adv-heading2590_db46e9-8d absolute-number wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_db46e9-8d">Scan</h2>
+</div></div>
+
+
+
+<h2 class="kt-adv-heading2590_261b28-52 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_261b28-52">Step 1</h2>
+
+
+
+<div class="kt-adv-heading2590_25da3e-4f wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_25da3e-4f">Open the Core Web Vitals card to see which vital is failing and on which pages.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_c8e22e-2b features-number-card  vp-stagger vp-lift"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-column2590_96728f-25 kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<h2 class="kt-adv-heading2590_89546b-27 absolute-number wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_89546b-27">Fix</h2>
+</div></div>
+
+
+
+<h2 class="kt-adv-heading2590_99ec41-5c wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_99ec41-5c">Step 2</h2>
+
+
+
+<div class="kt-adv-heading2590_9efe31-10 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_9efe31-10">Fix the images, scripts and fonts behind it. You approve every change first.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_b122cc-08 features-number-card  vp-stagger vp-lift"><div class="kt-inside-inner-col">
+<div class="wp-block-kadence-column kadence-column2590_be2d4c-e9 kb-section-dir-horizontal"><div class="kt-inside-inner-col">
+<h2 class="kt-adv-heading2590_3b65f3-ac absolute-number wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_3b65f3-ac">Verify</h2>
+</div></div>
+
+
+
+<h2 class="kt-adv-heading2590_08bacf-eb wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_08bacf-eb">Step 3</h2>
+
+
+
+<div class="kt-adv-heading2590_923bd8-56 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_923bd8-56">Scan again to confirm each problem is gone, with your score history as proof.</div>
+</div></div>
+
+</div></div></div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_887121-0b kb-section-dir-horizontal"><div class="kt-inside-inner-col"><h6 class="kt-adv-heading2590_b53331-54 wp-block-kadence-advancedheading kt-adv-heading-has-icon" data-kb-block="kb-adv-heading2590_b53331-54"><span class="kb-svg-icon-wrap kb-adv-heading-icon kb-svg-icon-fe_check kb-adv-heading-icon-side-left"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="kb-adv-text-inner"><strong>You approve.</strong> Nothing changes without your OK.</span></h6>
+
+<h6 class="kt-adv-heading2590_9f6568-fb wp-block-kadence-advancedheading kt-adv-heading-has-icon" data-kb-block="kb-adv-heading2590_9f6568-fb"><span class="kb-svg-icon-wrap kb-adv-heading-icon kb-svg-icon-fe_check kb-adv-heading-icon-side-left"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="kb-adv-text-inner"><strong>Undo anything.</strong> Every approved change is in History.</span></h6>
+
+<h6 class="kt-adv-heading2590_533484-4f wp-block-kadence-advancedheading kt-adv-heading-has-icon" data-kb-block="kb-adv-heading2590_533484-4f"><span class="kb-svg-icon-wrap kb-adv-heading-icon kb-svg-icon-fe_check kb-adv-heading-icon-side-left"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><polyline points="20 6 9 17 4 12"/></svg></span><span class="kb-adv-text-inner"><strong>No AI account needed.</strong> Core scans work without one.</span></h6></div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_f8c1c6-b7 alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-1-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_cc131f-e6 title-wrapper vp-reveal"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_ea62e8-8c title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_ea62e8-8c">Inside VuloPilot</div>
+
+
+
+<h3 class="kt-adv-heading2590_47665e-c0 title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_47665e-c0">The features <mark true="true" class="kt-highlight">behind this.</mark></h3>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_7da1a5-c0 alignfull wp-block-kadence-rowlayout" id="performance"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_4e305f-77 title-wrapper full vp-stagger"><div class="kt-inside-inner-col">
+<ol class="vp-step-progress" aria-label="Features behind this solution">
+	<li class="is-current" aria-current="step"><span class="vp-step-num">1</span>Performance</li>
+	<li><span class="vp-step-num">2</span>Website Health</li>
+	<li><span class="vp-step-num">3</span>Search Visibility</li>
+</ol>
+
+
+
+<h3 class="kt-adv-heading2590_466f56-5a title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_466f56-5a">All three vitals,&nbsp;<mark true="true" class="kt-highlight">on one screen.</mark></h3>
+
+
+
+<div class="kt-adv-heading2590_9f24dd-bd title-desc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_9f24dd-bd">Performance measures how fast your site loads for real visitors, shows which pages are slow, and explains in plain terms what is slowing them down.</div>
+
+
+
+<div class="kt-adv-heading2590_7c7b1c-33 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_7c7b1c-33">Included free</div>
+
+
+
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items2590_03cb81-38 kt-svg-icon-list-columns-1 alignnone kt-list-icon-aligntop"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_eba983-0e"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Overall speed score, mobile vs desktop</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_b51593-a6"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Core Web Vitals</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_4e0996-a9"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Biggest speed opportunity and slow-page finder</span></li>
+</ul></div>
+
+
+
+<div class="kt-adv-heading2590_a4b3dc-de wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_a4b3dc-de"><a href="/features/performance/">Explore Performance →</a></div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_5514cb-eb vp-reveal vp-delay-3"><div class="kt-inside-inner-col"><div style="--radius-sm:4px" class="vp-scope vp-graphic-block wp-block-vulopilot-graphic">
+	<div class="vp-scope vp-graphic vp-graphic-poor-core-web-vitals-2"><div class="card vpx"><div class="vpx-head"><div class="vpx-title"><span class="vpx-ic"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-gauge " aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg></span>Search Console report</div><span class="vpx-path">Mobile · 28 days</span></div><div class="vpx-body"><div class="vpx-grid3">
+		<div class="vpx-tile" style="text-align:center"  data-m="view" style="--fo:0;--fy:10px;--mt:0.45s;--md:0s">
+		<div class="vpx-gauge">
+			<svg viewBox="0 0 120 68" aria-hidden="true"><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"></path><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--rose)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="85 100"  data-m="view" data-m-path="1" style="--mt:1.2s;--me:ease-out;--md:0.2s"></path></svg>
+			<div class="vpx-gauge-v">4.4<small>s</small></div>
+		</div>
+		<div style="font-weight:600;margin-top:8px">LCP</div>
+		<div class="vpx-small" style="color:var(--rose);font-weight:600">Poor</div>
+	</div>
+		<div class="vpx-tile" style="text-align:center"  data-m="view" style="--fo:0;--fy:10px;--mt:0.45s;--md:0.12s">
+		<div class="vpx-gauge">
+			<svg viewBox="0 0 120 68" aria-hidden="true"><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"></path><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--rose)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="80 100"  data-m="view" data-m-path="1" style="--mt:1.2s;--me:ease-out;--md:0.32s"></path></svg>
+			<div class="vpx-gauge-v">380<small>ms</small></div>
+		</div>
+		<div style="font-weight:600;margin-top:8px">INP</div>
+		<div class="vpx-small" style="color:var(--rose);font-weight:600">Poor</div>
+	</div>
+		<div class="vpx-tile" style="text-align:center"  data-m="view" style="--fo:0;--fy:10px;--mt:0.45s;--md:0.24s">
+		<div class="vpx-gauge">
+			<svg viewBox="0 0 120 68" aria-hidden="true"><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--line)" stroke-width="10" stroke-linecap="round"></path><path d="M10,62 A50,50 0 0 1 110,62" fill="none" stroke="var(--lilac)" stroke-width="10" stroke-linecap="round" pathLength="100" stroke-dasharray="62 100"  data-m="view" data-m-path="1" style="--mt:1.2s;--me:ease-out;--md:0.44s"></path></svg>
+			<div class="vpx-gauge-v">0.22<small></small></div>
+		</div>
+		<div style="font-weight:600;margin-top:8px">CLS</div>
+		<div class="vpx-small" style="color:var(--lilac);font-weight:600">Needs work</div>
+	</div>
+	</div>
+<div>
+	<div class="vpx-thresh"><i style="width:50%;background:var(--sage)"></i><i style="width:25%;background:var(--lilac)"></i><i style="width:25%;background:var(--rose)"></i></div>
+	<div class="vpx-legend" style="margin-top:8px"><span><i class="vpx-dot" style="background:var(--sage)"></i>Good</span><span><i class="vpx-dot" style="background:var(--lilac)"></i>Needs work</span><span><i class="vpx-dot" style="background:var(--rose)"></i>Poor</span></div>
+</div>
+<div class="vpx-soft vpx-small">Field data from real visitors on Chrome. All three must be good to pass.</div></div></div></div></div>
+
+
+
+<p class="kt-adv-heading2590_9fd83e-b5 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_9fd83e-b5">Made-up example for illustration.</p>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_1211ae-a5 alignfull wp-block-kadence-rowlayout" id="website-health"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_ad1658-36 vp-reveal vp-delay-3"><div class="kt-inside-inner-col"><div style="--radius-sm:4px" class="vp-scope vp-graphic-block wp-block-vulopilot-graphic">
+	<div class="vp-scope vp-graphic vp-graphic-poor-core-web-vitals-3"><div class="card vpx"><div class="vpx-head"><div class="vpx-title"><span class="vpx-ic"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-bar-chart3 " aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="M18 17V9"></path><path d="M13 17V5"></path><path d="M8 17v-3"></path></svg></span>Why INP is slow</div><span class="vpx-path">Main thread on a tap</span></div><div class="vpx-body"><div class="vpx-row" style="justify-content:space-between"><span class="vpx-cap">Task</span><span class="vpx-small vpx-muted">0 · 100 · 200 · 300 · 400 ms</span></div>
+<div class="vpx-wf">
+		<span class="vpx-row" style="gap:6px"><span class="vpx-mono vpx-trunc" style="font-size:11px">Tap on &quot;Book now&quot;</span><span class="vpx-muted" style="font-size:10px;margin-left:auto;flex:none"></span></span>
+	<span class="vpx-wf-track"><i  data-m="view" data-m-w="6%" style="width:0;--mt:0.6s;--me:ease-out;--md:0.1s;left:0%;background:var(--sage)"></i></span>
+		<span class="vpx-row" style="gap:6px"><i class="vpx-dot" style="background:var(--rose)"></i><span class="vpx-mono vpx-trunc" style="font-size:11px">page-builder.js</span><span class="vpx-muted" style="font-size:10px;margin-left:auto;flex:none">190ms</span></span>
+	<span class="vpx-wf-track"><i  data-m="view" data-m-w="48%" style="width:0;--mt:0.6s;--me:ease-out;--md:0.172s;left:6%;background:var(--rose)"></i></span>
+		<span class="vpx-row" style="gap:6px"><i class="vpx-dot" style="background:var(--rose)"></i><span class="vpx-mono vpx-trunc" style="font-size:11px">chat-widget.js</span><span class="vpx-muted" style="font-size:10px;margin-left:auto;flex:none">110ms</span></span>
+	<span class="vpx-wf-track"><i  data-m="view" data-m-w="28%" style="width:0;--mt:0.6s;--me:ease-out;--md:0.748s;left:54%;background:var(--rose)"></i></span>
+		<span class="vpx-row" style="gap:6px"><i class="vpx-dot" style="background:var(--lilac)"></i><span class="vpx-mono vpx-trunc" style="font-size:11px">analytics</span><span class="vpx-muted" style="font-size:10px;margin-left:auto;flex:none">40ms</span></span>
+	<span class="vpx-wf-track"><i  data-m="view" data-m-w="10%" style="width:0;--mt:0.6s;--me:ease-out;--md:1.084s;left:82%;background:var(--lilac)"></i></span>
+		<span class="vpx-row" style="gap:6px"><span class="vpx-mono vpx-trunc" style="font-size:11px">Next paint</span><span class="vpx-muted" style="font-size:10px;margin-left:auto;flex:none"></span></span>
+	<span class="vpx-wf-track"><i  data-m="view" data-m-w="6%" style="width:0;--mt:0.6s;--me:ease-out;--md:1.204s;left:92%;background:var(--sage)"></i></span>
+	</div>
+<div class="vpx-grid3">
+	<div class="vpx-soft"><div class="vpx-cap">INP</div><div class="vpx-num" style="font-size:18px;margin-top:4px;color:var(--rose)">380 ms</div></div><div class="vpx-soft"><div class="vpx-cap">Target</div><div class="vpx-num" style="font-size:18px;margin-top:4px;color:var(--sage)">&lt; 200 ms</div></div><div class="vpx-soft"><div class="vpx-cap">Main cause</div><div class="vpx-num" style="font-size:18px;margin-top:4px;color:var(--rose)">Builder JS</div></div></div>
+</div></div></div></div>
+
+
+
+<p class="kt-adv-heading2590_e030bf-a6 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_e030bf-a6">Made-up example for illustration.</p>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_911c40-da title-wrapper full vp-stagger"><div class="kt-inside-inner-col">
+<ol class="vp-step-progress" aria-label="Features behind this solution">
+	<li><span class="vp-step-num">1</span>Performance</li>
+	<li class="is-current" aria-current="step"><span class="vp-step-num">2</span>Website Health</li>
+	<li><span class="vp-step-num">3</span>Search Visibility</li>
+</ol>
+
+
+
+<h3 class="kt-adv-heading2590_f3e846-cf title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_f3e846-cf">Fix with confidence,&nbsp;<mark true="true" class="kt-highlight">backups included.</mark></h3>
+
+
+
+<div class="kt-adv-heading2590_e8ea36-d2 title-desc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_e8ea36-d2">Speed fixes touch caching, the database and your theme. Website Health checks WordPress itself and keeps backups so you can roll back if a change goes wrong.</div>
+
+
+
+<div class="kt-adv-heading2590_2982a4-ab wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_2982a4-ab">Included free</div>
+
+
+
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items2590_bcbbc2-25 kt-svg-icon-list-columns-1 alignnone kt-list-icon-aligntop"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_0a86c3-82"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">WordPress checkup: updates, database, scheduled tasks and server</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_8f85ec-ea"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Manual and automatic backups</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_33d084-ba"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Download, restore or delete any backup</span></li>
+</ul></div>
+
+
+
+<div class="kt-adv-heading2590_87bec9-93 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_87bec9-93">On paid plans</div>
+
+
+
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items2590_4aae15-c7 kt-svg-icon-list-columns-1 alignnone kt-list-icon-aligntop"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_95cf4d-0a"><span class="kb-svg-icon-wrap kb-svg-icon-fe_star kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="kt-svg-icon-list-text">Copy backups to Amazon S3 or Google Drive, with encrypted credentials</span></li>
+</ul></div>
+
+
+
+<div class="kt-adv-heading2590_a9995f-eb wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_a9995f-eb"><a href="/features/website-health/">Explore Website Health →</a></div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_ccc3b4-65 alignfull wp-block-kadence-rowlayout" id="search-visibility"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_8ea15d-69 title-wrapper full vp-stagger"><div class="kt-inside-inner-col">
+<ol class="vp-step-progress" aria-label="Features behind this solution">
+	<li><span class="vp-step-num">1</span>Performance</li>
+	<li><span class="vp-step-num">2</span>Website Health</li>
+	<li class="is-current" aria-current="step"><span class="vp-step-num">3</span>Search Visibility</li>
+</ol>
+
+
+
+<h3 class="kt-adv-heading2590_81a6ba-4d title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_81a6ba-4d">Fast pages still&nbsp;<mark true="true" class="kt-highlight">need to be found.</mark></h3>
+
+
+
+<div class="kt-adv-heading2590_05f691-87 title-desc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_05f691-87">Page experience is one part of how Google ranks pages. Search Visibility covers the rest: titles, sitemaps, redirects and the other basics search engines look for.</div>
+
+
+
+<div class="kt-adv-heading2590_0a5c48-64 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_0a5c48-64">Included free</div>
+
+
+
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items2590_3a70ff-08 kt-svg-icon-list-columns-1 alignnone kt-list-icon-aligntop"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_c812f3-3b"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">SEO score and a ranked problem list</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_a397a2-4a"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Page titles and descriptions</span></li>
+
+
+
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_fcb1cc-09"><span class="kb-svg-icon-wrap kb-svg-icon-fe_checkCircle kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></span><span class="kt-svg-icon-list-text">Sitemap and instant indexing (IndexNow)</span></li>
+</ul></div>
+
+
+
+<div class="kt-adv-heading2590_f40b93-2a wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_f40b93-2a">On paid plans</div>
+
+
+
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-items2590_81b0d7-43 kt-svg-icon-list-columns-1 alignnone kt-list-icon-aligntop"><ul class="kt-svg-icon-list">
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-2590_77f988-95"><span class="kb-svg-icon-wrap kb-svg-icon-fe_star kt-svg-icon-list-single"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span><span class="kt-svg-icon-list-text">Technical SEO: schema, sitemap, duplicate descriptions, multiple H1s, focus keywords</span></li>
+</ul></div>
+
+
+
+<div class="kt-adv-heading2590_a0fb74-dc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_a0fb74-dc"><a href="/features/search-visibility/">Explore Search Visibility →</a></div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_7fc8a1-4b vp-reveal vp-delay-3"><div class="kt-inside-inner-col"><div style="--radius-sm:4px" class="vp-scope vp-graphic-block wp-block-vulopilot-graphic">
+	<div class="vp-scope vp-graphic vp-graphic-poor-core-web-vitals-4"><div class="card vpx"><div class="vpx-head"><div class="vpx-title"><span class="vpx-ic"><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-code2 " aria-hidden="true"><path d="m18 16 4-4-4-4"></path><path d="m6 8-4 4 4 4"></path><path d="m14.5 4-5 16"></path></svg></span>The layout shift</div><span class="vpx-path">Cookie banner</span></div><div class="vpx-body"><div class="vpx-code">
+	<div class="vpx-code-tabs"><span class="is-on">style.css</span></div>
+		<div class="vpx-code-line is-com"  data-m="view" style="--fo:0;--fx:-6px;--mt:0.3s;--md:0s"><b>1</b><span>/* banner pushes the page down after load */</span></div>
+		<div class="vpx-code-line is-del"  data-m="view" style="--fo:0;--fx:-6px;--mt:0.3s;--md:0.88s"><b>2</b><span>.cookie-bar { position: relative; }</span></div>
+		<div class="vpx-code-line is-add"  data-m="view" style="--fo:0;--fx:-6px;--mt:0.3s;--md:0.96s"><b>3</b><span>.cookie-bar { position: fixed; bottom: 0; }</span></div>
+		<div class="vpx-code-line is-add"  data-m="view" style="--fo:0;--fx:-6px;--mt:0.3s;--md:1.04s"><b>4</b><span>img { aspect-ratio: attr(width) / attr(height); }</span></div>
+	</div>
+<ul class="vpx-list">
+		<li class="vpx-row"  data-m="view" style="--fo:0;--fy:6px;--mt:0.4s;--md:1s"><span class="vpg-ok"><svg xmlns="http://www.w3.org/2000/svg" width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check " aria-hidden="true"><path d="M20 6 9 17l-5-5"></path></svg></span><span class="vpx-muted">CLS 0.22 → 0.03</span></li>
+	</ul>
+</div></div></div></div>
+
+
+
+<p class="kt-adv-heading2590_3ca3b3-ff wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_3ca3b3-ff">Made-up example for illustration.</p>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_ef0f44-0b alignfull footer-fqa-section-wrapper wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-2-columns kt-row-layout-row kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_882efd-24 title-wrapper vp-stagger"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_4f54d3-d0 title-tag wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_4f54d3-d0">Questions</div>
+
+
+
+<h3 class="kt-adv-heading2590_6aba13-11 title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_6aba13-11">Poor Core Web Vitals: frequently asked questions</h3>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_f31baa-e3"><div class="kt-inside-inner-col"><div class="vulopilot-faq vulopilot-faq--icon-right vulopilot-faq--appearance-cards wp-block-vulopilot-faq" style="--faq-item-gap:1rem;--faq-container-border-style:solid;--faq-item-background:#ffffff;--faq-item-border-color:#e6e9f2;--faq-item-border-width:0.0625rem;--faq-item-border-style:solid;--faq-item-radius:0.75rem;--faq-question-font-size:1.125rem;--faq-question-font-weight:600;--faq-question-line-height:1.4;--faq-question-text-align:left;--faq-question-color:#1f2937;--faq-question-padding-top:1.25rem;--faq-question-padding-right:1.25rem;--faq-question-padding-bottom:1.25rem;--faq-question-padding-left:1.25rem;--faq-answer-font-size:1rem;--faq-answer-font-weight:400;--faq-answer-line-height:1.6;--faq-answer-color:#1f2937;--faq-answer-padding-top:1.25rem;--faq-answer-padding-right:1.25rem;--faq-answer-padding-bottom:1.25rem;--faq-answer-padding-left:1.25rem;--faq-icon-size:1.75rem;--faq-icon-spacing:0.813rem;--faq-icon-background:#f2f5ff;--faq-icon-radius:0.4375rem;--faq-hover-border-color:#cbd4f5;--faq-expanded-border-color:#b8c6f2;--faq-expanded-background:#f8faff;--faq-expanded-icon-color:#ffffff;--faq-mobile-question-font-size:0.9375rem;--faq-mobile-answer-font-size:0.875rem;--faq-mobile-item-gap:0.5rem;--faq-mobile-icon-size:1.625rem;--faq-animation-duration:250ms"><details class="vulopilot-faq__item" open><summary class="vulopilot-faq__question"><h5 class="vulopilot-faq__question-text">Does it work on mobile?</h5><span aria-hidden="true" class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">&#8722;</span></span></summary><div class="vulopilot-faq__answer">Yes. Scores show whether the mobile version of your site is slower than desktop.</div></details><details class="vulopilot-faq__item"><summary class="vulopilot-faq__question"><h5 class="vulopilot-faq__question-text">Is anything changed without my approval?</h5><span aria-hidden="true" class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">&#8722;</span></span></summary><div class="vulopilot-faq__answer">No. When VuloPilot proposes a change you preview before and after, then approve or reject it. Approved changes can be undone from the History page.</div></details><details class="vulopilot-faq__item"><summary class="vulopilot-faq__question"><h5 class="vulopilot-faq__question-text">How much does VuloPilot cost?</h5><span aria-hidden="true" class="vulopilot-faq__icon"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">&#8722;</span></span></summary><div class="vulopilot-faq__answer">VuloPilot has a free plan with core scans and 100 AI credits. Paid plans start at $19 a month for one site.</div></details></div><script type="application/ld+json">
+{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Does it work on mobile?","acceptedAnswer":{"@type":"Answer","text":"Yes. Scores show whether the mobile version of your site is slower than desktop."}},{"@type":"Question","name":"Is anything changed without my approval?","acceptedAnswer":{"@type":"Answer","text":"No. When VuloPilot proposes a change you preview before and after, then approve or reject it. Approved changes can be undone from the History page."}},{"@type":"Question","name":"How much does VuloPilot cost?","acceptedAnswer":{"@type":"Answer","text":"VuloPilot has a free plan with core scans and 100 AI credits. Paid plans start at $19 a month for one site."}}]}
+</script>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_40f644-c4 alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-1-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_fc231b-2c title-wrapper vp-reveal"><div class="kt-inside-inner-col">
+<h3 class="kt-adv-heading2590_a39684-a0 title-text wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_a39684-a0">Keep exploring</h3>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_f3b119-6e alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_f77ab2-61"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_cd27f7-d3 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_cd27f7-d3"><a href="/problems/not-showing-on-google/">Not Showing on Google →</a></div>
+
+
+
+<div class="kt-adv-heading2590_41019a-cc wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_41019a-cc">Usually a blocked crawler, a missing sitemap or thin pages. One scan checks the common causes.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_dbe556-41"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_270ebf-f3 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_270ebf-f3"><a href="/problems/website-too-slow/">Website Too Slow →</a></div>
+
+
+
+<div class="kt-adv-heading2590_a6d3a0-b7 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_a6d3a0-b7">Find out whether the server, images, scripts, caching or fonts are to blame.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_c75387-44"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_d2bba8-f8 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_d2bba8-f8"><a href="/problems/not-appearing-in-ai-search/">Not Appearing in AI Search →</a></div>
+
+
+
+<div class="kt-adv-heading2590_0c0533-51 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_0c0533-51">Check crawler access, llms.txt, schema, brand trust and whether your pages have quotable answers.</div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2590_9e4318-d9 alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-3-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2590_6a628f-e0"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_64c2eb-ab wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_64c2eb-ab"><a href="/problems/pages-not-indexed/">Pages Not Indexed →</a></div>
+
+
+
+<div class="kt-adv-heading2590_4dcffe-02 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_4dcffe-02">Check the sitemap, robots.txt, redirects and noindex settings, then notify search engines.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_4971ed-d5"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_075244-04 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_075244-04"><a href="/problems/low-search-traffic/">Low Search Traffic →</a></div>
+
+
+
+<div class="kt-adv-heading2590_dab315-ff wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_dab315-ff">Find out whether visibility, content or speed is the cause.</div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2590_73f2ec-3a"><div class="kt-inside-inner-col">
+<div class="kt-adv-heading2590_e30801-4f wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_e30801-4f"><a href="/problems/poor-search-rankings/">Poor Search Rankings →</a></div>
+
+
+
+<div class="kt-adv-heading2590_88ad97-89 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2590_88ad97-89">Fix on-page problems and, on paid plans, track keyword rankings.</div>
+</div></div>
+
+</div></div>
+
+<div class="kb-row-layout-wrap kb-row-layout-id2096_5d7d71-03 alignfull wp-block-kadence-rowlayout"><div class="kt-row-column-wrap kt-has-1-columns kt-row-layout-equal kt-tab-layout-inherit kt-mobile-layout-row kt-row-valign-top kb-theme-content-width">
+
+<div class="wp-block-kadence-column kadence-column2096_6dfe9b-8e"><div class="kt-inside-inner-col"><div style="--radius-sm:4px" class="vp-scope vp-graphic-block wp-block-vulopilot-graphic">
+	<div class="vp-scope vp-graphic vp-graphic-cta-band"><div  data-m="view" style="--fo:0;--fy:24px;--mt:0.8s">
+	<div class="relative overflow-hidden rounded-sm bg-ink p-10 text-center text-bg sm:p-16">
+		<div class="absolute -right-10 -top-10 h-56 w-56 rounded-full bg-flare/30 blur-3xl"></div>
+		<div class="absolute -left-10 bottom-0 h-56 w-56 rounded-full bg-sage/40 blur-3xl"></div>
+		<div class="relative">
+			<h2 class="font-display text-3xl sm:text-5xl">You have the questions. <span class="text-flare">VuloPilot has the answers.</span></h2>
+			<p class="mt-4 text-white/60">Free to start · No credit card required</p>
+			<a href="index.html#pricing" class="mt-8 inline-flex items-center gap-2 rounded-sm bg-bg px-7 py-3.5 font-medium text-ink transition hover:bg-flare hover:text-white">SuperPower your Website <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-arrow-right " aria-hidden="true"><path d="M5 12h14"></path><path d="m12 5 7 7-7 7"></path></svg></a>
+		</div>
+	</div>
+</div>
+</div></div>
+</div></div>
+
+
+
+<div class="wp-block-kadence-column kadence-column2096_0da7c0-5a kvs-lg-false kvs-md-false kvs-sm-false  vp-stagger"><div class="kt-inside-inner-col">
+<h4 class="kt-adv-heading2096_c5f26a-1d wp-block-kadence-advancedheading has-ast-global-color-4-color has-text-color" data-kb-block="kb-adv-heading2096_c5f26a-1d">You have the questions.&nbsp;<mark true="true" class="kt-highlight">VuloPilot has the answers.</mark></h4>
+
+
+
+<div class="kt-adv-heading2096_b0c275-73 wp-block-kadence-advancedheading" data-kb-block="kb-adv-heading2096_b0c275-73">Free to start · No credit card required</div>
+
+
+
+<div class="wp-block-kadence-advancedbtn kb-buttons-wrap kb-btns2096_b1b2ca-ad"><span class="kb-button kt-button button kb-btn2096_02cce1-76 kt-btn-size-standard kt-btn-width-type-auto kb-btn-global-fill kt-btn-has-text-true kt-btn-has-svg-true white-border-btn wp-block-kadence-singlebtn"><span class="kt-btn-inner-text">Super Power your Website</span><span class="kb-svg-icon-wrap kb-svg-icon-fe_arrowRight kt-btn-icon-side-right"><svg viewBox="0 0 24 24"  fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" xmlns="http://www.w3.org/2000/svg"  aria-hidden="true"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg></span></span></div>
+</div></div>
+
+</div></div>
+	
+	
+</div><!-- .entry-content .clear -->
+
+	
+	
+</article><!-- #post-## -->
+
+			</main><!-- #main -->
+			
+		
+	</div><!-- #primary -->
+
+
+	</div> <!-- ast-container -->
+	</div><!-- #content -->
+	<div class="vp-scope vp-footer-wrap">
+	
+<!--vp:scripts-->
+
+	</div>
+		</div><!-- #page -->
+<script type="speculationrules">
+{"prefetch":[{"source":"document","where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":["/wp-*.php","/wp-admin/*","/wp-content/uploads/*","/wp-content/*","/wp-content/plugins/*","/wp-content/themes/vulopilot-astra-child/*","/wp-content/themes/astra/*","/*\\?(.+)"]}},{"not":{"selector_matches":"a[rel~=\"nofollow\"]"}},{"not":{"selector_matches":".no-prefetch, .no-prefetch a"}}]},"eagerness":"conservative"}]}
+</script>
+
+
+
+		<div class="vp-scope"><div class="vp-consult fixed inset-0 z-[100] grid place-items-center overflow-y-auto p-4" data-vp-consult aria-hidden="true">
+			<div class="absolute inset-0 bg-ink/50 backdrop-blur-sm" data-vp-close></div>
+			<div role="dialog" aria-modal="true" aria-labelledby="consult-title" class="vp-consult-box relative grid w-full max-w-3xl overflow-hidden rounded-sm bg-surface shadow-2xl md:grid-cols-[0.9fr_1.1fr]">
+				<button type="button" data-vp-close aria-label="Close" class="absolute right-4 top-4 z-10 grid h-9 w-9 place-items-center rounded-full bg-bg/80 text-muted transition hover:text-ink"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-x " aria-hidden="true"><path d="M18 6 6 18"></path><path d="m6 6 12 12"></path></svg></button>
+				<div class="relative hidden overflow-hidden bg-ink p-8 text-bg md:block">
+					<div class="vp-blob-c absolute -right-10 -top-10 h-52 w-52 rounded-full bg-sage blur-3xl"></div>
+					<div class="vp-blob-d absolute -bottom-12 -left-10 h-52 w-52 rounded-full bg-flare/50 blur-3xl"></div>
+					<div class="relative flex h-full flex-col justify-between">
+						<div>
+							<span class="vp-bob grid h-12 w-12 place-items-center rounded-sm bg-white/10 ring-1 ring-white/20"><svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-message-circle-question " aria-hidden="true"><path d="M2.992 16.342a2 2 0 0 1 .094 1.167l-1.065 3.29a1 1 0 0 0 1.236 1.168l3.413-.998a2 2 0 0 1 1.099.092 10 10 0 1 0-4.777-4.719"></path><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"></path><path d="M12 17h.01"></path></svg></span>
+							<h2 id="consult-title" class="mt-6 text-3xl font-semibold leading-tight tracking-tight">Got a question?</h2>
+							<p class="mt-3 text-white/70">Before you go, ask us anything about your website. Request a free consultation and get a straight answer.</p>
+						</div>
+						<ul class="mt-8 space-y-2.5 text-sm text-white/80">
+														<li class="flex gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle2 mt-0.5 shrink-0 text-flare" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Free, no obligation</li>
+														<li class="flex gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle2 mt-0.5 shrink-0 text-flare" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Plain-language advice</li>
+														<li class="flex gap-2.5"><svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle2 mt-0.5 shrink-0 text-flare" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg>Reply within one business day</li>
+													</ul>
+					</div>
+				</div>
+				<div class="p-7 sm:p-9">
+					<div class="vp-consult-done hidden h-full min-h-[300px] flex-col items-center justify-center text-center">
+						<span class="vp-pop-in grid h-16 w-16 place-items-center rounded-full bg-sage-soft text-sage"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle2 " aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="m16 9-5.5 5.5L8 12"></path></svg></span>
+						<h3 class="mt-5 text-2xl font-semibold">Thank you.</h3>
+						<p class="mt-2 max-w-xs text-muted">We have your question and will reply soon.</p>
+						<button type="button" data-vp-close class="mt-6 rounded-sm bg-ink px-6 py-2.5 text-sm font-semibold text-bg hover:bg-sage">Close</button>
+					</div>
+					<form class="vp-consult-form space-y-3.5" novalidate>
+						<div class="md:hidden"><h2 class="text-2xl font-semibold tracking-tight">Got a question?</h2><p class="mt-1 text-sm text-muted">Request a free consultation.</p></div>
+						<div class="hidden text-sm font-semibold text-sage md:block">Request a free consultation</div>
+						<div class="grid gap-3.5 sm:grid-cols-2">
+							<label class="block text-xs font-semibold">Your name<input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="Jane Doe" /></label>
+							<label class="block text-xs font-semibold">Email<input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="jane@company.com" /></label>
+						</div>
+						<label class="block text-xs font-semibold">Website <span class="font-normal text-muted">(optional)</span><input name="site" autocomplete="url" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="yourwebsite.com" /></label>
+						<label class="block text-xs font-semibold">Your question<textarea name="question" required rows="4" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10 resize-none" placeholder="What would you like to know?"></textarea></label>
+						<input type="text" name="company_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+						<p role="alert" class="vp-consult-err hidden text-sm text-rose"></p>
+						<button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-sm bg-sage px-6 py-3.5 font-semibold text-white transition hover:bg-ink disabled:opacity-60"><span class="vp-consult-label">Request free consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send transition group-hover:translate-x-0.5" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path><path d="m21.854 2.147-10.94 10.939"></path></svg></button>
+						<p class="text-center text-xs text-muted">We only use your details to reply to this request.</p>
+					</form>
+				</div>
+			</div>
+		</div></div>
+		
+<div id="ast-scroll-top" tabindex="0" class="ast-scroll-top-icon ast-scroll-to-top-right" data-on-devices="both">
+	<span class="ast-icon icon-arrow"><svg aria-hidden="true" class="ast-arrow-svg" enable-background="new 57 35.171 26 16.043" focusable="false" height="16.043px" version="1.1" viewbox="57 35.171 26 16.043" width="26px" x="0px" xml:space="preserve" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns="http://www.w3.org/2000/svg" y="0px">
+                <path d="M57.5,38.193l12.5,12.5l12.5-12.5l-2.5-2.5l-10,10l-10-10L57.5,38.193z" />
+                </svg></span>	<span class="screen-reader-text">Scroll to Top</span>
+</div>
+			<script>
+			/(trident|msie)/i.test(navigator.userAgent)&&document.getElementById&&window.addEventListener&&window.addEventListener("hashchange",function(){var t,e=location.hash.substring(1);/^[A-z0-9_-]+$/.test(e)&&(t=document.getElementById(e))&&(/^(?:a|select|input|button|textarea)$/i.test(t.tagName)||(t.tabIndex=-1),t.focus())},!1);
+			</script>
+			<script id="astra-theme-js-js-extra">
+var astra = {"break_point":"921","isRtl":"","is_scroll_to_id":"1","is_scroll_to_top":"1","is_header_footer_builder_active":"1","responsive_cart_click":"flyout","is_dark_palette":""};
+//# sourceURL=astra-theme-js-js-extra
+</script>
+<script id="astra-theme-js-js" src="assets/themes/astra/assets/js/minified/frontend.min.js?ver=4.14.4"></script>
+<script id="material-components-web-js" src="https://unpkg.com/material-components-web@latest/dist/material-components-web.min.js"></script>
+<script id="mega-menu-plugin-script-js" src="assets/plugins/multivendorx-kit/mega-menu-plugin/js/scripts.js"></script>
+<script id="vp-site-js-extra">
+var VP_SITE = {"ajax":"https://vulopilot.com/wp-admin/admin-ajax.php","nonce":"8bd451bf70","exit":"1","endpoint":""};
+//# sourceURL=vp-site-js-extra
+</script>
+<script id="vp-site-js" src="assets/themes/vulopilot-astra-child/assets/js/vp-site.js?ver=2.7.0.1793710338"></script>
+<script id="vp-motion-js" src="assets/themes/vulopilot-astra-child/assets/js/vp-motion.js?ver=2.7.0.1793710338"></script>
+<script id="vp-graphics-js" src="assets/themes/vulopilot-astra-child/graphic/js/vp-graphics.js?ver=2.7.0.1793710338"></script>
+
