@@ -1582,6 +1582,55 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 .v8-next{margin-top:34px;text-align:center;font-size:15px;font-weight:600;color:var(--ink-2)}.v8-next span{color:#ff6c30}
 @media (max-width:1080px){.v8-steps{grid-template-columns:1fr 1fr;row-gap:36px}.v8-steps::before{display:none}}
 @media (max-width:640px){.v8-steps{grid-template-columns:1fr}}
+/* v9: one student's evening, one screen that follows the steps */
+.v9-eve{display:grid;grid-template-columns:.85fr 1.15fr;gap:48px;align-items:center;max-width:1080px;margin:0 auto}
+.v9-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}
+.v9-steps::before{content:"";position:absolute;left:32px;top:22px;bottom:22px;width:2px;background:#e2e8f0}
+.v9-st{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:66px 1fr;column-gap:14px;width:100%;padding:14px 16px 14px 0;border-radius:14px;position:relative;transition:background .25s}
+.v9-st time{grid-row:1/3;align-self:start;justify-self:center;font-size:11.5px;font-weight:700;color:#64748b;background:#fff;border:1px solid #e2e8f0;border-radius:99px;padding:4px 0;width:66px;text-align:center;position:relative;z-index:1}
+.v9-st b{font-size:17px;font-weight:600;color:#475569;line-height:1.3}
+.v9-st span{font-size:14.5px;color:#64748b;line-height:1.5;margin-top:3px;display:none}
+.v9-st:hover b{color:var(--ink)}
+.v9-st.on{background:#fff;box-shadow:0 12px 30px -18px rgba(15,23,42,.35);outline:1px solid #e6eaf0}
+.v9-st.on time{background:#ff6c30;border-color:#ff6c30;color:#fff}
+.v9-st.on b{color:var(--ink)}.v9-st.on span{display:block}
+.v9-st:focus-visible{outline:2px solid #ff6c30}
+.v9-dev{background:#fff;border:1px solid #e2e8f0;border-radius:18px;overflow:hidden;box-shadow:0 2px 6px rgba(15,23,42,.05),0 34px 70px -34px rgba(15,23,42,.4)}
+.v9-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;background:#f1f5f9;border-bottom:1px solid #e2e8f0}
+.v9-bar i{width:9px;height:9px;border-radius:50%;background:#cbd5e1}
+.v9-bar span{margin-left:10px;font-size:12px;color:#64748b;background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:3px 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.v9-scr{position:relative;height:340px}
+.v9-p{position:absolute;inset:0;padding:26px;display:flex;flex-direction:column;gap:12px;opacity:0;transform:translateY(10px);transition:opacity .45s,transform .45s;pointer-events:none}
+.v9-p.on{opacity:1;transform:none}
+.v9-crs{display:grid;grid-template-columns:130px 1fr;gap:18px;align-items:center}
+.v9-cover{display:block;height:100px;border-radius:12px;background:radial-gradient(90px 70px at 80% 15%,rgba(255,159,67,.9),transparent),linear-gradient(135deg,#0f172a,#334155)}
+.v9-crs small{font-size:12px;font-weight:600;color:#c2410c;letter-spacing:.04em}
+.v9-crs h4{font-size:22px;font-weight:600;margin:4px 0 6px;color:var(--ink)}
+.v9-crs p{font-size:14px;color:#64748b}
+.v9-join{margin-top:auto;display:grid;gap:10px}
+.v9-btn{text-align:center;padding:12px;border-radius:10px;background:#ff6c30;color:#fff;font-weight:600;font-size:15px}
+.v9-ok{padding:11px 14px;border-radius:10px;background:#dcfce7;color:#15803d;font-weight:600;font-size:14.5px;opacity:0;transform:translateY(6px);transition:all .5s .7s}
+.v9-p.on .v9-ok{opacity:1;transform:none}
+.v9-video{position:relative;flex:1;border-radius:12px;background:radial-gradient(220px 140px at 78% 20%,rgba(255,108,48,.55),transparent),#1e293b;display:grid;place-items:center}
+.v9-play{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:rgba(255,255,255,.95);color:var(--ink);font-size:18px;padding-left:4px}
+.v9-vt{position:absolute;left:14px;bottom:12px;color:#fff;font-size:13.5px;font-weight:500}
+.v9-prog{height:6px;border-radius:6px;background:#eef1f5;overflow:hidden}.v9-prog s{display:block;height:100%;width:0;background:#ff6c30;transition:width 1.6s .3s}
+.v9-p.on .v9-prog s{width:64%}
+.v9-meta{display:flex;justify-content:space-between;font-size:13px;color:#64748b}
+.v9-p h5{font-size:12px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#c2410c;margin:0 0 2px}
+.v9-row{display:flex;align-items:center;gap:14px;padding:12px 14px;border:1px solid #e6eaf0;border-radius:12px}
+.v9-row i{width:56px;height:38px;border-radius:8px;flex:none;background:radial-gradient(40px 26px at 75% 20%,rgba(255,108,48,.6),transparent),#1e293b}
+.v9-row span{flex:1;line-height:1.3}.v9-row b{display:block;font-size:15px;font-weight:600;color:var(--ink)}.v9-row small{font-size:12.5px;color:#64748b}
+.v9-row em{font-style:normal;font-size:12.5px;font-weight:600;color:#c2410c}.v9-row em.ok{color:#15803d}.v9-row em.mut{color:#94a3b8}
+.v9-row.on{border-color:#ffb38f;background:#fff7f2}
+.v9-q{font-size:16px;color:var(--ink);font-weight:500;line-height:1.4}
+.v9-o{display:flex;justify-content:space-between;padding:10px 14px;border:1px solid #e2e8f0;border-radius:10px;font-size:14.5px}
+.v9-o.ok{transition:all .4s .6s}.v9-p.on .v9-o.ok{border-color:#16a34a;background:#dcfce7;color:#15803d;font-weight:600}
+.v9-o b{font-weight:700}
+.v9-score{margin-top:auto;font-size:13px;color:#64748b}.v9-score b{color:var(--ink)}
+@media (max-width:900px){.v9-eve{grid-template-columns:1fr;gap:24px}.v9-dev{order:-1}}
+@media (max-width:640px){.v9-scr{height:330px}.v9-p{padding:18px}.v9-crs{grid-template-columns:1fr}.v9-cover{height:70px}.v9-st b{font-size:16px}}
+@media (prefers-reduced-motion:reduce){.v9-p,.v9-ok,.v9-prog s,.v9-o.ok{transition:none}}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -1723,14 +1772,41 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
       <div class="z-head ">
         <span class="eyebrow">What your students see</span>
         <h2>One evening with <span class="hl">your course.</span></h2>
-        <p class="lead">Your lectures, class tests and homework become video lessons, quizzes and assignments. Here is one student’s evening, from joining your course to the weekly quiz.</p>
+        <p class="lead">Your lectures, class tests and homework become video lessons, quizzes and assignments. Follow one student’s evening with your course.</p>
       </div>
-      <div class="v3-eve">
-        <div class="v3-line" aria-hidden="true"><i></i></div>
-        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">1</span><time>6:45 pm</time></div><div class="v3-v v3-pay"><div class="v3-pay-r"><span>Financial Accounting<small>Semester 3 · 12 lectures</small></span></div><div class="v3-pay-btn">Join course</div><div class="v3-pay-ok"><i>✓</i>Enrolled. Lecture 1 is ready</div></div><h3>Joins your course</h3><p>Students join from the link you share. If you sell the course, they pay online first.</p></div>
-        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">2</span><time>9:30 pm</time></div><div class="v3-v v3-ph"><div class="v3-ph-scr"><small>Lecture 4 of 12</small><b>Trial balance, step by step</b><i class="v3-vid"></i><i class="v3-bar"><s></s></i><span class="v3-res">Resumed where they left off</span></div></div><h3>Watches your lecture</h3><p>On a phone or laptop, at any hour, picking up where they left off.</p></div>
-        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">3</span><time>10:15 pm</time></div><div class="v3-v v3-rw"><div class="v3-rw-h">Recorded classes</div><div class="v3-rw-r"><i></i><span>Journal entries<small>Tuesday, live</small></span><em>✓</em></div><div class="v3-rw-r on"><i></i><span>Ledgers<small>Missed class, rewatching</small></span><em>▶</em></div><div class="v3-rw-r"><i></i><span>Trial balance<small>Up next</small></span></div></div><h3>Catches up on a missed class</h3><p>Live classes are recorded, so a missed class is never a missed lesson.</p></div>
-        <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">4</span><time>11:00 pm</time></div><div class="v3-v v3-qz"><div class="v3-qz-h"><span>Quiz</span><b>Question 3 of 10</b></div><div class="v3-qz-o">Debit</div><div class="v3-qz-o ok">Credit<em>✓</em></div><div class="v3-qz-o">Neither</div><div class="v3-qz-s">Score so far <b>3 / 3</b></div></div><h3>Takes the weekly quiz</h3><p>Results go straight to your gradebook. Assignments are submitted online too.</p></div>
+      <div class="v9-eve">
+        <ol class="v9-steps" role="tablist" aria-label="One student's evening">
+          <li><button type="button" class="v9-st on" role="tab" aria-selected="true" data-i="0"><time>6:45 pm</time><b>Joins your course</b><span>From the link you share. If you sell the course, they pay online first.</span></button></li>
+          <li><button type="button" class="v9-st" role="tab" aria-selected="false" data-i="1"><time>9:30 pm</time><b>Watches your lecture</b><span>On a phone or laptop, picking up where they left off.</span></button></li>
+          <li><button type="button" class="v9-st" role="tab" aria-selected="false" data-i="2"><time>10:15 pm</time><b>Catches up on a missed class</b><span>Live classes are recorded, so a missed class is never a missed lesson.</span></button></li>
+          <li><button type="button" class="v9-st" role="tab" aria-selected="false" data-i="3"><time>11:00 pm</time><b>Takes the weekly quiz</b><span>Results go straight to your gradebook.</span></button></li>
+        </ol>
+        <div class="v9-dev" aria-hidden="true">
+          <div class="v9-bar"><i></i><i></i><i></i><span>academy.yourschool.com/financial-accounting</span></div>
+          <div class="v9-scr">
+            <div class="v9-p on">
+              <div class="v9-crs"><i class="v9-cover"></i><div><small>Semester 3 · 12 lectures</small><h4>Financial Accounting</h4><p>Video lectures, notes, weekly quizzes and a certificate.</p></div></div>
+              <div class="v9-join"><span class="v9-btn">Join course</span><span class="v9-ok">✓ Enrolled. Lecture 1 is ready.</span></div>
+            </div>
+            <div class="v9-p">
+              <div class="v9-video"><span class="v9-play">▶</span><span class="v9-vt">Lecture 4 · Trial balance, step by step</span></div>
+              <div class="v9-prog"><s></s></div>
+              <div class="v9-meta"><span>Resumed at 18:20</span><span>64% watched</span></div>
+            </div>
+            <div class="v9-p">
+              <h5>Recorded classes</h5>
+              <div class="v9-row"><i></i><span><b>Journal entries</b><small>Tuesday, live class</small></span><em class="ok">Watched</em></div>
+              <div class="v9-row on"><i></i><span><b>Ledgers</b><small>Thursday, missed</small></span><em>▶ Watching</em></div>
+              <div class="v9-row"><i></i><span><b>Trial balance</b><small>Next class</small></span><em class="mut">Up next</em></div>
+            </div>
+            <div class="v9-p">
+              <h5>Weekly quiz · Question 3 of 10</h5>
+              <p class="v9-q">A payment of rent is recorded on which side of the rent account?</p>
+              <div class="v9-o">Credit</div><div class="v9-o ok">Debit <b>✓</b></div><div class="v9-o">Neither</div>
+              <div class="v9-score">Score so far <b>3 / 3</b> · Sent to your gradebook</div>
+            </div>
+          </div>
+        </div>
       </div>
       <span class="scene-cap">A sample evening for one of your students</span>
     </div>
@@ -1972,6 +2048,17 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
   /* Solution: Build, then Earn, then Run */
   var sl=[].slice.call(d.querySelectorAll('.z-sl')),si=0;
   if(sl.length&&!reduce)setInterval(function(){si=(si+1)%sl.length;sl.forEach(function(x,k){x.classList.toggle('on',k===si)})},1500);
+})();
+</script>
+<script>
+/* Student evening: steps switch the screen; auto-advance until the visitor picks one */
+(function(){var w=document.querySelector('.v9-eve');if(!w)return;
+var st=[].slice.call(w.querySelectorAll('.v9-st')),ps=[].slice.call(w.querySelectorAll('.v9-p')),cur=0,t=null,
+red=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(i){cur=i;st.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});ps.forEach(function(p,k){p.classList.toggle('on',k===i)})}
+st.forEach(function(b,k){b.addEventListener('click',function(){clearInterval(t);t=null;go(k)})});
+if(!red&&'IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!t&&!w.dataset.stop){t=setInterval(function(){go((cur+1)%st.length)},4500)}else if(!e.isIntersecting&&t){clearInterval(t);t=null}})},{threshold:.3}).observe(w)}
+st.forEach(function(b){b.addEventListener('click',function(){w.dataset.stop=1})});
 })();
 </script>
 </body>
