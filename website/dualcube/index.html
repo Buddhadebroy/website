@@ -2501,6 +2501,184 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 .v7-proof li:first-child{padding-left:0!important;border-left:0!important}
 .v7-proof b{font-size:17px!important;margin-right:3px!important}
 @media (max-width:640px){.v7-proof{display:grid!important;grid-template-columns:repeat(4,auto)!important;justify-content:space-between;gap:0!important}.v7-proof li,.v7-proof li:first-child{display:flex;flex-direction:column;padding:0!important;border:0!important;font-size:12.5px!important}.v7-proof b{font-size:17px!important}}
+/* ===== round 9: clearer sections with looping graphics ===== */
+.x-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* who it's for: a lead line, a "what you get" list on each card, previews that keep moving */
+.n-whos .n-lead{max-width:620px;margin:-14px auto 36px;text-align:center;font-size:17px;line-height:1.6;color:#475569}
+.n-whos .n-get{grid-column:1/-1;display:grid;gap:8px;margin:14px 0 4px;padding:14px 0 0;list-style:none;border-top:1px dashed #e6eaf0}
+.n-whos .n-get li{position:relative;padding-left:26px;font-size:14.5px;line-height:1.45;color:#1e293b}
+.n-whos .n-get li::before{content:"";position:absolute;left:0;top:2px;width:17px;height:17px;border-radius:50%;background:#fff1ea url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M4 8.5l2.5 2.5L12 5.5' fill='none' stroke='%23ea580c' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/12px no-repeat}
+.n-whos .n-story .n-panel .n-mock{height:auto!important;-webkit-mask-image:none!important;mask-image:none!important}
+.n-whos .n-story .n-panel:nth-child(n+3) .n-mock-body{zoom:.86}
+#np-edu .n-mock-body>.m-list,#np-corp .n-mock-body>.m-team,#np-gov .m-form label:nth-of-type(2),#np-health .m-cert p:nth-of-type(4){display:none}
+.n-whos .n-story .n-panel.on{gap:0}
+@media (min-width:981px){.n-whos .n-story .n-panel:nth-child(-n+2) .n-mock{min-height:306px}.n-whos .n-story .n-panel:nth-child(n+3) .n-mock{min-height:372px}}
+.n-whos .n-mock-bar .n-live{font-style:normal;white-space:nowrap;flex:none;margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:600;color:#15803d;background:#f0fdf4;border-radius:20px;padding:2px 8px 2px 7px;letter-spacing:0;text-transform:none}
+.n-whos .n-mock-bar .n-live::before{content:"";width:6px;height:6px;border-radius:50%;background:#22c55e;animation:wPulse 1.6s infinite}
+@keyframes wPulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,.5)}100%{box-shadow:0 0 0 7px rgba(34,197,94,0)}}
+@keyframes wBar{0%,6%{transform:scaleY(.12)}30%,82%{transform:scaleY(1)}100%{transform:scaleY(.12)}}
+@keyframes wBarX{0%,6%{transform:scaleX(.04)}34%,82%{transform:scaleX(1)}100%{transform:scaleX(.04)}}
+@keyframes wRing{0%,6%{stroke-dashoffset:201}34%,82%{stroke-dashoffset:calc(201 - 201*var(--p)/100)}100%{stroke-dashoffset:201}}
+@keyframes wToast{0%,30%{opacity:0;transform:translateY(14px)}40%,88%{opacity:1;transform:none}100%{opacity:0;transform:translateY(-6px)}}
+@keyframes wPop{0%,10%{opacity:0;transform:scale(.4)}20%,86%{opacity:1;transform:none}100%{opacity:0;transform:scale(.4)}}
+@keyframes wType{0%,8%{width:0}38%,84%{width:var(--t,60%)}100%{width:0}}
+@keyframes wNudge{0%,70%,100%{transform:none}78%{transform:scale(.96)}86%{transform:scale(1.03)}}
+@keyframes wPlay{0%{width:8%}100%{width:96%}}
+.n-whos .n-panel.on .m-bars i{animation:wBar 5s cubic-bezier(.3,.7,.3,1) infinite}
+.n-whos .n-panel.on .m-bars i:nth-child(2){animation-delay:.12s}.n-whos .n-panel.on .m-bars i:nth-child(3){animation-delay:.24s}
+.n-whos .n-panel.on .m-bars i:nth-child(4){animation-delay:.36s}.n-whos .n-panel.on .m-bars i:nth-child(5){animation-delay:.48s}
+.n-whos .m-thumb{position:relative;overflow:hidden}
+.n-whos .m-thumb::after{content:"";position:absolute;left:0;bottom:0;height:3px;width:8%;background:#ff6c30}
+.n-whos .n-panel.on .m-thumb::after{animation:wPlay 6s linear infinite}
+.n-whos .n-panel.on .m-ring circle.v{animation:wRing 5s cubic-bezier(.3,.7,.3,1) infinite}
+.n-whos .n-panel.on .m-team i::after{animation:wBarX 5s cubic-bezier(.3,.7,.3,1) infinite}
+.n-whos .n-panel.on .m-team p:nth-child(3) i::after{animation-delay:.15s}.n-whos .n-panel.on .m-team p:nth-child(4) i::after{animation-delay:.3s}
+.n-whos .n-panel.on .m-prog i{animation:wBarX 5s cubic-bezier(.3,.7,.3,1) infinite}
+.n-whos .n-panel.on .m-toast{animation:wToast 5s ease infinite}
+.n-whos .n-panel.on .m-cert em.o{animation:wNudge 2.5s ease infinite}
+.n-whos .n-panel.on .m-avs i,.n-whos .n-panel.on .m-avs em{animation:wPop 5s cubic-bezier(.3,1.4,.5,1) infinite}
+.n-whos .n-panel.on .m-avs i:nth-child(2){animation-delay:.15s}.n-whos .n-panel.on .m-avs i:nth-child(3){animation-delay:.3s}
+.n-whos .n-panel.on .m-avs i:nth-child(4){animation-delay:.45s}.n-whos .n-panel.on .m-avs i:nth-child(5){animation-delay:.6s}.n-whos .n-panel.on .m-avs em{animation-delay:.75s}
+.n-whos .m-form label span{position:relative;overflow:hidden}
+.n-whos .m-form label span::after{content:"";position:absolute;left:10px;top:50%;height:8px;margin-top:-4px;width:0;border-radius:4px;background:#cbd5e1}
+.n-whos .m-form label:nth-child(2) span::after{--t:44%}
+.n-whos .n-panel.on .m-form label span::after{animation:wType 5s steps(12) infinite}
+.n-whos .n-panel.on .m-form label:nth-child(2) span::after{animation-delay:.8s}
+.n-whos .n-panel.on .m-form .m-btn{animation:wNudge 5s ease infinite}
+
+/* the shift: before -> after rows */
+.x-shift{max-width:1080px;margin:0 auto}
+.x-sh-lead{max-width:600px;margin:-14px auto 36px;text-align:center;font-size:17px;line-height:1.6;color:#475569}
+.x-sh-head{display:grid;grid-template-columns:.85fr 150px 1.35fr;padding:0 4px 12px;font-size:13.5px;font-weight:600;color:#94a3b8}
+.x-sh-head span:last-child{color:#ea580c}
+.x-sh-row{display:grid;grid-template-columns:.85fr 150px 1.35fr;align-items:center;padding:16px 0;border-top:1px solid #eef1f5}
+.x-sh-row:last-child{border-bottom:1px solid #eef1f5}
+.x-sh-old{display:flex;align-items:center;gap:14px;color:#64748b;font-size:16px;line-height:1.4}
+.x-sh-old s{text-decoration:none;background:linear-gradient(#94a3b8,#94a3b8) left 55%/0 1.5px no-repeat;transition:background-size .7s .25s ease}
+.x-sh-row.on .x-sh-old s{background-size:100% 1.5px}
+.x-sh-oic,.x-sh-nic{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:12px}
+.x-sh-oic{background:#f1f5f9;color:#94a3b8}
+.x-sh-nic{background:#fff1ea;color:#ea580c}
+.x-sh-oic svg,.x-sh-nic svg{width:21px;height:21px}
+.x-sh-arr{position:relative;height:2px;margin:0 18px;background:repeating-linear-gradient(90deg,#fdba9b 0 6px,transparent 6px 11px)}
+.x-sh-arr::after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;border-top:2px solid #fb923c;border-right:2px solid #fb923c;transform:translateY(-50%) rotate(45deg)}
+.x-sh-arr i{position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#ff6c30;box-shadow:0 0 0 4px rgba(255,108,48,.18);opacity:0}
+.x-sh-row.on .x-sh-arr i{animation:xDot 2.6s ease-in-out .6s infinite}
+@keyframes xDot{0%{left:0;opacity:0}15%{opacity:1}80%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+.x-sh-new{display:flex;align-items:center;gap:16px;padding:14px 18px;border-radius:16px;background:#fff;border:1px solid #eef1f5;box-shadow:0 14px 30px -26px rgba(15,23,42,.45)}
+.x-sh-new>div{flex:1;min-width:0;display:flex;align-items:center;justify-content:space-between;gap:16px}
+.x-sh-new h3{margin:0;font-size:17px;font-weight:600;line-height:1.35;color:var(--ink)}
+.x-sh-pf{flex:none;display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:600;color:#334155;background:#f8fafc;border:1px solid #eef1f5;border-radius:10px;padding:7px 10px;white-space:nowrap}
+.x-sh-pf .ok{color:#16a34a}
+.x-pf-vid b{position:relative;width:54px;height:5px;border-radius:5px;background:#e2e8f0;overflow:hidden}
+.x-pf-vid b i{position:absolute;left:0;top:0;bottom:0;width:30%;border-radius:5px;background:#ff6c30}
+.x-sh-row.on .x-pf-vid b i{animation:wPlay 4s linear infinite}
+.x-pf-quiz em{font-style:normal;display:inline-flex;gap:3px}
+.x-pf-quiz em i{width:9px;height:9px;border-radius:3px;background:#e2e8f0}
+.x-sh-row.on .x-pf-quiz em i{animation:xTick 4s infinite}
+.x-sh-row.on .x-pf-quiz em i:nth-child(2){animation-delay:.2s}.x-sh-row.on .x-pf-quiz em i:nth-child(3){animation-delay:.4s}.x-sh-row.on .x-pf-quiz em i:nth-child(4){animation-delay:.6s}.x-sh-row.on .x-pf-quiz em i:nth-child(5){animation-delay:.8s}
+.x-pf-quiz em i.x{--c:#f87171}
+@keyframes xTick{0%,8%{background:#e2e8f0}14%,88%{background:var(--c,#22c55e)}100%{background:#e2e8f0}}
+.x-sh-row.on .x-pf-pay{animation:wToast 4.5s ease infinite}
+.x-pf-read .pdf{font-size:10px;font-weight:700;color:#fff;background:#ef4444;border-radius:4px;padding:2px 4px}
+.x-sh-row.on .x-pf-read .pdf{animation:xAttach 4s ease infinite}
+@keyframes xAttach{0%,10%{transform:translateX(-26px);opacity:0}30%,88%{transform:none;opacity:1}100%{transform:none;opacity:0}}
+.x-pf-grade span{padding:2px 7px;border-radius:6px;color:#64748b}
+.x-sh-row.on .x-pf-grade span{animation:xSeg 4.5s infinite}
+.x-sh-row.on .x-pf-grade span:nth-of-type(2){animation-delay:1.5s}.x-sh-row.on .x-pf-grade span:nth-of-type(3){animation-delay:3s}
+@keyframes xSeg{0%,33%{background:#fff1ea;color:#c2410c}34%,100%{background:none;color:#64748b}}
+.x-sh-new{opacity:.35;transform:translateX(-10px);transition:opacity .5s .45s,transform .5s .45s}
+.x-sh-row.on .x-sh-new{opacity:1;transform:none}
+html:not(.x-io) .x-sh-new{opacity:1;transform:none}
+html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
+@media (max-width:860px){
+  .x-sh-head{display:none}
+  .x-sh-row{grid-template-columns:1fr;gap:10px;padding:18px 0}
+  .x-sh-arr{width:2px;height:22px;margin:0 0 0 20px;background:repeating-linear-gradient(180deg,#fdba9b 0 5px,transparent 5px 9px)}
+  .x-sh-arr::after{right:auto;top:auto;bottom:-2px;left:50%;transform:translateX(-50%) rotate(135deg)}
+  .x-sh-arr i{display:none}
+  .x-sh-new{padding:14px}
+  .x-sh-new>div{flex-direction:column;align-items:flex-start;gap:10px}
+  .x-sh-new h3{font-size:16px}
+}
+
+/* already teaching online: three numbered stages, records flow down and get checked */
+.x-move .x-mv2{position:relative;display:grid;gap:22px;padding:28px 26px;border-radius:24px;background:linear-gradient(180deg,#fff7f2,#fff);border:1px solid #fde4d6}
+.x-mv2::before{content:"";position:absolute;left:44px;top:56px;bottom:90px;width:2px;background:repeating-linear-gradient(180deg,#fdba9b 0 6px,transparent 6px 11px)}
+.x-mv2 .x-pk{position:absolute;left:41px;width:8px;height:8px;border-radius:50%;background:#ff6c30;box-shadow:0 0 0 4px rgba(255,108,48,.16);top:56px;animation:xPk 3.6s linear infinite}
+.x-mv2 .x-pk:nth-of-type(2){animation-delay:1.2s}.x-mv2 .x-pk:nth-of-type(3){animation-delay:2.4s}
+@keyframes xPk{0%{top:56px;opacity:0}10%{opacity:1}90%{opacity:1}100%{top:calc(100% - 98px);opacity:0}}
+.x-st{position:relative;display:grid;grid-template-columns:38px 1fr;gap:16px;align-items:start}
+.x-st-n{position:relative;z-index:1;display:grid;place-items:center;width:38px;height:38px;border-radius:50%;background:#fff;border:2px solid #ff6c30;color:#ea580c;font-weight:700;font-size:15px}
+.x-st-l{margin:7px 0 10px;font-size:16px;font-weight:600;color:var(--ink)}
+.x-st-src{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.x-st-box{display:inline-flex;align-items:center;gap:8px;padding:9px 12px;border-radius:12px;background:#fff;border:1px solid #e6eaf0;font-size:13.5px;font-weight:600;color:#334155}
+.x-st-box svg{width:18px;height:18px;color:#64748b}
+.x-st-or{font-size:13px;color:#94a3b8}
+.x-st-card{padding:14px 16px;border-radius:14px;background:#fff;border:1px solid #e6eaf0;box-shadow:0 14px 30px -26px rgba(15,23,42,.45)}
+.x-st-items{display:flex;flex-wrap:wrap;gap:6px}
+.x-st-items span{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border-radius:20px;background:#f8fafc;border:1px solid #eef1f5;font-size:12.5px;font-weight:600;color:#475569}
+.x-st-items span::before{content:"";width:8px;height:8px;border-radius:50%;border:1.5px solid #cbd5e1;animation:xCk 6s infinite}
+.x-st-items span:nth-child(2)::before{animation-delay:.5s}.x-st-items span:nth-child(3)::before{animation-delay:1s}.x-st-items span:nth-child(4)::before{animation-delay:1.5s}
+@keyframes xCk{0%,10%{background:transparent;border-color:#cbd5e1}18%,90%{background:#22c55e;border-color:#22c55e}100%{background:transparent;border-color:#cbd5e1}}
+.x-st-bar{position:relative;height:6px;margin:12px 0 8px;border-radius:6px;background:#f1f5f9;overflow:hidden}
+.x-st-bar i{position:absolute;left:0;top:0;bottom:0;width:100%;border-radius:6px;background:linear-gradient(90deg,#ffb38f,#ff6c30);transform-origin:left;animation:xFill 6s ease-in-out infinite}
+@keyframes xFill{0%{transform:scaleX(0)}45%,90%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+.x-st-card small{display:block;font-size:12.5px;color:#64748b}
+.x-st-card small b{color:#334155}
+.x-st-dest .x-st-top{display:flex;align-items:center;gap:8px;padding-bottom:10px;margin-bottom:10px;border-bottom:1px solid #f1f5f9;font-size:13.5px;font-weight:600;color:var(--ink)}
+.x-st-dest .x-st-top i{width:8px;height:8px;border-radius:50%;background:#22c55e;animation:wPulse 1.6s infinite}
+.x-st-dest .x-st-top em{margin-left:auto;font-style:normal;font-size:11.5px;font-weight:700;color:#15803d;background:#dcfce7;border-radius:20px;padding:2px 9px}
+.x-st-dest ul{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 12px;margin:0;padding:0;list-style:none}
+.x-st-dest li{display:flex;align-items:center;gap:7px;font-size:13px;color:#334155}
+.x-st-dest li span{order:-1;display:grid;place-items:center;width:16px;height:16px;border-radius:50%;background:#dcfce7;color:#16a34a;font-size:10px;font-weight:700;animation:wPop 6s cubic-bezier(.3,1.4,.5,1) infinite;animation-delay:2.6s}
+.x-st-dest li:nth-child(2) span{animation-delay:2.8s}.x-st-dest li:nth-child(3) span{animation-delay:3s}.x-st-dest li:nth-child(4) span{animation-delay:3.2s}.x-st-dest li:nth-child(5) span{animation-delay:3.4s}.x-st-dest li:nth-child(6) span{animation-delay:3.6s}
+@media (max-width:600px){.x-move .x-mv2{padding:22px 16px}.x-mv2::before{left:34px}.x-mv2 .x-pk{left:31px}.x-st-dest ul{grid-template-columns:1fr 1fr}}
+
+/* for moodle users: your moodle in the middle, plugins connect to it */
+.v17{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center;max-width:1140px;margin:0 auto}
+.v17-hub{position:relative;aspect-ratio:1;max-width:480px;width:100%;margin:0 auto}
+.v17-hub svg.v17-ln{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.v17-ln line{stroke:#fdd5c1;stroke-width:.5;stroke-dasharray:1.4 1.2;animation:vFlow 1.6s linear infinite}
+@keyframes vFlow{to{stroke-dashoffset:-2.6}}
+.v17-ring{position:absolute;inset:12%;border-radius:50%;border:1px dashed #f1e4da}
+.v17-core{position:absolute;left:50%;top:50%;width:34%;aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;align-content:center;gap:4px;border-radius:28%;background:linear-gradient(150deg,#ff8a50,#ff6c30);color:#fff;text-align:center;box-shadow:0 24px 50px -20px rgba(255,108,48,.7)}
+.v17-core::after{content:"";position:absolute;inset:-10px;border-radius:32%;border:2px solid rgba(255,108,48,.35);animation:vRipple 2.4s ease-out infinite}
+@keyframes vRipple{0%{transform:scale(.9);opacity:1}100%{transform:scale(1.25);opacity:0}}
+.v17-core b{font-size:clamp(15px,2vw,20px);font-weight:700;line-height:1.15}
+.v17-core small{font-size:12px;opacity:.9}
+.v17-node{position:absolute;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:7px;padding:7px 12px 7px 8px;border-radius:12px;background:#fff;border:1px solid #e6eaf0;box-shadow:0 12px 26px -18px rgba(15,23,42,.45);font-size:13px;font-weight:600;color:#1e293b;white-space:nowrap;transition:border-color .2s,box-shadow .2s,transform .2s;animation:vLit 9s infinite}
+.v17-node i{display:grid;place-items:center;width:24px;height:24px;border-radius:8px;background:#fff1ea;color:#ea580c;font-style:normal}
+.v17-node i svg{width:14px;height:14px}
+.v17-node:nth-of-type(1){left:50%;top:7%}.v17-node:nth-of-type(2){left:86%;top:28%;animation-delay:1.5s}
+.v17-node:nth-of-type(3){left:86%;top:72%;animation-delay:3s}.v17-node:nth-of-type(4){left:50%;top:93%;animation-delay:4.5s}
+.v17-node:nth-of-type(5){left:14%;top:72%;animation-delay:6s}.v17-node:nth-of-type(6){left:14%;top:28%;animation-delay:7.5s}
+@keyframes vLit{0%,16%{border-color:#ff6c30;box-shadow:0 0 0 4px rgba(255,108,48,.14),0 12px 26px -18px rgba(15,23,42,.45)}20%,100%{border-color:#e6eaf0}}
+.v17-list{display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.v17-r{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:14px 16px;border-radius:16px;text-decoration:none;color:inherit;transition:background .2s}
+.v17-r:hover{background:#fff7f2}
+.v17-r .v17-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:12px;background:#fff1ea;color:#ea580c}
+.v17-r .v17-ic svg{width:21px;height:21px}
+.v17-r h3{margin:0;font-size:17px;font-weight:600;color:var(--ink)}
+.v17-r h3 span{margin-left:8px;font-size:12.5px;font-weight:600;color:#c2410c;background:#fff1ea;border-radius:20px;padding:2px 8px;vertical-align:2px}
+.v17-r p{margin:3px 0 0;font-size:14.5px;line-height:1.5;color:#475569}
+.v17-r>span:last-child{font-size:18px;color:#cbd5e1;transition:transform .2s,color .2s}
+.v17-r:hover>span:last-child{color:#ea580c;transform:translateX(4px)}
+.v17:has(.v17-list li:nth-child(1) .v17-r:hover) .v17-node:nth-of-type(1),
+.v17:has(.v17-list li:nth-child(2) .v17-r:hover) .v17-node:nth-of-type(2),
+.v17:has(.v17-list li:nth-child(3) .v17-r:hover) .v17-node:nth-of-type(3),
+.v17:has(.v17-list li:nth-child(4) .v17-r:hover) .v17-node:nth-of-type(4),
+.v17:has(.v17-list li:nth-child(5) .v17-r:hover) .v17-node:nth-of-type(5),
+.v17:has(.v17-list li:nth-child(6) .v17-r:hover) .v17-node:nth-of-type(6){animation:none;border-color:#ff6c30;transform:translate(-50%,-50%) scale(1.08);box-shadow:0 0 0 4px rgba(255,108,48,.14)}
+@media (max-width:980px){.v17{grid-template-columns:1fr;gap:28px}.v17-hub{max-width:420px}}
+@media (max-width:600px){.v17-node{font-size:11.5px;padding:5px 9px 5px 6px;gap:5px}.v17-node i{width:20px;height:20px}.v17-node:nth-of-type(2),.v17-node:nth-of-type(3){left:80%}.v17-node:nth-of-type(5),.v17-node:nth-of-type(6){left:20%}.v17-r{grid-template-columns:40px 1fr;padding:12px 6px}.v17-r>span:last-child{display:none}.v17-r h3 span{display:inline-block;margin:4px 0 0}}
+
+@media (prefers-reduced-motion:reduce){
+  .n-whos *,.x-shift *,.x-mv2 *,.x-mv2,.v17 *{animation:none!important;transition:none!important}
+  .x-mv2 .x-pk{display:none}
+}
+
 /* buttons: calmer size everywhere */
 .v7-btn{height:46px!important;padding:0 20px!important;font-size:15px!important;font-weight:600!important;border-radius:10px!important}
 .v7-btn svg{width:16px;height:16px}
@@ -2630,40 +2808,41 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <span class="eyebrow">Who it’s for</span>
         <h2>One teacher or a thousand. <span class="hl">Your own academy fits either.</span></h2>
       </div>
+      <p class="n-lead">Find the one that sounds like you. Each preview shows what your learners and staff see on day one, and the list shows what you get.</p>
       <div class="n-sw n-story">
         <div class="n-panels">
           <div class="n-panel on" id="np-edu">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>yourschool.edu/class-8</span></div><div class="n-mock-body"><div class="m-h"><div><small>Class 8 · Mathematics</small><b>This week</b></div><span class="m-pill">Parent view on</span></div>
+            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>yourschool.edu/class-8</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Class 8 · Mathematics</small><b>This week</b></div><span class="m-pill">Parent view on</span></div>
 <div class="m-g2"><div class="m-card m-vid"><div class="m-thumb"><span>▶</span></div><b>Fractions, lesson 3</b><small>Recorded · rewatch anytime</small></div>
 <div class="m-card"><small>Attendance</small><div class="m-big">94%</div><div class="m-bars"><i style="--h:70%"></i><i style="--h:85%"></i><i style="--h:60%"></i><i style="--h:95%"></i><i style="--h:90%"></i></div></div></div>
 <div class="m-card m-list"><small>Gradebook</small><p><span>Mathematics</span><em class="g">A</em></p><p><span>Science</span><em class="g">B+</em></p><p><span>Homework</span><em class="o">9 / 10 done</em></p></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Traditional Education</h3><p class="n-pi-who">For teachers, faculty &amp; academic coordinators</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Schools, colleges &amp; coaching centres</p><a href="education.html">Explore Traditional Education <span aria-hidden="true">→</span></a></div></div>
+            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><h3>Traditional Education</h3><p class="n-pi-who">For teachers, faculty &amp; academic coordinators</p><ul class="n-get" aria-label="What you get"><li>Recorded lessons students can rewatch</li><li>Attendance and gradebook in one place</li><li>A parent view for every student</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Schools, colleges &amp; coaching centres</p><a href="education.html">Explore Traditional Education <span aria-hidden="true">→</span></a></div></div>
           </div>
           <div class="n-panel" id="np-corp">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span></div><div class="n-mock-body"><div class="m-h"><div><small>Compliance training</small><b>This quarter</b></div><span class="m-pill dk">Export report</span></div>
+            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcompany.com</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Compliance training</small><b>This quarter</b></div><span class="m-pill dk">Export report</span></div>
 <div class="m-g2"><div class="m-card m-ring"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle class="v" cx="40" cy="40" r="32" style="--p:86"/></svg><div><div class="m-big">86%</div><small>Team completion</small></div></div>
 <div class="m-card m-list"><small>Courses</small><p><span>Data protection</span><em class="g">Done</em></p><p><span>Workplace safety</span><em class="g">Done</em></p><p><span>Code of conduct</span><em class="o">In progress</em></p></div></div>
 <div class="m-card m-team"><small>Teams</small><p><span>Sales</span><i style="--w:92%"></i></p><p><span>Operations</span><i style="--w:81%"></i></p><p><span>Support</span><i style="--w:74%"></i></p></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Corporate Training</h3><p class="n-pi-who">For HR, L&amp;D and Ops teams</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Companies &amp; organisations</p><a href="corporate-training.html">Explore Corporate Training <span aria-hidden="true">→</span></a></div></div>
+            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><h3>Corporate Training</h3><p class="n-pi-who">For HR, L&amp;D and Ops teams</p><ul class="n-get" aria-label="What you get"><li>Compliance courses assigned by team</li><li>Live completion tracking</li><li>Reports you can export for audits</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Companies &amp; organisations</p><a href="corporate-training.html">Explore Corporate Training <span aria-hidden="true">→</span></a></div></div>
           </div>
           <div class="n-panel" id="np-health">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span></div><div class="n-mock-body"><div class="m-h"><div><small>Certifications · Ward staff</small><b>Audit-ready</b></div><span class="m-pill">All records</span></div>
+            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourhospital.org</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Certifications · Ward staff</small><b>Audit-ready</b></div><span class="m-pill">All records</span></div>
 <div class="m-card m-list m-cert"><small>Staff certifications</small><p><span>Infection control</span><em class="g">Valid</em></p><p><span>Basic life support</span><em class="o">Renews in 30 days</em></p><p><span>Medication safety</span><em class="g">Valid</em></p><p><span>Fire safety</span><em class="g">Valid</em></p></div>
 <div class="m-card m-toast"><span class="m-bell">🔔</span><div><b>Reminder sent</b><small>To staff member and ward manager</small></div></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p class="n-pi-who">For clinical educators, compliance leads &amp; hospital admins</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Hospitals, clinics &amp; healthcare training providers</p><a href="healthcare.html">Explore Healthcare <span aria-hidden="true">→</span></a></div></div>
+            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><h3>Healthcare</h3><p class="n-pi-who">For clinical educators, compliance leads &amp; hospital admins</p><ul class="n-get" aria-label="What you get"><li>Staff certifications with expiry dates</li><li>Automatic renewal reminders</li><li>Audit-ready training records</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Hospitals, clinics &amp; healthcare training providers</p><a href="healthcare.html">Explore Healthcare <span aria-hidden="true">→</span></a></div></div>
           </div>
           <div class="n-panel" id="np-gov">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>portal.youragency.gov</span></div><div class="n-mock-body"><div class="m-h"><div><small>Programme application</small><b>Accessible by design</b></div><span class="m-pill">🔒 Secure</span></div>
+            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>portal.youragency.gov</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Programme application</small><b>Accessible by design</b></div><span class="m-pill">🔒 Secure</span></div>
 <div class="m-card m-a11y"><div><small>Text size</small><span class="m-aa"><i>A</i><i class="on">A</i><i>A</i></span></div><div><small>Language</small><span class="m-lang"><i class="on">English</i><i>हिन्दी</i></span></div></div>
 <div class="m-card m-form"><label>Full name<span></span></label><label>Mobile number<span></span></label><b class="m-btn">Submit securely</b></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government</h3><p class="n-pi-who">For agency L&amp;D leads, IT and procurement teams</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Public sector departments &amp; agencies</p><a href="government.html">Explore Government <span aria-hidden="true">→</span></a></div></div>
+            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><h3>Government</h3><p class="n-pi-who">For agency L&amp;D leads, IT and procurement teams</p><ul class="n-get" aria-label="What you get"><li>Accessible design and adjustable text size</li><li>Multiple languages</li><li>Secure forms and sign-in</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Public sector departments &amp; agencies</p><a href="government.html">Explore Government <span aria-hidden="true">→</span></a></div></div>
           </div>
           <div class="n-panel" id="np-npo">
-            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcause.org</span></div><div class="n-mock-body"><div class="m-h"><div><small>Volunteer onboarding</small><b>Spring programme</b></div><span class="m-pill">Works on any phone</span></div>
+            <div class="n-mock" aria-hidden="true"><div class="n-mock-bar"><i></i><i></i><i></i><span>learn.yourcause.org</span><em class="n-live">Live preview</em></div><div class="n-mock-body"><div class="m-h"><div><small>Volunteer onboarding</small><b>Spring programme</b></div><span class="m-pill">Works on any phone</span></div>
 <div class="m-g2"><div class="m-card"><small>Orientation</small><div class="m-big">24 <span>of 30</span></div><div class="m-prog"><i style="--w:80%"></i></div><small class="m-mut">volunteers finished</small></div>
 <div class="m-card m-list"><small>Modules</small><p><span>Welcome &amp; values</span><em class="g">✓</em></p><p><span>Safeguarding</span><em class="g">✓</em></p><p><span>Field basics</span><em class="o">Next</em></p></div></div>
 <div class="m-card m-avs"><small>New this week</small><div><i>A</i><i>R</i><i>S</i><i>M</i><i>K</i><em>+7</em></div></div></div></div>
-            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M1.5 19c.4-2 1.7-3.3 3.5-3.3M22.5 19c-.4-2-1.7-3.3-3.5-3.3"/></svg></span><h3>Nonprofits</h3><p class="n-pi-who">For program leads, volunteer coordinators &amp; small ops teams</p><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Nonprofits &amp; community organisations</p><a href="nonprofits.html">Explore Nonprofits <span aria-hidden="true">→</span></a></div></div>
+            <div class="n-panel-info"><span class="n-pi-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="7" r="3"/><circle cx="5" cy="10" r="2.2"/><circle cx="19" cy="10" r="2.2"/><path d="M7 20c.6-3.2 2.6-5 5-5s4.4 1.8 5 5M1.5 19c.4-2 1.7-3.3 3.5-3.3M22.5 19c-.4-2-1.7-3.3-3.5-3.3"/></svg></span><h3>Nonprofits</h3><p class="n-pi-who">For program leads, volunteer coordinators &amp; small ops teams</p><ul class="n-get" aria-label="What you get"><li>Volunteer onboarding courses</li><li>See who has finished</li><li>Works on any phone</li></ul><div class="n-panel-foot"><p><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16M16 9h2a2 2 0 0 1 2 2v10M2 21h20M8 7h4M8 11h4M8 15h4"/></svg>Nonprofits &amp; community organisations</p><a href="nonprofits.html">Explore Nonprofits <span aria-hidden="true">→</span></a></div></div>
           </div>
         </div>
       </div>
@@ -2694,35 +2873,14 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <span class="eyebrow">The shift</span>
         <h2>Same teaching. <span class="hl">A proper home.</span></h2>
       </div>
-      <div class="n-bento">
-        <article class="n-bt n-bt-video">
-          <div class="n-was"><s>Recordings on a drive or laptop</s></div>
-          <h3>Video lessons students can pause and resume</h3>
-          <div class="n-ui n-ui-video" aria-hidden="true">
-            <div class="n-vp"><span class="n-vp-play">▶</span><div class="n-vp-cap"><b>Lecture 4 · Trial balance</b><small>Resume from 12:40</small></div><div class="n-vp-bar"><s></s><i></i></div></div>
-            <div class="n-vp-list"><p class="done"><i>✓</i>Lecture 3 · Ledgers</p><p class="now"><i>▶</i>Lecture 4 · Trial balance</p><p><i>5</i>Lecture 5 · Final accounts</p></div>
-          </div>
-        </article>
-        <article class="n-bt n-bt-quiz">
-          <div class="n-was"><s>Paper tests and spreadsheets</s></div>
-          <h3>Online quizzes that mark themselves</h3>
-          <div class="n-ui n-ui-quiz" aria-hidden="true"><svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="32"/><circle class="v" cx="40" cy="40" r="32"/></svg><div><b>8<span>/10</span></b><small>✓ Marked automatically</small></div></div>
-        </article>
-        <article class="n-bt n-bt-pay">
-          <div class="n-was"><s>Forms, phone calls and cash</s></div>
-          <h3>Online enrolment and payment</h3>
-          <div class="n-ui n-ui-pay" aria-hidden="true"><div class="n-toast"><i>✓</i><div><b>Fee received</b><small>Enrolled in Batch B · just now</small></div></div><div class="n-toast n-toast-2"><i>✓</i><div><b>Fee received</b><small>Enrolled in Batch A · 2 min ago</small></div></div></div>
-        </article>
-        <article class="n-bt n-bt-read">
-          <div class="n-was"><s>Notes on WhatsApp and email</s></div>
-          <h3>Reading beside the lesson it belongs to</h3>
-          <div class="n-ui n-ui-read" aria-hidden="true"><div class="n-doc"><span class="pdf">PDF</span><div><b>Chapter 3 notes</b><small>Attached to Lecture 4</small></div></div><div class="n-doc"><span class="pdf">PDF</span><div><b>Worked examples</b><small>Attached to Lecture 4</small></div></div></div>
-        </article>
-        <article class="n-bt n-bt-grade">
-          <div class="n-was"><s>Results scattered across staff</s></div>
-          <h3>One gradebook for learners, teachers and parents</h3>
-          <div class="n-ui n-ui-grade" aria-hidden="true"><div class="n-tabs-s"><span class="on">Learners</span><span>Teachers</span><span>Parents</span></div><div class="n-gr"><span>Student A</span><i style="--w:92%"></i><b>A</b></div><div class="n-gr"><span>Student B</span><i style="--w:78%"></i><b>B+</b></div><div class="n-gr"><span>Student C</span><i style="--w:61%"></i><b>B</b></div></div>
-        </article>
+      <p class="x-sh-lead">Five everyday jobs: how most teachers handle them today, and how each one works in your own academy.</p>
+      <div class="x-shift">
+        <div class="x-sh-head" aria-hidden="true"><span>Before</span><span></span><span>With your academy</span></div>
+        <div class="x-sh-row"><div class="x-sh-old"><span class="x-sh-oic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M7 21h10M12 17v4"/></svg></span><s><span class="x-sr">Before: </span>Recordings on a drive or laptop</s></div><div class="x-sh-arr" aria-hidden="true"><i></i></div><div class="x-sh-new"><span class="x-sh-nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg></span><div><h3><span class="x-sr">Now: </span>Video lessons students can pause and resume</h3><span aria-hidden="true"><span class="x-sh-pf x-pf-vid">Resume from 12:40 <b><i></i></b></span></span></div></div></div>
+        <div class="x-sh-row"><div class="x-sh-old"><span class="x-sh-oic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg></span><s><span class="x-sr">Before: </span>Paper tests and spreadsheets</s></div><div class="x-sh-arr" aria-hidden="true"><i></i></div><div class="x-sh-new"><span class="x-sh-nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h9"/></svg></span><div><h3><span class="x-sr">Now: </span>Online quizzes that mark themselves</h3><span aria-hidden="true"><span class="x-sh-pf x-pf-quiz"><em><i></i><i></i><i class="x"></i><i></i><i></i></em>Marked automatically</span></span></div></div></div>
+        <div class="x-sh-row"><div class="x-sh-old"><span class="x-sh-oic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg></span><s><span class="x-sr">Before: </span>Forms, phone calls and cash</s></div><div class="x-sh-arr" aria-hidden="true"><i></i></div><div class="x-sh-new"><span class="x-sh-nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3><span class="x-sr">Now: </span>Online enrolment and payment</h3><span aria-hidden="true"><span class="x-sh-pf x-pf-pay"><span class="ok">✓</span>Fee received · enrolled</span></span></div></div></div>
+        <div class="x-sh-row"><div class="x-sh-old"><span class="x-sh-oic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-5A8 8 0 1 1 21 12z"/></svg></span><s><span class="x-sr">Before: </span>Notes on WhatsApp and email</s></div><div class="x-sh-arr" aria-hidden="true"><i></i></div><div class="x-sh-new"><span class="x-sh-nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h12v18H6a2 2 0 0 1-2-2z"/><path d="M8 7h6M8 11h6"/></svg></span><div><h3><span class="x-sr">Now: </span>Reading beside the lesson it belongs to</h3><span aria-hidden="true"><span class="x-sh-pf x-pf-read"><span class="pdf">PDF</span>Attached to lecture 4</span></span></div></div></div>
+        <div class="x-sh-row"><div class="x-sh-old"><span class="x-sh-oic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span><s><span class="x-sr">Before: </span>Results scattered across staff</s></div><div class="x-sh-arr" aria-hidden="true"><i></i></div><div class="x-sh-new"><span class="x-sh-nic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.4"/><path d="M3 20c.6-3.4 3-5 6-5s5.4 1.6 6 5M15 15.3c2.6-.4 5 1 5.6 4.7"/></svg></span><div><h3><span class="x-sr">Now: </span>One gradebook for learners, teachers and parents</h3><span aria-hidden="true"><span class="x-sh-pf x-pf-grade"><span>Learners</span><span>Teachers</span><span>Parents</span></span></span></div></div></div>
       </div>
       <p class="n-br">That sounds like a lot of work. It isn’t, for you.</p>
     </div>
@@ -2752,10 +2910,11 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <div class="x-path"><span class="x-path-n">A</span><div><h3>From another LMS</h3><p>We move courses, users, grades and certificates, check them record by record, and do a full trial run first. Scheduled around your term, with a rollback plan.</p><a class="x-arrow-link" href="lms-migration-upgrades.html">How migration works <span aria-hidden="true">→</span></a></div></div>
         <div class="x-path"><span class="x-path-n">B</span><div><h3>From videos and notes</h3><p>Recorded lectures, slides, PDFs and question papers become lessons, notes and quizzes. You upload your material, and we help you set up your first course.</p></div></div>
       </div>
-      <div class="x-move-vis" aria-hidden="true">
-        <div class="x-mv-row"><div class="x-mv-src"><small>Your old LMS</small><b>Current platform</b></div><div class="x-mv-src x-mv-files"><small>Your folder</small><span>Videos</span><span>Slides</span><span>PDFs</span><span>Question papers</span></div></div>
-        <div class="x-mv-flow"><span>Trial run · checked record by record</span></div>
-        <div class="x-mv-dest"><div class="x-mv-top"><i></i><b>academy.yourschool.com</b><em>Live</em></div><ul><li>Courses<span>✓</span></li><li>Users<span>✓</span></li><li>Grades<span>✓</span></li><li>Certificates<span>✓</span></li><li>Lessons<span>✓</span></li><li>Quizzes<span>✓</span></li></ul></div>
+      <div class="x-move-vis x-mv2" aria-hidden="true">
+        <i class="x-pk"></i><i class="x-pk"></i><i class="x-pk"></i>
+        <div class="x-st"><span class="x-st-n">1</span><div><p class="x-st-l">You share what you have</p><div class="x-st-src"><span class="x-st-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M3 8h18M8 21h8"/></svg> Your old LMS</span><span class="x-st-or">or</span><span class="x-st-box"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg> Videos, slides and PDFs</span></div></div></div>
+        <div class="x-st"><span class="x-st-n">2</span><div><p class="x-st-l">We move it and check every record</p><div class="x-st-card"><div class="x-st-items"><span>Courses</span><span>Users</span><span>Grades</span><span>Certificates</span></div><div class="x-st-bar"><i></i></div><small><b>Trial run first,</b> so nothing goes live untested</small></div></div></div>
+        <div class="x-st"><span class="x-st-n">3</span><div><p class="x-st-l">Your academy goes live</p><div class="x-st-card x-st-dest"><div class="x-st-top"><i></i>academy.yourschool.com<em>Live</em></div><ul><li>Courses<span>✓</span></li><li>Users<span>✓</span></li><li>Grades<span>✓</span></li><li>Certificates<span>✓</span></li><li>Lessons<span>✓</span></li><li>Quizzes<span>✓</span></li></ul></div></div></div>
       </div>
     </div>
   </section>
@@ -2848,13 +3007,21 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <h2>Already on Moodle? <span class="hl">Add only what’s missing.</span></h2>
       </div>
       <p class="v16-lead">Moodle teaches. Our plugins cover the rest of a student’s journey. <span>Live on thousands of Moodle sites.</span></p>
-      <div class="v16-cat">
-          <a class="v16-c" href="https://dualcube.com/product/moowoodle-pro/"><div class="v16-cv" aria-hidden="true"><div class="cv-flow"><span class="cv-chip">Order #1042 paid</span><i></i><span class="cv-chip ok">Enrolled in Moodle</span></div></div><div class="v16-b"><span class="v16-t">Enrolment</span><h3>MooWoodle</h3><p>A student buys a course and is enrolled automatically.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
-          <a class="v16-c" href="https://dualcube.com/product/moodle-stripe-payment-pro/"><div class="v16-cv" aria-hidden="true"><div class="cv-pay"><div class="cv-card"><span></span><b>•••• 4242</b></div><div class="cv-amt"><small>Course fee</small><b>Paid</b></div></div></div><div class="v16-b"><span class="v16-t">Payment</span><h3>Stripe Payment Pro</h3><p>Secure payments from students anywhere in the world.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
-          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-dnd"><span class="drag">Nucleus</span><span class="slot e">Drop here</span><span class="slot w">Mitochondria ✓</span></div></div><div class="v16-b"><span class="v16-t">Lessons</span><h3>Drag and Drop</h3><p>Interactive lessons, built without code.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
-          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-bars"><i style="--h:82%"></i><i style="--h:64%"></i><i class="lo" style="--h:28%"></i><i style="--h:71%"></i><i style="--h:90%"></i></div></div><div class="v16-b"><span class="v16-t">Assessment</span><h3>Quiz Analytics</h3><p>See exactly where students struggle.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
-          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-theme"><div class="cv-win"><span class="t"></span><span class="l"></span><span class="l s"></span><span class="btn"></span></div><div class="cv-sw"><i></i><i></i><i></i></div></div></div><div class="v16-b"><span class="v16-t">Experience</span><h3>Roshni Lite</h3><p>A clean, modern look for your Moodle.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
-          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-users"><span><i></i>Active</span><span class="off"><i></i>Inactive 2 yrs</span><span><i></i>Active</span></div></div><div class="v16-b"><span class="v16-t">Upkeep</span><h3>Inactive User Cleaner</h3><p>Keeps your platform fast as your community grows.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+      <div class="v17">
+        <div class="v17-hub" aria-hidden="true">
+          <svg class="v17-ln" viewBox="0 0 100 100" preserveAspectRatio="none"><line x1="50" y1="50" x2="50" y2="7"/><line x1="50" y1="50" x2="86" y2="28"/><line x1="50" y1="50" x2="86" y2="72"/><line x1="50" y1="50" x2="50" y2="93"/><line x1="50" y1="50" x2="14" y2="72"/><line x1="50" y1="50" x2="14" y2="28"/></svg>
+          <div class="v17-ring"></div>
+          <div class="v17-core"><b>Your<br>Moodle</b><small>+ what’s missing</small></div>
+          <span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></i>Enrolment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></i>Payment</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></i>Lessons</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></i>Analytics</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></i>Theme</span><span class="v17-node"><i><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></i>Cleanup</span>
+        </div>
+        <ul class="v17-list">
+          <li><a class="v17-r" href="https://dualcube.com/product/moowoodle-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M17 11l2 2 4-4"/></svg></span><div><h3>MooWoodle <span>Enrolment</span></h3><p>A student buys a course and is enrolled automatically.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/product/moodle-stripe-payment-pro/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><div><h3>Stripe Payment Pro <span>Payment</span></h3><p>Secure payments from students anywhere in the world.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4h6v6H9z"/><path d="M4 14h6v6H4zM14 14h6v6h-6" stroke-dasharray="2 2"/><path d="M12 10v2"/></svg></span><div><h3>Drag and Drop <span>Lessons</span></h3><p>Interactive lessons, built without code.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h16M7 16V9M12 16V5M17 16v-4"/></svg></span><div><h3>Quiz Analytics <span>Assessment</span></h3><p>See exactly where students struggle.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 0 0 18c1.5 0 2-1 2-2s-1-1.5-1-2.5 1-1.5 2-1.5h2a4 4 0 0 0 4-4c0-4.4-4-8-9-8z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></svg></span><div><h3>Roshni Lite <span>Experience</span></h3><p>A clean, modern look for your Moodle.</p></div><span aria-hidden="true">→</span></a></li>
+          <li><a class="v17-r" href="https://dualcube.com/moodle-plugins-themes/"><span class="v17-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></span><div><h3>Inactive User Cleaner <span>Upkeep</span></h3><p>Keeps your platform fast as your community grows.</p></div><span aria-hidden="true">→</span></a></li>
+        </ul>
       </div>
       <p class="v16-more"><a class="v16-all" href="https://dualcube.com/solutions/">Explore all products <span aria-hidden="true">→</span></a></p>
     </div>
@@ -2880,6 +3047,7 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
       <span>© DualCube. All rights reserved.</span>
       <span><a href="https://dualcube.com/privacy-policy/">Privacy policy</a><a href="https://dualcube.com/terms-and-condition/">Terms and conditions</a></span>
     </div>
+    <div class="sf-word" aria-hidden="true">DualCube</div>
   </div>
 </footer>
 
@@ -2957,5 +3125,6 @@ if(!('IntersectionObserver' in window)){p.forEach(function(x){x.classList.add('o
 var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');io.unobserve(e.target)}})},{threshold:.2});
 p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
 </script>
+<script>(function(){var r=document.querySelectorAll('.x-sh-row');if(!r.length)return;if(!('IntersectionObserver' in window)){r.forEach(function(e){e.classList.add('on')});return}document.documentElement.classList.add('x-io');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{threshold:.4});r.forEach(function(e){o.observe(e)})})();</script>
 </body>
 </html>
