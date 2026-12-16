@@ -1359,45 +1359,194 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 @media (max-width:640px){.v4-nums.v5-nums{row-gap:8px;padding:10px 4px}.v5-nums .z-stat{padding:6px 8px}.v5-nums .z-stat b{font-size:24px}.v5-nums .z-stat span{font-size:12.5px}}
 @media (prefers-reduced-motion:reduce){.v4-tags li,.v4-lap,.v4-phone,.v4-prog s{animation:none}}
 
-/* v6: hero with a background, numbers under the copy, slim logo row, flat audience cards */
-.v6-hero{background:linear-gradient(160deg,#eaf1fb 0%,#f5f8fd 52%,#fff6f1 100%);border-bottom:1px solid #e2e8f0;padding:56px 0 60px}
-.v6-hero::before{-webkit-mask-image:radial-gradient(700px 480px at 80% 45%,#000,transparent 75%);mask-image:radial-gradient(700px 480px at 80% 45%,#000,transparent 75%);opacity:.7}
-.v6-hero .z-hero-copy{max-width:560px}
-.v6-hero .btns{margin-top:28px}
-.v6-note{margin:16px 0 0;font-size:14px;color:var(--mut)}
-.v6-stats{display:grid;grid-template-columns:repeat(4,auto);justify-content:start;gap:0;margin:30px 0 0;padding-top:22px;border-top:1px solid #d7e0ec}
-.v6-st{padding:0 22px;border-left:1px solid #d7e0ec}
-.v6-st:first-child{padding-left:0;border-left:0}
-.v6-st dt{font-size:26px;font-weight:700;line-height:1.1;color:#0b2a55;font-variant-numeric:tabular-nums}
-.v6-st dd{margin:4px 0 0;font-size:12.5px;line-height:1.35;color:var(--mut);max-width:118px}
-.v6-hero .v4-show{padding-bottom:8px}
-.v6-hero .v4-lap{margin-left:0}
-.v6-trust{background:#fff;border-bottom:1px solid #e6eaf0;padding:16px 0}
-.v6-trust-in{display:flex;align-items:center;gap:28px}
-.v6-th{flex:none;max-width:210px;margin:0;font-size:12px;line-height:1.4;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:var(--mut)}
+
+/* ===== v7: navy hero, clear "what you get" card, audience bento, calmer type ===== */
+:root{--nv:#0b1d3a;--nv-2:#13294d;--sl:#475569;--sl-2:#64748b;--ln:#e2e8f0}
+/* readable body text, quieter headings */
+body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
+.lead{color:var(--sl)}
+.sec{padding:96px 0}
+.sec h2{font-weight:700;letter-spacing:-.02em}
+.sec h2 .hl{color:var(--sl-2)}
+.z-head{margin-bottom:48px}
+.eyebrow{font-weight:700}
+
+/* hero */
+.v7-hero{position:relative;overflow:hidden;background:var(--nv);color:#fff;padding:80px 0 88px}
+.v7-hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(620px 420px at 88% 18%,rgba(4,92,180,.5),transparent 70%),radial-gradient(520px 360px at 72% 115%,rgba(255,108,48,.22),transparent 70%)}
+.v7-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:56px 56px;-webkit-mask-image:linear-gradient(180deg,#000,transparent 90%);mask-image:linear-gradient(180deg,#000,transparent 90%)}
+.v7-hero-in{position:relative;z-index:1;display:grid;grid-template-columns:1.08fr .92fr;gap:64px;align-items:center}
+.v7-kick{display:inline-flex;align-items:center;gap:12px;margin:0;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#ffb38f}
+.v7-kick::before{content:"";width:28px;height:2px;border-radius:2px;background:#ff6c30}
+.v7-hero h1{margin:20px 0;font-size:clamp(40px,5vw,62px);line-height:1.06;letter-spacing:-.025em;font-weight:700;color:#fff}
+.v7-hero h1 em{font-style:normal;color:#ff8a57}
+.v7-lead{max-width:520px;margin:0;font-size:19px;line-height:1.6;color:#c7d2e3}
+.v7-btns{display:flex;flex-wrap:wrap;gap:14px;margin-top:36px}
+.v7-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 28px;border-radius:12px;font-size:16.5px;font-weight:700;white-space:nowrap;transition:background .2s,border-color .2s,transform .2s,box-shadow .2s}
+.v7-btn svg{width:18px;height:18px;transition:transform .2s}
+.v7-btn-p{background:#ff6c30;color:#fff;box-shadow:0 14px 30px -12px rgba(255,108,48,.85)}
+.v7-btn-p:hover{background:#f05a1c;color:#fff;transform:translateY(-2px)}
+.v7-btn-p:hover svg{transform:translateX(3px)}
+.v7-btn-g{border:1.5px solid rgba(255,255,255,.3);color:#fff}
+.v7-btn-g:hover{border-color:#fff;background:rgba(255,255,255,.07);color:#fff}
+.v7-proof{display:flex;flex-wrap:wrap;gap:10px 0;margin:44px 0 0;padding:0;list-style:none}
+.v7-proof li{padding:0 20px;border-left:1px solid rgba(255,255,255,.18);font-size:15px;color:#9fb0c8;white-space:nowrap}
+.v7-proof li:first-child{padding-left:0;border-left:0}
+.v7-proof b{margin-right:4px;font-size:20px;font-weight:700;color:#fff;font-variant-numeric:tabular-nums}
+
+/* hero card: what you get */
+.v7-card{justify-self:end;width:100%;max-width:500px;overflow:hidden;background:#fff;border-radius:18px;color:var(--ink);box-shadow:0 0 0 1px rgba(255,255,255,.08),0 40px 80px -30px rgba(0,0,0,.65)}
+.v7-card-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;background:#f1f5f9;border-bottom:1px solid var(--ln)}
+.v7-card-bar i{width:10px;height:10px;border-radius:50%;background:#cbd5e1}
+.v7-card-bar span{margin-left:10px;padding:4px 12px;border:1px solid var(--ln);border-radius:8px;background:#fff;font-size:12.5px;color:var(--sl)}
+.v7-card-h{display:flex;align-items:center;gap:12px;padding:20px 24px 4px}
+.v7-card-logo{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:var(--nv);color:#fff;font-weight:800;font-size:17px}
+.v7-card-h b{display:block;font-size:16px;font-weight:700}
+.v7-card-h small{display:block;font-size:12.5px;color:var(--sl-2)}
+.v7-card-h em{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:4px 10px;border-radius:99px;background:#e8f7ee;color:#15803d;font-style:normal;font-size:12px;font-weight:700}
+.v7-card-h em::before{content:"";width:7px;height:7px;border-radius:50%;background:#16a34a}
+.v7-card-t{margin:0;padding:16px 24px 4px;font-size:11.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--sl-2)}
+.v7-feat{margin:0;padding:0 16px 10px;list-style:none}
+.v7-feat li{display:flex;align-items:center;gap:14px;padding:13px 8px;border-top:1px solid #eef2f6}
+.v7-feat li:first-child{border-top:0}
+.v7-fi{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:11px;background:#fff3ec;color:#c2410c}
+.v7-feat li:nth-child(even) .v7-fi{background:#eaf1fb;color:#045cb4}
+.v7-fi svg{width:21px;height:21px}
+.v7-feat b{display:block;font-size:15px;font-weight:700;color:var(--ink)}
+.v7-feat small{display:block;margin-top:1px;font-size:13px;color:var(--sl-2)}
+.v7-feat .ok{display:grid;place-items:center;flex:none;width:22px;height:22px;margin-left:auto;border-radius:50%;background:#16a34a;color:#fff;font-style:normal;font-size:11px;font-weight:700}
+.v7-card-f{display:flex;justify-content:space-between;gap:12px;padding:14px 24px;border-top:1px solid var(--ln);background:#f8fafc;font-size:13.5px;font-weight:700;color:var(--nv)}
+.js .v7-feat li{opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s}
+.js .v7-card.in .v7-feat li{opacity:1;transform:none}
+.js .v7-card.in .v7-feat li:nth-child(2){transition-delay:.12s}.js .v7-card.in .v7-feat li:nth-child(3){transition-delay:.24s}.js .v7-card.in .v7-feat li:nth-child(4){transition-delay:.36s}
+
+/* client logos */
+.v6-trust{padding:18px 0;border-bottom:1px solid #e6eaf0;background:#fff}
+.v6-trust-in{display:flex;align-items:center;gap:32px}
+.v6-th{flex:none;max-width:220px;margin:0;font-size:12px;line-height:1.45;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sl-2)}
 .v6-trust .z-mq{flex:1;min-width:0}
-.v6-trust .z-mq ul{gap:44px;padding-right:44px}
-.v6-trust .z-mq li{height:44px}
-.v6-trust .z-mq img{height:34px}
-.v6-paths{background:#f6f8fb}
-.v6-aud{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.v6-a{grid-column:span 2;display:flex;flex-direction:column;background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:26px 24px 22px}
-.v6-a:nth-child(n+4){grid-column:span 3}
-.v6-a-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:10px;background:#e8eef8;color:#0b2a55}
-.v6-a-ic svg{width:22px;height:22px}
-.v6-a h3{margin:18px 0 6px;font-size:19px;font-weight:700;color:var(--ink)}
-.v6-a p{margin:0 0 16px;font-size:15px;line-height:1.5;color:var(--ink-2)}
-.v6-a ul{list-style:none;margin:0 0 20px;padding:16px 0 0;border-top:1px solid #edf1f6;display:grid;gap:8px}
-.v6-a li{display:flex;gap:10px;align-items:baseline;font-size:14.5px;color:var(--ink-2)}
-.v6-a li::before{content:"";flex:none;width:6px;height:6px;border-radius:50%;background:var(--o);transform:translateY(-2px)}
-.v6-a-go{margin-top:auto;align-self:flex-start;font-size:15px;font-weight:700;color:#0b2a55;text-decoration:none;border-bottom:2px solid transparent;transition:border-color .2s,color .2s}
-.v6-a-go span{display:inline-block;transition:transform .2s}
-.v6-a:hover{border-color:#c9d5e6}
-.v6-a-go:hover{color:var(--o-dd);border-color:var(--o)}.v6-a-go:hover span{transform:translateX(3px)}
-.v6-paths .bridge{margin-top:32px}
-@media (max-width:1080px){.v6-hero .z-hero-copy{max-width:none}.v6-aud{grid-template-columns:1fr 1fr}.v6-a,.v6-a:nth-child(n+4){grid-column:auto}.v6-a:last-child{grid-column:1/-1}}
-@media (max-width:640px){.v6-hero{padding:36px 0 40px}.v6-stats{grid-template-columns:1fr 1fr;row-gap:16px}.v6-st:nth-child(3){padding-left:0;border-left:0}.v6-st{padding:0 14px}.v6-st dd{max-width:none}.v6-trust-in{flex-direction:column;align-items:stretch;gap:10px}.v6-th{max-width:none;text-align:center;font-size:11px}.v6-aud{grid-template-columns:1fr}}
+.v6-trust .z-mq ul{gap:48px;padding-right:48px}
+.v6-trust .z-mq li{height:48px}
+.v6-trust .z-mq img{height:36px}
+
+/* who it's for */
+.v7-paths{background:#f5f7fb}
+.v7-ph{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:end;margin-bottom:44px}
+.v7-ph h2{margin:14px 0 0}
+.v7-ph p{margin:0;font-size:17px;line-height:1.6;color:var(--sl)}
+.v7-ph-link{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:15.5px;font-weight:700;color:var(--nv);border-bottom:2px solid #ffc7ad;padding-bottom:2px}
+.v7-ph-link svg{width:16px;height:16px;transition:transform .2s}
+.v7-ph-link:hover{border-color:#ff6c30;color:var(--nv)}.v7-ph-link:hover svg{transform:translateX(3px)}
+.v7-aud{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:18px}
+.v7-a{position:relative;display:flex;flex-direction:column;padding:26px;border:1px solid var(--ln);border-radius:18px;background:#fff;transition:border-color .2s,transform .25s,box-shadow .25s}
+.v7-a:hover{border-color:#b9c7db;transform:translateY(-3px);box-shadow:0 22px 44px -26px rgba(11,29,58,.4)}
+.v7-a-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
+.v7-a-ic{display:grid;place-items:center;flex:none;width:50px;height:50px;border-radius:13px;background:#eaf1fb;color:var(--nv)}
+.v7-a-ic svg{width:24px;height:24px}
+.v7-a-go{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid var(--ln);border-radius:50%;color:var(--nv);transition:background .2s,border-color .2s,color .2s}
+.v7-a-go svg{width:16px;height:16px}
+.v7-a:hover .v7-a-go{border-color:#ff6c30;background:#ff6c30;color:#fff}
+.v7-a h3{margin:20px 0 6px;font-size:20px;font-weight:700;line-height:1.3}
+.v7-a h3 a{color:var(--ink)}
+.v7-a h3 a::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.v7-a h3 a:focus-visible{outline:none}
+.v7-a:focus-within{outline:2px solid #ff6c30;outline-offset:3px}
+.v7-a p{margin:0 0 18px;font-size:15px;line-height:1.55;color:var(--sl)}
+.v7-a ul{display:grid;gap:9px;margin:auto 0 0;padding:16px 0 0;border-top:1px solid #edf1f6;list-style:none}
+.v7-a li{display:flex;align-items:baseline;gap:10px;font-size:14.5px;color:#334155}
+.v7-a li::before{content:"✓";flex:none;font-size:12px;font-weight:800;color:#ff6c30}
+/* featured card */
+.v7-big{grid-row:span 2;padding:32px;border-color:var(--nv);background:var(--nv);color:#fff;overflow:hidden}
+.v7-big::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px 300px at 100% 0%,rgba(4,92,180,.55),transparent 70%)}
+.v7-big>*{position:relative}
+.v7-big .v7-a-ic{background:rgba(255,255,255,.1);color:#fff}
+.v7-a-tag{padding:6px 12px;border:1px solid rgba(255,255,255,.2);border-radius:99px;font-size:12.5px;font-weight:600;color:#c7d2e3}
+.v7-big h3{margin-top:24px;font-size:26px}
+.v7-big h3 a{color:#fff}
+.v7-big p{font-size:16px;color:#c7d2e3}
+.v7-big ul{margin:0;border-top-color:rgba(255,255,255,.12)}
+.v7-big li{font-size:15px;color:#e2e8f0}
+.v7-big li::before{color:#ff8a57}
+.v7-gb{margin:24px 0 22px;padding:6px 16px 8px;border-radius:14px;background:#fff;color:var(--ink);box-shadow:0 24px 40px -24px rgba(0,0,0,.6)}
+.v7-gb-h{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eef2f6;font-size:13.5px}
+.v7-gb-h b{font-weight:700}
+.v7-gb-h em{padding:3px 9px;border-radius:99px;background:#eaf1fb;color:#045cb4;font-style:normal;font-size:11.5px;font-weight:700}
+.v7-gb-r{display:flex;justify-content:space-between;align-items:center;padding:9px 0;font-size:13.5px;color:var(--sl)}
+.v7-gb-r+.v7-gb-r{border-top:1px solid #f1f5f9}
+.v7-gb-r b{min-width:34px;padding:2px 8px;border-radius:7px;background:#e8f7ee;color:#15803d;font-size:12.5px;font-weight:800;text-align:center}
+.v7-gb-r b.n{background:#fff3ec;color:#c2410c}
+.v7-a-more{display:inline-flex;align-items:center;gap:8px;margin-top:auto;font-size:15.5px;font-weight:700;color:#fff}
+.v7-a-more svg{width:16px;height:16px;transition:transform .2s}
+.v7-big:hover .v7-a-more svg{transform:translateX(4px)}
+.v7-big:hover{border-color:var(--nv)}
+
+/* final call: navy, to close the page the way the hero opens it */
+.z-cta .z-cta-in{background:var(--nv);border-color:var(--nv);color:#fff}
+.z-cta .z-cta-in::before{opacity:.15}
+.z-cta .z-cta-copy h2{color:#fff}
+.z-cta .z-cta-copy p{color:#c7d2e3}
+.z-cta .btn-w{background:#ff6c30;color:#fff;font-weight:700}
+.z-cta .btn-w:hover{background:#f05a1c}
+.z-cta .btn-ow{border-color:rgba(255,255,255,.35);color:#fff;font-weight:600}
+
+@media (max-width:1080px){
+  .v7-hero-in{grid-template-columns:1fr;gap:48px}
+  .v7-card{justify-self:start;max-width:560px}
+  .v7-ph{grid-template-columns:1fr;gap:16px}
+  .v7-aud{grid-template-columns:1fr 1fr}
+  .v7-big{grid-row:auto;grid-column:1/-1}
+}
+@media (max-width:640px){
+  .sec{padding:68px 0}
+  .v7-hero{padding:48px 0 56px}
+  .v7-lead{font-size:17px}
+  .v7-btn{width:100%}
+  .v7-proof{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .v7-proof li,.v7-proof li:first-child{padding:0;border:0}
+  .v7-card-h,.v7-card-t,.v7-card-f{padding-left:18px;padding-right:18px}
+  .v7-feat{padding:0 10px 8px}
+  .v6-trust-in{flex-direction:column;align-items:stretch;gap:10px}
+  .v6-th{max-width:none;text-align:center;font-size:11px}
+  .v7-aud{grid-template-columns:1fr}
+  .v7-big{padding:26px}
+}
+.z-sl-body .sl-k::before{display:none}
+.sec .z-head h2 .hl,.z-teach .z-head h2 .hl{color:var(--sl-2);-webkit-text-fill-color:currentColor;background:none}
+@media (prefers-reduced-motion:reduce){.js .v7-feat li{opacity:1;transform:none;transition:none}}
+
+/* v7.1: light hero and lighter accents; dark navy only in the footer */
+.v7-hero{background:linear-gradient(180deg,#f3f7fd 0%,#f8fafd 60%,#fff 100%);color:var(--ink);border-bottom:1px solid #e6eaf0}
+.v7-hero::before{background:radial-gradient(620px 420px at 85% 20%,rgba(4,92,180,.10),transparent 70%),radial-gradient(520px 360px at 70% 110%,rgba(255,108,48,.10),transparent 70%)}
+.v7-hero::after{background-image:linear-gradient(rgba(15,23,42,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(15,23,42,.045) 1px,transparent 1px)}
+.v7-kick{color:#c2410c}
+.v7-hero h1{color:var(--ink)}
+.v7-hero h1 em{color:#ff6c30}
+.v7-lead{color:var(--sl)}
+.v7-btn-p{box-shadow:0 12px 26px -14px rgba(255,108,48,.9)}
+.v7-btn-g{border-color:#cbd5e1;color:var(--nv);background:#fff}
+.v7-btn-g:hover{border-color:var(--nv);background:#fff;color:var(--nv)}
+.v7-proof li{border-left-color:#d7e0ec;color:var(--sl-2)}
+.v7-proof b{color:var(--ink)}
+.v7-card{box-shadow:0 0 0 1px #e2e8f0,0 30px 60px -32px rgba(11,29,58,.35)}
+.v7-big{background:#eef3fa;border-color:#d9e3f0;color:var(--ink)}
+.v7-big::before{background:radial-gradient(420px 300px at 100% 0%,rgba(4,92,180,.10),transparent 70%)}
+.v7-big .v7-a-ic{background:#fff;color:var(--nv)}
+.v7-a-tag{border-color:#cdd9ea;background:#fff;color:var(--sl)}
+.v7-big h3 a{color:var(--ink)}
+.v7-big p{color:var(--sl)}
+.v7-big ul{border-top-color:#d9e3f0}
+.v7-big li{color:#334155}
+.v7-big li::before{color:#ff6c30}
+.v7-big:hover{border-color:#b9c7db}
+.v7-gb{box-shadow:0 18px 34px -24px rgba(11,29,58,.4)}
+.v7-a-more{color:var(--nv)}
+.z-cta .z-cta-in{background:#f3f7fd;border-color:#dfe7f2;color:var(--ink)}
+.z-cta .z-cta-copy h2{color:var(--ink);font-weight:700;letter-spacing:-.02em}
+.z-cta .z-cta-copy p{color:var(--sl)}
+.z-cta .btn-ow{border-color:#cbd5e1;color:var(--nv);background:#fff}
+.z-cta .btn-ow:hover{border-color:var(--nv)}
 </style>
+<link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
 <body>
 
@@ -1450,43 +1599,35 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 
 <main id="top">
 
-  <!-- 1. Hero: one message, one picture -->
-  <section class="z-hero v3-hero v4-hero v6-hero">
-    <div class="wrap z-hero-in">
-      <div class="z-hero-copy">
-        <span class="eyebrow">Online learning platforms, built for educators</span>
-        <h1>Your knowledge deserves more than <span class="hl">a classroom.</span></h1>
-        <p class="lead">Give it an online academy of its own. We build it, brand it and run it for you.</p>
-        <div class="btns">
-          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p v5-cta">Book a free 30-minute call <span aria-hidden="true">→</span></a>
-          <a href="#paths" class="v5-link">Find my path <span aria-hidden="true">↓</span></a>
+  <!-- 1. Hero: one promise, one clear picture of what you get -->
+  <section class="v7-hero">
+    <div class="wrap v7-hero-in">
+      <div class="v7-copy">
+        <p class="v7-kick">Online learning platforms for educators</p>
+        <h1>Your knowledge deserves more than <em>a classroom.</em></h1>
+        <p class="v7-lead">We build your own online academy, put your name on it and run it for you. You just teach.</p>
+        <div class="v7-btns">
+          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="v7-btn v7-btn-p">Book a free 30-minute call <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+          <a href="#paths" class="v7-btn v7-btn-g">See who it’s for</a>
         </div>
-        <p class="v6-note">Live in days · No upfront payment</p>
-        <dl class="v6-stats" aria-label="DualCube in numbers">
-          <div class="v6-st"><dt>12+</dt><dd>Years building LMS platforms</dd></div>
-          <div class="v6-st"><dt>600+</dt><dd>Educators using our solutions</dd></div>
-          <div class="v6-st"><dt>30+</dt><dd>Countries served</dd></div>
-          <div class="v6-st"><dt>35k+</dt><dd>Learners on DualCube platforms</dd></div>
-        </dl>
+        <ul class="v7-proof" aria-label="DualCube in numbers"><li><b>12+</b> years</li><li><b>600+</b> educators</li><li><b>30+</b> countries</li><li><b>35k+</b> learners</li></ul>
       </div>
-      <div class="v4-show" role="img" aria-label="Sample of your own online academy: a website with your name, logo and domain, and course cards learners can enrol in.">
-        <div class="v4-lap" aria-hidden="true">
-          <div class="v4-bar"><i></i><i></i><i></i><span><b>🔒</b>academy.yourschool.com</span></div>
-          <div class="v4-nav"><span class="v4-logo"><i>Y</i>Your School Academy</span><span class="v4-links"><em>Courses</em><em>Live classes</em><em class="v4-in">Sign in</em></span></div>
-          <div class="v4-ban">
-            <div><small>New term · Enrolments open</small><b>Learn at your own pace, from anywhere.</b><span class="v4-cta">Enrol now</span></div>
-          </div>
-          <div class="v4-crs">
-            <div class="v4-c"><i class="t1"></i><b>Financial Accounting</b><small>12 lessons · Certificate</small></div>
-            <div class="v4-c"><i class="t2"></i><b>Business English</b><small>8 lessons · Live class</small></div>
-            <div class="v4-c"><i class="t3"></i><b>Data Literacy</b><small>10 lessons · Quizzes</small></div>
-          </div>
-        </div>
+      <div class="v7-card" role="img" aria-label="What you get: your own academy website with your name, logo and domain; courses, videos and quizzes; online payments straight to you; certificates and progress reports. Live in days, with no upfront payment.">
+        <div class="v7-card-bar" aria-hidden="true"><i></i><i></i><i></i><span>academy.yourschool.com</span></div>
+        <div class="v7-card-h" aria-hidden="true"><span class="v7-card-logo">Y</span><span><b>Your School Academy</b><small>Your own online academy</small></span><em>Live</em></div>
+        <p class="v7-card-t" aria-hidden="true">Everything included</p>
+        <ul class="v7-feat" aria-hidden="true">
+          <li><span class="v7-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span><span><b>Your name, logo and domain</b><small>It looks and feels like your school</small></span><i class="ok">✓</i></li>
+          <li><span class="v7-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M10 8.5v5l4-2.5z"/><path d="M8 21h8"/></svg></span><span><b>Courses, videos and quizzes</b><small>Learners study on any device</small></span><i class="ok">✓</i></li>
+          <li><span class="v7-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span><b>Students pay you online</b><small>Money goes straight to you</small></span><i class="ok">✓</i></li>
+          <li><span class="v7-fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span><span><b>Certificates and reports</b><small>See every learner’s progress</small></span><i class="ok">✓</i></li>
+        </ul>
+        <div class="v7-card-f" aria-hidden="true"><span>⏱ Live in days</span><span>No upfront payment</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 2. Trust: one slim row of client logos -->
+  <!-- Trust: one slim row of client logos -->
   <section class="v6-trust" aria-label="Our clients">
     <div class="wrap v6-trust-in">
       <p class="v6-th">Trusted by schools, academies and companies in 30+ countries</p>
@@ -1494,52 +1635,90 @@ html:not(.js) .z-panel:not(:first-child){display:none}
     </div>
   </section>
 
-  <!-- 3. Who it's for: pick your world, see what you get -->
-  <section class="sec z-paths v6-paths" id="paths">
+  <!-- 2. Who it's for: find your world -->
+  <section class="sec v7-paths" id="paths">
     <div class="wrap">
-      <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">01</em>Who it’s for</span>
-        <h2>Whatever you teach, <span class="hl">the story starts the same way.</span></h2>
-        <p class="lead">Great teaching, stuck inside four walls. Find your world below. Each one has its own platform, pricing and examples.</p>
+      <div class="v7-ph">
+        <div>
+          <span class="eyebrow">Who it’s for</span>
+          <h2>Whatever you teach, <span class="hl">the story starts the same way.</span></h2>
+        </div>
+        <div>
+          <p>Great teaching, stuck inside four walls. Find your world: each one has its own platform, pricing and examples.</p>
+          <a class="v7-ph-link" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Not sure which fits? Book a free call <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></a>
+        </div>
       </div>
-      <div class="v6-aud">
-        <article class="v6-a">
-          <span class="v6-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span>
-          <h3>Schools and colleges</h3>
-          <p>Rewatchable classes. Gradebooks parents can read.</p>
+      <div class="v7-aud">
+        <article class="v7-a v7-big">
+          <div class="v7-a-top"><span class="v7-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span class="v7-a-tag">Schools · colleges · universities</span></div>
+          <h3><a href="education.html">Schools and colleges</a></h3>
+          <p>Rewatchable classes, homework online and gradebooks parents can actually read.</p>
           <ul><li>Recorded classes students can rewatch</li><li>Gradebooks parents can read</li><li>Homework and class tests online</li></ul>
-          <a class="v6-a-go" href="education.html">See the platform <span aria-hidden="true">→</span></a>
+          <div class="v7-gb" aria-hidden="true">
+            <div class="v7-gb-h"><b>Gradebook · Class 8</b><em>Parent view</em></div>
+            <div class="v7-gb-r"><span>Mathematics</span><b>A</b></div>
+            <div class="v7-gb-r"><span>Science</span><b>B+</b></div>
+            <div class="v7-gb-r"><span>Homework</span><b class="n">9 / 10 done</b></div>
+          </div>
+          <span class="v7-a-more" aria-hidden="true">See the platform <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span>
         </article>
-        <article class="v6-a">
-          <span class="v6-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span>
-          <h3>Coaching centres</h3>
+        <article class="v7-a">
+          <div class="v7-a-top"><span class="v7-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span class="v7-a-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div>
+          <h3><a href="education.html">Coaching centres</a></h3>
           <p>Students enrol and pay online, on their own.</p>
-          <ul><li>Students enrol and pay online</li><li>Video lessons, tests and notes</li><li>See who is falling behind</li></ul>
-          <a class="v6-a-go" href="education.html">See the platform <span aria-hidden="true">→</span></a>
+          <ul><li>Online enrolment and payment</li><li>Video lessons, tests and notes</li><li>See who is falling behind</li></ul>
         </article>
-        <article class="v6-a">
-          <span class="v6-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span>
-          <h3>Companies</h3>
+        <article class="v7-a">
+          <div class="v7-a-top"><span class="v7-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span class="v7-a-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div>
+          <h3><a href="corporate-training.html">Companies</a></h3>
           <p>Training that gets finished, and proof that it did.</p>
           <ul><li>Compliance training people finish</li><li>Team completion at a glance</li><li>Reports ready to export</li></ul>
-          <a class="v6-a-go" href="corporate-training.html">See the platform <span aria-hidden="true">→</span></a>
         </article>
-        <article class="v6-a">
-          <span class="v6-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span>
-          <h3>Healthcare</h3>
+        <article class="v7-a">
+          <div class="v7-a-top"><span class="v7-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span class="v7-a-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div>
+          <h3><a href="healthcare.html">Healthcare</a></h3>
           <p>Audit-ready records. Renewals that never slip.</p>
-          <ul><li>Every certification tracked</li><li>Reminders before renewals are due</li><li>Audit-ready records</li></ul>
-          <a class="v6-a-go" href="healthcare.html">See the platform <span aria-hidden="true">→</span></a>
+          <ul><li>Every certification tracked</li><li>Reminders before renewals</li><li>Audit-ready records</li></ul>
         </article>
-        <article class="v6-a">
-          <span class="v6-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span>
-          <h3>Government and nonprofits</h3>
+        <article class="v7-a">
+          <div class="v7-a-top"><span class="v7-a-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21v-7M15 21v-7M2 10l10-6 10 6z"/></svg></span><span class="v7-a-go" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10h12M11 5l5 5-5 5"/></svg></span></div>
+          <h3><a href="government.html">Government and nonprofits</a></h3>
           <p>Secure, accessible portals for everyone you serve.</p>
           <ul><li>Larger text and local languages</li><li>Secure application forms</li><li>Works on any phone</li></ul>
-          <a class="v6-a-go" href="government.html">See the platform <span aria-hidden="true">→</span></a>
         </article>
       </div>
-      <a class="bridge" href="#learners">Different rooms, same goal: better learning. Here is what your students get.<span aria-hidden="true">↓</span></a>
+    </div>
+  </section>
+
+  <!-- 6. The solution: build, earn, run -->
+  <section class="sec z-sol" id="solution">
+    <div class="wrap">
+      <div class="z-head ">
+        <span class="eyebrow">The solution</span>
+        <h2>Your own online academy. <span class="hl">Built, branded and run for you.</span></h2>
+        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s how it comes together.</p>
+      </div>
+      <div class="z-pipe">
+        <svg class="z-pipe-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M60 10 H940"/><circle r="6" cy="10"><animate attributeName="cx" values="60;940" dur="4.5s" repeatCount="indefinite"/></circle></svg>
+        <div class="z-sl on"><span class="z-sl-n">01</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your academy <i>Your brand</i></div>
+            <div class="sl-brandbar"><span class="sl-logo"></span>youracademy.com</div>
+            <div class="sl-sws"><i style="background:#ff6c30"></i><i style="background:#045cb4"></i><i style="background:#0f9d63"></i></div>
+            <div class="sl-lines"><i></i><i></i></div>
+          </div></div><div class="z-sl-body"><div class="sl-k"><b>Build</b></div><h3>Your platform</h3><p>Designed around how you teach, with your name, logo and colours on every page.</p></div></div>
+        <div class="z-sl"><span class="z-sl-n">02</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your store <i>New sale</i></div>
+            <div class="sl-flow"><span>Finds course</span><b>→</b><span>Pays you</span><b>→</b><span class="sl-ok">Lesson one</span></div>
+            <div class="sl-note">New student enrolled <em>0% commission</em></div>
+          </div></div><div class="z-sl-body"><div class="sl-k"><b>Earn</b></div><h3>Your store</h3><p>Students pay you directly and get access instantly. No middleman. You keep every payment.</p></div></div>
+        <div class="z-sl"><span class="z-sl-n">03</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
+            <div class="sl-ui-h">Your dashboard <i><span class="sl-live"></span>Live</i></div>
+            <div class="sl-row sl-r1"><span>Student A</span><div class="sl-bar"><i></i></div><span class="sl-tag">Flying</span></div>
+            <div class="sl-row sl-r2"><span>Student B</span><div class="sl-bar"><i></i></div><span class="sl-tag">Stuck</span></div>
+            <div class="sl-row sl-r3"><span>Student C</span><div class="sl-bar"><i></i></div><span class="sl-tag">Nudge</span></div>
+          </div></div><div class="z-sl-body"><div class="sl-k"><b>Run</b></div><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div></div>
+      </div>
+      <p class="fit"><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Right for you if you offer courses online and would rather teach than manage software.</p>
     </div>
   </section>
 
@@ -1547,7 +1726,7 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   <section class="sec z-learn v3-learn" id="learners">
     <div class="wrap">
       <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">02</em>For learners</span>
+        <span class="eyebrow">For learners</span>
         <h2>Learning that <span class="hl">fits around their lives.</span></h2>
         <p class="lead">Your lectures, class tests and homework become video lessons, quizzes and assignments. Students learn from any device, at any hour, and pick up where they left off.</p>
       </div>
@@ -1559,7 +1738,6 @@ html:not(.js) .z-panel:not(:first-child){display:none}
         <div class="z-step v3-st"><div class="v3-t"><span class="z-dot">4</span><time>11:00 pm</time></div><div class="v3-v v3-qz"><div class="v3-qz-h"><span>Quiz</span><b>Question 3 of 10</b></div><div class="v3-qz-o">Debit</div><div class="v3-qz-o ok">Credit<em>✓</em></div><div class="v3-qz-o">Neither</div><div class="v3-qz-s">Score so far <b>3 / 3</b></div></div><h3>Quizzes and assignments</h3><p>Class tests become quizzes. Homework becomes assignments, submitted online.</p></div>
       </div>
       <span class="scene-cap">A sample evening for one learner</span>
-      <a class="bridge" href="#teachers">And on your side of the screen?<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -1568,7 +1746,7 @@ html:not(.js) .z-panel:not(:first-child){display:none}
     <div class="z-teach-bg" aria-hidden="true"></div>
     <div class="wrap">
       <div class="z-head z-head-dark">
-        <span class="eyebrow"><em class="z-n">03</em>For teachers and administrators</span>
+        <span class="eyebrow">For teachers and administrators</span>
         <h2>Run every course <span class="hl">from one dashboard.</span></h2>
         <p class="lead">Enrolments, payments and progress in one place. See who is moving ahead, who is stuck and who needs a nudge, before it becomes a problem.</p>
       </div>
@@ -1614,40 +1792,6 @@ html:not(.js) .z-panel:not(:first-child){display:none}
       </div>
       <span class="scene-cap">Sample dashboard</span>
       <div class="z-tfs"><div class="z-tf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg></span><h3>Progress at a glance</h3><p>Who’s flying, who’s stuck, who needs a nudge: it’s all there.</p></div><div class="z-tf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><h3>Gradebooks and reports</h3><p>Gradebooks parents can actually read, and compliance records you can prove.</p></div><div class="z-tf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><h3>Direct payments</h3><p>Students pay you directly and get access instantly. No middleman.</p></div><div class="z-tf"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10 21a2 2 0 0 0 4 0"/></svg></span><h3>Renewal reminders</h3><p>Audit-ready records and renewal reminders that never slip through.</p></div></div>
-      <a class="bridge" href="#solution">One platform, built around your institution. Here is how.<span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <!-- 6. The solution: build, earn, run -->
-  <section class="sec z-sol" id="solution">
-    <div class="wrap">
-      <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">04</em>The solution</span>
-        <h2>Your own online academy. <span class="hl">Built, branded and run for you.</span></h2>
-        <p class="lead">Not a marketplace that takes a cut. Not a plugin you babysit. DualCube gives you a complete learning platform with your name on it, where students pay you directly. Here’s how it comes together.</p>
-      </div>
-      <div class="z-pipe">
-        <svg class="z-pipe-line" viewBox="0 0 1000 20" preserveAspectRatio="none" aria-hidden="true"><path d="M60 10 H940"/><circle r="6" cy="10"><animate attributeName="cx" values="60;940" dur="4.5s" repeatCount="indefinite"/></circle></svg>
-        <div class="z-sl on"><span class="z-sl-n">01</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
-            <div class="sl-ui-h">Your academy <i>Your brand</i></div>
-            <div class="sl-brandbar"><span class="sl-logo"></span>youracademy.com</div>
-            <div class="sl-sws"><i style="background:#ff6c30"></i><i style="background:#045cb4"></i><i style="background:#0f9d63"></i></div>
-            <div class="sl-lines"><i></i><i></i></div>
-          </div></div><div class="z-sl-body"><div class="sl-k"><b>Build</b></div><h3>Your platform</h3><p>Designed around how you teach, with your name, logo and colours on every page.</p></div></div>
-        <div class="z-sl"><span class="z-sl-n">02</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
-            <div class="sl-ui-h">Your store <i>New sale</i></div>
-            <div class="sl-flow"><span>Finds course</span><b>→</b><span>Pays you</span><b>→</b><span class="sl-ok">Lesson one</span></div>
-            <div class="sl-note">New student enrolled <em>0% commission</em></div>
-          </div></div><div class="z-sl-body"><div class="sl-k"><b>Earn</b></div><h3>Your store</h3><p>Students pay you directly and get access instantly. No middleman. You keep every payment.</p></div></div>
-        <div class="z-sl"><span class="z-sl-n">03</span><div class="z-sl-vis" aria-hidden="true"><div class="sl-ui">
-            <div class="sl-ui-h">Your dashboard <i><span class="sl-live"></span>Live</i></div>
-            <div class="sl-row sl-r1"><span>Student A</span><div class="sl-bar"><i></i></div><span class="sl-tag">Flying</span></div>
-            <div class="sl-row sl-r2"><span>Student B</span><div class="sl-bar"><i></i></div><span class="sl-tag">Stuck</span></div>
-            <div class="sl-row sl-r3"><span>Student C</span><div class="sl-bar"><i></i></div><span class="sl-tag">Nudge</span></div>
-          </div></div><div class="z-sl-body"><div class="sl-k"><b>Run</b></div><h3>Always on</h3><p>We host it, update it and support it long after launch. You just teach.</p></div></div>
-      </div>
-      <p class="fit"><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Right for you if you offer courses online and would rather teach than manage software.</p>
-      <a class="bridge" href="#how">Sounds like a big project? It isn’t.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -1655,11 +1799,10 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   <section class="sec z-how" id="how">
     <div class="wrap">
       <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">05</em>How it works</span>
+        <span class="eyebrow">How it works</span>
         <h2>From first call to first student <span class="hl">in days.</span></h2>
       </div>
       <div class="z-road"><div class="z-road-line" aria-hidden="true"><i></i></div><div class="z-ms"><div class="z-ms-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg><span>01</span></div><h3>The call</h3><p>30 minutes, free. Tell us how you teach and who you teach. Leave with a clear plan.</p><div class="time">No cost, no commitment</div></div><div class="z-ms"><div class="z-ms-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M8 21h8M9 9l-2 2 2 2M15 9l2 2-2 2"/></svg><span>02</span></div><h3>The build</h3><p>We build. You approve every draft. Nothing goes live without your yes.</p><div class="time">Typically a few days</div></div><div class="z-ms"><div class="z-ms-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22 22 0 0 1-4 2z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/></svg><span>03</span></div><h3>The launch</h3><p>Your academy opens. We show you around, then stay one message away.</p><div class="time">Ongoing support included</div></div></div>
-      <a class="bridge" href="#proof">You won’t be the first to make this move.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -1667,12 +1810,11 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   <section class="sec z-proof" id="proof">
     <div class="wrap">
       <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">06</em>Proof</span>
+        <span class="eyebrow">Proof</span>
         <h2>What our clients <span class="hl">tell us.</span></h2>
         <p class="lead">Whichever path fits you, the platform is built by the same team.</p>
       </div>
       <div class="z-qs"><figure class="z-q feat"><div class="z-q-mark" aria-hidden="true">“</div><div class="stars" aria-label="Five stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><blockquote>“Best support ever! The team guided me through the setup step by step.”</blockquote><figcaption><span class="av">★</span><span class="z-role">Course creator, online academy</span></figcaption></figure><figure class="z-q"><div class="z-q-mark" aria-hidden="true">“</div><div class="stars" aria-label="Five stars"><i>★</i><i>★</i><i>★</i><i>★</i><i>★</i></div><blockquote>“Up and working in a couple of hours. Everything is now working exactly as expected.”</blockquote><figcaption><span class="av">★</span><span class="z-role">Training lead, coaching centre</span></figcaption></figure></div>
-      <a class="bridge" href="#products">Already running Moodle? You can start smaller.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -1680,7 +1822,7 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   <section class="sec z-prod" id="products">
     <div class="wrap">
       <div class="z-head ">
-        <span class="eyebrow"><em class="z-n">07</em>For Moodle users</span>
+        <span class="eyebrow">For Moodle users</span>
         <h2>Already on Moodle? <span class="hl">Add the pieces you’re missing.</span></h2>
       </div>
       <div class="z-hub">
@@ -1689,7 +1831,6 @@ html:not(.js) .z-panel:not(:first-child){display:none}
         <div class="z-hub-col"><div class="z-pc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11V5a1.5 1.5 0 0 1 3 0v5M12 10V4a1.5 1.5 0 0 1 3 0v6M15 10V6a1.5 1.5 0 0 1 3 0v8a7 7 0 0 1-7 7h-1a6 6 0 0 1-5-3l-2.5-4.5a1.5 1.5 0 0 1 2.6-1.5L9 14"/></svg></span><div><h3>Drag and Drop</h3><p>Interactive lessons, no code needed.</p></div></div><div class="z-pc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span><div><h3>Roshni Lite</h3><p>A clean, modern look your students will enjoy.</p></div></div><div class="z-pc"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></span><div><h3>Inactive User Cleaner</h3><p>Keeps your platform fast as your community grows.</p></div></div></div>
       </div>
       <p class="more"><a class="link" href="https://dualcube.com/solutions/">Explore all products →</a></p>
-      <a class="bridge" href="#faq">Still have questions? Good. Here are straight answers.<span aria-hidden="true">↓</span></a>
     </div>
   </section>
 
@@ -1697,9 +1838,8 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   <section class="sec z-faq" id="faq">
     <div class="wrap faq-split">
       <div>
-        <span class="eyebrow"><em class="z-n">08</em>Questions</span>
+        <span class="eyebrow">Questions</span>
         <h2>Questions? <span class="hl">Straight answers.</span></h2>
-        <div class="z-chat" aria-hidden="true"><p class="q">Do I need technical skills?</p><p class="a">No. You bring the teaching. We bring the technology.</p><p class="t"><i></i><i></i><i></i></p></div>
       </div>
       <div class="faq">
         <details open><summary>Do I need technical skills?</summary><p>No. You bring the teaching. We bring the technology.</p></details>
@@ -1736,49 +1876,25 @@ html:not(.js) .z-panel:not(:first-child){display:none}
 
 </main>
 
-<footer>
+<footer class="site-foot">
   <div class="wrap">
-    <div class="foot">
-      <div class="about">
-        <a href="#top" class="logo"><img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515"></a>
-        <p>We build the platform so you can focus on teaching.</p>
-        <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p btn-sm">Book a free call</a>
+    <div class="sf-main">
+      <div class="sf-brand">
+        <a href="index.html" class="sf-logo"><img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515" loading="lazy"></a>
+        <p>We build, brand and run online learning platforms for schools, academies and companies, so you can focus on teaching.</p>
+        <ul class="sf-facts"><li><b>12+</b> years</li><li><b>30+</b> countries</li><li><b>35k+</b> learners</li></ul>
+        <div class="sf-btns"><a class="sf-btn" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call</a><a class="sf-link" href="contact-us.html">Contact us →</a></div>
       </div>
-      <div>
-        <h4>Solutions</h4>
-        <ul>
-          <li><a href="education.html">Education</a></li>
-          <li><a href="corporate-training.html">Corporate training</a></li>
-          <li><a href="healthcare.html">Healthcare</a></li>
-          <li><a href="government.html">Government</a></li>
-          <li><a href="nonprofits.html">Nonprofits</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Services</h4>
-        <ul>
-          <li><a href="custom-lms-development.html">Custom LMS development</a></li>
-          <li><a href="plugin-development-for-moodle.html">Plugin development</a></li>
-          <li><a href="lms-branding-ui-design.html">Branding and UI</a></li>
-          <li><a href="technical-consulting.html">Technical consulting</a></li>
-        </ul>
-      </div>
-      <div>
-        <h4>Company</h4>
-        <ul>
-          <li><a href="about-us.html">About us</a></li>
-          <li><a href="https://dualcube.com/blog/">Blog</a></li>
-          <li><a href="support.html">Support</a></li>
-          <li><a href="contact-us.html">Contact us</a></li>
-        </ul>
-      </div>
+      <nav class="sf-col" aria-label="Solutions"><h4>Solutions</h4><ul><li><a href="education.html">Schools and colleges</a></li><li><a href="education.html">Coaching centres</a></li><li><a href="corporate-training.html">Corporate training</a></li><li><a href="healthcare.html">Healthcare</a></li><li><a href="government.html">Government</a></li><li><a href="nonprofits.html">Nonprofits</a></li></ul></nav>
+      <nav class="sf-col" aria-label="Services"><h4>Services</h4><ul><li><a href="custom-lms-development.html">Custom LMS development</a></li><li><a href="plugin-development-for-moodle.html">Moodle plugin development</a></li><li><a href="theme-development-for-moodle.html">Moodle theme development</a></li><li><a href="lms-branding-ui-design.html">LMS branding and UI</a></li><li><a href="lms-migration-upgrades.html">Migration and upgrades</a></li><li><a href="payment-gateway-integration.html">Payment integration</a></li><li><a href="technical-consulting.html">Technical consulting</a></li></ul></nav>
+      <nav class="sf-col" aria-label="Products"><h4>Products</h4><ul><li><a href="https://dualcube.com/dualcube-campus/">DualCube Campus</a></li><li><a href="https://dualcube.com/dualcube-academy/">DualCube Academy</a></li><li><a href="https://dualcube.com/dualcube-corporate-learning/">DualCube Corporate Learning</a></li><li><a href="https://dualcube.com/product/moowoodle-pro/">MooWoodle Pro</a></li><li><a href="https://dualcube.com/product/moodle-stripe-payment-pro/">Stripe Payment Pro</a></li><li><a href="https://dualcube.com/moodle-plugins-themes/">Free Moodle plugins</a></li></ul></nav>
+      <nav class="sf-col" aria-label="Company"><h4>Company</h4><ul><li><a href="about-us.html">About us</a></li><li><a href="https://dualcube.com/blog/">Blog</a></li><li><a href="https://dualcube.com/docs/moowoodle-pro/">Documentation</a></li><li><a href="support.html">Support</a></li><li><a href="contact-us.html">Contact us</a></li><li><a href="/get-a-quote/">Get a quote</a></li></ul></nav>
     </div>
-    <div class="legal">
+    <div class="sf-legal">
       <span>© DualCube. All rights reserved.</span>
-      <span><a href="https://dualcube.com/privacy-policy/">Privacy policy</a> · <a href="https://dualcube.com/terms-and-condition/">Terms and conditions</a></span>
+      <span><a href="https://dualcube.com/privacy-policy/">Privacy policy</a><a href="https://dualcube.com/terms-and-condition/">Terms and conditions</a></span>
     </div>
   </div>
-  <div class="wordmark" aria-hidden="true">DualCube</div>
 </footer>
 
 
@@ -1793,7 +1909,7 @@ html:not(.js) .z-panel:not(:first-child){display:none}
   d.querySelectorAll('.z-g-people i').forEach(function(i,k){i.style.transitionDelay=(k*0.1)+'s'});
 
   /* Reveal on scroll, staggered within each group */
-  var sel='.z-head,.z-stat,.v6-a,.z-lx,.z-step,.z-scene,.z-tf,.z-sl,.z-road,.z-q,.z-pc,.z-hub-core,.z-faq .faq details,.z-chat,.z-cta-in,.bridge';
+  var sel='.z-head,.z-stat,.v7-a,.v7-card,.z-lx,.z-step,.z-scene,.z-tf,.z-sl,.z-road,.z-q,.z-pc,.z-hub-core,.z-faq .faq details,.z-chat,.z-cta-in,.bridge';
   var els=[].slice.call(d.querySelectorAll(sel)),seen=new Map();
   els.forEach(function(el){var p=el.parentNode,i=seen.get(p)||0;seen.set(p,i+1);el.classList.add('zr');el.style.setProperty('--d',Math.min(i,6)*0.09+'s')});
   function count(b){var t=b.textContent,m=t.match(/^(\d+)(.*)$/);if(!m||reduce)return;var n=+m[1],suf=m[2],t0;
