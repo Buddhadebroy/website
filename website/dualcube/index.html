@@ -1764,23 +1764,54 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
 .v10-agenda span{font-size:13px;color:#334155;background:#f1f5f9;border-radius:99px;padding:5px 12px}
 .z-q.feat::before{display:none}.z-q.feat{border-color:var(--line);box-shadow:var(--card)}
 .z-faq .faq p a{color:#c2410c;font-weight:600}
-/* v16: Moodle plugins, along the student journey */
-#products{background:#fff}
-.v16{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start;max-width:1100px;margin:0 auto;text-align:left}
-.v16-intro p{font-size:17px;line-height:1.65;color:#334155;margin:0 0 22px}
-.v16-intro .v16-proof{font-size:14.5px;color:#64748b;border-left:3px solid #ff6c30;padding:2px 0 2px 14px;margin:0 0 24px}
-.v16-proof b{color:var(--ink);font-weight:600}
+/* v16: Moodle plugin catalog */
+.v16-lead{max-width:640px;margin:-8px auto 40px;font-size:17px;line-height:1.6;color:#334155;text-align:center}
+.v16-lead span{display:block;font-size:14px;color:#64748b;margin-top:6px}
+.v16-cat{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;max-width:1140px;margin:0 auto;text-align:left}
+.v16-c{display:flex;flex-direction:column;background:#fff;border:1px solid #e6eaf0;border-radius:16px;overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,box-shadow .25s,border-color .25s}
+.v16-c:hover{transform:translateY(-4px);box-shadow:0 18px 40px -22px rgba(15,23,42,.35);border-color:#ffd2bd}
+.v16-cv{height:150px;display:grid;place-items:center;background:linear-gradient(160deg,#f8fafc,#f1f5f9);border-bottom:1px solid #eef1f5;padding:18px;font-size:12px;color:#334155}
+.v16-b{padding:20px 22px 22px;display:flex;flex-direction:column;flex:1}
+.v16-t{font-size:11.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#c2410c}
+.v16-b h3{margin:6px 0 6px;font-size:19px;font-weight:600;color:var(--ink)}
+.v16-b p{margin:0 0 16px;font-size:14.5px;line-height:1.55;color:#475569}
+.v16-go{margin-top:auto;font-size:14px;font-weight:600;color:var(--ink)}
+.v16-c:hover .v16-go{color:#c2410c}
+.v16-more{text-align:center;margin:36px 0 0}
 .v16-all{font-weight:600;font-size:15px;color:var(--ink);text-decoration:none;border-bottom:2px solid #ffb38f;padding-bottom:2px}
 .v16-all:hover{color:#c2410c}
-.v16-list{list-style:none;margin:0;padding:0;border-top:1px solid #e2e8f0;counter-reset:v16}
-.v16-list li{display:grid;grid-template-columns:150px 1fr;gap:20px;padding:18px 4px;border-bottom:1px solid #e2e8f0;counter-increment:v16;transition:background .25s}
-.v16-list li:hover{background:#f8fafc}
-.v16-s{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#64748b;padding-top:3px}
-.v16-s::before{content:counter(v16,decimal-leading-zero) "  ";color:#c2410c}
-.v16-list b{display:block;font-size:17px;font-weight:600;color:var(--ink)}
-.v16-list p{margin:3px 0 0;font-size:14.5px;color:#475569;line-height:1.5}
-@media (max-width:900px){.v16{grid-template-columns:1fr;gap:28px}}
-@media (max-width:640px){.v16-list li{grid-template-columns:1fr;gap:4px}}
+.cv-chip{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:7px 10px;font-weight:600;white-space:nowrap;box-shadow:0 4px 10px -8px rgba(15,23,42,.4)}
+.cv-chip.ok{background:#dcfce7;border-color:#bbf7d0;color:#15803d}
+.cv-flow{display:flex;flex-direction:column;align-items:center;gap:6px}
+.cv-flow i{width:2px;height:18px;background:repeating-linear-gradient(#ffb38f 0 4px,transparent 4px 7px)}
+.cv-pay{display:flex;align-items:center;gap:12px}
+.cv-card{width:112px;height:70px;border-radius:10px;background:linear-gradient(135deg,#0f172a,#334155);color:#fff;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.cv-card span{width:20px;height:14px;border-radius:3px;background:#ffb38f}
+.cv-card b{font-size:11px;letter-spacing:.08em;font-weight:500}
+.cv-amt{background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:8px 12px;display:grid}
+.cv-amt small{color:#64748b;font-size:10.5px}.cv-amt b{color:#15803d}
+.cv-dnd{display:grid;grid-template-columns:repeat(2,110px);gap:8px;position:relative}
+.cv-dnd span{border-radius:7px;padding:7px 9px;background:#fff;border:1px solid #e2e8f0;font-weight:600;text-align:center}
+.cv-dnd .drag{background:#fff7f2;border-color:#ffb38f;color:#c2410c;transform:rotate(-4deg);box-shadow:0 8px 16px -10px rgba(194,65,12,.6)}
+.cv-dnd .slot{border-style:dashed;background:#f0fdf4;border-color:#86efac;color:#15803d}
+.cv-dnd .w{grid-column:1/-1}
+.cv-dnd .slot.e{background:transparent;border-color:#cbd5e1;color:#94a3b8;font-weight:500}
+.cv-bars{display:flex;align-items:flex-end;gap:10px;height:100px;padding-bottom:2px;border-bottom:1px solid #cbd5e1}
+.cv-bars i{width:18px;height:var(--h);border-radius:4px 4px 0 0;background:#cbd5e1}
+.cv-bars i.lo{background:#ff6c30}
+.cv-theme{display:flex;align-items:center;gap:12px}
+.cv-win{width:130px;background:#fff;border:1px solid #e2e8f0;border-radius:8px;padding:10px;display:grid;gap:6px}
+.cv-win .t{height:8px;width:60%;border-radius:4px;background:#0f172a}
+.cv-win .l{height:6px;border-radius:3px;background:#e2e8f0}.cv-win .l.s{width:70%}
+.cv-win .btn{height:14px;width:46px;border-radius:5px;background:#ff6c30;margin-top:2px}
+.cv-sw{display:grid;gap:6px}.cv-sw i{width:16px;height:16px;border-radius:50%;background:#0f172a}
+.cv-sw i:nth-child(2){background:#ff6c30}.cv-sw i:nth-child(3){background:#e2e8f0}
+.cv-users{display:grid;gap:6px;width:170px}
+.cv-users span{display:flex;align-items:center;gap:8px;background:#fff;border:1px solid #e2e8f0;border-radius:7px;padding:6px 9px;font-weight:600}
+.cv-users i{width:14px;height:14px;border-radius:50%;background:#cbd5e1}
+.cv-users .off{color:#94a3b8;text-decoration:line-through;opacity:.75}
+@media (max-width:980px){.v16-cat{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:600px){.v16-cat{grid-template-columns:1fr}.v16-cv{height:130px}}
 /* v13: pricing */
 .v13-price{background:#f8fafc;border-top:1px solid #eef1f5;border-bottom:1px solid #eef1f5}
 .v13-steps{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;max-width:1000px}
@@ -2144,21 +2175,16 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
         <span class="eyebrow">For Moodle users</span>
         <h2>Already on Moodle? <span class="hl">Add the pieces you’re missing.</span></h2>
       </div>
-      <div class="v16">
-        <div class="v16-intro">
-          <p>Moodle teaches. Our plugins cover the rest of a student’s journey.</p>
-          <p class="v16-proof">Live on thousands of Moodle sites.</p>
-          <a class="v16-all" href="https://dualcube.com/solutions/">Explore all products <span aria-hidden="true">→</span></a>
-        </div>
-        <ol class="v16-list">
-          <li><span class="v16-s">Enrolment</span><div><b>MooWoodle</b><p>A student buys a course and is enrolled automatically.</p></div></li>
-          <li><span class="v16-s">Payment</span><div><b>Stripe Payment Pro</b><p>Secure payments from students anywhere in the world.</p></div></li>
-          <li><span class="v16-s">Lessons</span><div><b>Drag and Drop</b><p>Interactive lessons, built without code.</p></div></li>
-          <li><span class="v16-s">Assessment</span><div><b>Quiz Analytics</b><p>See exactly where students struggle.</p></div></li>
-          <li><span class="v16-s">Experience</span><div><b>Roshni Lite</b><p>A clean, modern look for your Moodle.</p></div></li>
-          <li><span class="v16-s">Upkeep</span><div><b>Inactive User Cleaner</b><p>Keeps your platform fast as your community grows.</p></div></li>
-        </ol>
+      <p class="v16-lead">Moodle teaches. Our plugins cover the rest of a student’s journey. <span>Live on thousands of Moodle sites.</span></p>
+      <div class="v16-cat">
+          <a class="v16-c" href="https://dualcube.com/product/moowoodle-pro/"><div class="v16-cv" aria-hidden="true"><div class="cv-flow"><span class="cv-chip">Order #1042 paid</span><i></i><span class="cv-chip ok">Enrolled in Moodle</span></div></div><div class="v16-b"><span class="v16-t">Enrolment</span><h3>MooWoodle</h3><p>A student buys a course and is enrolled automatically.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+          <a class="v16-c" href="https://dualcube.com/product/moodle-stripe-payment-pro/"><div class="v16-cv" aria-hidden="true"><div class="cv-pay"><div class="cv-card"><span></span><b>•••• 4242</b></div><div class="cv-amt"><small>Course fee</small><b>Paid</b></div></div></div><div class="v16-b"><span class="v16-t">Payment</span><h3>Stripe Payment Pro</h3><p>Secure payments from students anywhere in the world.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-dnd"><span class="drag">Nucleus</span><span class="slot e">Drop here</span><span class="slot w">Mitochondria ✓</span></div></div><div class="v16-b"><span class="v16-t">Lessons</span><h3>Drag and Drop</h3><p>Interactive lessons, built without code.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-bars"><i style="--h:82%"></i><i style="--h:64%"></i><i class="lo" style="--h:28%"></i><i style="--h:71%"></i><i style="--h:90%"></i></div></div><div class="v16-b"><span class="v16-t">Assessment</span><h3>Quiz Analytics</h3><p>See exactly where students struggle.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-theme"><div class="cv-win"><span class="t"></span><span class="l"></span><span class="l s"></span><span class="btn"></span></div><div class="cv-sw"><i></i><i></i><i></i></div></div></div><div class="v16-b"><span class="v16-t">Experience</span><h3>Roshni Lite</h3><p>A clean, modern look for your Moodle.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
+          <a class="v16-c" href="https://dualcube.com/moodle-plugins-themes/"><div class="v16-cv" aria-hidden="true"><div class="cv-users"><span><i></i>Active</span><span class="off"><i></i>Inactive 2 yrs</span><span><i></i>Active</span></div></div><div class="v16-b"><span class="v16-t">Upkeep</span><h3>Inactive User Cleaner</h3><p>Keeps your platform fast as your community grows.</p><span class="v16-go">View product <span aria-hidden="true">→</span></span></div></a>
       </div>
+      <p class="v16-more"><a class="v16-all" href="https://dualcube.com/solutions/">Explore all products <span aria-hidden="true">→</span></a></p>
     </div>
   </section>
 
