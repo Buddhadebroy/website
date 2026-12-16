@@ -1951,6 +1951,45 @@ body,p,li,.lead,.faq p,.mnav-p a:not(.btn){font-weight:400}
   .v14-row>span[role=cell]::after{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#94a3b8}
   .v14-row>span.v14-us::after{color:#c2410c}
 }
+/* n3: motion. Everything starts visible without JS; .n-js hides, .n-on plays */
+@keyframes nUp{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes nLeft{from{opacity:0;transform:translateX(-22px)}to{opacity:1;transform:none}}
+@keyframes nRight{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+@keyframes nDraw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes nGrow{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+@keyframes nPop{0%{transform:scale(0)}70%{transform:scale(1.25)}100%{transform:scale(1)}}
+@keyframes nDrop{from{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(0)}to{opacity:1;transform:rotate(var(--r))}}
+@keyframes nBob{0%,100%{transform:rotate(var(--r)) translateY(0)}50%{transform:rotate(var(--r)) translateY(-3px)}}
+@keyframes nRule{from{width:0}to{width:36px}}
+.n-js .na,.n-js .n-mess span,.n-js .n-row>*,.n-js .n-lane li,.n-js .v14-row,.n-js .n-steps li,.n-js .n-road,.n-js .v13-s,.n-js .n-br{opacity:0}
+.n-js .n-scale i{transform:scaleY(0);transform-origin:bottom}
+.n-on .na{animation:nUp .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms)}
+.n-on .n-scale i{animation:nGrow .5s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + 350ms + var(--b,0)*90ms)}
+.n-on .n-mess span{animation:nDrop .8s cubic-bezier(.2,.8,.25,1.15) both,nBob 5s ease-in-out infinite;animation-delay:calc(var(--k,0)*90ms + 150ms),calc(var(--k,0)*400ms + 1.2s)}
+.n-on .n-row>.n-from{animation:nLeft .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*240ms)}
+.n-on .n-row>.n-arrow{opacity:1;transform-origin:left;animation:nDraw .45s ease-out both;animation-delay:calc(var(--i,0)*240ms + 260ms)}
+.n-on .n-row>.n-to{animation:nRight .6s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*240ms + 420ms)}
+.n-on .n-row>.n-to::before{animation:nPop .4s ease-out both;animation-delay:calc(var(--i,0)*240ms + 760ms)}
+.n-on .n-lane li{animation:nLeft .55s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*110ms + var(--l,0)*250ms)}
+.n-on .n-us li::before{animation:nPop .4s ease-out both;animation-delay:calc(var(--i,0)*110ms + 500ms)}
+.n-on .n-steps li{animation:nUp .6s both;animation-delay:calc(var(--i,0)*180ms + 900ms)}
+.n-on .n-road{animation:nUp .7s cubic-bezier(.2,.7,.2,1) both;animation-delay:calc(var(--i,0)*150ms)}
+.n-on .v14-row{animation:nUp .5s both;animation-delay:calc(var(--i,0)*70ms + 450ms)}
+.n-on .v13-s{animation:nUp .6s both;animation-delay:calc(var(--i,0)*150ms)}
+.n-br.n-on{animation:nUp .8s both}.n-br.n-on::before{animation:nRule .6s .3s both}
+/* graphic polish */
+.n-steps{position:relative}
+.n-steps li{position:relative;z-index:1;background:inherit}
+.n-steps b{background:#fff}
+.n-us{position:relative;overflow:hidden}
+.n-us::after{content:"";position:absolute;right:-80px;top:-80px;width:240px;height:240px;border-radius:50%;background:radial-gradient(circle,rgba(255,108,48,.22),transparent 70%);pointer-events:none}
+.n-to{transition:transform .25s,box-shadow .25s}.n-to:hover{transform:translateY(-2px);box-shadow:0 18px 34px -22px rgba(194,65,12,.55)}
+.n-from{transition:opacity .25s}.n-row:hover .n-from{opacity:.65}
+.n-arrow::before{content:"";position:absolute;top:-3px;left:0;width:8px;height:8px;border-radius:50%;background:#ff6c30;opacity:0}
+.n-on .n-arrow::before{animation:nTravel 2.6s ease-in-out infinite;animation-delay:calc(var(--i,0)*300ms + 1.6s)}
+@keyframes nTravel{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - 8px);opacity:0}}
+@media (max-width:760px){.n-steps::before{display:none}.n-on .n-arrow::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.n-js .na,.n-js .n-mess span,.n-js .n-row>*,.n-js .n-lane li,.n-js .v14-row,.n-js .n-steps li,.n-js .n-road,.n-js .v13-s,.n-js .n-br{opacity:1}.n-js .n-scale i{transform:none}.n-on *,.n-on *::before,.n-br.n-on,.n-br.n-on::before{animation:none!important}}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -2330,5 +2369,22 @@ st.forEach(function(b){b.addEventListener('click',function(){w.dataset.stop=1})}
 })();
 </script>
 <script>(function(){var g=document.querySelector('.v15-grid');if(!g)return;if('IntersectionObserver' in window){new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){g.classList.add('in');o.disconnect()}})},{threshold:.25}).observe(g)}else g.classList.add('in')})();</script>
+<script>
+/* n3: play each section's entrance once it scrolls into view */
+(function(){if(!('IntersectionObserver' in window))return;
+if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+document.documentElement.classList.add('n-js');
+function idx(list,v){[].forEach.call(list,function(el,i){el.style.setProperty(v||'--i',i)})}
+idx(document.querySelectorAll('.n-who'));
+[].forEach.call(document.querySelectorAll('.n-who'),function(c){c.classList.add('na');idx(c.querySelectorAll('.n-scale i'),'--b')});
+[].forEach.call(document.querySelectorAll('.n-mess'),function(m,mi){[].forEach.call(m.children,function(s,k){s.style.setProperty('--k',k+mi*2);s.style.setProperty('--dx',((k%2?1:-1)*(40+k*14))+'px');s.style.setProperty('--dy',(-50-k*12)+'px')})});
+[].forEach.call(document.querySelectorAll('.n-pc,.v12-c'),function(c,i){c.classList.add('na');c.style.setProperty('--i',i%2)});
+idx(document.querySelectorAll('.n-row'));
+[].forEach.call(document.querySelectorAll('.n-lane'),function(l,li){idx(l.querySelectorAll('li'));[].forEach.call(l.querySelectorAll('li'),function(x){x.style.setProperty('--l',li)})});
+idx(document.querySelectorAll('.n-steps li'));idx(document.querySelectorAll('.n-road'));idx(document.querySelectorAll('.v14-row'));idx(document.querySelectorAll('.v13-s'));
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('n-on');io.unobserve(e.target)}})},{threshold:.18,rootMargin:'0px 0px -8% 0px'});
+[].forEach.call(document.querySelectorAll('.n-whos .n-who-g,.n-prob-g,.n-tr,.n-roles .wrap,.v12-grid,.v14-why .wrap,.v13-price .wrap,.n-br'),function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>
