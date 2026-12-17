@@ -186,5 +186,5 @@ Self-hosted license: same plans billed yearly, priced at roughly ten months of t
 
 ## 7. Site-wide changes
 
-- Menus and footers: "DualCube Campus / Academy / Corporate Learning" renamed to **Educube Campus / Educube Academy / Educube Corporate Learning** on every DualCube page. The links still point to the old `dualcube.com/dualcube-…/` addresses until the new pages exist.
-- After the pages are built, point the links at `/educube-campus/`, `/educube-academy/` and `/educube-corporate-learning/`, and redirect the old addresses.
+- Menus and footers: "DualCube Campus / Academy / Corporate Learning" renamed to **Educube Campus / Educube Academy / Educube Corporate Learning** on every DualCube page. The links now go to `educube-campus.html`, `educube-academy.html` and `educube-corporate-learning.html`.
+- When the site goes live, redirect the old `dualcube.com/dualcube-…/` addresses to the new pages.
