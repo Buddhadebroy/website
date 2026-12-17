@@ -3364,19 +3364,23 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 .wc .wg-opt i.on{border-color:var(--c);background:var(--c)}
 .wc .wc-go,.wc:hover .wc-go{color:var(--c)}
 
-/* How it works: one arrow per step, pointing to the result; it lights up with its step */
+
+/* How it works: a line from each step to what it produces in the result */
 @media (min-width:1101px){
+  .hw.hw2{position:relative}
   .hw.hw2 .hw-arrow{width:40px}
   .hw.hw2 .hw-arrow span{display:none}
-  .hg-row{position:relative}
-  .hg-row::before{content:"";position:absolute;top:50%;right:-37px;width:37px;border-top:2px dashed #e2e8f0;animation:hgLine 12s infinite;animation-delay:inherit}
-  .hg-row::after{content:"→";position:absolute;top:50%;right:-73px;display:grid;place-items:center;width:36px;height:36px;margin-top:-18px;border:1.5px solid #e2e8f0;border-radius:50%;background:#fff;color:#94a3b8;font-size:17px;font-weight:700;animation:hgArr 12s infinite;animation-delay:inherit}
-  .hg-row:nth-of-type(3)::before,.hg-row:nth-of-type(3)::after{animation-delay:4s}
-  .hg-row:nth-of-type(4)::before,.hg-row:nth-of-type(4)::after{animation-delay:8s}
 }
-@keyframes hgArr{0%,30%{background:#ff6c30;border-color:#ff6c30;color:#fff;box-shadow:0 0 0 6px rgba(255,108,48,.14)}34%,100%{background:#fff;border-color:#e2e8f0;color:#94a3b8;box-shadow:none}}
-@keyframes hgLine{0%,30%{border-top-color:#ff6c30}34%,100%{border-top-color:#e2e8f0}}
-@media (prefers-reduced-motion:reduce){.hg-row::before,.hg-row::after{animation:none}}
+.hw-links{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;z-index:2}
+.hw-links path{fill:none;stroke:#e2e8f0;stroke-width:2;stroke-dasharray:5 6;animation:hwLn 12s infinite,hwDash 1s linear infinite}
+.hw-links circle{fill:#fff;stroke:#e2e8f0;stroke-width:2;animation:hwDot 12s infinite}
+.hw-links .l2{animation-delay:4s,0s}.hw-links .d2{animation-delay:4s}
+.hw-links .l3{animation-delay:8s,0s}.hw-links .d3{animation-delay:8s}
+@keyframes hwLn{0%,30%{stroke:#ff6c30;stroke-width:2.5}34%,100%{stroke:#e2e8f0;stroke-width:2}}
+@keyframes hwDot{0%,30%{fill:#ff6c30;stroke:#ffd2bd}34%,100%{fill:#fff;stroke:#e2e8f0}}
+@keyframes hwDash{to{stroke-dashoffset:-11}}
+@media (max-width:1100px){.hw-links{display:none}}
+@media (prefers-reduced-motion:reduce){.hw-links path,.hw-links circle{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -3919,5 +3923,27 @@ p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
 (function(){var g=document.querySelector('.bp-grid'),bs=document.querySelectorAll('.bp-tabs button');if(!g)return;[].forEach.call(bs,function(b){b.addEventListener('click',function(){[].forEach.call(bs,function(o){o.setAttribute('aria-selected',o===b)});g.setAttribute('data-a',b.getAttribute('data-a'))})})})();
 </script>
 <script>(function(){var h=document.querySelector('.hz');if(!h)return;function f(){h.style.setProperty('--s',h.clientWidth/560)}f();if('ResizeObserver' in window)new ResizeObserver(f).observe(h);else addEventListener('resize',f)})();</script>
+
+<script>
+/* How it works: draw a line from each step row to the matching line of the result */
+(function(){
+  var hw=document.querySelector('.hw.hw2');if(!hw)return;
+  var rows=hw.querySelectorAll('.hg-row'),items=hw.querySelectorAll('.hr-steps li'),hg=hw.querySelector('.hg'),hr=hw.querySelector('.hr');
+  if(rows.length!==3||items.length!==3)return;
+  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','hw-links');svg.setAttribute('aria-hidden','true');hw.appendChild(svg);
+  function draw(){
+    svg.innerHTML='';if(innerWidth<=1100)return;
+    var b=hw.getBoundingClientRect(),x1=hg.getBoundingClientRect().right-b.left,x2=hr.getBoundingClientRect().left-b.left;
+    rows.forEach(function(r,i){
+      var rr=r.getBoundingClientRect(),ir=items[i].getBoundingClientRect(),y1=rr.top+rr.height/2-b.top,y2=ir.top+ir.height/2-b.top,m=(x2-x1)/2;
+      var path=document.createElementNS(NS,'path');path.setAttribute('class','l'+(i+1));
+      path.setAttribute('d','M'+(x1-6)+' '+y1+' C'+(x1+m)+' '+y1+' '+(x2-m)+' '+y2+' '+x2+' '+y2);svg.appendChild(path);
+      [[x1-6,y1],[x2,y2]].forEach(function(p){var c=document.createElementNS(NS,'circle');c.setAttribute('class','d'+(i+1));c.setAttribute('cx',p[0]);c.setAttribute('cy',p[1]);c.setAttribute('r',4);svg.appendChild(c)});
+    });
+  }
+  draw();addEventListener('resize',draw);addEventListener('load',draw);
+  if(window.ResizeObserver)new ResizeObserver(draw).observe(hw);
+})();
+</script>
 </body>
 </html>
