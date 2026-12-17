@@ -3292,6 +3292,21 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
 .wc .wc-go .wc-go-t{text-decoration:underline;text-decoration-color:transparent;text-underline-offset:4px;transition:text-decoration-color .2s}
 .wc:hover .wc-go .wc-go-t{text-decoration-color:currentColor}
 @media (max-width:640px){.wc .wc-go,.wc-big .wc-go{margin:auto -20px -20px;padding:16px 20px}}
+/* who it's for v7: stronger footer highlight */
+.wc .wc-go,.wc-big .wc-go{font-weight:700;font-size:15px;border-top:1px solid color-mix(in srgb,var(--c) 18%,#fff);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 10%,#fff),#fff 85%);transition:background .25s}
+.wc:hover .wc-go{background:linear-gradient(90deg,color-mix(in srgb,var(--c) 18%,#fff),#fff 95%);border-color:color-mix(in srgb,var(--c) 30%,#fff)}
+.wc .wc-go .wc-go-a{width:32px;height:32px;background:var(--c);color:#fff;box-shadow:0 6px 14px -6px color-mix(in srgb,var(--c) 70%,transparent)}
+/* who it's for v8: no footer background */
+.wc .wc-go,.wc-big .wc-go,.wc:hover .wc-go{background:transparent;border-top:1px solid #eef1f5}
+.wc .wc-go .wc-go-a{width:34px;height:34px}
+/* who it's for v9: separate grey footer, highlighted arrow */
+.wc .wc-go,.wc-big .wc-go,.wc:hover .wc-go{background:#f6f7f9;border-top:1px solid #e9ecf1}
+.wc:hover .wc-go{background:#f1f3f6}
+.wc .wc-go .wc-go-a{width:38px;height:38px;background:var(--c);color:#fff;box-shadow:0 0 0 5px color-mix(in srgb,var(--c) 14%,transparent),0 8px 16px -8px var(--c)}
+.wc .wc-go .wc-go-a svg{width:18px;height:18px;animation:wcNudge 1.8s ease-in-out infinite}
+@keyframes wcNudge{0%,100%{transform:translateX(-2px)}50%{transform:translateX(3px)}}
+.wc:hover .wc-go .wc-go-a{box-shadow:0 0 0 8px color-mix(in srgb,var(--c) 18%,transparent),0 8px 16px -8px var(--c)}
+@media (prefers-reduced-motion:reduce){.wc .wc-go .wc-go-a svg{animation:none}}
 /* buttons: calmer size everywhere */
 .v7-btn{height:46px!important;padding:0 20px!important;font-size:15px!important;font-weight:600!important;border-radius:10px!important}
 .v7-btn svg{width:16px;height:16px}
@@ -3594,67 +3609,93 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
 
 
 
-/* How it works: your part + DualCube's part = your academy, live */
-.hx{display:grid;grid-template-columns:1fr 56px 1.05fr;align-items:center;max-width:1180px;margin:0 auto}
-.hx-left{display:grid;gap:0}
-.hx-card{padding:22px 24px;border:1px solid #e6eaf0;border-radius:20px;background:#fff;box-shadow:0 24px 50px -40px rgba(15,23,42,.35)}
+
+/* How it works, step by step: your step + DualCube's step, joined by animated lines, build the result */
+.hx{position:relative;display:grid;grid-template-columns:1fr 1.05fr;gap:96px;align-items:center;max-width:1180px;margin:0 auto}
+.hx-left{display:grid;gap:18px}
+.hx-card{padding:20px 22px;border:1px solid #e6eaf0;border-radius:20px;background:#fff;box-shadow:0 24px 50px -40px rgba(15,23,42,.35)}
 .hx-dc{border-color:#ffd2bd;background:linear-gradient(180deg,#fff7f2,#fff)}
-.hx-h{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.hx-h{display:flex;align-items:center;gap:12px;margin-bottom:12px}
 .hx-h p{margin:0}
 .hx-h b{display:block;font-size:17px;font-weight:800;color:var(--ink)}
 .hx-h small{display:block;font-size:13px;color:#64748b}
 .hx-av{display:grid;place-items:center;flex:none;width:40px;height:40px;border-radius:12px;background:#f1f5f9;color:#334155}
 .hx-dc .hx-av{background:#fff;box-shadow:0 0 0 1px #ffd2bd}
-.hx-list{display:grid;gap:8px;margin:0;padding:0;list-style:none;counter-reset:hx}
-.hx-list li{display:flex;align-items:center;gap:12px;padding:10px 12px;border-radius:12px;background:#f8fafc}
-.hx-dc .hx-list li{background:#fff;box-shadow:inset 0 0 0 1px #ffe4d6}
-.hx-i{display:grid;place-items:center;flex:none;width:36px;height:36px;border-radius:10px;background:#fff;color:#475569;box-shadow:inset 0 0 0 1px #e6eaf0}
-.hx-dc .hx-i{background:#ff6c30;color:#fff;box-shadow:none}
-.hx-list p{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0}
+.hx-list{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.hx-list li{position:relative;display:flex;align-items:center;gap:12px;padding:10px 12px;border:1.5px solid transparent;border-radius:12px;background:#f8fafc;cursor:pointer;opacity:.55;transition:opacity .35s,border-color .35s,background .35s,box-shadow .35s}
+.hx-dc .hx-list li{background:#fff}
+.hx-list li.on{opacity:1;border-color:#ff6c30;background:#fff;box-shadow:0 14px 28px -18px rgba(255,108,48,.7)}
+.hx-n{display:grid;place-items:center;flex:none;width:22px;height:22px;border-radius:50%;background:#e2e8f0;color:#475569;font-size:11.5px;font-weight:800;transition:background .35s,color .35s}
+.hx-list li.on .hx-n{background:#ff6c30;color:#fff}
+.hx-i{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:10px;background:#fff;color:#475569;box-shadow:inset 0 0 0 1px #e6eaf0}
+.hx-dc .hx-i{background:#fff3ec;color:#c2410c;box-shadow:none}
+.hx-list p{display:flex;flex-wrap:wrap;align-items:center;gap:5px 10px;margin:0}
 .hx-list b{font-size:15px;font-weight:700;color:var(--ink)}
 .hx-chips{display:flex;flex-wrap:wrap;gap:5px}
-.hx-chips i{padding:3px 9px;border-radius:99px;background:#fff;border:1px solid #e2e8f0;font-style:normal;font-size:12px;font-weight:600;color:#475569}
+.hx-chips i{padding:2px 9px;border-radius:99px;background:#fff;border:1px solid #e2e8f0;font-style:normal;font-size:12px;font-weight:600;color:#475569}
 .hx-dc .hx-chips i{border-color:#ffd2bd;background:#fff7f2;color:#c2410c}
-.hx-op{display:grid;place-items:center;justify-self:center;width:40px;height:40px;margin:-8px 0;position:relative;z-index:1;border-radius:50%;background:#0f172a;color:#fff;font-size:22px;font-weight:700;line-height:1;box-shadow:0 0 0 6px #fff}
-.hx-eq{margin:0;background:#ff6c30;box-shadow:0 0 0 6px rgba(255,108,48,.14)}
+/* animated lines */
+.hx-lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.hx-lines path{fill:none;stroke:#ff6c30;stroke-width:2.5;stroke-linecap:round;stroke-dasharray:7 7;animation:hxFlow .7s linear infinite}
+.hx-lines circle{fill:#ff6c30;stroke:#fff;stroke-width:2}
+.hx-lines .end{fill:#fff;stroke:#ff6c30;stroke-width:3}
+@keyframes hxFlow{to{stroke-dashoffset:-14}}
 /* result */
-.hx-res{padding:22px;border:1px solid #e6eaf0;border-radius:24px;background:#fff;box-shadow:0 40px 70px -48px rgba(15,23,42,.4)}
-.hx-k{margin:0 0 12px;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c2410c}
+.hx-res{padding:20px;border:1px solid #e6eaf0;border-radius:24px;background:#fff;box-shadow:0 40px 70px -48px rgba(15,23,42,.4)}
+.hx-rh{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.hx-k{margin:0;font-size:12px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:#c2410c}
+.hx-dots{display:flex;gap:6px}
+.hx-dots i{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#f1f5f9;color:#64748b;font-style:normal;font-size:11.5px;font-weight:800;transition:background .3s,color .3s}
+.hx[data-s="1"] .hx-dots .d1,.hx[data-s="2"] .hx-dots .d1,.hx[data-s="2"] .hx-dots .d2,.hx[data-s="3"] .hx-dots i{background:#ff6c30;color:#fff}
+.hx-cap{position:relative;min-height:24px;margin:0 0 12px}
+.hx-cap span{position:absolute;inset:0;font-size:15px;color:#334155;opacity:0;transform:translateY(4px);transition:opacity .35s,transform .35s}
+.hx-cap b{color:var(--ink);font-weight:800}
+.hx[data-s="1"] .hx-cap .c1,.hx[data-s="2"] .hx-cap .c2,.hx[data-s="3"] .hx-cap .c3{opacity:1;transform:none}
 .hx-win{overflow:hidden;border:1px solid #e6eaf0;border-radius:16px}
 .hx-bar{display:flex;align-items:center;gap:5px;padding:9px 12px;background:#f8fafc;border-bottom:1px solid #eef1f5}
 .hx-bar>i{width:8px;height:8px;border-radius:50%;background:#cbd5e1}
 .hx-bar span{margin-left:8px;font-size:12px;color:#64748b}
-.hx-bar em{display:inline-flex;align-items:center;gap:6px;margin-left:auto;padding:3px 10px;border-radius:99px;background:#dcfce7;color:#15803d;font-style:normal;font-size:11.5px;font-weight:800}
-.hx-bar em b{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:hxPulse 1.6s infinite}
-.hx-top{display:flex;align-items:center;gap:10px;padding:14px 14px 4px}
+.hx-st{position:relative;margin-left:auto;width:96px;height:22px}
+.hx-st em{position:absolute;right:0;top:0;display:inline-flex;align-items:center;gap:6px;padding:3px 10px;border-radius:99px;font-style:normal;font-size:11.5px;font-weight:800;white-space:nowrap;opacity:0;transition:opacity .3s}
+.hx-st .e1{background:#ffedd5;color:#9a3412}.hx-st .e2{background:#dbeafe;color:#1d4ed8}.hx-st .e3{background:#dcfce7;color:#15803d}
+.hx-st .e3 b{width:7px;height:7px;border-radius:50%;background:#16a34a;animation:hxPulse 1.6s infinite}
+.hx[data-s="1"] .hx-st .e1,.hx[data-s="2"] .hx-st .e2,.hx[data-s="3"] .hx-st .e3{opacity:1}
+.hx-top{display:flex;align-items:center;gap:10px;padding:14px 14px 6px}
 .hx-top>b{font-size:15px;font-weight:800;color:var(--ink)}
 .hx-logo{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:#ff6c30;color:#fff;font-weight:800;font-size:13px}
-.hx-up{display:inline-flex;align-items:center;gap:8px;margin-left:auto;font-size:12px;font-weight:600;color:#64748b}
-.hx-up s{position:relative;width:46px;height:5px;border-radius:5px;background:#eef1f5;overflow:hidden}
-.hx-up s::after{content:"";position:absolute;inset:0;width:40%;border-radius:5px;background:#ff6c30;animation:hxLoad 1.5s ease-in-out infinite}
-.hx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding:12px 14px}
-.hx-v{border:1.5px dashed #e2e8f0;border-radius:10px;overflow:hidden;background:#fafbfc}
-.hx-v>*{animation:hxIn 12s infinite both}
-.hx-v.v2>*{animation-delay:.9s}.hx-v.v3>*{animation-delay:1.8s}.hx-v.v4>*{animation-delay:2.7s}.hx-v.v5>*{animation-delay:3.6s}.hx-v.v6>*{animation-delay:4.5s}
-.hx-th{display:grid;place-items:center;height:64px}
+.hx-brand{display:flex;flex-wrap:wrap;gap:6px;padding:4px 14px 6px}
+.hx-brand span{display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:8px;background:#f8fafc;border:1px solid #eef1f5;font-size:12px;font-weight:600;color:#334155;transition:border-color .35s,background .35s}
+.hx-brand em{display:grid;place-items:center;width:15px;height:15px;border-radius:50%;background:#16a34a;color:#fff}
+.hx[data-s="1"] .hx-brand span{border-color:#ffd2bd;background:#fff7f2}
+.hx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:8px 14px}
+.hx-v{border:1.5px dashed #e2e8f0;border-radius:10px;overflow:hidden;background:#fafbfc;min-height:84px}
+.hx-v>*{opacity:0;transform:translateY(8px) scale(.97);transition:opacity .45s,transform .45s}
+.hx[data-s="2"] .hx-v>*,.hx[data-s="3"] .hx-v>*{opacity:1;transform:none}
+.hx[data-s="2"] .v2>*{transition-delay:.45s}.hx[data-s="2"] .v3>*{transition-delay:.9s}.hx[data-s="2"] .v4>*{transition-delay:1.35s}.hx[data-s="2"] .v5>*{transition-delay:1.8s}.hx[data-s="2"] .v6>*{transition-delay:2.25s}
+.hx-th{display:grid;place-items:center;height:56px}
 .hx-th.t1{background:linear-gradient(135deg,#334155,#0f172a)}.hx-th.t2{background:linear-gradient(135deg,#ff8a57,#ea580c)}.hx-th.t0{background:linear-gradient(135deg,#64748b,#334155)}
-.hx-th b{display:grid;place-items:center;width:26px;height:26px;padding-left:2px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f172a;font-size:10px}
-.hx-v p{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:7px 8px;font-size:11px;font-weight:600;color:#334155;white-space:nowrap;overflow:hidden}
-.hx-v em{display:grid;place-items:center;flex:none;width:16px;height:16px;border-radius:50%;background:#16a34a;color:#fff}
-.hx-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:4px 14px 14px}
-.hx-stats>div{padding:10px 12px;border-radius:12px;background:#f8fafc}
+.hx-th b{display:grid;place-items:center;width:24px;height:24px;padding-left:2px;border-radius:50%;background:rgba(255,255,255,.92);color:#0f172a;font-size:9px}
+.hx-v p{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:0;padding:6px 8px;font-size:11px;font-weight:600;color:#334155;white-space:nowrap;overflow:hidden}
+.hx-v p em{display:grid;place-items:center;flex:none;width:15px;height:15px;border-radius:50%;background:#16a34a;color:#fff}
+.hx-empty{display:none}
+.hx[data-s="1"] .hx-v.v2{position:relative}
+.hx[data-s="1"] .hx-v.v2::after{content:"Your lessons will go here";position:absolute;inset:0;display:grid;place-items:center;font-size:11px;color:#94a3b8;text-align:center}
+.hx-staff{display:flex;align-items:center;gap:8px;margin:2px 14px 8px;padding:7px 10px;border-radius:10px;background:#f8fafc;font-size:12px;font-weight:600;color:#334155;opacity:.35;transition:opacity .4s}
+.hx-staff em{display:grid;place-items:center;width:15px;height:15px;margin-left:auto;border-radius:50%;background:#16a34a;color:#fff}
+.hx[data-s="2"] .hx-staff,.hx[data-s="3"] .hx-staff{opacity:1}
+.hx-stats{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 14px 14px;opacity:.3;filter:grayscale(1);transition:opacity .45s,filter .45s}
+.hx[data-s="3"] .hx-stats{opacity:1;filter:none}
+.hx-stats>div{padding:9px 12px;border-radius:12px;background:#f8fafc}
 .hx-stats small{display:block;font-size:11.5px;color:#64748b}
-.hx-stats b{font-size:22px;font-weight:800;color:var(--ink)}
+.hx-stats b{font-size:21px;font-weight:800;color:var(--ink)}
 .hx-stats em{margin-left:6px;font-style:normal;font-size:11.5px;font-weight:700;color:#15803d}
 .hx-avs{display:inline-flex;margin-left:8px;vertical-align:middle}
 .hx-avs i{width:18px;height:18px;margin-left:-5px;border:2px solid #f8fafc;border-radius:50%;background:#cbd5e1}
 .hx-avs i:nth-child(2){background:#ff8a57}.hx-avs i:nth-child(3){background:#64748b}.hx-avs i:nth-child(4){background:#0f172a}
-@keyframes hxIn{0%{opacity:0;transform:translateY(10px) scale(.96)}4%,92%{opacity:1;transform:none}97%,100%{opacity:0;transform:none}}
-@keyframes hxLoad{0%{transform:translateX(-100%)}100%{transform:translateX(260%)}}
 @keyframes hxPulse{0%,100%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}50%{box-shadow:0 0 0 5px rgba(22,163,74,0)}}
-@media (max-width:1000px){.hx{grid-template-columns:1fr;gap:0}.hx-eq{margin:-8px 0}.hx-res{max-width:620px;justify-self:center;width:100%}}
-@media (max-width:560px){.hx-card,.hx-res{padding:16px}.hx-grid{grid-template-columns:1fr 1fr}.hx-v.v5,.hx-v.v6{display:none}.hx-up{display:none}}
-@media (prefers-reduced-motion:reduce){.hx-v>*,.hx-up s::after,.hx-bar em b{animation:none}}
+@media (max-width:1000px){.hx{grid-template-columns:1fr;gap:28px}.hx-lines{display:none}.hx-res{max-width:620px;justify-self:center;width:100%}}
+@media (max-width:560px){.hx-card,.hx-res{padding:16px}.hx-grid{grid-template-columns:1fr 1fr}.hx-v.v5,.hx-v.v6{display:none}}
+@media (prefers-reduced-motion:reduce){.hx-lines path{animation:none}.hx-st .e3 b{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -3899,35 +3940,36 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
       <div class="x-head x-head-c">
         <span class="eyebrow">How it works</span>
         <h2>You teach. <span class="hl">We do the rest.</span></h2>
-        <p>Your part is small. We do all the technical work. Together, your academy goes live.</p>
+        <p>Three steps. In each one, your small part and our technical part come together, and your academy grows.</p>
       </div>
-      <div class="hx" role="img" aria-label="How it works. Your part is small, and you approve everything: tell us what you teach, then approve the design; upload lectures, notes and tests; teach. DualCube does all the technical work: recommends the setup that fits and builds it with your name, logo and web address, with payments that go straight to you; moves courses and records from your old system and trains your staff; hosts, updates and secures it, and answers whenever you message. Together, the result is your own academy, live, with your lessons uploaded, students learning and fees coming straight to you.">
+      <div class="hx" data-s="3" role="img" aria-label="How it works, in three steps. Step 1: you tell us what you teach and approve the design; DualCube recommends the setup that fits and builds it with your name, logo and web address, with payments that go straight to you. Result: your academy is built. Step 2: you upload lectures, notes and tests; DualCube moves courses and records from your old system and trains your staff. Result: your lessons are in. Step 3: you teach; DualCube hosts, updates and secures it, and answers whenever you message. Result: your academy is live, students are learning and fees come straight to you.">
         <div class="hx-left" aria-hidden="true">
           <div class="hx-card hx-you">
             <div class="hx-h"><span class="hx-av"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><p><b>Your part</b><small>Small, and you approve everything</small></p></div>
             <ol class="hx-list">
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><p><b>Tell us what you teach</b><span class="hx-chips"><i>Approve the design</i></span></p></li>
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><p><b>Upload your teaching</b><span class="hx-chips"><i>Lectures</i><i>Notes</i><i>Tests</i></span></p></li>
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8v5l4-2.5z"/><path d="M8 20h8"/></svg></span><p><b>Teach</b><span class="hx-chips"><i>That’s it</i></span></p></li>
+              <li data-step="1"><span class="hx-n">1</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg></span><p><b>Tell us what you teach</b><span class="hx-chips"><i>Approve the design</i></span></p></li>
+              <li data-step="2"><span class="hx-n">2</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5"/><path d="M4 16v3a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-3"/></svg></span><p><b>Upload your teaching</b><span class="hx-chips"><i>Lectures</i><i>Notes</i><i>Tests</i></span></p></li>
+              <li data-step="3"><span class="hx-n">3</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M10 8v5l4-2.5z"/><path d="M8 20h8"/></svg></span><p><b>Teach</b><span class="hx-chips"><i>That’s it</i></span></p></li>
             </ol>
           </div>
-          <div class="hx-op">+</div>
           <div class="hx-card hx-dc">
             <div class="hx-h"><span class="hx-av"><img src="assets/img/logo/favicon.png" alt="" width="22" height="22"></span><p><b>DualCube does</b><small>All the technical work</small></p></div>
             <ol class="hx-list">
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><p><b>Builds your academy</b><span class="hx-chips"><i>Your logo</i><i>Your web address</i><i>Payments to you</i></span></p></li>
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><p><b>Moves and trains</b><span class="hx-chips"><i>Old courses</i><i>Records</i><i>Your staff</i></span></p></li>
-              <li><span class="hx-i"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Runs it for you</b><span class="hx-chips"><i>Hosting</i><i>Updates</i><i>Security</i><i>Support</i></span></p></li>
+              <li data-step="1"><span class="hx-n">1</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 21h18M5 21V8l7-5 7 5v13"/><path d="M9 21v-6h6v6"/></svg></span><p><b>Builds your academy</b><span class="hx-chips"><i>Your logo</i><i>Web address</i><i>Payments to you</i></span></p></li>
+              <li data-step="2"><span class="hx-n">2</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h13l-3-3M20 17H7l3 3"/></svg></span><p><b>Moves and trains</b><span class="hx-chips"><i>Old courses</i><i>Records</i><i>Your staff</i></span></p></li>
+              <li data-step="3"><span class="hx-n">3</span><span class="hx-i"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></span><p><b>Runs it for you</b><span class="hx-chips"><i>Hosting</i><i>Updates</i><i>Security</i><i>Support</i></span></p></li>
             </ol>
           </div>
         </div>
-        <div class="hx-op hx-eq" aria-hidden="true">=</div>
         <div class="hx-res" aria-hidden="true">
-          <p class="hx-k">The result</p>
+          <div class="hx-rh"><p class="hx-k">The result</p><span class="hx-dots"><i class="d1">1</i><i class="d2">2</i><i class="d3">3</i></span></div>
+          <p class="hx-cap"><span class="c1">After step 1 · <b>your academy is built</b></span><span class="c2">After step 2 · <b>your lessons are in</b></span><span class="c3">After step 3 · <b>you are live, students are learning</b></span></p>
           <div class="hx-win">
-            <div class="hx-bar"><i></i><i></i><i></i><span>academy.yourschool.com</span><em><b></b>Live</em></div>
-            <div class="hx-top"><span class="hx-logo">Y</span><b>Your School Academy</b><span class="hx-up"><s></s>Uploading lessons…</span></div>
-            <div class="hx-grid"><div class="hx-v v1"><span class="hx-th t1"><b>▶</b></span><p>Lesson 1 · Intro<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v2"><span class="hx-th t2"><b>▶</b></span><p>Lesson 2 · Ledgers<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v3"><span class="hx-th t0"><b>▶</b></span><p>Lesson 3 · Trial balance<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v4"><span class="hx-th t1"><b>▶</b></span><p>Notes · Chapter 1<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v5"><span class="hx-th t2"><b>▶</b></span><p>Test · Week 1<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v6"><span class="hx-th t0"><b>▶</b></span><p>Lesson 4 · Tax basics<em><svg viewBox="0 0 16 16" width="10" height="10" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div></div>
+            <div class="hx-bar"><i></i><i></i><i></i><span>academy.yourschool.com</span><span class="hx-st"><em class="e1">Being built</em><em class="e2">Adding lessons</em><em class="e3"><b></b>Live</em></span></div>
+            <div class="hx-top"><span class="hx-logo">Y</span><b>Your School Academy</b></div>
+            <div class="hx-brand"><span>Your logo<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span><span>Your web address<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span><span>Payments → your bank<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
+            <div class="hx-grid"><div class="hx-v v1"><span class="hx-th t1"><b>▶</b></span><p>Lesson 1 · Intro<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v2"><span class="hx-th t2"><b>▶</b></span><p>Lesson 2 · Ledgers<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v3"><span class="hx-th t0"><b>▶</b></span><p>Lesson 3 · Trial balance<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v4"><span class="hx-th t1"><b>▶</b></span><p>Notes · Chapter 1<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v5"><span class="hx-th t2"><b>▶</b></span><p>Test · Week 1<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v6"><span class="hx-th t0"><b>▶</b></span><p>Lesson 4 · Tax basics<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div></div>
+            <p class="hx-staff">Old courses moved · 3 staff trained<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p>
             <div class="hx-stats">
               <div><small>Students learning</small><b>128</b><span class="hx-avs"><i></i><i></i><i></i><i></i></span></div>
               <div><small>Fees this month</small><b>₹48k</b><em>straight to you</em></div>
@@ -4179,5 +4221,35 @@ p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
 </script>
 <script>(function(){var h=document.querySelector('.hz');if(!h)return;function f(){h.style.setProperty('--s',h.clientWidth/560)}f();if('ResizeObserver' in window)new ResizeObserver(f).observe(h);else addEventListener('resize',f)})();</script>
 
+
+<script>
+/* How it works: step 1, 2, 3 in turn; lines join your step and DualCube's step to the result */
+(function(){
+  var hx=document.querySelector('.hx');if(!hx)return;
+  var you=hx.querySelectorAll('.hx-you li'),dc=hx.querySelectorAll('.hx-dc li'),res=hx.querySelector('.hx-res');
+  var NS='http://www.w3.org/2000/svg',svg=document.createElementNS(NS,'svg');svg.setAttribute('class','hx-lines');svg.setAttribute('aria-hidden','true');hx.appendChild(svg);
+  var step=1,timer,held=false,reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
+  function draw(){
+    svg.innerHTML='';if(innerWidth<=1000)return;
+    var b=hx.getBoundingClientRect(),rr=res.getBoundingClientRect(),x2=rr.left-b.left,y2=rr.top+rr.height/2-b.top;
+    [you[step-1],dc[step-1]].forEach(function(li){
+      var r=li.getBoundingClientRect(),x1=r.right-b.left,y1=r.top+r.height/2-b.top,m=(x2-x1)*.55;
+      el('path',{d:'M'+x1+' '+y1+' C'+(x1+m)+' '+y1+' '+(x2-m)+' '+y2+' '+x2+' '+y2});
+      el('circle',{cx:x1,cy:y1,r:5});
+    });
+    el('circle',{cx:x2,cy:y2,r:6,'class':'end'});
+  }
+  function go(n){
+    step=n;hx.setAttribute('data-s',n);
+    [you,dc].forEach(function(l){l.forEach(function(li,i){li.classList.toggle('on',i===n-1)})});
+    draw();
+  }
+  function loop(){clearInterval(timer);if(held||reduce)return;timer=setInterval(function(){go(step%3+1)},4500)}
+  [you,dc].forEach(function(l){l.forEach(function(li,i){li.addEventListener('click',function(){held=true;clearInterval(timer);go(i+1)})})});
+  go(reduce?3:1);loop();
+  addEventListener('resize',draw);addEventListener('load',draw);
+})();
+</script>
 </body>
 </html>
