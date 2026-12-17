@@ -3696,6 +3696,28 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
 @media (max-width:1000px){.hx{grid-template-columns:1fr;gap:28px}.hx-lines{display:none}.hx-res{max-width:620px;justify-self:center;width:100%}}
 @media (max-width:560px){.hx-card,.hx-res{padding:16px}.hx-grid{grid-template-columns:1fr 1fr}.hx-v.v5,.hx-v.v6{display:none}}
 @media (prefers-reduced-motion:reduce){.hx-lines path{animation:none}.hx-st .e3 b{animation:none}}
+
+/* How it works, result: starts blank; step 1 adds address, logo, name, payments; step 2 adds the lessons; step 3 counts up students and fees */
+.hx-url,.hx-logo,.hx-name,.hx-brand span,.hx-staff,.hx-stats{opacity:0;transform:translateY(6px);transition:opacity .45s,transform .45s}
+.hx[data-s="1"] .hx-url,.hx[data-s="1"] .hx-logo,.hx[data-s="1"] .hx-name,.hx[data-s="1"] .hx-brand span,
+.hx[data-s="2"] .hx-url,.hx[data-s="2"] .hx-logo,.hx[data-s="2"] .hx-name,.hx[data-s="2"] .hx-brand span,
+.hx[data-s="3"] .hx-url,.hx[data-s="3"] .hx-logo,.hx[data-s="3"] .hx-name,.hx[data-s="3"] .hx-brand span{opacity:1;transform:none}
+.hx[data-s="1"] .hx-url{transition-delay:.2s}.hx[data-s="1"] .hx-logo{transition-delay:.7s}.hx[data-s="1"] .hx-name{transition-delay:1.1s}
+.hx[data-s="1"] .hx-brand span:nth-child(1){transition-delay:1.6s}.hx[data-s="1"] .hx-brand span:nth-child(2){transition-delay:2s}.hx[data-s="1"] .hx-brand span:nth-child(3){transition-delay:2.4s}
+.hx[data-s="1"] .hx-brand span{border-color:#ffd2bd;background:#fff7f2}
+.hx .hx-v{border-color:transparent;background:transparent;transition:border-color .4s,background .4s}
+.hx[data-s="2"] .hx-v,.hx[data-s="3"] .hx-v{border-color:#eef1f5;border-style:solid;background:#fff}
+.hx[data-s="2"] .hx-v.v2{transition-delay:.5s}.hx[data-s="2"] .hx-v.v3{transition-delay:1s}.hx[data-s="2"] .hx-v.v4{transition-delay:1.5s}.hx[data-s="2"] .hx-v.v5{transition-delay:2s}.hx[data-s="2"] .hx-v.v6{transition-delay:2.5s}
+.hx[data-s="2"] .v2>*{transition-delay:.5s}.hx[data-s="2"] .v3>*{transition-delay:1s}.hx[data-s="2"] .v4>*{transition-delay:1.5s}.hx[data-s="2"] .v5>*{transition-delay:2s}.hx[data-s="2"] .v6>*{transition-delay:2.5s}
+.hx[data-s="1"] .hx-v.v2::after{content:none}
+.hx[data-s="2"] .hx-staff,.hx[data-s="3"] .hx-staff{opacity:1;transform:none}
+.hx[data-s="2"] .hx-staff{transition-delay:3s}
+.hx-stats{filter:none}
+.hx[data-s="3"] .hx-stats{opacity:1;transform:none}
+.hx[data-s="0"] .hx-st .e1{opacity:1}
+.hx[data-s="0"] .hx-cap .c1{opacity:1;transform:none}
+.hx[data-s="0"] .hx-dots .d1{background:#ff6c30;color:#fff}
+.hx-stats b{font-variant-numeric:tabular-nums}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
@@ -3788,7 +3810,7 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
           <div class="hz-brand"><span class="sw"><i></i><i></i><i></i></span><p><b>Your name, logo and colours</b><small>on every page</small></p></div>
           <div class="hz-room"><span class="hz-rt">Classroom</span><div class="bd"><i></i><i></i><i></i></div><div class="dk"><b></b><b></b><b></b><b></b><b></b><b></b></div></div>
           <svg class="hz-beam" viewBox="0 0 560 540"><path id="hzp" d="M122 232 C 150 232, 152 206, 192 204"/><circle r="4"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#hzp"/></animateMotion></circle><circle r="4"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#hzp"/></animateMotion></circle></svg>
-          <div class="hz-toasts"><div class="hz-toast t1"><i>+</i><p><b>New enrolment</b><small>Accounting Fundamentals</small></p></div><div class="hz-toast t2"><i>₹</i><p><b>Fee received</b><small>Paid straight to you</small></p></div></div>
+          <div class="hz-toasts"><div class="hz-toast t1"><i>+</i><p><b>New enrolment</b><small>Accounting Fundamentals</small></p></div><div class="hz-toast t2"><i>$</i><p><b>Fee received</b><small>Paid straight to you</small></p></div></div>
           <div class="hz-phone"><small>Lesson 4 of 6</small><i class="v"><span>▶</span></i><i class="pb"><s></s></i><p><i></i><i></i></p></div>
         </div>
       </div>
@@ -3965,14 +3987,14 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
           <div class="hx-rh"><p class="hx-k">The result</p><span class="hx-dots"><i class="d1">1</i><i class="d2">2</i><i class="d3">3</i></span></div>
           <p class="hx-cap"><span class="c1">After step 1 · <b>your academy is built</b></span><span class="c2">After step 2 · <b>your lessons are in</b></span><span class="c3">After step 3 · <b>you are live, students are learning</b></span></p>
           <div class="hx-win">
-            <div class="hx-bar"><i></i><i></i><i></i><span>academy.yourschool.com</span><span class="hx-st"><em class="e1">Being built</em><em class="e2">Adding lessons</em><em class="e3"><b></b>Live</em></span></div>
-            <div class="hx-top"><span class="hx-logo">Y</span><b>Your School Academy</b></div>
+            <div class="hx-bar"><i></i><i></i><i></i><span class="hx-url">academy.yourschool.com</span><span class="hx-st"><em class="e1">Being built</em><em class="e2">Adding lessons</em><em class="e3"><b></b>Live</em></span></div>
+            <div class="hx-top"><span class="hx-logo">Y</span><b class="hx-name">Your School Academy</b></div>
             <div class="hx-brand"><span>Your logo<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span><span>Your web address<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span><span>Payments → your bank<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></span></div>
             <div class="hx-grid"><div class="hx-v v1"><span class="hx-th t1"><b>▶</b></span><p>Lesson 1 · Intro<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v2"><span class="hx-th t2"><b>▶</b></span><p>Lesson 2 · Ledgers<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v3"><span class="hx-th t0"><b>▶</b></span><p>Lesson 3 · Trial balance<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v4"><span class="hx-th t1"><b>▶</b></span><p>Notes · Chapter 1<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v5"><span class="hx-th t2"><b>▶</b></span><p>Test · Week 1<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div><div class="hx-v v6"><span class="hx-th t0"><b>▶</b></span><p>Lesson 4 · Tax basics<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p></div></div>
             <p class="hx-staff">Old courses moved · 3 staff trained<em><svg viewBox="0 0 16 16" width="9" height="9" aria-hidden="true"><path d="M4 8.5l2.5 2.5L12 5.5" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/></svg></em></p>
             <div class="hx-stats">
-              <div><small>Students learning</small><b>128</b><span class="hx-avs"><i></i><i></i><i></i><i></i></span></div>
-              <div><small>Fees this month</small><b>₹48k</b><em>straight to you</em></div>
+              <div><small>Students learning</small><b data-to="128">128</b><span class="hx-avs"><i></i><i></i><i></i><i></i></span></div>
+              <div><small>Fees this month</small><b data-to="5760" data-pre="$">$5,760</b><em>straight to you</em></div>
             </div>
           </div>
         </div>
@@ -4036,7 +4058,7 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
               <div class="pq-s s2">
                 <p class="pq-sh">Your quote <em class="ok">Before we build</em></p>
                 <ul class="pq-rows"><li><i>✓</i>Your academy, with your name and logo</li><li><i>✓</i>Live classes, fee payments, certificates</li><li><i>✓</i>Hosting, updates and support</li></ul>
-                <div class="pq-due"><span>Due before launch</span><strong>₹0</strong></div>
+                <div class="pq-due"><span>Due before launch</span><strong>$0</strong></div>
                 <p class="pq-note">You read it and approve it before we start.</p>
               </div>
               <div class="pq-s s3">
@@ -4166,7 +4188,7 @@ section.z-cta>.wrap{max-width:none!important;width:100%;padding:0!important;marg
   }else els.forEach(show);
 
   /* Hero: notifications from the academy, one after another */
-  var toast=d.querySelector('.z-toast'),msgs=[['+','New enrolment','Accounting Fundamentals'],['✓','Quiz completed','Business English'],['₹','New student paid ₹4,999','Just now'],['!','Needs a nudge','Data Literacy']],ti=0;
+  var toast=d.querySelector('.z-toast'),msgs=[['+','New enrolment','Accounting Fundamentals'],['✓','Quiz completed','Business English'],['$','New student paid $49','Just now'],['!','Needs a nudge','Data Literacy']],ti=0;
   if(toast&&!reduce)setInterval(function(){ti=(ti+1)%msgs.length;var m=msgs[ti];toast.querySelector('.z-toast-i').textContent=m[0];toast.querySelector('b').textContent=m[1];toast.querySelector('small').textContent=m[2];toast.classList.remove('swap');void toast.offsetWidth;toast.classList.add('swap')},3200);
 
 
@@ -4241,11 +4263,16 @@ p.forEach(function(x){x.classList.remove('on');io.observe(x)})})();
     el('circle',{cx:x2,cy:y2,r:6,'class':'end'});
   }
   function go(n){
-    step=n;hx.setAttribute('data-s',n);
+    step=n;
+    if(n===1&&!reduce){hx.setAttribute('data-s','0');void hx.offsetWidth;setTimeout(function(){if(step===1)hx.setAttribute('data-s','1')},350)}else hx.setAttribute('data-s',n);
+    if(n===3)hx.querySelectorAll('.hx-stats b[data-to]').forEach(function(b){var to=+b.dataset.to,pre=b.dataset.pre||'',t0=null;
+      if(reduce){b.textContent=pre+to.toLocaleString('en-US');return}
+      function f(ts){t0=t0||ts;var k=Math.min(1,(ts-t0)/1800),v=Math.round(to*(1-Math.pow(1-k,3)));b.textContent=pre+v.toLocaleString('en-US');if(k<1&&step===3)requestAnimationFrame(f)}
+      b.textContent=pre+'0';setTimeout(function(){requestAnimationFrame(f)},300)});
     [you,dc].forEach(function(l){l.forEach(function(li,i){li.classList.toggle('on',i===n-1)})});
     draw();
   }
-  function loop(){clearInterval(timer);if(held||reduce)return;timer=setInterval(function(){go(step%3+1)},4500)}
+  function loop(){clearInterval(timer);if(held||reduce)return;timer=setInterval(function(){go(step%3+1)},5500)}
   [you,dc].forEach(function(l){l.forEach(function(li,i){li.addEventListener('click',function(){held=true;clearInterval(timer);go(i+1)})})});
   go(reduce?3:1);loop();
   addEventListener('resize',draw);addEventListener('load',draw);
