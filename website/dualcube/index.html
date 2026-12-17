@@ -3084,6 +3084,9 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 @keyframes hrI3{0%,66%{background:#e2e8f0}69%,97%{background:#ff6c30}100%{background:#e2e8f0}}
 @media (prefers-reduced-motion:reduce){.hr-s,.hr3 .hr-bar .st,.hr-steps li,.hr-steps li i,.hg-row{animation:none}.hr-s.s3,.hr3 .hr-bar .st3{opacity:1}.hr-steps li{color:#334155}.hr-steps li i{background:#ff6c30}}
 .hr-care{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0}.hr-care span{padding:4px 9px;border-radius:20px;background:#f1f5f9;font-size:11.5px;font-weight:600;color:#334155}.hr-care span::before{content:"\2713  ";color:#16a34a}.hr-care small{font-size:11.5px;color:#64748b}
+/* who it's for: plain backgrounds, no dots or grid lines */
+.n-whos .wg{background-image:none!important;background-color:#f8fafc}
+.sec.n-whos::before,.sec.n-whos::after{background:none!important}
 /* buttons: calmer size everywhere */
 .v7-btn{height:46px!important;padding:0 20px!important;font-size:15px!important;font-weight:600!important;border-radius:10px!important}
 .v7-btn svg{width:16px;height:16px}
@@ -3360,6 +3363,20 @@ html:not(.x-io) .x-sh-old s{background-size:100% 1.5px}
 .wc .wg-r b.o{background:var(--cb);color:var(--c)}
 .wc .wg-opt i.on{border-color:var(--c);background:var(--c)}
 .wc .wc-go,.wc:hover .wc-go{color:var(--c)}
+
+/* How it works: one arrow per step, pointing to the result; it lights up with its step */
+@media (min-width:1101px){
+  .hw.hw2 .hw-arrow{width:40px}
+  .hw.hw2 .hw-arrow span{display:none}
+  .hg-row{position:relative}
+  .hg-row::before{content:"";position:absolute;top:50%;right:-37px;width:37px;border-top:2px dashed #e2e8f0;animation:hgLine 12s infinite;animation-delay:inherit}
+  .hg-row::after{content:"→";position:absolute;top:50%;right:-73px;display:grid;place-items:center;width:36px;height:36px;margin-top:-18px;border:1.5px solid #e2e8f0;border-radius:50%;background:#fff;color:#94a3b8;font-size:17px;font-weight:700;animation:hgArr 12s infinite;animation-delay:inherit}
+  .hg-row:nth-of-type(3)::before,.hg-row:nth-of-type(3)::after{animation-delay:4s}
+  .hg-row:nth-of-type(4)::before,.hg-row:nth-of-type(4)::after{animation-delay:8s}
+}
+@keyframes hgArr{0%,30%{background:#ff6c30;border-color:#ff6c30;color:#fff;box-shadow:0 0 0 6px rgba(255,108,48,.14)}34%,100%{background:#fff;border-color:#e2e8f0;color:#94a3b8;box-shadow:none}}
+@keyframes hgLine{0%,30%{border-top-color:#ff6c30}34%,100%{border-top-color:#e2e8f0}}
+@media (prefers-reduced-motion:reduce){.hg-row::before,.hg-row::after{animation:none}}
 </style>
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
