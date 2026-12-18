@@ -192,7 +192,9 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
       }
     });
     const j = slim(just);
-    if (any(j) && !(j[0] === "flex-start" && !j[1] && !j[2])) a.justifyContent = j;
+    // A horizontal Section needs the value for every size: Kadence prints "flex-start" for an empty tablet or mobile.
+    const full = horizontal ? just.map((x, i) => x || just.slice(0, i).filter(Boolean).pop() || "") : j;
+    if (any(j) && !(j[0] === "flex-start" && !j[1] && !j[2])) a.justifyContent = full;
     const v = slim(va);
     // "top" is the default only of a vertical Section: Kadence centres the items of a horizontal one.
     if (horizontal || !(v[0] === "top" && !v[1] && !v[2])) responsive(a, ["verticalAlignment", "verticalAlignmentTablet", "verticalAlignmentMobile"], v);

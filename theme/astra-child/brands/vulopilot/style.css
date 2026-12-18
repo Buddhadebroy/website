@@ -147,8 +147,10 @@
 }
 
 /* Text pages (Privacy, Terms, Refund and Support policy): text as wide as the page's content, real bullets. */
-.page .entry-content > :is(p, h1, h2, h3, h4, h5, h6, table, figure, hr, .wp-block-kadence-iconlist):not(.alignfull, .alignwide) {
-	width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+@layer site {
+	body.vulopilot-site.page .entry-content > :is(p, h1, h2, h3, h4, h5, h6, table, figure, hr, .wp-block-kadence-iconlist):not(.alignfull, .alignwide) {
+		width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+	}
 }
 .wp-block-kadence-iconlist.kit-list.wp-block-list { padding-left: 20px; margin-top: 18px; margin-bottom: 18px; }
 .wp-block-kadence-iconlist.kit-list.wp-block-list .kt-svg-icon-list-item-wrap { display: list-item; list-style: disc outside; }
@@ -249,3 +251,8 @@ body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-pa
 	/* Linked icons (card arrows) that became buttons: the link colour, not a button's white text. */
 	.kb-button.icon-container { color: var(--ast-global-color-0); }
 }
+
+/* Body text colour of the live site (lists and other text without a colour of their own were lighter). */
+body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--ast-global-color-7)); }
+/* Phone and tablet header: a floating bar with space at both sides, as on the live site. */
+#ast-mobile-header .main-header-bar { margin-left: 18px; margin-right: 18px; }
