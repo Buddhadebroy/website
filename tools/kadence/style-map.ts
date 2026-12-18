@@ -18,9 +18,24 @@ type Values = Computed[Device];
 /** "12px" → 12; anything else → undefined. */
 const px = (v?: string) => (v && /^-?[\d.]+px$/.test(v) ? Math.round(parseFloat(v) * 100) / 100 : undefined);
 
+/** Chrome's computed oklab(L a b / alpha) of a color-mix() → rgb()/rgba(); other colours unchanged. Without it a border had
+ *  a width but no colour, which Kadence prints as "transparent". */
+function toRgb(v: string): string {
+  const m = /^oklab\(\s*([-\d.e]+)\s+([-\d.e]+)\s+([-\d.e]+)(?:\s*\/\s*([-\d.e]+))?\s*\)$/.exec(v);
+  if (!m) return v;
+  const [L, a, b] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  const l = (L + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const n = (L - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (L - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const rgb = [4.0767416621 * l - 3.3077115913 * n + 0.2309699292 * s, -1.2684380046 * l + 2.6097574011 * n - 0.3413193965 * s, -0.0041960863 * l - 0.7034186147 * n + 1.707614701 * s];
+  const to8 = (x: number) => Math.round(255 * Math.min(1, Math.max(0, x <= 0.0031308 ? 12.92 * x : 1.055 * x ** (1 / 2.4) - 0.055)));
+  return `rgba(${rgb.map(to8).join(", ")}, ${m[4] ?? 1})`;
+}
+
 /** rgb()/rgba() → #rrggbb, or rgba(…) with alpha, or "transparent". */
 export function color(v?: string): string | undefined {
   if (!v) return undefined;
+  v = toRgb(v);
   const m = /^rgba?\(\s*(\d+),\s*(\d+),\s*(\d+)(?:,\s*([\d.]+))?\s*\)$/.exec(v);
   if (!m) return undefined;
   const a = m[4] === undefined ? 1 : Number(m[4]);
@@ -179,7 +194,8 @@ export function columnAttrs(c: Computed | undefined, dyn: Dynamic): Attrs {
     const j = slim(just);
     if (any(j) && !(j[0] === "flex-start" && !j[1] && !j[2])) a.justifyContent = j;
     const v = slim(va);
-    if (!(v[0] === "top" && !v[1] && !v[2])) responsive(a, ["verticalAlignment", "verticalAlignmentTablet", "verticalAlignmentMobile"], v);
+    // "top" is the default only of a vertical Section: Kadence centres the items of a horizontal one.
+    if (horizontal || !(v[0] === "top" && !v[1] && !v[2])) responsive(a, ["verticalAlignment", "verticalAlignmentTablet", "verticalAlignmentMobile"], v);
   }
   if (!has(dyn, "flex-wrap")) {
     const wrap = per(c, (v) => v.flexWrap);

@@ -44,6 +44,7 @@
 	.kb-button.hover\:bg-flare { --vp-btn-bg-h: var(--flare); }
 	.kb-button.border { --vp-btn-bw: 0.0625rem; --vp-btn-bc: var(--line); }
 	.kb-button.hover\:border-ink { --vp-btn-bc-h: var(--ink); }
+	.kb-button.px-3\.5 { --vp-btn-px: calc(var(--spacing) * 3.5); }
 	.kb-button.px-4 { --vp-btn-px: calc(var(--spacing) * 4); }
 	.kb-button.px-5 { --vp-btn-px: calc(var(--spacing) * 5); }
 	.kb-button.px-7 { --vp-btn-px: calc(var(--spacing) * 7); }
@@ -74,4 +75,177 @@
 	.kit-mega-panel.vp-scope .vp-row-li { width: 100%; justify-content: flex-start; justify-self: stretch; align-items: center; min-height: 2.25rem; margin-bottom: .5rem; }
 	.kit-mega-panel.vp-scope .vp-row-li .kb-button { width: 100%; justify-content: flex-start; text-align: left; }
 	.kit-mega-panel.vp-scope .vp-row-li .kt-btn-inner-text { text-align: left; }
+}
+
+/* Boxes the conversion made Kadence Sections. Kadence prints each Section's own margin and, in a horizontal Section,
+   flex:1 on its children, which beat the site's classes. */
+@layer site {
+	/* mx-auto: Kadence's "margin: 63px 0 0" of the block pushed the hero picture to the left edge. */
+	.vp-scope.vp-scope .wp-block-kadence-column.mx-auto { margin-left: auto !important; margin-right: auto !important; }
+	/* Icon tiles were plain boxes as wide as the icon on the live site. */
+	.wp-block-kadence-column.kb-section-dir-horizontal > .kt-inside-inner-col > .wp-block-kadence-column.wp-block-outermost-icon-block { flex: 0 0 auto; }
+}
+
+/* Parts of the live site's Kadence blocks that the shared kit resets for plain HTML. */
+:root { --ast-global-color-9: var(--ast-global-color-7); --wp--preset--color--ast-global-color-9: var(--ast-global-color-7); } /* Astra has no preset 9: icon tiles were empty */
+/* Icon List text is one text box ("Title. Sentence"), not separate flex items. */
+.wp-block-kadence-iconlist .wp-block-kadence-iconlist.kit-list .kt-svg-icon-list-text:not(:has(> .kb-svg-icon-wrap)) { display: block; }
+@layer site {
+	.vp-step-progress.vp-step-progress { padding-left: 0; }
+	/* Buttons of the live Kadence pages: the theme's button weight. */
+	.kb-button:is([class*="kb-btn1"], [class*="kb-btn2"], [class*="kb-btn3"], [class*="kb-btn4"], [class*="kb-btn5"], [class*="kb-btn6"], [class*="kb-btn7"], [class*="kb-btn8"], [class*="kb-btn9"]) { font-weight: 600; }
+}
+
+/* Kadence's colour palette (--kb-token): WordPress prints Kadence's defaults after the site CSS, so table links were
+   light blue and the featured price card grey. The live site's palette, as in assets/css/site.css. */
+:root:root {
+	--kb-token--primitive--color--brand--primary: var(--ast-global-color-0);
+	--kb-token--primitive--color--brand--secondary: var(--ast-global-color-1);
+	--kb-token--primitive--color--neutral--0: color-mix(in srgb, var(--kit-color-2) 16%, var(--ast-global-color-4));
+	--kb-token--primitive--color--neutral--50: var(--ast-global-color-0);
+	--kb-token--primitive--color--neutral--100: var(--ast-global-color-7);
+	--kb-token--primitive--color--neutral--200: var(--ast-global-color-5);
+	--kb-token--primitive--color--neutral--700: var(--ast-global-color-3);
+	--kb-token--primitive--color--neutral--900: var(--ast-global-color-2);
+	--kb-token--primitive--color--custom--custom-1: color-mix(in srgb, var(--kit-color-13) 87.8%, transparent);
+	--kb-token--primitive--color--custom--custom-2: color-mix(in srgb, var(--kit-color-12) 12%, var(--ast-global-color-4));
+	--kb-token--semantic--color--text: var(--kb-token--primitive--color--neutral--900);
+	--kb-token--semantic--color--surface: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--surface-alt: var(--kb-token--primitive--color--neutral--50);
+	--kb-token--semantic--color--border: var(--kb-token--primitive--color--neutral--200);
+	--kb-token--semantic--color--link: var(--kb-token--primitive--color--brand--primary);
+	--kb-token--semantic--color--button-text: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--button-text-hover: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--icon-hover: var(--kb-token--primitive--color--brand--primary);
+	--kb-token--semantic--shadow--card: 0px 2px 8px 0px var(--kb-token--primitive--color--neutral--900);
+}
+
+@layer site {
+	/* A box that was not a Kadence Section on the live site keeps its own width in a row (icons, the home page's quotes,
+	   the slider): the site CSS has a copy of Kadence's "flex: 1 for every Section in a horizontal Section". */
+	:where(.wp-block-kadence-column.kb-section-dir-horizontal > .kt-inside-inner-col) > .wp-block-kadence-column:where(:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"])) { flex: 0 1 auto; }
+
+	/* Plain text links that the conversion made Kadence buttons (no kb-btn<number> of the live site): never the site's
+	   dark .kb-button box; their own classes decide (the --vp-btn-* values above). */
+	.kb-button.wp-block-kadence-singlebtn:not([class*="kb-btn1"], [class*="kb-btn2"], [class*="kb-btn3"], [class*="kb-btn4"], [class*="kb-btn5"], [class*="kb-btn6"], [class*="kb-btn7"], [class*="kb-btn8"], [class*="kb-btn9"], .rounded-sm) {
+		background: var(--vp-btn-bg, transparent) !important; padding: var(--vp-btn-py, 0) var(--vp-btn-px, 0) !important;
+		border: var(--vp-btn-bw, 0) solid var(--vp-btn-bc, transparent) !important; font-size: var(--vp-btn-fs, inherit) !important;
+	}
+	.kb-button.text-xs { --vp-btn-fs: var(--text-xs); }
+	/* Full-width buttons (price cards). */
+	.kit-btns .kb-button.kt-btn-width-type-full { width: 100%; }
+	.vp-billing.vp-billing button { font-size: 13px; }
+
+	/* Key takeaways (guides): the list has its own tick icons. */
+	.key-takeaways.key-takeaways li.kt-svg-icon-list-item-wrap { padding-left: 0; }
+	.key-takeaways.key-takeaways li.kt-svg-icon-list-item-wrap::before { content: none; }
+
+	/* Tailwind space-y-* on lists: in the Icon List block the items are not direct children. */
+	.kit-list.space-y-1\.5 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 1.5); }
+	.kit-list.space-y-2 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 2); }
+	.kit-list.space-y-3 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 3); }
+}
+
+/* Text pages (Privacy, Terms, Refund and Support policy): text as wide as the page's content, real bullets. */
+.page .entry-content > :is(p, h1, h2, h3, h4, h5, h6, table, figure, hr, .wp-block-kadence-iconlist):not(.alignfull, .alignwide) {
+	width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+}
+.wp-block-kadence-iconlist.kit-list.wp-block-list { padding-left: 20px; margin-top: 18px; margin-bottom: 18px; }
+.wp-block-kadence-iconlist.kit-list.wp-block-list .kt-svg-icon-list-item-wrap { display: list-item; list-style: disc outside; }
+.wp-block-kadence-iconlist.kit-list.wp-block-list .kt-svg-icon-list-text { display: inline; }
+
+/* FAQ (VuloPilot FAQ block, class kit-faq; shared basics in assets/kit/faq.css): one white box with lines between the
+   questions, the live site's own plus sign (drawn by its CSS, so not also the block's + and -). */
+.kit-faq {
+	--faq-item-gap: 0; --faq-item-radius: 0; --faq-item-border-width: 0; --faq-item-background: transparent;
+	--faq-question-padding-top: 1.25rem; --faq-question-padding-bottom: 1.25rem; --faq-question-padding-left: 1.5rem; --faq-question-padding-right: 1.5rem;
+	--faq-question-font-size: 1.125rem; --faq-question-font-weight: 500; --faq-question-color: var(--ast-global-color-2);
+	--faq-icon-size: 1.125rem; --faq-icon-radius: 0; --faq-icon-background: transparent; --faq-icon-color: var(--ast-global-color-2);
+	--faq-expanded-icon-background: transparent; --faq-expanded-icon-color: var(--ast-global-color-2); --faq-expanded-background: transparent;
+	--faq-answer-padding-top: 0; --faq-answer-padding-left: 1.5rem; --faq-answer-padding-right: 1.5rem; --faq-answer-color: var(--ast-global-color-3);
+}
+.kit-faq .vulopilot-faq__item + .vulopilot-faq__item { border-top: 1px solid var(--ast-global-color-7); }
+.kit-faq .vulopilot-faq__icon > :is(.vulopilot-faq__icon-closed, .vulopilot-faq__icon-open) { display: none !important; }
+
+/* Header: as wide as on the live site, and the button's bolt. */
+#ast-desktop-header .site-primary-header-wrap { max-width: none; }
+
+@layer site {
+	/* Section titles: the Pricing page's own CSS (3.25rem) loads after the site CSS here, before it on the live site. */
+	.title-text.title-text { font-size: 2.25rem !important; line-height: 2.8125rem; }
+	/* Price cards: the button fills the card. */
+	.vp-plan-btns > .kt-inside-inner-col { width: 100%; }
+	/* Footer "Request a free consultation" (a <button> on the live site). */
+	.vp-open-consult.kit-button { display: inline-block; text-align: center; line-height: 1.4; }
+}
+.kit-faq.vulopilot-faq { width: 95%; margin-left: auto; margin-right: auto; }
+
+/* The header button's bolt icon. */
+#ast-desktop-header .ast-header-button-1 .ast-custom-button::before {
+	content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: currentColor;
+	-webkit-mask: var(--vp-bolt) center / contain no-repeat; mask: var(--vp-bolt) center / contain no-repeat;
+	--vp-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z'/%3E%3C/svg%3E");
+}
+
+/* Top menu: no highlighted items, as on the live site (Pricing is also inside two mega menus, which lit up three). */
+#ast-desktop-header .ast-builder-menu-1 .main-header-menu > .menu-item:is(.current-menu-item, .current-menu-ancestor):not(:hover, .focus) > .menu-link { color: var(--ast-global-color-3); }
+
+@layer site {
+	/* Price card icon: its 40px tile rule also reached the icon's own box inside the tile. */
+	.pricing-card-icon.pricing-card-icon .wp-block-kadence-column > .kt-inside-inner-col { min-width: 0 !important; min-height: 0 !important; max-height: none !important; }
+}
+
+@layer site {
+	/* Icon tiles (40px, class icon-section-40 and the like): the tile's min size also reached the icon's own box. */
+	.wp-block-kadence-column.wp-block-outermost-icon-block.wp-block-outermost-icon-block > .kt-inside-inner-col { min-width: 0 !important; min-height: 0 !important; max-height: none !important; }
+	/* Checklists: the box's own width (inline style on the live site) before max-w-5xl. */
+	.vp-scope.vp-scope .vp-px-5-mx-auto-2.vp-px-5-mx-auto-2 { max-width: 1024px; }
+}
+
+/* WordPress screens that are not converted pages (search, 404, empty pages, plugin archives): the site's background and
+   room for the floating header, as on the live site. */
+body.vulopilot-site:not(.kit-page) { background-color: var(--ast-global-color-6); }
+body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 110px; }
+
+@layer site {
+	/* Card shadow (.theme-light-box-shadow): only on the card, not on the boxes the conversion added inside it. */
+	.theme-light-box-shadow.theme-light-box-shadow .wp-block-kadence-column:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"]) > .kt-inside-inner-col:first-child { box-shadow: none; }
+}
+
+@layer site {
+	/* Shadows, gradients and blur of a Section are drawn on its inner box, but Tailwind's variables for them do not
+	   inherit (@property … inherits: false): hand them down. */
+	:where(.wp-block-kadence-column > .kt-inside-inner-col) { --tw-shadow: inherit; --tw-shadow-color: inherit; --tw-inset-shadow: inherit; --tw-ring-shadow: inherit; --tw-inset-ring-shadow: inherit; --tw-ring-offset-shadow: inherit; --tw-gradient-position: inherit; --tw-gradient-from: inherit; --tw-gradient-via: inherit; --tw-gradient-to: inherit; --tw-gradient-stops: inherit; --tw-gradient-via-stops: inherit; --tw-gradient-from-position: inherit; --tw-gradient-via-position: inherit; --tw-gradient-to-position: inherit; --tw-backdrop-blur: inherit; }
+	/* Lists that became Sections: no list indent of Astra (.entry-content ul). */
+	:where(.entry-content) :where(ul, ol).wp-block-kadence-column { padding-left: 0; list-style: none; }
+	/* Graphics straight on a page: as wide as the page's content, as on the live site. */
+	.entry-content > .kit-graphic.vp-graphic-block { max-width: 1200px; margin-left: auto; margin-right: auto; }
+}
+
+@layer site {
+	/* A Section that clips its content (overflow-hidden) would clip the shadow of its inner box too: draw it outside. */
+	.wp-block-kadence-column.overflow-hidden[class*="shadow-"] { box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+}
+
+@layer site {
+	/* Kadence gives every Section z-index 1; boxes that were plain <div>s on the live site have none (the step line ran
+	   over its icons). */
+	:where(.wp-block-kadence-column:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"])) { z-index: auto; }
+}
+
+@layer site {
+	/* Cards that clip their content: clip in the inner box, so its shadow shows. */
+	.wp-block-kadence-column.card.overflow-hidden { overflow: visible; }
+	.wp-block-kadence-column.card.overflow-hidden > .kt-inside-inner-col { overflow: hidden; }
+}
+
+@layer site {
+	/* Half-transparent borders: the block settings had a width but no colour (Kadence: "transparent"). */
+	.vp-scope .border-rose\/30:not(:hover) { border-color: color-mix(in oklab, var(--rose) 30%, transparent) !important; }
+	.vp-scope .border-sage\/30:not(:hover) { border-color: color-mix(in oklab, var(--sage) 30%, transparent) !important; }
+}
+
+@layer site {
+	/* Linked icons (card arrows) that became buttons: the link colour, not a button's white text. */
+	.kb-button.icon-container { color: var(--ast-global-color-0); }
 }

@@ -1,6 +1,6 @@
 # VuloPilot: install guide
 
-Built 2026-12-18 08:42 UTC. The page code is in this folder (`theme/kadence-code/vulopilot/`):
+Built 2026-12-18 10:20 UTC. The page code is in this folder (`theme/kadence-code/vulopilot/`):
 
 | What | File |
 |---|---|

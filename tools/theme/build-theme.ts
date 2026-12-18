@@ -462,6 +462,20 @@ export function astraTypography(site: string, files: string[]): Record<string, u
     const m = v ? /^(-?[\d.]+)(px|em|rem|%)?$/.exec(v) : null;
     return m ? { value: Number(m[1]), unit: m[2] ?? unit } : null;
   };
+  // 0 desktop, 1 tablet, 2 mobile: from the @media block a rule is in, not its order (a size can be missing for one of them).
+  const media = [...css.matchAll(/@media\s*\(max-width:\s*([\d.]+)px\)\s*\{/g)].map((m) => {
+    let i = m.index + m[0].length;
+    for (let depth = 1; depth && i < css.length; i++) depth += css[i] === "{" ? 1 : css[i] === "}" ? -1 : 0;
+    return { from: m.index, to: i, bp: Number(m[1]) < 600 ? 2 : 1 };
+  });
+  const bySize = (found: { at: number; v: string }[]) => {
+    const list = ["", "", ""];
+    for (const f of found) {
+      const bp = media.find((b) => f.at >= b.from && f.at < b.to)?.bp ?? 0;
+      list[bp] ||= f.v;
+    }
+    return list;
+  };
   const sizes = (list: string[]) => {
     const px = list.map((v) => num(v)).map((n) => (n && n.unit === "px" ? n.value : ""));
     return { desktop: px[0] ?? "", tablet: px[1] ?? "", mobile: px[2] ?? "", "desktop-unit": "px", "tablet-unit": "px", "mobile-unit": "px" };
@@ -473,8 +487,8 @@ export function astraTypography(site: string, files: string[]): Record<string, u
   };
   const out: Record<string, unknown> = {};
   // The body: html{font-size:112.5%} is Astra's body size (16px × 112.5% = 18px), on desktop, tablet and mobile.
-  const html = [...css.matchAll(/html\{font-size:([\d.]+)%;?\}/g)].map((m) => `${(16 * Number(m[1])) / 100}px`);
-  if (html.length) out["font-size-body"] = sizes(html);
+  const html = [...css.matchAll(/html\{font-size:([\d.]+)%;?\}/g)].map((m) => ({ at: m.index, v: `${(16 * Number(m[1])) / 100}px` }));
+  if (html.length) out["font-size-body"] = sizes(bySize(html));
   const body = /body,button,input,select,textarea,\.ast-button,\.ast-custom-button\{([^}]*)\}/.exec(css)?.[1] ?? "";
   if (body) {
     const family = decl(body, "font-family")[0];
@@ -485,10 +499,10 @@ export function astraTypography(site: string, files: string[]): Record<string, u
     if (lh) out["body-font-extras"] = extras(lh);
   }
   for (let n = 1; n <= 6; n++) {
-    const rules = [...css.matchAll(new RegExp(`h${n},\\.entry-content :where\\(h${n}\\)\\{([^}]*)\\}`, "g"))].map((m) => m[1]);
+    const rules = [...css.matchAll(new RegExp(`h${n},\\.entry-content :where\\(h${n}\\)\\{([^}]*)\\}`, "g"))].map((m) => ({ at: m.index, v: m[1] }));
     if (!rules.length) continue;
-    const first = rules[0];
-    out[`font-size-h${n}`] = sizes(rules.map((r) => decl(r, "font-size")[0] ?? ""));
+    const first = rules[0].v;
+    out[`font-size-h${n}`] = sizes(bySize(rules.map((r) => ({ at: r.at, v: decl(r.v, "font-size")[0] ?? "" }))));
     const family = decl(first, "font-family")[0];
     const weight = decl(first, "font-weight")[0];
     if (family) out[`font-family-h${n}`] = family;

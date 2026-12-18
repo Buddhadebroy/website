@@ -20,6 +20,8 @@ const SERVICES: [RegExp, string][] = [
 const service = (a: Element) => {
   const href = decodeHTML(a.attribs.href ?? "");
   const label = a.attribs["aria-label"] ?? "";
+  // A link to a page of the site itself ("/guides/wordpress-seo/") is never a network, whatever its address says.
+  if (!/^(https?:|mailto:|\/\/)/.test(href)) return SERVICES.find(([re]) => re.test(label))?.[1] ?? (/^(\/|#)/.test(href) ? "chain" : undefined);
   // Any other page (a website, dev.to …): WordPress's link icon.
   return SERVICES.find(([re]) => re.test(href) || re.test(label))?.[1] ?? (/^(https?:|\/|#)/.test(href) ? "chain" : undefined);
 };

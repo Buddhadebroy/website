@@ -153,6 +153,9 @@ ${s.scripts ?? ""}
 `;
   },
 
+  // Blog list → Kadence Posts (the newest posts).
+  posts: { blog: [".wp-block-kadence-posts"] },
+
   theme: {
     prefix: "vp",
     // Brand files as the other brands have them: css/site.css + css/pages/ (and js/), no group files.

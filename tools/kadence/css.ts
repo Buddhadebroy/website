@@ -243,6 +243,9 @@ export interface RewriteOptions {
 }
 
 export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
+  // A copied Kadence site styles each heading by its old id attribute ([data-kb-block="kb-adv-heading16_x"]). The
+  // converted block has a new id there but keeps the old id class, so the rule is written for that (same specificity).
+  css = css.replace(/\[data-kb-block=["']?kb-(adv-heading\d[\w-]*)["']?\]/g, ".kt-$1");
   let root: postcss.Root;
   try {
     root = postcss.parse(css);
@@ -280,6 +283,13 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
       // shrinks with the block: a block opened from height:0 (.pr-full "show more") would measure and stay 0 tall.
       if (innerDecls.some((d) => /^overflow/i.test(d.prop))) inner.append(postcss.decl({ prop: "flex-shrink", value: "0" }));
       for (const d of innerDecls) if (!BOTH.test(d.prop.toLowerCase())) d.remove();
+      // Nested conditions go with their property (".bg-flare\\/30 { background: flare; @supports (…) { background: 30% } }"):
+      // left behind, the solid colour of the new rule, which comes later, would win over the transparent one.
+      for (const at of rule.nodes.filter((n): n is postcss.AtRule => n.type === "atrule" && /^(supports|media)$/i.test(n.name))) {
+        if (!at.nodes?.length || !at.nodes.every((n) => n.type === "decl" && toInner(n))) continue;
+        inner.append(at.clone());
+        if (at.nodes.every((n) => !BOTH.test((n as Declaration).prop.toLowerCase()))) at.remove();
+      }
       added.add(inner);
       rule.after(inner);
     }

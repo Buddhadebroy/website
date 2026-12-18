@@ -65,6 +65,8 @@ function layout(wrap: Element) {
     mobileLayout: get(/\bkt-mobile-layout-(\S+)/),
     verticalAlignment: get(/\bkt-row-valign-(\S+)/),
     inheritMaxWidth: /\bkb-theme-content-width\b/.test(c) || undefined,
+    // "Make inner columns height 100%": cards of one row stay equally tall.
+    columnsInnerHeight: /\bkt-inner-column-height-full\b/.test(c) || undefined,
   };
 }
 

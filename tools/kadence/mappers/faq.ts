@@ -1,7 +1,8 @@
 /**
  * FAQ lists → the VuloPilot FAQ block (vulopilot/faq) with a class: questions are edited in the block and VuloPilot
  * adds the FAQPage schema. It is a dynamic block (<details> items: opening and closing need no script); the first
- * question starts open and one is open at a time, like the websites' FAQs. The look is the brand's style.css (on
+ * question starts open and one is open at a time, like the websites' FAQs (a <details> list: the items that are open
+ * in the HTML). The look is the brand's style.css (on
  * .kit-faq), the shared basics assets/kit/faq.css.
  * An FAQ: an element with a class containing "faq" whose every child is one question (button, summary) and one answer.
  */
@@ -39,5 +40,7 @@ export function faqBlock(el: Element, ctx: ConvertContext): string {
     const answer = kids(a).some((x) => x.name === "p") ? kids(a).map((p) => `<p>${richText(p, ctx.svgs)}</p>`).join("") : `<p>${richText(a, ctx.svgs)}</p>`;
     return { question: esc(question(q)), answer };
   });
-  return `<!-- wp:vulopilot/faq${commentAttrs({ questions, allowMultipleOpen: false, initialOpenIndex: 0, className, ...takePage(ctx) })} /-->`;
+  const open = kids(el).findIndex((i) => i.attribs.open !== undefined);
+  const initialOpenIndex = kids(el)[0].name !== "details" ? 0 : open < 0 ? undefined : open;
+  return `<!-- wp:vulopilot/faq${commentAttrs({ questions, allowMultipleOpen: false, initialOpenIndex, className, ...takePage(ctx) })} /-->`;
 }

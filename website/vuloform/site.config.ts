@@ -16,11 +16,13 @@ const PAGES: Page[] = [
   { file: "compare-ninja-forms.html", src: "compare-ninja-forms", title: "VuloForm vs Ninja Forms: Free Ninja Forms Alternative", desc: "A Ninja Forms alternative with logic, steps and uploads built in, free. Ninja Forms sells them as add-ons: $299.40 first year, $499 at renewal.", nav: "compare" },
   { file: "compare-wpforms.html", src: "compare-wpforms", title: "VuloForm vs WPForms: Free WPForms Alternative (2026)", desc: "Looking for a WPForms alternative? VuloForm gives conditional logic, multi-step forms, calculations, uploads and webhooks free; WPForms Elite is $299.50/yr.", nav: "compare" },
   { file: "blog-compare.html", src: "blog-compare", title: "WordPress Form Plugins Compared: 8 Free Options", desc: "Compare 8 WordPress form plugins by free features, pricing, conditional logic, multi-step forms and submissions. Find the right free form builder.", nav: "blog" },
+  { file: "the-complete-guide-to-online-forms-surveys-and-data-collection.html", src: "the-complete-guide-to-online-forms-surveys-and-data-collection", title: "The Complete Guide to Online Forms, Surveys and Data Collection | VuloForm", desc: "Collecting data is easy. Collecting the right data is what helps businesses make better decisions.", nav: "blog" },
   { file: "building-better-forms-in-wordpress.html", src: "building-better-forms-in-wordpress", title: "How to Create Better WordPress Forms: 14 Best Practices", desc: "Discover how to build better WordPress forms with practical tips for form fields, templates, conditional logic, mobile design, validation and accessibility.", nav: "blog" },
   { file: "how-to-create-better-wordpress-forms-with-great-ux.html", src: "how-to-create-better-wordpress-forms-with-great-ux", title: "Form Design Best Practices for Better WordPress UX", desc: "Learn WordPress form design best practices to create user-friendly forms. Improve layouts, simplify fields, and make forms easier to complete with VuloForm.", nav: "blog" },
   { file: "how-to-generate-more-leads-through-wordpress.html", src: "how-to-generate-more-leads-through-wordpress", title: "How to Generate More Leads Through WordPress", desc: "Learn how to generate more leads through WordPress with 10 practical ways to improve lead generation forms, increase conversions, and collect better enquiries.", nav: "blog" },
   { file: "how-to-create-customize-and-manage-better-forms.html", src: "how-to-create-customize-and-manage-better-forms", title: "WordPress Form Builders: The Complete Guide (2027)", desc: "Learn how WordPress form builders work, explore essential features and form types, and discover how to choose the right solution for your website.", nav: "blog" },
   { file: "category-wordpress-forms.html", src: "category-wordpress-forms", title: "WordPress Forms | VuloForm", desc: "WordPress Forms", nav: "blog" },
+  { file: "category-data-collection.html", src: "category-data-collection", title: "Data Collection | VuloForm", desc: "Data Collection", nav: "blog" },
   { file: "category-form-design-ux.html", src: "category-form-design-ux", title: "Form Design & UX | VuloForm", desc: "Form Design & UX", nav: "blog" },
   { file: "category-lead-generation.html", src: "category-lead-generation", title: "Lead Generation & Conversion | VuloForm", desc: "Lead Generation & Conversion", nav: "blog" },
   { file: "category-wordpress-form-building.html", src: "category-wordpress-form-building", title: "WordPress Form Building | VuloForm", desc: "WordPress Form Building", nav: "blog" },
@@ -93,19 +95,19 @@ ${s.scripts ?? ""}
     prefix: "vf",
     // The copied compare pages have PHP printed as text in some links: these are the addresses meant.
     phpLinks: {
-      vf_download_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform",
-      vf_docs_url: "https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs",
+      vf_download_url: "https://wordpress.org/plugins/vuloform/",
+      vf_docs_url: "https://vuloform.com/docs/",
     },
     // The how-to pages are blog posts in the theme's shared post design (templates/single-post.php): only their article
     // is converted (posts/), their CSS/JS become single.css / single.js; the blog list is the newest posts (Kadence Posts).
     singlePost: {
       page: "how-to-generate-more-leads-through-wordpress.html",
-      more: ["how-to-create-better-wordpress-forms-with-great-ux.html", "how-to-create-customize-and-manage-better-forms.html", "building-better-forms-in-wordpress.html", "blog-compare.html"],
-      content: ".vf-prose",
+      more: ["the-complete-guide-to-online-forms-surveys-and-data-collection.html", "how-to-create-better-wordpress-forms-with-great-ux.html", "how-to-create-customize-and-manage-better-forms.html", "building-better-forms-in-wordpress.html", "blog-compare.html"],
+      content: ".vf-prose, .vf-post",
       category: "nav[aria-label=Breadcrumb]",
       related: "section.mt-16",
     },
     // Category pages are WordPress category archives (Astra prints them from the posts), not pages.
-    skipPages: ["category-form-design-ux.html", "category-lead-generation.html", "category-wordpress-form-building.html", "category-wordpress-forms.html"],
+    skipPages: ["category-data-collection.html", "category-form-design-ux.html", "category-lead-generation.html", "category-wordpress-form-building.html", "category-wordpress-forms.html"],
   },
 });

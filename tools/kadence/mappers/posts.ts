@@ -8,14 +8,23 @@ import { takePage, type ConvertContext } from "./context.ts";
 export function postsBlock(el: Element, ctx: ConvertContext): string {
   ctx.stats.blocks++;
   const info = blockInfo(el, ctx, "graphic", "div");
+  // Pages copied from a site that already used Kadence Posts keep that list's settings: columns, image, category style.
+  const cls = el.attribs.class ?? "";
+  const src = /\bkb-posts\b/.test(cls);
+  const html = src ? classesIn(el) : "";
+  const columns = src ? Number(/\bgrid-lg-col-(\d)/.exec(cls)?.[1] ?? 1) : 3;
   const attrs = {
-    uniqueID: ctx.nextId(), postsToShow: countPosts(el) || 9, columns: 3, tabletColumns: 2, mobileColumns: 1, imageSize: "full", imageRatio: "inherit",
-    aboveCategories: true, categoriesStyle: "pill", author: false, date: true, excerptCustomLength: true, excerptLength: 18, readmore: false,
+    uniqueID: ctx.nextId(), postsToShow: countPosts(el) || 9, columns, tabletColumns: Math.min(columns, 2), mobileColumns: 1, imageSize: "full", imageRatio: "inherit",
+    aboveCategories: true, categoriesStyle: src ? (/\bcategory-style-(\w+)/.exec(html)?.[1] ?? "normal") : "pill", author: false, date: true, excerptCustomLength: true, excerptLength: 18, readmore: false,
     titleFont: [{ level: 3, size: [18, "", ""], sizeType: "px", lineHeight: [25, "", ""], lineType: "px", letterSpacing: ["", "", ""], letterType: "px", textTransform: "" }],
-    className: ["kit-posts", info.className].filter(Boolean).join(" "), ...takePage(ctx),
+    ...(src ? { image: !/\bkb-post-no-image\b/.test(html), excerptCustomLength: false, excerptLength: undefined, titleFont: undefined } : {}),
+    className: ["kit-posts", src ? (info.className ?? "").replace(/(^|\s)(wp-block-kadence-posts|kb-posts|kadence-posts-list|grid-\S+|kb-posts-style-\S+|item-image-style-\S+)(?=\s|$)/g, " ").replace(/\s+/g, " ").trim() : info.className].filter(Boolean).join(" "), ...takePage(ctx),
   };
   return `<!-- wp:kadence/posts${commentAttrs(attrs)} /-->`;
 }
+
+/** Every class name in the list, as one text. */
+const classesIn = (el: Element): string => el.children.filter(isElement).map((c) => `${c.attribs.class ?? ""} ${classesIn(c)}`).join(" ");
 
 /** The cards in the list: elements with class "post" (or <article>) at any depth, e.g. a featured card plus a
  *  wrapper with the others; otherwise the list's own children. */

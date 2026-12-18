@@ -101,7 +101,9 @@ html.lenis, html.lenis body { height: auto; }
 .vf-graphic { display: block; }
 /* Hero form */
 .vf-hf-email.is-typing { border-color: color-mix(in srgb, var(--navy) 50%, transparent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
-.is-topic .vf-hf-topic { border-color: var(--mint); background: var(--mint-soft); font-weight: 600; color: var(--mint-ink); }
+.vf-hf-opt { background: var(--color-white); color: var(--ink); font-family: inherit; cursor: pointer; transition: border-color .3s, background-color .3s; }
+.vf-hf-opt:is(:hover, :focus) { background: var(--color-white); color: var(--ink); border-color: color-mix(in srgb, var(--mint) 60%, transparent); }
+.vf-hf-opt[aria-checked="true"], .vf-hf-opt[aria-checked="true"]:is(:hover, :focus) { border-color: var(--mint); background: var(--mint-soft); font-weight: 600; color: var(--mint-ink); }
 
 /* Builder app: data-step on any parent (the sticky section, or the graphic itself when it plays alone). */
 .vf-app [class*="vf-on-"] { display: none; }
@@ -111,13 +113,19 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes vfAppIn { from { opacity: 0; transform: scale(.94); } }
 .vf-app .vf-app-badge { background: var(--butter-soft); color: var(--butter-ink); }
 [data-step="3"] .vf-app .vf-app-badge { background: var(--mint-soft); color: var(--mint-ink); }
-.vf-app .vf-app-preview { background: var(--cream); }
-[data-step="2"] .vf-app .vf-app-preview { background: var(--navy); color: var(--color-white); }
-.vf-app .vf-app-publish { background: var(--navy); }
-[data-step="3"] .vf-app .vf-app-publish { background: var(--mint); animation: vfPublish .6s ease; }
-@keyframes vfPublish { 50% { transform: scale(1.12); } }
+/* Preview · Publish: where the form is now (words with a dot), not buttons. */
+.vf-app-state { display: inline-flex; align-items: center; gap: .375rem; margin-left: .75rem; color: var(--ink-soft); font-size: .75rem; font-weight: 600; cursor: default; transition: color .3s; }
+.vf-app-state::before { content: ""; width: .5rem; height: .5rem; border-radius: 99px; background: var(--line); transition: background-color .3s; }
+[data-step="2"] .vf-app .vf-app-preview { color: var(--navy); }
+[data-step="2"] .vf-app .vf-app-preview::before { background: var(--navy); }
+[data-step="3"] .vf-app .vf-app-publish { color: var(--mint-ink); }
+[data-step="3"] .vf-app .vf-app-publish::before { background: var(--mint); animation: vfPublish .6s ease; }
+@keyframes vfPublish { 50% { transform: scale(1.8); } }
+/* The field list and the form's send button are a drawing: flat, no borders or solid colour. */
+.vf-app-type { padding: .3125rem .625rem; border: 1px solid transparent; border-radius: .5rem; font-size: 11px; font-weight: 500; transition: border-color .3s, background-color .3s, color .3s; }
+.vf-app-send { padding: .5rem .75rem; border-radius: .75rem; background: var(--sky-soft); color: var(--navy); text-align: center; font-size: .75rem; font-weight: 600; }
 [data-step="2"] .vf-app .vf-app-side { opacity: .3; }
-[data-step="0"] .vf-app .vf-app-pick { border-color: var(--navy); color: var(--navy); box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--shade) 10%, transparent); }
+[data-step="0"] .vf-app .vf-app-pick { background: var(--color-white); border-color: var(--navy); color: var(--navy); box-shadow: 0 4px 6px -1px color-mix(in srgb, var(--shade) 10%, transparent); }
 [data-step="1"] .vf-app .vf-app-topic { border-color: var(--navy); box-shadow: 0 0 0 4px color-mix(in srgb, var(--navy) 10%, transparent); }
 :is([data-step="2"], [data-step="3"]) .vf-app .vf-app-field { border-color: transparent; box-shadow: 0 1px 2px color-mix(in srgb, var(--shade) 5%, transparent); }
 [data-step="0"] .vf-app .vf-app-ghost { animation: vfGhost 2.4s var(--vf-ease, ease) infinite; }
@@ -137,7 +145,13 @@ html.lenis, html.lenis body { height: auto; }
 @keyframes vfSlide { from { opacity: 0; transform: translateX(1.875rem); } }
 .vf-choice { background: var(--color-white); cursor: pointer; font-family: inherit; }
 .vf-choice[aria-checked="true"], .vf-choice[aria-checked="true"]:hover { border-color: var(--navy); background: var(--navy); color: var(--color-white); }
-.vf-choice:hover, .vf-plan:hover, .vf-qty:hover { color: var(--ink); }
+/* Nothing fills on hover: only the border answers. The chosen one keeps its colour. */
+.vf-choice:is(:hover, :focus), .vf-plan:is(:hover, :focus), .vf-qty:is(:hover, :focus) { background-color: transparent; color: var(--ink); }
+.vf-choice[aria-checked="true"]:is(:hover, :focus) { background-color: var(--navy); color: var(--color-white); }
+.vf-plan.is-on:is(:hover, :focus) { background-color: var(--mint-soft); }
+.vf-demo-field.vf-demo-field { display: block; width: 100%; min-height: 3rem; padding: .75rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: color-mix(in srgb, var(--cream) 60%, transparent); color: var(--ink); font: inherit; font-size: .9375rem; box-shadow: none; resize: none; }
+.vf-demo-field.vf-demo-field:focus { border-color: var(--navy); outline: 3px solid color-mix(in srgb, var(--navy) 12%, transparent); }
+.vf-grow, .vf-grow textarea { flex: 1 1 auto; }
 
 /* Cost chart: bars grow in order when the list scrolls into view; hover/focus shows the plan. */
 .vf-bar { width: 0; transition: width 1s var(--vf-ease, ease), background-color .2s; transition-delay: calc(.2s + var(--i, 0) * .07s); }
@@ -172,3 +186,19 @@ html.lenis, html.lenis body { height: auto; }
 .vf-pager :is(a, span) { display: inline-grid; place-items: center; min-width: 2.5rem; height: 2.5rem; padding: 0 .75rem; border: 1px solid var(--line); border-radius: 99px; background: var(--color-white); font-weight: 600; color: var(--ink); }
 .vf-pager .current { background: var(--navy); border-color: var(--navy); color: var(--color-white); }
 
+/* Category links over the posts of a category page: words, the current one underlined. */
+.vf-cat-chips { margin-top: 1.75rem; display: flex; flex-wrap: wrap; gap: .5rem 1.75rem; border-bottom: 1px solid var(--line); }
+.vf-cat-chips a { margin-bottom: -1px; border-bottom: 2px solid transparent; padding: .625rem 0; font-size: .9375rem; line-height: 1.375rem; font-weight: 600; color: var(--ink-soft); text-decoration: none; }
+.vf-cat-chips a:hover { color: var(--navy); }
+.vf-cat-chips a[aria-current="page"] { border-color: var(--navy); color: var(--navy); }
+.vf-cat-chips + a { margin-top: 2rem; }
+
+/* Articles: sample button wording and drawn forms are pictures, not controls, so they are flat and never look clickable. */
+.vf-b :is(.vf-b-btnx, .vf-b-cta-new, .vf-b-anno-btn, .vf-b-lp-btn, .vf-b-pg-a, .vf-b-order-btn, .vf-b-fc-btn, .vf-b-ff-btn, .vf-b-st-idle, .vf-b-st-busy).wp-block-kadence-advancedheading.wp-block-kadence-advancedheading { border-radius: .5rem; background: var(--sky-soft); color: var(--navy); font-weight: 600; box-shadow: none; cursor: default; }
+.vf-b .vf-b-btnx.vf-b-btnx.vf-b-btnx { padding: .5rem .875rem; font-size: .875rem; }
+.vf-b .vf-b-btnx.vf-b-btnx::after { content: none; }
+.vf-b .vf-b-cta-old.vf-b-cta-old.vf-b-cta-old { border: 0; padding-inline: 0; background: none; }
+.vf-b .vf-b-st-busy.vf-b-st-busy.vf-b-st-busy { opacity: .65; }
+.vf-b .vf-b-st-done.vf-b-st-done.vf-b-st-done { border-radius: .5rem; background: var(--mint-soft); color: color-mix(in srgb, var(--mint) 60%, var(--ink)); font-weight: 600; }
+.vf-b .vf-b-wf-btn.vf-b-wf-btn { background: color-mix(in srgb, var(--navy) 25%, #fff); }
+.vf-b .vf-b-duo-k.wp-block-kadence-advancedheading.wp-block-kadence-advancedheading.wp-block-kadence-advancedheading { border-radius: 0; padding: 0; background: none; color: var(--navy); }
