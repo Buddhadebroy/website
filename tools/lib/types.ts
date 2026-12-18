@@ -52,6 +52,8 @@ export interface ThemeOptions {
   siteRowGrid?: boolean;
   /** Class of the site's main button, styled by Customize → Global → Buttons (default: btn-primary, btn-p …). */
   primaryButton?: string;
+  /** Phone header: the header button also in the bar, beside the menu icon; the menu opens under the bar, not off-canvas. */
+  phoneHeader?: { button?: boolean; menu?: "dropdown" };
   /**
    * The page that shows the design of a single blog post (not a page): only its article (the `content` element) is
    * converted, into theme/kadence-code/<site>/posts/<key>.html, for the post's body; its CSS and JS become the brand's

@@ -242,6 +242,14 @@ export interface RewriteOptions {
   siteRowGrid?: boolean;
 }
 
+/** The elements without exact repeats (a site has 100,000s, most the same): every rule is checked against all of them. */
+const uniques = new WeakMap<Entry[], Entry[]>();
+function unique(entries: Entry[]): Entry[] {
+  let u = uniques.get(entries);
+  if (!u) uniques.set(entries, (u = [...new Map(entries.map((e) => [JSON.stringify(e), e])).values()]));
+  return u;
+}
+
 export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
   // A copied Kadence site styles each heading by its old id attribute ([data-kb-block="kb-adv-heading16_x"]). The
   // converted block has a new id there but keeps the old id class, so the rule is written for that (same specificity).
@@ -255,9 +263,14 @@ export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions =
     return css;
   }
   const changedTags = new Set(entries.filter((e) => e.classes.includes(`kit-${e.tag}`)).map((e) => e.tag));
+  entries = unique(entries);
+  const seen = new Map<string, Set<BlockType | "any">>();
   const typesOf = (c: Compound): Set<BlockType | "any"> => {
     if (!c.tag && !c.classes.length && !c.ids.length) return new Set(["any"]);
-    return new Set(entries.filter((e) => matches(c, e)).map((e) => e.type));
+    const key = JSON.stringify(c);
+    let types = seen.get(key);
+    if (!types) seen.set(key, (types = new Set(entries.filter((e) => matches(c, e)).map((e) => e.type))));
+    return types;
   };
 
   dropFormControlRules(root, entries);

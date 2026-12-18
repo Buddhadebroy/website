@@ -160,6 +160,7 @@ ${s.scripts ?? ""}
     prefix: "vp",
     // Brand files as the other brands have them: css/site.css + css/pages/ (and js/), no group files.
     oneSiteFile: true,
+    phoneHeader: { button: true, menu: "dropdown" },
     // Not in the brand, loaded by WordPress, the plugins or the theme's global assets: Astra's own CSS (a copy; with it in
     // the site layer its reset html{font-size:100%} would beat Astra's typography), the live site's Astra
     // Customizer CSS (Astra prints its own from Customize, set by the import), Kadence's Posts block CSS (the blog;

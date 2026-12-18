@@ -649,3 +649,62 @@ add_action(
 		wp_add_inline_script( 'astra-child-kit-editor', 'window.KIT_SHARED=' . wp_json_encode( (object) astra_child_shared_ids() ) . ';', 'before' );
 	}
 );
+
+/* ------------------------------------------------------------------ Additional CSS of the old website */
+
+/** A stylesheet's top-level rules ("selector{…}", "@media …{…}"), keyed by the rule without comments and spaces. */
+function astra_child_css_rules( $css ) {
+	$css   = str_replace( '&gt;', '>', (string) preg_replace( '#/\*.*?\*/#s', '', (string) $css ) );
+	$rules = array();
+	$depth = 0;
+	$start = 0;
+	$size  = strlen( $css );
+	for ( $i = 0; $i < $size; $i++ ) {
+		$char = $css[ $i ];
+		if ( '{' === $char ) {
+			++$depth;
+			continue;
+		}
+		if ( '}' === $char ) {
+			$depth = max( 0, $depth - 1 );
+		}
+		if ( 0 === $depth && ( '}' === $char || ';' === $char ) ) {
+			$rule = trim( substr( $css, $start, $i + 1 - $start ) );
+			$rules[ preg_replace( '/\s+/', '', $rule ) ] = $rule;
+			$start = $i + 1;
+		}
+	}
+	$rest = trim( substr( $css, $start ) );
+	if ( '' !== $rest ) {
+		$rules[ preg_replace( '/\s+/', '', $rest ) ] = $rest;
+	}
+	return $rules;
+}
+
+/**
+ * Customize → Additional CSS that came from the brand's old website: its rules are in the brand's CSS already, adapted
+ * to the blocks, and the old ones, which load last and in no layer, would override the new design. The rules listed in
+ * brands/<brand>/old-additional.css are therefore not printed; rules that are not in that list, or were changed, are.
+ * What is saved in the Customizer stays as it is.
+ */
+add_filter(
+	'wp_get_custom_css',
+	static function ( $css ) {
+		$file = get_stylesheet_directory() . '/brands/' . sanitize_key( astra_child_active_brand() ) . '/old-additional.css';
+		if ( is_admin() || '' === trim( (string) $css ) || ! is_readable( $file ) ) {
+			return $css;
+		}
+		$key  = 'astra_child_custom_css';
+		$hash = md5( $css . '|' . filemtime( $file ) );
+		$kept = get_transient( $key );
+		if ( ! is_array( $kept ) || ( $kept['hash'] ?? '' ) !== $hash ) {
+			$old  = astra_child_css_rules( file_get_contents( $file ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			$kept = array(
+				'hash' => $hash,
+				'css'  => implode( "\n", array_diff_key( astra_child_css_rules( $css ), $old ) ),
+			);
+			set_transient( $key, $kept, WEEK_IN_SECONDS );
+		}
+		return $kept['css'];
+	}
+);

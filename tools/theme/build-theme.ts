@@ -315,6 +315,9 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       for (const [k, m] of Object.entries(h.megas)) writeFileSync(join(pdir, "mega", `${k}.html`), m.code);
     }
     if (h.astra) {
+      const bar = (h.astra.settings["header-mobile-items"] as { primary?: { primary_right: string[] } } | undefined)?.primary;
+      if (config.theme.phoneHeader?.button && bar) bar.primary_right = ["button-1", "mobile-trigger"];
+      if (config.theme.phoneHeader?.menu) h.astra.settings["mobile-header-type"] = config.theme.phoneHeader.menu;
       // A copied WordPress site whose Astra Customizer CSS is dropped (theme.dropAssets): its typography becomes
       // Astra's settings, so Astra prints the same CSS from Customize (astraTypography()).
       const dropsAstra = (config.theme.dropAssets ?? []).some((d) => d.includes("astra-theme-css"));

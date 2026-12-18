@@ -183,10 +183,10 @@
 .kit-faq.vulopilot-faq { width: 95%; margin-left: auto; margin-right: auto; }
 
 /* The header button's bolt icon. */
+.ast-header-button-1 { --vp-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z'/%3E%3C/svg%3E"); }
 #ast-desktop-header .ast-header-button-1 .ast-custom-button::before {
 	content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: currentColor;
 	-webkit-mask: var(--vp-bolt) center / contain no-repeat; mask: var(--vp-bolt) center / contain no-repeat;
-	--vp-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z'/%3E%3C/svg%3E");
 }
 
 /* Top menu: no highlighted items, as on the live site (Pricing is also inside two mega menus, which lit up three). */
@@ -275,3 +275,103 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
 /* Tablet and phone: body text 17px, as on the HTML site. The root size (rem) stays 18px, so this is not Astra's body
    size setting, which changes both. */
 @media (max-width: 921px) { body.vulopilot-site { font-size: 17px; } }
+
+/* Desktop header: the same measures as the HTML header (bar 65px, logo - menu - button with equal space between them). */
+@media (min-width: 922px) {
+	#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row { display: flex; justify-content: space-between; align-items: center; gap: 0; min-height: 63px; padding: 0 2px; }
+	#ast-desktop-header .ast-primary-header-bar .site-header-section { flex: none; min-height: 0; }
+	#ast-desktop-header .ast-primary-header-bar :is(.site-header-primary-section-left-center, .site-header-primary-section-right-center) { display: none; }
+	#ast-desktop-header .ast-primary-header-bar :is(.ast-builder-layout-element, .site-logo-img) { padding-left: 0; padding-right: 0; }
+	#ast-desktop-header .ast-primary-header-bar .site-branding { padding-block: 0; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link { padding: 6.75px 13.5px; font-size: 15.75px; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle { display: inline-flex; align-items: center; margin: 1px 0 0 7px; padding: 0 2.5px 0 0; width: auto; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-icon.icon-arrow { width: auto; display: inline-flex; margin: 0; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-arrow-svg { margin: 0; }
+	#ast-desktop-header .ast-header-button-1 .ast-custom-button { padding: 9px 18px; font-size: 15.75px; line-height: 22.5px; word-spacing: 2px; }
+}
+
+/* Header bar: one translucent white (Astra has two boxes, each had it), rounded, and the red line that shows how far the
+   page is scrolled. The line is CSS only; a browser without scroll timelines just has no line. */
+#ast-desktop-header .ast-primary-header-bar { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@supports (animation-timeline: scroll()) {
+	#ast-desktop-header .site-primary-header-wrap::after, #ast-mobile-header .main-header-bar::after {
+		content: ""; display: block; position: absolute; left: 1px; right: 1px; bottom: 1px; width: auto; height: 2px; background: var(--kit-color-2); pointer-events: none;
+		transform: scaleX(0); transform-origin: left; animation: vp-read linear both; animation-timeline: scroll(root);
+	}
+	@keyframes vp-read { to { transform: scaleX(1); } }
+}
+
+/* Top menu: dark text on hover, and a pill with the arrow turned up on the item whose panel is open. */
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link { display: flex; align-items: center; box-sizing: border-box; height: 36px; line-height: 22.5px; border-radius: 4.5px; transition: color .2s, background-color .2s; }
+#ast-desktop-header .ast-builder-menu-1 .main-header-menu > .menu-item:is(:hover, .open, .focus) > .menu-link { color: var(--ast-global-color-2); }
+#ast-desktop-header .main-header-menu > .kit-has-mega:is(.open, :hover) > .menu-link { background-color: var(--ast-global-color-7); }
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-arrow-svg { transition: transform .2s; }
+#ast-desktop-header .main-header-menu > .kit-has-mega:is(.open, :hover) > .menu-link .ast-arrow-svg { transform: rotate(180deg); }
+
+/* Header button: the red that slides in from the left on hover; on phones and tablets the short text "SuperPower". */
+.ast-header-button-1 .ast-custom-button { position: relative; overflow: hidden; isolation: isolate; white-space: nowrap; }
+.ast-header-button-1 .ast-custom-button::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kit-color-2); transform: translateX(-101%); transition: transform .5s; }
+.ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button { background-color: var(--ast-global-color-0); }
+.ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button::after { transform: none; }
+
+/* Phone and tablet header: logo, "SuperPower" button and the round menu icon, as on the HTML site. The button's full text
+   stays for screen readers; its end is cut off. The logo keeps its shape where the bar is narrow. */
+#ast-mobile-header .main-header-bar .ast-builder-grid-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 63px; padding: 0 2px; }
+#ast-mobile-header .site-header-primary-section-left { flex: 0 1 auto; min-width: 0; }
+#ast-mobile-header .site-header-primary-section-right { flex: none; gap: 9px; }
+#ast-mobile-header :is(.ast-builder-layout-element, .site-logo-img) { padding: 0; margin: 0; min-width: 0; }
+#ast-mobile-header .site-logo-img img { width: 166px; max-width: 100%; height: auto; }
+#ast-mobile-header .ast-header-button-1 .ast-custom-button { box-sizing: border-box; width: 150px; padding: 9px 0 9px 18px; border-right: 18px solid var(--ast-global-color-0); font-size: 15.75px; line-height: 22.5px; word-spacing: 12px; }
+#ast-mobile-header .ast-header-button-1 .ast-custom-button::before {
+	content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6.75px; vertical-align: -2px; background: currentColor;
+	-webkit-mask: var(--vp-bolt) center / contain no-repeat; mask: var(--vp-bolt) center / contain no-repeat;
+}
+#ast-mobile-header .ast-button-wrap .menu-toggle { display: grid; place-items: center; width: 40.5px; height: 40.5px; padding: 0; border: 1px solid var(--ast-global-color-5); border-radius: 50%; background: none; color: var(--ast-global-color-2); }
+#ast-mobile-header .ast-button-wrap .menu-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Menu links: the old site's CSS limits them to one line of 1rem, which cut the phone menu down to nothing. */
+.main-header-menu.main-header-menu .menu-item > .menu-link { max-height: none; }
+
+/* Phone and tablet menu: a card under the header bar (Customize → Header: menu type "Dropdown"), as on the HTML site. */
+#ast-mobile-header .ast-mobile-header-content {
+	position: fixed; top: 96px; left: 18px; right: 18px; width: auto; max-height: 75vh; overflow: auto; box-sizing: border-box; padding: 18px;
+	background: var(--ast-global-color-4); border: 1px solid var(--ast-global-color-5); border-radius: 4.5px; box-shadow: 0 28px 56px -13px rgb(0 0 0 / .25);
+}
+#ast-mobile-header .ast-mobile-header-content :is(.main-header-menu, .menu-item, .sub-menu, .menu-link) { background: none !important; }
+#ast-mobile-header .main-header-menu { width: 100%; }
+#ast-mobile-header .main-header-menu > .menu-item > .menu-link { padding: 9px 13.5px; font-size: 18px; font-weight: 600; line-height: 27px; color: var(--ast-global-color-2); }
+#ast-mobile-header .main-header-menu > .menu-item:not(.menu-item-has-children) { order: -1; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle { right: 0; width: 45px; height: 45px; padding: 0; color: var(--ast-global-color-2); }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-arrow-svg { width: 11px; height: 11px; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle, #ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle:is(:hover, :focus) { background: none; border: 0; box-shadow: none; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-icon { display: grid; place-items: center; height: 45px; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-arrow-svg { position: static; margin: 0; transition: transform .2s; }
+#ast-mobile-header .main-header-menu > .ast-submenu-expanded > .ast-menu-toggle .ast-arrow-svg { transform: rotate(180deg); }
+#ast-mobile-header .sub-menu { padding: 0 0 9px !important; }
+#ast-mobile-header .sub-menu .menu-item { flex-wrap: wrap; }
+#ast-mobile-header .sub-menu .menu-item > .menu-link { width: 100%; padding: 6.75px 13.5px; font-size: 15.75px; line-height: 22.5px; color: var(--ast-global-color-3); }
+#ast-mobile-header .sub-menu .menu-item > .menu-link:is(:hover, :focus) { color: var(--ast-global-color-0); }
+#ast-mobile-header .sub-menu .menu-link .ast-icon { display: none; }
+/* The long lists have the group names of the HTML menu above each group's first link. */
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/features/search-visibility/"], > [href$="/solutions/wordpress-seo/"], > [href$="/for/website-owners/"], > [href$="/use-cases/fix-seo-problems/"], > [href$="/problems/not-showing-on-google/"], > [href$="/vulopilot-vs-yoast-seo/"], > [href$="/vulopilot-vs-wp-rocket/"], > [href$="/vulopilot-vs-semrush/"], > [href$="/vulopilot-vs-google-search-console/"], > [href$="/vulopilot-vs-manual-seo-audits/"], > [href$="/guides/wordpress-seo/"], > [href$="/checklist/seo-checklist/"])::before {
+	content: var(--vp-group, "Features"); flex: 0 0 100%; padding: 10px 13.5px 2px; font-size: 12.375px; font-weight: 600; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--ast-global-color-0);
+}
+#ast-mobile-header .menu-item:has(> [href$="/solutions/wordpress-seo/"]) { --vp-group: "Solutions"; }
+#ast-mobile-header .menu-item:has(> [href$="/for/website-owners/"]) { --vp-group: "For"; }
+#ast-mobile-header .menu-item:has(> [href$="/use-cases/fix-seo-problems/"]) { --vp-group: "Use cases"; }
+#ast-mobile-header .menu-item:has(> [href$="/problems/not-showing-on-google/"]) { --vp-group: "Problems"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-yoast-seo/"]) { --vp-group: "SEO plugins"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-wp-rocket/"]) { --vp-group: "Optimization"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-semrush/"]) { --vp-group: "SEO platforms"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-google-search-console/"]) { --vp-group: "Google tools"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-manual-seo-audits/"]) { --vp-group: "General"; }
+#ast-mobile-header .menu-item:has(> [href$="/guides/wordpress-seo/"]) { --vp-group: "Guides"; }
+#ast-mobile-header .menu-item:has(> [href$="/checklist/seo-checklist/"]) { --vp-group: "Checklists"; }
+
+/* Mega menus: the measures of the HTML site (links close together, small text in the line at the bottom). */
+@layer site {
+	.kit-mega-panel.kit-mega-panel.vp-scope .vp-row-li { margin-bottom: 0; }
+	.kit-mega-panel.kit-mega-panel.vp-scope [class*="border-t border-line px-2"] .kb-button:not(.rounded-sm), .kit-mega-panel.kit-mega-panel.vp-scope [class*="border-t border-line px-2"] .kb-button:not(.rounded-sm) .kt-btn-inner-text { font-size: 13.5px !important; line-height: 18px; }
+}
+.kit-mega-panel .vp-rail-pill > .kt-inside-inner-col { height: 100%; box-sizing: border-box; border-radius: 4.5px; box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
+.kit-mega-panel .vp-row-hl > .kt-inside-inner-col { height: 100%; border-radius: 4.5px; }

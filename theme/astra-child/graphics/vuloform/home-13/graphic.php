@@ -19,7 +19,7 @@ defined( 'ABSPATH' ) || exit;
 			<p class="mt-6 border-t border-white/10 pt-4 text-sm text-white/60">Add the VuloForm block to any page or post and pick a published form from the list.</p>
 		</div>
 				<div class="vf-tab">
-			<pre class="vf-code m-0 overflow-x-auto bg-transparent p-0 font-mono text-sm leading-relaxed whitespace-pre-wrap text-[#9ff0c9]"></pre>
+			<pre class="vf-code m-0 overflow-x-auto bg-transparent p-0 font-mono text-sm leading-relaxed whitespace-pre-wrap text-[#9ff0c9]"><?php /* The bracket is in its own tag, so WordPress shows the shortcode and does not run it. */ ?><span>[</span>vuloform id=&quot;12&quot;]</pre>
 			<p class="mt-6 border-t border-white/10 pt-4 text-sm text-white/60">Paste it into a page, a text widget, or any page builder&#039;s shortcode element.</p>
 		</div>
 				<div class="vf-tab">
