@@ -256,3 +256,22 @@ body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-pa
 body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--ast-global-color-7)); }
 /* Phone and tablet header: a floating bar with space at both sides, as on the live site. */
 #ast-mobile-header .main-header-bar { width: calc(100% - 36px); margin-left: 18px; margin-right: 18px; }
+
+/* Phones: the closing box of the feature pages put the text and its button side by side, and the button ran off the
+   screen. The button goes under the text. */
+@media (max-width: 767px) {
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col:has(> .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap) { flex-wrap: wrap !important; row-gap: 24px; }
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col:has(> .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap) > .wp-block-kadence-column { flex: 0 0 100% !important; max-width: 100%; }
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col > .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap > .kt-inside-inner-col { justify-content: flex-start !important; }
+}
+
+/* Privacy policy: its headings sit in a Section; same width as the text around them. */
+@layer site {
+	body.vulopilot-site.page .entry-content > .wp-block-kadence-column[class*="uagb-block-"]:not(.alignfull, .alignwide) {
+		width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+	}
+}
+
+/* Tablet and phone: body text 17px, as on the HTML site. The root size (rem) stays 18px, so this is not Astra's body
+   size setting, which changes both. */
+@media (max-width: 921px) { body.vulopilot-site { font-size: 17px; } }

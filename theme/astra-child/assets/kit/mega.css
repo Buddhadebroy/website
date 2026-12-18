@@ -27,3 +27,10 @@
 #ast-mobile-header .kit-mega-panel,
 .ast-mobile-popup-drawer .kit-mega-panel,
 .ast-header-break-point .kit-mega-panel{display:none!important}
+
+/* Kadence gives every Section and Button "transition: all". In nested blocks the inherited
+   visibility then waits level by level, and the panel opens empty. Visual properties only
+   (opacity first: a site's own "opacity, visibility" durations keep their order). */
+.kit-mega-panel :is(.kt-inside-inner-col, .kb-button, .kt-btn-inner-text, .kt-btn-inner-text *) {
+  transition-property: opacity, color, background-color, border-color, box-shadow, transform;
+}
