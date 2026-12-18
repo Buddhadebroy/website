@@ -248,3 +248,21 @@
 
 /* Builder section, while it is pinned: in the middle of the screen, not under the header. */
 @media (min-width: 1024px) { .vf-sticky-steps.vf-sticky-steps > .kt-row-column-wrap { align-content: center; } }
+
+/* "Using another form plugin?" (class vf-vs-box): eight even cards, each with the plugin and one key difference;
+   the last, blue card is the full comparison. */
+.wp-block-kadence-column.vf-vs-box.vf-vs-box { background-color: var(--sky-soft) !important; border-color: transparent; }
+.vf-vs-box .vf-link-grid .kb-buttons-wrap > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+@media (min-width: 560px) { .vf-vs-box .vf-link-grid .kb-buttons-wrap > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .vf-vs-box .vf-link-grid .kb-buttons-wrap > .kt-inside-inner-col { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+.vf-vs-box .kb-buttons-wrap .kb-button.vf-btn-tile.vf-vs { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; height: 100%; padding: 20px; border: 1px solid transparent; border-radius: 18px; background: #fff; color: var(--ink); text-align: left; white-space: normal; transition: border-color .2s, box-shadow .2s, transform .2s; }
+.vf-vs.vf-vs span:not(.kt-btn-inner-text) { color: var(--ink-soft); font-size: 13px; font-weight: 500; line-height: 1.4; }
+.vf-vs.vf-vs strong { font-size: 18px; font-weight: 700; line-height: 1.35; }
+.vf-vs.vf-vs em { align-self: stretch; margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); color: var(--ink-soft); font-size: 14px; font-style: normal; font-weight: 500; line-height: 1.45; }
+.vf-vs-box .kb-button.vf-btn-tile.vf-vs::after { position: absolute; top: 20px; right: 20px; font-size: 16px; transition: transform .2s; }
+.vf-vs-box .kb-buttons-wrap .kb-button.vf-btn-tile.vf-vs:is(:hover, :focus) { border-color: var(--navy); background: #fff; color: var(--ink); box-shadow: 0 14px 28px -18px color-mix(in srgb, var(--ink) 45%, transparent); transform: translateY(-2px); }
+.vf-vs-box .kb-button.vf-btn-tile.vf-vs:hover::after { transform: translateX(3px); }
+.vf-vs-box .kb-buttons-wrap .kb-button.vf-btn-tile.vf-vs-all, .vf-vs-box .kb-buttons-wrap .kb-button.vf-btn-tile.vf-vs-all:is(:hover, :focus) { background: var(--navy); color: #fff; }
+.vf-vs-all.vf-vs-all :is(span, em):not(.kt-btn-inner-text), .vf-vs-box .kb-button.vf-vs-all::after { color: #fff; }
+.vf-vs-all.vf-vs-all em { border-color: rgba(255, 255, 255, .3); }
+@media (prefers-reduced-motion: reduce) { .vf-vs-box .kb-button.vf-vs.vf-vs { transform: none !important; } }
