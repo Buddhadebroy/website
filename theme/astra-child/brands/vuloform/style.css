@@ -1,4 +1,4 @@
-/* VuloForm: the VuloPilot FAQ block (class kit-faq; shared basics assets/kit/faq.css), drawn like the site's FAQ cards. */
+		/* VuloForm: the VuloPilot FAQ block (class kit-faq; shared basics assets/kit/faq.css), drawn like the site's FAQ cards. */
 .kit-faq {
   --faq-expanded-border-color: var(--ast-global-color-0); --faq-question-font-size: 1rem; --faq-question-line-height: 1.5; --faq-question-font-weight: 700;
   --faq-expanded-question-color: var(--ast-global-color-0); --kit-faq-icon-font-size: 1.1rem; --kit-faq-answer-divider: 1px solid var(--ast-global-color-7);
@@ -105,3 +105,28 @@
 	.vf-ft-products.vf-ft-products > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 	.vf-ft-bottom.vf-ft-bottom > .kt-inside-inner-col { flex-direction: column; align-items: flex-start; }
 }
+
+/* Button groups are Kadence Sections that keep the class kb-buttons-wrap, whose Kadence CSS centres the Section's
+   inner box. The inner box fills the Section, so the group's own alignment (left, centre) applies. */
+.wp-block-kadence-column.kb-buttons-wrap > .kt-inside-inner-col { width: 100%; }
+
+/* Text left, button right in one row ("Detailed head-to-head comparisons"); the button goes below when it is narrow. */
+.vf-between.vf-between > .kt-inside-inner-col > .wp-block-kadence-column { flex: 1 1 280px; }
+.vf-between.vf-between > .kt-inside-inner-col > .wp-block-kadence-column.kb-buttons-wrap { flex: 0 0 auto; }
+
+/* The logo already holds the name: no site title next to it. */
+#masthead .site-branding:has(.custom-logo) .ast-site-title-wrap { display: none; }
+
+/* Comparison link tiles: the grid is the Section's inner box; its outer box is no second (centred) grid. */
+.vf-link-grid .wp-block-kadence-column.kb-buttons-wrap { display: block; }
+
+/* Closing call to action: centred on phones too, like its text. */
+.wp-block-kadence-column.kb-btns6_e557a7-0c.kb-buttons-wrap > .kt-inside-inner-col { justify-content: center; }
+
+/* Phones and tablets: the website's text size. The CSS taken from the old site has Astra's shrunk one (91.2%). */
+@media (max-width: 921px) { html:root { font-size: 100%; } }
+
+/* Hero: the text and buttons keep their full colour while scrolling (no fade to pale blue). */
+.vf-k-hero .vf-exit-fade.vf-exit-fade { opacity: 1; }
+/* Stacked (phones, tablets): the text does not slide down either, or it would run under the form card. */
+@media (max-width: 1024px) { .vf-k-hero .vf-exit-fade.vf-exit-down { transform: none; } }

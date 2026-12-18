@@ -49,8 +49,42 @@ function astra_child_media_url( $name ) {
 			}
 		}
 	}
+	if ( '' === $url ) {
+		$url = astra_child_media_fallback( $name );
+	}
 	$cache[ $name ] = $url;
 	return $url;
+}
+
+/**
+ * An image the user has not uploaded under its Kadence code name, when the site has the same file anyway:
+ *   <brand>-2026-11-logo.png  the site's own upload it was copied from: uploads/2026/11/logo.png
+ *   <brand>-family-name.png   a file the theme ships for the brand: brands/<brand>/family/name.png
+ *
+ * @param string $name File name, e.g. vuloform-family-vulomail.png.
+ * @return string URL, or '' when there is no such file.
+ */
+function astra_child_media_fallback( $name ) {
+	foreach ( astra_child_brands() as $slug => $brand ) {
+		if ( 0 !== strpos( $name, $slug . '-' ) ) {
+			continue;
+		}
+		$rest = substr( $name, strlen( $slug ) + 1 );
+		if ( preg_match( '/^(\d{4})-(\d{2})-(.+)$/', $rest, $m ) ) {
+			$uploads = wp_get_upload_dir();
+			$file    = '/' . $m[1] . '/' . $m[2] . '/' . $m[3];
+			if ( is_file( $uploads['basedir'] . $file ) ) {
+				return $uploads['baseurl'] . $file;
+			}
+		}
+		if ( 0 === strpos( $rest, 'family-' ) ) {
+			$file = '/brands/' . $slug . '/family/' . substr( $rest, 7 );
+			if ( is_file( get_stylesheet_directory() . $file ) ) {
+				return get_stylesheet_directory_uri() . $file;
+			}
+		}
+	}
+	return '';
 }
 
 /** Points the Kadence code's image links (…/wp-content/uploads/<brand>-<name>) at the uploaded files. */

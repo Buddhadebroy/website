@@ -488,7 +488,11 @@ export function astraTypography(site: string, files: string[]): Record<string, u
   const out: Record<string, unknown> = {};
   // The body: html{font-size:112.5%} is Astra's body size (16px × 112.5% = 18px), on desktop, tablet and mobile.
   const html = [...css.matchAll(/html\{font-size:([\d.]+)%;?\}/g)].map((m) => ({ at: m.index, v: `${(16 * Number(m[1])) / 100}px` }));
-  if (html.length) out["font-size-body"] = sizes(bySize(html));
+  // A missing tablet or mobile size is the desktop one: for an empty value Astra prints a smaller size of its own.
+  if (html.length) {
+    const [d, t, m] = bySize(html);
+    out["font-size-body"] = sizes([d, t || d, m || t || d]);
+  }
   const body = /body,button,input,select,textarea,\.ast-button,\.ast-custom-button\{([^}]*)\}/.exec(css)?.[1] ?? "";
   if (body) {
     const family = decl(body, "font-family")[0];
