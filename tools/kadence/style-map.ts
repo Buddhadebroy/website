@@ -40,7 +40,10 @@ function box(v: Values, keys: [string, string, string, string], skip = false): n
 function margins(v: Values): (number | string)[] | undefined {
   const m = box(v, ["marginTop", "marginRight", "marginBottom", "marginLeft"]);
   if (!m) return undefined;
-  return [m[0], m[1] === 0 ? 0 : "", m[2], m[3] === 0 ? 0 : ""];
+  // A box with a max-width and equal side margins is centred (mx-auto): Kadence's own margin rule would otherwise
+  // reset the sides to 0 as soon as the top or bottom margin is set.
+  const centred = m[1] > 0 && m[1] === m[3] && px(v.maxWidth) !== undefined;
+  return [m[0], m[1] === 0 ? 0 : centred ? "auto" : "", m[2], m[3] === 0 ? 0 : centred ? "auto" : ""];
 }
 
 const SIDES = ["Top", "Right", "Bottom", "Left"] as const;

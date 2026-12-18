@@ -399,7 +399,7 @@ export function astraHeader(
   // Not scopes: Kadence's own structure classes (the copied header was a Kadence row: kt-row-column-wrap …) and a
   // pass-through wrapper (VuloMail's .vm-layout{display:contents}); on a panel they would lay it out or remove its box.
   const passThrough = (c: string) => {
-    const re = new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])[^{}]*\\{[^}]*display:\\s*contents`);
+    const re = new RegExp(`\\.${c.replace(/[^\w-]/g, "\\$&")}(?![\\w-])\\s*\\{[^}]*display:\\s*contents`);
     return sources.some((css) => re.test(css));
   };
   // The elements around the header element up to #page count too (VuloPilot: <div class="vp-scope"> around its

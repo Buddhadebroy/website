@@ -51,4 +51,27 @@
 	.kb-button.py-3 { --vp-btn-py: calc(var(--spacing) * 3); }
 	.kb-button.py-3\.5 { --vp-btn-py: calc(var(--spacing) * 3.5); }
 	.kb-button.text-sm { --vp-btn-fs: var(--text-sm); }
+	.kb-button.px-2 { --vp-btn-px: calc(var(--spacing) * 2); }
+	.kb-button.py-1\.5 { --vp-btn-py: calc(var(--spacing) * 1.5); }
+	.kb-button.text-\[13px\] { --vp-btn-fs: .8125rem; }
+}
+
+/* The header custom CSS limits menu links to 1rem (.main-header-menu :where(a,.kit-a)); inside a mega panel that
+   collapsed every row, so panel links keep their natural height. */
+@layer site {
+	.main-header-menu .kit-mega-panel :where(a, .kit-a) { max-height: none; }
+}
+
+/* Mega panel text links (rows, "All comparisons", the caption): plain left-aligned links as on the live site. The
+   site's generic .kb-button rule (dark button, !important) is for real buttons; the ones with rounded-sm keep it. */
+@layer site {
+	.kit-mega-panel.vp-scope .kb-button:not(.rounded-sm) {
+		background: transparent !important; padding: 0 !important; border: 0 !important; box-shadow: none !important;
+		justify-content: flex-start; text-align: left; font-size: .875rem;
+	}
+	.kit-mega-panel.vp-scope .kb-button:not(.rounded-sm), .kit-mega-panel.vp-scope .kb-button:not(.rounded-sm) .kt-btn-inner-text { font-size: .875rem !important; line-height: 1.3 !important; text-align: left; }
+	.kit-mega-panel.vp-scope .vp-row-li > .kt-inside-inner-col { width: 100%; margin: 0; }
+	.kit-mega-panel.vp-scope .vp-row-li { width: 100%; justify-content: flex-start; justify-self: stretch; align-items: center; min-height: 2.25rem; margin-bottom: .5rem; }
+	.kit-mega-panel.vp-scope .vp-row-li .kb-button { width: 100%; justify-content: flex-start; text-align: left; }
+	.kit-mega-panel.vp-scope .vp-row-li .kt-btn-inner-text { text-align: left; }
 }
