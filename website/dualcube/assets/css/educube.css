@@ -633,3 +633,45 @@ body,.mnav-p a:not(.btn){font-weight:400}
 .ec-safe .ec-ticks{flex-direction:column;gap:10px;margin-top:16px}
 @media (max-width:900px){.ec-safe{grid-template-columns:1fr;margin-top:80px}.ec-safe>div{padding:24px 22px}}
 .ec-feats[style] .ec-tag{border-color:color-mix(in srgb,var(--gc) 22%,#fff)}.ec-feats[style] .ec-tag b{background:var(--gc)}
+/* Everything included: role tabs with feature tiles (no JS: radio inputs) */
+.ec-tabs>input{position:absolute;opacity:0;pointer-events:none}
+.ec-tab-l{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:28px}
+.ec-tab-l label{display:flex;align-items:center;gap:12px;padding:14px 16px;border-radius:18px;border:1px solid #e6eaf0;background:#fff;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.ec-tab-l label:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--rc) 35%,#fff)}
+.ec-tab-l b{display:block;font-size:16px;color:var(--ink)}
+.ec-tab-l small{font-size:12.5px;color:#94a3b8}
+.ec-tab-ic{display:grid;place-items:center;flex:none;width:42px;height:42px;border-radius:12px;background:color-mix(in srgb,var(--rc) 12%,#fff);color:var(--rc);transition:background .2s,color .2s}
+#ect-t:checked~.ec-tab-l [for=ect-t],#ect-l:checked~.ec-tab-l [for=ect-l],#ect-s:checked~.ec-tab-l [for=ect-s],#ect-i:checked~.ec-tab-l [for=ect-i]{border-color:var(--rc);box-shadow:0 18px 36px -24px var(--rc)}
+#ect-t:checked~.ec-tab-l [for=ect-t] .ec-tab-ic,#ect-l:checked~.ec-tab-l [for=ect-l] .ec-tab-ic,#ect-s:checked~.ec-tab-l [for=ect-s] .ec-tab-ic,#ect-i:checked~.ec-tab-l [for=ect-i] .ec-tab-ic{background:var(--rc);color:#fff}
+.ec-tabs>input:focus-visible+input,.ec-tabs>input:focus-visible~.ec-tab-l{outline:none}
+.ec-tabs>input:focus-visible~.ec-tab-l label{outline-offset:2px}
+#ect-t:focus-visible~.ec-tab-l [for=ect-t],#ect-l:focus-visible~.ec-tab-l [for=ect-l],#ect-s:focus-visible~.ec-tab-l [for=ect-s],#ect-i:focus-visible~.ec-tab-l [for=ect-i]{outline:2px solid var(--rc)}
+.ec-tab-p{display:none;grid-template-columns:repeat(3,1fr);gap:18px}
+#ect-t:checked~.ec-tp-t,#ect-l:checked~.ec-tp-l,#ect-s:checked~.ec-tp-s,#ect-i:checked~.ec-tp-i{display:grid}
+.ec-tab-hero{position:relative;overflow:hidden;grid-row:span 2;display:flex;flex-direction:column;padding:30px;border-radius:24px;background:linear-gradient(150deg,var(--rc),color-mix(in srgb,var(--rc) 70%,#fff));color:#fff}
+.ec-tab-hero .ec-tab-ic{width:54px;height:54px;border-radius:16px;background:rgba(255,255,255,.2);color:#fff}
+.ec-tab-hero small{margin-top:auto;padding-top:40px;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85}
+.ec-tab-hero h3{margin-top:8px;font-size:clamp(26px,2.6vw,34px);font-weight:700;line-height:1.1;letter-spacing:-.03em}
+.ec-tab-hero p{margin-top:12px;font-size:16px;line-height:1.55;opacity:.92}
+.ec-tab-wm{position:absolute;right:-36px;top:-30px;opacity:.12}
+.ec-tile{padding:24px;border-radius:20px;background:#fff;border:1px solid #eceef3;box-shadow:0 20px 40px -34px rgba(15,23,42,.35);transition:transform .25s,box-shadow .25s,border-color .25s;animation:ecTile .5s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--k)*.06s)}
+.ec-tile:hover{transform:translateY(-4px);border-color:color-mix(in srgb,var(--rc) 30%,#fff);box-shadow:0 28px 50px -30px color-mix(in srgb,var(--rc) 60%,transparent)}
+.ec-tile-ic{display:grid;place-items:center;width:44px;height:44px;border-radius:13px;background:color-mix(in srgb,var(--rc) 11%,#fff);color:var(--rc)}
+.ec-tile h4{margin-top:16px;font-size:17px;font-weight:700;line-height:1.3;color:var(--ink)}
+.ec-tile p{margin-top:6px;font-size:14.5px;line-height:1.55;color:#64748b}
+@keyframes ecTile{from{opacity:0;transform:translateY(12px)}}
+@media (prefers-reduced-motion:reduce){.ec-tile{animation:none}}
+@media (max-width:1000px){.ec-tab-l{grid-template-columns:1fr 1fr}.ec-tab-p{grid-template-columns:1fr 1fr}.ec-tab-hero{grid-column:span 2;grid-row:auto}.ec-tab-hero small{padding-top:24px}}
+@media (max-width:600px){.ec-tab-l label{padding:10px 12px;gap:10px}.ec-tab-l .ec-tab-ic{width:36px;height:36px}.ec-tab-l b{font-size:14px}.ec-tab-p{grid-template-columns:1fr}.ec-tab-hero{grid-column:auto;padding:24px}.ec-tile{padding:20px}}
+.ec-tab-hero h3,.ec-tab-hero p{color:#fff}
+.ec-tile:last-child{grid-column:1/-1;display:grid;grid-template-columns:44px 1fr;column-gap:16px;align-items:center}
+.ec-tile:last-child h4{margin-top:0}.ec-tile:last-child .ec-tile-ic{grid-row:span 2}.ec-tile:last-child p{margin-top:2px}
+/* Flat look for the role tabs and tiles */
+.ec-tab-l label,.ec-tab-l label:hover{box-shadow:none;transform:none}
+#ect-t:checked~.ec-tab-l [for=ect-t],#ect-l:checked~.ec-tab-l [for=ect-l],#ect-s:checked~.ec-tab-l [for=ect-s],#ect-i:checked~.ec-tab-l [for=ect-i]{box-shadow:none;background:color-mix(in srgb,var(--rc) 8%,#fff)}
+.ec-tab-hero{background:color-mix(in srgb,var(--rc) 10%,#fff);color:var(--ink)}
+.ec-tab-hero .ec-tab-ic{background:var(--rc);color:#fff}
+.ec-tab-hero small{color:var(--rc);opacity:1}
+.ec-tab-hero h3{color:var(--ink)}.ec-tab-hero p{color:#475569;opacity:1}
+.ec-tile{box-shadow:none;background:#f8fafc;border-color:#f1f5f9}
+.ec-tile:hover{transform:none;box-shadow:none;background:#fff;border-color:var(--rc)}
