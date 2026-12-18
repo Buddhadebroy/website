@@ -9,7 +9,8 @@
  *   npx tsx tools/cli.ts all   [--site-url URL]                 both, for every site
  *   npx tsx tools/cli.ts package                                zip theme/astra-child/ as it is (no conversion)
  *   npx tsx tools/cli.ts watch <site>                           rebuild the HTML site when src/ changes
- *   npx tsx tools/cli.ts serve [port]                           preview the sites on http://localhost:8080
+ *   npx tsx tools/cli.ts serve [port]                           preview all sites on http://localhost:4100
+ *   npx tsx tools/cli.ts env   <site|all>                       run a site on its own port (tools/lib/ports.ts)
  *   npx tsx tools/cli.ts dev   <site>                           build, then run it in a local WordPress (localhost:8088)
  *   npx tsx tools/cli.ts dev   stop                             stop that WordPress
  *   npx tsx tools/cli.ts list                                   sites in this repo
@@ -24,8 +25,10 @@ import { buildKadence } from "./kadence/convert.ts";
 import { writeGuide } from "./guide.ts";
 import { SITES, listSites, loadSite } from "./lib/paths.ts";
 import { bold, dim, log } from "./lib/log.ts";
-import { serve } from "./lib/serve.ts";
+import { PREVIEW_PORT, SITE_PORTS } from "./lib/ports.ts";
+import { serve, serveSite } from "./lib/serve.ts";
 import { devDown, devUp } from "./dev/dev.ts";
+import { wpStop, wpUp } from "./dev/wp.ts";
 import { devCheck } from "./dev/check.ts";
 
 const args = process.argv.slice(2);
@@ -94,7 +97,16 @@ async function main() {
       return;
     }
     case "serve":
-      serve(Number(target) || 8080);
+      serve(Number(target) || PREVIEW_PORT);
+      return;
+    case "env":
+      for (const s of !target || target === "all" ? Object.keys(SITE_PORTS) : [target]) serveSite(s);
+      log.info("Ctrl+C to stop");
+      return;
+    case "wp":
+      if (!target) throw new Error("Which site? e.g. wp vulopilot (or: wp vulopilot stop)");
+      if (rest[0] === "stop") wpStop(target);
+      else wpUp(target);
       return;
     case "list":
       for (const s of listSites()) {
@@ -109,7 +121,9 @@ async function main() {
   all   [--site-url URL]             everything
   package                            zip theme/astra-child/ as it is
   watch <site>                       rebuild the HTML site on change
-  serve [port]                       preview the sites (default 8080)
+  serve [port]                       preview all sites on one port (default ${PREVIEW_PORT})
+  env   <site|all>                   run a site on its own port (tools/lib/ports.ts)
+  wp    <site> [stop]                run a site's own local WordPress
   dev   <site> | stop                build and run in a local WordPress (http://localhost:8088)
   check <site> [page …] [--no-editor] compare the WordPress pages with the HTML site (screenshots, editor)
   list                               list sites

@@ -11,13 +11,13 @@ services:
       - .:/work
       - /work/node_modules # keep the image's packages, not the host's
 
-  # docker compose up preview   → http://localhost:8080/multivendorx/
+  # docker compose up preview   → http://localhost:4100/multivendorx/
   preview:
     image: website-builder
     working_dir: /work
     command: ["serve"]
     ports:
-      - "8080:8080"
+      - "4100:4100"
     volumes:
       - .:/work:ro
       - /work/node_modules

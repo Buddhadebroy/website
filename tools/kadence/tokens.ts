@@ -8,7 +8,10 @@
  * A colour no mix of the palette comes close to (a green tick, a partner's logo colour) becomes a brand colour
  * var(--kit-color-N): data/tokens.json holds its value and the brand's Customizer section edits it.
  *
- * Fonts → none: every font-family declaration is removed, text inherits Astra's Global → Typography.
+ * Fonts → none: every font-family declaration and font variable is removed, and the font shorthand becomes its
+ * longhands without the family (font: 600 16px/1 var(--body) → font-weight, font-size, line-height), so text inherits
+ * Astra's Global → Typography. A shorthand left with a removed variable is invalid: the browser then drops the whole
+ * declaration and, on <body>, falls back to Times New Roman.
  *
  * Change a colour or font in the Customizer and every rule that used it follows.
  */
@@ -29,6 +32,60 @@ const CLOSE = 4;
 const NAMED: Record<string, string> = { white: "#ffffff", black: "#000000" };
 const COLOR = /#[0-9a-fA-F]{3,8}\b|rgba?\([^()]*\)|hsla?\([^()]*\)|(?<![\w-])(?:white|black)(?![\w-])/g;
 const GENERIC = /\b(sans-serif|serif|monospace|system-ui|ui-monospace|ui-sans-serif|cursive)\b/;
+
+const KEYWORD = /^(inherit|initial|unset|revert|revert-layer)$/i;
+
+/** Splits a CSS value at its top-level spaces (not inside brackets or quotes). */
+function words(v: string): string[] {
+  return v.trim().match(/(?:"[^"]*"|'[^']*'|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\)|[^\s"'()])+/g) ?? [];
+}
+
+/**
+ * The font shorthand as longhands without its family. The shorthand resets what it does not name, so every longhand is
+ * written. Undefined when it names no family (inherit, or a value the browser ignores anyway).
+ */
+export function fontLonghands(value: string): [string, string][] | undefined {
+  const w = words(value.replace(/\s*\/\s*/g, "/"));
+  const at = w.findIndex((t) => !/^\d+$/.test(t) && /^(\.?\d|clamp\(|calc\(|min\(|max\(|var\(--[\w-]*size|(x{1,3}-)?(small|large)(\/|$)|medium(\/|$)|smaller|larger)/i.test(t));
+  const family = w.slice(at + 1).join(" ");
+  if (at < 0 || !family || KEYWORD.test(family)) return undefined;
+  const before = w.slice(0, at);
+  // "16px/1.4", "clamp(…)/1": the line height follows the slash outside the brackets.
+  const [, size, lineHeight] = /^((?:[^/()]|\((?:[^()]|\((?:[^()]|\([^()]*\))*\))*\))+)(?:\/(.+))?$/.exec(w[at]) ?? [, w[at], undefined];
+  return [
+    ["font-style", before.find((t) => /^(italic|oblique)$/i.test(t)) ?? "normal"],
+    ["font-weight", before.find((t) => /^(\d+|bold|bolder|lighter|var\(.*\))$/i.test(t)) ?? "400"],
+    ["font-size", size!],
+    ["line-height", lineHeight ?? "normal"],
+  ];
+}
+
+/** Removes every font family from a CSS text (see the header comment). Icon fonts' @font-face rules stay. */
+export function stripFonts(root: postcss.Root) {
+  root.walkDecls((d) => {
+    if (d.parent?.type === "atrule" && (d.parent as postcss.AtRule).name === "font-face") return;
+    if (isFontFamily(d.prop, d.value)) d.remove();
+    else if (/^font$/i.test(d.prop)) {
+      const long = fontLonghands(d.value);
+      if (long) d.replaceWith(...long.map(([prop, value]) => d.clone({ prop, value })));
+    }
+  });
+}
+
+/** A style="…" value without its font-family (quotes there are &quot;, whose ";" does not end the declaration). */
+export function stripInlineFonts(style: string): string {
+  return style.replace(/(?<![\w-])font-family\s*:(?!\s*inherit)(?:&(?:quot|#0?39|apos);|[^;])*;?\s*/gi, "");
+}
+
+/** A font-family value, or a custom property that holds a font family. */
+function isFontFamily(prop: string, value: string): boolean {
+  const v = value.trim();
+  // var(--x, inherit): a block's own font setting (the FAQ block), the Customizer's font when it is not set.
+  if (KEYWORD.test(v) || /^var\(--[\w-]+,\s*inherit\)$/.test(v)) return false;
+  if (/^font-family$/i.test(prop)) return true;
+  if (!prop.startsWith("--") || /[;{}]/.test(v)) return false;
+  return GENERIC.test(v) || (/font/i.test(prop) && !/size|weight|style|feature|variation|stretch|spacing|height/i.test(prop) && /^(["']|var\(--[\w-]*font)/i.test(v));
+}
 
 /** A colour literal → [r, g, b, alpha], or undefined. */
 function parse(v: string): [number, number, number, number] | undefined {
@@ -220,10 +277,7 @@ export class Tokenizer {
 
   /** A font-family value, or a custom property that holds a font stack. */
   private isStack(prop: string, value: string): boolean {
-    const v = value.trim();
-    if (/^(inherit|initial|unset|revert|var\()/.test(v)) return false;
-    if (prop === "font-family") return true;
-    return prop.startsWith("--") && GENERIC.test(v) && !/[;{}]/.test(v);
+    return !value.trim().startsWith("var(") && isFontFamily(prop, value);
   }
 
   /** The token of a font family: body (most used), mono, heading, or font-N. */
@@ -255,18 +309,16 @@ export class Tokenizer {
     try {
       root = postcss.parse(css);
     } catch {
-      return css;
+      // CSS postcss cannot read (copied from a live site): at least no font family.
+      return css.replace(/(?<![\w-])font-family\s*:(?!\s*(?:inherit|initial|unset|revert|var\(--[\w-]+,\s*inherit\))\s*[;}!])[^;{}]*;?/gi, "");
     }
+    // No font family anywhere: text inherits Astra's Global → Typography (Inherit = the system font).
+    stripFonts(root);
     root.walkDecls((d) => {
       // @font-face declares a font; its family name is not a use of it.
       if (d.parent?.type === "atrule" && (d.parent as postcss.AtRule).name === "font-face") return;
       // Astra prints the global colours from the Customizer; the site's own copy of them would override that.
       if (/^--ast-global-color-\d+$/.test(d.prop)) {
-        d.remove();
-        return;
-      }
-      if (this.isStack(d.prop, d.value)) {
-        // No font family anywhere: text inherits Astra's Global → Typography (Inherit = the system font).
         d.remove();
         return;
       }
@@ -287,14 +339,14 @@ export class Tokenizer {
           return expr === c ? m : JSON.stringify(expr).replace(/--/g, "\\u002d\\u002d");
         }),
       )
-      .replace(/(<[a-z][^<>]*?\sstyle=")([^"]*)"/g, (_m, head: string, style: string) => `${head}${this.value(style)}"`);
+      .replace(/(<[a-z][^<>]*?\sstyle=")([^"]*)"/g, (_m, head: string, style: string) => `${head}${this.value(stripInlineFonts(style))}"`);
   }
 
   /** Drawings (graphics, inline SVG): the colours in style="…" and in fill/stroke/stop-color attributes. */
   drawing(html: string): string {
     return html.replace(
       /(\s(?:style|fill|stroke|stop-color|flood-color|lighting-color|color)=)("|')([^"']*)\2/g,
-      (_m, attr: string, q: string, v: string) => `${attr}${q}${this.value(v)}${q}`,
+      (_m, attr: string, q: string, v: string) => `${attr}${q}${this.value(/style=$/.test(attr) ? stripInlineFonts(v) : v)}${q}`,
     );
   }
 

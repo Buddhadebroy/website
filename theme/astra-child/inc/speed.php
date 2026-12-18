@@ -320,9 +320,12 @@ add_action(
 		add_action(
 			'wp_head',
 			static function () {
-				// The site's Google Fonts (inc/class-brand.php loads them without blocking): their servers reached early.
-				echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n" . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
-				foreach ( astra_child_speed_fonts() as $url ) {
+				$local = astra_child_speed_fonts();
+				if ( ! $local ) {
+					// Astra loads the fonts from Google (not "Load Google Fonts Locally"): their servers reached early.
+					echo '<link rel="preconnect" href="https://fonts.googleapis.com">' . "\n" . '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>' . "\n";
+				}
+				foreach ( $local as $url ) {
 					printf( '<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n", esc_url( $url ) );
 				}
 			},

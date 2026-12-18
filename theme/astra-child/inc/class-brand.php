@@ -461,8 +461,7 @@ final class Astra_Child_Brand {
 	 * The site CSS has no hardcoded colours and no font families (fonts: Customize → Global → Typography only) (tools/kadence/tokens.ts, buttons.ts): it uses
 	 *   --ast-global-color-N          Customize → Global → Colors (Astra prints these)
 	 *   --kit-color-N                 Customize → <Brand> colours & fonts (brand colours outside the palette)
-	
-		 *   --kit-btn-*                   Customize → Global → Buttons (the site's primary button)
+	 *   --kit-btn-*                   Customize → Global → Buttons (the site's primary button)
 	 * This prints their values.
 	 */
 	public function tokens_css() {
@@ -688,6 +687,9 @@ final class Astra_Child_Brand {
 	public function enqueue( array $page ) {
 		foreach ( (array) ( $page['css'] ?? array() ) as $i => $css ) {
 			$handle = 'astra-child-css-' . sanitize_title( basename( $css ) ) . '-' . $i;
+			if ( false !== strpos( $css, 'fonts.googleapis.com' ) ) {
+				continue; // Fonts: Customize → Global → Typography only. Astra loads the ones picked there.
+			}
 			if ( preg_match( '#^(https?:)?//#', $css ) ) {
 				wp_enqueue_style( $handle, $css, array(), null ); // phpcs:ignore WordPress.WP.EnqueuedResourceParameters
 			} else {
@@ -733,20 +735,35 @@ final class Astra_Child_Brand {
 		);
 
 		/*
-		 * Google Fonts stylesheets of the page: loaded without blocking the first paint (display=swap shows the text
-		 * at once in a fallback font). <noscript> keeps them for browsers without JavaScript.
+		 * Astra loads only the weights picked in Customize → Global → Typography (often just 400); the site CSS uses
+		 * 400–800. So those weights of whichever body and heading font is picked there.
 		 */
 		add_filter(
-			'style_loader_tag',
-			static function ( $tag, $handle, $href ) {
-				if ( is_admin() || 0 !== strpos( $handle, 'astra-child-css-' ) || false === strpos( (string) $href, 'fonts.googleapis.com' ) ) {
-					return $tag;
+			'astra_render_fonts',
+			static function ( $fonts ) {
+				$first = static function ( $family ) {
+					return trim( explode( ',', (string) $family )[0], "'\" " );
+				};
+				$mine  = array_diff( array( $first( self::astra( 'body-font-family', '' ) ), $first( self::astra( 'headings-font-family', '' ) ) ), array( '', 'inherit' ) );
+				foreach ( (array) $fonts as $name => $font ) {
+					if ( in_array( $first( $name ), $mine, true ) ) {
+						$fonts[ $name ]['variants'] = array_values( array_unique( array_merge( array_map( 'strval', (array) ( $font['variants'] ?? array() ) ), array( '400', '500', '600', '700', '800' ) ) ) );
+					}
 				}
-				$async = str_replace( " media='all'", " media='print' onload=\"this.media='all'\"", $tag );
-				return $async === $tag ? $tag : $async . '<noscript>' . trim( $tag ) . '</noscript>' . "\n";
-			},
-			20,
-			3
+				// Astra keeps its downloaded font files until they are flushed: once after these fonts change, so the
+				// added weights are fetched (the same as Customize → Performance → Flush Local Font Files).
+				$sign = implode( '|', $mine ) . ':400-800';
+				if ( $mine && ! is_admin() && ! is_customize_preview() && get_option( 'astra_child_font_files' ) !== $sign ) {
+					update_option( 'astra_child_font_files', $sign );
+					if ( function_exists( 'astra_webfont_loader_instance' ) ) {
+						astra_webfont_loader_instance( '' )->astra_delete_fonts_folder();
+						if ( class_exists( 'Astra_Theme_Options' ) ) {
+							Astra_Theme_Options::refresh(); // This request already read the old file's address.
+						}
+					}
+				}
+				return $fonts;
+			}
 		);
 
 		/*
