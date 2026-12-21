@@ -859,6 +859,9 @@
 .sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) { display: grid; gap: 6px; margin: 4px 0 12px; padding: 0; list-style: none; }
 .sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) > li { margin: 0; padding: 8px 12px; border-left: 3px solid color-mix(in srgb, var(--sp-accent) 45%, var(--sp-line)); border-radius: 0 var(--sp-radius-sm) var(--sp-radius-sm) 0; background: var(--sp-soft); font-size: 15px; line-height: 1.5; }
 .sp-content :is(.b-card, .b-rail-step, .b-topic, .b-stage, .b-quad, .b-plan, .b-example, .b-define, .b-wall-q, .b-term, .b-myth, .b-ba, .b-vs) :where(ul, ol) > li::marker { content: none; }
+/* A check-list box inside one of those boxes keeps its own design (rows with a ✓), not the row-card look above. */
+.sp-content .background-white-list :where(ul, ol) { display: block; gap: 0; margin: 0; }
+.sp-content .background-white-list :where(ul, ol) > li { border-left: 0; border-radius: 0; background: transparent; font-size: 16px; }
 
 /* Rich cards: two to a row, equal height, an odd last card across the row. */
 .sp-content .b-cards-rich > .kt-row-column-wrap { align-items: stretch; }

@@ -39,12 +39,12 @@
 					{ title: 'Design' },
 					el( c.SelectControl, { label: 'Blog design', help: 'The blog list of any website, in this theme\'s colours.', value: a.template, options: designs, onChange: set( 'template' ), __nextHasNoMarginBottom: true } ),
 					el( c.SelectControl, {
-						label: 'Featured post',
+						label: 'First post big',
 						value: a.featured,
 						options: [
 							{ value: '', label: 'As the design has it' },
-							{ value: 'on', label: 'Show the newest post large' },
-							{ value: 'off', label: 'All posts the same' },
+							{ value: 'on', label: 'Yes, the first post is big' },
+							{ value: 'off', label: 'No, all posts the same size' },
 						],
 						onChange: set( 'featured' ),
 						__nextHasNoMarginBottom: true,
@@ -64,6 +64,15 @@
 				el(
 					c.PanelBody,
 					{ title: 'Posts' },
+					el( c.SelectControl, {
+						label: 'Cards in a row',
+						value: String( a.columns || 0 ),
+						options: [ { value: '0', label: 'As the design has it' }, { value: '1', label: '1' }, { value: '2', label: '2' }, { value: '3', label: '3' }, { value: '4', label: '4' } ],
+						onChange: function ( v ) {
+							props.setAttributes( { columns: parseInt( v, 10 ) || 0 } );
+						},
+						__nextHasNoMarginBottom: true,
+					} ),
 					el( c.RangeControl, { label: 'Posts per page', min: 1, max: 48, value: a.postsPerPage, onChange: set( 'postsPerPage' ) } ),
 					el( c.SelectControl, {
 						label: 'Category',

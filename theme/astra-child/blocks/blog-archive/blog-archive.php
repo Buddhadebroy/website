@@ -150,7 +150,7 @@ function astra_child_blog_render_list( $a, $ctx, $extra_class = '' ) {
 	$search   = astra_child_blog_search();
 	astra_child_blog_styles( $template );
 
-	$class = 'aba aba-tpl-' . $template . ( $images ? '' : ' aba-noimages' ) . ( $a['showExcerpt'] ? '' : ' aba-hide-excerpt' ) . ( $a['showAuthor'] ? '' : ' aba-hide-author' ) . ( $a['showMore'] ? '' : ' aba-hide-more' );
+	$class = 'aba aba-tpl-' . $template . ( $images ? '' : ' aba-noimages' ) . ( (int) $a['columns'] > 0 ? ' aba-cols-' . min( 4, (int) $a['columns'] ) : '' ) . ( $a['showExcerpt'] ? '' : ' aba-hide-excerpt' ) . ( $a['showAuthor'] ? '' : ' aba-hide-author' ) . ( $a['showMore'] ? '' : ' aba-hide-more' );
 	$out   = '';
 
 	// Bar: categories and search.
@@ -276,6 +276,7 @@ function astra_child_blog_archive_list() {
 			'template'   => '',
 			'featured'   => (string) get_theme_mod( 'astra_child_blog_featured', '' ),
 			'images'     => (string) get_theme_mod( 'astra_child_blog_images', '' ),
+			'columns'    => (int) get_theme_mod( 'astra_child_blog_columns', 0 ),
 			'showSearch' => (bool) get_theme_mod( 'astra_child_blog_search', true ),
 		),
 		array(
@@ -388,9 +389,12 @@ add_action(
 			)
 		);
 		$onoff = array(
-			'astra_child_blog_featured' => array( __( 'Big featured post (first post, larger)', 'astra-child' ), array( 'on' => __( 'Show', 'astra-child' ), 'off' => __( 'Hide', 'astra-child' ) ), 24 ),
+			'astra_child_blog_featured' => array( __( 'First post big', 'astra-child' ), array( 'on' => __( 'Yes, big', 'astra-child' ), 'off' => __( 'No, same size', 'astra-child' ) ), 24 ),
 			'astra_child_blog_images'   => array( __( 'Featured images on the blog archive', 'astra-child' ), array( 'show' => __( 'Show', 'astra-child' ), 'hide' => __( 'Hide', 'astra-child' ) ), 25 ),
 		);
+		$cols_choices = array( '0' => __( 'Design default', 'astra-child' ), '1' => '1', '2' => '2', '3' => '3', '4' => '4' );
+		$wp_customize->add_setting( 'astra_child_blog_columns', array( 'default' => 0, 'sanitize_callback' => static fn( $v ) => isset( $cols_choices[ (string) $v ] ) ? (int) $v : 0, 'transport' => 'refresh' ) );
+		$wp_customize->add_control( 'astra_child_blog_columns', array( 'type' => 'select', 'section' => 'astra_child_brand_section', 'label' => __( 'Cards in a row (blog archive)', 'astra-child' ), 'choices' => $cols_choices, 'priority' => 26 ) );
 		foreach ( $onoff as $id => $def ) {
 			$opts = array( '' => __( 'Design default', 'astra-child' ) ) + $def[1];
 			$wp_customize->add_setting(
