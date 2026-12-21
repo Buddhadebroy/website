@@ -1,10 +1,17 @@
-# New / changed sections (2026-12-21)
+# New / changed sections
 
-Only the sections that changed, not whole pages. The fixes are CSS in `theme/astra-child/brands/vulomail/style.css`,
-so the markup below is unchanged and already live on the pages; use these files only to re-paste a single section.
+Only the changed section code, not whole pages. Each file says which page it belongs to and which section it replaces.
+Page content is not part of the theme ZIP, so paste the section over the old one in the WordPress page.
 
-- `compare-sources-section.html`: "Sources & method" card (sources now a 2-column grid of bordered links).
-- `compare-price-row.html`: price row ("Add-on bundle … $59.99"): name, size and price aligned in a grid.
-- `get-started-step.html`: numbered step (the rail now runs through the middle of the circle).
-- `home-faq-section.html`: the home page FAQ section with the VuloPilot FAQ block (`wp:vulopilot/faq`, class `kit-faq`) instead of the accordion columns. Page content is not part of the theme ZIP: paste this section over the old FAQ section on the home page.
-- Feature table ("What's free, and what isn't"): CSS-only fix in `style.css`, no markup change; the table is the `vm-g-feature-table` block inside each compare page.
+| File | Page (WordPress page) | Replaces this section |
+|---|---|---|
+| `faq-page-faq-section.html` | **FAQ** (`/faq/`) | the row with class `vm-faq-explorer` (the old filter/search list). Already applied in `../faq.html`. |
+| `home-faq-section.html` | **Home** (`/`) | the row with class `vm-home-faq` (the FAQ at the bottom). |
+| `compare-sources-section.html` | **every Compare page** (`/compare/<name>/`) | the row with class `vm-cmp-sources` ("Sources & method"). CSS-only change, markup unchanged. |
+| `compare-price-row.html` | **every Compare page** | one price row inside the pricing card. CSS-only change, markup unchanged. |
+| `get-started-step.html` | **Get started** (`/get-started/`) | one numbered step. CSS-only change, markup unchanged. |
+
+Other CSS-only fixes (no markup to paste, all in `theme/astra-child/brands/vulomail/style.css`): feature table on Compare
+pages, pill tabs (no hover colour change), section padding 144px → 70px, 2rem section spacing variable.
+
+To find a section in the page editor: Kadence → select the row → Advanced → Additional CSS class(es).

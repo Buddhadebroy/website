@@ -191,11 +191,13 @@
 [data-vm-spy] .vm\:border-l > .kt-inside-inner-col > .wp-block-kadence-column:not(.vm-spy-bar) > .kt-inside-inner-col { position: static; }
 [data-vm-spy] .vm-spy-bar.vm-spy-bar { position: absolute; margin: 0; padding: 0; z-index: 1; top: 0; left: -1px; width: 2px; background: var(--red); transition: transform .3s ease, height .3s ease; }
 
-/* Segmented tabs (SMS alert explorer etc.): Astra's button:hover colour must not override the active tab's light text. */
-[data-vm-group].vm\:text-paper,
-[data-vm-group].vm\:text-paper:hover,
-[data-vm-group].vm\:text-paper:focus { color: var(--paper); }
-[data-vm-group].vm\:text-paper .vm-seg-bg { background: var(--ink); }
+/* Segmented tabs (provider, FAQ, SMS alert and code tabs: pill buttons with a sliding .vm-seg-bg): no text colour change on
+   hover, for the active and the inactive tabs alike (Astra's button:hover colour must not override it either). */
+button:has(> .vm-seg-bg), button:has(> .vm-seg-bg):hover, button:has(> .vm-seg-bg):focus { color: var(--paper); }
+[data-vm-codetabs] button:has(> .vm-seg-bg), [data-vm-codetabs] button:has(> .vm-seg-bg):hover { color: #fff; }
+button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:hover,
+button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:focus { color: var(--ink-soft); }
+[data-vm-codetabs] button.vm\:text-white\/45:hover { color: rgb(255 255 255 / .45); }
 
 /* Get started: the rail runs through the middle of the 3.5rem number circles (it was 1.15rem from the left). */
 .vm-gs-list.vm-gs-list.vm-gs-list > .kt-row-column-wrap:before { left: calc(1.75rem - .5px); }
