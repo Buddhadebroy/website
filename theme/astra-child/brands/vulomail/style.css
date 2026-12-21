@@ -190,3 +190,49 @@
 [data-vm-spy] .vm\:border-l > .kt-inside-inner-col > .wp-block-kadence-column:not(.vm-spy-bar),
 [data-vm-spy] .vm\:border-l > .kt-inside-inner-col > .wp-block-kadence-column:not(.vm-spy-bar) > .kt-inside-inner-col { position: static; }
 [data-vm-spy] .vm-spy-bar.vm-spy-bar { position: absolute; margin: 0; padding: 0; z-index: 1; top: 0; left: -1px; width: 2px; background: var(--red); transition: transform .3s ease, height .3s ease; }
+
+/* Segmented tabs (SMS alert explorer etc.): Astra's button:hover colour must not override the active tab's light text. */
+[data-vm-group].vm\:text-paper,
+[data-vm-group].vm\:text-paper:hover,
+[data-vm-group].vm\:text-paper:focus { color: var(--paper); }
+[data-vm-group].vm\:text-paper .vm-seg-bg { background: var(--ink); }
+
+/* Get started: the rail runs through the middle of the 3.5rem number circles (it was 1.15rem from the left). */
+.vm-gs-list.vm-gs-list.vm-gs-list > .kt-row-column-wrap:before { left: calc(1.75rem - .5px); }
+.vm-gs-num.vm-gs-num { box-sizing: border-box; padding: 0; margin: 0; text-align: center; line-height: 1; }
+
+/* Compare pages, price rows ("Add-on bundle … $59.99"): the converter put the grid on the outer column while the
+   texts sit in its inner wrapper, so it fell apart. Name left, plan size middle, price right, note under both. */
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col {
+	display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .25rem; align-items: baseline;
+}
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column + .vm\:grid.wp-block-kadence-column { border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p { margin: 0; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(1) { grid-column: 1; grid-row: 1; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 1; grid-row: 2; text-align: left; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+@media (min-width: 40rem) {
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr auto auto; }
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 3; min-width: 4.5rem; }
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+}
+
+/* Compare pages, "Sources & method": a calm card, the sources as a two-column grid of bordered links. */
+.vm-cmp-sources .vm\:card { padding: 2rem 2.25rem; }
+.vm-cmp-sources .vm\:card .vm\:eyebrow { margin: 0 0 1rem; }
+.vm-cmp-sources .vm\:card p { max-width: 62rem; line-height: 1.7; }
+.vm-cmp-sources .kit-list.wp-block-kadence-iconlist { margin: 1.5rem 0 0; display: block; }
+.vm-cmp-sources .kit-list .kt-svg-icon-list {
+	display: grid; grid-template-columns: 1fr; gap: .75rem; margin: 0; padding: 0; list-style: none;
+}
+@media (min-width: 40rem) { .vm-cmp-sources .kit-list .kt-svg-icon-list { grid-template-columns: 1fr 1fr; } }
+.vm-cmp-sources .kit-list .kt-svg-icon-list-item-wrap { margin: 0; padding: 0; }
+.vm-cmp-sources .kit-list .kadence-dynamic-icon { display: none; }
+.vm-cmp-sources .kit-list .kt-svg-icon-list-text { display: block; }
+.vm-cmp-sources .kit-list .kt-svg-icon-list-text a {
+	display: flex; align-items: center; justify-content: space-between; gap: .75rem; width: 100%; box-sizing: border-box;
+	padding: .8rem 1rem; border: 1px solid var(--line); border-radius: .75rem; background: var(--paper);
+	text-decoration: none; transition: border-color .2s, background-color .2s, transform .2s;
+}
+.vm-cmp-sources .kit-list .kt-svg-icon-list-text a:hover { border-color: var(--blue); background: var(--surface, #fff); text-decoration: none; }

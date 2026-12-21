@@ -593,9 +593,9 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	letter-spacing: .08em;
 	text-transform: uppercase;
 }
-.betterdocs-wrapper .betterdocs-toc .toc-list { margin: 0; padding: 0 0 0 2px; border-left: 1px solid var(--bd-soft-line); list-style: none; counter-reset: none; }
+.betterdocs-wrapper .betterdocs-toc .toc-list { display: block; gap: 0; margin: 0; padding: 0 0 0 2px; border-left: 1px solid var(--bd-soft-line); list-style: none; counter-reset: none; }
 .betterdocs-wrapper .betterdocs-toc .toc-list .toc-list { margin: 0 0 0 12px; border-left: 0; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li > :is(ul, ol) { display: block; margin: 0 0 4px 12px; padding: 0; border-left: 0; list-style: none; }
+.betterdocs-wrapper .betterdocs-toc .toc-list li > :is(ul, ol) { display: block; gap: 0; margin: 0 0 4px 12px; padding: 0; border-left: 0; list-style: none; }
 .betterdocs-wrapper .betterdocs-toc .toc-list li { margin: 0; padding: 0; }
 .betterdocs-wrapper .betterdocs-toc .toc-list li::before,
 .betterdocs-wrapper .betterdocs-toc .toc-list li a::before { content: none; }
@@ -837,6 +837,10 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	.betterdocs-wrapper .betterdocs-content-wrapper.betterdocs-mobile-nav-open > .betterdocs-sidebar:not(.betterdocs-sidebar-active) { display: none; }
 }
 @media (max-width: 600px) {
+	/* Tables scroll sideways instead of breaking words into pieces. */
+	.betterdocs-wrapper .betterdocs-content figure.wp-block-table { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+	.betterdocs-wrapper .betterdocs-content figure.wp-block-table table { min-width: 560px; }
+	.betterdocs-wrapper .betterdocs-content :is(td, th) { overflow-wrap: normal; word-break: normal; hyphens: none; }
 	.betterdocs-wrapper :is(.betterdocs-search-layout-1, .betterdocs-search-form-wrapper, .betterdocs-search-layout-2, .betterdocs-search-layout-3) { padding: 48px 16px 40px; }
 	.betterdocs-wrapper :is(.search-bar, .betterdocs-searchform) { flex-wrap: wrap; padding: 6px 6px 6px 14px; }
 	.betterdocs-wrapper select.betterdocs-search-category { display: none; }
