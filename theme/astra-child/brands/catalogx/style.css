@@ -32,3 +32,29 @@
 /* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
    Rows use it for top and bottom padding, so one value gives every section 2rem. */
 :root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/* FAQ icon: the "+" is drawn with two bars instead of a text glyph, so it sits exactly in the middle of the square and the
+   quarter turn that makes the cross keeps it there (a font "+" is not centred in its own line box). */
+.kit-faq .vulopilot-faq__icon-closed { position: relative; width: 12px; height: 12px; font-size: 0; line-height: 0; }
+.kit-faq .vulopilot-faq__icon-closed::before, .kit-faq .vulopilot-faq__icon-closed::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; border-radius: 1px; transform: translate(-50%, -50%); }
+.kit-faq .vulopilot-faq__icon-closed::before { width: 12px; height: 2px; }
+.kit-faq .vulopilot-faq__icon-closed::after { width: 2px; height: 12px; }
+
+/* Hire experts: the card grids, step cards and mini cards. The generated rules for these (assets/css/site.css) have zero
+   specificity (:where), so Kadence's own stacked column layout won and everything collapsed into one column; these win. */
+.hx-types.wp-block-kadence-column > .kt-inside-inner-col,
+.hx-steps.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--gap, 24px); align-items: stretch; }
+.hx-steps.wp-block-kadence-column { list-style: none; margin: 0; padding: 0; }
+.hx-card.wp-block-kadence-column > .kt-inside-inner-col,
+.hx-steps li.wp-block-kadence-column > .kt-inside-inner-col { height: 100%; border: 1px solid var(--line); border-radius: var(--r-lg); padding: 24px; background: var(--ast-global-color-4); transition: border-color .2s, box-shadow .2s; }
+.hx-card.wp-block-kadence-column:hover > .kt-inside-inner-col { border-color: var(--p-200); box-shadow: var(--sh); }
+.hx-steps li.wp-block-kadence-column { position: relative; list-style: none; }
+.hx-steps li.wp-block-kadence-column:last-child > .kt-inside-inner-col { border-color: var(--p); background: var(--p); }
+.hx-steps li.wp-block-kadence-column:last-child :is(h3, .hx-n) { color: var(--ast-global-color-4); }
+.hx-steps li.wp-block-kadence-column:last-child p { color: color-mix(in srgb, var(--ast-global-color-4) 85%, transparent); }
+.hx-steps li .hx-n { position: absolute; top: 20px; right: 22px; }
+.pts.wp-block-kadence-column > .kt-inside-inner-col { display: grid; gap: 12px; }
+.pt.wp-block-kadence-column > .kt-inside-inner-col { display: flex; flex-direction: row; flex-wrap: nowrap; gap: 12px; align-items: flex-start; }
+.pt .ico { flex: none; }
+@media (max-width: 920px) { .hx-types.wp-block-kadence-column > .kt-inside-inner-col, .hx-steps.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 620px) { .hx-types.wp-block-kadence-column > .kt-inside-inner-col, .hx-steps.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr; } }

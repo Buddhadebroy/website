@@ -294,3 +294,27 @@
  * and panels stay solid.
  */
 .kit-under-header #page #masthead:not(.scrolled):not(:hover):not(:focus-within):not(:has(.open, .toggled, [aria-expanded="true"])) { mix-blend-mode: multiply; }
+
+/* Scroll to top (Astra's #ast-scroll-top, every brand): a round-cornered brand-coloured button with the arrow truly centred.
+   Astra's own rule is a 2.1em square with a translated arrow; this wins by the extra `html` and keeps Astra's show/hide. */
+html #ast-scroll-top.ast-scroll-top-icon {
+  width: 44px; height: 44px; line-height: 1; padding: 0; border-radius: 14px; border: 0;
+  background: var(--ast-global-color-0); color: var(--ast-global-color-4);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--ast-global-color-0) 70%, transparent);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+html #ast-scroll-top.ast-scroll-top-icon.ast-scroll-to-top-right { right: 24px; bottom: 24px; }
+html #ast-scroll-top.ast-scroll-top-icon.ast-scroll-to-top-left { left: 24px; bottom: 24px; }
+html #ast-scroll-top.ast-scroll-top-icon:hover, html #ast-scroll-top.ast-scroll-top-icon:focus-visible {
+  transform: translateY(-3px); background: var(--ast-global-color-1, var(--ast-global-color-0));
+  box-shadow: 0 16px 30px -10px color-mix(in srgb, var(--ast-global-color-0) 80%, transparent);
+}
+html #ast-scroll-top .ast-icon.icon-arrow { display: grid; place-items: center; width: 100%; height: 100%; }
+html #ast-scroll-top .ast-icon.icon-arrow svg { margin: 0; width: 18px; height: 18px; vertical-align: initial; transform: rotate(180deg); }
+@media (max-width: 544px) { html #ast-scroll-top.ast-scroll-top-icon { width: 40px; height: 40px; border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) { html #ast-scroll-top.ast-scroll-top-icon { transition: none; } }
+
+/* Mobile menu button: show the hamburger, and the cross only while the menu is open (both icons were visible together). */
+#ast-mobile-header .menu-toggle .ast-close-svg { display: none; }
+#ast-mobile-header .menu-toggle.toggled .ast-close-svg { display: inline-block; }
+#ast-mobile-header .menu-toggle.toggled .ast-menu-svg { display: none; }
