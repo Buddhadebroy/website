@@ -395,12 +395,15 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
 #ast-mobile-header .sub-menu > .menu-item:first-child::before { padding-top: 0; }
 #ast-mobile-header .sub-menu > .menu-item:first-child > .vp-mgi { top: 2.5px; }
 
-/* FAQ questions: in the HTML the text is an h5 (18px, 27px lines) inside the 1.125rem question; the block prints the text
-   without a heading, so it gets the h5's size here (on the block, so a size set in the block editor still wins). */
-.kit-faq { --faq-question-font-size: 1rem; --faq-question-line-height: 1.5; }
-/* Privacy: its FAQ (from the old site) has questions without a heading (20.25px, 600), in a 1140px box. */
-.pg-privacy .kit-faq { --faq-question-font-size: 1.125rem; --faq-question-font-weight: 600; --faq-question-line-height: 1.4; max-width: 1140px; margin-inline: auto; }
-@media (max-width: 767px) { .pg-privacy .kit-faq { --faq-question-font-size: .9375rem; max-width: calc(100% - 57px); } }
+/* FAQ questions, as in the HTML: without a heading 1.125rem, weight 600 (.9375rem on phones, the plugin's size); with a
+   heading level (the text is an h5) the heading is 18px, weight 500, 27px lines. On the block, so a size or weight set
+   in the block editor still wins. */
+.kit-faq { --faq-question-font-weight: 600; }
+@media (max-width: 37.5rem) { .kit-faq { --faq-question-font-size: .9375rem; } }
+.kit-faq .vulopilot-faq__question-text { margin: 0; font-family: inherit; font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: inherit; text-transform: none; color: inherit; }
+/* Privacy: its FAQ (from the old site) is a 1140px box. */
+.pg-privacy .kit-faq { max-width: 1140px; margin-inline: auto; }
+@media (max-width: 767px) { .pg-privacy .kit-faq { max-width: calc(100% - 57px); } }
 /* The old site's own blocks (checklists, the pricing comparison, graphics) placed straight in the page: in the HTML they
    are not full width but in the page column (1200px, 20px at the sides). */
 .entry-content > :is(.vp-chk, .vp-cm, .wp-block-vulopilot-graphic) { box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
@@ -410,3 +413,10 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
 /* "Eleven areas" graphic below lg: its one grid column grew to the width of the tab strip, so the page scrolled sideways
    (on the HTML site too); the column keeps to the page and the tabs scroll in their own strip. */
 @media not all and (min-width: 64rem) { .vp-graphic-features .grid:has(> .overflow-x-auto) { grid-template-columns: minmax(0, 1fr); } }
+/* Pricing: the Monthly / Yearly switch has the body's tablet and phone size (17px) up to 921px, as on the HTML site. */
+.vp-billing.vp-billing button { font-weight: 600; letter-spacing: .2px; }
+@media (max-width: 921px) { .vp-billing.vp-billing button { font-size: 17px; line-height: 17px; } }
+
+/* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
+   Rows use it for top and bottom padding, so one value gives every section 2rem. */
+:root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }

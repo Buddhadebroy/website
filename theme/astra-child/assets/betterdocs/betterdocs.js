@@ -10,7 +10,7 @@
 	'use strict';
 
 	var root = document.documentElement;
-	var header = document.getElementById( 'masthead' );
+	var header = document.getElementById( 'masthead' ) || document.getElementById( 'ast-desktop-header' );
 	if ( ! header || ! document.querySelector( '.betterdocs-wrapper' ) ) {
 		return;
 	}
@@ -19,10 +19,11 @@
 		var el = header;
 		var style = window.getComputedStyle( el );
 		var floats = style.position === 'fixed' || style.position === 'absolute';
-		// A floating bar inside an empty #masthead (VuloMail's pill header): the bar is the header.
+		// A floating bar (a pill header) inside an empty or not floating #masthead: the bar is the header.
 		var bar = document.getElementById( 'ast-desktop-header' );
-		if ( floats && bar && header.getBoundingClientRect().height < 10 && 'fixed' === window.getComputedStyle( bar ).position ) {
+		if ( bar && ( ! floats || header.getBoundingClientRect().height < 10 ) && 'fixed' === window.getComputedStyle( bar ).position ) {
 			el = bar;
+			floats = true;
 		}
 		var bottom = floats ? Math.max( 0, Math.round( el.getBoundingClientRect().bottom ) ) : 0;
 		root.style.setProperty( '--bd-top', bottom + 'px' );
@@ -68,4 +69,27 @@
 	} else {
 		check();
 	}
+} )();
+
+/*
+ * Doc header: the category above the title, as a small link (the breadcrumb is hidden). Taken from the breadcrumb, which
+ * lists Home / Docs / category / doc.
+ */
+( function () {
+	'use strict';
+
+	var header = document.querySelector( '.betterdocs-single-wrapper .betterdocs-entry-header' );
+	if ( ! header || header.querySelector( '.betterdocs-hero-eyebrow' ) ) {
+		return;
+	}
+	var links = document.querySelectorAll( '.betterdocs-breadcrumb .bread-link' );
+	var cat = links.length > 1 ? links[ links.length - 1 ] : null;
+	if ( ! cat || ! cat.textContent.trim() ) {
+		return;
+	}
+	var eyebrow = document.createElement( 'a' );
+	eyebrow.className = 'betterdocs-hero-eyebrow';
+	eyebrow.href = cat.href;
+	eyebrow.textContent = cat.textContent.trim();
+	header.insertBefore( eyebrow, header.firstChild );
 } )();

@@ -28,17 +28,24 @@ add_action(
 					'questions'         => array( 'type' => 'array', 'default' => array() ),
 					'allowMultipleOpen' => array( 'type' => 'boolean', 'default' => true ),
 					'initialOpenIndex'  => array( 'type' => 'number', 'default' => null ),
+					'headingLevel'      => array( 'type' => 'number', 'default' => 0 ),
 				),
 				'render_callback' => static function ( $attributes ) {
 					$html  = '';
 					$first = isset( $attributes['initialOpenIndex'] ) && is_numeric( $attributes['initialOpenIndex'] ) ? (int) $attributes['initialOpenIndex'] : null;
 					$name  = ! isset( $attributes['allowMultipleOpen'] ) || ! empty( $attributes['allowMultipleOpen'] ) ? '' : ' name="' . esc_attr( wp_unique_id( 'vulopilot-faq-' ) ) . '"';
 					$index = 0;
+					// Like the plugin: with a heading level (2–6) the question text is that heading.
+					$level = isset( $attributes['headingLevel'] ) ? (int) $attributes['headingLevel'] : 0;
+					$level = $level >= 2 && $level <= 6 ? $level : 0;
 					foreach ( (array) ( $attributes['questions'] ?? array() ) as $q ) {
 						$question = trim( wp_kses_post( (string) ( $q['question'] ?? '' ) ) );
 						$answer   = trim( wp_kses_post( (string) ( $q['answer'] ?? '' ) ) );
 						if ( '' === wp_strip_all_tags( $question ) || '' === wp_strip_all_tags( $answer ) ) {
 							continue;
+						}
+						if ( $level ) {
+							$question = '<h' . $level . ' class="vulopilot-faq__question-text">' . $question . '</h' . $level . '>';
 						}
 						$html .= '<details class="vulopilot-faq__item"' . $name . ( $index === $first ? ' open' : '' ) . '><summary class="vulopilot-faq__question">' . $question . '<span class="vulopilot-faq__icon" aria-hidden="true"><span class="vulopilot-faq__icon-closed">+</span><span class="vulopilot-faq__icon-open">&#8722;</span></span></summary><div class="vulopilot-faq__answer">' . $answer . '</div></details>';
 						++$index;

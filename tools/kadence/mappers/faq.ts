@@ -40,7 +40,10 @@ export function faqBlock(el: Element, ctx: ConvertContext): string {
     const answer = kids(a).some((x) => x.name === "p") ? kids(a).map((p) => `<p>${richText(p, ctx.svgs)}</p>`).join("") : `<p>${richText(a, ctx.svgs)}</p>`;
     return { question: esc(question(q)), answer };
   });
+  // The question text in a heading (<summary><h5 class="vulopilot-faq__question-text">): the block's heading level.
+  const heading = kids(kids(el)[0])[0] && kids(kids(kids(el)[0])[0]).find((c) => /^h[2-6]$/.test(c.name));
+  const headingLevel = heading ? Number(heading.name[1]) : undefined;
   const open = kids(el).findIndex((i) => i.attribs.open !== undefined);
   const initialOpenIndex = kids(el)[0].name !== "details" ? 0 : open < 0 ? undefined : open;
-  return `<!-- wp:vulopilot/faq${commentAttrs({ questions, allowMultipleOpen: false, initialOpenIndex, className, ...takePage(ctx) })} /-->`;
+  return `<!-- wp:vulopilot/faq${commentAttrs({ questions, allowMultipleOpen: false, initialOpenIndex, headingLevel, className, ...takePage(ctx) })} /-->`;
 }
