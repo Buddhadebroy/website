@@ -93,3 +93,30 @@
 	eyebrow.textContent = cat.textContent.trim();
 	header.insertBefore( eyebrow, header.firstChild );
 } )();
+
+/*
+ * Doc page: the table of contents is called "On this page" (as in a blog post), and the doc list scrolls to the doc being read, so
+ * a long list never hides where you are.
+ */
+( function () {
+	'use strict';
+
+	function run() {
+		var titles = document.querySelectorAll( '.betterdocs-single-wrapper .betterdocs-toc .toc-title' );
+		for ( var i = 0; i < titles.length; i++ ) {
+			titles[ i ].textContent = 'On this page';
+		}
+		var box = document.querySelector( '.betterdocs-single-wrapper .betterdocs-sidebar .betterdocs-sidebar-content' );
+		var current = box && box.querySelector( '.betterdocs-articles-list a.active' );
+		if ( box && current ) {
+			var top = current.getBoundingClientRect().top - box.getBoundingClientRect().top + box.scrollTop;
+			box.scrollTop = Math.max( 0, top - box.clientHeight / 2 );
+		}
+	}
+
+	if ( 'loading' === document.readyState ) {
+		document.addEventListener( 'DOMContentLoaded', run );
+	} else {
+		run();
+	}
+} )();
