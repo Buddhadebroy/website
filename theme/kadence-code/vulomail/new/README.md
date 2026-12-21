@@ -15,3 +15,8 @@ Other CSS-only fixes (no markup to paste, all in `theme/astra-child/brands/vulom
 pages, pill tabs (no hover colour change), section padding 144px → 70px, 2rem section spacing variable.
 
 To find a section in the page editor: Kadence → select the row → Advanced → Additional CSS class(es).
+
+| File | Where it goes | What changed |
+|---|---|---|
+| `footer.html` | the whole footer (Appearance → Patterns, or wherever your footer is) | Company column removed (About, Changelog, Contact moved under Choose); "VuloLabs" item removed and the "VuloLabs" word in the heading "More from VuloLabs" is a link; ↗ arrows are small; 5 columns |
+| `mega-menu-resources.html` | the Resources mega menu | 3 columns (all 8 links) instead of 2 |

@@ -1837,3 +1837,25 @@
 /* Arrow rows (.b-line): the arrow is drawn, not typed, so it sits exactly in the middle of its circle. */
 .sp-content .b-line > .kt-inside-inner-col::before { content: ""; top: 15px; left: 0; display: block; width: 28px; height: 28px; border-radius: 50%; background: var(--sp-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / 14px 14px no-repeat; }
 .sp-content .b-lines > .kt-inside-inner-col { align-items: stretch; }
+
+/* ==== Steps in a column (chain, and process with 4-6 steps): a timeline ==========================================
+   Numbered circles joined by a line, no cards and no arrows: step 2 follows step 1, the line already says so. */
+.sp .sp-content .b-chain > .kt-inside-inner-col,
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) > .kt-inside-inner-col { display: grid; grid-auto-flow: row; grid-auto-columns: auto; gap: 0; }
+.sp .sp-content .b-link > .kt-inside-inner-col,
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:nth-child(n) > .kt-inside-inner-col {
+	display: flex; flex-direction: row; align-items: flex-start; justify-content: flex-start; gap: 16px;
+	height: auto; min-height: 0; padding: 12px 0; border: 0; border-radius: 0; background: transparent; box-shadow: none; text-align: left;
+}
+.sp .sp-content .b-link > .kt-inside-inner-col::before,
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:nth-child(n) > .kt-inside-inner-col::before {
+	flex: none; width: 36px; min-width: 36px; height: 36px; border-radius: 50%; background: var(--sp-accent); color: var(--sp-bg);
+	box-shadow: 0 0 0 5px var(--sp-bg); font-size: 15px; font-weight: 800; line-height: 1; position: relative; z-index: 1;
+}
+.sp .sp-content .b-link p,
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:nth-child(n) p { flex: 1 1 auto; min-width: 0; margin: 0; padding-top: 6px; color: var(--sp-head); font-size: 16.5px; font-weight: 600; line-height: 1.5; }
+.sp .sp-content .b-link { position: relative; }
+.sp .sp-content .b-link:not(:last-child)::after,
+.sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:not(:last-child)::after {
+	content: ""; position: absolute; top: 48px; bottom: -12px; left: 17px; right: auto; width: 2px; height: auto; background: color-mix(in srgb, var(--sp-accent) 35%, var(--sp-line)); transform: none;
+}

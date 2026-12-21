@@ -50,3 +50,9 @@
 .sp-content .kit-faq.vulopilot-faq { max-width: none; margin: 32px 0; border-top: 1px solid var(--ast-global-color-7); }
 .sp-content .kit-faq .vulopilot-faq__item { border-width: 0 0 1px; }
 .sp-content .kit-faq .vulopilot-faq__question:hover { color: var(--ast-global-color-0); }
+
+/* Pricing "Every plan includes": heading on the left (260px), the 3-column feature list on the right. The generated rule
+   (site.css) has zero specificity, so Kadence's own column layout (stacked, centred) won; this one wins. */
+.incl.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: 260px 1fr; align-items: center; justify-items: stretch; gap: 28px; text-align: left; }
+.incl.wp-block-kadence-column > .kt-inside-inner-col > .wp-block-kadence-iconlist { width: 100%; }
+@media (max-width: 1100px) { .incl.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr; } }

@@ -93,6 +93,8 @@ while ( have_posts() ) :
 				<?php else : ?>
 					<span aria-hidden="true">/</span>
 					<time datetime="<?php echo esc_attr( get_the_date( 'c' ) ); ?>"><?php echo esc_html( get_the_date() ); ?></time>
+					<span aria-hidden="true">/</span>
+					<span><?php echo esc_html( $astra_child_mins ); ?></span>
 				<?php endif; ?>
 			</p>
 		<?php endif; ?>
@@ -132,7 +134,6 @@ while ( have_posts() ) :
 						echo esc_html( sprintf( _n( '%d article', '%d articles', $astra_child_count, 'astra-child' ), $astra_child_count ) );
 						?>
 						</span>
-						<span><?php echo esc_html( $astra_child_mins ); ?></span>
 						<span>
 						<?php
 						/* translators: %s: date */

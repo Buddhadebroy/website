@@ -274,3 +274,13 @@ button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:focus { color: var
 .vm-card.wp-block-kadence-column > .kt-inside-inner-col,
 .vm-grid .wp-block-kadence-column.vm-card > .kt-inside-inner-col { justify-content: flex-start !important; align-content: flex-start; }
 .vm-grid > .kt-row-column-wrap { align-items: stretch; }
+
+/* Resources mega menu: 3 columns (8 links), wider panel. */
+:root .vm\:grid-cols-3:where(:not(.wp-block-kadence-column)), :root .vm\:grid-cols-3 > .kt-inside-inner-col.kt-inside-inner-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.kit-mega-panel .vm\:card.vm\:grid-cols-3 { width: min(760px, calc(100vw - 32px)); }
+
+/* Footer: five columns (the brand, Product, Choose, Resources, More from VuloLabs); the ↗ after a link is a small icon. */
+@media (min-width: 64rem) { .vm-footer-grid.vm-footer-grid.vm-footer-grid > .kt-row-column-wrap { grid-template-columns: 1.5fr repeat(4, 1fr); } }
+.vm-footer .vm-ext { display: inline-block; margin-left: .2em; font-size: .62em; line-height: 1; vertical-align: .35em; opacity: .55; }
+.vm-footer .vm-foot-title a { color: inherit; text-decoration: none; }
+.vm-footer .vm-foot-title a:hover { color: var(--ink); text-decoration: underline; }
