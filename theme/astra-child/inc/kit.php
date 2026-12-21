@@ -595,7 +595,16 @@ add_action(
 add_filter(
 	'render_block_vulopilot/faq',
 	static function ( $html, $block ) {
-		if ( ! is_admin() && preg_match( '/\bkit-faq\b/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
+		if ( is_admin() ) {
+			return $html;
+		}
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		// A FAQ inside a blog post gets the brand's FAQ look without anyone adding the class (kit-faq).
+		if ( ! preg_match( '/\bkit-faq\b/', $class ) && is_singular( 'post' ) ) {
+			$html  = preg_replace( '/class="/', 'class="kit-faq ', $html, 1 );
+			$class = 'kit-faq';
+		}
+		if ( preg_match( '/\bkit-faq\b/', $class ) ) {
 			astra_child_kit_faq_css();
 		}
 		return $html;

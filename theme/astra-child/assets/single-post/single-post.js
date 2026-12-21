@@ -15,6 +15,11 @@
 			const r = el.getBoundingClientRect();
 			if ((cs.position === 'fixed' || cs.position === 'absolute') && r.height > 0 && r.top < 40 && cs.display !== 'none') h = Math.max(h, r.bottom + window.scrollY * (cs.position === 'absolute' ? 1 : 0));
 		}
+		// A transparent sticky header takes room in the flow and leaves a blank strip above the title: the page moves up under it.
+		const ms = getComputedStyle(mh);
+		const over = ms.position === 'sticky' && mh.offsetHeight > 0 && /, 0\)$/.test(ms.backgroundColor);
+		if (over && !h) h = mh.getBoundingClientRect().height;
+		sp.style.marginTop = over ? `-${Math.round(mh.getBoundingClientRect().height)}px` : '';
 		sp.style.setProperty('--sp-header', `${Math.round(h)}px`);
 	};
 	header();
