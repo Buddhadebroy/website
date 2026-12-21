@@ -205,19 +205,19 @@ button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:focus { color: var
 
 /* Compare pages, price rows ("Add-on bundle … $59.99"): the converter put the grid on the outer column while the
    texts sit in its inner wrapper, so it fell apart. Name left, plan size middle, price right, note under both. */
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col {
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col {
 	display: grid; grid-template-columns: 1fr auto; column-gap: 1rem; row-gap: .25rem; align-items: baseline;
 }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column + .vm\:grid.wp-block-kadence-column { border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p { margin: 0; }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(1) { grid-column: 1; grid-row: 1; }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 1; grid-row: 2; text-align: left; }
-.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column + .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column { border-top: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p { margin: 0; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(1) { grid-column: 1; grid-row: 1; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 2; grid-row: 1; text-align: right; white-space: nowrap; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 1; grid-row: 2; text-align: left; }
+.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(4) { grid-column: 1 / -1; grid-row: 3; }
 @media (min-width: 40rem) {
-	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr auto auto; }
-	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 3; min-width: 4.5rem; }
-	.vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr auto auto; }
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(2) { grid-column: 3; min-width: 4.5rem; }
+	.vm\:divide-y > .kt-inside-inner-col > .vm\:sm\:grid-cols-\[1fr_auto_auto\].wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(3) { grid-column: 2; grid-row: 1; text-align: right; }
 }
 
 /* Compare pages, "Sources & method": a calm card, the sources as a two-column grid of separate bordered links.
@@ -277,7 +277,10 @@ button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:focus { color: var
 
 /* Resources mega menu: 3 columns (8 links), wider panel. */
 :root .vm\:grid-cols-3:where(:not(.wp-block-kadence-column)), :root .vm\:grid-cols-3 > .kt-inside-inner-col.kt-inside-inner-col { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-.kit-mega-panel .vm\:card.vm\:grid-cols-3 { width: min(760px, calc(100vw - 32px)); }
+/* The panel itself is the wide one (the card fills it), so it centres under "Resources" and stays inside the page grid;
+   the card was wider than its 480px panel and ran out to the right. */
+#page #ast-desktop-header .kit-mega-panel.vm-dropdown:has(.vm\:grid-cols-3) { width: min(760px, calc(100vw - 32px)); }
+.kit-mega-panel .vm\:card.vm\:grid-cols-3 { width: 100%; box-sizing: border-box; }
 
 /* Footer: six columns (the brand, Product, Choose, Resources, and two columns of products: Our products and VuloLabs);
    the ↗ after a link is a small icon. */
@@ -287,3 +290,17 @@ button.vm\:rounded-full.vm\:text-ink-soft.vm\:hover\:text-ink:focus { color: var
 .vm-footer .vm-ext { display: inline-block; margin-left: .2em; font-size: .62em; line-height: 1; vertical-align: .35em; opacity: .55; }
 .vm-footer .vm-foot-title a { color: inherit; text-decoration: none; }
 .vm-footer .vm-foot-title a:hover { color: var(--ink); text-decoration: underline; }
+
+/* Compare pages: the postmark stamp in the hero is fully on screen (it was half cut off at the right edge). */
+@media (min-width: 1200px) { .vm-g-postmark .vm\:-right-24 { right: 1rem; } }
+
+/* Compare "At a glance" table: values sit left-aligned under their column header. */
+/* The compare pages' "WordPress.org" table: a label column and the VuloMail and competitor columns under their headers
+   (the shared "label, then right-aligned numbers" table rule put the two values in the wrong columns and aligned them right). */
+.vm-g-stats-table .vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: baseline; }
+.vm-g-stats-table .vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(n) { grid-column: auto; text-align: left; }
+.vm-g-stats-table .vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(1) { grid-column: 1 / -1; }
+@media (min-width: 40rem) {
+	.vm-g-stats-table .vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr) minmax(0, 1.2fr); }
+	.vm-g-stats-table .vm\:divide-y > .kt-inside-inner-col > .vm\:grid.wp-block-kadence-column > .kt-inside-inner-col > p:nth-child(1) { grid-column: 1; }
+}

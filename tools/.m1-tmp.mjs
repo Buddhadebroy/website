@@ -1,0 +1,10 @@
+import puppeteer from 'puppeteer-core'; import fs from 'fs';
+const css=fs.readFileSync('theme/astra-child/brands/multivendorx/style.css','utf8');
+const out='/tmp/claude-1000/s/690230192269/scratchpad/mvx/';
+const b=await puppeteer.launch({executablePath:'/usr/bin/google-chrome',headless:true,args:['--no-sandbox']});
+const p=await b.newPage(); await p.setViewport({width:1280,height:900});
+await p.goto('https://multivendorx.com/',{waitUntil:'networkidle2',timeout:60000});
+await p.addStyleTag({content:css});
+const items=await p.$$('.main-header-menu > li'); await items[1].hover(); await new Promise(r=>setTimeout(r,800));
+await p.screenshot({path:out+'mk-fix.png',clip:{x:0,y:100,width:1280,height:500}});
+await b.close();

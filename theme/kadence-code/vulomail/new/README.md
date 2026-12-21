@@ -20,3 +20,13 @@ To find a section in the page editor: Kadence → select the row → Advanced �
 |---|---|---|
 | `footer.html` | the whole footer (Appearance → Patterns, or wherever your footer is) | Company column removed (About, Changelog, Contact moved under Choose); "VuloLabs" item removed and the "VuloLabs" word in the heading "More from VuloLabs" is a link; ↗ arrows are small; 5 columns |
 | `mega-menu-resources.html` | the Resources mega menu | 3 columns (all 8 links) instead of 2 |
+
+## Compare pages (all 10 `compare-*` pages and `/compare/`)
+
+No page or section markup changed, so there are no page files to paste. All fixes are CSS in `brands/vulomail/style.css`, shipped in the ZIP (3.0.145):
+
+- The compare price-row grid rule was too broad. It also hit the "At a glance" table and the compare-index feature bars, which is why those looked broken. It is now limited to the price rows.
+- "At a glance" table: values are left-aligned under the VuloMail / other-plugin headers.
+- Hero postmark stamp is no longer cut off at the right edge on wide screens.
+
+After uploading the ZIP, purge LiteSpeed cache.
