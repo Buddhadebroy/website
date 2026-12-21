@@ -122,6 +122,7 @@
 	right: -8px;
 	z-index: 1000;
 	width: 320px;
+	max-width: calc(100vw - 24px); /* never wider than the screen: the panel is not cut at the edge */
 	padding-top: 10px;
 	visibility: hidden;
 	opacity: 0;
@@ -166,7 +167,8 @@
 #masthead .ast-site-header-cart .woocommerce-mini-cart {
 	max-height: 300px;
 	margin: 0;
-	padding: 0;
+	padding: 4px 4px 0 0; /* room for the remove (×) circle: the list scrolls, so it would clip anything outside its box */
+	overflow-x: hidden;
 	overflow-y: auto;
 	list-style: none;
 }
@@ -178,8 +180,8 @@
 	padding: 10px 26px 10px 60px;
 	border-bottom: 1px solid var(--mc-line);
 }
-#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child { padding-top: 0; }
-#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child img { top: 0; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child { padding-top: 4px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child img { top: 4px; }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item a:not(.remove) {
 	display: block;
 	color: var(--mc-ink);
@@ -223,7 +225,7 @@
 }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove svg { width: 12px; height: 12px; fill: currentColor; }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove .ast-inline-flex { display: inline-flex; }
-#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child a.remove { top: -2px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child a.remove { top: 2px; }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove:hover { border-color: #dc2626; background: #dc2626; color: #fff; }
 
 /* Subtotal and the two buttons. */
@@ -266,7 +268,18 @@
 #masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons { justify-content: center; }
 #masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons .button { flex: 0 1 auto; }
 /* No grey loading overlay over the panel while WooCommerce refreshes it. */
-#masthead .ast-site-header-cart .blockUI.blockOverlay { display: none !important; }
+#masthead .ast-site-header-cart .blockUI { display: none !important; }
+/* While an item is removed (WooCommerce blocks the item, or the whole cart, with its .blockUI layers): the item fades
+   and its × turns into a small spinner, instead of WooCommerce's own spinner image over the panel. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI),
+#masthead .ast-site-header-cart .widget_shopping_cart_content:has(> .blockUI) { opacity: .55; pointer-events: none; transition: opacity .15s; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove { position: absolute; color: transparent; border-color: transparent; background: none; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove > * { visibility: hidden; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove::after {
+	content: ""; position: absolute; inset: 2px; box-sizing: border-box; border: 2px solid var(--mc-line); border-top-color: var(--ast-global-color-0, #2563eb); border-radius: 50%; animation: mc-spin .7s linear infinite;
+}
+@keyframes mc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove::after { animation-duration: 2s; } }
 
 /*
  * The first section runs behind a see-through sticky header (header.js, body.kit-under-header). At the top of the
