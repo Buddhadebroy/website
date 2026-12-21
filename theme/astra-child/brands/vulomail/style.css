@@ -50,14 +50,20 @@
 	color: var(--ast-global-color-5);
 }
 
-/* The VuloPilot FAQ block (class kit-faq; shared basics assets/kit/faq.css), drawn like the website's FAQ cards ("cards"). */
+/* The VuloPilot FAQ block (class kit-faq; shared basics assets/kit/faq.css), drawn like the website's FAQ: ruled rows, a plus in a ring that turns into a cross when open. */
 .kit-faq {
-  --faq-question-font-weight: 600; --faq-expanded-question-color: var(--ast-global-color-2);
-  --faq-icon-background: color-mix(in srgb, var(--ast-global-color-0) 5%, var(--ast-global-color-4)); --faq-icon-color: color-mix(in srgb, var(--ast-global-color-0) 70%, var(--ast-global-color-6));
-  --faq-expanded-icon-background: color-mix(in srgb, var(--ast-global-color-0) 5%, var(--ast-global-color-4)); --faq-expanded-icon-color: color-mix(in srgb, var(--ast-global-color-0) 70%, var(--ast-global-color-6));
-  --faq-answer-padding-top: 0; --faq-answer-color: var(--ast-global-color-2);
+  --faq-item-gap: 0; --faq-item-background: transparent; --faq-item-border-width: 0; --faq-item-radius: 0; --faq-hover-border-color: transparent; --faq-expanded-border-color: transparent;
+  --faq-question-padding-top: 1.5rem; --faq-question-padding-bottom: 1.5rem; --faq-question-padding-left: 0; --faq-question-padding-right: 0;
+  --faq-question-font-size: 1.125rem; --faq-question-line-height: 1.556; --faq-question-font-weight: 500; --faq-question-color: var(--ast-global-color-2); --faq-expanded-question-color: var(--ast-global-color-2);
+  --faq-icon-size: 1.75rem; --faq-icon-radius: 99px; --faq-icon-spacing: 1.5rem; --faq-icon-background: transparent; --faq-icon-color: var(--ast-global-color-2); --faq-expanded-icon-background: transparent; --faq-expanded-icon-color: var(--ast-global-color-2);
+  --kit-faq-icon-border: 1px solid color-mix(in srgb, var(--kit-color-1) 8%, var(--ast-global-color-7)); --kit-faq-icon-font-size: 1.125rem;
+  --kit-faq-open-plus: block; --kit-faq-open-minus: none; --kit-faq-open-turn: 45deg; --kit-faq-answer-divider: 0;
+  --faq-answer-padding-top: 0; --faq-answer-padding-left: 0; --faq-answer-padding-right: 0; --faq-answer-padding-bottom: 1.5rem; --faq-answer-font-size: 1rem; --faq-answer-line-height: 1.625; --faq-answer-color: var(--ast-global-color-3);
 }
-.kit-faq.vulopilot-faq .vulopilot-faq__item { width: 100%; max-width: 48rem; margin: 0 auto; }
+.kit-faq.vulopilot-faq { border-block: 1px solid var(--ast-global-color-7); }
+.kit-faq .vulopilot-faq__item + .vulopilot-faq__item { border-top: 1px solid var(--ast-global-color-7); }
+.kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon { border-color: var(--kit-faq-icon-border-open, color-mix(in srgb, var(--kit-color-1) 8%, var(--ast-global-color-7))); }
+.kit-faq .vulopilot-faq__answer { max-width: 42rem; }
 
 /* Header bar, as on the website (src/header.html, src/components/header.tsx of the original): a 64px pill 16px below
    the top, the logo and the button at its inner edge, the menu centred between them. Astra's own row (its container

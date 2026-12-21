@@ -97,6 +97,8 @@ function columnWidths(el: Element, ctx: ConvertContext, columns: number) {
   };
   set(w?.desktop, "");
   if (w?.tablet && JSON.stringify(w.tablet) !== JSON.stringify(w.desktop)) set(w.tablet, "Tablet");
+  // Phone widths of their own (the old rule for max-width:767px): else Kadence's mobile layout (equal, row) applies.
+  if (w?.mobile) set(w.mobile, "Mobile");
   return out;
 }
 

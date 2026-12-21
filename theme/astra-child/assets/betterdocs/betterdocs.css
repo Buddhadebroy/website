@@ -390,6 +390,12 @@
 }
 .betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-icon { display: flex; flex: none; margin: 0; }
 .betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-icon :is(img, svg, .betterdocs-folder-icon) { width: 18px; height: 18px; margin: 0; opacity: .7; }
+/* Search in the sidebar (React widget): the icon sits in the row (BetterDocs positions it over the text), the shortcut badge stays on one line. */
+.betterdocs-wrapper .betterdocs-searchform-input-wrap > svg.doc-search-icon { position: static; flex: none; width: 20px; height: 20px; }
+.betterdocs-wrapper .betterdocs-searchform-input-wrap > .betterdocs-search-command { flex: 1; min-width: 0; padding: 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.betterdocs-wrapper .betterdocs-searchform > .command-key { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 0; height: 24px; padding: 0 8px; border: 1px solid var(--bd-line); border-radius: 6px; background: var(--bd-surface); color: var(--bd-muted); font-size: 12px; font-weight: 600; line-height: 1; white-space: nowrap; }
+/* The folder icons are drawn grey (#C4C4C4) by the plugin: they take the accent colour. */
+.betterdocs-wrapper :is(.betterdocs-folder-icon, .betterdocs-category-icon) svg path { fill: var(--bd-accent); }
 .betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-title {
 	flex: 1;
 	min-width: 0;

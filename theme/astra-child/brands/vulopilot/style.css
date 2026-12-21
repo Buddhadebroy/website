@@ -375,3 +375,38 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
 }
 .kit-mega-panel .vp-rail-pill > .kt-inside-inner-col { height: 100%; box-sizing: border-box; border-radius: 4.5px; box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
 .kit-mega-panel .vp-row-hl > .kt-inside-inner-col { height: 100%; border-radius: 4.5px; }
+
+/* Phone menu, like the HTML one: no dotted box around a tapped arrow (keyboard focus keeps it), no panel footer links
+   (All features, See how it works …: the second /docs/ link, "Install and first scan", is the one before Blog),
+   a "Blog & Docs" group, and the icons script.js copies from the mega panels in front of each link and group name. */
+#ast-mobile-header .main-header-menu .ast-menu-toggle:focus:not(:focus-visible) { outline: 0; }
+#ast-mobile-header .sub-menu > .menu-item:has(> :is([href$="/features/"], [href$="/how-it-works/"], [href$="/pricing/"], [href$="/#pricing"], [href$="/solutions/"], [href$="/for/"], [href$="/use-cases/"], [href$="/problems/"], [href$="/compare/"], [href$="/guides/"], [href$="/checklist/"])),
+#ast-mobile-header .sub-menu > .menu-item:has(> [href$="/docs/"]):has(~ .menu-item > [href$="/blog/"]) { display: none; }
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/blog/"]) { --vp-group: "Blog & Docs"; }
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/blog/"])::before {
+	content: var(--vp-group); flex: 0 0 100%; padding: 10px 13.5px 2px; font-size: 12.375px; font-weight: 600; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--ast-global-color-0);
+}
+#ast-mobile-header .sub-menu .menu-item:has(> .vp-mgi) { position: relative; }
+#ast-mobile-header .sub-menu .menu-item:has(> .vp-mgi)::before { padding-left: calc(13.5px + 13px + 6.75px); }
+#ast-mobile-header .sub-menu .vp-mgi { position: absolute; top: 12.5px; left: 13.5px; width: 13px; height: 13px; color: var(--ast-global-color-0); pointer-events: none; }
+#ast-mobile-header .sub-menu .menu-link:has(> .vp-mi) { display: flex; align-items: center; gap: 11.25px; }
+#ast-mobile-header .sub-menu .vp-mi { flex: none; width: 15px; height: 15px; color: var(--ast-global-color-0); }
+#ast-mobile-header .menu-toggle:focus:not(:focus-visible) { outline: 0; }
+#ast-mobile-header .sub-menu > .menu-item:first-child::before { padding-top: 0; }
+#ast-mobile-header .sub-menu > .menu-item:first-child > .vp-mgi { top: 2.5px; }
+
+/* FAQ questions: in the HTML the text is an h5 (18px, 27px lines) inside the 1.125rem question; the block prints the text
+   without a heading, so it gets the h5's size here (on the block, so a size set in the block editor still wins). */
+.kit-faq { --faq-question-font-size: 1rem; --faq-question-line-height: 1.5; }
+/* Privacy: its FAQ (from the old site) has questions without a heading (20.25px, 600), in a 1140px box. */
+.pg-privacy .kit-faq { --faq-question-font-size: 1.125rem; --faq-question-font-weight: 600; --faq-question-line-height: 1.4; max-width: 1140px; margin-inline: auto; }
+@media (max-width: 767px) { .pg-privacy .kit-faq { --faq-question-font-size: .9375rem; max-width: calc(100% - 57px); } }
+/* The old site's own blocks (checklists, the pricing comparison, graphics) placed straight in the page: in the HTML they
+   are not full width but in the page column (1200px, 20px at the sides). */
+.entry-content > :is(.vp-chk, .vp-cm, .wp-block-vulopilot-graphic) { box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+/* Pricing comparison, phones: the HTML's header row is wider than the screen (its "Paid" button is cut off); here
+   "Expand all" goes under "Paid extras only" so the row fits. */
+@media (max-width: 639px) { .vp-cm .kb-section-dir-horizontal:has(> .kt-inside-inner-col > .kit-button) > .kt-inside-inner-col { flex-wrap: wrap; row-gap: 6px; } }
+/* "Eleven areas" graphic below lg: its one grid column grew to the width of the tab strip, so the page scrolled sideways
+   (on the HTML site too); the column keeps to the page and the tabs scroll in their own strip. */
+@media not all and (min-width: 64rem) { .vp-graphic-features .grid:has(> .overflow-x-auto) { grid-template-columns: minmax(0, 1fr); } }

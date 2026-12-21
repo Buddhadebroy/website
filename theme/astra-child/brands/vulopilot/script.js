@@ -94,3 +94,72 @@
     });
   });
 })();
+
+/*
+ * Phone menu: the HTML menu has an icon in front of each link and group name. They are the icons of the same links and
+ * of the tabs in the mega panels (which are in the page, in the desktop header), so they are copied from there.
+ */
+(function () {
+  var panels = document.querySelectorAll("#ast-desktop-header .kit-mega-panel");
+  var menu = document.querySelector("#ast-mobile-header .main-header-menu");
+  if (!panels.length || !menu) return;
+  var icons = {};
+  panels.forEach(function (panel) {
+    panel.querySelectorAll("a[href] svg").forEach(function (svg) {
+      var path = svg.closest("a").pathname;
+      if (!icons[path]) icons[path] = svg;
+    });
+  });
+  function copy(svg, cls) {
+    var c = svg.cloneNode(true);
+    c.removeAttribute("width");
+    c.removeAttribute("height");
+    c.setAttribute("class", cls);
+    c.setAttribute("aria-hidden", "true");
+    return c;
+  }
+  // Group names: the tab of that name, or for "Features" the sparkles icon.
+  var tabs = [].slice.call(document.querySelectorAll("#ast-desktop-header .vp-rail-btn"));
+  function groupIcon(name) {
+    for (var i = 0; i < tabs.length; i++) {
+      if (tabs[i].textContent.trim().indexOf(name) === 0 && tabs[i].querySelector("svg")) return tabs[i].querySelector("svg");
+    }
+    return document.querySelector("#ast-desktop-header .kit-mega-panel svg.lucide-sparkles");
+  }
+  menu.querySelectorAll(".sub-menu > .menu-item").forEach(function (item) {
+    var link = item.querySelector(":scope > .menu-link");
+    if (!link) return;
+    var svg = icons[link.pathname];
+    if (svg && !link.querySelector(".vp-mi")) link.insertBefore(copy(svg, "vp-mi"), link.firstChild);
+    var name = getComputedStyle(item, "::before").content;
+    if (!name || name === "none" || name === "normal" || item.querySelector(":scope > .vp-mgi")) return;
+    var group = groupIcon(name.replace(/^"|"$/g, "").replace(/\\(.)/g, "$1"));
+    if (group) item.insertBefore(copy(group, "vp-mgi"), item.firstChild);
+  });
+})();
+
+/* Phone menu: like the HTML one, opening a group keeps the other open groups open (Astra closes them). */
+(function () {
+  var menu = document.querySelector("#ast-mobile-header .main-header-menu");
+  if (!menu) return;
+  menu.addEventListener(
+    "click",
+    function (e) {
+      var toggle = e.target.closest(".ast-menu-toggle");
+      var item = toggle && toggle.parentElement;
+      if (!item || item.parentElement !== menu) return;
+      var open = [].filter.call(menu.children, function (li) {
+        return li !== item && li.classList.contains("ast-submenu-expanded");
+      });
+      setTimeout(function () {
+        open.forEach(function (li) {
+          var sub = li.querySelector(":scope > .sub-menu");
+          li.classList.add("ast-submenu-expanded");
+          if (sub) sub.style.display = "block";
+          li.querySelector(":scope > .ast-menu-toggle").setAttribute("aria-expanded", "true");
+        });
+      });
+    },
+    true
+  );
+})();
