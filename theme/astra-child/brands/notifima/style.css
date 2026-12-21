@@ -56,3 +56,14 @@
 .incl.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: 260px 1fr; align-items: center; justify-items: stretch; gap: 28px; text-align: left; }
 .incl.wp-block-kadence-column > .kt-inside-inner-col > .wp-block-kadence-iconlist { width: 100%; }
 @media (max-width: 1100px) { .incl.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr; } }
+
+/* Footer: the brand plus four link columns (Product, Quick links, Contact us, Our products). The generated 4-column
+   rule (site.css) has zero specificity, so this one carries the real layout. */
+.ftr-top.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.3fr; gap: 40px; }
+@media (max-width: 1100px) { .ftr-top.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; } .ftr-top.wp-block-kadence-column > .kt-inside-inner-col > .ftr-brand { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .ftr-top.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; gap: 32px; } }
+
+/* Footer "Our products": a name with a one-line description under it, and a link to VuloLabs at the end. */
+.ftr-products .ftr-prod a, .ftr-products .ftr-prod-all a { display: inline-block; padding: 0; color: var(--ast-global-color-4); text-decoration: none; transition: color .15s; }
+.ftr-products .ftr-prod a:hover, .ftr-products .ftr-prod-all a:hover { color: color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)); }
+.ftr-products .ftr-prod-all { margin-top: 8px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-4) 10%, transparent); }

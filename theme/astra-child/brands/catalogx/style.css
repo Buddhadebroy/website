@@ -58,3 +58,12 @@
 .pt .ico { flex: none; }
 @media (max-width: 920px) { .hx-types.wp-block-kadence-column > .kt-inside-inner-col, .hx-steps.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 @media (max-width: 620px) { .hx-types.wp-block-kadence-column > .kt-inside-inner-col, .hx-steps.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr; } }
+
+/* "Every Pro plan includes": the list columns take the width of their content, so "Works with MultiVendorX marketplaces"
+   stays on one line and every icon sits beside its text on one baseline. */
+@media (min-width: 901px) {
+	.pz-incl.pz-incl ul:where(:not(.wp-block-kadence-column)), .pz-incl.pz-incl ul > .kt-inside-inner-col,
+	.pz-incl.pz-incl .kit-ul:where(:not(.wp-block-kadence-column)), .pz-incl.pz-incl .kit-ul > .kt-inside-inner-col { grid-template-columns: repeat(3, max-content); justify-content: start; gap: 14px 36px; }
+	.pz-incl.pz-incl li { white-space: nowrap; }
+}
+.pz-incl li .i, .pz-incl li > .kt-inside-inner-col > .i { flex: none; }
