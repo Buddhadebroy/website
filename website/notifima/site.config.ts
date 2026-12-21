@@ -9,6 +9,7 @@ const PAGES: Page[] = [
   { file: "contact.html", src: "contact", title: "Contact Us | Notifima", desc: "Questions about plans, partnerships or a problem on your store? Reach the Notifima team: sales, support or documentation.", nav: "res" },
   { file: "privacy.html", src: "privacy", title: "Privacy Policy | Notifima", desc: "How Notifima collects, uses and protects your personal data, and the rights you have over it.", nav: "res" },
   { file: "refund.html", src: "refund", title: "Refund Policy | Notifima", desc: "Notifima's 15-day refund policy: who is eligible, how to request a refund and the cases refunds do not cover.", nav: "res" },
+  { file: "support-policy.html", src: "support-policy", title: "Support Policy | Notifima", desc: "What is included with your Notifima purchase: plugin updates, technical support, licensing, renewals and how to reach the team.", nav: "res" },
   { file: "about.html", src: "about", title: "About Us | Notifima", desc: "Our vision, mission and plans: Notifima helps WooCommerce stores turn stockouts into revenue opportunities.", nav: "res" },
 ];
 

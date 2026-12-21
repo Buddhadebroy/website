@@ -267,12 +267,43 @@ function astra_child_blog_render( $a ) {
 	return '<div ' . $wrapper . '>' . $html . '</div>';
 }
 
+/** The first Blog Archive block in a list of blocks (inner blocks too), or null. */
+function astra_child_blog_find_block( $blocks ) {
+	foreach ( $blocks as $b ) {
+		if ( 'astra-child/blog-archive' === $b['blockName'] ) {
+			return $b;
+		}
+		$found = astra_child_blog_find_block( $b['innerBlocks'] );
+		if ( $found ) {
+			return $found;
+		}
+	}
+	return null;
+}
+
+/**
+ * The settings of a Blog Archive block placed on the posts page itself (Settings → Reading → Posts page): that page is
+ * drawn by templates/archive-post.php, so the block's design, cards in a row, first post big, pictures and "Show"
+ * options are used for the list. (Posts per page and category stay the site's reading settings.) Else array().
+ */
+function astra_child_blog_posts_page_attrs() {
+	$page = is_home() ? (int) get_option( 'page_for_posts' ) : 0;
+	if ( ! $page ) {
+		return array();
+	}
+	$block = astra_child_blog_find_block( parse_blocks( (string) get_post_field( 'post_content', $page ) ) );
+	if ( ! $block ) {
+		return array();
+	}
+	return array_diff_key( (array) $block['attrs'], array_flip( array( 'postsPerPage', 'category' ) ) );
+}
+
 /** The theme's blog lists (templates/archive-post.php): the page's own query, in the Customizer's design. */
 function astra_child_blog_archive_list() {
 	global $wp_query;
 	$blog = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
 	return astra_child_blog_render_list(
-		array(
+		astra_child_blog_posts_page_attrs() + array(
 			'template'   => '',
 			'featured'   => (string) get_theme_mod( 'astra_child_blog_featured', '' ),
 			'images'     => (string) get_theme_mod( 'astra_child_blog_images', '' ),
@@ -324,7 +355,7 @@ add_action(
 	'wp_enqueue_scripts',
 	static function () {
 		if ( function_exists( 'astra_child_is_blog_view' ) && astra_child_is_blog_view() && ! is_singular() ) {
-			astra_child_blog_styles( astra_child_blog_template() );
+			astra_child_blog_styles( astra_child_blog_template( (string) ( astra_child_blog_posts_page_attrs()['template'] ?? '' ) ) );
 			return;
 		}
 		$post = is_singular() ? get_post() : null;
