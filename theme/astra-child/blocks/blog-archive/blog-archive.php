@@ -274,6 +274,8 @@ function astra_child_blog_archive_list() {
 	return astra_child_blog_render_list(
 		array(
 			'template'   => '',
+			'featured'   => (string) get_theme_mod( 'astra_child_blog_featured', '' ),
+			'images'     => (string) get_theme_mod( 'astra_child_blog_images', '' ),
 			'showSearch' => (bool) get_theme_mod( 'astra_child_blog_search', true ),
 		),
 		array(
@@ -385,6 +387,31 @@ add_action(
 				'priority' => 23,
 			)
 		);
+		$onoff = array(
+			'astra_child_blog_featured' => array( __( 'Big featured post (first post, larger)', 'astra-child' ), array( 'on' => __( 'Show', 'astra-child' ), 'off' => __( 'Hide', 'astra-child' ) ), 24 ),
+			'astra_child_blog_images'   => array( __( 'Featured images on the blog archive', 'astra-child' ), array( 'show' => __( 'Show', 'astra-child' ), 'hide' => __( 'Hide', 'astra-child' ) ), 25 ),
+		);
+		foreach ( $onoff as $id => $def ) {
+			$opts = array( '' => __( 'Design default', 'astra-child' ) ) + $def[1];
+			$wp_customize->add_setting(
+				$id,
+				array(
+					'default'           => '',
+					'sanitize_callback' => static fn( $v ) => isset( $opts[ $v ] ) ? (string) $v : '',
+					'transport'         => 'refresh',
+				)
+			);
+			$wp_customize->add_control(
+				$id,
+				array(
+					'type'     => 'select',
+					'section'  => 'astra_child_brand_section',
+					'label'    => $def[0],
+					'choices'  => $opts,
+					'priority' => $def[2],
+				)
+			);
+		}
 	},
 	20
 );

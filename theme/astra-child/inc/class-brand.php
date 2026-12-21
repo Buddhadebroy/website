@@ -1495,6 +1495,15 @@ final class Astra_Child_Brand {
 				if ( ! $id || get_post_type( $id ) !== $type || 'publish' !== get_post_status( $id ) ) {
 					return $output;
 				}
+				// The dropdown arrow: Astra draws it only for an item with sub items, and a menu made by hand (or an
+				// older import) can have a mega menu with none, which left the item without its arrow.
+				if ( ! in_array( 'menu-item-has-children', (array) $item->classes, true ) && false === strpos( $output, 'ast-header-navigation-arrow' ) && false !== strpos( $output, '</a>' ) ) {
+					$icon = class_exists( 'Astra_Icons' ) && method_exists( 'Astra_Icons', 'get_icons' ) ? Astra_Icons::get_icons( 'arrow' ) : '';
+					if ( '' !== $icon ) {
+						$arrow  = '<span role="presentation" class="dropdown-menu-toggle ast-header-navigation-arrow" aria-hidden="true">' . $icon . '</span>';
+						$output = preg_replace( '~</a>~', $arrow . '</a>', $output, 1 );
+					}
+				}
 				$content = do_shortcode( do_blocks( (string) get_post_field( 'post_content', $id ) ) );
 				/** Filter astra_child_mega_panel_class: the panel's classes (a brand's own, e.g. "mega-menu-content"). */
 				$class = (string) apply_filters( 'astra_child_mega_panel_class', (string) call_user_func( $panel_class, $id ), $id );
