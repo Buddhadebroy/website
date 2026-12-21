@@ -789,7 +789,7 @@ final class Astra_Child_Brand {
 				// "reset" holds the site's universal reset (* { margin:0; padding:0 }, tools/kadence/css.ts). Converted pages:
 				// just under the site's CSS, as on the website. Other pages (written in WordPress): under everything, so
 				// Astra's container, paragraph and list spacing stay.
-				$order = $this->is_kit_page() || $this->is_single_design() ? 'wp,astra,kadence,kit,reset,site' : 'reset,wp,astra,kadence,kit,site';
+				$order = $this->is_kit_page() || $this->is_single_design() ? 'wp,astra,kadence,kit,reset,docs,site' : 'reset,wp,astra,kadence,kit,docs,site';
 				echo '<style id="astra-child-layers">@layer ' . $order . ';</style>' . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- fixed names.
 				foreach ( (array) ( $this->page()['head'] ?? array() ) as $tag ) {
 					echo str_replace( '{theme}', esc_url( $this->uri ), $tag ) . "\n"; // phpcs:ignore WordPress.Security.EscapeOutput -- from the theme's own data file.

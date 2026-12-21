@@ -3,7 +3,8 @@
  *
  * A brand whose header floats over the page (Astra's #masthead fixed, as on The Grey Parrots and MultiVendorX) would
  * cover the top of the docs: its height becomes --bd-top, which betterdocs.css uses for the page's top space, the
- * sticky sidebar and table of contents, and the headings' scroll position. A header in the page flow gives 0.
+ * sticky sidebar and table of contents, and the headings' scroll position. A header in the page flow gives 0. A floating
+ * bar inside an empty #masthead (VuloMail) counts as the header.
  */
 ( function () {
 	'use strict';
@@ -15,9 +16,15 @@
 	}
 
 	function update() {
-		var style = window.getComputedStyle( header );
+		var el = header;
+		var style = window.getComputedStyle( el );
 		var floats = style.position === 'fixed' || style.position === 'absolute';
-		var bottom = floats ? Math.max( 0, Math.round( header.getBoundingClientRect().bottom ) ) : 0;
+		// A floating bar inside an empty #masthead (VuloMail's pill header): the bar is the header.
+		var bar = document.getElementById( 'ast-desktop-header' );
+		if ( floats && bar && header.getBoundingClientRect().height < 10 && 'fixed' === window.getComputedStyle( bar ).position ) {
+			el = bar;
+		}
+		var bottom = floats ? Math.max( 0, Math.round( el.getBoundingClientRect().bottom ) ) : 0;
 		root.style.setProperty( '--bd-top', bottom + 'px' );
 	}
 

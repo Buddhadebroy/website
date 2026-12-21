@@ -13,6 +13,53 @@
  * site is touched. --bd-top (betterdocs.js) is the height of a header that floats over the page.
  */
 
+/* Layer "docs" (declared in inc/class-brand.php, before "site"): a brand's own CSS may carry old !important rules for the docs
+ * pages (VuloPilot's "BETTERDOCS" block). An !important rule in an earlier layer wins over one in a later layer, so the few
+ * properties below are set again here, after the shared design, and the one docs design holds on every website. */
+@layer docs {
+	.betterdocs-wrapper .betterdocs-content-wrapper.betterdocs-content-wrapper { max-width: calc(var(--bd-width) + 48px) !important; padding: 40px 24px 96px !important; margin: 0 auto !important; }
+	.betterdocs-wrapper.betterdocs-taxonomy-wrapper { max-width: none !important; padding-top: var(--bd-top) !important; }
+	.betterdocs-wrapper.betterdocs-single-wrapper, .betterdocs-wrapper.betterdocs-docs-archive-wrapper { background: transparent !important; }
+	.betterdocs-wrapper :is(.betterdocs-sidebar, .betterdocs-toc) li { margin: 0 !important; font-size: 14.5px !important; font-weight: 400 !important; line-height: 1.4 !important; }
+	.betterdocs-wrapper .betterdocs-entry-header { margin: 0 0 14px !important; padding: 0 !important; border-radius: 0 !important; background: none !important; }
+	.betterdocs-wrapper .betterdocs-entry-content .betterdocs-content { padding: 0 !important; }
+	.betterdocs-wrapper .betterdocs-print-pdf { margin-top: 0 !important; }
+	.betterdocs-wrapper .betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title,
+	.betterdocs-wrapper.betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title { padding: 0 !important; color: var(--bd-ink) !important; font-size: clamp(30px, 4vw, 40px) !important; line-height: 1.15 !important; text-transform: none !important; }
+	.single-docs .betterdocs-wrapper .betterdocs-content :is(p, li) { margin: 0 0 1em !important; font-size: 17px !important; font-weight: 400 !important; line-height: 1.75 !important; }
+	.single-docs .betterdocs-wrapper .betterdocs-content li { margin: 0 0 .4em !important; }
+	.betterdocs-wrapper.betterdocs-single-wrapper.betterdocs-single-layout-1 .betterdocs-toc > .toc-title { color: var(--bd-muted) !important; font-size: 12.5px !important; font-weight: 700 !important; }
+	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list li a { color: var(--bd-text) !important; font-size: 14.5px !important; }
+	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list li a.active { color: var(--bd-accent) !important; }
+	.betterdocs-wrapper .sticky-toc-container { top: calc(var(--bd-top) + 24px) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar { max-width: 280px !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-category-sidebar { background: var(--bd-surface) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner { padding: 10px 12px !important; border: 0 !important; letter-spacing: 0 !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--bd-ink) !important; font-size: 15px !important; font-weight: 600 !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-title { color: var(--bd-accent) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-items-counts { padding: 0 7px !important; background: var(--bd-tint) !important; color: var(--bd-accent) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner .betterdocs-category-items-counts { background: var(--bd-tint) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-items-counts,
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-header-inner .betterdocs-category-items-counts { background: var(--bd-accent) !important; color: var(--bd-on-accent) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-items-counts span { height: auto !important; padding: 0 !important; background: none !important; color: inherit !important; line-height: 1 !important; font-size: 12px !important; }
+	.betterdocs-wrapper .betterdocs-toc .toc-list :is(li, a) { display: block !important; margin: 0 !important; line-height: 1.45 !important; }
+	.betterdocs-wrapper .betterdocs-toc .toc-list li a { padding: 6px 12px !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a { font-size: 14.5px !important; line-height: 1.4 !important; padding: 7px 10px !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list { display: block !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li { display: block !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a { color: var(--bd-text) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a.active { color: var(--bd-accent) !important; }
+	.betterdocs-wrapper .betterdocs-single-category-inner .betterdocs-articles-list li a.active { color: var(--bd-accent) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper { border-color: transparent !important; }
+	.betterdocs-wrapper .betterdocs-category-grid-wrapper .betterdocs-single-category-wrapper:first-child { margin-top: 0 !important; }
+	.betterdocs-wrapper.betterdocs-docs-archive-wrapper .betterdocs-category-title { color: var(--bd-ink) !important; }
+	.betterdocs-wrapper.betterdocs-docs-archive-wrapper .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--bd-ink) !important; font-size: 18px !important; font-weight: 700 !important; }
+	.betterdocs-wrapper .betterdocs-category-box-wrapper .betterdocs-category-title { font-size: 20px !important; font-weight: 700 !important; }
+	.betterdocs-wrapper :is(.betterdocs-search-form-wrapper, .betterdocs-search-layout-1) { background: none !important; }
+	.betterdocs-wrapper .betterdocs-searchform { padding: 4px 8px 4px 12px !important; }
+	.betterdocs-wrapper .betterdocs-searchform .search-submit { border-radius: var(--bd-radius-sm) !important; text-transform: none !important; }
+}
+
 /* ---------------------------------------------------------------------------------------------- 1. Design tokens */
 :root {
 	--bd-accent: var(--ast-global-color-0, #046bd2);
@@ -36,9 +83,10 @@
 }
 
 /* ------------------------------------------------------------------------------------------------- 2. Page frame */
+body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 .betterdocs-wrapper {
 	color: var(--bd-text);
-	background: var(--bd-page);
+	background: transparent;
 	padding-top: var(--bd-top);
 }
 .betterdocs-wrapper *,
@@ -369,7 +417,7 @@
 	border: 1px solid var(--bd-soft-line);
 	border-radius: var(--bd-radius);
 	background: var(--bd-surface);
-	box-shadow: var(--bd-shadow);
+	box-shadow: none; /* the sidebar scrolls (overflow: auto) and would cut a shadow off */
 }
 .betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-search-modal-sidebar, .betterdocs-sidebar-search, .betterdocs-live-search) { margin: 0 0 8px; padding: 0; background: none; }
 .betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-searchform, .search-bar) { max-width: none; min-height: 44px; padding: 4px 8px 4px 12px; border-radius: var(--bd-radius-sm); box-shadow: none; background: var(--bd-page); border-color: transparent; }
@@ -547,6 +595,7 @@
 }
 .betterdocs-wrapper .betterdocs-toc .toc-list { margin: 0; padding: 0 0 0 2px; border-left: 1px solid var(--bd-soft-line); list-style: none; counter-reset: none; }
 .betterdocs-wrapper .betterdocs-toc .toc-list .toc-list { margin: 0 0 0 12px; border-left: 0; }
+.betterdocs-wrapper .betterdocs-toc .toc-list li > :is(ul, ol) { display: block; margin: 0 0 4px 12px; padding: 0; border-left: 0; list-style: none; }
 .betterdocs-wrapper .betterdocs-toc .toc-list li { margin: 0; padding: 0; }
 .betterdocs-wrapper .betterdocs-toc .toc-list li::before,
 .betterdocs-wrapper .betterdocs-toc .toc-list li a::before { content: none; }
