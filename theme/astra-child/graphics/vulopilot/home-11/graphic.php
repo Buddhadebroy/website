@@ -13,7 +13,7 @@ defined( 'ABSPATH' ) || exit;
 									
 					<div data-m="view" style="--fo:0;--fy:24px;--mt:0.8s">
 
-						<a href="/how-to-check-your-website-seo-for-free-a-10-minute-audit-guide/" class="group block h-full">
+						<a href="/blog/how-to-check-your-website-seo-for-free-a-10-minute-audit-guide/" class="group block h-full">
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->
@@ -53,7 +53,7 @@ defined( 'ABSPATH' ) || exit;
 									
 					<div data-m="view" style="--fo:0;--fy:24px;--mt:0.8s;--md:0.1s">
 
-						<a href="/ai-seo-the-complete-guide-to-ai-search-optimization-geo-aeo-in-2027/" class="group block h-full">
+						<a href="/blog/ai-seo-the-complete-guide-to-ai-search-optimization-geo-aeo-in-2027/" class="group block h-full">
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->
@@ -93,7 +93,7 @@ defined( 'ABSPATH' ) || exit;
 									
 					<div data-m="view" style="--fo:0;--fy:24px;--mt:0.8s;--md:0.2s">
 
-						<a href="/wordpress-seo-the-complete-guide-to-improving-search-visibility-in-2027/" class="group block h-full">
+						<a href="/blog/wordpress-seo-the-complete-guide-to-improving-search-visibility-in-2027/" class="group block h-full">
 							<article class="vp-hover card flex h-full flex-col overflow-hidden" style="--hy:-8px">
 
 								<!-- Card visual -->

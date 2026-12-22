@@ -536,3 +536,33 @@ body.vulopilot-site:not(.pg-home) #content .kit-graphic .px-5:has(> .max-w-6xl) 
 		body.vulopilot-site .betterdocs-searchform-input-wrap { height: auto !important; margin: 0 !important; }
 	}
 }
+
+/* Section label ("• All guides"): one design on every page, written as typed (not in capitals). The home page, the
+   graphics and the "How every … works" / "Why one scan" / "Refund request" labels had their own versions. Kadence prints each block's own size and
+   capitals, so these need !important. */
+body.vulopilot-site :is(
+	.title-tag,
+	.inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase,
+	.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85,
+	.kt-adv-heading2178_ea4c7e-6a, .kt-adv-heading3296_a8c6cd-e4
+) {
+	position: relative !important; display: inline-block !important; width: fit-content !important; max-width: 100%;
+	padding: 5px 14px 5px 26px !important; border: 1px solid var(--ast-global-color-5) !important; border-radius: 0 !important;
+	background: var(--ast-global-color-4) !important; color: var(--ast-global-color-0) !important;
+	font-size: 13px !important; line-height: 18px !important; font-weight: 400 !important; letter-spacing: .2px !important; text-transform: none !important;
+}
+body.vulopilot-site :is(
+	.title-tag,
+	.inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase,
+	.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85,
+	.kt-adv-heading2178_ea4c7e-6a, .kt-adv-heading3296_a8c6cd-e4
+)::before {
+	content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: red; transform: translateY(-50%);
+}
+body.vulopilot-site .title-tag::first-letter { text-transform: uppercase; }
+/* The graphics' own dot: the label draws it. */
+body.vulopilot-site .inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase > span.rounded-full { display: none; }
+body.vulopilot-site .kt-adv-heading3296_a8c6cd-e4 { display: block !important; margin-inline: auto !important; } /* centred, as its heading */
+/* Room between the label and a heading that follows it directly. */
+body.vulopilot-site :is(.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85, .kt-adv-heading3296_a8c6cd-e4) { margin-bottom: 14px !important; }
+body.vulopilot-site .inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase:not([class*="kt-adv-heading"]):has(+ h2) { margin-bottom: 14px; }
