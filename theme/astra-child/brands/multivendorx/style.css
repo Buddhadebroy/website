@@ -144,9 +144,13 @@ body.pg-home main, body.pg-home main :where(h1,h2,h3,h4,h5,h6,p,li,span,b,strong
 /* Home, "Marketplace types": the site hides the arrow character with ".bx-a span {font-size:0}"; Kadence wraps the whole link text in a span, so the text ("Explore rental") disappeared too. */
 .bxc .bx .bx-a .kt-btn-inner-text { font-size: 14.5px; }
 
-/* Home, "The store dashboard": the checklist's items wrap side by side (the Kadence icon list puts its <ul> inside the .nx-checks box). */
-.nx-checks > ul { display: flex; flex-flow: row wrap; gap: 10px; }
-.nx-checks > ul > li { font-size: 14.5px; }
+/* Home, "The store dashboard": the checklist at the site's text size, so two items fit side by side. */
+.nx-checks li { font-size: 14.5px; }
 
 /* Community, reward cards: the room kept for the points (".card > div") also hit the Kadence icon, which is a div. */
 .cm-pts .card > .kt-inside-inner-col > .ico, .cm-pts .card > .ico { padding-right: 0; }
+/* The "Most popular" tag sat behind the card's inner box and was cut off. */
+.cm-pts .hot::before { z-index: 2; }
+
+/* Home, "Marketplace types": the coloured line at the top of each card (an empty <i class="bx-top"> on the site, which has no block of its own). */
+.bxc .bx > .kt-inside-inner-col::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; z-index: 4; background: var(--acc); }
