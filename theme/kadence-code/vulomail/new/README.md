@@ -18,7 +18,7 @@ To find a section in the page editor: Kadence → select the row → Advanced �
 
 | File | Where it goes | What changed |
 |---|---|---|
-| `footer.html` | the whole footer (Appearance → Patterns, or wherever your footer is) | Company column removed (About, Changelog, Contact moved under Choose); "VuloLabs" item removed and the "VuloLabs" word in the heading "More from VuloLabs" is a link; ↗ arrows are small; 5 columns |
+| `footer.html` | the whole footer (Appearance → Patterns, or wherever your footer is) | Same as the footer on vulomail.com (22 December 2026): "VuloLabs" is an item with a description, the "WordPress 6.4+" line and the VuloMail item are removed, the bottom line is "© 2026 VuloMail, a subsidiary of VuloLabs" at 14px |
 | `mega-menu-resources.html` | the Resources mega menu | 3 columns (all 8 links) instead of 2 |
 
 ## Compare pages (all 10 `compare-*` pages and `/compare/`)
