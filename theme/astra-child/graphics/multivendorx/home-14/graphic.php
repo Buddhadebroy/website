@@ -1,11 +1,11 @@
 <?php
 /**
  * home-14 (svg)
- * Used on: home
+ * Used on: home, about-us, migration, pricing, why-multivendorx
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<svg aria-hidden="true" preserveAspectRatio="none" style="position: absolute; inset: 0px; width: 100%; height: 100%;" viewBox="0 0 100 100"><g fill="none" stroke="color-mix(in srgb, var(--kit-color-53) 10%, var(--ast-global-color-5))" stroke-dasharray="4 4" stroke-width="2"><path d="M30 21 C45 21 45 34 60 34" data-line="0" vector-effect="non-scaling-stroke"/><path d="M30 21 C45 21 45 52 60 52" data-line="1" vector-effect="non-scaling-stroke"/><path d="M30 21 C45 21 45 70 60 70" data-line="2" vector-effect="non-scaling-stroke"/></g></svg>
+<svg aria-hidden="true" height="22" viewBox="0 0 34 26" width="30"><path d="M0 26V15C0 6 5 1 13 0l1 4c-4 1-6 4-6 8h6v14zM20 26V15c0-9 5-14 13-15l1 4c-4 1-6 4-6 8h6v14z" fill="var(--ast-global-color-0)" opacity=".18"/></svg>
