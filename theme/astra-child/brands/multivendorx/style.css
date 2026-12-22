@@ -115,3 +115,6 @@ body { --sp-site-width: 1084px; }
 /* Home page: the hero's "everything in column 1" rule was written for .rf-live sections and hit all of them, so the migration section's graphic dropped under the text (and shrank to half width). Only the hero (which has a .hx-stage) keeps it. */
 .rf-live:not(:has(.hx-stage)) > .kt-row-column-wrap > .wp-block-kadence-column > .kt-inside-inner-col > .kt-inside-inner-col > .wp-block-kadence-column,
 .rf-live:not(:has(.hx-stage)) .rf-wrap > .kt-inside-inner-col > .wp-block-kadence-column { grid-column: auto; grid-row: auto; }
+
+/* Home page font: the design sets everything inside <main> in Figtree (header and footer stay Mulish) — the pages already do this, the home page did not, so headings and text looked like a different font. Mono labels keep their own font. */
+body.pg-home main, body.pg-home main :where(h1,h2,h3,h4,h5,h6,p,li,span,b,strong,small,em,i,a,button,div,dt,dd,sup,label,input) { font-family: Figtree, system-ui, sans-serif; }
