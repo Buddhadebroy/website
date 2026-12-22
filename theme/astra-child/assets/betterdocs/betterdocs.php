@@ -103,9 +103,9 @@ add_action( 'wp_print_styles', $astra_child_betterdocs_inline, 1000 );
 add_action( 'wp_print_footer_scripts', $astra_child_betterdocs_inline, 2 );
 
 /**
- * The site's own typography (Customize -> Global -> Typography) as the docs' type variables: size, weight and line height of
- * the text and of H1-H4, so a doc looks like the rest of that site. What a site has not set is left out (betterdocs.css has
- * the default).
+ * The site's own typography (Customize -> Global -> Typography) as the docs' type variables: size and line height of
+ * the text and of H1-H4, so a doc looks like the rest of that site. What a site has not set is left out (betterdocs.css
+ * has the default). No font weights: the docs and blog CSS sets none, they are the site's own.
  *
  * @return string CSS.
  */
@@ -113,19 +113,11 @@ function astra_child_docs_type_css() {
 	if ( ! function_exists( 'astra_get_option' ) ) {
 		return '';
 	}
-	$weight = static function ( $value ) {
-		$value = 'normal' === $value ? '400' : ( 'bold' === $value ? '700' : (string) $value );
-		return preg_match( '/^([1-9]\d{2})(italic)?$/', $value, $m ) ? $m[1] : '';
-	};
-	$css      = array(
+	$css = array(
 		'desktop' => '',
 		'tablet'  => '',
 		'mobile'  => '',
 	);
-	$headings = $weight( astra_get_option( 'headings-font-weight' ) );
-	if ( $headings ) {
-		$css['desktop'] .= '--bd-w-heading:' . $headings . ';';
-	}
 	foreach ( array( 'body', 'h1', 'h2', 'h3', 'h4' ) as $tag ) {
 		$body = 'body' === $tag;
 		$size = (array) astra_get_option( 'font-size-' . $tag );
@@ -136,11 +128,6 @@ function astra_child_docs_type_css() {
 			if ( is_numeric( $value ) && $value > 0 && in_array( $unit, array( 'px', 'rem' ), true ) ) {
 				$css[ $device ] .= '--bd-t-' . $tag . ':' . (float) $value . $unit . ';';
 			}
-		}
-		$w = $weight( astra_get_option( $body ? 'body-font-weight' : 'font-weight-' . $tag ) );
-		$w = $w || $body ? $w : $headings;
-		if ( $w ) {
-			$css['desktop'] .= '--bd-w-' . $tag . ':' . $w . ';';
 		}
 		// The line height without a unit, so it also fits the smaller sizes (a px line height is divided by the font size).
 		$extras = (array) astra_get_option( $body ? 'body-font-extras' : 'font-extras-' . $tag );
