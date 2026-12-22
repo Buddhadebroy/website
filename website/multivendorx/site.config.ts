@@ -42,7 +42,7 @@ export default defineSite({
       src === "home"
         ? FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">\n' +
-          '<link rel="stylesheet" href="assets/css/home-ref.css?v=r98"><link rel="stylesheet" href="assets/css/home-nx.css?v=r100">\n'
+          '<link rel="stylesheet" href="assets/css/home-ref.css?v=r98"><link rel="stylesheet" href="assets/css/home-nx.css?v=r101">\n'
         : FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n' +
           '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98"><link rel="stylesheet" href="assets/css/testimonials.css?v=r98">\n';
