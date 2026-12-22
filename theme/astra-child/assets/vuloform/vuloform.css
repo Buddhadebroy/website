@@ -69,6 +69,7 @@
 	display: block;
 	box-sizing: border-box;
 	width: 100%;
+	height: auto;
 	margin: 0;
 	padding: var(--vf-pad);
 	border: 1px solid var(--vf-border);
@@ -84,11 +85,36 @@
 }
 .vuloform-wrap .vuloform-input:focus { border-color: var(--vf-focus); box-shadow: 0 0 0 4px var(--vf-focus-ring); }
 .vuloform-wrap .vuloform-input::placeholder { color: var(--vf-muted); opacity: 1; }
-.vuloform-wrap select.vuloform-input { appearance: auto; cursor: pointer; }
+.vuloform-wrap .vuloform-input[aria-invalid="true"] { border-color: var(--vf-error); }
+/* Drop-down: its own arrow, with room around it (the browser's one sticks to the edge). */
+.vuloform-wrap select.vuloform-input {
+	appearance: none;
+	padding-right: 40px;
+	background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2364748b' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+	background-position: right 14px center;
+	background-repeat: no-repeat;
+	background-size: 16px;
+	text-overflow: ellipsis;
+	cursor: pointer;
+}
+/* Phone: a narrow country code, the number takes the rest. */
+.vuloform-wrap .vuloform-phone { display: flex; gap: 10px; }
+.vuloform-wrap .vuloform-phone .vuloform-input { flex: 1; min-width: 0; }
+.vuloform-wrap .vuloform-phone .vuloform-phone-code { flex: 0 0 120px; }
+/* File: the button in the website's colour. */
+.vuloform-wrap .vuloform-input::file-selector-button { margin: 0 12px 0 0; padding: 7px 14px; border: 0; border-radius: var(--vf-btn-radius); background: color-mix(in srgb, var(--vf-accent) 12%, transparent); color: var(--vf-accent); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; }
+/* A name field with one box: the field's label is enough ("First name" stays for screen readers). */
+.vuloform-wrap .vuloform-part:only-child .vuloform-sublabel { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .vuloform-wrap textarea.vuloform-input { min-height: 120px; resize: vertical; }
 .vuloform-wrap .vuloform-choices { display: flex; flex-wrap: wrap; gap: 10px 16px; }
 .vuloform-wrap .vuloform-choice { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; color: var(--vf-text); font-size: var(--vf-font-size); font-weight: 500; cursor: pointer; }
-.vuloform-wrap .vuloform-choice input { width: auto; margin: 0; accent-color: var(--vf-accent); }
+.vuloform-wrap .vuloform-choice input { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--vf-accent); }
+/* Checkbox and radio lists: every choice in its own box, side by side while they fit. */
+.vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-fieldset { display: flex; flex-wrap: wrap; gap: 8px; }
+.vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-label { width: 100%; }
+.vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-choice { margin: 0; padding: 9px 14px; border: 1px solid var(--vf-border); border-radius: var(--vf-radius); background: var(--vf-bg); line-height: 1.4; transition: background-color .2s, border-color .2s, color .2s; }
+.vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-choice:hover { border-color: var(--vf-accent); }
+.vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-choice:has(input:checked) { border-color: var(--vf-accent); background: color-mix(in srgb, var(--vf-accent) 8%, var(--vf-bg)); }
 .vuloform-wrap .vuloform-description { margin: 6px 0 0; color: var(--vf-muted); font-size: 13px; line-height: 1.5; }
 .vuloform-wrap .vuloform-error { margin: 6px 0 0; color: var(--vf-error); font-size: 13px; }
 .vuloform-wrap .vuloform-message:not([hidden]) { margin: 0 0 16px; padding: 12px 16px; border-radius: var(--vf-radius); background: color-mix(in srgb, var(--vf-error) 8%, transparent); color: var(--vf-error); }
@@ -169,7 +195,7 @@
 .thegreyparrots-site .vuloform-wrap .vuloform-parts { gap: 12px; }
 .thegreyparrots-site .vuloform-wrap .vuloform-sublabel { margin-bottom: 5px; font-size: 12px; }
 .thegreyparrots-site .vuloform-wrap .vuloform-input:hover:not(:focus) { border-color: color-mix(in srgb, var(--ast-global-color-0) 30%, var(--ast-global-color-7)); }
-.thegreyparrots-site .vuloform-wrap .vuloform-input:focus { background: var(--ast-global-color-4); }
+.thegreyparrots-site .vuloform-wrap .vuloform-input:focus { background-color: var(--ast-global-color-4); }
 .thegreyparrots-site .vuloform-wrap .vuloform-actions { margin-top: 20px; }
 .thegreyparrots-site .vuloform-wrap .vuloform-actions .vuloform-submit { flex: 1 1 100%; min-height: 50px; box-shadow: 0 10px 22px -10px color-mix(in srgb, var(--ast-global-color-0) 60%, transparent); }
 .thegreyparrots-site .vuloform-wrap .vuloform-submit:hover { transform: translateY(-1px); }
@@ -184,6 +210,10 @@
 .thegreyparrots-site .vuloform-wrap .vuloform-choice:hover { border-color: color-mix(in srgb, var(--ast-global-color-0) 45%, var(--ast-global-color-7)); }
 .thegreyparrots-site .vuloform-wrap .vuloform-choice:has(input:checked) { border-color: var(--ast-global-color-0); background: color-mix(in srgb, var(--ast-global-color-0) 10%, var(--ast-global-color-4)); color: var(--ast-global-color-1); }
 .thegreyparrots-site .vuloform-wrap .vuloform-choice:has(input:focus-visible) { outline: 3px solid color-mix(in srgb, var(--ast-global-color-0) 35%, transparent); outline-offset: 2px; }
+
+/* Contact Us: the form stands straight on the page's picture, so it gets the card the Book a Strategy Call form has. */
+.thegreyparrots-site.pg-contact-us .site-content .vuloform-wrap { box-sizing: border-box; max-width: 820px; margin-inline: auto; padding: 36px; border-radius: 24px; background: color-mix(in srgb, var(--ast-global-color-4) 92%, transparent); box-shadow: 0 24px 60px -30px color-mix(in srgb, var(--ast-global-color-2) 35%, transparent); }
+@media (max-width: 600px) { .thegreyparrots-site.pg-contact-us .site-content .vuloform-wrap { padding: 22px 18px; } }
 
 /* The footer newsletter (.ftr-news, one email field): its label above, the field and the Subscribe button in one dark
    pill below, as on the website. The pill is the form's ::before, a grid item behind the field and the button. */
@@ -200,12 +230,21 @@
 .thegreyparrots-site .ftr-news .vuloform-wrap .vuloform-actions .vuloform-submit { flex: 0 0 auto; min-height: 0; padding: 10px 18px; font-size: 14px; box-shadow: none; }
 .thegreyparrots-site .ftr-news .vuloform-wrap :is(.vuloform-error, .vuloform-message, .vuloform-description) { grid-column: 1 / -1; grid-row: 3; }
 
-/* ---- Notifima: dark fields on dark bands, light elsewhere (.news). */
+/* ---- Notifima: 12px fields and the website's purple pill button (.btn-p). */
 .notifima-site .vuloform-wrap {
-	--vf-radius: 10px;
-	--vf-btn-radius: 10px;
+	--vf-radius: 12px;
+	--vf-btn-radius: 999px;
+	--vf-btn-pad: 0 30px;
+	--vf-label-size: 15px;
+	--vf-label-weight: 500;
 	--vf-muted: #71717a;
 }
+.notifima-site .vuloform-wrap .vuloform-choice { font-weight: 400; }
+.notifima-site .vuloform-wrap .vuloform-button { min-height: 52px; font-size: 16px; font-weight: 500; }
+.notifima-site .vuloform-wrap .vuloform-submit { box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--vf-accent) 80%, transparent); }
+/* Hire Experts and Request Refund: the form alone under the hero, as a card in the middle (Contact Us has its card on the page). */
+.notifima-site:is(.pg-hire-experts, .pg-request-refund) .vuloform-wrap { box-sizing: border-box; max-width: 760px; margin-inline: auto; padding: 36px; border: 1px solid color-mix(in srgb, var(--ast-global-color-5) 73%, var(--ast-global-color-7)); border-radius: 24px; background: var(--ast-global-color-4); box-shadow: 0 24px 60px -34px color-mix(in srgb, var(--ast-global-color-2) 35%, transparent); }
+@media (max-width: 820px) { .notifima-site:is(.pg-hire-experts, .pg-request-refund) .vuloform-wrap { width: calc(100% - 40px); padding: 24px 20px; } }
 
 /* ---- CatalogX: compact 13.5px bold labels, 10px 12px fields (.form-card / .sub). */
 .catalogx-site .vuloform-wrap {

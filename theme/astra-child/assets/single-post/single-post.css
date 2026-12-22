@@ -1852,3 +1852,7 @@
 .sp .sp-content .b-process:is(.b-n4, .b-n5, .b-n6) .b-proc-step:not(:last-child)::after {
 	content: ""; position: absolute; top: 48px; bottom: -12px; left: 17px; right: auto; width: 2px; height: auto; background: color-mix(in srgb, var(--sp-accent) 35%, var(--sp-line)); transform: none;
 }
+
+/* Headings: the weight a brand's website CSS (layer "site") gives every h1-h6 does not count in a post. "revert-layer" sets no
+   weight itself: it leaves the site's own one (Customize -> Global -> Typography). */
+@layer site { .sp :is(h1, h2, h3, h4, h5, h6) { font-weight: revert-layer; } }

@@ -34,7 +34,6 @@ The pattern numbers and form IDs exist only on notifima.com. On another WordPres
 
 - Hero top space is 80px in the page files (170px in the live pages; the theme's CSS already shows 80px from version 3.0.162).
 - Footer and mega menu links that were `#` on the live site have their real addresses.
-- Pricing hero: the title is "Notifima Pro pricing" with the starting price under it and no pills, so the plans show on the first screen. The section alone is in `new/pricing-hero.html`. The plans sit directly under it with the theme from this change on (`.pg-pricing #plans` in the brand `style.css`).
 
 ## Do not overwrite
 
