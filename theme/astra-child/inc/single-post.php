@@ -220,6 +220,65 @@ function astra_child_post_radius_css() {
 	return 'body{--sp-site-radius:' . $r . 'px;--sp-site-radius-sm:' . (int) round( $r / 2 ) . 'px}';
 }
 
+/**
+ * The site's own typography (Customize → Global → Typography) for elements Astra's CSS does not reach by itself: the text of
+ * a post or doc (a brand's website CSS sets its own size on <body>) and a doc's title (BetterDocs may print it as an H2).
+ * Only what is set in the Customizer is printed; the theme has no sizes of its own for them.
+ *
+ * @param array $map       Typography setting ('body', 'h1' … 'h6') => CSS selector.
+ * @param bool  $important With !important, for a rule in a CSS layer.
+ * @return string CSS.
+ */
+function astra_child_type_css( array $map, $important = false ) {
+	if ( ! function_exists( 'astra_get_option' ) ) {
+		return '';
+	}
+	$css = array( 'desktop' => '', 'tablet' => '', 'mobile' => '' );
+	foreach ( $map as $tag => $selector ) {
+		$body = 'body' === $tag;
+		$size = (array) astra_get_option( 'font-size-' . $tag );
+		$rule = array( 'desktop' => '', 'tablet' => '', 'mobile' => '' );
+		foreach ( array_keys( $rule ) as $device ) {
+			$value = $size[ $device ] ?? '';
+			$unit  = ! empty( $size[ $device . '-unit' ] ) ? $size[ $device . '-unit' ] : 'px';
+			if ( is_numeric( $value ) && $value > 0 && in_array( $unit, array( 'px', 'rem', 'em', 'vw', '%' ), true ) ) {
+				$rule[ $device ] = 'font-size:' . (float) $value . $unit . ';';
+			}
+		}
+		$extras = (array) astra_get_option( $body ? 'body-font-extras' : 'font-extras-' . $tag );
+		$line   = $extras['line-height'] ?? '';
+		$unit   = $extras['line-height-unit'] ?? '';
+		if ( is_numeric( $line ) && $line > 0 ) {
+			$rule['desktop'] .= 'line-height:' . (float) $line . ( in_array( $unit, array( 'px', 'em' ), true ) ? $unit : '' ) . ';';
+		}
+		$space = $extras['letter-spacing'] ?? '';
+		$unit  = $extras['letter-spacing-unit'] ?? 'px';
+		if ( is_numeric( $space ) ) {
+			$rule['desktop'] .= 'letter-spacing:' . (float) $space . ( in_array( $unit, array( 'px', 'em', 'rem' ), true ) ? $unit : 'px' ) . ';';
+		} elseif ( ! $body ) {
+			$rule['desktop'] .= 'letter-spacing:normal;'; // Not set: a plugin's own spacing and capitals do not count.
+		}
+		if ( ! $body ) {
+			$case             = $extras['text-transform'] ?? '';
+			$rule['desktop'] .= 'text-transform:' . ( in_array( $case, array( 'uppercase', 'lowercase', 'capitalize' ), true ) ? $case : 'none' ) . ';';
+			$weight = (string) astra_get_option( 'font-weight-' . $tag );
+			$weight = is_numeric( $weight ) ? $weight : (string) astra_get_option( 'headings-font-weight' );
+			if ( is_numeric( $weight ) ) {
+				$rule['desktop'] .= 'font-weight:' . (int) $weight . ';';
+			}
+		}
+		foreach ( $rule as $device => $declarations ) {
+			$declarations    = $important ? str_replace( ';', ' !important;', $declarations ) : $declarations;
+			$css[ $device ] .= $declarations ? $selector . '{' . $declarations . '}' : '';
+		}
+	}
+	$tablet = function_exists( 'astra_get_tablet_breakpoint' ) ? (int) astra_get_tablet_breakpoint() : 921;
+	$mobile = function_exists( 'astra_get_mobile_breakpoint' ) ? (int) astra_get_mobile_breakpoint() : 544;
+	return $css['desktop']
+		. ( $css['tablet'] ? '@media (max-width:' . $tablet . 'px){' . $css['tablet'] . '}' : '' )
+		. ( $css['mobile'] ? '@media (max-width:' . $mobile . 'px){' . $css['mobile'] . '}' : '' );
+}
+
 /* Blog posts: the shared design's CSS and JS (one file each, every brand), and the style class on <body>. */
 add_action(
 	'wp_enqueue_scripts',
@@ -231,6 +290,7 @@ add_action(
 		$uri = get_stylesheet_directory_uri() . '/assets/single-post/';
 		wp_enqueue_style( 'astra-child-single-post', $uri . 'single-post.css', array(), (string) filemtime( $dir . 'single-post.css' ) );
 		wp_style_add_data( 'astra-child-single-post', 'path', $dir . 'single-post.css' );
+		wp_add_inline_style( 'astra-child-single-post', astra_child_type_css( array( 'body' => '.sp-content' ) ) );
 		$radius = astra_child_post_radius_css();
 		if ( $radius ) {
 			wp_add_inline_style( 'astra-child-single-post', $radius );

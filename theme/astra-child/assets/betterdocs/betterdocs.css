@@ -7,8 +7,7 @@
  *   accent      Astra global colour 0 (buttons, active items, counts)    accent dark   global colour 1 (hover)
  *   headings    global colour 2      body text   global colour 3          surface       global colour 4 (cards)
  *   page        global colour 5      borders     global colour 7          muted text    global colour 8
- *   type        text and headings: Customize -> Global -> Typography (size, weight, line height), printed by betterdocs.php as
- *               --bd-t-* (size), --bd-l-* (line height); the values here are only used when a site sets none
+ *   type        text and headings: Customize -> Global -> Typography (size, weight, line height); no sizes for them here
  *
  * The file is not in a CSS layer: it wins over BetterDocs' CSS (layer "wp") and the brand's site CSS (layer "site")
  * without !important. Selectors start at .betterdocs-wrapper (every BetterDocs page has it), so nothing else on the
@@ -27,9 +26,9 @@
 	.betterdocs-wrapper .betterdocs-entry-content .betterdocs-content { padding: 0 !important; }
 	.betterdocs-wrapper .betterdocs-print-pdf { margin-top: 0 !important; }
 	.betterdocs-wrapper .betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title,
-	.betterdocs-wrapper.betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title { padding: 0 !important; color: var(--bd-ink) !important; font-size: var(--bd-size-h1) !important; line-height: var(--bd-l-h1) !important; text-transform: none !important; }
-	.single-docs .betterdocs-wrapper .betterdocs-content :is(p, ul, ol) { margin: 0 0 1em !important; font-size: var(--bd-t-body) !important; line-height: var(--bd-l-body) !important; }
-	.single-docs .betterdocs-wrapper .betterdocs-content li { margin: 0 0 .4em !important; font-size: var(--bd-t-body) !important; line-height: var(--bd-l-body) !important; }
+	.betterdocs-wrapper.betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title { padding: 0 !important; color: var(--bd-ink) !important; }
+	.single-docs .betterdocs-wrapper .betterdocs-content :is(p, ul, ol) { margin: 0 0 1em !important; font-size: inherit !important; line-height: inherit !important; }
+	.single-docs .betterdocs-wrapper .betterdocs-content li { margin: 0 0 .4em !important; font-size: inherit !important; line-height: inherit !important; }
 	.single-docs .betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6) { margin: 1.7em 0 .6em !important; }
 	.single-docs .betterdocs-wrapper .betterdocs-content > :first-child { margin-top: 0 !important; }
 	.betterdocs-wrapper .sticky-toc-container, .betterdocs-wrapper .layout3-toc-container { top: calc(var(--bd-top) + 24px) !important; }
@@ -84,21 +83,6 @@
 	--bd-radius-sm: 10px;
 	--bd-width: var(--ast-normal-container-width, 1200px);
 	--bd-top: 0px;
-	--bd-t-body: 17px; --bd-l-body: 1.75;
-	--bd-t-h1: 40px; --bd-l-h1: 1.15;
-	--bd-t-h2: 26px; --bd-l-h2: 1.25;
-	--bd-t-h3: 20px; --bd-l-h3: 1.3;
-	--bd-t-h4: 17px; --bd-l-h4: 1.35;
-	
-}
-@media (max-width: 600px) { :root { --bd-t-h2: 22px; } }
-/* The theme's heading sizes are made for landing pages: in a doc they have an upper limit, and a level is never as big as the
- * one above it, nor smaller than the text. */
-.betterdocs-wrapper {
-	--bd-size-h1: min(var(--bd-t-h1), 26px + 1.25vw);
-	--bd-size-h2: max(var(--bd-t-body) * 1.25, min(var(--bd-t-h2), 21px + .65vw));
-	--bd-size-h3: max(var(--bd-t-body) * 1.1, min(var(--bd-t-h3), var(--bd-size-h2) * .82));
-	--bd-size-h4: max(var(--bd-t-body), min(var(--bd-t-h4), var(--bd-size-h3) * .9));
 }
 
 /* ------------------------------------------------------------------------------------------------- 2. Page frame */
@@ -111,7 +95,7 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 .betterdocs-wrapper *,
 .betterdocs-wrapper *::before,
 .betterdocs-wrapper *::after { box-sizing: border-box; }
-.betterdocs-wrapper :is(h1, h2, h3, h4, h5, h6) { color: var(--bd-ink); letter-spacing: -.015em; text-transform: none; }
+.betterdocs-wrapper :is(h1, h2, h3, h4, h5, h6) { color: var(--bd-ink); }
 .betterdocs-wrapper a { text-decoration: none; }
 .betterdocs-wrapper .betterdocs-content-wrapper {
 	display: flex;
@@ -145,8 +129,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 .betterdocs-wrapper :is(.betterdocs-search-heading, .search-header) { margin: 0 0 28px; }
 .betterdocs-wrapper :is(.betterdocs-search-heading .heading, .search-header .search-heading, .betterdocs-search-heading h1, .betterdocs-search-heading h2) {
 	margin: 0;
-	font-size: var(--bd-size-h1);
-	line-height: var(--bd-l-h1);
 	color: var(--bd-ink);
 }
 .betterdocs-wrapper :is(.betterdocs-search-heading .subheading, .search-header .search-subheading, .betterdocs-search-heading h3, .betterdocs-search-heading p) {
@@ -517,10 +499,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	margin: 0;
 	padding: 0;
 	color: var(--bd-ink);
-	font-size: var(--bd-size-h1);
-	line-height: var(--bd-l-h1);
-	letter-spacing: -.02em;
-	text-transform: none;
 }
 /* Meta row: reading time, Listen, Copy page, print. */
 .betterdocs-wrapper .betterdocs-doc-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin: 0 0 24px; }
@@ -679,16 +657,16 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	background: var(--bd-surface);
 	box-shadow: var(--bd-shadow);
 }
-.betterdocs-wrapper .betterdocs-entry-content .betterdocs-content { margin: 0; padding: 0; background: none; color: var(--bd-text); font-size: var(--bd-t-body); line-height: var(--bd-l-body); }
+.betterdocs-wrapper .betterdocs-entry-content .betterdocs-content { margin: 0; padding: 0; background: none; color: var(--bd-text); }
 .betterdocs-wrapper .betterdocs-content > :first-child { margin-top: 0; }
 /* A comfortable line length (about 70 characters); tables, code and images use the full width. */
 .betterdocs-wrapper .betterdocs-content > :is(p, ul, ol, h2, h3, h4, h5, h6, blockquote, dl) { max-width: 72ch; }
-.betterdocs-wrapper .betterdocs-content :is(p, li) { color: var(--bd-text); font-size: var(--bd-t-body); line-height: var(--bd-l-body); }
+.betterdocs-wrapper .betterdocs-content :is(p, li) { color: var(--bd-text); }
 .betterdocs-wrapper .betterdocs-content p { margin: 0 0 18px; }
-.betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6) { position: relative; scroll-margin-top: calc(var(--bd-top) + 24px); color: var(--bd-ink); letter-spacing: -.015em; }
-.betterdocs-wrapper .betterdocs-content h2 { margin: 44px 0 14px; padding: 0; font-size: var(--bd-size-h2); line-height: var(--bd-l-h2); }
-.betterdocs-wrapper .betterdocs-content h3 { margin: 32px 0 10px; padding: 0; font-size: var(--bd-size-h3); line-height: var(--bd-l-h3); }
-.betterdocs-wrapper .betterdocs-content :is(h4, h5, h6) { margin: 24px 0 8px; font-size: var(--bd-size-h4); line-height: var(--bd-l-h4); }
+.betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6) { position: relative; scroll-margin-top: calc(var(--bd-top) + 24px); color: var(--bd-ink); }
+.betterdocs-wrapper .betterdocs-content h2 { margin: 44px 0 14px; padding: 0; }
+.betterdocs-wrapper .betterdocs-content h3 { margin: 32px 0 10px; padding: 0; }
+.betterdocs-wrapper .betterdocs-content :is(h4, h5, h6) { margin: 24px 0 8px; }
 .betterdocs-wrapper .betterdocs-content .batterdocs-anchor { margin-left: 8px; color: var(--bd-muted); opacity: 0; transition: opacity .15s; }
 .betterdocs-wrapper .betterdocs-content :is(h2, h3, h4):hover .batterdocs-anchor { opacity: 1; }
 .betterdocs-wrapper .betterdocs-content a:not(.batterdocs-anchor) { color: var(--bd-accent); text-decoration: underline; text-decoration-color: color-mix(in srgb, var(--bd-accent) 35%, transparent); text-underline-offset: 3px; }
@@ -781,9 +759,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	margin: 0;
 	padding: 0;
 	color: var(--bd-ink);
-	font-size: var(--bd-size-h1);
-	line-height: var(--bd-l-h1);
-	letter-spacing: -.02em;
 }
 .betterdocs-wrapper div.betterdocs-entry-title > p { margin: 8px 0 0; color: var(--bd-muted); font-size: 17px; line-height: 1.6; }
 .betterdocs-wrapper div.betterdocs-entry-title > p:empty { display: none; }
@@ -810,9 +785,9 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 .betterdocs-wrapper .betterdocs-entry-body :is(ul, ol) li a:hover::after { color: var(--bd-accent); }
 .betterdocs-wrapper .betterdocs-entry-body :is(ul, ol) li > svg { position: absolute; left: 18px; top: 50%; z-index: 1; width: 18px; height: 18px; margin: 0; transform: translateY(-50%); fill: var(--bd-accent); pointer-events: none; }
 .betterdocs-wrapper .betterdocs-entry-body :is(ul, ol) li:has(> svg) > a { padding-left: 48px; }
-.betterdocs-wrapper .betterdocs-entry-body :is(h2, h3) { margin: 28px 0 12px; font-size: 20px; }
+.betterdocs-wrapper .betterdocs-entry-body :is(h2, h3) { margin: 28px 0 12px; }
 .betterdocs-wrapper :is(.betterdocs-category-heading, .docs-category-heading, .betterdocs-entry-body > .betterdocs-entry-header) { margin: 0 0 20px; }
-.betterdocs-wrapper :is(.betterdocs-category-heading, .docs-category-heading) :is(h1, h2, .docs-cat-title) { margin: 0; font-size: var(--bd-size-h1); }
+.betterdocs-wrapper :is(.betterdocs-category-heading, .docs-category-heading) :is(h1, h2, .docs-cat-title) { margin: 0; }
 .betterdocs-wrapper .betterdocs-taxonomy-doc-category :is(.betterdocs-category-icon, .betterdocs-category-header) { margin: 0; }
 /* The category's header box and its list of docs. */
 .betterdocs-wrapper .betterdocs-content-area .betterdocs-category-header-inner:not(.betterdocs-sidebar *) { display: flex; align-items: center; gap: 14px; margin: 0 0 20px; padding: 20px 22px; border: 1px solid var(--bd-soft-line); border-radius: var(--bd-radius); background: var(--bd-surface); }
@@ -965,9 +940,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 body.single-docs:has(.betterdocs-wrapper) { background: linear-gradient(180deg, var(--bd-page), transparent) 0 0 / 100% 400px no-repeat var(--bd-surface); }
 body.single-docs .site-content .ast-container { display: block; }
 body.single-docs .betterdocs-wrapper {
-	--bd-size-h1: clamp(32px, 4.6vw, 60px); --bd-l-h1: 1.12;
-	--bd-size-h2: clamp(25px, 2.6vw, 34px); --bd-size-h3: clamp(22px, 2.1vw, 28px); --bd-size-h4: 21px;
-	--bd-l-h3: 1.3;
 	padding-top: var(--bd-pad, 0px);
 }
 /* Set again in the layer "docs", where the rules at the top of this file have !important (a brand's own rules there still win). */
@@ -998,7 +970,9 @@ body.single-docs .betterdocs-wrapper .breadcrumb-delimiter::before { content: "/
 body.single-docs .betterdocs-wrapper :is(.betterdocs-breadcrumb-item.current, .breadcrumb-delimiter:has(+ .current)) { display: none; }
 body.single-docs .betterdocs-wrapper .betterdocs-entry-header.betterdocs-entry-header { border: 0; background: none; overflow: visible; text-align: center; }
 body.single-docs .betterdocs-wrapper .betterdocs-hero-eyebrow { display: none; }
-body.single-docs .betterdocs-wrapper .betterdocs-entry-title { letter-spacing: -.03em; text-wrap: balance; }
+body.single-docs .betterdocs-wrapper .betterdocs-entry-title { text-wrap: balance; }
+/* The hero title is the only heading with its own size (as in a blog post); the others come from the Customizer. */
+@layer docs { body.single-docs .betterdocs-wrapper.betterdocs-wrapper :is(.betterdocs-entry-title, .docs-single-title h1) { font-size: clamp(32px, 4.6vw, 60px) !important; line-height: 1.12 !important; } }
 body.single-docs .betterdocs-wrapper .betterdocs-doc-meta { justify-content: center; margin: 0 0 72px; }
 body.single-docs .betterdocs-wrapper .betterdocs-doc-meta-start { justify-content: center; gap: 6px; }
 body.single-docs .betterdocs-wrapper :is(.reading-time, .bd-doc-updated) { color: var(--bd-accent); font: inherit; font-size: 15px; line-height: 1.5; }
@@ -1059,7 +1033,7 @@ body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-con
 .bd-related { padding: 64px 0 72px; border-top: 1px solid color-mix(in srgb, var(--bd-line) 60%, transparent); }
 .bd-related-in { max-width: calc(var(--bd-width) + 48px); margin: 0 auto; padding: 0 24px; }
 .bd-related-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 16px; margin: 0 0 24px; }
-.bd-related-head h2 { margin: 0; color: var(--bd-ink); font-size: clamp(22px, 2.2vw, 26px); line-height: 1.25; letter-spacing: -.015em; }
+.bd-related-head h2 { margin: 0; color: var(--bd-ink); }
 .bd-related-head a { color: var(--bd-accent); font-size: 14px; text-decoration: none; }
 .bd-related-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .bd-related-card { display: flex; flex-direction: column; gap: 8px; padding: 22px; border: 1px solid color-mix(in srgb, var(--bd-line) 75%, transparent); border-radius: 12px; background: var(--bd-surface); color: var(--bd-text); text-decoration: none; transition: transform .2s, box-shadow .2s, border-color .2s; }
@@ -1071,9 +1045,10 @@ body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-con
 .bd-related-card small { margin-top: auto; padding-top: 8px; font-size: 12.5px; }
 @media (max-width: 900px) { .bd-related { padding: 48px 0 56px; } .bd-related-in { padding: 0 18px; } .bd-related-cards { grid-template-columns: minmax(0, 1fr); } }
 body.single-docs .betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6) { scroll-margin-top: calc(var(--bd-stick, var(--bd-top)) + 24px); }
-/* Headings: the weight a brand's website CSS (layer "site") gives every h1-h6 does not count in a doc. "revert-layer" sets no
-   weight itself: it leaves the site's own one (Customize -> Global -> Typography). */
-@layer site { .single-docs :is(.betterdocs-wrapper, .bd-related) :is(h1, h2, h3, h4, h5, h6) { font-weight: revert-layer; } }
+/* Typography: headings and text have no sizes in this file, they are the ones of Customize -> Global -> Typography: Astra's own
+   CSS for h1-h6, betterdocs.php for the title (H1, whatever its tag) and the text. What a brand's website CSS (layer "site")
+   gives every h1-h6 does not count in a doc: "revert-layer" sets nothing itself, it leaves the Customizer's value. */
+@layer site { .single-docs :is(.betterdocs-wrapper, .bd-related) :is(h1, h2, h3, h4, h5, h6) { font-size: revert-layer; font-weight: revert-layer; line-height: revert-layer; letter-spacing: revert-layer; text-transform: revert-layer; } }
 /* Bold text (b, strong, table heads): a step above the text around it, not the browser's heavy 700. In a heading: as the heading. */
 .single-docs :is(.betterdocs-wrapper, .bd-related) :is(b, strong, th) { font-weight: 500; }
 .single-docs :is(.betterdocs-wrapper, .bd-related) :is(h1, h2, h3, h4, h5, h6) :is(b, strong) { font-weight: inherit; }
