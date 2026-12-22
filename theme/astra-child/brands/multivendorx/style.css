@@ -358,7 +358,7 @@ body.kit-page main .np-venn :is(.v, .v *, .kit-b, b) { font-family: Mulish, syst
 .pg-home main .kit-faq .vulopilot-faq__question::before { content: counter(mvx-faq, decimal-leading-zero); flex: none; width: 24px; color: #9ca3af; font: 400 13px/1.4 "Geist Mono", ui-monospace, monospace; }
 .pg-home main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__question::before { color: var(--ast-global-color-0, #5007aa); }
 .pg-home main .kit-faq .vulopilot-faq__icon { margin-left: auto; font-weight: 700; }
-.pg-home main .kit-faq :is(.vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Figtree, system-ui, sans-serif; }
+body.pg-home main .kit-faq :is(.vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Figtree, system-ui, sans-serif; }
 
 /* Home, "The store dashboard": the ticks at their full size. */
 .nx-checks .kb-svg-icon-wrap svg { box-sizing: border-box; width: 22px; height: 22px; padding: 4px; }
@@ -501,4 +501,39 @@ body:not(.pg-home) #ast-desktop-header .ast-header-button-1 .ast-custom-button {
    blocks have 32px gutters of their own, so the 28px is set here: no page has to be pasted again. */
 @media (min-width: 768px) {
 	.entry-content .wp-block-kadence-column:is(.wrap, .rf-wrap) > .kt-inside-inner-col { padding-left: 28px; padding-right: 28px; }
+}
+@media (min-width: 1021px) {
+	/* The wide cards' link sits over the picture side, so their text needs no room for it. */
+	.bxc :is(.bx-0, .bx-5):has(.bx-a) .bx-tx > .kt-inside-inner-col::after { content: none; }
+}
+
+/* Home on small screens: the website's distances. Kadence writes each block's desktop gap at every width, so
+   the page's own small-screen rules lose without the extra class. */
+@media (max-width: 960px) {
+	body.pg-home main .nx-lstage-top > .kt-inside-inner-col { gap: 24px; }
+	body.pg-home main .nx-faqgrid > .kt-inside-inner-col { gap: 32px; }
+	body.pg-home main .px-free > .kt-inside-inner-col { gap: 12px; align-items: flex-start; }
+}
+@media (max-width: 860px) {
+	body.pg-home main .hw-row > .kt-inside-inner-col { gap: 20px 18px; }
+}
+body.pg-home main #migrate .mvx-rf-live-rf-wrap-2 > .kt-inside-inner-col { row-gap: 56px; }
+/* The tax note's text and link wrap one by one beside the icon, as on the website. */
+body.pg-home main .px-tax .kit-text { display: contents; }
+body.pg-home main .px-tax > .kt-inside-inner-col { justify-content: center; }
+
+/* Trust card: the logo rows are as tall as the logos. */
+.tw-works .tw-logos .kit-li { height: 20px; line-height: 20px; }
+
+/* Marketplace cards: the "Explore …" link at the website's distance from the corner. */
+#types .bx .bx-a { right: 26px; bottom: 26px; }
+@media (max-width: 1020px) {
+	/* The first wide card has its picture below the text: the link stays with the text. */
+	#types .bx.bx-0 .bx-tx { position: relative; }
+	#types .bx.bx-0 .bx-a { right: 8px; bottom: 36px; }
+}
+@media (max-width: 700px) {
+	#types .bx .bx-a { right: 20px; bottom: 22px; }
+	#types .bx.bx-0 .bx-tx { position: static; }
+	#types .bx.bx-0 .bx-a { right: 20px; bottom: 22px; }
 }
