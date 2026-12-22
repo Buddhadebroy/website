@@ -417,7 +417,7 @@ $(function(){
   }
   var $w=$('.nx-mods');
   if(!$w.length)return;
-  var open=false,LIMIT=12;
+  var open=false,LIMIT=9;
   var cut=function(){
     var n=0;
     $w.find('.rf-mxcard').each(function(){var $c=$(this);$c.removeClass('is-cut');if(!$c.hasClass('is-off')){n++;if(n>LIMIT)$c.addClass('is-cut')}});
