@@ -748,9 +748,9 @@ document.querySelectorAll('[data-story]').forEach(function(s){
   go(0);
 });
 
-/* home, second fold: run the money-split animation only while it is on screen */
+/* home hero: run the money-split animation only while it is on screen */
 (function(){
-  var s=document.querySelector('.hx-flow'); if(!s) return;
+  var s=document.querySelector('.hx-flow,.hs'); if(!s) return;
   if(!('IntersectionObserver' in window)){ s.classList.add('hf-on'); return; }
   new IntersectionObserver(function(e){ s.classList.toggle('hf-on', e[e.length-1].isIntersecting); },{threshold:.15}).observe(s);
 })();
