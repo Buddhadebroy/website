@@ -3,6 +3,7 @@
  * Astra Child: one Astra child theme for every brand website.
  *
  *   inc/brands.php       brand registry (brands/<slug>/brand.json) and the Website Brand selector
+ *   inc/links.php        links a brand lists in brand.json "links" (buttons with "#", replaced addresses)
  *   inc/setup.php        theme supports, the selected brand's optional style.css / script.js
  *   inc/class-brand.php  the runtime every integrated brand shares (one instance per brand)
  *   inc/kit.php          brand bootstrap, Kadence/converter filters, CSS layers (registered once)
@@ -23,7 +24,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-foreach ( array( 'inc/brands.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'inc/single-post.php', 'inc/speed.php', 'blocks/register.php' ) as $astra_child_file ) {
+foreach ( array( 'inc/brands.php', 'inc/links.php', 'inc/setup.php', 'inc/class-brand.php', 'inc/kit.php', 'inc/icons.php', 'inc/media.php', 'inc/import.php', 'inc/single-post.php', 'inc/speed.php', 'blocks/register.php' ) as $astra_child_file ) {
 	require_once __DIR__ . '/' . $astra_child_file;
 }
 

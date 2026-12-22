@@ -19,6 +19,7 @@ and everything stored in WordPress (mega menus, synced patterns, Astra settings)
 functions.php          loads the files below
 style.css              theme header (Version is raised on every build)
 inc/brands.php         brand registry (brands/<slug>/brand.json) and the Website Brand selector
+inc/links.php          brand.json "links" (optional): links for buttons whose link is "#", replaced addresses, the blog's address
 inc/setup.php          theme supports; the selected brand's optional style.css / script.js
 inc/class-brand.php    the runtime every brand shares (one Astra_Child_Brand per brand)
 inc/kit.php            brand bootstrap, Kadence filters, CSS layers (registered once for all brands)

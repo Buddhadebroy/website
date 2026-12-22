@@ -78,3 +78,16 @@
 /* Terms and Conditions has its own older hero (no .phero): the same 80px, instead of the row's and the column's space added up. */
 .notifima-site .kb-row-layout-id480_de08c6-28 > .kt-row-column-wrap { padding-top: 0; }
 .notifima-site .kadence-column480_9e6c01-64 > .kt-inside-inner-col { padding-top: 80px; }
+
+/* Hero width: the title 80% of the screen (never wider than the page column) and the text under it a little less, not the
+   900px / 640px each page's Kadence blocks say, so every hero is as wide as the one on Contact Us. */
+@media (min-width: 1125px) {
+	.notifima-site #content .kit-row:is(.hero, .phero) :is(h1, .hero-top) { max-width: min(80vw, 100%); }
+	.notifima-site #content .kit-row:is(.hero, .phero) h1 { text-wrap: balance; }
+	.notifima-site #content .kit-row:is(.hero, .phero) .lead { max-width: min(72vw, 1040px); text-wrap: pretty; }
+}
+/* About Us: from here on its title fits on one line, so without its line break (the margin is the space between the words). */
+@media (min-width: 1340px) {
+	.notifima-site.pg-about-us #content .phero h1 br { display: none; }
+	.notifima-site.pg-about-us #content .phero h1 .ac { margin-right: .22em; }
+}

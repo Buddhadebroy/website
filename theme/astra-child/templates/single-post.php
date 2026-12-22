@@ -39,7 +39,7 @@ while ( have_posts() ) :
 	$astra_child_cat   = get_the_category();
 	$astra_child_cat   = $astra_child_cat ? $astra_child_cat[0] : null;
 	$astra_child_min   = astra_child_reading_minutes( $astra_child_post_id );
-	$astra_child_blog  = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+	$astra_child_blog  = astra_child_blog_url();
 	$astra_child_aurl  = get_author_posts_url( (int) get_the_author_meta( 'ID' ) );
 	$astra_child_mins  = sprintf( /* translators: %d: minutes */ _n( '%d min read', '%d min read', $astra_child_min, 'astra-child' ), $astra_child_min );
 
