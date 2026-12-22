@@ -1,6 +1,6 @@
 # MultiVendorX: install guide
 
-Built 2026-12-22 07:16 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
+Built 2026-12-22 08:12 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
 
 | What | File |
 |---|---|
@@ -8,12 +8,12 @@ Built 2026-12-22 07:16 UTC. The page code is in this folder (`theme/kadence-code
 | Mega menu code | `mega-menus/<name>.html` |
 | **Import file: settings + every page** | `multivendorx-import.json.gz` |
 | Page code, one file per page (the import already has it) | `<page>.html` |
-| Images for the Media Library (34) | `images/` |
+| Images for the Media Library (39) | `images/` |
 
 Do the steps in this order.
 
 ## 1. Upload the images
-The theme holds no images. Media → **Add New** → drag in every file of `images/` (34 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
+The theme holds no images. Media → **Add New** → drag in every file of `images/` (39 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
 
 SVG files upload only for administrators (the theme allows them for you).
 
@@ -33,11 +33,10 @@ The import fills in the header for you: logo, top bar, buttons, colours and heig
 
 **Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.
 
-It also creates **10 shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these.
+It also creates **9 shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these.
 
 | Pattern | Used on |
 |---|---|
-| **MultiVendorX: Features compared** | MultiVendorX vs Dokan, MultiVendorX vs WCFM |
 | **MultiVendorX: Np shell section** | MultiVendorX, Pricing |
 | **MultiVendorX: Loved by people who run marketplaces.** | MultiVendorX, About Us, Migrate to MultiVendorX from Dokan, WCFM or WC Vendors, Pricing, Why MultiVendorX |
 | **MultiVendorX: What if you get stuck? Help is hours away, not days.** | Auction Marketplace Playbook, Booking Marketplace Playbook, Rental Marketplace Playbook, Subscription Marketplace Playbook |
@@ -385,7 +384,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | MultiVendorX vs Dokan: features, support and price | `phero dk-hero` | `multivendorx-vs-dokan-1` | yes |
 | 2 | – | `dk-nav` | – | yes |
 | 3 | What matters Dokan MultiVendorX | `sec white dk-s` | – | – |
-| 4 | ↺ shared pattern: **Features compared** (edit in Appearance → Patterns) | – | – | – |
+| 4 | Features compared | `sec dk-s` | – | yes |
 | 5 | Support compared | `sec white dk-s` | `multivendorx-vs-dokan-2` | yes |
 | 6 | Moving from Dokan? We'll carry everything over, free. | `sec dk-s` | – | yes |
 | 7 | What each plan costs | `sec white dk-s` | `multivendorx-vs-dokan-3`, `multivendorx-vs-dokan-4`, `multivendorx-vs-dokan-5` | yes |
@@ -401,7 +400,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | MultiVendorX vs WCFM: features, support and price | `phero dk-hero` | `multivendorx-vs-wcfm-1` | yes |
 | 2 | – | `dk-nav` | – | yes |
 | 3 | What matters WCFM MultiVendorX | `sec white dk-s` | – | – |
-| 4 | ↺ shared pattern: **Features compared** (edit in Appearance → Patterns) | – | – | – |
+| 4 | Features compared | `sec dk-s` | – | yes |
 | 5 | Support compared | `sec white dk-s` | `multivendorx-vs-wcfm-2` | yes |
 | 6 | Moving from WCFM? We'll carry everything over, free. | `sec dk-s` | – | yes |
 | 7 | Updates and reliability | `sec white dk-s` | – | yes |

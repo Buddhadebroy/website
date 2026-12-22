@@ -154,3 +154,31 @@ body.pg-home main, body.pg-home main :where(h1,h2,h3,h4,h5,h6,p,li,span,b,strong
 
 /* Home, "Marketplace types": the coloured line at the top of each card (an empty <i class="bx-top"> on the site, which has no block of its own). */
 .bxc .bx > .kt-inside-inner-col::before { content: ""; position: absolute; inset: 0 0 auto; height: 4px; z-index: 4; background: var(--acc); }
+
+/* Main menu: the hovered and the current item. The saved header settings hold white for both (taken from the home page's
+   white "Get Started" button), so the item disappeared on the light bar. Brand colour, soft tint on hover, as on the site. */
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link { border-radius: 8px; transition: color .2s, background-color .2s; }
+#ast-desktop-header .main-header-menu > .menu-item:hover > .menu-link,
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link:hover,
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link:focus-visible,
+#ast-desktop-header .main-header-menu > .menu-item.current-menu-item > .menu-link,
+#ast-desktop-header .main-header-menu > .menu-item.current-menu-ancestor > .menu-link { color: var(--ast-global-color-0, #5007aa); }
+#ast-desktop-header .main-header-menu > .menu-item:hover > .menu-link { background-color: color-mix(in srgb, var(--ast-global-color-0, #5007aa) 10%, transparent); }
+
+/* Mega menus: the "small grey text" rule (.mm-i span / .mr-i span) also hit the span Kadence puts around each icon, so
+   icons were grey, and dark on the purple tile when hovered. They take the tile's colour: purple, white on hover. */
+.mega .ico .kt-svg-icon-wrap, .mega .ico .kb-svg-icon-wrap { color: inherit; }
+
+/* Header "Get Started": purple, as on the site's inner pages; the home page keeps its white one. White text on hover (the
+   saved hover text was dark on dark purple). */
+body:not(.pg-home) .ast-header-button-1 .ast-custom-button { background: var(--ast-global-color-0, #5007aa); border-color: transparent; color: #fff; }
+.ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button,
+.ast-header-button-1 .ast-custom-button:hover { background: var(--ast-global-color-1, #3d0585); border-color: transparent; color: #fff; }
+
+/* My Account, Cart and Checkout: room under the header, and the same width as the header. */
+.woocommerce-account:not(.kit-page) #primary, .woocommerce-cart:not(.kit-page) #primary, .woocommerce-checkout:not(.kit-page) #primary { padding: 56px 0 72px; }
+.woocommerce-account:not(.kit-page) .site-content > .ast-container, .woocommerce-cart:not(.kit-page) .site-content > .ast-container, .woocommerce-checkout:not(.kit-page) .site-content > .ast-container { max-width: 1156px; }
+
+/* Two colours added after the site's last settings import: defaults until the new import file is imported (zero
+   specificity, so Customize → Website Brand colours win). */
+:where(:root, .editor-styles-wrapper) { --kit-color-75: #64748b; --kit-color-76: #dcfce7; }
