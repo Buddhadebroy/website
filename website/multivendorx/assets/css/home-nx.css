@@ -1355,3 +1355,33 @@ html body .hx-flow.hf-on .hx-stage .hf-steps li:nth-child(3){animation:hf-st3 9s
 #top .hx-m5 .m5-top::before{background-color:#5007aa}
 #top .hx-m5 .m5-c1 .m5-ci{background:#e9f7ef!important;color:#15803d}
 #top .hx-m5 .m5-c3{background:#fff;border-color:#e8e4f1}
+/* hero graphic, one 10s loop: choose the commission, required fields light up, approval switches on, one seller approved, one rejected */
+#top .hx-m5 .m5-seg{position:relative;isolation:isolate}
+#top .hx-m5 .m5-seg::before{content:"";position:absolute;z-index:-1;left:4px;top:4px;bottom:4px;width:calc((100% - 16px)/3);border-radius:8px;background:#fff;box-shadow:0 1px 3px rgba(31,27,62,.12)}
+#top .hx-m5 .m5-seg span{flex:1 1 0!important;min-width:0}
+#top .hx-m5 .m5-seg span.on{background:none;box-shadow:none}
+@keyframes hrSeg{0%,5%,27%,100%{transform:none}9%,14%{transform:translateX(calc(100% + 4px))}18%,23%{transform:translateX(calc(200% + 8px))}}
+@keyframes hrT1{0%,5%,27%,100%{color:#5007aa}9%,23%{color:#6b6785}}
+@keyframes hrT2{0%,5%,18%,100%{color:#6b6785}9%,14%{color:#5007aa}}
+@keyframes hrT3{0%,14%,27%,100%{color:#6b6785}18%,23%{color:#5007aa}}
+@keyframes hrChip{0%,30%,60%,100%{background:#f4f4f8;color:#2c2748;scale:1}33%{scale:1.07}35%,55%{background:#ece3fc;color:#5007aa;scale:1}}
+@keyframes hrSwB{0%,50%,61%,100%{filter:none}53%,58%{filter:grayscale(1) opacity(.45)}}
+@keyframes hrSwK{0%,50%,61%,100%{transform:none}53%,58%{transform:translateX(-18px)}}
+@keyframes hrOk{0%,63%,75%,100%{scale:1}66%{scale:.92}70%{scale:1.07}}
+@keyframes hrTick{0%,63%,76%,100%{scale:1}69%,73%{scale:1.18}}
+@keyframes hrNo{0%,76%,92%,100%{rotate:0deg}79%{rotate:-3deg}82%{rotate:3deg}85%{rotate:-2deg}88%{rotate:1.5deg}}
+@media(prefers-reduced-motion:no-preference){
+ #top .hx-m5 .m5-seg::before{animation:hrSeg 10s cubic-bezier(.4,0,.2,1) infinite}
+ #top .hx-m5 .m5-seg span:nth-child(1){animation:hrT1 10s infinite}
+ #top .hx-m5 .m5-seg span:nth-child(2){animation:hrT2 10s infinite}
+ #top .hx-m5 .m5-seg span:nth-child(3){animation:hrT3 10s infinite}
+ #top .hx-m5 .m6-chips span:not(.add){animation:hrChip 10s ease infinite}
+ #top .hx-m5 .m6-chips span:nth-child(2){animation-delay:.3s}
+ #top .hx-m5 .m6-chips span:nth-child(3){animation-delay:.6s}
+ #top .hx-m5 .m6-chips span:nth-child(4){animation-delay:.9s}
+ #top .hx-m5 .m6-sw{animation:hrSwB 10s ease infinite}
+ #top .hx-m5 .m6-sw::after{animation:hrSwK 10s ease infinite}
+ #top .m5-c1{animation:hrUp 5s ease-in-out infinite,hrOk 10s ease infinite}
+ #top .hx-m5 .m5-c1 .m5-ci{animation:hrTick 10s ease infinite}
+ #top .m5-c3{animation:hrUp 5s ease-in-out -2.5s infinite,hrNo 10s ease infinite}
+}
