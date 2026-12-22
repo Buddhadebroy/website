@@ -2366,7 +2366,7 @@ main>section:first-child:first-of-type{padding-top:150px;margin-top:-50px}
 .ftr ul{list-style:none;margin:0;padding:0}
 .ftr-logo{display:inline-block}
 .ftr-logo img{display:block;height:34px;width:auto}
-.ftn-top{display:grid;grid-template-columns:210px repeat(4,auto) 262px;gap:28px;justify-content:space-between;align-items:stretch;padding-top:76px}
+.ftn-top{display:grid;grid-template-columns:210px repeat(4,auto) 306px;gap:24px;justify-content:space-between;align-items:stretch;padding-top:76px}
 .ftn-lead{margin:20px 0 22px;line-height:1.6}
 .ftn-social{display:flex;gap:9px}
 .ftn-social a{display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(255,255,255,.16);border-radius:10px;color:#fff;transition:border-color .2s}
@@ -2374,17 +2374,26 @@ main>section:first-child:first-of-type{padding-top:150px;margin-top:-50px}
 .ftn-social svg{width:18px;height:18px;fill:currentColor}
 .ftn-col ul{display:grid;gap:11px}
 .ftn-col li{line-height:1.55}
-.ftn-prods{padding-left:32px;border-left:1px solid rgba(255,255,255,.1)}
-.ftn-list li{padding:10px 0}
-.ftn-list li+li{border-top:1px solid rgba(255,255,255,.1)}
-.ftn-list li:first-child{padding-top:0}
-.ftn-list li:last-child{padding-bottom:0}
-.ftn-list a{display:block;position:relative;padding-right:22px;font-size:13px;line-height:1.45}
-.ftn-list strong{font-size:15px}
-.ftn-list a::after{content:"↗";position:absolute;top:50%;right:0;font-size:14px;opacity:.55;transform:translateY(-50%)}
+/* Our products: logos in a soft card */
+.ftn-prods{align-self:start;margin-top:-20px;padding:20px 10px 10px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.03))}
+.ftn-prods h5{display:flex;align-items:center;justify-content:space-between;margin:0 10px 10px}
+.ftn-prods h5 a{font-size:13px;font-weight:600;color:#c4a8ff}
+.ftn-prods h5 a:hover{color:#fff}
+.ftn-list{display:grid;gap:2px}
+.ftn-list a{position:relative;display:block;min-height:54px;padding:8px 30px 8px 60px;border-radius:12px;font-size:12.5px;line-height:1.35;transition:background .2s,color .2s}
+.ftn-list a:hover,.ftn-list:not(:hover) li:first-child a{background:rgba(255,255,255,.07)}
+.ftn-list strong{font-size:15px;line-height:1.3}
+.ftn-list a::before{content:"";position:absolute;left:10px;top:50%;width:38px;height:38px;margin-top:-19px;border-radius:10px;background:#fff center/30px no-repeat}
+.ftn-list a[href*="catalogx.com"]::before{background-image:url(../img/family/catalogx.png)}
+.ftn-list a[href*="notifima.com"]::before{background-image:url(../img/family/notifima.png)}
+.ftn-list a[href*="vuloform.com"]::before{background-image:url(../img/family/vuloform.png)}
+.ftn-list a[href*="vulomail.com"]::before{background-image:url(../img/family/vulomail.png)}
+.ftn-list a[href*="vulopilot.com"]::before{background-image:url(../img/family/vulopilot.png)}
+.ftn-list a::after{content:"↗";position:absolute;top:50%;right:10px;font-size:14px;opacity:.45;transform:translateY(-50%)}
+.ftn-list a:hover::after,.ftn-list:not(:hover) li:first-child a::after{color:#fff;opacity:1}
 .ftn-word{margin:44px 0 -24px;font-size:min(172px,14.6vw);font-weight:900;line-height:.86;letter-spacing:-.045em;text-align:center;white-space:nowrap;color:#352e59;user-select:none}
 .ftn-bot{position:relative;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px 28px;padding:20px 0 24px;border-top:1px solid rgba(255,255,255,.14);background:#2a2350;font-size:14px;line-height:1.6}
 .ftn-bot p{margin:0}
 .ftn-legal{display:flex;flex-wrap:wrap;gap:8px 22px}
-@media(max-width:1100px){.ftn-top{grid-template-columns:repeat(4,auto);row-gap:40px}.ftn-brand,.ftn-prods{grid-column:1/-1}.ftn-prods{padding:30px 0 0;border-left:0;border-top:1px solid rgba(255,255,255,.1)}}
+@media(max-width:1199px){.ftn-top{grid-template-columns:repeat(4,auto);row-gap:40px}.ftn-brand,.ftn-prods{grid-column:1/-1}.ftn-prods{align-self:auto;margin-top:0}.ftn-list{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}}
 @media(max-width:700px){.ftn-top{grid-template-columns:1fr 1fr;gap:34px 24px;padding-top:52px}.ftn-word{margin:40px 0 -7px}}
