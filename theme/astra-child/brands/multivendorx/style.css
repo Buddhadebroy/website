@@ -182,3 +182,142 @@ body:not(.pg-home) .ast-header-button-1 .ast-custom-button { background: var(--a
 /* Colours added after the site's last settings import: defaults until the new import file is imported (zero
    specificity, so Customize → Website Brand colours win). */
 :where(:root, .editor-styles-wrapper) { --kit-color-75: #64748b; --kit-color-76: #dcfce7; --kit-color-77: #3b0a05; --kit-color-78: #f0dc94; --kit-color-79: #86a889; --kit-color-80: #d9694f; --kit-color-81: #ef7a57; --kit-color-82: #6d86d6; }
+
+
+/* Same as the website (every page) ------------------------------------------------------------------------------- */
+
+/* Page text in Figtree on every page (header, footer and FAQ questions stay Mulish: Customize → Global → Typography). */
+body.kit-page main, body.kit-page main :where(h1,h2,h3,h4,h5,h6,p,li,span,b,strong,small,em,i,a,button,div,dt,dd,sup,label,input,textarea,select,td,th) { font-family: Figtree, system-ui, sans-serif; }
+
+/* The header is not blended into the hero: its bars, white buttons and icons took the hero's tint. */
+.kit-under-header #page #masthead { mix-blend-mode: normal !important; }
+#page .ast-primary-header-bar { background-color: color-mix(in srgb, var(--ast-global-color-4, #fff) 78%, transparent); }
+
+/* Bar above the header and main menu at the website's text sizes. */
+.ast-header-html-1 .ast-builder-html-element { font-size: 13.5px; }
+#ast-desktop-header .ast-builder-menu-1 .menu-item > .menu-link { font-size: 14.5px; }
+
+/* Header right side: plain account icon, room between the two buttons, the arrow and glow of "Get Started". */
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]) { border-color: transparent; background: transparent; }
+#ast-desktop-header .ast-header-button-1 { margin-left: 6px; }
+#ast-desktop-header .ast-header-button-1 .ast-custom-button { display: inline-flex; align-items: center; gap: 8px; height: 34px; padding: 0 16px; font-size: 13.5px; letter-spacing: -.0675px; }
+#ast-desktop-header .ast-header-button-1 .ast-custom-button::after { content: ""; width: 15px; height: 15px; background: currentColor; -webkit-mask: var(--mvx-arrow) center / contain no-repeat; mask: var(--mvx-arrow) center / contain no-repeat; }
+#masthead { --mvx-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+body:not(.pg-home) #ast-desktop-header .ast-header-button-1 .ast-custom-button { box-shadow: inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px -8px color-mix(in srgb, var(--ast-global-color-0, #5007aa) 80%, transparent); }
+
+/* Inner pages: the hero starts 50px higher under the header, and its dots fill the whole hero, behind the content. */
+body:not(.pg-home).kit-under-header .entry-content > .kit-row:first-child > .kt-row-column-wrap { margin-top: -50px; }
+.phero > .kt-row-column-wrap > .kit-row-col > .kt-inside-inner-col { position: static; }
+.phero .grid-dots { z-index: -1; }
+
+/* FAQ questions: the site's button font (Mulish). */
+body.kit-page main .kit-faq :is(button, summary, .vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Mulish, system-ui, sans-serif; }
+
+/* Small code-like labels in Geist Mono (Open Font License, fonts/), and the system's mono font where the site uses that. */
+@font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/geist-mono-latin.woff2) format("woff2"); }
+body.pg-home main :is(.hw-k > b, .hw-k > .kit-b, .bx-tx .bx-k, .tv-clock, .rf-mxbtn > span:last-child:not(:first-child), .rf-eb, .nx-cta-eb, .sx-label, .m5-c2, .mvx-nx-sec-box-2 > span:last-child, .mvx-rf-live-box-8 > b),
+body.kit-page main :is(.bn-v.bvk, .bn-v.bvk code, .wy-tk li time, .wy2-cc > .n, .wy2-nav small, .wy2-tl small) { font-family: "Geist Mono", ui-monospace, monospace; }
+body.kit-page main :is(.bb-sheet .hd > span:first-child, .bb-sheet .kt-inside-inner-col > div > .kt-inside-inner-col > span:first-child, .bb-score i, .sc-code, .sc-args code, .bd-color small, .bd-type-row .meta) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+body.pg-playbook main :is(.np-stage-k, .np-stage-ch li em, .np-h .np-n) { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+body.kit-page main .np-h .np-n > i { font-family: inherit; }
+
+/* Inner pages: titles set in <b>/<strong> are 600 on the site (Kadence turns them into spans, which the rule missed). */
+@layer site { body:not(.pg-home) main :where(.kit-b, .kit-strong) { font-weight: 600; } }
+
+/* Playbooks: "Done when" text colour and size, calculator labels. */
+.pg-niche .np-stage .np-done.kit-p { color: var(--kit-color-6); }
+.pg-playbook .np-stage .np-done.kit-p > .kt-inside-inner-col > .kit-text { font-size: 16.5px; }
+.pg-niche .bk-calc label { font-weight: 400; }
+
+/* Features: "Module" on its own line, to the left, as the site's cards. */
+.pg-features .fl-f .fl-fm .fl-mod { flex-basis: 100%; font-size: 14px; text-align: left; }
+
+/* Lists whose text size Kadence rounds up. */
+.nx-checks.kit-ilist ul.kt-svg-icon-list .kt-svg-icon-list-item-wrap.kt-svg-icon-list-item-wrap { font-size: 14.5px; }
+.af-list.kit-ilist ul.kt-svg-icon-list .kt-svg-icon-list-item-wrap.kt-svg-icon-list-item-wrap { font-size: 15.5px; }
+.nx-checks .kb-svg-icon-wrap { box-sizing: border-box; width: 22px; height: 22px; }
+.nx-checks .kb-svg-icon-wrap svg { width: 14px; height: 14px; }
+
+/* Comparison pages, rating cards: the name under the logo. */
+.dk-vs .side > .lg + :is(b, .kit-b) { display: block; }
+
+/* Home: the text side of the wide marketplace cards as wide as on the site. */
+@media (min-width: 1024px) {
+	.bxc .bx-0 .bx-tx { flex-basis: 48px; }
+	.bxc .bx-5 .bx-tx { flex-basis: 48px; }
+}
+
+/* Home: plain white bar above the header, and a solid white header. */
+.pg-home .ast-above-header-bar { background: var(--ast-global-color-4, #fff); }
+.pg-home #page .ast-primary-header-bar { background-color: var(--ast-global-color-4, #fff); }
+
+/* Account icon: the site's outline icon. */
+#ast-desktop-header .ast-header-account-link .ahfb-svg-iconset svg { display: none; }
+#ast-desktop-header .ast-header-account-link .ahfb-svg-iconset::before { content: ""; display: block; width: 19px; height: 19px; background: var(--ast-global-color-3, #2a2350); -webkit-mask: var(--mvx-user) center / contain no-repeat; mask: var(--mvx-user) center / contain no-repeat; }
+#masthead { --mvx-user: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='4'/%3E%3Cpath d='M4 21a8 8 0 0116 0'/%3E%3C/svg%3E"); }
+
+/* Niche playbook, circles: the labels' font. */
+body.kit-page main .np-venn :is(.v, .v *, .kit-b, b) { font-family: Mulish, system-ui, sans-serif; }
+
+/* Home, "Moving in?", pages converted since the new hero (.hs): the graphic is already sized for its column, so the
+   scaling above (for the older page code) is switched off. */
+.pg-home:has(.hs) .rf-live.mg .rf-dg { width: 100%; max-width: 100%; zoom: 1; }
+
+/* Contact, map: roads and river stay under the pin and the address (Kadence lifts empty columns above them). */
+.ab-map .roads, .ab-map .river { z-index: 0; }
+.ab-map .pin, .ab-map .map-tag { z-index: 1; }
+
+/* Tags never stretch to the height of their card. */
+.eyebrow { align-self: start; }
+
+/* Phones: what the site does and Kadence's own column settings undo. */
+@media (max-width: 767px) {
+	.rf-vcard > .kt-inside-inner-col > .mvx-nx-sec-box-25 { width: 100%; }
+	.pg-why .bn-go.bn-go > .kt-inside-inner-col { flex-wrap: wrap; }
+	.pg-why .bn-go > .kt-inside-inner-col > .kb-buttons-wrap, .pg-why .bn-go > .kt-inside-inner-col > .kit-btns { width: 100%; }
+	.pg-pricing .pr-more.pr-more > .kt-inside-inner-col { justify-content: center; flex-wrap: wrap; }
+}
+/* Phone header: Facebook icon left and its link right, menu button as on the site. */
+#ast-mobile-header .ast-header-html-1, #ast-mobile-header .ast-header-html-1 .ast-builder-html-element { width: 100%; }
+#ast-mobile-header .site-above-header-wrap { width: 100%; padding: 0 18px; }
+#ast-mobile-header .ast-header-html-1 .wrap { display: flex; justify-content: space-between; align-items: center; padding: 0; }
+#ast-mobile-header .menu-toggle.main-header-menu-toggle { width: 40px; height: 40px; justify-content: center; border: 1px solid color-mix(in srgb, var(--ast-global-color-0, #5007aa) 14%, var(--ast-global-color-4, #fff)); border-radius: 8px; background: var(--ast-global-color-4, #fff); color: var(--ast-global-color-2, #120c34); }
+#ast-mobile-header .menu-toggle .ast-mobile-svg { fill: currentColor; }
+@media (max-width: 767px) {
+	.cm-pts .card.hot { grid-column: auto; }
+	.rt-lane-m li.wp-block-kadence-listitem { align-items: stretch; text-align: left; }
+	.pg-compare .nc-keys .kt-row-column-wrap > .wp-block-kadence-column > .kt-inside-inner-col { flex-direction: row; align-items: baseline; gap: 12px; }
+	.pg-compare .nc-keys .kit-b { flex: none; }
+	#ast-mobile-header .ast-above-header-bar .ast-builder-grid-row, #ast-mobile-header .ast-above-header-bar .site-header-section { flex: 1; width: 100%; }
+	#ast-mobile-header .site-above-header-wrap { padding: 0 18px; }
+}
+
+/* Subscription playbook, plan card: the picture keeps its size. */
+.lst > .kt-inside-inner-col > .th, .lst > .th { flex: none; }
+@media (max-width: 921px) { #ast-mobile-header .ast-header-html-1 :is(.ast-header-html, .ast-builder-html-element, .wrap) { width: 100%; } }
+
+/* Shadows: Kadence draws a section's shadow on its inner box, and the outer box cut it off. The inner box clips the
+   content itself, so the outer one need not. */
+.wp-block-kadence-column:is(.mega-in, .rf-tcard, .rf-dgi, .ab-map, .rt-mail, .bx, .mvx-nx-sec-box-21, .bl-feat, .bl-card, .np-mail, .nc-sum, .mg-wiz, .dk5, .dk-nav-in, .fs-box, .dk-vid, .pk-card) { overflow: visible; }
+
+/* Search boxes keep the site's border (drawn as an outline: the shared search box rule takes borders away). */
+.pg-compare .nc-q { outline-offset: -1px; outline: 1px solid color-mix(in srgb, var(--ast-global-color-0, #5007aa) 9%, var(--ast-global-color-7, #e7e3f3)); }
+.pg-features .fl-q { outline-offset: -1px; outline: 1px solid color-mix(in srgb, var(--ast-global-color-0, #5007aa) 4%, var(--ast-global-color-7, #e7e3f3)); }
+.fp-search { outline-offset: -1px; outline: 1px solid color-mix(in srgb, var(--ast-global-color-0, #5007aa) 9%, var(--ast-global-color-7, #e7e3f3)); }
+.pg-features .fl-mod b { font-weight: 500; color: var(--ast-global-color-3, #334155); }
+
+/* Footer: plain white social icons with the thin divider, as on the site. */
+.kit-social.ftr-social { gap: 16px; }
+.kit-social.ftr-social .wp-social-link, .kit-social.ftr-social .wp-social-link:hover { background: none; transform: none; }
+.kit-social.ftr-social .wp-block-social-link-anchor { padding: 0; color: var(--ast-global-color-4, #fff); }
+.kit-social.ftr-social .wp-social-link svg { width: 18px; height: 18px; fill: currentColor; }
+@media (min-width: 768px) { .wp-block-social-links.kit-social.ftr-social { padding-left: 24px; } }
+.np-rib svg { fill: currentColor; }
+
+/* Features: one feature per row; on wide screens the module, who uses it and the docs link sit on the right. */
+.pg-features .fl-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1024px) {
+	.pg-features .fl-f:not([hidden]) { flex-direction: row; align-items: center; gap: 32px; padding: 24px 28px; }
+	.pg-features .fl-f .fl-fb { flex: 1 1 0; min-width: 0; }
+	.pg-features .fl-f .fl-fm { flex: 0 0 250px; align-self: stretch; align-content: center; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid var(--ast-global-color-7, #e8ecf4); }
+}

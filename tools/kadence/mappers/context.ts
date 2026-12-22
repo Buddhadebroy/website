@@ -13,6 +13,8 @@ export interface ConvertContext {
   stats: { blocks: number; graphics: number };
   /** VuloForm blocks made from the page's <form>s (mappers/form.ts). */
   forms?: number;
+  /** The VuloForm form of this page (site.config.ts theme.forms). */
+  formId?: number;
   /** Graphics become Graphic blocks (tools/graphics). */
   graphics: GraphicRegistry;
   /** Icons and inline drawings inside text. */

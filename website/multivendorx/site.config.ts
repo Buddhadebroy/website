@@ -86,6 +86,8 @@ ${ctx.read("footer.html")}
 
   theme: {
     prefix: "mvx",
+    // VuloForm forms on multivendorx.com. blog (newsletter) has no form there yet.
+    forms: { "contact-us": 1, "custom-development": 2, migration: 4, support: 8 },
     // blog-predictive-analytics.html is the design of a single blog post, not a page: WordPress posts get its layout.
     singlePost: { page: "blog-predictive-analytics.html", content: ".bp-wrap", category: ".bp-cat", excerpt: ".bp-dek", related: ".bp-related" },
   },

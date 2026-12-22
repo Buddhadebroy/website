@@ -425,9 +425,6 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
    first section's top padding, so its label and heading slid under the header. Only a row that opens the page (nothing
    but <style> before it); every other section keeps 2rem. Same height as on the site (144px). */
 body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:not(style, link, script) ~ *) > .kt-row-column-wrap { padding-top: 144px; }
-@media (max-width: 921px) {
-	body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:not(style, link, script) ~ *) > .kt-row-column-wrap { padding-top: 120px; }
-}
 
 /* Docs: the article's text size (.single-docs li: 20px, light, !important) also reached the lists of the footer and the
    header, so the footer links were too big and wrapped. They keep their own size. In the site layer, where that rule is
@@ -438,4 +435,20 @@ body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:not(style
 
 /* Plain pages (Privacy, Support policy, search, 404 …): the same room under the header as the converted pages. */
 body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 144px; }
-@media (max-width: 921px) { body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 120px; } }
+
+/* Phone and tablet header: Astra's own zero margins (more specific) had pushed the floating bar into the top left corner. */
+#masthead #ast-mobile-header .ast-primary-header-bar.main-header-bar { margin: 18px 18px 0; }
+@media (max-width: 921px) {
+	/* Docs: the article and its "View Categories" button started under the header. */
+	body.vulopilot-site:is(.single-docs, .tax-doc_category) #content { padding-top: 72px; }
+}
+/* Below the content width, sections without a side padding of their own touched the screen edges. */
+@media (max-width: 1240px) {
+	body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:has(> .kt-row-column-wrap > [class*="px-"], > .kt-row-column-wrap > * > .kt-inside-inner-col > [class*="px-"])) > .kt-row-column-wrap { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Privacy and Support policy: 110px (vp-site.css) left their first line tighter under the header than on other pages. */
+body.vulopilot-site.vp-header-on:is(.pg-privacy, .pg-support-policy) #content { padding-top: 144px; }
+
+/* Phone and tablet: decorative glows wider than the screen made some pages scroll sideways. */
+@media (max-width: 921px) { body.vulopilot-site #content { overflow-x: clip; } }

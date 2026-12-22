@@ -98,15 +98,15 @@ For each row: Posts → Add New → **title** → ⋮ menu → **Code editor** �
 | Predictive Analytics for Marketplaces: How AI-Driven Insights Help You Grow Revenue, Retain Vendors, and Scale Smarter | Analytics | `posts/blog-predictive-analytics.html` |
 
 ## 8. Forms (VuloForm)
-Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form. The form design is the theme's `assets/vuloform/vuloform.css`, section **multivendorx** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
+Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **multivendorx** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
 
-| Where | VuloForm blocks |
-|---|---|
-| Blog | 1 |
-| Contact Us | 1 |
-| Custom Development | 1 |
-| Migrate to MultiVendorX from Dokan, WCFM or WC Vendors | 1 |
-| Support | 1 |
+| Where | VuloForm blocks | Form |
+|---|---|---|
+| Blog | 1 | choose in the sidebar |
+| Contact Us | 1 | `[vuloform id="1"]` |
+| Custom Development | 1 | `[vuloform id="2"]` |
+| Migrate to MultiVendorX from Dokan, WCFM or WC Vendors | 1 | `[vuloform id="4"]` |
+| Support | 1 | `[vuloform id="8"]` |
 
 ## 9. Pages, one by one
 For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.

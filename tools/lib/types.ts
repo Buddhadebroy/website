@@ -100,6 +100,8 @@ export interface ThemeOptions {
   dropAssets?: string[];
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
+  /** The site's own VuloForm form per page key, e.g. { "contact-us": 1 } = [vuloform id="1"]. Other pages: 0, chosen in the editor. */
+  forms?: Record<string, number>;
 }
 
 export interface SiteConfig {

@@ -241,13 +241,15 @@ export function writeGuide(site: string): string {
   const withForms = [...manifest.pages.map((p) => ({ title: p.title, path: join(out, p.file) })), { title: "Footer", path: join(patternsDir(site), "footer.html") }]
     .map((p) => ({ ...p, n: existsSync(p.path) ? (readFileSync(p.path, "utf8").match(/<!-- wp:vuloform\/form /g) ?? []).length : 0 }))
     .filter((p) => p.n);
+  const formOf = (path: string) =>
+    [...readFileSync(path, "utf8").matchAll(/<!-- wp:vuloform\/form \{"formId":(\d+)/g)].map((m) => (m[1] === "0" ? "choose in the sidebar" : `\`[vuloform id="${m[1]}"]\``)).join(", ");
   if (withForms.length) {
     h2("Forms (VuloForm)");
-    lines.push("Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form. The form design is the theme's `assets/vuloform/vuloform.css`, section **" + site + "** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).");
+    lines.push("Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **" + site + "** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).");
     lines.push("");
-    lines.push("| Where | VuloForm blocks |");
-    lines.push("|---|---|");
-    for (const p of withForms) lines.push(`| ${p.title} | ${p.n} |`);
+    lines.push("| Where | VuloForm blocks | Form |");
+    lines.push("|---|---|---|");
+    for (const p of withForms) lines.push(`| ${p.title} | ${p.n} | ${formOf(p.path)} |`);
     lines.push("");
   }
 

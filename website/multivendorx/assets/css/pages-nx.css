@@ -3116,6 +3116,14 @@ body.pg-features main .cta-band{padding:104px 0!important;border-top:0}
  body.pg-features main .cta-band{padding:72px 0!important}
 }
 
+/* Features: one feature per row; on wide screens the module, who uses it and the docs link sit on the right. */
+.pg-features .fl-list { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+@media (min-width: 1024px) {
+	.pg-features .fl-f:not([hidden]) { flex-direction: row; align-items: center; gap: 32px; padding: 24px 28px; }
+	.pg-features .fl-f .fl-fb { flex: 1 1 0; min-width: 0; }
+	.pg-features .fl-f .fl-fm { flex: 0 0 250px; align-self: stretch; align-content: center; padding: 0 0 0 28px; border-top: 0; border-left: 1px solid #e8ecf4; }
+}
+
 /* ---------- Release notes: sticky filter and version list on the left, one card per version on the right ---------- */
 .pg-release .wy2-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));max-width:860px;margin:44px auto 0;background:#fff;border:1px solid #e9e8f0;border-radius:8px;box-shadow:0 20px 48px -36px rgba(80,7,170,.45)}
 .pg-release .wy2-stats>div{padding:22px 16px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:4px}

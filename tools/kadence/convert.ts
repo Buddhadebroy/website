@@ -99,6 +99,8 @@ interface Shared {
   posts: Map<string, (el: Element) => boolean>;
   rowWidths: Map<string, RowWidths>;
   themeBlocks: Map<string, (el: Element) => string | undefined>;
+  /** Page key → VuloForm form id (site.config.ts theme.forms). */
+  forms?: Record<string, number>;
 }
 
 function context(scope: string, s: Shared, computed: Map<string, Computed>, page?: string): ConvertContext {
@@ -120,6 +122,7 @@ function context(scope: string, s: Shared, computed: Map<string, Computed>, page
     rowWidths: s.rowWidths,
     isPosts: page ? s.posts.get(page) : undefined,
     themeBlock: page ? s.themeBlocks.get(page) : undefined,
+    formId: page ? s.forms?.[page] : undefined,
   };
 }
 
@@ -252,6 +255,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     entries: [],
     inlineCss: new Map(),
     rowWidths,
+    forms: config.theme.forms,
     // Only the listed selectors (not data-graphic or aria-hidden, which matcher() also accepts).
     // Also a wrapper whose only element is the list (a copied site's graphic block around its blog list).
     posts: new Map(

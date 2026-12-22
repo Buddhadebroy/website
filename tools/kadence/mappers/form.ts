@@ -4,7 +4,7 @@
  *
  * The form keeps its box (a Kadence Section with the form's classes: card, padding, background) and its text
  * (heading, intro): only its controls (labels, inputs, fieldsets, buttons …) become ONE `vuloform/form` block, where
- * the first control was. Its form is chosen in the block's sidebar (formId 0 until then; GUIDE.md "Forms").
+ * the first control was. Its form is chosen in the block's sidebar (formId: site.config.ts theme.forms, else 0 until then; GUIDE.md "Forms").
  * The site's CSS for the controls is dropped (css.ts dropFormControlRules): the form's own classes and the classes of
  * the boxes around it that hold no other control are recorded here for that.
  */
@@ -28,7 +28,7 @@ export const isVuloformMark = (el: Element) => el.name === MARK;
 export function vuloformBlock(ctx: ConvertContext): string {
   ctx.stats.blocks++;
   ctx.forms = (ctx.forms ?? 0) + 1;
-  return `<!-- wp:vuloform/form {"formId":0} /-->`;
+  return `<!-- wp:vuloform/form {"formId":${ctx.formId ?? 0}} /-->`;
 }
 
 /**
