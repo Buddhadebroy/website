@@ -821,7 +821,7 @@
 .bxc .bx-k{display:inline-flex;align-items:center;gap:8px;margin-bottom:14px;font:500 11.5px/1 "Geist Mono",ui-monospace,monospace;letter-spacing:.08em;text-transform:uppercase;color:var(--acc)}
 .bxc .bx-k::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px color-mix(in srgb,var(--acc) 15%,transparent)}
 .bxc .bx-a span{display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:color-mix(in srgb,var(--acc) 12%,#fff);transition:transform .25s ease,background .25s ease,color .25s ease}
-.bxc .bx:hover .bx-a span{background:var(--acc);color:#fff;transform:translateX(3px)}
+.bxc .bx:hover .bx-a span{background-color:var(--acc);color:#fff;transform:translateX(3px)}
 .bxc .bx-h .rf-tag{display:none!important}
 .bxc .bx::after{background:radial-gradient(560px circle at var(--mx) var(--my),color-mix(in srgb,var(--acc) 11%,transparent),transparent 55%)}
 .bxc .bx-vis .bx-glow{opacity:.9;width:80%;height:70%}
@@ -1522,3 +1522,34 @@ html body .rf.nx>#top .btn-ghost{background:#fff!important}
 html body .rf.nx>#top .rf-wrap>.rf-h1 .hx-sel{margin-top:.13em!important}
 @media(min-width:981px){#top .hs-hub{width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:26px}#top .hs-hub svg{width:40px;height:40px}#top .hs-keep{top:280px}}
 @media(max-width:980px){#top .hs-mid{flex-direction:column;gap:22px;height:236px}}
+
+/* Under the hood: on hover the module's icon box fills with purple, so its white icon stays visible */
+#modules .rf-mxcard:hover .mc-ic{background:#5007aa;color:#fff}
+
+/* Moving in? graphic: the cards fill the whole frame (no empty lower half), larger text, the "complete" note sits on the card's lower edge */
+#migrate [data-mig]{font-size:2.6cqw!important}
+#migrate [data-src]{left:4%!important;width:29%!important;font-size:.92em!important}
+#migrate [data-src="0"]{top:14%!important}
+#migrate [data-src="1"]{top:43.5%!important}
+#migrate [data-src="2"]{top:auto!important;bottom:12%}
+#migrate .rf-card:has([data-row]){left:56%!important;top:14%!important;bottom:12%;width:40%!important;padding:1.1em 1.2em 1.5em!important;justify-content:space-between}
+#migrate [data-mh]{font-size:.72em!important}
+#migrate [data-mig] .rf-eb:nth-of-type(1){left:4%!important}
+#migrate [data-mig] .rf-eb:nth-of-type(2){left:56%!important}
+#migrate [data-row]{gap:.45em!important}
+#migrate [data-row]>div:first-child{font-size:.88em!important}
+#migrate [data-row]>div:last-child{height:.5em!important}
+#migrate [data-done]{left:auto!important;right:7%;top:auto!important;bottom:7%;width:auto!important;padding:.6em 1.1em!important;white-space:nowrap;z-index:3}
+@media(max-width:700px){
+ #migrate [data-mig]{aspect-ratio:560/440!important;font-size:3.3cqw!important}
+ #migrate [data-src]{width:33%!important}
+ #migrate .rf-card:has([data-row]),#migrate [data-mig] .rf-eb:nth-of-type(2){left:50%!important}
+ #migrate .rf-card:has([data-row]){width:46%!important;padding:.9em .9em 1.7em!important}
+ #migrate [data-done]{right:4%}
+}
+
+/* Home hero colours (22 December 2026): richer violet at the top, light behind the headline, a deeper panel so the white cards stand out. */
+html body .rf.nx>#top#top{background:radial-gradient(680px 330px at 50% 400px,rgba(255,255,255,.8),transparent),linear-gradient(180deg,#d6c8f7 0,#e6ddfb 230px,#f4effd 620px,#fff 90%)!important}
+#top#top .hs{background:radial-gradient(420px 320px at 50% 48%,rgba(93,34,213,.26),transparent 72%),linear-gradient(180deg,#e6ddfb,#d2c3f6);box-shadow:inset 0 0 0 1px rgba(255,255,255,.7),0 40px 80px -44px rgba(66,20,140,.5)}
+html body .rf.nx>#top#top .hx-sel{outline-color:#a98be8!important}
+html body .rf.nx>#top#top .hx-cur{background:#5007aa!important;color:#fff!important;-webkit-text-fill-color:#fff!important}

@@ -42,7 +42,7 @@ export default defineSite({
       src === "home"
         ? FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&family=Geist+Mono:wght@400;500&display=swap">\n' +
-          '<link rel="stylesheet" href="assets/css/home-ref.css?v=r140"><link rel="stylesheet" href="assets/css/home-nx.css?v=r140">\n'
+          '<link rel="stylesheet" href="assets/css/home-ref.css?v=r140"><link rel="stylesheet" href="assets/css/home-nx.css?v=r142">\n'
         : FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n' +
           '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r140"><link rel="stylesheet" href="assets/css/testimonials.css?v=r140">\n';
@@ -59,7 +59,7 @@ export default defineSite({
 <meta name="description" content="${desc}">
 <link rel="icon" href="assets/img/logo/favicon.png">
 <link rel="stylesheet" href="assets/css/mvx.css?v=r98">
-<link rel="stylesheet" href="assets/css/v2.css?v=r140">
+<link rel="stylesheet" href="assets/css/v2.css?v=r142">
 ${extra}</head>
 <body class="pg-${src}${pb}">
 ${ctx.read("icons.html")}
@@ -69,7 +69,7 @@ ${body}
 </main>
 ${ctx.read("footer.html")}
 <script src="assets/js/jquery-3.7.1.min.js"></script>
-<script src="assets/js/mvx.js?v=r109"></script>
+<script src="assets/js/mvx.js?v=r142"></script>
 </body>
 </html>
 `;
