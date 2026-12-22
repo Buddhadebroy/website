@@ -73,7 +73,9 @@ function items(nav: Element): Element[] {
   const isLink = (e: Element) => e.name === "a" || e.name === "button";
   // No list and hardly any links in the nav itself (VuloPilot: the logo, then <div class="vp-nav-links"> with the links
   // and buttons): the nav's items are the links of the first wrapper that holds several.
-  if (!list && visible(nav).filter(isLink).length < 2) {
+  // Not when the nav holds a "mega…" panel (MultiVendorX: <div class="item"> around each link): its wrappers with
+  // several links are the panels' own lists, so the panel's links would become the menu.
+  if (!list && visible(nav).filter(isLink).length < 2 && !findOne((e) => hasClass(e, /^mega/), nav.children, true)) {
     const wrap = findOne((e) => e.name !== "svg" && e.name !== "button" && e.name !== "a" && visible(e).filter(isLink).length >= 3, nav.children, true);
     if (wrap) return visible(wrap);
   }
