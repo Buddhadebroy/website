@@ -1074,3 +1074,6 @@ body.single-docs .betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6)
 /* Headings: the weight a brand's website CSS (layer "site") gives every h1-h6 does not count in a doc. "revert-layer" sets no
    weight itself: it leaves the site's own one (Customize -> Global -> Typography). */
 @layer site { .single-docs :is(.betterdocs-wrapper, .bd-related) :is(h1, h2, h3, h4, h5, h6) { font-weight: revert-layer; } }
+/* Bold text (b, strong, table heads): a step above the text around it, not the browser's heavy 700. In a heading: as the heading. */
+.single-docs :is(.betterdocs-wrapper, .bd-related) :is(b, strong, th) { font-weight: 500; }
+.single-docs :is(.betterdocs-wrapper, .bd-related) :is(h1, h2, h3, h4, h5, h6) :is(b, strong) { font-weight: inherit; }
