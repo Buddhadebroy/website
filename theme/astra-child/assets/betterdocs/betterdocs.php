@@ -102,6 +102,66 @@ $astra_child_betterdocs_inline = static function () {
 add_action( 'wp_print_styles', $astra_child_betterdocs_inline, 1000 );
 add_action( 'wp_print_footer_scripts', $astra_child_betterdocs_inline, 2 );
 
+/**
+ * The site's own typography (Customize -> Global -> Typography) as the docs' type variables: size, weight and line height of
+ * the text and of H1-H4, so a doc looks like the rest of that site. What a site has not set is left out (betterdocs.css has
+ * the default).
+ *
+ * @return string CSS.
+ */
+function astra_child_docs_type_css() {
+	if ( ! function_exists( 'astra_get_option' ) ) {
+		return '';
+	}
+	$weight = static function ( $value ) {
+		$value = 'normal' === $value ? '400' : ( 'bold' === $value ? '700' : (string) $value );
+		return preg_match( '/^([1-9]\d{2})(italic)?$/', $value, $m ) ? $m[1] : '';
+	};
+	$css      = array(
+		'desktop' => '',
+		'tablet'  => '',
+		'mobile'  => '',
+	);
+	$headings = $weight( astra_get_option( 'headings-font-weight' ) );
+	if ( $headings ) {
+		$css['desktop'] .= '--bd-w-heading:' . $headings . ';';
+	}
+	foreach ( array( 'body', 'h1', 'h2', 'h3', 'h4' ) as $tag ) {
+		$body = 'body' === $tag;
+		$size = (array) astra_get_option( 'font-size-' . $tag );
+		foreach ( array_keys( $css ) as $device ) {
+			$value = $size[ $device ] ?? '';
+			$unit  = $size[ $device . '-unit' ] ?? 'px';
+			$unit  = $unit ? $unit : 'px';
+			if ( is_numeric( $value ) && $value > 0 && in_array( $unit, array( 'px', 'rem' ), true ) ) {
+				$css[ $device ] .= '--bd-t-' . $tag . ':' . (float) $value . $unit . ';';
+			}
+		}
+		$w = $weight( astra_get_option( $body ? 'body-font-weight' : 'font-weight-' . $tag ) );
+		$w = $w || $body ? $w : $headings;
+		if ( $w ) {
+			$css['desktop'] .= '--bd-w-' . $tag . ':' . $w . ';';
+		}
+		// The line height without a unit, so it also fits the smaller sizes (a px line height is divided by the font size).
+		$extras = (array) astra_get_option( $body ? 'body-font-extras' : 'font-extras-' . $tag );
+		$line   = $extras['line-height'] ?? '';
+		if ( is_numeric( $line ) && $line > 0 ) {
+			if ( 'px' === ( $extras['line-height-unit'] ?? '' ) ) {
+				$px   = is_numeric( $size['desktop'] ?? '' ) && 'px' === ( $size['desktop-unit'] ?? 'px' ) ? (float) $size['desktop'] : 0;
+				$line = $px > 0 ? round( $line / $px, 3 ) : 0;
+			}
+			if ( $line >= 1 && $line <= 2.2 ) {
+				$css['desktop'] .= '--bd-l-' . $tag . ':' . (float) $line . ';';
+			}
+		}
+	}
+	$tablet = function_exists( 'astra_get_tablet_breakpoint' ) ? (int) astra_get_tablet_breakpoint() : 921;
+	$mobile = function_exists( 'astra_get_mobile_breakpoint' ) ? (int) astra_get_mobile_breakpoint() : 544;
+	return ( $css['desktop'] ? ':root{' . $css['desktop'] . '}' : '' )
+		. ( $css['tablet'] ? '@media (max-width:' . $tablet . 'px){:root{' . $css['tablet'] . '}}' : '' )
+		. ( $css['mobile'] ? '@media (max-width:' . $mobile . 'px){:root{' . $css['mobile'] . '}}' : '' );
+}
+
 // On documentation pages only (astra_child_is_docs_page()), after the brand's style.css (priority 30), so these rules
 // win over the plugin's own.
 add_action(
@@ -112,6 +172,7 @@ add_action(
 		}
 		$uri = get_stylesheet_directory_uri() . '/assets/betterdocs/';
 		wp_enqueue_style( 'astra-child-betterdocs', $uri . 'betterdocs.css', array(), (string) filemtime( __DIR__ . '/betterdocs.css' ) );
+		wp_add_inline_style( 'astra-child-betterdocs', astra_child_docs_type_css() );
 		wp_enqueue_script(
 			'astra-child-betterdocs',
 			$uri . 'betterdocs.js',

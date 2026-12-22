@@ -163,3 +163,25 @@
     true
   );
 })();
+
+/*
+ * Docs, "On this page": a heading that is hidden in the editor (Kadence/block visibility) is still in BetterDocs' contents list,
+ * its link goes nowhere, and BetterDocs marks it as the section being read all the time. Such headings leave the list.
+ * BetterDocs copies the list into the left column when it starts, so this also runs once everything is loaded.
+ */
+(function () {
+  if (!document.body.classList.contains("single-docs")) return;
+  function clean() {
+    document.querySelectorAll(".betterdocs-content .betterdocs-content-heading[id]").forEach(function (h) {
+      if (h.getClientRects().length) return;
+      document.querySelectorAll('.betterdocs-toc .toc-list a[href="#' + h.id + '"]').forEach(function (a) {
+        var li = a.closest("li");
+        if (li && !li.querySelector("ul, ol")) li.remove();
+      });
+      h.classList.remove("betterdocs-content-heading");
+    });
+  }
+  // The copy in the left column is made later: keep the hidden headings until then.
+  if (document.readyState === "complete") clean();
+  else window.addEventListener("load", clean);
+})();
