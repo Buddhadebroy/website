@@ -325,3 +325,106 @@ body.kit-page main .np-venn :is(.v, .v *, .kit-b, b) { font-family: Mulish, syst
 /* Home: the hero reaches up behind the header (its own -76px margin); the page's outer boxes cut that part off, which
    left a white strip beside the header. Only the sides stay clipped. */
 .pg-home .rf.nx.mvx-home-box, .pg-home .rf.nx.mvx-home-box > .kt-inside-inner-col { overflow-x: clip !important; overflow-y: visible !important; }
+
+
+/* Same as the website: page by page comparison, 22 December 2026 --------------------------------------------------- */
+
+/* The website's light purple (#ebe8fe): the mix with white alone came out pinkish. Still follows the brand colour. */
+:root:root { --brand-50: color-mix(in srgb, color-mix(in srgb, var(--ast-global-color-0, #5007aa), #4255ff) 11.3%, var(--ast-global-color-4, #fff)); --brand-100: var(--brand-50); }
+
+@layer kit {
+	/* Astra's and WordPress's own button shadow and table lines; the site CSS (layer "site") still sets its own. */
+	.kit-page main :is(button, .button) { box-shadow: none; }
+	.kit-page main .kit-tbl-t, .kit-page main .kit-tbl-t :is(thead, th, td) { border: 0; }
+	/* Columns take the height the site CSS gives them, not always the full row (empty space at the bottom of cards). */
+	.kt-inner-column-height-full:not(.kt-row-layout-row) > .wp-block-kadence-column { align-self: auto; }
+}
+
+/* Pricing plans: the "$" as on the website. */
+.np-price sup { top: 0; }
+
+/* The header bar's bottom line. */
+#page #masthead .ast-primary-header-bar { border-bottom: 1px solid color-mix(in srgb, var(--ast-global-color-7, #e7e3f3) 90%, transparent); }
+
+/* FAQ: one inner space (the site's own box added a second), the open item's line and shadow, the turned icon. */
+.kit-page main .kit-faq { --faq-expanded-border-color: var(--brand-100); --faq-expanded-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ast-global-color-0, #5007aa) 45%, transparent); --kit-faq-open-turn: 0deg; }
+.kit-page main .kit-faq .vulopilot-faq__item, .kit-page main .kit-faq .vulopilot-faq__answer p { padding: 0; }
+.kit-page main .kit-faq .vulopilot-faq__icon { transition: transform .3s, background .3s; }
+.kit-page main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon { transform: rotate(45deg); }
+/* Home: numbered questions with round icons. */
+.pg-home main .kit-faq { counter-reset: mvx-faq; --faq-question-font-size: 17px; --faq-question-line-height: 1.4; --faq-question-font-weight: 700; --faq-question-padding-top: 20px; --faq-question-padding-right: 20px; --faq-question-padding-bottom: 20px; --faq-question-padding-left: 20px; --faq-icon-size: 30px; --faq-icon-radius: 50%; --kit-faq-icon-font-size: 18px; --faq-answer-padding-left: 60px; --faq-answer-padding-right: 40px; --faq-answer-padding-bottom: 22px; --faq-answer-font-size: 15.5px; }
+.pg-home main .kit-faq .vulopilot-faq__item { counter-increment: mvx-faq; }
+.pg-home main .kit-faq .vulopilot-faq__question { gap: 16px; justify-content: flex-start; font-weight: 700 !important; }
+.pg-home main .kit-faq .vulopilot-faq__question::before { content: counter(mvx-faq, decimal-leading-zero); flex: none; width: 24px; color: #9ca3af; font: 400 13px/1.4 "Geist Mono", ui-monospace, monospace; }
+.pg-home main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__question::before { color: var(--ast-global-color-0, #5007aa); }
+.pg-home main .kit-faq .vulopilot-faq__icon { margin-left: auto; font-weight: 700; }
+.pg-home main .kit-faq :is(.vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Figtree, system-ui, sans-serif; }
+
+/* Home, "The store dashboard": the ticks at their full size. */
+.nx-checks .kb-svg-icon-wrap svg { box-sizing: border-box; width: 22px; height: 22px; padding: 4px; }
+
+/* Auction, rental and subscription playbooks: no line under the two example cards. */
+.rt-spec .cs, .rt-spec .cs > .kt-inside-inner-col { border-bottom: 0; }
+
+/* Search boxes: the line drawn as an inner shadow (the shared rule takes borders and outlines away). */
+.pg-compare .nc-q, .pg-features .fl-q, .fp-search { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ast-global-color-0, #5007aa) 9%, var(--ast-global-color-7, #e7e3f3)); }
+
+/* List of shortcodes: the space between the arguments. */
+.pg-shortcodes .sc-args code { line-height: 1.6; }
+.pg-shortcodes .mvx-sc-card-text { font-size: 13.5px; }
+
+/* Comparison pages: readable text on the white button, the video's caption size. */
+.pg-dokan .dv-cta .btn .kt-btn-inner-text { color: inherit; }
+.dk-vid .kit-small { font-size: 13.33px; }
+
+/* Forms: options in two columns and a full width button with the arrow. */
+.kit-page main .vuloform-wrap .vuloform-actions .vuloform-submit { flex: 1 1 100%; justify-content: center; gap: 8px; min-height: 41px; padding: 10px 20px; border-radius: 8px; font-size: 14.5px; font-weight: 600; }
+.kit-page main .vuloform-wrap .vuloform-submit::after { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; -webkit-mask: var(--mvx-go) center / contain no-repeat; mask: var(--mvx-go) center / contain no-repeat; }
+.kit-page main .vuloform-wrap { --mvx-go: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E"); }
+.kit-page main .vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-fieldset { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.kit-page main .vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-fieldset > :not(.vuloform-choice) { grid-column: 1 / -1; }
+.kit-page main .vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-choice { padding: 11px 12px; color: var(--ast-global-color-3, #2a2350); font-size: 14px; }
+@media (max-width: 720px) { .kit-page main .vuloform-wrap :is(.vuloform-field--checkboxes, .vuloform-field--radio) .vuloform-fieldset { grid-template-columns: 1fr; } }
+
+/* Blog cards: the website's corners and soft shadow. */
+.kit-page article.aba-card.aba-card, body article.aba-card.aba-card { border-radius: 8px; border-color: var(--ast-global-color-7, #e7e3f3); box-shadow: 0 1px 2px color-mix(in srgb, var(--ast-global-color-2, #120c34) 4%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--ast-global-color-2, #120c34) 12%, transparent); }
+
+
+/* ------------------------------------------------------------------------------------------------ Footer (ftn-)
+   Logo and social links, four link columns, "Our products", the large name behind the bottom line. One background, white and
+   one soft tone. */
+.ftn-top > .kt-inside-inner-col { display: grid; grid-template-columns: 210px repeat(4, auto) 262px; justify-content: space-between; align-items: stretch; }
+.ftn a, .ftn .kt-svg-icon-list-text a { color: color-mix(in srgb, var(--ast-global-color-4) 74%, var(--ast-global-color-3)); font-size: inherit; text-decoration: none; transition: color .2s; }
+.ftn a:hover, .ftn .kt-svg-icon-list-text a:hover { color: var(--ast-global-color-4); opacity: 1; }
+.ftn .kt-svg-icon-list-text { font-size: 15px; line-height: 1.55; }
+.ftn strong { color: var(--ast-global-color-4); font-weight: 600; }
+.ftn .ftr-logo img { width: auto; height: 34px; }
+.ftn .ftn-social { gap: 9px; margin: 0; padding: 0; border: 0; }
+.ftn .ftn-social .wp-social-link, .ftn .ftn-social .wp-social-link:hover { margin: 0; border: 1px solid color-mix(in srgb, var(--ast-global-color-4) 16%, transparent); border-radius: 10px; background: none; transform: none; transition: border-color .2s; }
+.ftn .ftn-social .wp-social-link:hover { border-color: color-mix(in srgb, var(--ast-global-color-4) 50%, transparent); }
+.ftn .ftn-social .wp-block-social-link-anchor { display: grid; place-items: center; width: 36px; height: 36px; padding: 0; color: var(--ast-global-color-4); }
+.ftn .ftn-social svg { width: 18px; height: 18px; fill: currentColor; }
+.ftn-prods > .kt-inside-inner-col { height: 100%; padding-left: 32px; border-left: 1px solid color-mix(in srgb, var(--ast-global-color-4) 10%, transparent); }
+.ftn .kit-ul { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.ftn .kit-ul li.kt-svg-icon-list-item-wrap { display: flex; margin: 0; }
+.ftn .ftn-list { gap: 0; }
+.ftn .ftn-list li.kt-svg-icon-list-item-wrap { padding: 10px 0; }
+.ftn .ftn-list li.kt-svg-icon-list-item-wrap ~ li { border-top: 1px solid color-mix(in srgb, var(--ast-global-color-4) 10%, transparent); }
+.ftn .ftn-list li.kt-svg-icon-list-item-wrap:first-of-type { padding-top: 0; }
+.ftn .ftn-list li.kt-svg-icon-list-item-wrap:last-of-type { padding-bottom: 0; }
+.ftn .ftn-list .kt-svg-icon-list-text a { display: block; flex: 1; position: relative; padding-right: 22px; font-size: 13px; line-height: 1.45; }
+.ftn-list strong { font-size: 15px; }
+.ftn-list a::after { content: "↗"; position: absolute; top: 50%; right: 0; font-size: 14px; opacity: .55; transform: translateY(-50%); }
+.ftn .ftn-word { margin: 44px 0 -24px; font-size: min(172px, 14.6vw); letter-spacing: -.045em; white-space: nowrap; user-select: none; }
+.ftn-bot { position: relative; }
+.ftn-bot > .kt-inside-inner-col { display: flex; flex-flow: row wrap; align-items: center; justify-content: space-between; gap: 12px 28px; }
+.ftn .ftn-legal { display: flex; flex-wrap: wrap; gap: 8px 22px; }
+@media (max-width: 1100px) {
+	.ftn-top > .kt-inside-inner-col { grid-template-columns: repeat(4, auto); row-gap: 40px; }
+	.ftn-brand, .ftn-prods { grid-column: 1 / -1; }
+	.ftn-prods > .kt-inside-inner-col { padding: 30px 0 0; border-left: 0; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-4) 10%, transparent); }
+}
+@media (max-width: 700px) {
+	.ftn-top > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; row-gap: 34px; }
+	.ftn .ftn-word { margin: 40px 0 -7px; }
+}
