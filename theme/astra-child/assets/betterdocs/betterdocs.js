@@ -27,6 +27,9 @@
 		}
 		var bottom = floats ? Math.max( 0, Math.round( el.getBoundingClientRect().bottom ) ) : 0;
 		root.style.setProperty( '--bd-top', bottom + 'px' );
+		// How much of that header lies over the docs: 0 when the page already leaves room for it.
+		var docs = document.querySelector( '.betterdocs-wrapper' ).getBoundingClientRect().top + window.scrollY;
+		root.style.setProperty( '--bd-pad', Math.max( 0, Math.round( bottom - docs ) ) + 'px' );
 	}
 
 	update();
@@ -119,4 +122,87 @@
 	} else {
 		run();
 	}
+} )();
+
+/*
+ * Doc page: the hero says when the doc was updated (BetterDocs prints it after the text, where it is hidden), the bar above
+ * "On this page" shows how far the doc is read, as in a blog post, and on phones a tap closes the panel with the docs.
+ */
+( () => {
+	const wrap = document.querySelector( '.single-docs .betterdocs-single-wrapper' );
+	if ( ! wrap ) {
+		return;
+	}
+
+	const text = wrap.querySelector( '.betterdocs-entry-content' );
+	const meta = wrap.querySelector( '.betterdocs-doc-meta-start' );
+	const date = wrap.querySelector( '.update-date' );
+	if ( meta && date && date.textContent.trim() ) {
+		const updated = document.createElement( 'span' );
+		updated.className = 'bd-doc-updated';
+		updated.textContent = date.textContent.trim();
+		meta.prepend( updated );
+	}
+	// The reading time, also on a site where BetterDocs' own is switched off (200 words a minute, as for blog posts).
+	if ( meta && text && ! wrap.querySelector( '.reading-time' ) ) {
+		const words = ( text.textContent.match( /\S+/g ) || [] ).length;
+		const time = document.createElement( 'span' );
+		time.className = 'reading-time';
+		time.textContent = `${ Math.max( 1, Math.ceil( words / 200 ) ) } min read`;
+		meta.append( time );
+	}
+
+	// Phones: "View Categories" opens a panel that BetterDocs only closes with the Escape key. A tap outside it does the same.
+	document.addEventListener( 'click', ( e ) => {
+		if ( e.target.classList && e.target.classList.contains( 'betterdocs-mobile-sidebar-wrapper' ) ) {
+			document.dispatchEvent( new KeyboardEvent( 'keydown', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true } ) );
+			document.dispatchEvent( new KeyboardEvent( 'keyup', { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true } ) );
+		}
+	} );
+
+	// --bd-stick: the bottom edge of a header that stays on screen while scrolling (fixed or sticky), so "On this page" stops below it.
+	const mast = document.getElementById( 'masthead' );
+	const bars = mast ? [ mast, ...mast.querySelectorAll( '#ast-desktop-header, #ast-mobile-header, .main-header-bar-wrap, .main-header-bar' ) ] : [];
+	const stick = () => {
+		if ( window.scrollY < 200 ) {
+			return;
+		}
+		const bottom = bars.reduce( ( most, el ) => {
+			const r = el.getBoundingClientRect();
+			return /fixed|sticky/.test( getComputedStyle( el ).position ) && r.height && r.top < 60 ? Math.max( most, r.bottom ) : most;
+		}, 0 );
+		document.documentElement.style.setProperty( '--bd-stick', `${ Math.round( bottom ) }px` );
+	};
+
+	const toc = wrap.querySelector( '.betterdocs-sidebar :is(.sticky-toc-container, .layout3-toc-container)' );
+	// A layout with a sidebar on each side: the table of contents goes to the left one, above the list of docs.
+	const left = wrap.querySelector( '.betterdocs-full-sidebar-left' );
+	if ( toc && left && ! left.contains( toc ) && window.matchMedia( '(min-width: 901px)' ).matches ) {
+		left.append( toc );
+	}
+	if ( ! toc || ! text ) {
+		return;
+	}
+	const bar = document.createElement( 'div' );
+	bar.className = 'bd-doc-progress';
+	bar.setAttribute( 'aria-hidden', 'true' );
+	bar.innerHTML = '<i></i>';
+	toc.prepend( bar );
+	let waiting = false;
+	const update = () => {
+		waiting = false;
+		stick();
+		const r = text.getBoundingClientRect();
+		const done = Math.min( 1, Math.max( 0, ( window.innerHeight - r.top ) / ( r.height || 1 ) ) );
+		bar.firstChild.style.width = `${ ( done * 100 ).toFixed( 1 ) }%`;
+	};
+	const queue = () => {
+		if ( ! waiting ) {
+			waiting = true;
+			requestAnimationFrame( update );
+		}
+	};
+	window.addEventListener( 'scroll', queue, { passive: true } );
+	window.addEventListener( 'resize', queue );
+	update();
 } )();

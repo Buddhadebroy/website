@@ -186,3 +186,71 @@ add_action(
 	},
 	35
 );
+
+/*
+ * "Keep reading" after a doc: up to three other docs, those of the same category first. Every brand;
+ * the look is in betterdocs.css (.bd-related).
+ */
+add_action(
+	'astra_content_after',
+	static function () {
+		if ( ! is_singular( 'docs' ) ) {
+			return;
+		}
+		$id   = get_queried_object_id();
+		$args = array(
+			'post_type'      => 'docs',
+			'post_status'    => 'publish',
+			'posts_per_page' => 3,
+			'has_password'   => false,
+			'no_found_rows'  => true,
+			'fields'         => 'ids',
+		);
+		$cats = wp_get_post_terms( $id, 'doc_category', array( 'fields' => 'ids' ) );
+		$ids  = array();
+		if ( $cats && ! is_wp_error( $cats ) ) {
+			$same = array(
+				'post__not_in' => array( $id ), // phpcs:ignore WordPressVIPMinimum.Performance.WPQueryParams -- one doc.
+				'tax_query'    => array( // phpcs:ignore WordPress.DB.SlowDBQuery -- three docs.
+					array(
+						'taxonomy' => 'doc_category',
+						'terms'    => $cats,
+					),
+				),
+			);
+			$ids  = get_posts( $args + $same );
+		}
+		if ( count( $ids ) < 3 ) {
+			$ids = array_merge( $ids, get_posts( array_merge( $args, array( 'posts_per_page' => 3 - count( $ids ), 'post__not_in' => array_merge( array( $id ), $ids ) ) ) ) );
+		}
+		if ( ! $ids ) {
+			return;
+		}
+		$home = get_post_type_archive_link( 'docs' );
+		echo '<section class="bd-related"><div class="bd-related-in"><div class="bd-related-head"><h2>' . esc_html__( 'Keep reading', 'astra-child' ) . '</h2>';
+		if ( $home ) {
+			echo '<a href="' . esc_url( $home ) . '">' . esc_html__( 'All docs', 'astra-child' ) . ' <span aria-hidden="true">→</span></a>';
+		}
+		echo '</div><div class="bd-related-cards">';
+		foreach ( $ids as $doc ) {
+			$terms = get_the_terms( $doc, 'doc_category' );
+			$text  = has_excerpt( $doc ) ? get_the_excerpt( $doc ) : '';
+			// No excerpt written: the doc's first paragraph (its content starts with a heading).
+			if ( '' === $text && preg_match_all( '#<p\b[^>]*>(.*?)</p>#is', (string) get_post_field( 'post_content', $doc ), $m ) ) {
+				$text = (string) current( array_filter( array_map( static fn( $p ) => trim( wp_strip_all_tags( strip_shortcodes( $p ) ) ), $m[1] ) ) );
+			}
+			$minutes = astra_child_reading_minutes( $doc );
+			echo '<a class="bd-related-card" href="' . esc_url( get_permalink( $doc ) ) . '">';
+			if ( $terms && ! is_wp_error( $terms ) ) {
+				echo '<i>' . esc_html( $terms[0]->name ) . '</i>';
+			}
+			echo '<b>' . esc_html( get_the_title( $doc ) ) . '</b>';
+			if ( '' !== $text ) {
+				echo '<span>' . esc_html( wp_trim_words( $text, 18 ) ) . '</span>';
+			}
+			/* translators: %d: minutes */
+			echo '<small>' . esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'astra-child' ), $minutes ) ) . '</small></a>';
+		}
+		echo '</div></div></section>';
+	}
+);
