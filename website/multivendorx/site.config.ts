@@ -45,7 +45,7 @@ export default defineSite({
           '<link rel="stylesheet" href="assets/css/home-ref.css?v=r98"><link rel="stylesheet" href="assets/css/home-nx.css?v=r121">\n'
         : FONTS +
           '<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap">\n' +
-          '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r98"><link rel="stylesheet" href="assets/css/testimonials.css?v=r98">\n';
+          '<link rel="stylesheet" href="assets/css/pages-gen.css?v=r98"><link rel="stylesheet" href="assets/css/pages-nx.css?v=r99"><link rel="stylesheet" href="assets/css/testimonials.css?v=r98">\n';
     const pb = src === "wcfm" ? " pg-dokan" : src === "b2b" ? " pg-playbook" : ["booking", "rental", "subscription", "auction"].includes(src) ? " pg-niche" : "";
     if (pb === " pg-playbook") extra += '<link rel="stylesheet" href="assets/css/mkt.css?v=r98">\n';
     if (src === "affiliates") extra += '<link rel="stylesheet" href="assets/css/affiliates.css?v=r98">\n';
