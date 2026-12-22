@@ -69,3 +69,53 @@ add_filter(
 		return $items;
 	}
 );
+
+/* Menu links: the addresses replaced in the content (brand.json "links" → "replace") are replaced in the menus too. */
+add_filter(
+	'nav_menu_link_attributes',
+	static function ( $atts ) {
+		$replace = (array) ( astra_child_links()['replace'] ?? array() );
+		$href    = trim( (string) ( $atts['href'] ?? '' ) );
+		if ( isset( $replace[ $href ] ) ) {
+			$atts['href'] = astra_child_link_url( $replace[ $href ] );
+		}
+		return $atts;
+	}
+);
+
+/* Single links with a missing or wrong address: page or post slug => link text => ( the address it has now, the right one ). */
+add_filter(
+	'the_content',
+	static function ( $html ) {
+		$fixes = array(
+			'list-of-shortcodes' => array( 'Hire Experts!' => array( '/support/', '/custom-development/' ) ),
+			'contact-us'         => array( 'Hire Experts' => array( '/support/', '/custom-development/' ) ),
+			'work-board'         => array( 'Store Deactivation documentation' => array( '/docs/knowledgebase/coupon-management/', '/docs/knowledgebase/vendor-account-deactivation-flow/' ) ),
+			'etsy-airbnb-fiverr-which-marketplace-model-should-you-actually-build' => array( 'Build Your Marketplace with MultiVendorX' => array( '', '/pricing/' ) ),
+		);
+		$list  = $fixes[ (string) get_post_field( 'post_name', get_the_ID() ) ] ?? array();
+		if ( ! $list || ! is_string( $html ) ) {
+			return $html;
+		}
+		$out = preg_replace_callback(
+			'#<a\b[^>]*>(?:(?!</a>).)*</a>#s',
+			static function ( $m ) use ( $list ) {
+				$text = trim( wp_strip_all_tags( $m[0] ) );
+				if ( ! isset( $list[ $text ] ) ) {
+					return $m[0];
+				}
+				$tag = new WP_HTML_Tag_Processor( $m[0] );
+				$tag->next_tag( 'a' );
+				$href = str_replace( untrailingslashit( home_url() ), '', (string) $tag->get_attribute( 'href' ) );
+				if ( $href !== $list[ $text ][0] ) {
+					return $m[0]; // Changed in the editor: that link wins.
+				}
+				$tag->set_attribute( 'href', home_url( $list[ $text ][1] ) );
+				return $tag->get_updated_html();
+			},
+			$html
+		);
+		return null === $out ? $html : $out;
+	},
+	10000
+);

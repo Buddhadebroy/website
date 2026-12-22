@@ -2096,10 +2096,13 @@ ul.mixl b{font-size:15px;color:var(--ink)}
 /* one weight scale for every mega menu (match home: 600 titles/labels, 400 body) */
 .mega h6,.mm-i b,.mm-foot b,.mm-foot em,.mr-i b,.mr-feat b{font-weight:600!important}
 .mega-in small,.mega-in p,.mega-in span:not(.pill){font-weight:400}
-/* one grid: header bar edges line up with page content (home .rf-wrap and inner .wrap both 1180 with 32px gutters) */
-.wrap{max-width:1180px}
-.hdr{padding-left:32px;padding-right:32px}
-.hdr-bar{max-width:1116px}
+/* one grid, the same as Notifima: 1240px with 28px gutters = 1184px of content. Header bar edges line up with page content
+   (home .rf-wrap and inner .wrap). Change it here only. */
+:root{--max:1240px;--gutter:28px;--content:1184px}
+.wrap{max-width:var(--max)}
+@media(min-width:721px){.wrap{padding-left:var(--gutter);padding-right:var(--gutter)}}
+.hdr{padding-left:var(--gutter);padding-right:var(--gutter)}
+.hdr-bar{max-width:var(--content)}
 @media(max-width:760px){.hdr{padding-left:18px;padding-right:18px}}
 /* tighter section rhythm, whole site */
 section.nx-sec:not(.nx-prod),section.rf-live.mg{padding-top:80px!important;padding-bottom:80px!important}
@@ -2311,7 +2314,7 @@ body:not(.pg-home) main .cta-band{padding:72px 0!important}
 
 /* Trust strip (src/parts/trust.html): proof on the left, "Works with" + partner logos on the right. Same on every page. */
 .tw-trust{padding:8px 0 40px;position:relative;z-index:2}
-.tw-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;background:#fff;border:1px solid #e9e8f0;border-radius:8px;padding:22px 28px;box-shadow:0 24px 48px -36px rgba(80,7,170,.4);max-width:1116px;margin:0 auto}
+.tw-card{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:20px 40px;background:#fff;border:1px solid #e9e8f0;border-radius:8px;padding:22px 28px;box-shadow:0 24px 48px -36px rgba(80,7,170,.4);max-width:var(--content);margin:0 auto}
 .tw-proof{display:flex;align-items:center;gap:14px;padding-right:40px;border-right:1px solid #ecebf3}
 .tw-av{display:flex;flex:none}
 .tw-av i{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:700;color:#fff;border:2px solid #fff;margin-left:-9px;background:#5007aa}

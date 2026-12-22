@@ -301,7 +301,7 @@ function astra_child_blog_posts_page_attrs() {
 /** The theme's blog lists (templates/archive-post.php): the page's own query, in the Customizer's design. */
 function astra_child_blog_archive_list() {
 	global $wp_query;
-	$blog = (int) get_option( 'page_for_posts' ) ? get_permalink( (int) get_option( 'page_for_posts' ) ) : home_url( '/' );
+	$blog = astra_child_blog_url();
 	return astra_child_blog_render_list(
 		astra_child_blog_posts_page_attrs() + array(
 			'template'   => '',
