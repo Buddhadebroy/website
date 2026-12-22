@@ -1,6 +1,6 @@
 # MultiVendorX: install guide
 
-Built 2026-12-14 08:03 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
+Built 2026-12-22 07:16 UTC. The page code is in this folder (`theme/kadence-code/multivendorx/`):
 
 | What | File |
 |---|---|
@@ -159,7 +159,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 5 | Every seller gets a dashboard of their own. | `nx-sec nx-prod` | `home-7` | yes |
 | 6 | One plugin. Any kind of marketplace. | `nx-sec bxs bxc` | `home-8`, `home-9`, `home-10`, `home-11`, `home-12`, `home-13` | yes |
 | 7 | 56 modules. Switch on only what you need. | `nx-sec` | – | – |
-| 8 | Switch from Dokan, WCFM or WC Vendors. Bring everything. | `rf-live mg mvx-home-rf-live-2` | `home-14` | – |
+| 8 | Switch from Dokan, WCFM or WC Vendors. Bring everything. | `rf-live mg mvx-home-rf-live-2` | `home-14` | yes |
 | 9 | Start free. Upgrade when it pays. | `nx-sec nx-tint` | – | – |
 | 10 | ↺ shared pattern: **Loved by people who run marketplaces.** (edit in Appearance → Patterns) | – | – | – |
 | 11 | Marketplace insights & strategies. | `nx-sec nx-tint` | – | – |
@@ -217,7 +217,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 15 | Sellers or bidders first? Sellers. Nobody bids on an empty auction. | `sec` | – | yes |
 | 16 | Grow | `np-stage` | – | yes |
 | 17 | Where does the money come from? Bidders who come back every week. | `sec` | `auction-marketplace-5` | yes |
-| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `auction-marketplace-6`, `auction-marketplace-7`, `auction-marketplace-8`, `auction-marketplace-9` | – |
+| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `auction-marketplace-6`, `auction-marketplace-7`, `auction-marketplace-8`, `auction-marketplace-9` | yes |
 | 19 | What should you track? Lots that sell, not likes. | `sec` | – | yes |
 | 20 | Selling things people compete for? Then this playbook is for you. | `sec white` | – | yes |
 | 21 | ↺ shared pattern: **What if you get stuck? Help is hours away, not days.** (edit in Appearance → Patterns) | – | – | – |
@@ -279,7 +279,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 14 | Providers or customers first? Providers. Nobody books an empty calenda | `sec` | – | yes |
 | 15 | Grow | `np-stage` | – | yes |
 | 16 | Where does the money come from? The second booking. | `sec` | `booking-marketplace-9` | yes |
-| 17 | Can this actually pay? Do the maths yourself. | `sec white` | `booking-marketplace-10`, `booking-marketplace-11`, `booking-marketplace-12`, `booking-marketplace-13` | – |
+| 17 | Can this actually pay? Do the maths yourself. | `sec white` | `booking-marketplace-10`, `booking-marketplace-11`, `booking-marketplace-12`, `booking-marketplace-13` | yes |
 | 18 | What should you track? Slots, not likes. | `sec white` | – | yes |
 | 19 | Selling time, not things? Then this playbook is for you. | `sec white` | – | yes |
 | 20 | ↺ shared pattern: **What if you get stuck? Help is hours away, not days.** (edit in Appearance → Patterns) | – | – | – |
@@ -472,7 +472,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 15 | Owners or renters first? Owners. Nobody rents from an empty shelf. | `sec` | – | yes |
 | 16 | Grow | `np-stage` | – | yes |
 | 17 | Where does the money come from? The second rental. | `sec` | `rental-marketplace-5` | yes |
-| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `rental-marketplace-6`, `rental-marketplace-7`, `rental-marketplace-8`, `booking-marketplace-13` | – |
+| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `rental-marketplace-6`, `rental-marketplace-7`, `rental-marketplace-8`, `booking-marketplace-13` | yes |
 | 19 | What should you track? Idle listings, not likes. | `sec` | – | yes |
 | 20 | Renting out things, not time? Then this playbook is for you. | `sec white` | – | yes |
 | 21 | ↺ shared pattern: **What if you get stuck? Help is hours away, not days.** (edit in Appearance → Patterns) | – | – | – |
@@ -501,7 +501,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 15 | Sellers or subscribers first? Sellers. Nobody subscribes to an empty s | `sec` | – | yes |
 | 16 | Grow | `np-stage` | – | yes |
 | 17 | Where does the money come from? Subscribers who stay. | `sec` | `subscription-marketplace-5` | yes |
-| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `subscription-marketplace-6`, `subscription-marketplace-7`, `subscription-marketplace-8`, `booking-marketplace-13` | – |
+| 18 | Can this actually pay? Do the maths yourself. | `sec white` | `subscription-marketplace-6`, `subscription-marketplace-7`, `subscription-marketplace-8`, `booking-marketplace-13` | yes |
 | 19 | What should you track? Who's still subscribed, not likes. | `sec` | – | yes |
 | 20 | Selling things people buy every month? Then this playbook is for you. | `sec white` | – | yes |
 | 21 | ↺ shared pattern: **What if you get stuck? Help is hours away, not days.** (edit in Appearance → Patterns) | – | – | – |

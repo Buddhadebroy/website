@@ -200,7 +200,10 @@ export function astraHeader(
   const linkish = (e: Element) => e.name === "a" || e.name === "button";
   const kids = (e: Element) => e.children.filter(isElement).filter((x) => x.attribs["aria-hidden"] !== "true");
   const menuEl =
-    !findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false) && kids(nav).filter(linkish).length < 2
+    !findOne((e) => e.name === "ul" || e.name === "ol", nav.children, false) &&
+    kids(nav).filter(linkish).length < 2 &&
+    // Same rule as items() in navigation.ts: with "mega…" panels in the nav, the wrapper found would be a panel's own list.
+    !findOne((e) => classList(e).some((x) => /^mega/.test(x)), nav.children, true)
       ? (findOne((e) => e.name !== "svg" && !linkish(e) && kids(e).filter(linkish).length >= 3, nav.children, true) ?? nav)
       : nav;
   let bar = (menuEl.parent as Element) ?? hdr;
