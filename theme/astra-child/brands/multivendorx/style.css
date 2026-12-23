@@ -249,8 +249,7 @@ body.kit-page main .np-h .np-n > i { font-family: inherit; }
 	.bxc .bx-5 .bx-tx { flex-basis: 48px; }
 }
 
-/* Home: plain white bar above the header, and a solid white header. */
-.pg-home .ast-above-header-bar { background: var(--ast-global-color-4, #fff); }
+/* Home: a solid white header (the bar above it: "Top bar" below). */
 .pg-home #page .ast-primary-header-bar { background-color: var(--ast-global-color-4, #fff); }
 
 /* Account icon: the site's outline icon. */
@@ -582,3 +581,91 @@ body:not(.kit-page) #ast-desktop-header .main-header-menu .dropdown-menu-toggle 
 .mm-mk .mm-foot .kit-em .kb-svg-icon-wrap { display: flex; margin: 0; transition: transform .25s; }
 .mm-mk .mm-foot:is(:hover, :focus-within) .kit-em > .kt-inside-inner-col { background: var(--ast-global-color-1); }
 .mm-mk .mm-foot:is(:hover, :focus-within) .kit-em .kb-svg-icon-wrap { transform: translateX(3px); }
+
+/* Pricing, "Show the full comparison": the arrow turns up while the table is open, as on the website. */
+.pg-pricing .pr-more [data-expand] { cursor: pointer; }
+.pg-pricing .pr-more [data-expand] svg { transition: transform .35s cubic-bezier(.33, 1, .68, 1); }
+.pg-pricing .pr-more [data-expand][aria-expanded="true"] svg { transform: rotate(180deg); }
+/* The opened table: the same space above it as on the website. */
+.pg-pricing #fullcmp.pr-full > .kt-inside-inner-col { padding-top: 20px; }
+
+/* Top bar: light violet, 48px high, dark text, the link as a button. */
+#page #masthead .ast-above-header-bar.ast-above-header { min-height: 48px; border-bottom: 1px solid color-mix(in srgb, var(--ast-global-color-0) 12%, var(--ast-global-color-4)); background: linear-gradient(90deg, color-mix(in srgb, var(--kit-color-5) 20%, var(--ast-global-color-4)), color-mix(in srgb, var(--kit-color-5) 9%, var(--ast-global-color-4)) 50%, color-mix(in srgb, var(--kit-color-5) 20%, var(--ast-global-color-4))); color: var(--ast-global-color-3); font-size: 14px; }
+#page #masthead .ast-above-header-bar .wrap { height: 48px; gap: 14px; }
+#page #masthead .ast-above-header-bar .site-above-header-wrap { min-height: 48px; }
+#page #masthead .ast-above-header-bar b { color: var(--ast-global-color-2); font-weight: 700; }
+#page #masthead .ast-above-header-bar .tb-s { color: color-mix(in srgb, var(--ast-global-color-3) 85%, transparent); }
+#page #masthead .ast-above-header-bar .fb { width: 26px; height: 26px; background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
+#page #masthead .ast-above-header-bar .fb svg.i { width: 15px; height: 15px; fill: currentColor; }
+#page #masthead .ast-above-header-bar a { padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--ast-global-color-0) 22%, var(--ast-global-color-4)); background: var(--ast-global-color-4); color: var(--ast-global-color-0); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
+#page #masthead .ast-above-header-bar a:is(:hover, :focus-visible) { border-color: var(--ast-global-color-0); background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
+#page #masthead .ast-above-header-bar a svg.i { transition: transform .25s; }
+#page #masthead .ast-above-header-bar a:hover svg.i { transform: translateX(3px); }
+#page #masthead { top: -49px; }
+
+/* Resources mega menu: the blog post's picture. */
+.mr-feat .mr-img { margin: 0 0 10px; }
+.mr-feat .mr-img img { display: block; width: 100%; height: auto; border-radius: 6px; }
+
+/* Home, "Under the hood": larger text in the module cards. */
+#modules .mc-n { font-size: 18px; }
+#modules .mc-c { font-size: 14px; }
+#modules .mc-d { font-size: 16px; line-height: 1.55; }
+#modules .mc-m .mc-tag { font-size: 13px; }
+
+/* Home, "Each module is one switch.": text 35%, from the top; the whole picture beside it. */
+#modules .nx-admin2 > .kt-inside-inner-col { align-items: start; }
+@media (min-width: 900px) { #modules .nx-admin2 > .kt-inside-inner-col { grid-template-columns: 35% minmax(0, 1fr); } }
+#modules .mvx-nx-sec-box-21 { max-height: none; }
+
+/* Home on phones: the hero starts right below the top bar (a thin white line showed between them). */
+@media (max-width: 767px) { .pg-home #content { margin-top: -4px; } }
+
+/* Home, "Marketplace types": larger drawings that fill their area (no empty space above the text), larger text and
+   tags, and the "+2 more" tag opens the rest of the list. */
+#types .nh-p{font-size:19px}
+#types .bx .bx-k{font-size:13px;margin-bottom:14px}
+#types .bx .bx-h h3{font-size:26px}
+#types .bx:is(.bx-0,.bx-5) .bx-h h3{font-size:34px}
+#types .bx .bx-tx p{font-size:17px}
+#types .bx:is(.bx-0,.bx-5) .bx-tx p{font-size:18px}
+#types .bx .bx-chips{gap:8px;margin-top:16px}
+#types .bx .bx-chips li{font-size:15px;line-height:1.4;padding:7px 14px}
+#types .bx:is(.bx-0,.bx-5) .bx-chips li{font-size:16px;padding:8px 15px}
+#types .bx .bx-a, #types .bx .bx-a .kt-btn-inner-text{font-size:16px}
+#types .bx .bx-chips .bx-x{display:none}
+#types .bx .bx-chips.is-open .bx-x{display:flex}
+@media (scripting:none){#types .bx .bx-chips .bx-x{display:flex}#types .bx .bx-chips .bx-more{display:none}}
+#types .bx .bx-chips .bx-more{padding:0;background:none;border:0}
+#types .bx .bx-more button{all:unset;box-sizing:border-box;display:block;padding:7px 14px;border-radius:8px;background:color-mix(in srgb,var(--acc) 10%,var(--ast-global-color-4));color:var(--acc);font:inherit;font-weight:600;cursor:pointer;transition:background .2s}
+#types .bx .bx-more button:hover{background:color-mix(in srgb,var(--acc) 18%,var(--ast-global-color-4))}
+#types .bx .bx-more button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#types .bx:not(.bx-0):not(.bx-5) .bx-vis{display:flex!important;justify-content:center;align-items:flex-start;height:auto!important;min-height:0!important;padding:26px 0 24px!important}
+#types .bx:not(.bx-0):not(.bx-5) .bx-stage{position:relative!important;left:auto!important;top:auto!important;flex:none;width:474px;zoom:.7}
+#types .bx:not(.bx-0):not(.bx-5) .tv-win{height:344px;display:flex;flex-direction:column}
+#types .bx:not(.bx-0):not(.bx-5) .tv-body{flex:1;display:grid;align-items:center}
+#types .bx:is(.bx-2,.bx-3,.bx-4) .tv-pic{aspect-ratio:auto;height:252px}
+#types .bx-3 .tv-body{padding-top:14px;padding-bottom:14px}
+#types .bx-3 .tv-cur{margin-bottom:6px}
+#types .bx-3 .tv-bids{gap:3px}
+#types .bx-3 .tv-bids>span:not(.tv-btn){padding:7px 10px}
+#types .bx-3 .tv-btn{margin-top:6px}
+#types .bx-1 .tv-dn{row-gap:24px;margin-top:14px}
+#types .bx-1 .tv-dn span{padding:10px 0}
+#types .bx-1 .tv-slots>span{padding:18px 14px}
+#types .bx-1 .tv-body{align-items:start}
+@media(min-width:1021px){#types .bx-0 .bx-stage [style*="aspect-ratio"]{aspect-ratio:3/5!important}}
+#types .bx:not(.bx-0):not(.bx-5) .bx-tx{padding-top:4px}
+@media(min-width:1021px) and (max-width:1200px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.58}}
+@media(min-width:701px) and (max-width:1020px){#types .bx-0 .bx-tx{padding-top:32px}}
+@media(min-width:701px) and (max-width:780px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.6}}
+@media(max-width:700px){
+#types .nh-p{font-size:17px}
+#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.66}
+#types .bx .bx-h h3{font-size:24px}
+#types .bx:is(.bx-0,.bx-5) .bx-h h3{font-size:28px}
+#types .bx:is(.bx-0,.bx-5) .bx-tx p{font-size:17px}
+#types .bx:is(.bx-0,.bx-5) .bx-chips li{font-size:15px;padding:7px 14px}
+}
+@media(max-width:359px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.56}}
+/* end Marketplace types */

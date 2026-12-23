@@ -112,7 +112,9 @@
 		};
 		for ( var k = 0; k < document.styleSheets.length; k++ ) {
 			var sheet = document.styleSheets[ k ];
-			if ( ! sheet.href || sheet.href.indexOf( '/brands/' ) === -1 ) {
+			// The brand's files, and its style.css (printed inline, inc/setup.php).
+			var own = sheet.ownerNode && 'astra-child-brand-canvas-inline-css' === sheet.ownerNode.id;
+			if ( ! own && ( ! sheet.href || sheet.href.indexOf( '/brands/' ) === -1 ) ) {
 				continue;
 			}
 			try {

@@ -44,10 +44,16 @@
 			wp.compose.createHigherOrderComponent( function ( BlockListBlock ) {
 				return function ( props ) {
 					var a = props.attributes && props.attributes.kitAttrs;
-					if ( ! a || 'object' !== typeof a || ! Object.prototype.hasOwnProperty.call( a, 'hidden' ) ) {
+					var add = a && 'object' === typeof a && Object.prototype.hasOwnProperty.call( a, 'hidden' ) ? ' kit-hidden' : '';
+					// The block's HTML anchor is not printed in the editor: as a class, for the site CSS written for "#anchor".
+					var anchor = props.attributes && props.attributes.anchor;
+					if ( anchor && /^[\w-]+$/.test( anchor ) ) {
+						add += ' kit-id-' + anchor;
+					}
+					if ( ! add ) {
 						return wp.element.createElement( BlockListBlock, props );
 					}
-					return wp.element.createElement( BlockListBlock, Object.assign( {}, props, { className: ( ( props.className || '' ) + ' kit-hidden' ).trim() } ) );
+					return wp.element.createElement( BlockListBlock, Object.assign( {}, props, { className: ( ( props.className || '' ) + add ).trim() } ) );
 				};
 			}, 'kitHidden' )
 		);

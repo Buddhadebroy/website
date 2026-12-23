@@ -1260,8 +1260,6 @@ html body .hx-flow.hf-on .hx-stage .hf-steps li:nth-child(3){animation:hf-st3 9s
  .hx-flow .rf-dgi>.rf-card:nth-child(9)>div:first-child span :is(br,span){display:none!important}
 }
 /* hero, colours only: same content and graphic. White page and a soft glow behind the graphic; "Start free" is the only solid button */
-.pg-home .topbar{background:#fff!important;border-bottom:1px solid #ececf3!important}
-.pg-home .topbar a{background:none!important;border:0!important;box-shadow:none!important;color:#1f1b3e!important}
 .pg-home .hdr-bar{background:#fff!important;border-color:#e9e6f2!important;box-shadow:0 14px 34px -26px rgba(48,8,110,.35)!important}
 .rf.nx>#top{background:radial-gradient(620px 520px at 78% 50%,rgba(150,105,245,.20),transparent 72%),radial-gradient(420px 340px at 95% 22%,rgba(255,93,80,.13),transparent 72%),radial-gradient(560px 420px at 4% 8%,rgba(150,105,245,.10),transparent 72%),#fff!important}
 #top>div[aria-hidden]{display:none}
@@ -1526,3 +1524,65 @@ html body .rf.nx>#top .rf-wrap>.rf-h1 .hx-sel{margin-top:.13em!important}
  #migrate .rf-card:has([data-row]){width:46%!important;padding:.9em .9em 1.7em!important}
  #migrate [data-done]{right:4%}
 }
+
+/* "Under the hood": larger text in the module cards. */
+#modules .mc-n{font-size:18px}
+#modules .mc-c{font-size:14px}
+#modules .mc-d{font-size:16px;line-height:1.55}
+#modules .mc-m .mc-tag{font-size:13px}
+
+/* "Each module is one switch.": text 35%, from the top; the whole picture beside it. */
+#modules .nx-admin2{grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){#modules .nx-admin2{grid-template-columns:35% minmax(0,1fr)}}
+#modules .nx-ad-h{margin:0;color:#1f1b3e;font-size:36px;line-height:1.15;font-weight:700;letter-spacing:-.02em}
+#modules .nx-ad-p{margin:0;color:#4b4f63;font-size:18px;line-height:1.6}
+@media(max-width:1024px){#modules .nx-ad-h{font-size:32px}#modules .nx-ad-p{font-size:17px}}
+@media(max-width:767px){#modules .nx-ad-h{font-size:28px}#modules .nx-ad-p{font-size:16px}}
+
+/* Home, "Marketplace types": larger drawings that fill their area (no empty space above the text), larger text and
+   tags, and the "+2 more" tag opens the rest of the list. */
+#types .nh-p{font-size:19px}
+#types .bx .bx-k{font-size:13px;margin-bottom:14px}
+#types .bx .bx-h h3{font-size:26px}
+#types .bx:is(.bx-0,.bx-5) .bx-h h3{font-size:34px}
+#types .bx .bx-tx p{font-size:17px}
+#types .bx:is(.bx-0,.bx-5) .bx-tx p{font-size:18px}
+#types .bx .bx-chips{gap:8px;margin-top:16px}
+#types .bx .bx-chips li{font-size:15px;line-height:1.4;padding:7px 14px}
+#types .bx:is(.bx-0,.bx-5) .bx-chips li{font-size:16px;padding:8px 15px}
+#types .bx .bx-a{font-size:16px}
+#types .bx .bx-chips .bx-x{display:none}
+#types .bx .bx-chips.is-open .bx-x{display:flex}
+@media (scripting:none){#types .bx .bx-chips .bx-x{display:flex}#types .bx .bx-chips .bx-more{display:none}}
+#types .bx .bx-chips .bx-more{padding:0;background:none;border:0}
+#types .bx .bx-more button{all:unset;box-sizing:border-box;display:block;padding:7px 14px;border-radius:8px;background:color-mix(in srgb,var(--acc) 10%,#fff);color:var(--acc);font:inherit;font-weight:600;cursor:pointer;transition:background .2s}
+#types .bx .bx-more button:hover{background:color-mix(in srgb,var(--acc) 18%,#fff)}
+#types .bx .bx-more button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+#types .bx:not(.bx-0):not(.bx-5) .bx-vis{display:flex!important;justify-content:center;align-items:flex-start;height:auto!important;min-height:0!important;padding:26px 0 24px!important}
+#types .bx:not(.bx-0):not(.bx-5) .bx-stage{position:relative!important;left:auto!important;top:auto!important;flex:none;width:474px;zoom:.7}
+#types .bx:not(.bx-0):not(.bx-5) .tv-win{height:344px;display:flex;flex-direction:column}
+#types .bx:not(.bx-0):not(.bx-5) .tv-body{flex:1;display:grid;align-items:center}
+#types .bx:is(.bx-2,.bx-3,.bx-4) .tv-pic{aspect-ratio:auto;height:252px}
+#types .bx-3 .tv-body{padding-top:14px;padding-bottom:14px}
+#types .bx-3 .tv-cur{margin-bottom:6px}
+#types .bx-3 .tv-bids{gap:3px}
+#types .bx-3 .tv-bids>span:not(.tv-btn){padding:7px 10px}
+#types .bx-3 .tv-btn{margin-top:6px}
+#types .bx-1 .tv-dn{row-gap:24px;margin-top:14px}
+#types .bx-1 .tv-dn span{padding:10px 0}
+#types .bx-1 .tv-slots>span{padding:18px 14px}
+#types .bx-1 .tv-body{align-items:start}
+@media(min-width:1021px){#types .bx-0 .bx-stage [style*="aspect-ratio"]{aspect-ratio:3/5!important}}
+#types .bx:not(.bx-0):not(.bx-5) .bx-tx{padding-top:4px}
+@media(min-width:1021px) and (max-width:1200px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.58}}
+@media(min-width:701px) and (max-width:1020px){#types .bx-0 .bx-tx{padding-top:32px}}
+@media(min-width:701px) and (max-width:780px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.6}}
+@media(max-width:700px){
+#types .nh-p{font-size:17px}
+#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.66}
+#types .bx .bx-h h3{font-size:24px}
+#types .bx:is(.bx-0,.bx-5) .bx-h h3{font-size:28px}
+#types .bx:is(.bx-0,.bx-5) .bx-tx p{font-size:17px}
+#types .bx:is(.bx-0,.bx-5) .bx-chips li{font-size:15px;padding:7px 14px}
+}
+@media(max-width:359px){#types .bx:not(.bx-0):not(.bx-5) .bx-stage{zoom:.56}}

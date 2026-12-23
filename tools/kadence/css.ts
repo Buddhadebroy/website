@@ -661,7 +661,26 @@ function plainTypes(sel: string): boolean {
   return !/[.#[]|:(?!where\()/.test(sel.replace(/:where\([^)]*\)/g, ""));
 }
 
-export function editorMainCss(css: string): string {
+/**
+ * "#top …": the editor does not print a Row's HTML anchor (its id is the block's), so editor.js gives the block the
+ * class kit-id-<anchor>. An id in a selector of an editor copy also matches that class, with the id's weight.
+ */
+export function editorAnchors(css: string): string {
+  let root: Root;
+  try {
+    root = postcss.parse(css);
+  } catch {
+    return css;
+  }
+  root.walkRules((rule) => {
+    if (isKeyframes(rule) || !rule.selector.includes("#") || rule.selector.includes(".kit-id-")) return;
+    rule.selector = rule.selector.replace(/#([A-Za-z][\w-]*)/g, ":is(#$1, .kit-id-$1)");
+  });
+  return root.toString();
+}
+
+export function editorMainCss(source: string): string {
+  const css = editorAnchors(source);
   let root: Root;
   try {
     root = postcss.parse(css);

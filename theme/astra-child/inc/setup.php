@@ -81,10 +81,62 @@ add_action(
 	'enqueue_block_editor_assets',
 	static function () {
 		$css = astra_child_brand_file( 'style.css' );
-		if ( $css ) {
+		if ( $css && empty( astra_child_brands()[ astra_child_active_brand() ]['canvas'] ) ) {
 			wp_enqueue_style( $css['handle'] . '-editor', $css['url'], array(), $css['ver'] );
 		}
 	}
+);
+
+/**
+ * A brand's style.css for the editor: the editor's markup has other names than the site's (a Section's inner box, a
+ * Row's inner wrapper, no <main>, no ids for anchors: assets/kit/editor.js adds kit-id-<anchor>), so each selector
+ * also gets the editor's name. The same changes the build makes in the *.editor.css files (tools/kadence/css.ts).
+ */
+function astra_child_editor_css( $css ) {
+	$css = (string) preg_replace( '#/\*.*?\*/#s', '', $css );
+	return (string) preg_replace_callback(
+		'/([^{}]+)\{([^{}]*)\}/',
+		static function ( $m ) {
+			$sel  = $m[1];
+			$body = $m[2];
+			if ( false !== strpos( $sel, '@' ) ) {
+				return $m[0];
+			}
+			if ( false !== strpos( $sel, 'kt-inside-inner-col' ) ) {
+				// Kadence's editor makes the inner box a flex column with a stronger selector: the site's display wins.
+				$body = preg_replace( '/((?:^|;)\s*display\s*:\s*[^;!]+?)\s*(?=;|$)/', '$1 !important', $body );
+			}
+			$sel = preg_replace(
+				array( '/\.kt-inside-inner-col\b/', '/\.kt-row-column-wrap\b/', '/\.wp-block-kadence-column\b/', '/\.kit-page\b/', '/(?<![\w.#:-])main(?![\w-])/', '/#([A-Za-z][\w-]*)/' ),
+				array( ':is(.kt-inside-inner-col, .kadence-inner-column-inner)', ':is(.kt-row-column-wrap, .innerblocks-wrap)', ':is(.wp-block-kadence-column, .kadence-column)', ':is(.kit-page, .editor-styles-wrapper)', ':where(main, .is-root-container)', ':is(#$1, .kit-id-$1)' ),
+				$sel
+			);
+			return $sel . '{' . $body . '}';
+		},
+		$css
+	);
+}
+
+/* brand.json "editorCanvas": style.css in the editor's page only, after the site CSS there (inc/class-brand.php). */
+add_action(
+	'enqueue_block_assets',
+	static function () {
+		if ( ! is_admin() || wp_should_load_block_editor_scripts_and_styles() || empty( astra_child_brands()[ astra_child_active_brand() ]['canvas'] ) ) {
+			return;
+		}
+		$css = astra_child_brand_file( 'style.css' );
+		if ( $css ) {
+			wp_register_style( 'astra-child-brand-canvas', false, array(), $css['ver'] );
+			wp_enqueue_style( 'astra-child-brand-canvas' );
+			wp_add_inline_style( 'astra-child-brand-canvas', astra_child_editor_css( (string) file_get_contents( $css['path'] ) ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			// brands/<brand>/editor.css (optional): rules for the editor only.
+			$own = dirname( $css['path'] ) . '/editor.css';
+			if ( is_readable( $own ) ) {
+				wp_add_inline_style( 'astra-child-brand-canvas', (string) file_get_contents( $own ) ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			}
+		}
+	},
+	20
 );
 
 /*

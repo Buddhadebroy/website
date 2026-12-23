@@ -44,6 +44,8 @@ function astra_child_brands() {
 			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
 			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
 			'speed'      => array_values( array_map( 'strval', (array) ( $meta['speed'] ?? array() ) ) ),
+			// brand.json "editorCanvas": true: style.css goes only into the page of the editor, in the editor's markup (inc/setup.php).
+			'canvas'     => ! empty( $meta['editorCanvas'] ),
 			// A whole child theme of its own (brand.json "standalone": true, e.g. VuloPilot): see astra_child_standalone().
 			'standalone' => ! empty( $meta['standalone'] ),
 		);

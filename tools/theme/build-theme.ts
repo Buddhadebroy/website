@@ -295,7 +295,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const inlineStyles = [...kadence.inlineCss].map(([c, style]) => `.${c}{${style}}`).join("\n") + (kadence.blockCss ? `\n${kadence.blockCss}` : "");
     mkdirSync(join(stage, "assets", "kit"), { recursive: true });
     writeFileSync(join(stage, "assets", "kit", "inline.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { layer: "site", strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid }));
-    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), rewriteCss(inlineStyles + "\n", kadence.entries, { strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid }));
+    writeFileSync(join(stage, "assets", "kit", "inline.editor.css"), editorMainCss(rewriteCss(inlineStyles + "\n", kadence.entries, { strongInner: config.theme.strongInner, siteRowGrid: config.theme.siteRowGrid })));
     writeSvgs(stage, kadence);
     writeFileSync(join(stage, "data", "scripts.json"), JSON.stringify(kadence.scripts, null, 1) + "\n");
     const hdir = join(stage, "data", "header");
