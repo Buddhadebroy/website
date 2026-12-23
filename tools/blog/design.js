@@ -23,7 +23,7 @@
  *                                                          (cells "Yes" / "No" / "Partial" … become pills)
  *   dark panels                                          → .b-dark → .b-box → plain
  *   other boxes                                          → .b-box → .b-outline → plain
- *   a short title-like p.b-key                           → an H3 heading;   the first plain paragraph → p.b-lead
+ *   a short title-like p.b-key                           → an H3 heading;   the first paragraph stays normal text
  * Markdown sections it adds (tools/blog/blog-template.md): ::: pick, ::: links.
  *
  * Content-led, not a fixed order: designs that MEAN the content come first (causes → .b-causes, SPF/DKIM-style terms →
@@ -689,8 +689,6 @@
 			return null;
 		};
 		const out = [];
-		const hasLead = nodes.some((n) => isPara(n) && /(^|\s)b-(lead|intro)(\s|$)/.test(classOf(n)));
-		let leadDone = hasLead;
 		const hasH2 = nodes.some((x) => isHead(x) && /<h2/.test(x.inner));
 		// The opening (before the first H2) is a story or a lead-in: it stays running text.
 		const firstH2 = nodes.findIndex((x) => isHead(x) && /<h2/.test(x.inner));
@@ -832,9 +830,6 @@
 					continue;
 				}
 			}
-			// The first plain paragraph: the lead.
-			if (!leadDone && isPara(n) && !classOf(n) && textOf(pHtml(n)).length > 60) { leadDone = true; out.push(P(pHtml(n), "b-lead")); continue; }
-			if (i > 3) leadDone = true;
 
 			// Repeated groups: [a small label ("Layer 01", "Step 2" …),] an H3, a short list — three or more in a row:
 			// one grid of cards (label, title, the items as small tags) instead of heading + bullets again and again.
@@ -880,6 +875,8 @@
 					continue;
 				}
 			}
+			// A post starts with normal text: its first paragraph is never made into a box, a card or a big line.
+			if (plainPara(n) && !nodes.slice(0, i).some((x) => isPara(x) || isHead(x))) { out.push(n.raw); continue; }
 			if (plainPara(n)) {
 				const t0 = textOf(pHtml(n));
 				// "Same-day → next-hour → instant.": a flow of connected chips (once).
@@ -910,7 +907,7 @@
 			if (plainPara(n)) {
 				const h0 = pHtml(n), t1 = textOf(h0);
 				// "For example, …", "Imagine …": a worked example.
-				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !/:\s*$/.test(t1) && !inSeries.has(nodes[i - 1]) && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
+				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !/:\s*$/.test(t1) && !inIntro && !inSeries.has(nodes[i - 1]) && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
 				// "Revenue = Traffic × Conversion": a formula.
 				if (t1.length <= 150 && /\s=\s/.test(t1) && /[×÷*+/−]|\bx\b/.test(t1) && !used.has("formula")) { used.add("formula"); out.push(SECTION([P(h0, "b-formula-line")], "b-formula")); continue; }
 				// "Myth: …" then "Fact: …": myth and fact side by side.

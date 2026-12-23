@@ -722,3 +722,66 @@ body:not(.kit-page) #ast-desktop-header .main-header-menu .dropdown-menu-toggle 
 .dk-vid.dk-vid .pl.pl svg { width: 20px; height: 20px; fill: currentColor; stroke: none; }
 .dk-vid :is(b, .kit-b, small, .kit-small) { padding-right: 60px; }
 .dk-vid.dk-vid .pl.pl > .kt-inside-inner-col { background: none; box-shadow: none; }
+
+/* Affiliate dashboard and My Account: the log in and register forms (AffiliateWP, WooCommerce) as white cards with
+   the same fields as the site's other forms. Only for visitors who are not logged in. */
+.affwp-form, body.woocommerce-account:not(.logged-in) .woocommerce { --mvx-fl: color-mix(in srgb, var(--ast-global-color-0) 12%, var(--ast-global-color-4)); --mvx-fi: color-mix(in srgb, var(--ast-global-color-0) 18%, var(--ast-global-color-4)); }
+.affwp-form { margin: 0; }
+.affwp-form fieldset, body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form { box-sizing: border-box; margin: 0; padding: 34px; border: 1px solid var(--mvx-fl); border-radius: 8px; background: var(--ast-global-color-4); }
+.affwp-form legend { float: left; box-sizing: border-box; width: 100%; margin: 0 0 22px; padding: 0; border: 0; color: var(--ast-global-color-2); font: 600 26px/1.25 Figtree, sans-serif; }
+.affwp-form p { clear: both; margin: 0 0 18px; }
+.affwp-form p:last-child { margin-bottom: 0; }
+.affwp-form label, body.woocommerce-account:not(.logged-in) .woocommerce form .form-row label:not(.woocommerce-form__label-for-checkbox) { display: block; margin: 0 0 6px; color: var(--ast-global-color-2); font-size: 14px; font-weight: 600; line-height: 1.5; }
+.affwp-form :is(input:not([type="checkbox"], [type="submit"], [type="hidden"]), textarea), body.woocommerce-account:not(.logged-in) .woocommerce form .input-text { box-sizing: border-box; width: 100%; min-height: 46px; padding: 10px 14px; border: 1px solid var(--mvx-fi); border-radius: 8px; background: var(--ast-global-color-4); color: var(--ast-global-color-2); font-size: 15px; box-shadow: none; }
+.affwp-form textarea { min-height: 128px; }
+.affwp-form :is(input:not([type="checkbox"], [type="submit"]), textarea):focus, body.woocommerce-account:not(.logged-in) .woocommerce form .input-text:focus { border-color: var(--ast-global-color-0); outline: 0; box-shadow: 0 0 0 3px color-mix(in srgb, var(--ast-global-color-0) 14%, transparent); }
+.affwp-form input[type="submit"], body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form button[type="submit"].woocommerce-button { min-height: 46px; padding: 10px 24px; border: 0; border-radius: 8px; background: var(--ast-global-color-0); color: var(--ast-global-color-4); font-size: 15px; font-weight: 600; line-height: 1.4; cursor: pointer; }
+.affwp-form input[type="submit"]:hover, body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form button[type="submit"].woocommerce-button:hover { background: var(--ast-global-color-1); }
+.affwp-form label.affwp-user-remember, .affwp-form label:has(> input[type="checkbox"]) { display: flex; align-items: center; gap: 8px; margin: 0; font-size: 15px; font-weight: 400; }
+.affwp-form input[type="checkbox"], body.woocommerce-account:not(.logged-in) .woocommerce form input[type="checkbox"] { flex: none; width: 17px; height: 17px; margin: 0; accent-color: var(--ast-global-color-0); }
+.affwp-form a, body.woocommerce-account:not(.logged-in) .woocommerce form a { color: var(--ast-global-color-0); text-decoration: underline; }
+/* Affiliate dashboard: the register form with two fields per row, the log in form beside it. */
+:is(.kt-inside-inner-col, .affiliate-form, .aff-area):has(> .affwp-register-form):has(> .affwp-login-form) { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.affwp-register-form fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 20px; align-items: start; }
+.affwp-register-form fieldset > :is(legend, p:has(textarea), p:has([name="affwp_user_url"]), p:has(input[type="submit"]), p:not(:has(label))) { grid-column: 1 / -1; }
+@media (max-width: 1024px) {
+	:is(.kt-inside-inner-col, .affiliate-form, .aff-area):has(> .affwp-register-form):has(> .affwp-login-form) { grid-template-columns: minmax(0, 1fr); }
+	.aff-area .affwp-login-form, .affiliate-form > .affwp-login-form { order: -1; }
+}
+/* My Account: two cards of the same width, the title above each card. */
+body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; width: min(980px, 100%, 100vw - 36px); margin: 40px auto 0; }
+body.woocommerce-account:not(.logged-in) .woocommerce form .password-input { position: relative; display: block; }
+body.woocommerce-account:not(.logged-in) .woocommerce form .show-password-input { top: 50%; right: 14px; transform: translateY(-50%); }
+body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set::before, body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set::after { content: none; }
+body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set > [class*="col-"] { float: none; width: auto; margin: 0; padding: 0; }
+body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set h2 { margin: 0 0 16px; color: var(--ast-global-color-2); font-size: 28px; font-weight: 600; line-height: 1.25; }
+body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form .form-row { margin: 0 0 18px; padding: 0; }
+body.woocommerce-account:not(.logged-in) .woocommerce form .woocommerce-form__label-for-checkbox { display: flex; align-items: center; gap: 8px; margin: 0 0 14px; font-size: 15px; font-weight: 400; line-height: 1.5; }
+body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form .form-row:has(button[type="submit"]) { display: block; }
+@media (max-width: 767px) {
+	.affwp-form fieldset, body.woocommerce-account:not(.logged-in) .woocommerce form.woocommerce-form { padding: 24px 18px; }
+	.affwp-form legend { font-size: 23px; }
+	.affwp-register-form fieldset { grid-template-columns: minmax(0, 1fr); }
+	body.woocommerce-account:not(.logged-in) .woocommerce .u-columns.col2-set { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* A button as wide as its card (Black Friday plans): its text in the middle. */
+.kit-btns .btn.kt-btn-width-type-full { justify-content: center; }
+
+/* Phones: MultiVendorX Changelog, a title that fits and room at the sides of the list. */
+@media (max-width: 767px) {
+	.pg-multivendorx-changelog .phero h1.h-xl.h-xl, .pg-multivendorx-pro-changelog .phero h1.h-xl.h-xl { font-size: 38px; line-height: 1.1; letter-spacing: -1.2px; }
+	.pg-multivendorx-changelog .acr { box-sizing: border-box; width: auto; max-width: none; margin-left: 0; margin-right: 0; padding-left: 18px; padding-right: 18px; }
+}
+
+/* Phones, the same in the website: Brand assets (icons in the middle, text samples that fit), Niche playbook (the text
+   inside the round centre), comparison pages (name and numbers of the small bar beside each other). */
+@media (max-width: 767px) {
+	.pg-brand .bd-tile.bd-tile > .kt-inside-inner-col { align-items: center; justify-content: center; }
+	.pg-brand .bd-type-row .samp { max-width: 100%; white-space: normal; }
+	.pg-brand .bd-type-row:first-child .samp { font-size: 46px !important; }
+	.pg-brand .bd-type-row:nth-child(2) .samp { font-size: 38px !important; }
+	.o-core.o-core b { font-size: 26px; }
+	.o-core.o-core small { font-size: 8px; line-height: 1.15; letter-spacing: .02em; text-align: center; }
+	.fs-box .fs-list .kit-li.on { display: flex; align-items: center; gap: 12px; white-space: nowrap; }
+}

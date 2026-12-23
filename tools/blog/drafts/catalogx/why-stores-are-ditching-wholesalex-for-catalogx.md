@@ -7,87 +7,125 @@ focus keyword: CatalogX vs WholesaleX
 featured image:
 ---
 
-::: intro
-WholesaleX has a catalog mode and a quote option. **So why are growing stores moving to CatalogX?**
+The B2B landscape isn't what it used to be. Today's wholesale customers expect faster responses, personalized pricing, and seamless buying experiences. And plugins? They can't just offer the basics anymore. They need to adapt to you, not the other way around.
+
+::: qa
+If WholesaleX has Catalog Mode and Request to Quote, why are growing stores still switching to CatalogX?
+
+Because it's not just about having the features. It's about how much control you get over them, and how well they actually scale with your store.
 :::
 
-Wholesale customers now expect quick answers, their own prices and an easy way to buy. A plugin that only has the basics is no longer enough. It has to adapt to the way your store works.
+This is a question we've heard more than once lately. So let's look at what [WholesaleX](https://wordpress.org/plugins/wholesalex/) and [CatalogX](https://wordpress.org/plugins/woocommerce-catalog-enquiry/) really give you.
 
-::: tldr In short
-[WholesaleX](https://wordpress.org/plugins/wholesalex/) and [CatalogX](https://wordpress.org/plugins/woocommerce-catalog-enquiry/) share the same core features. CatalogX gives you more control over them: who sees what, how a quote works, and which tools are switched on.
+## When "included features" still feel limiting
+
+Let's get real. Yes, WholesaleX offers the Catalog Mode and a Request to Quote option. On paper, it looks solid. But when you dig in, the cracks start to show. Stores often find themselves needing custom workarounds, especially when trying to create dynamic pricing rules, manage detailed user permissions, or streamline the quote experience.
+
+::: ask You might find yourself asking
+- Why can't I control visibility by user roles more precisely?
+- Why is the quotation flow so rigid?
+- Why do I need to enable everything, even the stuff I won't use?
 :::
 
-## When "included" still feels limiting
+It's frustrating when you have the features but still can't quite use them the way your business needs.
 
-On paper, WholesaleX looks solid. The limits show when you need detailed pricing rules, exact user permissions or a smoother quote process, and you end up looking for workarounds.
+## CatalogX: a more flexible approach
 
-::: ask Does this sound familiar?
-- Why can't I control what each user role sees more precisely?
-- Why is the quotation process so rigid?
-- Why do I have to switch on things I won't use?
+What sets CatalogX apart isn't just what it offers. It's how much freedom it gives you.
+
+![Why CatalogX is a more flexible approach](https://catalogx.com/wp-content/uploads/2025/05/AD_4nXemsHgPC6AzkqPIgXKzAkrWx99GfR15OkByWv65tO2Luza6CxQCPZaTs9x3pEgVnKuGzGiQPxgpzY4rwdVToSjh-56vZKI919gm3hBVmHXMCRwCH0gbTcb7irxQ_gYmYVsiVTJGgA.png)
+
+::: ifthen You're in control
+- If you want to show the Catalog mode only to non-logged-in users, go for it.
+- If you need a separate quotation workflow for logged-in wholesale customers, done.
+- If you prefer popups, redirects, or your own custom form layout, you can have them.
 :::
 
-## What makes CatalogX more flexible
+CatalogX is **modular** by design. That means you can turn on only the tools you need, without bloating your site or fighting through unnecessary settings.
 
-CatalogX is modular. You switch on the tools you need, such as catalog, quotation, wholesale pricing or enquiry, and leave the rest off. Your site stays light and your settings stay short.
-
-![Why CatalogX is more flexible](https://catalogx.com/wp-content/uploads/2025/05/AD_4nXemsHgPC6AzkqPIgXKzAkrWx99GfR15OkByWv65tO2Luza6CxQCPZaTs9x3pEgVnKuGzGiQPxgpzY4rwdVToSjh-56vZKI919gm3hBVmHXMCRwCH0gbTcb7irxQ_gYmYVsiVTJGgA.png)
-
-::: ifthen What you can do with it
-- If visitors should see products but not buy yet, show catalog mode only to people who are not logged in.
-- If wholesale customers ask for quotes, give logged-in buyers their own quotation process.
-- If the standard form does not fit, use a popup, a redirect or your own form layout.
+::: toggles Turn on only what you need | Modules
+- Catalog
+- Quotation
+- Wholesale pricing
+- Enquiry
 :::
 
-Pricing works the same way. **Dynamic Pricing Rules** let you set discounts the way real B2B stores calculate them, not only in a few fixed tiers.
+And when it comes to pricing strategies, you're not stuck with limited tiers. **Dynamic Pricing Rules** let you tailor discounts and pricing logic the way real B2B stores operate: complex but efficient.
 
-## CatalogX vs WholesaleX, feature by feature
+## Let's compare: CatalogX vs. WholesaleX
+
+You probably already have an idea of how they differ, but here's the quick reality check. With WholesaleX, you have limited control over who sees what. If you want more than the basic quotations or dynamic pricing, you may need an extra plugin or some creative hacking. CatalogX, on the other hand, gives you all of it built in. Clean. Customizable. Yours to shape.
+
+![CatalogX and WholesaleX compared](https://catalogx.com/wp-content/uploads/2025/05/AD_4nXe9OJVzeLP0rNcS_khd74231_1teFPsOY-I3ESbBUK_81Vg_5hUOHO5o2eMauxHTjA5ivkuo57k4Ci0wR0C9Ofrg2Hq7AXEVpd845fRg-ujzFI5IY-GybPyQABGjyOfpoHezlPjLQ.png)
 
 ::: compare
 | Feature | WholesaleX | CatalogX |
 |---|---|---|
-| Catalog mode | Yes | Yes |
-| Quotation | Built in | Built in |
-| Module visibility by role | Limited | ✅ Full control |
-| Dynamic pricing rules | Limited tiers | ✅ Fully customizable |
-| Popups, redirects and own forms | No | Yes |
+| Catalog Mode | Yes | Yes |
+| Role-based module visibility | Limited | ✅ Full control |
+| Quotation | Built-in | Built-in |
+| Dynamic Pricing Rules | Limited tiers | ✅ Fully customizable |
+| UX flexibility (popups, redirects, forms) | No | Yes |
 :::
 
-Both plugins cover the essentials. The difference is in the last three rows, and those are the rows a growing store reaches first.
+## Real stores. Real needs. Real reasons to switch.
 
-## Three stores that need more control
-
-These are typical situations where the difference shows in daily work:
+These are three situations where the extra control shows in daily work.
 
 ::: topics
-### You sell retail and wholesale
-Everybody can look at the catalog, but only logged-in partners see wholesale prices.
+### You sell both retail and wholesale
+You want casual browsers to see the catalog but only logged-in partners to view wholesale pricing.
 
-You set this up in CatalogX itself, without workarounds.
+With CatalogX, you can do that cleanly, without hacks.
 
-### You close deals with quotes
-The quote form carries your brand, and you decide where the buyer goes after sending it.
+### You close deals via quotations
+With CatalogX, the quote system isn't just functional. It's customizable.
 
-You control the whole path from the first question to the offer.
+You can build branded forms, redirect users after submissions, and control the whole flow from start to finish.
 
-### You handle bulk orders and special prices
-Discounts can change by category, by customer role or by quantity.
+### You deal with bulk orders and special pricing
+You may need special pricing rules or different discount levels across categories or roles.
 
-The rules follow your logic, however detailed it is.
+CatalogX doesn't limit your logic. It adapts to it.
 :::
 
-## Which one should you pick?
+It's not about doing more than WholesaleX. It's about doing it better.
 
-WholesaleX is a good starting point, and for many stores it is still enough. Your choice depends on how much you need to change.
+## So, how do they stack up?
+
+Both plugins come with the core essentials. But CatalogX brings a layer of precision and freedom that many stores find missing elsewhere.
+
+::: versus
+### WholesaleX
+Good foundational features.
+### CatalogX
+A focus on the execution, with cleaner workflows, more custom control, and a future-facing mindset.
+:::
+
+You're not just ticking checkboxes. You're crafting the exact experience your customers deserve.
+
+## Built for growth, not just getting started
+
+If you're scaling, you know how fast complexity grows. And "just working" isn't good enough anymore. You need tools that evolve with you. That's where CatalogX really shines.
+
+::: split A toolkit, not a fixed structure
+It's not a plugin that forces you into a structure. It's a toolkit that grows with your ambitions.
+:::
+
+Whether you're building a simple B2B storefront or a powerful sales engine with layered access, dynamic pricing, and lead-driven quote flows, CatalogX gives you the building blocks to do it your way.
+
+## So, is it time to make the switch?
+
+WholesaleX might've been a great starting point, and for many, it still is. But if you've reached a stage where you're fighting the limitations more than enjoying the features, it might be time to move on.
 
 ::: pick
 - You need basic wholesale features and the standard setup suits you → **WholesaleX**
-- ★ You need exact control over roles, quotes and pricing → **[CatalogX](https://catalogx.com/)**
+- ★ You want more control, more flexibility, and more room to grow → **[CatalogX](https://catalogx.com/)**
 :::
 
-::: callout A good time to switch
-Move when you spend more time working around the limits than using the features. It is a step forward, not a fresh start for your store.
-:::
+CatalogX isn't about starting over. It's about moving forward. Ready to outgrow the basics and build something smarter? Explore [CatalogX](https://catalogx.com/) and see how far your wholesale store can really go.
+
+Still not convinced? Then check why [CatalogX is better than the most popular catalog plugin out there](https://catalogx.com/blog/woocommerce-catalog-solution-youve-been-waiting-for/).
 
 ::: takeaways Key takeaways
 - Both plugins offer catalog mode and built-in quotations.
@@ -96,18 +134,16 @@ Move when you spend more time working around the limits than using the features.
 - You switch on only the modules you need.
 :::
 
-Want a wider comparison? Read [why CatalogX is the WooCommerce catalog solution you've been waiting for](https://catalogx.com/blog/woocommerce-catalog-solution-youve-been-waiting-for/).
-
 ::: faq Frequently asked questions
 ### Do both plugins have a catalog mode?
 Yes. WholesaleX and CatalogX both offer it. With CatalogX you also control in detail who sees it, for example only visitors who are not logged in.
 
 ### Can I use only some parts of CatalogX?
-Yes. CatalogX is modular, so you can switch on catalog, quotation, wholesale pricing or enquiry separately.
+Yes. CatalogX is modular, so you can switch on catalog, quotation, wholesale pricing, or enquiry separately.
 
 ### Can CatalogX show different prices to different customers?
-Yes. Dynamic Pricing Rules can change prices by customer role, quantity, product or category.
+Yes. Dynamic Pricing Rules can change prices by customer role, quantity, product, or category.
 
 ### Is WholesaleX a bad choice?
-No. It has good basic features and suits many stores. CatalogX is the better fit when you need more control over visibility, quotes and pricing.
+No. It has good foundational features and suits many stores. CatalogX is the better fit when you need more control over visibility, quotes, and pricing.
 :::

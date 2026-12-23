@@ -682,7 +682,8 @@
 
 	/** ::: sections of the Markdown: their block code (the names are in tools/blog/blog-template.md). */
 	const MD = {
-		intro: (w, n) => [P(clean(inline(n.querySelector("p") || n)), "b-intro")],
+		/* A post starts with normal text: an old "::: intro" is written as normal paragraphs, never as a big coloured line. */
+		intro: (w, n) => w.blocks(n.childNodes),
 		lead: (w, n) => [P(clean(inline(n.querySelector("p") || n)), "b-lead")],
 		key: (w, n) => [P(clean(inline(n.querySelector("p") || n)), "b-key")],
 		callout: (w, n, t) => [t ? GROUP([P(esc(t), "b-label"), ...w.blocks(n.childNodes)], "b-callout") : (elKids(n).length === 1 && tag(elKids(n)[0]) === "p" ? P(clean(inline(elKids(n)[0])), "b-callout") : GROUP(w.blocks(n.childNodes), "b-callout"))],
