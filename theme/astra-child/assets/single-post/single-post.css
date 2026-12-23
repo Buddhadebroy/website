@@ -313,7 +313,7 @@
 .sp-content .b-dark .b-key { background: color-mix(in srgb, var(--sp-bg) 8%, transparent); color: var(--sp-bg); }
 .sp-content .b-dark .b-key strong { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 .sp-content .b-dark a:not(.wp-block-button__link) { color: var(--sp-bg); }
-.sp-content .b-dark li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
+.sp-content .b-dark :is(ul:not(.kt-svg-icon-list), ol) > li::marker { color: color-mix(in srgb, var(--sp-accent) 55%, var(--sp-bg)); }
 
 /* ☐ check list */
 .sp-content ul.b-checklist { margin: 0 0 24px; padding: 0; list-style: none; }
@@ -880,7 +880,12 @@
 .sp-content .b-vs .b-side h3 { margin: -22px -26px 16px; padding: 14px 26px; background: var(--sp-accent); color: var(--sp-bg); }
 .sp-content .b-vs > .kt-row-column-wrap > :last-child h3 { background: var(--sp-dark); }
 .sp-content .b-vs .b-side p { font-size: 17px; line-height: 1.6; }
-@media (max-width: 767px) { .sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap::after { top: auto; bottom: auto; position: static; margin: -10px auto; } }
+/* Phones: the boxes stand under each other, the circle between them (the arrow points down). */
+@media (max-width: 767px) {
+	.sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap::after { position: relative; top: auto; left: auto; order: 1; margin: -32px auto; }
+	.sp-content :is(.b-ba, .b-vs) > .kt-row-column-wrap > :nth-child(2) { order: 2; }
+	.sp-content .b-ba > .kt-row-column-wrap::after { content: "↓"; }
+}
 
 /* Rail: a numbered path, each step a small card. */
 .sp-content .b-rail { counter-reset: sp-rail; display: grid; gap: 12px; padding: 0; }
@@ -1020,6 +1025,7 @@
 /* Versus: rounded header bars, a stronger seal. */
 .sp-content .b-vs .b-side h3 { border-radius: 0; }
 .sp-content .b-vs > .kt-row-column-wrap::after { width: 50px; height: 50px; margin: -25px 0 0 -25px; background: linear-gradient(135deg, var(--sp-accent), var(--sp-dark)); font-size: 14px; }
+@media (max-width: 767px) { .sp-content .b-vs > .kt-row-column-wrap::after { margin: -35px auto; } }
 
 /* Duel: one card split in two, a VS seal on the seam. */
 .sp-content .b-duel { margin: 32px 0; }

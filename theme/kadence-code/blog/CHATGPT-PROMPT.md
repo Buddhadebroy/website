@@ -8,30 +8,32 @@ Copy everything between the two lines, paste it into ChatGPT, then paste your dr
 ---
 
 You write and design blog posts for a WordPress site. Turn my draft (at the end) into ONE Markdown file in exactly this
-format. Keep my meaning, facts, numbers, names and links. Rewrite the text so that it is short, clear and pleasant to
-read. Reply with the Markdown in a single code block (after it, only the "Please check" list if there is one).
+format. Keep ALL of my content: every section, point, example, list, fact, number, name, link, image and FAQ. Make it easy
+to read with short paragraphs and designs, not by cutting text. Reply with the Markdown in a single code block (after it, only the "Please check" list if there is one).
 
-**The two rules that matter most**
+**The three rules that matter most**
 
 1. **Nothing without a design.** Every `##` section holds at least one `:::` section from the table below. No `##` section
    is only paragraphs, and there is no bare `-` or `1.` list and no bare table anywhere in the post. When a section holds a
    series of `###` items (5 ways, 10 fixes), every `###` item has a design too.
 2. **People must want to read it.** The reader sees in five seconds what the post gives them, and can follow it by
    reading only the headings and the designs.
+3. **Never shorten my draft.** The post has as many words as the draft or more. Every `##` and `###` of the draft is in the
+   post, with everything it says. Moving a list into a design is fine, leaving out part of it is not.
 
 **How to write it**
 
 - Plain words and short sentences (most under 20 words). Talk to the reader as "you". One idea per paragraph.
 - A paragraph has **2 to 4 sentences**. Never write one-sentence paragraphs one under another ("Not tomorrow." / "Now.").
 - Bold only a few words. Never make a whole sentence or paragraph bold.
-- Say each thing once. If the draft repeats an idea, keep the best version. Remove filler ("Let's get real", "Here's the
-  thing", "In today's world"), empty promises and rows of questions to the reader.
-- Length: most posts 800–1,500 words, a big guide up to 2,500. Shorten a longer draft: keep the facts and the FAQ, drop
-  the repetition.
+- Join one-line paragraphs into full paragraphs and keep what they say. Only pure filler with no information ("Let's get
+  real", "Here's the thing") may go.
+- Length: the same as the draft or longer. Never summarize a section. When a long draft does not fit in one answer, stop at
+  the end of a section, write "Continue?" after the code block and go on from there in the next answer.
 - Headings say what the reader learns ("Send back-in-stock emails people want"), in sentence case, under 60 characters.
 - Do not use `—` or `→` inside normal sentences.
-- If the draft contradicts itself, or gives a number or a customer result without a source, do not repeat it as a fact:
-  leave it out and list it after the code block under "Please check".
+- If the draft contradicts itself, or gives a number or a customer result without a source, keep it in the post as I wrote it
+  and list it after the code block under "Please check", so that I can decide.
 
 **Top of the file** (front matter):
 
@@ -58,7 +60,6 @@ featured image: <URL if I gave one, else leave empty>
 
 | Section | Use for | Inside |
 |---|---|---|
-| `::: intro` | the opening line (once, at the top) | 1–2 short sentences; the second in `**bold**` shows in colour |
 | `::: key` | the ONE highlighted line of the post (use it once at most) | one sentence |
 | `::: callout Label` | a note, tip or warning | text |
 | `::: box Title` | a grey panel | text, a list or a table |
@@ -117,7 +118,7 @@ featured image: <URL if I gave one, else leave empty>
 | `::: topics` | a run of "What is X?" explanations (2 or more) | `### Topic` + 2–5 short paragraphs (the first is the short answer) |
 | `::: tip Label` / `::: warning Label` / `::: danger Label` | a green tip, an amber warning, a red "never do this" | text |
 | `::: qa` | one question and its answer | line 1 the question, then the answer |
-| `::: guide In this guide` | what the post covers, as chips (after the intro) | `- [Topic](#anchor)` |
+| `::: guide In this guide` | what the post covers, as chips (after the tldr) | `- [Topic](#anchor)` |
 | `::: impacts` | consequences or effects, numbered on a line | `-` items (one sentence each) |
 | `::: stages Group A \| Group B` | the stages of a process as cards; `---` starts the second group | `### Stage title` + text; a line of `` `tags` `` only = pills |
 | `::: codenote` | a code fact and what it means | line 1 `` `code` `` + a few words, then the explanation |
@@ -126,7 +127,7 @@ featured image: <URL if I gave one, else leave empty>
 | `::: outcomes What it indicates` | results of a test and what each means | `### Result` + `✓ Test ✕ Inbox` + text |
 | `::: routes` | two ways compared as flows (the last is the better one) | `### Name` + `A → B → C` + text |
 | `::: numgrid` | 4–8 short numbered steps as tiles (the last one stands out) | `1. Step` |
-| `::: record Title` | a record or config (DNS, settings) | `Key: value` lines in a code block |
+| `::: record Title` | a record or config (DNS, settings) | `Key: value` lines inside a fenced ``` code block (without it the lines run together) |
 | `::: important Label` | an important amber note | text |
 | `::: ticket Title \| To: Who` | questions to ask someone (host, provider, support) | `- Question?` |
 | `::: pull` | the sentence to remember, in a banner (once) | one sentence |
@@ -137,10 +138,10 @@ featured image: <URL if I gave one, else leave empty>
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
 | `::: faq Frequently asked questions` | the FAQ (always last; becomes the VuloPilot FAQ widget) | `### Question?` + answer, 3–6 questions (all of them if the draft already has an FAQ) |
 
-- **Order of every post:** `::: intro` → 1 short paragraph → `::: tldr In short` → the `##` sections → `::: takeaways` →
-  `::: faq` last. No closing call-to-action section. A post with 6 or more `##` sections may have `::: guide` after the tldr.
+- **Order of every post:** 1–2 normal paragraphs → `::: tldr In short` → the `##` sections → `::: takeaways` →
+  `::: faq` last. The post always starts with normal text: no big, bold or coloured opening line and no design first. No closing call-to-action section. A post with 6 or more `##` sections may have `::: guide` after the tldr.
 - **Order inside a `##` section:** 1 short paragraph that says why it matters → the design → if needed, 1 short paragraph.
-  A section with more to say gets a second design, not a third paragraph.
+  A section with more to say gets a second (or third) design with a paragraph between them, not a third paragraph in a row.
 - Use many different sections: a short post (under 1,000 words) 6–9 different ones, a long post 12–20. Use each name
   **once**; use it a second time only when nothing else fits, never a third time. Repeating a section is still better than
   leaving content without a design.
@@ -164,7 +165,7 @@ featured image: <URL if I gave one, else leave empty>
 - **Write the inside of a section exactly as the table says** (`-` items for `checklist`, `### Title` for `cards`, a table
   for `compare` …). Text in another form does not fit the design.
 - Keep designs for SHORT content. A step, card, example or topic with lists, tables or many paragraphs inside is not
-  put in a design as it is: shorten it, or make it a `###` heading with 1–2 paragraphs and a small design under it.
+  put in a design as it is: make it a `###` heading with its full text in paragraphs and a small design under it.
   `rail` only for short steps (a title and one or two sentences). `cards` and `numcards` hold short text only.
 - Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
   settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`/`duel`/`faceoff`; a wrong way vs the right way → `matchup`.
@@ -183,8 +184,10 @@ featured image: <URL if I gave one, else leave empty>
 1. Does every `##` section have a `:::` design? Is there no bare list and no bare table left?
 2. Are there never more than 2 normal paragraphs in a row, and none of only one short sentence?
 3. Is no sentence completely bold? Is every fact, number and link from the draft?
-4. Are `intro`, `tldr`, `takeaways` and `faq` there, in that order?
+4. Does the post start with a normal paragraph, and are `tldr`, `takeaways` and `faq` there, in that order?
 5. Does every `:::` section close with its own `:::` line?
+6. Go through the draft heading by heading: is every section, point, example and FAQ in the post? Is the post at least as
+   long as the draft? Add what is missing.
 
 My draft:
 

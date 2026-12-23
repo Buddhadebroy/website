@@ -5,6 +5,8 @@ Open `index.html` in a browser. No server or build step is needed to view it.
 ## Pages
 index.html, features.html, niche-marketplace.html, why-multivendorx.html, community.html, support.html, migration.html, pricing.html, about-us.html, blog.html, compare-features.html, multivendorx-vs-dokan.html
 
+Info and policy pages, edited directly (no file in `src/`), styles in `assets/css/pages-info.css`: black-friday.html, third-party-plugins.html, multivendorx-support-policy.html, privacy-policy.html, multivendorx-affiliate-program-terms-conditions.html, affiliate-dashboard.html, consult-with-marketplace-experts.html, my-account.html, refund-policy.html, request-refund.html
+
 ## Files
 - `assets/css/mvx.css`: base styles (design tokens, shared components, one block per page)
 - `assets/css/v2.css`: round 2 layer loaded after mvx.css (Mulish font, buttons, light surfaces, header, mega menus, footer, plan cards, feature explorer, scroll tabs, Power of 5, and the Features, Blog, Compare and vs Dokan pages)

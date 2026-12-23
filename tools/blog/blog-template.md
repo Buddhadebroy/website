@@ -7,11 +7,7 @@ focus keyword: main keyword
 featured image: https://example.com/wp-content/uploads/cover.jpg
 ---
 
-::: intro
-A bold opening line. **The words in bold show in the brand colour.**
-:::
-
-Normal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).
+The post starts with normal text, never with a big coloured line. Normal paragraphs are just text. Use **bold**, *italic*, `code` and [links](https://example.com).
 
 ## A main section (H2: it appears in "On this page")
 

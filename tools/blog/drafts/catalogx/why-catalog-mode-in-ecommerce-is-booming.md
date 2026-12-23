@@ -12,8 +12,10 @@ eCommerce today feels like a whole different world compared to a few years ago. 
 One exciting shift we're seeing is the rise of **catalog mode in eCommerce**. Instead of rushing customers straight to checkout, catalog mode stores slow things down, focusing on discovery and building real relationships first. It's perfect for businesses where trust, curation, and storytelling matter more than instant sales: think B2B sellers, luxury brands, and niche markets.
 
 ::: tldr In short
-Let's take a closer look at why catalog mode in eCommerce is booming, and how you can jump on board without making things complicated.
+Catalog mode shows your products without pushing people to checkout. Customers explore and ask first, so you get warmer leads and keep control of your brand.
 :::
+
+Let's take a closer look at why catalog mode in eCommerce is booming, and how you can jump on board without making things complicated.
 
 ## The rise of catalog mode in eCommerce
 

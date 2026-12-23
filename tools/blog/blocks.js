@@ -636,6 +636,8 @@
 				if ((m = l.match(/^:::\s*([a-z-]+)\s*(.*)$/i))) {
 					i++;
 					const kind = m[1].toLowerCase(), title = m[2].trim();
+					// A formula: its explanation can stand directly under the first line.
+					if (kind === "formula") { while (i < lines.length && isBlank(lines[i])) i++; if (i + 1 < lines.length && !isBlank(lines[i + 1])) lines.splice(i + 1, 0, ""); }
 					const inner = block(true);
 					html.push(`<div data-md="${kind}" data-title="${escAttr(title)}">${inner}</div>`);
 					continue;
@@ -671,7 +673,7 @@
 				if (/^\s*([-*+]|\d+[.)])\s+/.test(l)) { html.push(list(l.match(/^\s*/)[0].length)); continue; }
 				if ((m = l.match(/^!\[([^\]]*)\]\(([^)\s]+)(?:\s+"([^"]*)")?\)\s*$/))) { html.push(`<figure><img src="${escAttr(m[2])}" alt="${escAttr(m[1])}">${m[3] ? `<figcaption>${mdInline(m[3])}</figcaption>` : ""}</figure>`); i++; continue; }
 				const para = [];
-				while (i < lines.length && !isBlank(lines[i]) && !/^(#{1,6}\s|```|:::|\s*>|\s*\|)/.test(lines[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) para.push(lines[i++]);
+				while (i < lines.length && !isBlank(lines[i]) && !/^\s*-{3,}\s*$/.test(lines[i]) && !/^(#{1,6}\s|```|:::|\s*>|\s*\|)/.test(lines[i]) && !/^\s*([-*+]|\d+[.)])\s+/.test(lines[i])) para.push(lines[i++]);
 				html.push(`<p>${mdInline(para.join("\n")).replace(/\n/g, " ")}</p>`);
 			}
 			return html.join("\n");

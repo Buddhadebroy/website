@@ -57,6 +57,12 @@ Yes/No cells of a table become green / red / amber labels.
 sentences become normal text (at most three stay as highlights). "A: … / B: …" pairs become a side-by-side comparison,
 "A → B → C" lines a row of connected labels. `statement`, `pull` and `key` appear once per post at most.
 
+**A post starts with normal text.** The first paragraph is never made into a box, a card or a big coloured line. An old
+`::: intro` becomes a normal paragraph, and posts that already have `b-intro` or `b-lead` show it as normal text.
+
+**The full text stays.** The prompt keeps every section, example, list and FAQ of the draft: designs make a post easy to
+read, not shorter text.
+
 ## What each section becomes
 
 | Markdown | Block in WordPress | Class (Advanced → Additional CSS class) |
@@ -68,7 +74,6 @@ sentences become normal text (at most three stay as highlights). "A: … / B: �
 | `> quote` + `— Name` | Quote (with citation) | — |
 | `![alt](url "caption")` | Image | — |
 | ```` ``` code ``` ```` | Code | — |
-| `::: intro` | Paragraph | `b-intro` (bold; **bold** words in the brand colour) |
 | `::: key` | Paragraph | `b-key` (the post's one highlighted line, used once) |
 | `::: callout Label` | Kadence Section | `b-callout` (+ Paragraph `b-label`) |
 | `::: box Title` | Kadence Section | `b-box` |

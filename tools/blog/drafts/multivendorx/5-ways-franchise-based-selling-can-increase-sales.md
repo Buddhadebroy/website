@@ -354,12 +354,12 @@ This is perhaps the biggest mindset shift. If you operate a franchise business, 
 
 That gives your business a chance to compete on something that centralized ecommerce struggles to manufacture: proximity. And proximity matters, because the customer doesn't care that your headquarters is efficient.
 
-::: checks
-- They care that the product they need is available
-- They care that they can get it quickly
-- They care that they can choose a convenient store
-- They care that the price is right
-- They care that the order arrives when promised
+::: checklist What the customer cares about
+- The product they need is available
+- They can get it quickly
+- They can choose a convenient store
+- The price is right
+- The order arrives when promised
 :::
 
 Your franchise network may already give you the physical infrastructure to deliver that experience. The opportunity is connecting it to your marketplace.
