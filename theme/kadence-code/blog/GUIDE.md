@@ -30,7 +30,8 @@ the FAQ block). Rank Math and Spectra are not used.
 
 The Builder (and the converter of existing posts) gives each section the design that matches what it IS, and uses
 each design at most twice in a post. When a post has two sections of the same kind, the second gets the kind's other
-design, or stays plain text when that would not fit: no look repeats, and nothing gets a design that misreads it.
+design. **No section stays without a design:** when every fitting design is used up, the least used one comes again, and a
+section that is only text gets one of its own sentences picked out ("Key point", "Remember" or "In short").
 It is the same for every website: only the website's colours, fonts and corner radius differ.
 
 | The section is … | First | Then | Then |
@@ -51,6 +52,10 @@ It is the same for every website: only the website's colours, fonts and corner r
 | panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-outline` | plain |
 
 Yes/No cells of a table become green / red / amber labels.
+
+**Text that is easy to read.** One-line paragraphs in a row are joined into paragraphs of 2 to 5 sentences, and whole bold
+sentences become normal text (at most three stay as highlights). "A: … / B: …" pairs become a side-by-side comparison,
+"A → B → C" lines a row of connected labels. `statement`, `pull` and `key` appear once per post at most.
 
 ## What each section becomes
 
@@ -179,7 +184,7 @@ mistakes, tips) get a badge from the theme: "FIX 01/10", "STEP 1", "01/10" (clas
 questions for a host, a DNS record, settings, "If …" cases, SPF/DKIM terms …) and, where several designs fit, tries
 them in an order that comes from the post's own text, so two posts with the same structure do not look the same.
 
-**Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, plain headings and text.
+**Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, the least used design again.
 
 Content that is too big for a design (lists, tables, long text inside a step, example, definition or card) is left as normal headings and text; cards with lists or long text become two-per-row `b-cards-rich`.
 

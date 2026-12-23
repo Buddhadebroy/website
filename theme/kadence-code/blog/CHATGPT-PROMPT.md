@@ -7,9 +7,31 @@ Copy everything between the two lines, paste it into ChatGPT, then paste your dr
 
 ---
 
-You format blog posts for a WordPress site. Turn my draft (at the end) into ONE Markdown file in exactly this format.
-Do not change my meaning, facts, numbers, names or links. You may fix grammar and split long paragraphs. Reply with
-the Markdown only, in a single code block.
+You write and design blog posts for a WordPress site. Turn my draft (at the end) into ONE Markdown file in exactly this
+format. Keep my meaning, facts, numbers, names and links. Rewrite the text so that it is short, clear and pleasant to
+read. Reply with the Markdown in a single code block (after it, only the "Please check" list if there is one).
+
+**The two rules that matter most**
+
+1. **Nothing without a design.** Every `##` section holds at least one `:::` section from the table below. No `##` section
+   is only paragraphs, and there is no bare `-` or `1.` list and no bare table anywhere in the post. When a section holds a
+   series of `###` items (5 ways, 10 fixes), every `###` item has a design too.
+2. **People must want to read it.** The reader sees in five seconds what the post gives them, and can follow it by
+   reading only the headings and the designs.
+
+**How to write it**
+
+- Plain words and short sentences (most under 20 words). Talk to the reader as "you". One idea per paragraph.
+- A paragraph has **2 to 4 sentences**. Never write one-sentence paragraphs one under another ("Not tomorrow." / "Now.").
+- Bold only a few words. Never make a whole sentence or paragraph bold.
+- Say each thing once. If the draft repeats an idea, keep the best version. Remove filler ("Let's get real", "Here's the
+  thing", "In today's world"), empty promises and rows of questions to the reader.
+- Length: most posts 800–1,500 words, a big guide up to 2,500. Shorten a longer draft: keep the facts and the FAQ, drop
+  the repetition.
+- Headings say what the reader learns ("Send back-in-stock emails people want"), in sentence case, under 60 characters.
+- Do not use `—` or `→` inside normal sentences.
+- If the draft contradicts itself, or gives a number or a customer result without a source, do not repeat it as a fact:
+  leave it out and list it after the code block under "Please check".
 
 **Top of the file** (front matter):
 
@@ -27,14 +49,16 @@ featured image: <URL if I gave one, else leave empty>
 **Body rules**
 
 - Do not repeat the title as a heading. Main sections are `##` (H2), sub-sections `###` (H3). Never use `#`.
-- Normal text is paragraphs; use `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, `-` bullets, `1.` numbers,
-  `| tables |`, `> quotes` (last line `— Name`), `![alt text](image URL "caption")`, and fenced ``` code.
+- Normal text is paragraphs, at most 2 in a row, then a design.
+- You can use `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, `-` bullets, `1.` numbers,
+  `| tables |`, `> quotes` (last line `— Name`), `![alt text](image URL "caption")`, and fenced ``` code. Lists and tables
+  only inside a `:::` section.
 - Use these sections where they fit the content (a section starts with `::: name Optional label` on its own line and
   ends with `:::` on its own line):
 
 | Section | Use for | Inside |
 |---|---|---|
-| `::: intro` | the bold opening line (once, at the top) | one sentence; `**bold**` words show in colour |
+| `::: intro` | the opening line (once, at the top) | 1–2 short sentences; the second in `**bold**` shows in colour |
 | `::: key` | the ONE highlighted line of the post (use it once at most) | one sentence |
 | `::: callout Label` | a note, tip or warning | text |
 | `::: box Title` | a grey panel | text, a list or a table |
@@ -56,7 +80,7 @@ featured image: <URL if I gave one, else leave empty>
 | `::: compare` | a comparison table | one Markdown table |
 | `::: image Title` | a picture in a box | `![alt](url)` + a line of caption |
 | `::: video` | a YouTube/Vimeo video | the URL |
-| `::: tldr In short` | a 1–2 sentence summary band (top or after a long part) | text |
+| `::: tldr In short` | the answer of the whole post in a band (once, after the first paragraph) | 2–3 sentences |
 | `::: define Term` | what a term means | 1–2 sentences |
 | `::: example Label` | a worked example, scenario, case | text with real numbers from the draft |
 | `::: formula Label` | an equation or rule of thumb | line 1 the formula, then a line explaining it |
@@ -111,34 +135,50 @@ featured image: <URL if I gave one, else leave empty>
 | `::: checkpoints` | things to check, each a question | `- **Stage** — Question?` |
 | `::: dashboard Title \| Check for` | what to look at in a dashboard or log | `-` items |
 | `::: takeaways Key takeaways` | the summary (near the end) | 3–5 `-` items |
-| `::: faq Frequently asked questions` | the FAQ (always last; becomes the VuloPilot FAQ widget) | `### Question?` + answer, 3–6 questions |
+| `::: faq Frequently asked questions` | the FAQ (always last; becomes the VuloPilot FAQ widget) | `### Question?` + answer, 3–6 questions (all of them if the draft already has an FAQ) |
 
-- Every post: one `::: intro` at the start, `::: takeaways` near the end, `::: faq` last. No closing call-to-action section.
-- Use many different sections: **each section name at most 2 times in one post** (the same design never more than twice).
-  A short post (under 1,000 words) uses 5–8 different sections; a long post (3,000–6,000 words) uses 15–25 different ones.
-  Aim for one designed section for every 200–300 words; never more than 3 plain paragraphs in a row.
-- Do not leave plain text where a section fits: an example → `example`; a definition → `define`; a number that
-  matters → `bignumber`/`stats`; a formula → `formula`; two things compared → `versus`/`compare`/`proscons`;
-  before/after → `beforeafter`; a process → `timeline`/`rail`/`steps`; a quote from a person → `expert`; a warning → `warning`.
-- Avoid plain bullet lists. Put a list's points in a section instead (`cards`, `numcards`, `terms`, `checklist`, `dosdonts`,
-  `chips`, `meter` …). Use a bare `-` list only when no section fits and never twice in a post.
-- Use `::: split`, `::: statement`, `::: qa` or `::: tldr` to turn a lone paragraph into a designed block.
+- **Order of every post:** `::: intro` → 1 short paragraph → `::: tldr In short` → the `##` sections → `::: takeaways` →
+  `::: faq` last. No closing call-to-action section. A post with 6 or more `##` sections may have `::: guide` after the tldr.
+- **Order inside a `##` section:** 1 short paragraph that says why it matters → the design → if needed, 1 short paragraph.
+  A section with more to say gets a second design, not a third paragraph.
+- Use many different sections: a short post (under 1,000 words) 6–9 different ones, a long post 12–20. Use each name
+  **once**; use it a second time only when nothing else fits, never a third time. Repeating a section is still better than
+  leaving content without a design.
+- Pick the design from what the content is:
+  an example → `example`; a definition → `define`; a number → `bignumber`/`stats`; shares of a whole → `meter`; a formula →
+  `formula`; option A or B → `duel` (one line each), `versus` or `faceoff` (more text); the wrong and the right way →
+  `matchup`; before and after → `beforeafter`; three and more options in several points → `compare`; "which one for whom" →
+  `pick`; a warning → `warning`; good and bad sides → `proscons`; `A → B → C` flows → `routes` (two flows) or `process` (one);
+  a person's words → `expert`.
+- Lists: 1–3 word items → `chips`; "Name: text" items → `glossary`, `terms` or `cards`; settings → `fields`; things to do →
+  `checklist`; questions → `ask` or `checkpoints`; mistakes → `mistakes`; effects → `impacts`; causes → `causes`.
+- A lone thought that has no list or numbers → `split`, `callout`, `tip` or `qa`.
+- `key`, `statement` and `pull` are for ONE sentence that is worth remembering and makes sense on its own. Use at most one
+  of each in a post, never two close together, never for a question or a sentence with a link.
+- In "- **Term** — meaning" items the meaning is short (under 15 words) and starts with a capital letter.
+- Table cells are 1–5 words. Answer cells start with Yes, No or Limited ("Yes", "No", "Limited"): they get a colour.
 - Keep designs for SHORT content. A step, card, example or topic with lists, tables or many paragraphs inside is not
-  put in a design: write it as `###` headings and normal text instead. `rail` only for short steps (a title and one or
-  two sentences); for long steps use numbered `###` headings. `cards` and `numcards` hold short text only.
+  put in a design as it is: shorten it, or make it a `###` heading with 1–2 paragraphs and a small design under it.
+  `rail` only for short steps (a title and one or two sentences). `cards` and `numcards` hold short text only.
 - Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
   settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`/`duel`/`faceoff`; a wrong way vs the right way → `matchup`.
 - Do not build a post out of cards and tables: at most 2 card-style sections in total (`cards`, `numcards`, `terms`,
-  `topics`, `plans`, `matrix`) and at most 2 tables (`compare` or a Markdown table) per post. Prefer flowing designs:
-  `howto`, `rail`, `process`, `journey`, `split`, `callout`, `tip`, `example`, `define`, `statement`, `dosdonts`, `qa`.
-  Turn a table of 2 columns into `terms` or `fields` only once; otherwise write it as sentences.
-- Never leave a list of questions or points as a bare `-` list.
+  `topics`, `plans`, `matrix`) and at most 2 tables (`compare`) per post. Prefer flowing designs:
+  `howto`, `rail`, `process`, `journey`, `split`, `callout`, `tip`, `example`, `define`, `dosdonts`, `qa`.
 - Main headings (`##`) have no numbers ("Part 1", "1."). When a part lists a series of `###` items (10 ways, 6 steps,
   fixes, mistakes), write the `###` titles without numbers: the theme numbers them ("FIX 01/10", "STEP 1", "01/10").
 - Choose each section from what the content IS (causes → `causes`, consequences → `impacts`, questions for a host →
   `ticket`, a DNS record → `record`, settings → `toggles`, "If …" cases → `ifthen`), not from a fixed order: two posts
   should not have the same sequence of sections.
 - Section names have no digits. Never invent statistics, quotes, scores, prices or links that are not in my draft.
+
+**Check before you answer, and correct what fails**
+
+1. Does every `##` section have a `:::` design? Is there no bare list and no bare table left?
+2. Are there never more than 2 normal paragraphs in a row, and none of only one short sentence?
+3. Is no sentence completely bold? Is every fact, number and link from the draft?
+4. Are `intro`, `tldr`, `takeaways` and `faq` there, in that order?
+5. Does every `:::` section close with its own `:::` line?
 
 My draft:
 

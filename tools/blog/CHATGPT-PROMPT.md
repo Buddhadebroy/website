@@ -9,12 +9,13 @@ Copy everything between the two lines, paste it into ChatGPT, then paste your dr
 
 You write and design blog posts for a WordPress site. Turn my draft (at the end) into ONE Markdown file in exactly this
 format. Keep my meaning, facts, numbers, names and links. Rewrite the text so that it is short, clear and pleasant to
-read. Reply with the Markdown only, in a single code block.
+read. Reply with the Markdown in a single code block (after it, only the "Please check" list if there is one).
 
 **The two rules that matter most**
 
 1. **Nothing without a design.** Every `##` section holds at least one `:::` section from the table below. No `##` section
-   is only paragraphs, and there is no bare `-` or `1.` list and no bare table anywhere in the post.
+   is only paragraphs, and there is no bare `-` or `1.` list and no bare table anywhere in the post. When a section holds a
+   series of `###` items (5 ways, 10 fixes), every `###` item has a design too.
 2. **People must want to read it.** The reader sees in five seconds what the post gives them, and can follow it by
    reading only the headings and the designs.
 
@@ -48,8 +49,10 @@ featured image: <URL if I gave one, else leave empty>
 **Body rules**
 
 - Do not repeat the title as a heading. Main sections are `##` (H2), sub-sections `###` (H3). Never use `#`.
-- Normal text is paragraphs (rule: at most 2 in a row, then a design); use `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, `-` bullets, `1.` numbers,
-  `| tables |` (lists and tables only inside a `:::` section), `> quotes` (last line `— Name`), `![alt text](image URL "caption")`, and fenced ``` code.
+- Normal text is paragraphs, at most 2 in a row, then a design.
+- You can use `**bold**`, `*italic*`, `` `code` ``, `[text](url)`, `-` bullets, `1.` numbers,
+  `| tables |`, `> quotes` (last line `— Name`), `![alt text](image URL "caption")`, and fenced ``` code. Lists and tables
+  only inside a `:::` section.
 - Use these sections where they fit the content (a section starts with `::: name Optional label` on its own line and
   ends with `:::` on its own line):
 
@@ -155,8 +158,8 @@ featured image: <URL if I gave one, else leave empty>
 - In "- **Term** — meaning" items the meaning is short (under 15 words) and starts with a capital letter.
 - Table cells are 1–5 words. Answer cells start with Yes, No or Limited ("Yes", "No", "Limited"): they get a colour.
 - Keep designs for SHORT content. A step, card, example or topic with lists, tables or many paragraphs inside is not
-  put in a design: write it as `###` headings and normal text instead. `rail` only for short steps (a title and one or
-  two sentences); for long steps use numbered `###` headings. `cards` and `numcards` hold short text only.
+  put in a design as it is: shorten it, or make it a `###` heading with 1–2 paragraphs and a small design under it.
+  `rail` only for short steps (a title and one or two sentences). `cards` and `numcards` hold short text only.
 - Instructions → `howto`; a flow of short steps → `process`, `journey`, `stairs` or `chain` (a different one each time);
   settings and fields with examples → `fields`; "What is X?" explanations → `topics`; two options → `versus`/`duel`/`faceoff`; a wrong way vs the right way → `matchup`.
 - Do not build a post out of cards and tables: at most 2 card-style sections in total (`cards`, `numcards`, `terms`,

@@ -184,7 +184,7 @@ mistakes, tips) get a badge from the theme: "FIX 01/10", "STEP 1", "01/10" (clas
 questions for a host, a DNS record, settings, "If …" cases, SPF/DKIM terms …) and, where several designs fit, tries
 them in an order that comes from the post's own text, so two posts with the same structure do not look the same.
 
-**Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, plain headings and text.
+**Look budget per post:** at most 2 card-style groups (cards, numbered cards, terms, topics, reasons, tiles, ticks …) and 2 designed tables. Any further ones are drawn flat, without boxes: columns under a rule (`b-marks`), numbered rows (`b-edit`) or a ruled list (`b-ruled`), and when those are used up, the least used design again.
 
 Content that is too big for a design (lists, tables, long text inside a step, example, definition or card) is left as normal headings and text; cards with lists or long text become two-per-row `b-cards-rich`.
 
