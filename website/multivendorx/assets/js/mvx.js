@@ -770,13 +770,3 @@ document.querySelectorAll('[data-story]').forEach(function(s){
   new IntersectionObserver(function(e){ s.classList.toggle('hf-on', e[e.length-1].isIntersecting); },{threshold:.15}).observe(s);
 })();
 
-/* home, "Marketplace types": the "+2 more" tag is a button that shows the tags with the class bx-x, and hides them again */
-document.querySelectorAll('.bx-chips .bx-more').forEach(function(li){
-  var ul=li.closest('.bx-chips'), box=li.querySelector('.kt-svg-icon-list-text')||li, more=box.textContent.trim();
-  if(!ul.querySelector('.bx-x')) return;
-  var b=document.createElement('button'); b.type='button'; b.textContent=more; b.setAttribute('aria-expanded','false');
-  box.textContent=''; box.appendChild(b);
-  b.addEventListener('click',function(){
-    var open=ul.classList.toggle('is-open'); b.textContent=open?'Show less':more; b.setAttribute('aria-expanded',open);
-  });
-});
