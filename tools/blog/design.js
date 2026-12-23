@@ -1194,7 +1194,10 @@
 				const h = K.clean(K.inline(li));
 				const best = /^\s*★/.test(textOf(h));
 				const [need, pick] = h.replace(/^\s*★\s*/, "").split(/\s*(?:→|-&gt;)\s*/);
-				return BOX([P(need.trim(), "b-pick-need"), SHEAD((pick || "").trim().replace(/^<strong>([\s\S]*)<\/strong>$/, "$1"))], best ? "b-pick-card is-best" : "b-pick-card");
+				const name = (pick || "").trim().replace(/^<strong>([\s\S]*)<\/strong>$/, "$1");
+				// The card prints "If" above the text, so the text itself starts after it. Without a "→ Pick": the sentence alone.
+				const text = name ? need.trim().replace(/^If\s+(\w)/, (m, c) => c.toUpperCase()) : need.trim();
+				return BOX([P(text, "b-pick-need"), ...(name ? [SHEAD(name)] : [])], best ? "b-pick-card is-best" : "b-pick-card");
 			});
 			return [GRID(cards, Math.min(3, cards.length === 4 ? 2 : cards.length), "b-pick")];
 		},

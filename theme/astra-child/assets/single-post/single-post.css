@@ -1875,8 +1875,16 @@
 .sp-content .b-bignum .b-bignum-n { margin-inline: auto; }
 /* Versus: the title bars sit at the top edge of the two cards. */
 .sp .sp-content .b-vs .b-side > .kt-inside-inner-col > h3:first-child { margin: -22px -26px 16px; }
-/* "Our pick": above the text, not over it. */
-.sp-content .b-pick-card.is-best .b-pick-need::before { margin-right: 90px; }
+/* "Our pick": a line of its own above the text, never over it. */
+.sp .sp-content .b-pick-card.is-best { display: flex; flex-direction: column; align-items: stretch; gap: 14px; }
+.sp .sp-content .b-pick-card.is-best::after { position: static; order: -1; align-self: flex-start; }
+.sp .sp-content .b-pick-card.is-best > .kt-inside-inner-col { flex: 1 1 auto; height: auto; }
+/* Links and bold text on the coloured card: its own light colour. */
+.sp .sp-content .b-pick-card.is-best :is(p, h3) :is(a, a:hover, strong, b) { color: inherit; }
+.sp .sp-content .b-pick-card.is-best .b-pick-need a { text-decoration: underline; }
+/* A card without a "→ Pick": the sentence alone, no lonely arrow and no "If" above a sentence that says it. */
+.sp .sp-content .b-pick-card .b-pick-title:empty { display: none; }
+.sp .sp-content .b-pick-card:not(:has(.b-pick-title:not(:empty))) .b-pick-need::before { display: none; }
 /* Chain steps with a name and a text: the text under the name, not in a far second column. */
 .sp .sp-content .b-link:has(.b-ch-t) > .kt-inside-inner-col { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px; }
 .sp .sp-content .b-link .b-ch-t + p { padding-top: 0; }
