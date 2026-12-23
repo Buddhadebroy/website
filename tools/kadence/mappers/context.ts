@@ -24,7 +24,7 @@ export interface ConvertContext {
   /** A list of blog cards (site.config.ts "posts"). */
   isPosts?: (el: import("domhandler").Element) => boolean;
   /** The theme block an element becomes (site.config.ts "blocks"), or undefined. */
-  themeBlock?: (el: import("domhandler").Element) => string | undefined;
+  themeBlock?: (el: import("domhandler").Element) => import("../../lib/types.ts").ThemeBlock | undefined;
   /** Page or fragment name, used for graphic names. */
   where: string;
   /** Computed styles by data-kid (capture.ts). */

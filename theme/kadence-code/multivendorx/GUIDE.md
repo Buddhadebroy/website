@@ -446,7 +446,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Release notes | `phero center` | – | yes |
-| 2 | Version 4.6.0 | `sec white` | – | yes |
+| 2 | Release Notes block (versions come from wordpress.org) | `sec white` | – | yes |
 | 3 | Get every update, automatically | `cta-band mvx-release-notes-cta-band` | – | yes |
 
 ### Rental Marketplace Playbook (`rental-marketplace`)

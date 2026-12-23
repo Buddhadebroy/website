@@ -22,8 +22,9 @@ export function rowBlock(el: Element, ctx: ConvertContext): string {
   ctx.inRow = true;
   const kids = el.children.filter(isElement);
   const only = kids.length === 1 && !hasText(el) ? kids[0] : null;
+  // A container that is itself a theme block (site.config.ts "blocks") stays that block, inside the plain column.
   const container =
-    only && !ctx.graphics.isGraphic(only) && only.name !== "a" && only.name !== "img" && !inlineOnly(only) && ["div", "section", "article", "header", "footer", "aside", "nav", "main"].includes(only.name);
+    only && !ctx.themeBlock?.(only) && !ctx.graphics.isGraphic(only) && only.name !== "a" && only.name !== "img" && !inlineOnly(only) && ["div", "section", "article", "header", "footer", "aside", "nav", "main"].includes(only.name);
   let col: string;
   if (container) col = columnBlock(only!, ctx);
   else {

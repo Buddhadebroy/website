@@ -121,14 +121,17 @@ export interface SiteConfig {
    * like "div.ui[aria-hidden]". Elements with data-graphic="name" are always graphics (and get that name).
    */
   graphics?: string[];
-  /** Lists of blog cards: each becomes a Kadence Posts block showing the newest posts (selectors as in graphics), per page key. */
+  /** Lists of blog cards: each becomes the theme's Blog Archive block, in the brand's own design (selectors as in graphics), per page key. */
   posts?: Record<string, string[]>;
   /**
    * Sections the theme draws itself from its own data, per page key: selector → theme block (blocks/<name>/), e.g.
    * { features: { ".flx": "features" } } makes the feature list the brand's Feature List block
    * (brands/<site>/features.json). The section's id and classes are kept on the block.
+   * A shared block with settings: { block: "astra-child/release-notes", attrs: { url: "…" } }; attrs replace the id and classes.
    */
-  blocks?: Record<string, Record<string, string>>;
+  blocks?: Record<string, Record<string, ThemeBlock>>;
 }
+
+export type ThemeBlock = string | { block: string; attrs?: Record<string, unknown> };
 
 export const defineSite = (config: SiteConfig): SiteConfig => config;

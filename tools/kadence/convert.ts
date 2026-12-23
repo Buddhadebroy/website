@@ -98,7 +98,7 @@ interface Shared {
   inlineCss: Map<string, string>;
   posts: Map<string, (el: Element) => boolean>;
   rowWidths: Map<string, RowWidths>;
-  themeBlocks: Map<string, (el: Element) => string | undefined>;
+  themeBlocks: Map<string, (el: Element) => import("../lib/types.ts").ThemeBlock | undefined>;
   /** Page key → VuloForm form id (site.config.ts theme.forms). */
   forms?: Record<string, number>;
 }

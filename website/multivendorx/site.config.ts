@@ -79,10 +79,17 @@ ${ctx.read("footer.html")}
   // Add data-graphic="name" to any element in src/ to make it a graphic with that block name.
   graphics: [".hx-stage", ".hw-vis", ".bx-vis", ".bx-stage", ".wy2-vis", ".cx-vis", ".vis", ".tv-win", ".mvh-win", ".wy2-win", ".win", ".ui", ".art", ".pk-art", ".bl-art", ".pv-art", ".mr-art"],
 
-  // Blog cards → Kadence Posts. Per page: third-party-themes.html uses .bl-grid for theme cards.
-  posts: { home: [".bl-grid"], blog: [".bl-grid"] },
+  // Blog cards → the Blog Archive block. Per page: third-party-themes.html uses .bl-grid for theme cards.
+  posts: { blog: [".bl-grid"] },
   // The feature list → the theme's Feature List block, filled from theme/astra-child/brands/multivendorx/features.json.
-  blocks: { features: { ".flx": "features" } },
+  // The home page's three newest posts and the release notes → the shared blocks.
+  blocks: {
+    features: { ".flx": "features" },
+    home: { ".bl-grid": { block: "astra-child/blog-archive", attrs: { template: "template-7", postsPerPage: 3, featured: "off", showFilter: false, pagination: false } } },
+    "release-notes": {
+      ".rn-layout": { block: "astra-child/release-notes", attrs: { url: "https://wordpress.org/plugins/dc-woocommerce-multi-vendor/", template: "multivendorx", helpTitle: "Found a bug?", helpText: "Report it and we'll fix it fast.", helpLabel: "Report", helpUrl: "/support/", className: "wrap" } },
+    },
+  },
 
   theme: {
     prefix: "mvx",

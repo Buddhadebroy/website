@@ -528,3 +528,23 @@ body.pg-home main .px-tax > .kt-inside-inner-col { justify-content: center; }
 	#top .hs-ticks svg{width:17px;height:17px;color:color-mix(in srgb, var(--kit-color-9) 92%, var(--ast-global-color-6))}
 	@media(max-width:700px){#top .hs-ticks{flex-direction:column;align-items:center}}
 }
+
+/* Header on the pages without a converted design (checkout, cart, My Account, blog, docs): the same spacing as on all
+   other pages. Astra's own paddings count there: the menu moved to the right, its arrows away from the words. */
+body:not(.kit-page) #ast-desktop-header .ast-primary-header-bar :is(.site-branding, .ast-builder-layout-element, .ast-builder-menu, .ast-icon-shopping-cart) { padding-left: 0; padding-right: 0; }
+body:not(.kit-page) #ast-desktop-header .ast-primary-header-bar .site-branding { padding-top: 0; padding-bottom: 0; }
+body:not(.kit-page) #ast-desktop-header .main-header-menu .dropdown-menu-toggle svg { margin-left: 0; }
+
+/* Small laptops and tablets: the menu stays (the phone menu button starts at 921px, so there was no menu at all here). */
+@media (min-width: 922px) and (max-width: 1100px) {
+	#page #ast-desktop-header .main-header-menu { display: flex; }
+	#page #ast-desktop-header .main-header-menu > .menu-item > .menu-link { padding-left: 10px; padding-right: 10px; }
+	/* Resources: the links get the room of the blog card. */
+	#page #ast-desktop-header .mm-res > .kt-inside-inner-col { grid-template-columns: repeat(3, 1fr); }
+	#page #ast-desktop-header .mm-res > .kt-inside-inner-col > .kb-section-has-link { display: none; }
+}
+
+/* Release notes: three numbers beside each other (the version now comes from the Release Notes block). */
+@media (min-width: 621px) {
+	.pg-release .wy2-stats > .kt-inside-inner-col:not(:has(> :nth-child(4))) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
