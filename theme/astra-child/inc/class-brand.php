@@ -590,7 +590,14 @@ final class Astra_Child_Brand {
 		);
 
 		// Synced patterns for the shared sections: on activation, and once more in case that ran too early.
-		add_action( 'after_switch_theme', array( $this, 'setup_shared' ) );
+		// Without arguments: WordPress passes the old theme's name, which setup_shared() would take for $reset and overwrite
+		// patterns that were edited on the website.
+		add_action(
+			'after_switch_theme',
+			function () {
+				$this->setup_shared();
+			}
+		);
 		add_action(
 			'admin_init',
 			function () {
