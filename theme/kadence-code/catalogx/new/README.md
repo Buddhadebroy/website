@@ -1,9 +1,9 @@
 # New / changed sections
 
-Only changed section code goes here (not whole pages).
-
 | File | Where it goes | What changed |
 |---|---|---|
-| `pricing-plans.html` | the three plan cards + "Every Pro plan includes" section of the Pricing page (replace that section, or the shared pattern it uses) | Get Individual / Business / Agency buttons link to the cart (add-to-cart=329, variation 3380 / 3381 / 3382) instead of `#` |
+| `pricing-plans.html` | Appearance → Patterns → **CatalogX: Pz section** (replace everything in it). Changes the plans on both the Home and the Pricing page | New plan design (Design 1). Get Individual / Business / Agency link to the cart (add-to-cart=329, variation 3380 / 3381 / 3382) instead of `#` |
+| `../pricing.html` | Pages → **Pricing** (replace everything in it) | New hero and the three new cards: money back guarantee, data security, accepted payment methods |
+| `footer.html` | the CatalogX footer | – |
 
-The "Every Pro plan includes" list fix is CSS (theme ZIP, version 3.0.143 or newer): install the ZIP.
+Install theme 3.0.214 or newer first: the CSS for the new design is in the theme.

@@ -1927,3 +1927,9 @@
 @media (min-width: 768px) { .sp .sp-content ul.b-defs:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 /* Bars below 20 %: to the percent. */
 .sp-content .b-w-1::after { width: 1%; } .sp-content .b-w-2::after { width: 2%; } .sp-content .b-w-3::after { width: 3%; } .sp-content .b-w-4::after { width: 4%; } .sp-content .b-w-6::after { width: 6%; } .sp-content .b-w-7::after { width: 7%; } .sp-content .b-w-8::after { width: 8%; } .sp-content .b-w-9::after { width: 9%; } .sp-content .b-w-11::after { width: 11%; } .sp-content .b-w-12::after { width: 12%; } .sp-content .b-w-13::after { width: 13%; } .sp-content .b-w-14::after { width: 14%; } .sp-content .b-w-16::after { width: 16%; } .sp-content .b-w-17::after { width: 17%; } .sp-content .b-w-18::after { width: 18%; } .sp-content .b-w-19::after { width: 19%; }
+/* A post that starts with a heading: no space above it (also after the cover picture, a block's own <style> or an
+   empty line). */
+.sp .sp-content > :is(h1, h2, h3, h4, h5, h6):not(:is(h1, h2, h3, h4, h5, h6, p:not(:empty), ul, ol, dl, div, section, figure:not(.sp-cover), blockquote, table, pre, hr, details) ~ *) { margin-top: 0 !important; }
+.sp .sp-content > :is(.wp-block-kadence-rowlayout, .kb-row-layout-wrap, .wp-block-group):first-child { margin-top: 0; }
+/* A design without any content (its text was lost when the post was made): no empty box. */
+.sp .sp-content :is([class*=" b-"], .background-white-list):has(> .kt-inside-inner-col):not(:has(> .kt-inside-inner-col > *)) { display: none; }

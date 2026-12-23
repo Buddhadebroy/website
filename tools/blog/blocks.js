@@ -755,6 +755,62 @@
 		html: (w, n) => [HTMLB(n.textContent.trim())],
 	};
 
+	/* Lines that only join the lines around them ("with", "and", "↓"): they are no steps of their own. */
+	const JOINT = /^(?:with|and|or|to|plus|then|by|for|from|of|in|via|into|\+|&|=|[↓→⬇➜➡|]+\ufe0f?)$/i;
+	const ARROW = /^(?:[↓→⬇➜➡|]+\ufe0f?)$/;
+	/**
+	 * One idea written over several lines ("Centralized control / with / local selling / with / …", or "Central
+	 * marketplace / connected to: / Store 1 / Store 2") → a sentence, or a line and its list. A numbered design would
+	 * count "with" as a step. Returns true when it changed something.
+	 */
+	function joinLines(box) {
+		let changed = false;
+		const groups = Array.from(box.querySelectorAll("ul, ol")).filter((l) => !l.querySelector("ul, ol") && l.closest("[data-md]") === box.closest("[data-md]")).map((l) => elKids(l));
+		if (!groups.length || elKids(box).some((c) => tag(c) === "p")) {
+			let run = [];
+			for (const c of elKids(box).concat([null])) {
+				if (c && tag(c) === "p" && txt(c).trim().length <= 60) run.push(c);
+				else { if (run.length > 2) groups.push(run); run = []; }
+			}
+		}
+		for (const g of groups) {
+			const t = g.map((x) => txt(x).trim());
+			const words = t.filter((x) => JOINT.test(x) && !ARROW.test(x));
+			const lead = t.findIndex((x, i) => i > 0 && i < 3 && /^[a-z][^.!?]{0,40}:$/.test(x));
+			const isList = tag(g[0]) === "li";
+			const doc = g[0].ownerDocument;
+			const at = isList ? g[0].parentNode : g[0];
+			const put = (el) => at.parentNode.insertBefore(el, at);
+			const para = (html) => { const p = doc.createElement("p"); p.innerHTML = html; put(p); };
+			const keep = g.filter((x, i) => !ARROW.test(t[i]));
+			if (lead > 0 && keep.filter((x) => g.indexOf(x) > lead).length >= 2) {
+				para(keep.filter((x) => g.indexOf(x) <= lead).map((x) => x.innerHTML.trim()).join(" "));
+				const ul = doc.createElement("ul");
+				keep.filter((x) => g.indexOf(x) > lead).forEach((x) => { const li = doc.createElement("li"); li.innerHTML = x.innerHTML; ul.appendChild(li); });
+				put(ul);
+			} else if (words.length && t.length >= 3 && !JOINT.test(t[0])) {
+				const parts = keep.map((x) => (JOINT.test(txt(x).trim()) ? txt(x).trim() : x.innerHTML.trim()));
+				const same = words.length >= 2 && words.length === (t.length - 1) / 2 && words.every((x) => x.toLowerCase() === words[0].toLowerCase());
+				const main = same ? parts.filter((x, i) => i % 2 === 0) : null;
+				// "A with B with C with D" → "A with B, C and D".
+				para(same && /^with$/i.test(words[0]) ? `${main[0]} with ${main.slice(1, -1).join(", ")} and ${main[main.length - 1]}` : parts.join(" "));
+			} else continue;
+			(isList ? [at] : g).forEach((x) => x.remove());
+			changed = true;
+		}
+		return changed;
+	}
+	/** The share of a section's words that its block code does not have (0 = everything is there). */
+	function lost(box, code) {
+		const text = (h) => { const el = document.createElement("textarea"); el.innerHTML = h.replace(/<(?!!--)[^>]+>/g, " "); return el.value; };
+		const norm = (s) => s.toLowerCase().replace(/[’']/g, "").replace(/[^\p{L}\p{N}]+/gu, " ");
+		const words = [...new Set(norm(text(box.innerHTML)).split(" ").filter((x) => x.length > 2))];
+		if (!words.length) return 0;
+		const plain = code.replace(/\\u([0-9a-f]{4})/gi, (m, h) => String.fromCharCode(parseInt(h, 16)));
+		const have = new Set(norm(text(plain)).split(" "));
+		return words.filter((x) => !have.has(x)).length / words.length;
+	}
+
 	function fromMarkdown(md) {
 		const notes = [];
 		// Front matter (--- title: … ---): kept for the editor's settings, not in the code.
@@ -766,12 +822,26 @@
 		const doc = new DOMParser().parseFromString(`<body>${html}</body>`, "text/html");
 		const w = new Walker();
 		const out = [];
+		joinLines(doc.body);
 		for (const n of Array.from(doc.body.childNodes)) {
 			if (isEl(n) && n.hasAttribute("data-md")) {
 				const kind = n.getAttribute("data-md"), title = n.getAttribute("data-title");
 				const f = MD[kind] || (root.BlogBlocks.sections || {})[kind];
 				if (!f) { notes.push(`Unknown section ":::${kind}": written as normal blocks.`); out.push(...w.blocks(n.childNodes)); continue; }
-				out.push(...f(w, n, title));
+				if (!/^(html|image|video|compare|record|codenote)$/.test(kind) && joinLines(n)) {
+					notes.push(`":::${kind}": lines like "with" or "connected to:" are no steps. Written as a sentence.`);
+					out.push(...w.blocks(n.childNodes));
+					continue;
+				}
+				const src = n.cloneNode(true);
+				const made = f(w, n, title);
+				// Text that does not fit the design must never disappear (an empty box): then normal blocks.
+				if (kind !== "html" && lost(src, made.join("\n")) > 0.15) {
+					notes.push(`":::${kind}" does not fit its text ("${txt(src).trim().replace(/\s+/g, " ").slice(0, 50)}…"). Written as normal blocks, so nothing is lost.`);
+					out.push(...w.blocks(src.childNodes));
+					continue;
+				}
+				out.push(...made);
 				continue;
 			}
 			// Markdown's own headings and paragraphs: as written (no guessing from classes).

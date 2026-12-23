@@ -11,5 +11,10 @@ Only changed section code goes here (not whole pages).
 | `trust-logos.html` | The white card under the hero: "10,000+ marketplace owners" and the "Works with" logos. The home page shows this pattern. | Appearance → Patterns → "MultiVendorX: Tw trust section" → code editor, replace everything, Update. |
 | `pricing-plans.html` | The pricing plans section with your three cart links: Starter 143443, Growth 143445, Agency 143440. | Appearance → Patterns → "MultiVendorX: Np shell section" → code editor, replace everything, Update. The home page shows this pattern, so the links are changed here, not in the page. |
 | `footer.html` | The footer: logo, Explore, Get help, Company, Compare (vs Dokan, vs WCFM, Compare plugins, Migration), "More from VuloLabs", the large name and the small bar below it. Needs theme 3.0.189 or later. Previews: `footer-preview-desktop.png`, `footer-preview-mobile.png`. | Appearance → Patterns → "MultiVendorX Footer" → code editor, replace everything, Update. |
+| `franchise-post-1-sentence.html` | Franchise post: the numbered "Centralized control / with / local selling …" as one sentence. | Posts → the franchise post → code editor: replace that numbered block, Update. |
+| `franchise-post-2-you-can-configure.html` | Franchise post: the nine settings for the empty box below "You can configure:". | Same post: replace the empty box, Update. |
+| `franchise-post-3-stores.html` | Franchise post: "Central marketplace connected to:" with the six stores. | Same post: replace the numbered "Central marketplace / connected to: / Store 1 …" block, Update. |
 
 The home page font fix (Figtree) and the migration-section layout fix ship in the theme ZIP.
+
+- `top-bar.html`: the shorter text of the bar above the header. Customize → Header Builder → Above Header → HTML 1, replace all of its code. Needs theme 3.0.216. Without it the bar still works, with its longer text.

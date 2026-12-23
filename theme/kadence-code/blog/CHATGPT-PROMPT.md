@@ -157,6 +157,12 @@ featured image: <URL if I gave one, else leave empty>
   of each in a post, never two close together, never for a question or a sentence with a link.
 - In "- **Term** — meaning" items the meaning is short (under 15 words) and starts with a capital letter.
 - Table cells are 1–5 words. Answer cells start with Yes, No or Limited ("Yes", "No", "Limited"): they get a colour.
+- **Numbers only for real steps.** `timeline`, `steps`, `numbers`, `process`, `journey`, `stairs`, `chain`, `howto`,
+  `numgrid` and `rail` are for things that happen one after the other. Never break one sentence over several items: a word
+  like "with", "and" or "connected to:" is not a step. "A with B with C" is one sentence. "X is connected to: Store 1,
+  Store 2 …" is a sentence and `chips`.
+- **Write the inside of a section exactly as the table says** (`-` items for `checklist`, `### Title` for `cards`, a table
+  for `compare` …). Text in another form does not fit the design.
 - Keep designs for SHORT content. A step, card, example or topic with lists, tables or many paragraphs inside is not
   put in a design as it is: shorten it, or make it a `###` heading with 1–2 paragraphs and a small design under it.
   `rail` only for short steps (a title and one or two sentences). `cards` and `numcards` hold short text only.

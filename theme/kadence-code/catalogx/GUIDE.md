@@ -254,11 +254,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Start free. Grow with Pro. | `phero center` | – | – |
-| 2 | 15-day money back guarantee Secure checkout Priority support | `sec flush` | – | – |
+| 1 | Start free. Grow with Pro. | `phero center phero-fade` | – | – |
+| 2 | ↺ shared pattern: **CatalogX: Pz section** (plans, class `pz-one`), then the three cards: money back, data security, payment methods (`cxt-cards`) | `sec flush` | – | – |
 | 3 | What you get in Free and Pro. | `sec soft` | – | – |
 | 4 | CatalogX Free vs CatalogX Pro | `sec` | `pricing-1` | yes |
 | 5 | Questions before you buy? | `sec soft` | – | – |
+
+The plans are the synced pattern "CatalogX: Pz section" (Appearance → Patterns), used by the Home and Pricing pages; its code is `patterns/shared/pz.html`. The CSS for `pz-one`, `phero-fade` and `cxt-*` is in `brands/catalogx/style.css` (theme 3.0.214 or newer).
 
 ### Privacy Policy (`privacy-policy`)
 

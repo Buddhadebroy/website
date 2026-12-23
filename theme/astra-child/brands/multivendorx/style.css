@@ -417,6 +417,25 @@ body #ast-desktop-header .ast-header-button-1 .ast-custom-button { box-shadow: i
 @media (max-width: 900px) { .ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: repeat(4, 1fr); gap: 36px 24px; } }
 @media (max-width: 600px) { .ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; } }
 
+/* Footer, "Compare": every link is a pill with a "Vs" badge and an arrow. The badge needs the new footer code (.ftr-vs),
+   the pills and arrows also work with the earlier one. */
+.ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: 1.5fr repeat(3, 1fr) 1.35fr; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) ul.kt-svg-icon-list { display: flex; flex-flow: column; align-items: flex-start; gap: 10px; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) li { margin: 0; padding: 0; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) li a { display: inline-flex; align-items: center; gap: 10px; min-height: 38px; padding: 5px 12px; border: 1px solid color-mix(in srgb, var(--ast-global-color-4) 18%, transparent); border-radius: 8px; background: color-mix(in srgb, var(--ast-global-color-4) 5%, transparent); font-size: 15px; font-weight: 600; line-height: 1.3; white-space: nowrap; opacity: 1; transition: background-color .2s, border-color .2s; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) li a::after { content: ""; flex: none; width: 16px; height: 16px; background: currentColor; opacity: .65; -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12h14M13 6l6 6-6 6'/%3E%3C/svg%3E") center / contain no-repeat; transition: transform .25s, opacity .2s; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) li a:is(:hover, :focus-visible) { border-color: color-mix(in srgb, var(--ast-global-color-4) 45%, transparent); background: color-mix(in srgb, var(--ast-global-color-4) 12%, transparent); opacity: 1; }
+.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) li a:is(:hover, :focus-visible)::after { transform: translateX(3px); opacity: 1; }
+.ftr5 .ftr-vs li a { padding-left: 6px; }
+.ftr5 .ftr-vs li a::before { content: "Vs"; flex: none; display: grid; place-items: center; width: 28px; height: 26px; border-radius: 6px; background: color-mix(in srgb, var(--ast-global-color-4) 14%, transparent); font-size: 12px; font-weight: 700; line-height: 1; }
+.ftr5 .ftr-vs li a[href*="migration"]::before { content: ""; background-color: color-mix(in srgb, var(--ast-global-color-4) 14%, transparent); background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 8h15M15 4l4 4-4 4M20 16H5M9 12l-4 4 4 4'/%3E%3C/svg%3E"); background-size: 15px; background-position: center; background-repeat: no-repeat; }
+@media (max-width: 900px) {
+	.ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: repeat(3, 1fr); }
+	.ftr5 .ftr-top .ftr-brand, .ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) { grid-column: 1 / -1; }
+	.ftr5 .ftr-col:has(a[href*="multivendorx-vs-dokan"]) ul.kt-svg-icon-list { flex-flow: row wrap; }
+}
+@media (max-width: 600px) { .ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; } }
+
 /* Home, "Under the hood": on hover the module's icon box fills with the brand colour, so its white icon stays visible. */
 #modules .rf-mxcard:hover .mc-ic { background: var(--ast-global-color-0, #5007aa); color: var(--ast-global-color-4, #fff); }
 
@@ -589,18 +608,33 @@ body:not(.kit-page) #ast-desktop-header .main-header-menu .dropdown-menu-toggle 
 /* The opened table: the same space above it as on the website. */
 .pg-pricing #fullcmp.pr-full > .kt-inside-inner-col { padding-top: 20px; }
 
-/* Top bar: one flat light violet, 48px high, dark text, the link as a button. */
-#page #masthead .ast-above-header-bar.ast-above-header { min-height: 48px; border-bottom: 1px solid color-mix(in srgb, var(--kit-color-10) 24%, var(--ast-global-color-4)); background: color-mix(in srgb, var(--kit-color-10) 16%, var(--ast-global-color-4)); color: var(--ast-global-color-3); font-size: 14px; }
-#page #masthead .ast-above-header-bar .wrap { height: 48px; gap: 14px; }
+/* Top bar: a warm peach (the site's coral accent, very light) so it stands apart from the violet page and the white
+   menu card. 48px high, dark text, the link as plain text so "Get Started" stays the only strong button up here. */
+#page #masthead .ast-above-header-bar.ast-above-header { min-height: 48px; border-bottom: 1px solid color-mix(in srgb, var(--kit-color-28) 34%, var(--ast-global-color-4)); background: color-mix(in srgb, var(--kit-color-28) 17%, var(--ast-global-color-4)); color: var(--ast-global-color-3); font-size: 14px; }
+#page #masthead .ast-above-header-bar .wrap { height: 48px; gap: 12px; }
 #page #masthead .ast-above-header-bar .site-above-header-wrap { min-height: 48px; }
 #page #masthead .ast-above-header-bar b { color: var(--ast-global-color-2); font-weight: 700; }
-#page #masthead .ast-above-header-bar .tb-s { color: color-mix(in srgb, var(--ast-global-color-3) 85%, transparent); }
-#page #masthead .ast-above-header-bar .fb { width: 26px; height: 26px; background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
+#page #masthead .ast-above-header-bar .tb-s { color: var(--ast-global-color-3); }
+#page #masthead .ast-above-header-bar .fb { flex: none; width: 26px; height: 26px; background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
 #page #masthead .ast-above-header-bar .fb svg.i { width: 15px; height: 15px; fill: currentColor; }
-#page #masthead .ast-above-header-bar a { padding: 6px 14px; border: 1px solid color-mix(in srgb, var(--ast-global-color-0) 22%, var(--ast-global-color-4)); background: var(--ast-global-color-4); color: var(--ast-global-color-0); font-size: 13.5px; font-weight: 600; line-height: 1.4; }
-#page #masthead .ast-above-header-bar a:is(:hover, :focus-visible) { border-color: var(--ast-global-color-0); background: var(--ast-global-color-0); color: var(--ast-global-color-4); }
+#page #masthead .ast-above-header-bar a { flex: none; padding: 6px 0; border: 0; border-radius: 4px; background: none; color: var(--ast-global-color-0); font-size: 13.5px; font-weight: 700; line-height: 1.4; }
+#page #masthead .ast-above-header-bar a:is(:hover, :focus-visible) { background: none; color: var(--ast-global-color-1); text-decoration: underline; text-underline-offset: 4px; }
 #page #masthead .ast-above-header-bar a svg.i { transition: transform .25s; }
 #page #masthead .ast-above-header-bar a:hover svg.i { transform: translateX(3px); }
+@media (max-width: 1100px) {
+	#page #masthead .ast-above-header-bar .wrap { justify-content: center; padding: 0 18px; }
+	/* The short text (.tb-w: its link reads "Join the group") stays visible; the older, longer text shows its link only. */
+	#page #masthead .ast-above-header-bar .wrap:has(.tb-w) .tb-t { display: block; }
+	#page #masthead .ast-above-header-bar .wrap:has(.tb-w) .tb-s { display: none; }
+}
+@media (max-width: 480px) {
+	#page #masthead .ast-above-header-bar .wrap:has(.tb-w) { gap: 9px; }
+	#page #masthead .ast-above-header-bar :is(.tb-t, a) { font-size: 13px; }
+	#page #masthead .ast-above-header-bar .tb-w { display: none; }
+}
+@media (max-width: 359px) { #page #masthead .ast-above-header-bar .wrap:has(.tb-w) .fb { display: none; } }
+/* Cart icon: plain like the account icon beside it, no filled circle until it is hovered. */
+#page #masthead .ast-site-header-cart .cart-container:not(:hover, :focus-visible) { border-color: transparent; background: transparent; }
 #page #masthead { top: -49px; }
 
 /* Resources mega menu: the blog post's picture. */
