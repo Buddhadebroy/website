@@ -773,7 +773,7 @@ document.querySelectorAll('[data-story]').forEach(function(s){
 
 /* home, "Marketplace types": the "+2 more" tag is a button that shows the tags with the class bx-x, and hides them again */
 document.querySelectorAll('.bx-chips .bx-more').forEach(function(li){
-  var ul=li.parentNode, box=li.querySelector('.kt-svg-icon-list-text')||li, more=box.textContent.trim();
+  var ul=li.closest('.bx-chips'), box=li.querySelector('.kt-svg-icon-list-text')||li, more=box.textContent.trim();
   if(!ul.querySelector('.bx-x')) return;
   var b=document.createElement('button'); b.type='button'; b.textContent=more; b.setAttribute('aria-expanded','false');
   box.textContent=''; box.appendChild(b);
