@@ -701,3 +701,27 @@ button,input{font:inherit;color:inherit}
 .pp li::marker{color:var(--p)}
 .pp a{color:var(--p);text-decoration:underline;text-underline-offset:3px}
 .pp strong{color:var(--head);font-weight:500}
+
+/* Money back guarantee, Data security, Accepted payment methods: the three cards on the home, pricing and features pages. */
+.gt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; margin: 44px 0 0; }
+.gt-card { display: flex; align-items: center; gap: 16px; padding: 24px 22px; text-align: left; background: #fff; border: 1px solid var(--line-2); border-radius: 24px; box-shadow: 0 1px 2px rgba(30,41,59,.04), 0 8px 24px -12px rgba(30,41,59,.12); }
+.gt-card .gt-tx { flex: 1 1 0; min-width: 0; }
+.gt-card .gt-tx h3 { margin: 0 0 4px; font-size: 17px; line-height: 1.3; font-weight: 500; color: var(--head); }
+.gt-card .gt-tx p { margin: 0; font-size: 14px; line-height: 1.6; color: var(--mut); }
+.gt-card .gt-tx p a { color: var(--p); font-weight: 500; }
+:is(.gt-seal, .gt-lock) { position: relative; flex: none; display: grid; place-items: center; width: 84px; height: 84px; margin: 0; border-radius: 50%; background: var(--p-50); }
+.gt-seal::before { content: ""; position: absolute; inset: 0; background: var(--p); -webkit-mask: var(--gt-ring) center / 100% 100% no-repeat; mask: var(--gt-ring) center / 100% 100% no-repeat; animation: gt-spin 16s linear infinite; --gt-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpath id='r' d='M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0'/%3E%3C/defs%3E%3Ctext font-family='Outfit,Arial,sans-serif' font-weight='700' font-size='8.5' textLength='236' lengthAdjust='spacing'%3E%3CtextPath href='%23r' textLength='236' lengthAdjust='spacing'%3ERISK-FREE · 15 DAYS · RISK-FREE · 15 DAYS ·%3C/textPath%3E%3C/text%3E%3C/svg%3E"); }
+.gt-seal b { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--p); color: #fff; font-size: 20px; line-height: 1; font-weight: 600; }
+.gt-lock { background: var(--ok-bg); }
+.gt-lock::before, .gt-lock::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--ok); }
+.gt-lock::after { background: none; border: 2px solid var(--ok); animation: gt-ping 2.4s ease-out infinite; }
+.gt-lock svg { position: relative; z-index: 1; display: block; width: 20px; height: 20px; color: #fff; }
+.gt-pays { flex: none; display: grid; gap: 4px; width: 84px; margin: 0; }
+.gt-pays span { display: grid; place-items: center; height: 24px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--tint); font-size: 11px; line-height: 1; font-weight: 700; color: #635bff; }
+.gt-pays span:nth-child(2) { color: #0070e0; }
+.gt-pays span:nth-child(3) { color: var(--head); }
+.gt-pays :is(svg, img) { display: block; width: 16px; height: 16px; }
+@keyframes gt-spin { to { transform: rotate(360deg); } }
+@keyframes gt-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 1100px) { .gt-cards { grid-template-columns: minmax(0, 1fr); } .gt-cards { max-width: 480px; margin-left: auto; margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .gt-seal::before, .gt-lock::after { animation: none; } }
