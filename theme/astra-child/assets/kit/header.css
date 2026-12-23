@@ -167,7 +167,7 @@
 #masthead .ast-site-header-cart .woocommerce-mini-cart {
 	max-height: 300px;
 	margin: 0;
-	padding: 4px 4px 0 0; /* room for the remove (×) circle: the list scrolls, so it would clip anything outside its box */
+	padding: 6px 4px 0 0; /* room for the remove (×) circle: the list scrolls, so it would clip anything outside its box */
 	overflow-x: hidden;
 	overflow-y: auto;
 	list-style: none;
@@ -184,12 +184,14 @@
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child img { top: 4px; }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item a:not(.remove) {
 	display: block;
+	margin: 0;
 	color: var(--mc-ink);
 	font-weight: 600;
 	text-decoration: none;
 }
 #masthead .ast-site-header-cart .woocommerce-mini-cart-item img {
 	position: absolute;
+	transform: none; /* WooCommerce's CSS (loaded on some pages) moves it up by half its height: the list cut it off */
 	top: 10px;
 	left: 0;
 	width: 48px;
@@ -211,6 +213,9 @@
 	position: absolute;
 	top: 8px;
 	right: 0;
+	margin: 0;
+	transform: none;
+	opacity: 1;
 	display: flex;
 	align-items: center;
 	justify-content: center;
@@ -237,6 +242,10 @@
 	border: 0;
 	font-weight: 600;
 }
+/* The same on every page: WooCommerce's CSS, loaded on some pages only, made the price light and the button narrower. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart__total .amount { padding: 0; font-weight: inherit; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons::before,
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons::after { display: none; }
 #masthead .ast-site-header-cart .woocommerce-mini-cart__buttons {
 	display: flex;
 	gap: 8px;

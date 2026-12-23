@@ -251,6 +251,9 @@ function unique(entries: Entry[]): Entry[] {
 }
 
 export function rewriteCss(css: string, entries: Entry[], opts: RewriteOptions = {}): string {
+  // Rules between "website only" and "end website only" comments are for the static website: a theme block has them
+  // (for example the status label colours, blocks/release-notes/style.css), so they never go into a brand's CSS.
+  css = css.replace(/\/\* website only\b[^*]*\*\/[\s\S]*?\/\* end website only \*\/\n?/g, "");
   // A copied Kadence site styles each heading by its old id attribute ([data-kb-block="kb-adv-heading16_x"]). The
   // converted block has a new id there but keeps the old id class, so the rule is written for that (same specificity).
   css = css.replace(/\[data-kb-block=["']?kb-(adv-heading\d[\w-]*)["']?\]/g, ".kt-$1");
