@@ -59,7 +59,7 @@ export default defineSite({
 <meta name="description" content="${desc}">
 <link rel="icon" href="assets/img/logo/favicon.png">
 <link rel="stylesheet" href="assets/css/mvx.css?v=r98">
-<link rel="stylesheet" href="assets/css/v2.css?v=r147">
+<link rel="stylesheet" href="assets/css/v2.css?v=r148">
 ${extra}</head>
 <body class="pg-${src}${pb}">
 ${ctx.read("icons.html")}
