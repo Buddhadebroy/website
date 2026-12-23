@@ -1860,3 +1860,62 @@
 /* Bold text (b, strong, table heads): a step above the text around it, not the browser's heavy 700. In a heading: as the heading. */
 .sp :is(b, strong, th) { font-weight: 500; }
 .sp :is(h1, h2, h3, h4, h5, h6) :is(b, strong) { font-weight: inherit; }
+
+/* ==== Designs at full strength (Dec 2026) =========================================================================
+   Kadence prints ".kadence-column<id> > .kt-inside-inner-col:before { opacity: .3 }" for every Section (its overlay). The
+   blog designs draw their numbers, ticks and badges with that same ::before, so they were shown at 30 %. */
+.sp .sp-content [class*="b-"] > .kt-inside-inner-col::before { opacity: 1; }
+.sp-content .b-edit-row > .kt-inside-inner-col::before,
+.sp-content .b-mark > .kt-inside-inner-col::after { color: var(--sp-accent); }
+.sp-content .b-ng:last-child > .kt-inside-inner-col::before { color: var(--sp-bg); }
+.sp .sp-content .b-takeaways li::before { background: var(--sp-good-ink, #067647); }
+/* Kadence's inner column is position: relative: a mark placed against the BOX needs it static. */
+.sp-content .b-expert > .kt-inside-inner-col { position: static; }
+/* Big number: centred with its text. */
+.sp-content .b-bignum .b-bignum-n { margin-inline: auto; }
+/* Versus: the title bars sit at the top edge of the two cards. */
+.sp .sp-content .b-vs .b-side > .kt-inside-inner-col > h3:first-child { margin: -22px -26px 16px; }
+/* "Our pick": above the text, not over it. */
+.sp-content .b-pick-card.is-best .b-pick-need::before { margin-right: 90px; }
+/* Chain steps with a name and a text: the text under the name, not in a far second column. */
+.sp .sp-content .b-link:has(.b-ch-t) > .kt-inside-inner-col { display: grid; grid-template-columns: 36px minmax(0, 1fr); gap: 0 16px; }
+.sp .sp-content .b-link .b-ch-t + p { padding-top: 0; }
+/* A label right above a design belongs to it: no wide gap between them. */
+.sp-content > p.b-label:has(+ :is(div, ul, ol, figure)) { margin-top: 32px; margin-bottom: 14px; }
+.sp .sp-content > p.b-label + :is(div, ul, ol, figure)[class*="b-"] { margin-top: 0; }
+/* No single card left over in a grid: four in two columns, an odd last cause across the row. */
+@media (min-width: 641px) {
+	.sp .sp-content ul.b-tiles:has(> li:nth-child(4):last-child),
+	.sp .sp-content .b-checks ul:has(> li:nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+	.sp-content .b-cause:last-of-type:nth-of-type(odd) { grid-column: 1 / -1; }
+}
+/* Links on a dark or coloured panel. */
+.sp .sp-content :is(.b-dark, .b-math, .b-tldr, .b-takeaways, ul.b-band) a:not(.wp-block-button__link, .kb-button) { color: var(--sp-on-dark-accent); text-decoration: underline; }
+.sp .sp-content :is(.b-pull, .b-duel-b, .b-funnel-step, .b-stair:last-child, .b-proc-step:last-child) a { color: inherit; text-decoration: underline; }
+/* Stairs always rise, whatever each step's text is: the top of a step is set by its place, not by its length. */
+@media (min-width: 768px) {
+	.sp .sp-content .b-stairs > .kt-inside-inner-col { align-items: stretch; }
+	.sp .sp-content .b-stair:nth-child(n) > .kt-inside-inner-col { height: 100%; min-height: 120px; }
+	.sp .sp-content .b-stair:nth-last-child(2) { margin-top: 24px; }
+	.sp .sp-content .b-stair:nth-last-child(3) { margin-top: 48px; }
+	.sp .sp-content .b-stair:nth-last-child(4) { margin-top: 72px; }
+	.sp .sp-content .b-stair:nth-last-child(5) { margin-top: 96px; }
+	.sp .sp-content .b-stair:nth-last-child(6) { margin-top: 120px; }
+	/* A setting without an example: its text takes the empty third column. */
+	.sp-content .b-field:not(:has(.b-field-e)) .b-field-d { grid-column: 2 / -1; }
+}
+/* Routes: three names fit in half the width; longer ones go to a second line. */
+.sp .sp-content .b-route-flow { flex-wrap: wrap; row-gap: 8px; }
+.sp-content .b-route .b-node { padding: 8px 10px; font-size: 13.5px; }
+.sp-content .b-route .b-wire { flex-basis: 8px; min-width: 8px; }
+/* A table wider than the screen scrolls inside its frame (it was cut off: the last columns could not be reached). */
+.sp .sp-content :is(.wp-block-table, figure.b-compare) { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+@media (max-width: 640px) {
+	.sp .sp-content :is(.b-yes, .b-no, .b-meh) { white-space: normal; }
+	.sp .sp-content .wp-block-table table:has(tr > :nth-child(4)) { min-width: 560px; }
+	.sp .sp-content .wp-block-table table:has(tr > :nth-child(6)) { min-width: 760px; }
+}
+/* Three term cards: one row. */
+@media (min-width: 768px) { .sp .sp-content ul.b-defs:has(> li:nth-child(3):last-child) { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Bars below 20 %: to the percent. */
+.sp-content .b-w-1::after { width: 1%; } .sp-content .b-w-2::after { width: 2%; } .sp-content .b-w-3::after { width: 3%; } .sp-content .b-w-4::after { width: 4%; } .sp-content .b-w-6::after { width: 6%; } .sp-content .b-w-7::after { width: 7%; } .sp-content .b-w-8::after { width: 8%; } .sp-content .b-w-9::after { width: 9%; } .sp-content .b-w-11::after { width: 11%; } .sp-content .b-w-12::after { width: 12%; } .sp-content .b-w-13::after { width: 13%; } .sp-content .b-w-14::after { width: 14%; } .sp-content .b-w-16::after { width: 16%; } .sp-content .b-w-17::after { width: 17%; } .sp-content .b-w-18::after { width: 18%; } .sp-content .b-w-19::after { width: 19%; }

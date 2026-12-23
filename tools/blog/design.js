@@ -246,6 +246,12 @@
 		/* "If …" cases side by side. */
 		ifthen: (items, label) => items.length >= 2 && items.length <= 4 && [BB.build.IFTHEN(items, label ? esc(textOf(label)) : "")],
 	};
+	/** Two named sides: [{ title, desc }, { title, desc }]. */
+	const PAIR_DESIGNS = {
+		duel: (s) => ROW(s.map((x, i) => SECTION([P(x.title, "b-duel-t"), P(x.desc)], i ? "b-duel-b" : "b-duel-a")), 2, "b-duel"),
+		versus: (s) => ROW(s.map((x) => SECTION([H(x.title, 3), P(x.desc)], "b-side")), 2, "b-vs"),
+		faceoff: (s) => SECTION([SECTION([P(s[0].title, "b-face-t"), P(s[0].desc)], "b-face-a"), P("VS", "b-face-vs"), SECTION([P(s[1].title, "b-face-t"), P(s[1].desc)], "b-face-b")], "b-faceoff"),
+	};
 	/** "0-5 km → ₹50", "Basic -> $9", "Tier 1 = 5%": { a, b }, or null. */
 	const pairOf = (h) => { const m = h.replace(/^<strong>([\s\S]*?)<\/strong>/, "$1").match(/^\s*([^→]{1,60}?)\s*(?:→|-&gt;|->|=&gt;|=>|=)\s*([\s\S]{1,80})$/); return m && textOf(m[1]) && textOf(m[2]) ? { a: m[1].trim(), b: m[2].trim() } : null; };
 	/** Short items no list look is left for: one line, "Zones · Distance · Weight" (plain text, not a design). */
@@ -272,10 +278,16 @@
 		if (!isFinite(value)) return null;
 		return { prefix: m[1], value, decimals: (raw.split(".")[1] || "").length, suffix: m[3] };
 	};
-	const MARKS = [[/^(yes|✓|✔|✅|included|supported|built[- ]in)\b/i, "b-yes"], [/^(no|✗|✘|❌|×|not (included|supported|available)|none)\b/i, "b-no"], [/^(partial\w*|limited|paid|add-?on|pro only|pro|premium|optional|manual)\b/i, "b-meh"]];
+	// "No" and "Paid" only as an answer: "No risk for vendors" and "Paid per booking" are text.
+	const ANSWER = "(?=$|\\s*[,;:.(+/–—-]|\\s+(?:native|built|support|free|add|plan|plugin|extension|version|only|with|in)\\b)";
+	const MARKS = [[/^(yes|included|supported|built[- ]in)\b/i, "b-yes"], [new RegExp(`^(?:(?:no|none)${ANSWER}|not (?:included|supported|available)\\b)`, "i"), "b-no"], [new RegExp(`^(?:partial\\w*\\b|(?:limited|paid|add-?on|pro|premium|optional|manual)${ANSWER}|limited\\b)`, "i"), "b-meh"]];
+	const SIGN = [[/^(?:✅|✔|✓)\uFE0F?\s*(?=\S)/, "b-yes"], [/^(?:❌|✗|✘|×)\uFE0F?\s*(?=\S)/, "b-no"], [/^⚠\uFE0F?\s*(?=\S)/, "b-meh"]];
 	const markCells = (raw) => raw.replace(/<td>([\s\S]*?)<\/td>/g, (m, c) => {
 		const t = textOf(c);
 		if (!t || t.length > 32 || /<mark/.test(c)) return m;
+		// "✅ Full control": the label has the colour, the sign goes.
+		const sign = SIGN.find(([re]) => re.test(c));
+		if (sign) return `<td><mark class="${sign[1]}">${c.replace(sign[0], "")}</mark></td>`;
 		const hit = MARKS.find(([re]) => re.test(t));
 		return hit ? `<td><mark class="${hit[1]}">${c.replace(/^<strong>([\s\S]*)<\/strong>$/, "$1")}</mark></td>` : m;
 	});
@@ -304,7 +316,7 @@
 	class Uses {
 		constructor() { this.m = new Map(); }
 		n(k) { return this.m.get(k) || 0; }
-		has(k) { return this.n(k) >= (k === "keyline" ? 1 : MAX_USES); }
+		has(k) { return this.n(k) >= (/^(keyline|statement|pull)$/.test(k) ? 1 : MAX_USES); }
 		add(k) { this.m.set(k, this.n(k) + 1); return this; }
 	}
 	const SEEN = { gloss: /"b-gloss"/, dosdonts: /"b-dd"/, lines: /"b-lines"/, stack: /"b-stack"/, terms: /"b-terms"/, point: /"b-point"/, howto: /"b-howto"/, process: /"b-process/, journey: /"b-journey/, stairs: /"b-stairs/, chain: /"b-chain"/, fields: /"b-fields"/, topics: /"b-topics"/, tldr: /"b-tldr"/, rows: /"b-terms"/, numrows: /"b-numcards"/, rail: /"b-rail"/, example: /"b-example"/, formula: /"b-formula"/, myth: /"b-myth"/, bignum: /"b-bignum"/, define: /"b-define"/, split: /"b-split"/, reasons: /"b-reasons"/, timeline: /"b-switch"/, checks: /"b-checks"/, notice: /"b-notice"/, counters: /"b-math"/, links: /"b-links"/, tradeoffs: /"b-tradeoffs"/, listcards: /"b-listcards"/, causes: /"b-causes"/, trio: /"b-trio"/, checkpoints: /"b-checkpoints"/, stages: /"b-stages"/, impacts: /"b-impacts"/, numgrid: /"b-numgrid"/, toggles: /"b-toggles"/, dashboard: /"b-dash"/, ticket: /"b-ticket"/, ifthen: /"b-ifthen"/, important: /"b-important"/, pull: /"b-pull"/, record: /"b-recordwin"/ };
@@ -342,7 +354,7 @@
 			if (/(^|\s)b-terms(\s|$)/.test(c)) { out.push(n.raw); continue; }
 			if ((SAME_OK.has(n.name) && TEXT_CLASSES.test(c)) || (n.name === "list" && !c)) { out.push(n.raw); continue; }
 			const sig = n.name + "." + c;
-			if ((seen.get(sig) || 0) < MAX_USES) { seen.set(sig, (seen.get(sig) || 0) + 1); out.push(n.raw); continue; }
+			if ((seen.get(sig) || 0) < (/(^|\s)b-(statement|pull|key)(\s|$)/.test(c) ? 1 : 9)) { seen.set(sig, (seen.get(sig) || 0) + 1); out.push(n.raw); continue; }
 			// Seen: plain content instead.
 			if (n.name === "list") { const its = listItems(n); out.push(its ? LIST(its.map((x) => LI(x)), ordered(n)) : n.raw.replace(/ \{"[^}]*"className":"[^"]*"[^}]*\}/, "").replace(/ class="wp-block-list [^"]*"/, ' class="wp-block-list"')); continue; }
 			if (n.name === "table") { out.push(n.raw.replace(/<!-- wp:table( \{[^>]*\})? -->/, "<!-- wp:table -->").replace(/<figure class="wp-block-table[^"]*">/, '<figure class="wp-block-table">')); continue; }
@@ -375,8 +387,9 @@
 		if (items.every((x) => pairOf(x))) return ["pairs", "strip"];
 		if (/\b(settings?|options?|notifications?|toggles?|enable[ds]?|switch(es)?|turn (on|off))\b/i.test(ctx) && items.every((x) => textOf(x).length <= 70)) return ["toggles", "checks", "ticks"];
 		if (/b-checklist/.test(source) || TODO.test(ctx)) return ["checkbox", "dashboard", "checks", "ticks", "rows"];
-		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "band", "pillars", "tiles", "ticks", "strip", "rows", "numrows", "rail"];
-		return ["checks", "impacts", "tiles", "ticks", "strip", "rows", "numrows", "rail", "dashboard"];
+		if (items.length >= 3 && items.every((x) => textOf(x).split(/\s+/).length <= 4)) return ["chips", "tiles", "ticks", "strip", "checks"];
+		if (/\b(consequences?|impacts?|effects?|results?|leads? to|happens|problems?|creates?)\b/i.test(ctx)) return ["impacts", "checks", "ticks", "strip", "rows"];
+		return ["checks", "tiles", "ticks", "strip", "rows"];
 	};
 
 	/** The whole post, boxes and cards included: the key line look once; later highlighted lines are normal text
@@ -416,6 +429,15 @@
 		const nodes = parse(code);
 		const out = [];
 		let boxes = 0, tables = 0, flatN = 0, prevBox = false;
+		// Rows of the same term cards, one after another, are one group.
+		for (let i = 0; i < nodes.length; i++) {
+			const isTerms = (x) => x && x.name === "kadence/rowlayout" && /(^|\s)b-terms(\s|$)/.test(classOf(x));
+			if (!isTerms(nodes[i]) || !isTerms(nodes[i + 1])) continue;
+			let j = i + 1;
+			while (isTerms(nodes[j])) j++;
+			const g = nodes.slice(i, j);
+			nodes.splice(i, g.length, { ...g[0], children: g.flatMap((x) => x.children), raw: g.map((x) => x.raw).join("\n\n") });
+		}
 		for (const n of nodes) {
 			const c = classOf(n);
 			// Card-like groups: the first MAX_BOXES stay; later ones are flat (consecutive rows of one group count once).
@@ -435,7 +457,8 @@
 				if (n.name === "kadence/rowlayout") cols = n.children.filter(isBox);
 				else cols = n.children.filter((x) => isBox(x));
 				const items = cols.map(itemOf).filter((x) => x.title || x.body.length);
-				if (items.length >= 2 && flatN < 6) { out.push(FLAT[pick(items, flatN)](items)); flatN++; continue; }
+				if (items.length >= 2 && items.every((x) => !x.body.length && textOf(x.title).length <= 45)) { out.push(LIST(items.map((x) => LI(x.title)), false, "b-chips")); continue; }
+				if (items.length >= 2 && flatN < 12) { out.push(FLAT[pick(items, flatN)](items)); flatN++; continue; }
 				// Looks used up: the content as headings and text.
 				if (items.length >= 2) { out.push(...items.flatMap((x) => [...(x.title ? [H(x.title, 3)] : []), ...x.body])); continue; }
 				out.push(n.raw);
@@ -500,8 +523,140 @@
 		return nodes.map((n, i) => change.get(i) || n.raw).join("\n\n") + "\n";
 	}
 
+	/* ---------- readable text ---------- */
+	// A post written one sentence per paragraph is a column of loose lines nobody reads. Short paragraphs in a row become
+	// paragraphs of 2-5 sentences; a line that ends with ":" goes with what it introduces. Whole-bold sentences lose the bold
+	// (dozens of them highlight nothing), except a few that can stand alone, at least three sections apart: those get the
+	// highlighted looks (statement, pull, key line: each once). Not touched: titles, "Name: text" lines, numbered lines,
+	// formulas, flows with arrows, "If ..." cases, instructions, link lines.
+	const STANDALONE = /^(and|but|so|or|yet|then|it|its|it[’']s|that|that[’']s|this|these|those|they|he|she|we|you[’']ve|you[’']re|because|which|not|now|if|when|while|instead|also|only|here|there)\b/i;
+	const ACTION = /^(go to|search|click|select|open|choose|enter|install|save|press|type|log in|sign in|activate|download|upload|copy|paste|navigate|fill|submit|scroll|tap|turn on|enable|disable)\b/i;
+	const wholeBold = (h) => { const m = h.match(/^<strong>([\s\S]*)<\/strong>$/); return m && !/<\/?strong>/.test(m[1]) ? m[1] : null; };
+	let KEYS = new Set(); // sentences the author had in bold: ensure() picks from them
+	function prose(code) {
+		KEYS = new Set();
+		const nodes = parse(code);
+		const loose = (n, i) => {
+			if (!plainPara(n)) return false;
+			const h = pHtml(n), t = textOf(h);
+			if (!t || /<(img|br)\b/.test(h) || linksOnly(h)) return false;
+			if (/→|-&gt;|^\s*(myth|fact|example|step \d+)\s*:/i.test(h) || (/\s=\s/.test(t) && t.length <= 150)) return false;
+			if (/^\s*(\d{1,2}|[a-h])[.)]\s/.test(t) || ACTION.test(t)) return false;
+			const lead = boldLead(h);
+			if (lead && textOf(lead.desc) && textOf(lead.title).length <= 60 && !/^[a-z]/.test(textOf(lead.desc))) return false;
+			// A title: no full stop, and longer text after it.
+			if (shortTitle(n) && t.split(/\s+/).length >= 2 && nodes[i + 1] && (isHead(nodes[i + 1]) || longPara(nodes[i + 1]))) return false;
+			// Two or more "If ..." cases in a row stay side by side.
+			const isIf = (x) => plainPara(x) && /^if\b/i.test(textOf(pHtml(x)));
+			if (isIf(n) && (isIf(nodes[i + 1]) || isIf(nodes[i - 1]))) return false;
+			return true;
+		};
+		const ok = nodes.map(loose);
+		const bolds = nodes.filter((n, i) => ok[i] && wholeBold(pHtml(n))).length;
+		let h2 = 0, last = -9, kept = 0;
+		const keep = new Set();
+		nodes.forEach((n, i) => {
+			if (isHead(n) && /<h2/.test(n.inner)) h2++;
+			if (!ok[i] || !h2 || kept >= 3 || h2 - last < 3) return;
+			const b = wholeBold(pHtml(n)), t = b && textOf(b);
+			if (t && t.length >= 50 && t.length <= 150 && /[.!]$/.test(t) && !/\s[+=→]\s/.test(t) && !/<a /.test(b) && !STANDALONE.test(t) && !(nodes[i - 1] && (isHead(nodes[i - 1]) || /:$/.test(textOf(textHtml(nodes[i - 1])))))) { keep.add(i); kept++; last = h2; }
+		});
+		const out = [];
+		let buf = [];
+		const len = () => buf.reduce((a, h) => a + textOf(h).length + 1, 0);
+		let tail = null; // the paragraph made last: { at, h } while nothing came after it
+		const flush = () => {
+			if (!buf.length) return;
+			const h = buf.join(" ").replace(/^[a-z]+(?![\w(.])/, (x) => x[0].toUpperCase() + x.slice(1)); // not "reCAPTCHA"
+			// A last short line joins the paragraph before it.
+			if (tail && tail.at === out.length - 1 && textOf(h).length < 90 && textOf(tail.h).length + textOf(h).length <= 520 && !/:$/.test(textOf(h))) { tail.h += " " + h; out[tail.at] = P(tail.h); }
+			else { out.push(P(h)); tail = { at: out.length - 1, h }; }
+			buf = [];
+		};
+		nodes.forEach((n, i) => {
+			if (!ok[i] || keep.has(i)) { flush(); out.push(n.raw); return; }
+			let h = pHtml(n);
+			const b = wholeBold(h);
+			if (b && (bolds > 4 || buf.length)) { h = b; if (textOf(b).length >= 45 && textOf(b).length <= 190 && /[.!]$/.test(textOf(b))) KEYS.add(b); }
+			const t = textOf(h).length, had = len(), open = buf.length && /:$/.test(textOf(buf[buf.length - 1]));
+			if (buf.length && !open && (had + t > 430 || had >= 280 || buf.length >= 6)) flush();
+			buf.push(h);
+		});
+		flush();
+		return out.join("\n\n") + "\n";
+	}
+
+	/* ---------- no section without a design ---------- */
+	// A section (H2) that is only text, or four and more plain paragraphs in a row, gets ONE sentence picked out where it
+	// stands (the text before and after it stays in order): a sentence the author had in bold, else a short last paragraph.
+	// Three looks in turn. Never after a line that ends with ":" and never a sentence that needs the one before it.
+	const POINTS = [
+		(h) => SECTION([P("Key point", "b-label"), P(h)], "b-point"),
+		(h) => SECTION([P("Remember", "b-label"), P(h)], "b-callout"),
+		(h) => NOTICE("In short", [P(h)]),
+	];
+	const PLAIN_OK = /^(b-lead|b-intro|b-label|)$/;
+	function ensure(code) {
+		const nodes = parse(code);
+		const out = [];
+		let turn = 0, sec = [];
+		const designed = (n) => !(isPara(n) && PLAIN_OK.test(classOf(n).trim())) && !(isHead(n) && !/b-series/.test(classOf(n))) && !(isList(n) && !classOf(n).trim());
+		const pickIn = (run) => {
+			// 1. an author's bold sentence inside a paragraph   2. a short closing paragraph
+			for (const free of [true, false]) for (const n of run) {
+				const h = pHtml(n);
+				for (const k of KEYS) {
+					const at = h.indexOf(k);
+					if (at < 0) continue;
+					const before = h.slice(0, at).trim(), after = h.slice(at + k.length).trim();
+					if (/:$/.test(textOf(before)) || (free && STANDALONE.test(textOf(k))) || (!free && /^(and|but|so|or|because|which|not|it[’']s|that[’']s|they)\b/i.test(textOf(k)))) continue;
+					if (before && textOf(before).length < 40) continue;
+					if ((before.match(/<strong>/g) || []).length !== (before.match(/<\/strong>/g) || []).length) continue;
+					return [n, [...(before ? [P(before)] : []), k, ...(after ? [P(after)] : [])], k];
+				}
+			}
+			const last = [...run].reverse().find((n) => { const t = textOf(pHtml(n)); return t.length >= 60 && t.length <= 280 && !/[:?]$/.test(t) && !/^(and|but|so|or|because|which)\b/i.test(t); });
+			if (last && run.indexOf(last) > 0) return [last, [pHtml(last)], pHtml(last)];
+			// 3. a sentence that stands alone, nearest to the end of the text
+			for (const strict of [true, false]) for (const n of [...run].reverse()) {
+				const parts = pHtml(n).match(/[^.!?]+[.!?]+["”’]?(?:\s+|$)/g) || [];
+				if (parts.join("") !== pHtml(n)) continue;
+				for (let i = parts.length - 1; i >= (n === run[0] ? 1 : 0); i--) {
+					const k = parts[i].trim(), t = textOf(k), before = parts.slice(0, i).join("").trim(), after = parts.slice(i + 1).join("").trim();
+					if (/[<“”"]/.test(k) || !/[.!]$/.test(t) || t.length < 50 || t.length > 200 || /:$/.test(textOf(before))) continue;
+					if (strict ? STANDALONE.test(t) : /^(and|but|so|or|yet|then|because|which|also|not|instead)\b/i.test(t)) continue;
+					if ((before && textOf(before).length < 50) || (after && textOf(after).length < 50)) continue;
+					if ((before.match(/<strong>|<a /g) || []).length !== (before.match(/<\/strong>|<\/a>/g) || []).length) continue;
+					return [n, [...(before ? [P(before)] : []), k, ...(after ? [P(after)] : [])], k];
+				}
+			}
+			return null;
+		};
+		const end = () => {
+			const title = sec[0] && isHead(sec[0]) ? textOf(hHtml(sec[0])) : "";
+			const has = sec.some(designed);
+			const change = new Map();
+			let run = [];
+			const close = () => {
+				if (run.length && ((!has && !change.size && (run.length >= 2 || textOf(pHtml(run[0])).length > 260)) || run.length >= 4)) {
+					const p = pickIn(run);
+					if (p) change.set(p[0], p[1].map((x) => (x === p[2] ? POINTS[turn++ % POINTS.length](x) : x)).join("\n\n"));
+				}
+				run = [];
+			};
+			if (!/^(frequently asked|faqs?\b|key takeaways)/i.test(title)) sec.forEach((n) => { if (isPara(n) && !classOf(n).trim()) run.push(n); else close(); });
+			close();
+			sec.forEach((n) => out.push(change.get(n) || n.raw));
+			sec = [];
+		};
+		nodes.forEach((n) => { if (isHead(n) && /<h2/.test(n.inner)) end(); sec.push(n); });
+		end();
+		return out.join("\n\n") + "\n";
+	}
+
 	/* ---------- the post ---------- */
 	function design(code) {
+		code = prose(code);
 		const nodes = parse(code);
 		if (!nodes.length) return code;
 		// Designs the code has already (Markdown sections, a post designed by hand) count as used.
@@ -523,9 +678,10 @@
 		const take = (designs, order, input, label) => {
 			// A design not used yet first; one used once only when none is left (each at most twice).
 			order = vary(order);
-			for (const pass of [0, 1]) {
+			// Then the least used one that fits: content is never left without a design because "all are used".
+			for (let pass = 0; pass <= 8; pass++) {
 				for (const name of order) {
-					if (used.n(name) > pass) continue;
+					if (used.n(name) !== pass) continue;
 					const out = designs[name](input, label);
 					if (out) { used.add(name); return Array.isArray(out) ? out : [out]; }
 				}
@@ -538,8 +694,9 @@
 		const hasH2 = nodes.some((x) => isHead(x) && /<h2/.test(x.inner));
 		// The opening (before the first H2) is a story or a lead-in: it stays running text.
 		const firstH2 = nodes.findIndex((x) => isHead(x) && /<h2/.test(x.inner));
-		// Sentences that carry a story on ("So why …?", "But …", "Naturally, …"): prose, not list rows.
-		const NARR = /^(so|but|and|naturally|after|afterwards|then|however|from|now|yet|still|because|when|while|if|this|that|it|he|she|they|we|here)\b/i;
+		// The H3s of an H2 with three or more of them are a series: all look the same, none becomes a design of its own.
+		const inSeries = new Set();
+		{ let g = []; const end = () => { if (g.length >= 3) g.forEach((n) => inSeries.add(n)); g = []; }; nodes.forEach((x) => { if (!isHead(x)) return; if (/<h2/.test(x.inner)) end(); else if (/<h3/.test(x.inner)) g.push(x); }); end(); }
 		for (let i = 0; i < nodes.length; i++) {
 			const n = nodes[i];
 			const inIntro = hasH2 && i < firstH2;
@@ -571,8 +728,34 @@
 				}
 				if (groups.length >= 2) { used.add("topics"); out.push(BB.build.TOPICS(groups)); i = j - 1; continue; }
 			}
+			// Every H3 of a section with one or two short paragraphs ("3 reasons …", "6 questions …"): one group of cards or steps.
+			if (isHead(n) && /<h3/.test(n.inner) && !classOf(n).trim()) {
+				const g = [];
+				let j = i;
+				while (j < nodes.length && isHead(nodes[j]) && /<h3/.test(nodes[j].inner)) {
+					const ps = [];
+					let k = j + 1;
+					while (k < nodes.length && plainPara(nodes[k]) && ps.length < 3) ps.push(pHtml(nodes[k++]));
+					const len = ps.reduce((a, x) => a + textOf(x).length, 0);
+					if (!ps.length || ps.length > 2 || len > 380 || /:\s*$/.test(textOf(ps[ps.length - 1]))) break;
+					g.push({ title: hHtml(nodes[j]), desc: ps.join(" ") });
+					j = k;
+				}
+				const whole = j >= nodes.length || (isHead(nodes[j]) && !/<h3/.test(nodes[j].inner)) || !isHead(nodes[j]);
+				const before = nodes.slice(0, i).reverse().find(isHead);
+				if (g.length >= 2 && g.length <= 9 && whole && before && !/<h3/.test(before.inner)) {
+					const h2 = textOf(hHtml(before));
+					const numbered = g.every((x) => NUM_PREFIX.test(textOf(x.title)));
+					const items = g.map((x) => ({ title: x.title.replace(NUM_PREFIX, ""), desc: x.desc }));
+					const d = /\b(steps?|how to|before you|questions?|checklist|process)\b/i.test(h2) ? take(STEP_DESIGNS, ["rail"], items)
+						: NEGATIVE.test(h2) || /\b(causes?|problems?|issues?|errors?|fail\w*)\b/i.test(h2) ? take({ causes: CARD_DESIGNS.causes, kcards: CARD_DESIGNS.kcards }, ["causes", "kcards"], items)
+						: numbered && !used.has("numgridc") ? (used.add("numgridc"), [CARDS(items.map((c) => SECTION([H(c.title, 3), P(c.desc)], "b-card")), "b-numcards")])
+						: take({ reasons: CARD_DESIGNS.reasons, kcards: CARD_DESIGNS.kcards }, ["reasons", "kcards"], items);
+					if (d) { out.push(...d); i = j - 1; continue; }
+				}
+			}
 			// A small section (an H3 and one or two short paragraphs): the title on the left, the text on the right.
-			if (isHead(n) && /<h3/.test(n.inner) && !used.has("split")) {
+			if (isHead(n) && /<h3/.test(n.inner) && !inSeries.has(n) && !used.has("split")) {
 				const ps = [];
 				for (let j = i + 1; j < nodes.length && plainPara(nodes[j]) && ps.length < 2; j++) ps.push(nodes[j]);
 				const after = nodes[i + 1 + ps.length];
@@ -701,7 +884,13 @@
 				const t0 = textOf(pHtml(n));
 				// "Same-day → next-hour → instant.": a flow of connected chips (once).
 				const parts = t0.replace(/[.!]$/, "").split(/\s*(?:→|->)\s*/);
-				if (parts.length >= 3 && parts.length <= 7 && parts.every((x) => x && x.length <= 40) && !used.has("flow")) { used.add("flow"); out.push(LIST(parts.map((x) => LI(esc(x))), false, "b-flow")); continue; }
+				if (parts.length >= 3 && parts.length <= 7 && parts.every((x) => x && x.length <= 45)) { used.add("flow"); out.push(LIST(parts.map((x) => LI(esc(x))), false, "b-flow")); continue; }
+				// "One location = one center." and "20 locations = 20 engines.": value rows.
+				{
+					const eq = [];
+					for (let j = i; j < nodes.length && plainPara(nodes[j]) && /\s=\s/.test(textOf(pHtml(nodes[j]))) && pairOf(pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1")); j++) eq.push(pHtml(nodes[j]).replace(/^<strong>([\s\S]*)<\/strong>$/, "$1").replace(/\.$/, ""));
+					if (eq.length >= 2) { used.add("pairs"); out.push(...LIST_DESIGNS.pairs(eq, "")); i += eq.length - 1; continue; }
+				}
 				// Sentences in parallel ("A B2B marketplace …", "A rental marketplace …"): a grid of small cards (once).
 				const words = (h) => textOf(h).toLowerCase().split(/\s+/);
 				const run = [];
@@ -721,7 +910,7 @@
 			if (plainPara(n)) {
 				const h0 = pHtml(n), t1 = textOf(h0);
 				// "For example, …", "Imagine …": a worked example.
-				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !/:\s*$/.test(t1) && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
+				if (/^(for example|for instance|example:|imagine|consider|suppose|say you|picture this)\b/i.test(t1) && t1.length >= 90 && t1.length <= 700 && !/:\s*$/.test(t1) && !inSeries.has(nodes[i - 1]) && !used.has("example")) { used.add("example"); out.push(SECTION([P("Example", "b-label"), P(h0)], "b-example")); continue; }
 				// "Revenue = Traffic × Conversion": a formula.
 				if (t1.length <= 150 && /\s=\s/.test(t1) && /[×÷*+/−]|\bx\b/.test(t1) && !used.has("formula")) { used.add("formula"); out.push(SECTION([P(h0, "b-formula-line")], "b-formula")); continue; }
 				// "Myth: …" then "Fact: …": myth and fact side by side.
@@ -747,17 +936,6 @@
 					if (acts.length >= 3) {
 						const d = take(LIST_DESIGNS, ["howto"], acts, "");
 						if (d) { out.push(...d); i += acts.length - 1; continue; }
-					}
-				}
-				// Three or more short paragraphs in a row (instructions, short facts): rows, not loose text.
-				{
-					const rows = [];
-					for (let jj = i; jj < nodes.length && plainPara(nodes[jj]); jj++) { const tx = textOf(pHtml(nodes[jj])); if (tx.length < 14 || tx.length > 210 || /[:?]$/.test(tx)) break; rows.push(pHtml(nodes[jj])); }
-					// Only parallel facts become rows; a story told in short sentences stays text.
-					const prose = rows.filter((x) => NARR.test(textOf(x))).length;
-					if (rows.length >= 3 && !inIntro && prose * 3 < rows.length) {
-						const d = take(LIST_DESIGNS, ["lines", "stack"], rows, "");
-						if (d) { out.push(...d); i += rows.length - 1; continue; }
 					}
 				}
 				// "From Email: …" then "Example: …": settings and fields as rows (setting, meaning, example).
@@ -820,10 +998,6 @@
 				if (shortTitle(n) && t.length <= 60 && nodes[i + 1] && isHead(nodes[i + 1])) { out.push(P(pHtml(n), "b-label")); continue; }
 				// A paragraph in quotation marks: a pull quote.
 				if (quoted(t) && !used.has("pullquote")) { used.add("pullquote"); out.push(QUOTE([pHtml(n)], "", "is-style-large")); continue; }
-				// A short line between long paragraphs: the post's key line (once). Story links ("Naturally, …", "So …"): plain text.
-				// A short sentence between long paragraphs (a run of text): a key-point band (twice at most).
-				if (!NARR.test(t) && t.length >= 40 && t.length <= 170 && /[.!]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1]) && !inIntro && !used.has("point")) { used.add("point"); out.push(SECTION([P("Key point", "b-label"), P(pHtml(n))], "b-point")); continue; }
-				if (!used.has("keyline") && !NARR.test(t) && t.length >= 15 && t.length <= 90 && /[.!?]$/.test(t) && longPara(nodes[i - 1]) && longPara(nodes[i + 1])) { used.add("keyline"); out.push(P(pHtml(n), "b-key")); continue; }
 			}
 			// The closing section ("Conclusion", "Wrapping up" …): its paragraphs in the closing panel.
 			// A "Bonus:" / "Pro tip:" section: a notice.
@@ -909,6 +1083,14 @@
 					}
 					const leads = items.map(boldLead);
 					const before = i > 0 && plainPara(nodes[i - 1]) ? textOf(pHtml(nodes[i - 1])) : "";
+					// Two named sides ("Option A: …", "Option B: …"): side by side.
+					if (items.length === 2 && leads.every((l) => l && textOf(l.title).length <= 40 && textOf(l.desc) && textOf(l.desc).length <= 260)) {
+						if (label) out.push(P(label, "b-label"));
+						// Values ("Store A: 6 units"): two rows, not a contest.
+						if (leads.every((l) => textOf(l.desc).length <= 20)) { out.push(LIST(leads.map((l) => LI(`<strong>${l.title}</strong>${l.desc}`)), false, "b-pairs")); continue; }
+						out.push(...take(PAIR_DESIGNS, ["duel", "versus", "faceoff"], leads));
+						continue;
+					}
 					// A to-do list ("Before upgrading, check:"): the checklist, its items as they are.
 					if (TODO.test(before + " " + textOf(label)) && !used.has("checkbox")) { out.push(...take(LIST_DESIGNS, ["checkbox"], items, label)); continue; }
 					if (items.length >= 3 && items.length <= 10 && leads.every((l) => l && textOf(l.desc).length >= 12)) {
@@ -921,7 +1103,7 @@
 						const d = take(LIST_DESIGNS, flowy ? ["process", "journey", "stairs", "numgrid", "howto", "chain"] : ["howto", "numgrid", "chain"], items, label);
 						if (d) { out.push(...d); continue; }
 					}
-					const short = items.length >= 3 && items.length <= 12 && items.every((x) => textOf(x).length <= 200);
+					const short = items.length >= 2 && items.length <= 12 && items.every((x) => textOf(x).length <= 200);
 					const designable = boxed || (short && !ordered(list) && !classOf(list)) || /b-checklist/.test(classOf(list));
 					if (short && designable) {
 						const d = take(LIST_DESIGNS, listMeaning(items, label, lastHeading(nodes, i), classOf(list)), items, label);
@@ -1000,7 +1182,7 @@
 			}
 			out.push(n.raw);
 		}
-		return series(oneKeyLine(balance(unique(out.join("\n\n") + "\n"))));
+		return ensure(series(oneKeyLine(balance(unique(out.join("\n\n") + "\n")))));
 	}
 
 	/* ---------- Markdown sections ---------- */

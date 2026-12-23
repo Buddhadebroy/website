@@ -63,6 +63,8 @@
 		}
 		return out.length >= 2 ? out : gs;
 	}
+	/** The bar of a share: to the percent below 20 (8% and 12% differ), in steps of 5 above. */
+	const barWidth = (v) => (v < 20 ? Math.max(1, Math.round(v)) : Math.round(v / 5) * 5);
 	const label = (t) => (t ? [P(esc(t), "b-label")] : []);
 	const body = (w, n) => w.blocks(n.childNodes);
 	const IMGB = (src, alt) => B("image", {}, `<figure class="wp-block-image"><img src="${escAttr(src)}" alt="${escAttr(alt || "")}"/></figure>`);
@@ -76,7 +78,9 @@
 	/** The same content as numbered headings (no box). */
 	const flat = (groups, numbered) => groups.flatMap((g, i) => [H(numbered ? `${i + 1}. ${g.title}` : g.title, 3), ...g.body]);
 	/** "**Title** — text" or "Title: text" → { t, d }; plain text → { t: "", d }. */
-	const titled = (h) => { const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–.-]*\s*([\s\S]*)$/) || h.match(/^([^—–:<]{2,50}?)\s*[—–:]\s+([\s\S]+)$/); return m ? { t: m[1].replace(/[:.]$/, "").trim(), d: m[2].trim() } : { t: "", d: h }; };
+	// The text after a dash or a colon stands on its own in a design: it starts with a capital (not reCAPTCHA, wp_mail or a.txt).
+	const cap = (d) => d.replace(/^[a-z]+(?![\w(.])/, (x) => x[0].toUpperCase() + x.slice(1));
+	const titled = (h) => { const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–.-]*\s*([\s\S]*)$/) || h.match(/^([^—–:<]{2,50}?)\s*[—–:]\s+([\s\S]+)$/); return m ? { t: m[1].replace(/[:.]$/, "").trim(), d: /^[^<]*[:—–-]|<\/strong>\s*[:—–-]|:<\/strong>/.test(h.slice(0, h.length - m[2].length)) ? cap(m[2].trim()) : m[2].trim() } : { t: "", d: h }; };
 	/** "### Name" + paragraphs → topic cards (one stacked group): the first paragraph is the short answer. */
 	const TOPICS = (groups) => SECTION(groups.map((g) => { const ps = g.paras; return SECTION([H(g.title, 3), ...(ps[0] ? [P(ps[0], "b-topic-def")] : []), ...ps.slice(1).map((x) => P(x)), ...(g.extra || [])], "b-topic"); }), "b-topics");
 
@@ -180,13 +184,13 @@
 			const rows = itemsOf(n).map((h) => { const m = textOf(h).match(/(\d{1,3}(?:[.,]\d+)?)\s*%/); const v = m ? Math.min(100, Number(m[1].replace(",", "."))) : null; return v === null ? null : { h, v }; }).filter(Boolean);
 			if (!rows.length) return [];
 			const clip = (h) => h.replace(/\s*[·—–:|-]?\s*(<strong>)?\s*\d{1,3}(?:[.,]\d+)?\s*%\s*(<\/strong>)?\s*$/, "");
-			return [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${clip(r.h)} <strong>${Math.round(r.v)}%</strong>`, "b-meter-l")], `b-meter-row b-w-${Math.round(r.v / 5) * 5}`))], "b-meter")];
+			return [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${clip(r.h)} <strong>${Math.round(r.v)}%</strong>`, "b-meter-l")], `b-meter-row b-w-${barWidth(r.v)}`))], "b-meter")];
 		},
 		/* A glossary: "- **Term** — meaning", two to a row. */
 		terms: (w, n) => {
 			const cards = itemsOf(n).map((h) => {
 				const m = h.match(/^<strong>([\s\S]+?)<\/strong>\s*[:—–-]*\s*([\s\S]*)$/) || h.match(/^([^—–:]{2,40})\s*[—–:]\s*([\s\S]+)$/);
-				return m ? SECTION([P(m[1].trim(), "b-term-t"), P(m[2].trim())], "b-term") : null;
+				return m ? SECTION([P(m[1].trim(), "b-term-t"), P(cap(m[2].trim()))], "b-term") : null;
 			}).filter(Boolean);
 			const rows = [];
 			for (let i = 0; i < cards.length; i += 2) rows.push(ROW(cards.slice(i, i + 2), Math.min(2, cards.length - i), "b-terms"));
@@ -266,7 +270,7 @@
 				const v = m[3] ? Number(m[3]) : (Number(m[1].replace(",", ".")) / Number(m[2].replace(",", "."))) * 100;
 				return { h: h.replace(/\s*[·—–:|-]?\s*(<strong>)?\s*(\d+(?:[.,]\d+)?\s*\/\s*\d+(?:[.,]\d+)?|\d{1,3}\s*%)\s*(<\/strong>)?\s*$/, ""), s: m[0].replace(/\s+/g, ""), v: Math.max(0, Math.min(100, v)) };
 			}).filter(Boolean);
-			return rows.length ? [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${r.h} <strong>${esc(r.s)}</strong>`, "b-score-l")], `b-score-row b-w-${Math.round(r.v / 5) * 5}`))], "b-score")] : [];
+			return rows.length ? [SECTION([...label(t), ...rows.map((r) => SECTION([P(`${r.h} <strong>${esc(r.s)}</strong>`, "b-score-l")], `b-score-row b-w-${barWidth(r.v)}`))], "b-score")] : [];
 		},
 		/* Short quotes side by side: "### Name" + the quote. */
 		quotewall: (w, n) => {
