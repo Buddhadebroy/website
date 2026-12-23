@@ -2378,3 +2378,27 @@ main>section:first-child:first-of-type{padding-top:150px;margin-top:-50px}
 .ftr-social svg{display:block;width:18px;height:18px;fill:currentColor}
 @media (max-width:900px){.ftr-top{grid-template-columns:repeat(4,1fr);gap:36px 24px}.ftr-brand{grid-column:1/-1}}
 @media (max-width:600px){.ftr-top{grid-template-columns:1fr 1fr;padding:48px 0 36px}.ftr-fam > span{flex-basis:100%}.ftr-legal{margin-left:0}.ftr-social{padding-left:0;border-left:0}.ftr-bot{flex-direction:column;align-items:flex-start}}
+
+/* Money back guarantee, Data security, Accepted payment methods: the three cards on the home and pricing pages. */
+.mvt-cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; max-width: 1080px; margin: 32px auto 0; }
+.mvt-card { display: flex; align-items: center; gap: 16px; padding: 22px 20px; text-align: left; background: #fff; border: 1px solid var(--line); border-radius: 22px; box-shadow: 0 1px 2px rgba(18,12,52,.04), 0 8px 24px -12px rgba(18,12,52,.12); }
+.mvt-card .mvt-tx { flex: 1 1 0; min-width: 0; }
+.mvt-card .mvt-tx h3 { margin: 0 0 4px; font-size: 16.5px; line-height: 1.3; font-weight: 600; color: var(--ink); }
+.mvt-card .mvt-tx p { margin: 0; font-size: 13.5px; line-height: 1.6; color: var(--muted); }
+.mvt-card .mvt-tx p a { color: var(--brand); font-weight: 600; }
+:is(.mvt-seal, .mvt-lock) { position: relative; flex: none; display: grid; place-items: center; width: 84px; height: 84px; margin: 0; border-radius: 50%; background: var(--brand-50); }
+.mvt-seal::before { content: ""; position: absolute; inset: 0; background: var(--brand); -webkit-mask: var(--mvt-ring) center / 100% 100% no-repeat; mask: var(--mvt-ring) center / 100% 100% no-repeat; animation: mvt-spin 16s linear infinite; --mvt-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpath id='r' d='M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0'/%3E%3C/defs%3E%3Ctext font-family='Figtree,Arial,sans-serif' font-weight='700' font-size='8.5' textLength='236' lengthAdjust='spacing'%3E%3CtextPath href='%23r' textLength='236' lengthAdjust='spacing'%3ERISK-FREE · 15 DAYS · RISK-FREE · 15 DAYS ·%3C/textPath%3E%3C/text%3E%3C/svg%3E"); }
+.mvt-seal b { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 20px; line-height: 1; font-weight: 700; }
+.mvt-lock { background: var(--green-50); }
+.mvt-lock::before, .mvt-lock::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--green); }
+.mvt-lock::after { background: none; border: 2px solid var(--green); animation: mvt-ping 2.4s ease-out infinite; }
+.mvt-lock svg { position: relative; z-index: 1; display: block; width: 20px; height: 20px; color: #fff; }
+.mvt-pays { flex: none; display: grid; gap: 4px; width: 84px; margin: 0; }
+.mvt-pays span { display: grid; place-items: center; height: 24px; border: 1px solid var(--line); border-radius: 7px; background: var(--bg); font-size: 11px; line-height: 1; font-weight: 700; color: #635bff; }
+.mvt-pays span:nth-child(2) { color: #0070e0; }
+.mvt-pays span:nth-child(3) { color: var(--ink); }
+.mvt-pays :is(svg, img) { display: block; width: 16px; height: 16px; }
+@keyframes mvt-spin { to { transform: rotate(360deg); } }
+@keyframes mvt-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 1100px) { .mvt-cards { grid-template-columns: minmax(0, 1fr); } .mvt-cards { max-width: 480px; } }
+@media (prefers-reduced-motion: reduce) { .mvt-seal::before, .mvt-lock::after { animation: none; } }
