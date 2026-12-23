@@ -168,6 +168,8 @@ body.pg-home main, body.pg-home main :where(h1,h2,h3,h4,h5,h6,p,li,span,b,strong
 /* Mega menus: the "small grey text" rule (.mm-i span / .mr-i span) also hit the span Kadence puts around each icon, so
    icons were grey, and dark on the purple tile when hovered. They take the tile's colour: purple, white on hover. */
 .mega .ico .kt-svg-icon-wrap, .mega .ico .kb-svg-icon-wrap { color: inherit; }
+/* The same rule made that span a block with room for text under the icon, so the icons sat 2px too high in their tiles. */
+.mega .ico .kb-svg-icon-wrap { display: flex; margin: 0; line-height: 0; }
 
 /* Header "Get Started": purple on every page, the home page too. White text on hover (the
    saved hover text was dark on dark purple). */
@@ -211,7 +213,7 @@ body:not(.pg-home).kit-under-header .entry-content > .kit-row:first-child > .kt-
 .phero .grid-dots { z-index: -1; }
 
 /* FAQ questions: the site's button font (Mulish). */
-body.kit-page main .kit-faq :is(button, summary, .vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Mulish, system-ui, sans-serif; }
+body:is(.page, .single) main .kit-faq :is(button, summary, .vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Mulish, system-ui, sans-serif; }
 
 /* Small code-like labels in Geist Mono (Open Font License, fonts/), and the system's mono font where the site uses that. */
 @font-face { font-family: "Geist Mono"; font-style: normal; font-weight: 400 600; font-display: swap; src: url(fonts/geist-mono-latin.woff2) format("woff2"); }
@@ -346,19 +348,11 @@ body.kit-page main .np-venn :is(.v, .v *, .kit-b, b) { font-family: Mulish, syst
 /* The header bar's bottom line. */
 #page #masthead .ast-primary-header-bar { border-bottom: 1px solid color-mix(in srgb, var(--ast-global-color-7, #e7e3f3) 90%, transparent); }
 
-/* FAQ: one inner space (the site's own box added a second), the open item's line and shadow, the turned icon. */
-.kit-page main .kit-faq { --faq-expanded-border-color: var(--brand-100); --faq-expanded-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ast-global-color-0, #5007aa) 45%, transparent); --kit-faq-open-turn: 0deg; }
-.kit-page main .kit-faq .vulopilot-faq__item, .kit-page main .kit-faq .vulopilot-faq__answer p { padding: 0; }
-.kit-page main .kit-faq .vulopilot-faq__icon { transition: transform .3s, background .3s; }
-.kit-page main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon { transform: rotate(45deg); }
-/* Home: numbered questions with round icons. */
-.pg-home main .kit-faq { counter-reset: mvx-faq; --faq-question-font-size: 17px; --faq-question-line-height: 1.4; --faq-question-font-weight: 700; --faq-question-padding-top: 20px; --faq-question-padding-right: 20px; --faq-question-padding-bottom: 20px; --faq-question-padding-left: 20px; --faq-icon-size: 30px; --faq-icon-radius: 50%; --kit-faq-icon-font-size: 18px; --faq-answer-padding-left: 60px; --faq-answer-padding-right: 40px; --faq-answer-padding-bottom: 22px; --faq-answer-font-size: 15.5px; }
-.pg-home main .kit-faq .vulopilot-faq__item { counter-increment: mvx-faq; }
-.pg-home main .kit-faq .vulopilot-faq__question { gap: 16px; justify-content: flex-start; font-weight: 700 !important; }
-.pg-home main .kit-faq .vulopilot-faq__question::before { content: counter(mvx-faq, decimal-leading-zero); flex: none; width: 24px; color: #9ca3af; font: 400 13px/1.4 "Geist Mono", ui-monospace, monospace; }
-.pg-home main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__question::before { color: var(--ast-global-color-0, #5007aa); }
-.pg-home main .kit-faq .vulopilot-faq__icon { margin-left: auto; font-weight: 700; }
-body.pg-home main .kit-faq :is(.vulopilot-faq__question, .vulopilot-faq__question *) { font-family: Figtree, system-ui, sans-serif; }
+/* FAQ, the same design on every page and in blog posts: one inner space (the site's own box added a second), the open item's line and shadow, the turned icon. */
+body:is(.page, .single) main .kit-faq { --faq-expanded-border-color: var(--brand-100); --faq-expanded-shadow: 0 10px 30px -18px color-mix(in srgb, var(--ast-global-color-0, #5007aa) 45%, transparent); --kit-faq-open-turn: 0deg; }
+body:is(.page, .single) main .kit-faq .vulopilot-faq__item, body:is(.page, .single) main .kit-faq .vulopilot-faq__answer p { padding: 0; }
+body:is(.page, .single) main .kit-faq .vulopilot-faq__icon { transition: transform .3s, background .3s; }
+body:is(.page, .single) main .kit-faq .vulopilot-faq__item[open] .vulopilot-faq__icon { transform: rotate(45deg); }
 
 /* Home, "The store dashboard": the ticks at their full size. */
 .nx-checks .kb-svg-icon-wrap svg { box-sizing: border-box; width: 22px; height: 22px; padding: 4px; }
@@ -573,3 +567,6 @@ body:not(.kit-page) #ast-desktop-header .main-header-menu .dropdown-menu-toggle 
 @keyframes mvt-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
 @media (max-width: 1100px) { .kit-page main .mvt-cards.kit-grid > .kt-row-column-wrap { grid-template-columns: minmax(0, 1fr); } .kit-page main .mvt-cards.kit-grid { max-width: 480px; } }
 @media (prefers-reduced-motion: reduce) { .kit-page main .mvt-seal::before, .kit-page main .mvt-lock::after { animation: none; } }
+
+/* Affiliate dashboard: its FAQ went from edge to edge of the screen. */
+.pg-affiliate-dashboard main .kit-faq { width: min(1156px, 100% - 36px); margin: 0 auto 48px; }
