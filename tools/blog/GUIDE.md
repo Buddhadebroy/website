@@ -30,7 +30,8 @@ the FAQ block). Rank Math and Spectra are not used.
 
 The Builder (and the converter of existing posts) gives each section the design that matches what it IS, and uses
 each design at most twice in a post. When a post has two sections of the same kind, the second gets the kind's other
-design, or stays plain text when that would not fit: no look repeats, and nothing gets a design that misreads it.
+design. **No section stays without a design:** when every fitting design is used up, the least used one comes again, and a
+section that is only text gets one of its own sentences picked out ("Key point", "Remember" or "In short").
 It is the same for every website: only the website's colours, fonts and corner radius differ.
 
 | The section is … | First | Then | Then |
@@ -51,6 +52,10 @@ It is the same for every website: only the website's colours, fonts and corner r
 | panels (`::: dark`, boxes) | `b-dark` / `b-box` | `b-outline` | plain |
 
 Yes/No cells of a table become green / red / amber labels.
+
+**Text that is easy to read.** One-line paragraphs in a row are joined into paragraphs of 2 to 5 sentences, and whole bold
+sentences become normal text (at most three stay as highlights). "A: … / B: …" pairs become a side-by-side comparison,
+"A → B → C" lines a row of connected labels. `statement`, `pull` and `key` appear once per post at most.
 
 ## What each section becomes
 
