@@ -96,3 +96,88 @@ add_action(
 	},
 	30
 );
+
+/*
+ * Two old addresses whose pages are empty: the WordPress SEO guide's misspelled address and the old home page. By address,
+ * so it also works when the empty pages are in the bin.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		if ( is_preview() ) {
+			return;
+		}
+		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		$home = untrailingslashit( (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH ) );
+		if ( untrailingslashit( $path ) === $home . '/home-page' && 'page' === get_option( 'show_on_front' ) ) {
+			wp_safe_redirect( home_url( '/' ), 301 );
+			exit;
+		}
+		if ( untrailingslashit( $path ) === $home . '/guides/wordpres-seo' ) {
+			$page = get_page_by_path( 'guides/wordpress-seo' );
+			if ( $page && 'publish' === $page->post_status ) {
+				wp_safe_redirect( get_permalink( $page ), 301 );
+				exit;
+			}
+		}
+	},
+	1
+);
+
+/*
+ * "Request a free consultation" (the popup of the footer, assets/js/site.js): the request is emailed to the site's
+ * administration address (Settings → General). The address below has no nonce, so it also works on cached pages; the
+ * hidden company_url field is for robots only.
+ */
+add_action(
+	'rest_api_init',
+	static function () {
+		$text = static function ( $max, $required = true ) {
+			return array(
+				'type'              => 'string',
+				'required'          => $required,
+				'minLength'         => $required ? 1 : 0,
+				'maxLength'         => $max,
+				'default'           => $required ? null : '',
+				'validate_callback' => 'rest_validate_request_arg',
+				'sanitize_callback' => 'sanitize_textarea_field',
+			);
+		};
+		register_rest_route(
+			'astra-child/v1',
+			'/consult',
+			array(
+				'methods'             => 'POST',
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					'name'        => $text( 200 ),
+					'email'       => array( 'format' => 'email' ) + $text( 200 ),
+					'site'        => $text( 300, false ),
+					'question'    => $text( 5000 ),
+					'company_url' => $text( 300, false ),
+				),
+				'callback'            => static function ( $request ) {
+					if ( '' !== $request['company_url'] ) {
+						return array( 'ok' => true );
+					}
+					$sent = wp_mail(
+						get_option( 'admin_email' ),
+						sprintf( '[%s] Free consultation request', wp_specialchars_decode( get_bloginfo( 'name' ), ENT_QUOTES ) ),
+						sprintf( "Name: %s\nEmail: %s\nWebsite: %s\n\n%s\n", sanitize_text_field( $request['name'] ), $request['email'], '' === $request['site'] ? '-' : sanitize_text_field( $request['site'] ), $request['question'] ),
+						array( 'Reply-To: ' . sanitize_email( $request['email'] ) )
+					);
+					return $sent ? array( 'ok' => true ) : new WP_Error( 'astra_child_consult', 'The email could not be sent.', array( 'status' => 500 ) );
+				},
+			)
+		);
+	}
+);
+
+/* The popup's script reads where to send the request from window.VP_SITE. */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		wp_add_inline_script( 'astra-child-kit-compat', 'window.VP_SITE=Object.assign(window.VP_SITE||{},' . wp_json_encode( array( 'endpoint' => esc_url_raw( rest_url( 'astra-child/v1/consult' ) ) ) ) . ');', 'before' );
+	},
+	30
+);

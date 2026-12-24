@@ -570,3 +570,80 @@ body.vulopilot-site .inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mo
 /* Blog posts: the dark panels (Key takeaways, In short, big number …) use Astra's colour 6, which is a very light grey here:
    their white text could not be read. The brand's navy instead. */
 body .sp { --sp-dark: var(--ast-global-color-2, #0a1230); }
+
+/* ===== Page fixes ===== */
+/* Pricing (feature groups) and home (questions): an opened group stays open. Its script clears its own height at the end, and
+   the closed state's "height: 0" then closed the group again. */
+.vp-px-5-overflow-hidden:not([hidden]) { height: auto; opacity: 1; }
+/* Sliders: a tall screenshot shows its top part, so it does not make the whole slider tall. */
+.image-slider-wrapper .slider-image .vp-shot-top img { aspect-ratio: 1.6; object-fit: cover; object-position: top; }
+/* ===== end Page fixes ===== */
+
+/* ===== Footer (vpf): "VuloPilot Footer" pattern: links in a light sky, below them the products on a horizon with a coral light
+   flying along it. Colours, spacing, columns and type are Kadence settings; only what they cannot do is here. ===== */
+/* Kadence's flex is removed from Sections that have a class. */
+.vp-footer-wrap > .kt-inside-inner-col, .vpf > .kt-inside-inner-col { display: flex; flex-direction: column; }
+.vpf > .kt-inside-inner-col > .wp-block-kadence-column { width: 100%; }
+.vpf { overflow: clip; }
+/* The sky: a trace of the home page's blue and coral haze, clear at the top so the page runs into it. */
+.vpf > .kt-inside-inner-col {
+	position: relative; z-index: 0;
+	background-image:
+		linear-gradient(var(--ast-global-color-6), transparent 200px),
+		radial-gradient(480px 360px at 0 46%, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent), transparent),
+		radial-gradient(480px 360px at 100% 40%, color-mix(in srgb, var(--kit-color-2) 10%, transparent), transparent);
+}
+/* The horizon. --r: radius; --d1, --d2: how far the edge has dropped at the second and the outer products; --half: half an icon. */
+.vpf .vpf-orbit { --r: 1800px; --d1: 16px; --d2: 65px; --half: 38px; position: relative; }
+.vpf .vpf-orbit::before {
+	content: ""; position: absolute; z-index: -1; top: var(--half); left: 50%; width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin-left: calc(-1 * var(--r)); border-radius: 50%;
+	background:
+		repeating-radial-gradient(closest-side, transparent 0 88px, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent) 89px, transparent 90px),
+		radial-gradient(closest-side, var(--ast-global-color-4) calc(100% - 330px), var(--ast-global-color-7) calc(100% - 4px));
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)), 0 0 60px 6px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent);
+}
+/* The light on the edge: a short arc that turns around the middle of the planet. */
+.vpf .vpf-orbit::after {
+	--at: circle at 50% calc(var(--r) + 10px);
+	--arc: radial-gradient(var(--at), transparent calc(var(--r) - 9px), rgb(0 0 0 / .3) calc(var(--r) - 1.5px), #000 calc(var(--r) - 1px) calc(var(--r) + 2.5px), rgb(0 0 0 / .3) calc(var(--r) + 3px), transparent calc(var(--r) + 10px));
+	content: ""; position: absolute; z-index: -1; top: calc(var(--half) - 10px); left: 50%; width: 280px; height: 32px; margin-left: -140px;
+	background: linear-gradient(90deg, transparent, var(--kit-color-2) 85%);
+	-webkit-mask: var(--arc); mask: var(--arc);
+	transform-origin: 50% calc(var(--r) + 10px); transform: rotate(-19deg); animation: vpf-fly 13s linear infinite;
+}
+@keyframes vpf-fly { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+@media (prefers-reduced-motion: reduce) { .vpf .vpf-orbit::after { animation: none; } }
+/* A product: icon on the edge, name and line below; all of it is the link. */
+.vpf .vpf-o { position: relative; }
+.vpf .vpf-o > .kt-inside-inner-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vpf .vpf-o:is(:nth-of-type(2), :nth-of-type(4)) { margin-top: var(--d1); } /* of-type: Kadence prints style tags between them */
+.vpf .vpf-o:is(:nth-of-type(1), :nth-of-type(5)) { margin-top: var(--d2); }
+.vpf .vpf-ic img { width: calc(2 * var(--half)); height: calc(2 * var(--half)); box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 14px 32px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent); transition: transform .25s, box-shadow .25s; }
+.vpf .vpf-o:hover .vpf-ic img { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--kit-color-2), 0 20px 38px color-mix(in srgb, var(--ast-global-color-0) 22%, transparent); }
+.vpf .vpf-o:hover .vpf-name a { color: var(--ast-global-color-0); }
+.vpf .vpf-name a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+/* No room kept for the lists' (unused) icon. */
+.vpf .kt-svg-icon-list-item-wrap { column-gap: 0; }
+.vpf .kt-svg-icon-list-item-wrap > :not(.kt-svg-icon-list-text) { display: none; }
+/* VuloPilot's buttons take their size and colours from these variables, not from the block. */
+.vpf .kb-button { --vp-btn-fs: 14px; }
+.vpf .vpf-cta { --vp-btn-bg: var(--ast-global-color-0); --vp-btn-px: 24px; --vp-btn-py: 14px; --vp-btn-fs: 16px; }
+.vpf .vpf-cta:hover { --vp-btn-bg: var(--ast-global-color-2); }
+.vpf a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 1921px) { .vpf .vpf-orbit { --r: 3000px; --d1: 10px; --d2: 39px; } }
+@media (max-width: 1240px) { .vpf .vpf-orbit { --r: 1400px; --d1: 15px; --d2: 60px; } }
+@media (max-width: 1024px) { .vpf .vpf-orbit { --r: 1100px; --d1: 13px; --d2: 52px; --half: 34px; } }
+@media (min-width: 768px) { .vpf .vpf-cta { align-self: flex-start; } }
+@media (max-width: 767px) {
+	.vpf > .kt-inside-inner-col { background-image: none; }
+	/* Three products on the edge, two below them in the middle. */
+	.vpf .vpf-orbit { --r: 600px; --d1: 0px; --d2: 11px; --half: 32px; }
+	.vpf .vpf-orbit > .kt-row-column-wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; }
+	.vpf .vpf-orbit > .kt-row-column-wrap > .vpf-o { grid-column: span 2; }
+	.vpf .vpf-orbit > .kt-row-column-wrap > .vpf-o:nth-of-type(4) { grid-column: 2 / span 2; }
+	.vpf .vpf-o:nth-of-type(3) { margin-top: var(--d2); }
+	.vpf .vpf-o:nth-of-type(5) { margin-top: 0; }
+}
+/* Room for the scroll-up button beside the small bar. */
+@media (max-width: 1340px) { .vpf .kt-inside-inner-col.kt-inside-inner-col:has(> .vpf-copy) { padding-bottom: 80px; } }
+/* ===== end Footer (vpf) ===== */

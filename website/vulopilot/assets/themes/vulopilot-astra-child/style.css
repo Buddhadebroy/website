@@ -1820,3 +1820,93 @@ ol.vp-tk-list li::before {
 	height: 1.25rem;
 	pointer-events: none;
 }
+
+/* ===== Footer (vpf): links in a light sky, below them the products on a horizon with a coral light flying along it. Same design
+   as the theme's "VuloPilot Footer" pattern. ===== */
+.vpf {
+	position: relative; z-index: 0; overflow: clip; padding: 80px 20px 0; color: var(--ast-global-color-3); font-size: 15px; line-height: 1.45;
+	background:
+		linear-gradient(var(--ast-global-color-6), transparent 200px),
+		radial-gradient(480px 360px at 0 46%, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent), transparent),
+		radial-gradient(480px 360px at 100% 40%, color-mix(in srgb, var(--theme-second-color) 10%, transparent), transparent),
+		var(--ast-global-color-6);
+}
+.vpf :is(p, ul) { margin: 0; padding: 0; list-style: none; }
+.vpf a { color: color-mix(in srgb, var(--ast-global-color-2) 82%, transparent); text-decoration: none; }
+.vpf a:hover { color: var(--ast-global-color-0); }
+.vpf a:focus-visible, .vpf button:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.vpf-in { max-width: 1200px; margin: 0 auto; }
+.vpf-links { display: grid; grid-template-columns: 336px repeat(4, minmax(0, 1fr)); gap: 44px 24px; }
+.vpf .vpf-brand p { max-width: 290px; margin: 22px 0 28px; font-size: 16px; line-height: 1.55; }
+.vpf .vpf-cta, .vpf .vpf-cta:focus { padding: 14px 24px; border: 0; border-radius: 4px; background: var(--ast-global-color-0); color: var(--ast-global-color-4); font-size: 16px; line-height: 22.4px; font-weight: 600; }
+.vpf .vpf-cta:hover { background: var(--ast-global-color-2); color: var(--ast-global-color-4); }
+.vpf .vpf-t { margin-bottom: 18px; font-size: 16px; line-height: 1.4; font-weight: 600; color: var(--ast-global-color-2); }
+.vpf-links ul { display: grid; gap: 12px; }
+.vpf .vpf-note { margin-top: 40px; font-size: 13px; line-height: 1.5; }
+.vpf-head { padding: 64px 0 40px; text-align: center; font-size: 16px; line-height: 1.5; }
+.vpf .vpf-big { margin-bottom: 10px; font-size: 40px; line-height: 1.15; font-weight: 600; color: var(--ast-global-color-2); }
+.vpf-head a { color: var(--ast-global-color-0); white-space: nowrap; }
+.vpf-head a:hover { color: var(--ast-global-color-2); }
+/* The horizon. --r: radius; --d1, --d2: how far the edge has dropped at the second and the outer products; --half: half an icon. */
+.vpf-orbit { --r: 1800px; --d1: 16px; --d2: 65px; --half: 38px; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
+.vpf-orbit::before {
+	content: ""; position: absolute; z-index: -1; top: var(--half); left: 50%; width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin-left: calc(-1 * var(--r)); border-radius: 50%;
+	background:
+		repeating-radial-gradient(closest-side, transparent 0 88px, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent) 89px, transparent 90px),
+		radial-gradient(closest-side, var(--ast-global-color-4) calc(100% - 330px), var(--ast-global-color-7) calc(100% - 4px));
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)), 0 0 60px 6px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent);
+}
+/* The light on the edge: a short arc that turns around the middle of the planet. */
+.vpf-orbit::after {
+	--at: circle at 50% calc(var(--r) + 10px);
+	--arc: radial-gradient(var(--at), transparent calc(var(--r) - 9px), rgb(0 0 0 / .3) calc(var(--r) - 1.5px), #000 calc(var(--r) - 1px) calc(var(--r) + 2.5px), rgb(0 0 0 / .3) calc(var(--r) + 3px), transparent calc(var(--r) + 10px));
+	content: ""; position: absolute; z-index: -1; top: calc(var(--half) - 10px); left: 50%; width: 280px; height: 32px; margin-left: -140px;
+	background: linear-gradient(90deg, transparent, var(--theme-second-color) 85%);
+	-webkit-mask: var(--arc); mask: var(--arc);
+	transform-origin: 50% calc(var(--r) + 10px); transform: rotate(-19deg); animation: vpf-fly 13s linear infinite;
+}
+@keyframes vpf-fly { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+@media (prefers-reduced-motion: reduce) { .vpf-orbit::after { animation: none; } }
+.vpf-o { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; font-size: 14px; }
+.vpf-o:is(:nth-child(2), :nth-child(4)) { margin-top: var(--d1); }
+.vpf-o:is(:nth-child(1), :nth-child(5)) { margin-top: var(--d2); }
+.vpf-o img { width: calc(2 * var(--half)); height: calc(2 * var(--half)); padding: 14px; border-radius: 4px; background: var(--ast-global-color-4); box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 14px 32px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent); transition: transform .25s, box-shadow .25s; }
+.vpf-o:hover img { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--theme-second-color), 0 20px 38px color-mix(in srgb, var(--ast-global-color-0) 22%, transparent); }
+.vpf .vpf-name { margin: 16px 0 2px; font-size: 17px; line-height: 1.35; font-weight: 600; }
+.vpf .vpf-name a { color: var(--ast-global-color-2); }
+.vpf .vpf-o:hover .vpf-name a { color: var(--ast-global-color-0); }
+.vpf-name a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+.vpf-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; margin-top: 64px; padding: 20px 0 22px; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-2) 12%, transparent); font-size: 14px; line-height: 22.4px; }
+.vpf .vpf-bar a { color: var(--ast-global-color-2); }
+.vpf .vpf-bar a:hover { color: var(--ast-global-color-0); }
+.vpf-bar nav { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; }
+.vpf-bar .vpf-up { padding-left: 24px; border-left: 1px solid color-mix(in srgb, var(--ast-global-color-2) 20%, transparent); }
+@media (min-width: 1921px) { .vpf-orbit { --r: 3000px; --d1: 10px; --d2: 39px; } }
+@media (max-width: 1340px) { .vpf-bar { padding-bottom: 80px; } } /* room for the scroll-up button */
+@media (max-width: 1240px) { .vpf-orbit { --r: 1400px; --d1: 15px; --d2: 60px; } .vpf-links { grid-template-columns: 27% repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 1024px) {
+	.vpf { padding-top: 64px; }
+	.vpf-links { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+	.vpf-brand { grid-column: 1 / -1; }
+	.vpf .vpf-brand p { max-width: 480px; }
+	.vpf .vpf-big { font-size: 36px; }
+	.vpf-orbit { --r: 1100px; --d1: 13px; --d2: 52px; --half: 34px; }
+	.vpf-bar { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 767px) {
+	.vpf { padding-top: 56px; background: var(--ast-global-color-6); }
+	.vpf-links { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 36px 24px; }
+	.vpf .vpf-cta { width: 100%; }
+	.vpf-head { padding: 56px 0 32px; }
+	.vpf .vpf-big { font-size: 30px; }
+	/* Three products on the edge, two below them in the middle. */
+	.vpf-orbit { --r: 600px; --d1: 0px; --d2: 11px; --half: 32px; grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; }
+	.vpf-o { grid-column: span 2; }
+	.vpf-o:nth-child(3) { margin-top: var(--d2); }
+	.vpf-o:nth-child(4) { grid-column: 2 / span 2; }
+	.vpf-o:nth-child(5) { margin-top: 0; }
+	.vpf-bar { margin-top: 44px; }
+	.vpf-bar nav { gap: 12px 16px; }
+	.vpf-bar .vpf-up { padding-left: 0; border-left: 0; }
+}
+/* ===== end Footer (vpf) ===== */
