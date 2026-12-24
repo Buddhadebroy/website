@@ -46,6 +46,12 @@ add_filter(
 	static fn( $prefix ) => astra_child_is_blog_view() ? '' : $prefix
 );
 
+/* A post's title is in the blog design: not Astra's title banner (Customize → Single Post → Layout 2) above it as well. */
+add_filter(
+	'astra_apply_hero_header_banner',
+	static fn( $on ) => is_singular( 'post' ) && astra_child_is_blog_view() ? false : $on
+);
+
 /** Reading time of a post in minutes (200 words a minute, at least 1). */
 function astra_child_reading_minutes( $post_id = 0 ) {
 	$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() ) ) );
@@ -53,22 +59,35 @@ function astra_child_reading_minutes( $post_id = 0 ) {
 }
 
 /**
- * The current post's content (filtered) with an id on every <h2>, and the table of contents.
+ * The current post's content (filtered) with an id on every <h2>, and the table of contents. An empty <h2> is not in
+ * it, and two headings with the same text get different ids (…, …-2).
  *
  * @return array{0:string,1:array<int,array{0:string,1:string}>} Content HTML, and [ anchor, text ] per heading.
  */
 function astra_child_post_content_toc() {
 	$toc     = array();
 	$content = (string) apply_filters( 'the_content', get_the_content() );
+	// The ids already in the post.
+	preg_match_all( '/\sid="([^"]+)"/', $content, $ids );
+	$used    = array_fill_keys( $ids[1], true );
 	$content = (string) preg_replace_callback(
 		'#<h2\b([^>]*)>(.*?)</h2>#is',
-		static function ( $m ) use ( &$toc ) {
-			$text = trim( wp_strip_all_tags( $m[2] ) );
+		static function ( $m ) use ( &$toc, &$used ) {
+			$text = trim( str_replace( array( '&nbsp;', "\xC2\xA0" ), ' ', wp_strip_all_tags( $m[2] ) ) );
+			if ( '' === $text ) {
+				return $m[0];
+			}
 			if ( preg_match( '/\bid="([^"]+)"/', $m[1], $id ) ) {
 				$anchor = $id[1];
 				$attrs  = $m[1];
 			} else {
-				$anchor = sanitize_title( $text );
+				$base   = sanitize_title( $text );
+				$base   = '' === $base ? 'section' : $base;
+				$anchor = $base;
+				for ( $n = 2; isset( $used[ $anchor ] ); $n++ ) {
+					$anchor = $base . '-' . $n;
+				}
+				$used[ $anchor ] = true;
 				$attrs  = $m[1] . ' id="' . esc_attr( $anchor ) . '"';
 			}
 			$toc[] = array( $anchor, $text );

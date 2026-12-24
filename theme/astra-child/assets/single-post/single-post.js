@@ -32,8 +32,17 @@
 	const box = toc.querySelector('.sp-toc-box');
 	if (box && window.matchMedia('(max-width: 1024px)').matches) box.open = false;
 
-	const links = [...toc.querySelectorAll('a[href^="#"]')];
-	const heads = links.map((a) => document.getElementById(decodeURIComponent(a.hash.slice(1)))).filter(Boolean);
+	// Each link with its heading (a link without one is left out, so the others keep their own heading).
+	const head = (a) => {
+		const id = a.hash.slice(1);
+		try {
+			return document.getElementById(id) || document.getElementById(decodeURIComponent(id));
+		} catch {
+			return null; // an id with a lone "%"
+		}
+	};
+	const links = [...toc.querySelectorAll('a[href^="#"]')].filter(head);
+	const heads = links.map(head);
 	const bar = toc.querySelector('.sp-progress i');
 
 	// Phones: close the list after a heading is chosen.
@@ -61,7 +70,11 @@
 		heads.forEach((h, i) => {
 			if (h.getBoundingClientRect().top - top - 16 <= 0) current = i;
 		});
-		links.forEach((a, i) => a.classList.toggle('is-active', i === current));
+		links.forEach((a, i) => {
+			a.classList.toggle('is-active', i === current);
+			if (i === current) a.setAttribute('aria-current', 'location');
+			else a.removeAttribute('aria-current');
+		});
 		follow(links[current]);
 		if (bar) {
 			const r = article.getBoundingClientRect();

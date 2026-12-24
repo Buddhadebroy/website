@@ -474,7 +474,6 @@ body.vulopilot-site:not(.pg-home) #content .kit-graphic .px-5:has(> .max-w-6xl) 
    In the "docs" layer with !important: the old docs CSS (site layer, !important) wins over anything outside a layer.
    Colours come from the Customizer (--bd-*, assets/betterdocs/betterdocs.css). */
 @layer docs {
-	body.vulopilot-site .betterdocs-wrapper { --vp-doc-link: color-mix(in srgb, var(--bd-text) 60%, var(--bd-ink)); }
 	/* Docs home: less empty space above the search; a real title. */
 	body.vulopilot-site.post-type-archive-docs #content { padding-top: 0 !important; }
 	/* Cards: as wide as their grid column (on tablets BetterDocs forces them to 30% of it). */
@@ -492,46 +491,12 @@ body.vulopilot-site:not(.pg-home) #content .kit-graphic .px-5:has(> .max-w-6xl) 
 	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li:is(:hover, :focus-within) { background: var(--bd-tint) !important; }
 	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li:is(:hover, :focus-within) a { color: var(--bd-accent) !important; }
 
-	/* A doc, left column: the list of categories. Quiet text and even rows; only the open category stands out. */
-	body.vulopilot-site .betterdocs-single-wrapper .betterdocs-sidebar-content,
-	body.vulopilot-site.single-docs .betterdocs-sidebar .betterdocs-sidebar-content { padding: 10px !important; border-radius: 14px !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-sidebar-content::before { margin-bottom: 10px !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-single-category-wrapper { margin: 0 0 2px !important; border: 0 !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header { padding: 8px 10px !important; border-radius: 8px !important; background: none !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header:hover { background: var(--bd-tint) !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header-inner { padding: 0 !important; gap: 10px !important; }
-	body.vulopilot-site.single-docs .betterdocs-sidebar .betterdocs-category-header-inner { padding: 7px 0 !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-icon { display: none !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--vp-doc-link) !important; font-size: 15px !important; line-height: 20px !important; letter-spacing: 0 !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header:hover .betterdocs-category-title,
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-title { color: var(--bd-ink) !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--bd-ink) !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-collapse { display: none !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-category-header-inner::after { content: "" !important; flex: none !important; width: 6px !important; height: 6px !important; margin: 0 4px 0 auto !important; border: solid var(--bd-muted) !important; border-width: 0 1.5px 1.5px 0 !important; transform: rotate(-45deg) !important; transition: transform .2s !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-header-inner::after { transform: translateY(-2px) rotate(45deg) !important; }
-	/* Its docs. */
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-body { margin: 0 !important; padding: 2px 0 8px !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-articles-list { margin: 0 0 0 10px !important; padding: 0 0 0 8px !important; border-left: 1px solid var(--bd-line) !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-articles-list li a { margin: 0 !important; padding: 6px 10px !important; border: 0 !important; border-radius: 8px !important; color: var(--vp-doc-link) !important; font-size: 14px !important; line-height: 20px !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-articles-list li a:hover { background: var(--bd-tint) !important; color: var(--bd-ink) !important; }
-	body.vulopilot-site .betterdocs-sidebar .betterdocs-articles-list li a.active { background: var(--bd-tint) !important; color: var(--bd-accent) !important; }
-
-	/* "On this page": every item easy to read, the section being read in the accent colour with a marker on the line. */
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc > .toc-title { margin: 0 0 10px !important; padding: 0 0 0 10px !important; border: 0 !important; color: var(--bd-ink) !important; font-size: 15px !important; line-height: 20px !important; letter-spacing: 0 !important; text-transform: none !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list { margin-left: 10px !important; border-left: 1px solid var(--bd-line) !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list ul { margin: 0 !important; border: 0 !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list :is(li, li a) { margin: 0 !important; line-height: 20px !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list li a { margin-left: -1px !important; padding: 6px 8px 6px 14px !important; border-left: 2px solid transparent !important; background: none !important; color: var(--vp-doc-link) !important; font-size: 14px !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list li li a { padding-left: 28px !important; font-size: 13.5px !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list li a:hover { color: var(--bd-ink) !important; }
-	body.vulopilot-site.single-docs .betterdocs-toc.betterdocs-toc .toc-list li a.active { border-left-color: var(--bd-accent) !important; color: var(--bd-accent) !important; }
+	/* The left column of a doc ("On this page", "All docs") has no rules here: one design for every brand, assets/betterdocs/betterdocs.css, section 5. */
 	body.vulopilot-site.single-docs .betterdocs-wrapper .reading-time.reading-time :is(p, span) { color: var(--bd-muted) !important; }
 }
 @media (max-width: 921px) {
 	@layer docs {
 		body.vulopilot-site.post-type-archive-docs #content { padding-top: 72px !important; }
-		/* The contents list above the text: room before the first heading. */
-		body.vulopilot-site.single-docs .betterdocs-entry-content > .betterdocs-toc { margin: 0 0 32px !important; padding: 0 !important; }
 		body.vulopilot-site .betterdocs-searchform { flex-flow: row nowrap !important; align-items: center !important; }
 		body.vulopilot-site .betterdocs-searchform-input-wrap { height: auto !important; margin: 0 !important; }
 	}

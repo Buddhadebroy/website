@@ -125,8 +125,9 @@
 } )();
 
 /*
- * Doc page: the hero says when the doc was updated (BetterDocs prints it after the text, where it is hidden), the bar above
- * "On this page" shows how far the doc is read, as in a blog post, and on phones a tap closes the panel with the docs.
+ * Doc page: the hero says when the doc was updated (BetterDocs prints it after the text, where it is hidden), the line on top
+ * of "On this page" shows how far the doc is read, the section being read is marked in it (.bd-now: BetterDocs marks it in
+ * some of its layouts only), and on phones a tap closes the panel with the docs.
  */
 ( () => {
 	const wrap = document.querySelector( '.single-docs .betterdocs-single-wrapper' );
@@ -180,18 +181,56 @@
 	if ( toc && left && ! left.contains( toc ) && window.matchMedia( '(min-width: 901px)' ).matches ) {
 		left.append( toc );
 	}
-	if ( ! toc || ! text ) {
-		return;
-	}
 	const bar = document.createElement( 'div' );
-	bar.className = 'bd-doc-progress';
-	bar.setAttribute( 'aria-hidden', 'true' );
-	bar.innerHTML = '<i></i>';
-	toc.prepend( bar );
+	if ( toc && text ) {
+		bar.className = 'bd-doc-progress';
+		bar.setAttribute( 'aria-hidden', 'true' );
+		bar.innerHTML = '<i></i>';
+		toc.prepend( bar );
+	}
+
+	// The section being read: the last heading that has reached the top of the screen. The list is read each time, because
+	// BetterDocs fills it after this script on some layouts.
+	let now = null;
+	const mark = () => {
+		const line = ( parseInt( document.documentElement.style.getPropertyValue( '--bd-stick' ), 10 ) || 0 ) + 80;
+		let next = null;
+		toc.querySelectorAll( '.toc-list a[href*="#"]' ).forEach( ( a ) => {
+			const heading = document.getElementById( a.getAttribute( 'href' ).split( '#' ).pop() );
+			if ( heading && heading.getClientRects().length && heading.getBoundingClientRect().top <= line ) {
+				next = a;
+			}
+		} );
+		if ( next === now ) {
+			return;
+		}
+		if ( now ) {
+			now.classList.remove( 'bd-now' );
+			now.removeAttribute( 'aria-current' );
+		}
+		now = next;
+		if ( ! now ) {
+			return;
+		}
+		now.classList.add( 'bd-now' );
+		now.setAttribute( 'aria-current', 'location' );
+		// A long list: the column scrolls along, so the marked section stays in view.
+		const side = toc.closest( '.betterdocs-sidebar' );
+		const box = side.getBoundingClientRect();
+		const row = now.getBoundingClientRect();
+		if ( row.height && ( row.top < box.top + 40 || row.bottom > box.bottom - 40 ) ) {
+			side.scrollTop += row.top - box.top - box.height / 2;
+		}
+	};
+
 	let waiting = false;
 	const update = () => {
 		waiting = false;
 		stick();
+		if ( ! toc || ! text ) {
+			return;
+		}
+		mark();
 		const r = text.getBoundingClientRect();
 		const done = Math.min( 1, Math.max( 0, ( window.innerHeight - r.top ) / ( r.height || 1 ) ) );
 		bar.firstChild.style.width = `${ ( done * 100 ).toFixed( 1 ) }%`;

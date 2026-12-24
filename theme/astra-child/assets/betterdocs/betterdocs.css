@@ -31,28 +31,8 @@
 	.single-docs .betterdocs-wrapper .betterdocs-content li { margin: 0 0 .4em !important; font-size: inherit !important; line-height: inherit !important; }
 	.single-docs .betterdocs-wrapper .betterdocs-content :is(h2, h3, h4, h5, h6) { margin: 1.7em 0 .6em !important; }
 	.single-docs .betterdocs-wrapper .betterdocs-content > :first-child { margin-top: 0 !important; }
-	.betterdocs-wrapper .sticky-toc-container, .betterdocs-wrapper .layout3-toc-container { top: calc(var(--bd-top) + 24px) !important; }
 	.betterdocs-wrapper .betterdocs-sidebar { max-width: 280px !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-category-sidebar { background: var(--bd-surface) !important; }
-	/* table of contents */
-	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc > .toc-title { font: inherit !important; color: var(--bd-muted) !important; font-size: 12px !important; line-height: 1.3 !important; }
-	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list :is(li, li a) { margin: 0 !important; line-height: 1.45 !important; }
-	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list li a { color: var(--bd-nav-text) !important; font-size: 14px !important; padding: 7px 0 7px 16px !important; }
-	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list li li a { font-size: 13.5px !important; padding-left: 30px !important; }
-	.betterdocs-wrapper.betterdocs-single-wrapper .betterdocs-toc .toc-list li a.active { color: var(--bd-accent) !important; }
-	/* doc list */
-	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-single-category-wrapper, .betterdocs-single-category-inner, .betterdocs-category-header, .betterdocs-body)::before,
-	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-single-category-wrapper, .betterdocs-single-category-inner, .betterdocs-category-header, .betterdocs-body)::after { content: none !important; } /* some BetterDocs layouts draw a second line here */
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header { padding: 12px 0 !important; } /* on this box: BetterDocs forces the inner one's bottom padding to 0 */
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner { padding: 0 !important; border: 0 !important; letter-spacing: 0 !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--bd-ink) !important; font-size: 14.5px !important; }
-	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-category-items-counts, .betterdocs-sub-category-items-counts) { display: none !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list, .betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li { display: block !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li { margin: 0 !important; font-size: 14px !important; line-height: 1.4 !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a { color: var(--bd-nav-text) !important; font-size: 14px !important; line-height: 1.4 !important; padding: 7px 0 7px 16px !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a.active { color: var(--bd-accent) !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper { border: 0 solid color-mix(in srgb, var(--bd-ink) 11%, transparent) !important; border-radius: 0 !important; }
-	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper + .betterdocs-single-category-wrapper { border-top-width: 1px !important; }
+	/* the left column: section 5 */
 	/* docs home */
 	.betterdocs-wrapper .betterdocs-category-grid-wrapper .betterdocs-single-category-wrapper:first-child { margin-top: 0 !important; }
 	.betterdocs-wrapper.betterdocs-docs-archive-wrapper .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { color: var(--bd-ink) !important; font-size: 18px !important; }
@@ -385,101 +365,99 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 }
 .betterdocs-wrapper .betterdocs-single-category-wrapper:not(.betterdocs-sidebar *) .betterdocs-footer { margin: 0; padding: 0; background: none; text-align: left; }
 
-/* -------------------------------------------------------------------------------- 5. Sidebar (category, doc) */
-/* The doc list: a card with the search on top and the categories under it. The open category shows its docs on a thin rail, the
- * doc being read sits on the rail with an accent marker (the same pattern as the table of contents). It is NOT sticky: the table
- * of contents under it is; a long list scrolls inside its card so the table of contents is never pushed off the screen. */
-.betterdocs-wrapper .betterdocs-sidebar {
-	flex: 0 0 280px;
-	width: 280px;
-	max-width: 280px;
-	margin: 0;
-	padding: 0;
-	background: transparent;
+/* ------------------------------------------------------- 5. The left column: "On this page" and "All docs" */
+/* One design on every website: two cards with the same rows. A row is rounded and has the same space on both sides, so the
+ * arrow of a category never touches the card's edge; no lines between the rows. The section and the doc being read sit on
+ * a soft tint of the brand colour. The doc list has the same rows on a category page and in the panel on phones.
+ * Written once, here, in the layer "docs" with !important: old docs CSS saved on a site (VuloPilot) and BetterDocs' own
+ * layouts would change it otherwise. Lines come from the heading colour: global colour 7 is almost black on DualCube.
+ * .bd-now (the section being read) and .bd-doc-progress (how far the doc is read) come from betterdocs.js. */
+.betterdocs-wrapper {
+	--bd-hair: color-mix(in srgb, var(--bd-ink) 12%, var(--bd-surface));
+	--bd-hover: color-mix(in srgb, var(--bd-ink) 5%, var(--bd-surface));
+	--bd-row: color-mix(in srgb, var(--bd-text) 80%, var(--bd-ink));
+	--bd-now: color-mix(in srgb, var(--bd-accent) 64%, var(--bd-ink)); /* readable on the tint with a light accent too (DualCube's orange) */
 }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content {
-	position: static;
-	height: auto;
-	max-height: min(54vh, 480px);
-	padding: 10px;
-	overflow: auto;
-	border: 1px solid var(--bd-soft-line);
-	border-radius: var(--bd-radius);
-	background: var(--bd-surface);
-	box-shadow: none; /* a scrolling box would cut a shadow off */
-	scrollbar-width: thin;
+.betterdocs-wrapper .betterdocs-sidebar { flex: 0 0 280px; width: 280px; max-width: 280px; margin: 0; padding: 0; background: transparent; }
+@layer docs {
+	/* The column has no line of its own: BetterDocs' layouts with two sidebars draw one on its right edge. */
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar { border: 0 !important; box-shadow: none !important; }
+
+	/* The cards */
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-sidebar-content,
+	.betterdocs-wrapper .betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container),
+	.betterdocs-wrapper .betterdocs-entry-content > .betterdocs-toc.betterdocs-toc {
+		width: 100% !important; max-width: none !important; height: auto !important; padding: 10px !important;
+		border: 1px solid var(--bd-hair) !important; border-radius: 14px !important; background: var(--bd-surface) !important; box-shadow: none !important;
+	}
+	.betterdocs-wrapper .betterdocs-sidebar .betterdocs-toc.betterdocs-toc { width: 100% !important; height: auto !important; max-height: none !important; margin: 0 !important; padding: 0 !important; overflow: visible !important; border: 0 !important; background: none !important; box-shadow: none !important; }
+
+	@media (min-width: 901px) { .betterdocs-wrapper .betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container) { inset: auto !important; } } /* the column is sticky, not the card */
+	.betterdocs-wrapper .betterdocs-entry-content > .betterdocs-toc.betterdocs-toc { margin: 0 0 32px !important; } /* phones: above the text */
+
+	/* The labels */
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc > .toc-title,
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content::before {
+		display: block !important; margin: 0 !important; padding: 8px 10px 10px !important; border: 0 !important; background: none !important; color: var(--bd-row) !important;
+		font: inherit !important; font-size: 12px !important; line-height: 1.4 !important; letter-spacing: .1em !important; text-transform: uppercase !important;
+	}
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content::before { content: "All docs" !important; }
+
+	/* No boxes, lines or marks between a card and its rows */
+	.betterdocs-wrapper .betterdocs-toc :is(ul, ol, li),
+	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-category-grid-wrapper, .betterdocs-category-grid-inner-wrapper, .betterdocs-single-category-wrapper, .betterdocs-single-category-inner, .betterdocs-articles-list li) {
+		display: block !important; position: static !important; width: auto !important; margin: 0 !important; padding: 0 !important; border: 0 !important; border-radius: 0 !important; background: none !important; box-shadow: none !important; list-style: none !important; counter-reset: none !important;
+	}
+	.betterdocs-wrapper .betterdocs-toc :is(ul, ol, li, a)::before,
+	.betterdocs-wrapper .betterdocs-toc :is(ul, ol, li, a)::after,
+	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-single-category-wrapper, .betterdocs-single-category-inner, .betterdocs-category-header, .betterdocs-body, .betterdocs-articles-list, .betterdocs-articles-list li, .betterdocs-articles-list a)::before,
+	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-single-category-wrapper, .betterdocs-single-category-inner, .betterdocs-category-header, .betterdocs-body, .betterdocs-articles-list, .betterdocs-articles-list li, .betterdocs-articles-list a)::after { content: none !important; }
+
+	/* The text's own weight in every row: old CSS on a site sets one for list items, and headings are bold on some sites. */
+	.betterdocs-wrapper .betterdocs-toc :is(.toc-list, li),
+	.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-articles-list, .betterdocs-articles-list li) { font: inherit !important; }
+
+	/* The rows: a section, a doc */
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li a.toc-link.toc-link,
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li a,
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-articles-list li a {
+		display: block !important; position: relative !important; margin: 0 !important; padding: 7px 10px !important; border: 0 !important; border-radius: 8px !important;
+		background: none !important; box-shadow: none !important; color: var(--bd-row) !important; font: inherit !important; font-size: 14px !important; line-height: 1.45 !important; letter-spacing: 0 !important; text-decoration: none !important;
+		transition: background-color .15s, color .15s !important;
+	}
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li li a { padding-left: 24px !important; font-size: 13.5px !important; }
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li li li a { padding-left: 38px !important; }
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li a:hover,
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-articles-list li a:hover { background: var(--bd-hover) !important; color: var(--bd-ink) !important; }
+	.betterdocs-wrapper .betterdocs-toc.betterdocs-toc .toc-list li a.bd-now,
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-articles-list li a.active { background: var(--bd-tint) !important; color: var(--bd-now) !important; }
+
+	/* The rows: a category, with an arrow (right = closed, down = open). The space is on this box: BetterDocs forces the
+	   inner one's bottom padding to 0. */
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header { display: block !important; margin: 0 !important; padding: 9px 10px !important; border: 0 !important; border-radius: 8px !important; background: none !important; box-shadow: none !important; cursor: pointer; transition: background-color .15s !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header:hover { background: var(--bd-hover) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header-inner { display: flex !important; align-items: center !important; gap: 12px !important; margin: 0 !important; padding: 0 !important; border: 0 !important; background: none !important; letter-spacing: 0 !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header-inner :is(h2, .betterdocs-category-title) { flex: 1 !important; min-width: 0 !important; margin: 0 !important; padding: 0 !important; color: var(--bd-ink) !important; font: inherit !important; font-size: 14.5px !important; line-height: 1.4 !important; letter-spacing: 0 !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header-inner::after { content: "" !important; flex: none !important; width: 7px !important; height: 7px !important; margin: 0 3px 0 auto !important; border: solid var(--bd-icon) !important; border-width: 0 1.5px 1.5px 0 !important; background: none !important; transform: rotate(-45deg) !important; transition: transform .2s, border-color .15s !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-category-header:hover .betterdocs-category-header-inner::after { border-color: var(--bd-ink) !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-header-inner::after { border-color: var(--bd-now) !important; transform: translateY(-2px) rotate(45deg) !important; }
+	/* No icons and counts: a site has its own icon for some categories and BetterDocs' folder for the rest, which never match,
+	   and the doc names are the content. Both stay on the docs home. */
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar :is(.betterdocs-category-icon, .betterdocs-category-collapse, .betterdocs-category-items-counts, .betterdocs-sub-category-items-counts, .betterdocs-articles-list svg) { display: none !important; }
+
+	/* The docs of the open category: on a thin rail under its name. (BetterDocs opens and closes the box around the list.) */
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-body { margin: 0 !important; padding: 2px 0 8px 14px !important; border: 0 !important; background: none !important; }
+	.betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar .betterdocs-articles-list { display: block !important; width: auto !important; margin: 0 !important; padding: 0 0 0 8px !important; border: 0 !important; border-left: 1px solid var(--bd-hair) !important; border-radius: 0 !important; background: none !important; list-style: none !important; }
 }
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-search-modal-sidebar, .betterdocs-sidebar-search, .betterdocs-live-search) { margin: 0 0 8px; padding: 0; background: none; }
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-searchform, .search-bar) { max-width: none; min-height: 42px; padding: 4px 8px 4px 12px; border-radius: var(--bd-radius-sm); box-shadow: none; background: var(--bd-page); border-color: transparent; }
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-category-grid-wrapper, .betterdocs-category-grid-inner-wrapper) { display: block; margin: 0; padding: 0; background: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper { margin: 0; padding: 0; border: 0; border-radius: var(--bd-radius-sm); background: none; box-shadow: none; }
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-single-category-inner, .betterdocs-category-header) { display: block; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header { border-radius: var(--bd-radius-sm); cursor: pointer; transition: background-color .15s; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header:hover .betterdocs-category-title { color: var(--bd-accent); }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner {
-	display: flex;
-	align-items: center;
-	gap: 12px;
-	margin: 0;
-	padding: 0;
-	border: 0;
-	background: none;
-	letter-spacing: 0;
-}
-/* The mark at the end of the row: right = closed, down = open. */
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header-inner::after { content: ""; flex: none; width: 7px; height: 7px; margin: 0 4px 0 auto; border: solid var(--bd-muted); border-width: 0 1.5px 1.5px 0; transform: rotate(-45deg); transition: transform .2s, border-color .15s; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header:hover .betterdocs-category-header-inner::after { border-color: var(--bd-accent); }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-single-category-wrapper.active .betterdocs-category-header-inner::after { transform: translateY(-2px) rotate(45deg); }
-/* No icons: a site has its own for some categories and BetterDocs' folder for the rest, which never match. They stay on the docs home. */
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-category-icon, .betterdocs-category-collapse) { display: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-title {
-	flex: 1;
-	min-width: 0;
-	margin: 0;
-	color: var(--bd-ink);
-	font-size: 14.5px;
-	line-height: 1.35;
-	letter-spacing: 0;
-}
-/* Counts are noise in a list you scan: the doc names are the content. They stay on the docs home. */
-.betterdocs-wrapper .betterdocs-sidebar :is(.betterdocs-category-items-counts, .betterdocs-sub-category-items-counts) { display: none; }
-/* Search in the sidebar (React widget): the icon sits in the row (BetterDocs positions it over the text), the shortcut badge stays on one line. */
+.betterdocs-wrapper .betterdocs-sidebar a:focus-visible,
+.betterdocs-wrapper .betterdocs-toc a:focus-visible { outline: 2px solid var(--bd-accent); outline-offset: -2px; }
+.bd-doc-progress { height: 3px; background: var(--bd-hair); overflow: hidden; }
+.bd-doc-progress i { display: block; width: 0; height: 100%; background: var(--bd-accent); transition: width .1s linear; }
+.betterdocs-wrapper :is(a.close-toc, .close-toc) { display: none; }
+/* The search field (React widget): the icon sits in the row (BetterDocs positions it over the text), the shortcut badge stays on one line. */
 .betterdocs-wrapper .betterdocs-searchform-input-wrap > svg.doc-search-icon { position: static; flex: none; width: 20px; height: 20px; }
 .betterdocs-wrapper .betterdocs-searchform-input-wrap > .betterdocs-search-command { flex: 1; min-width: 0; padding: 10px 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .betterdocs-wrapper .betterdocs-searchform > .command-key { flex: none; display: inline-flex; align-items: center; justify-content: center; min-width: 0; height: 24px; padding: 0 8px; border: 1px solid var(--bd-line); border-radius: 6px; background: var(--bd-surface); color: var(--bd-muted); font-size: 12px; line-height: 1; white-space: nowrap; }
-/* The open category's docs. */
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-body { margin: 0 0 16px; padding: 0; background: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list {
-	display: block;
-	gap: 0;
-	margin: 0;
-	padding: 0;
-	border-left: 1px solid var(--bd-line);
-	list-style: none;
-}
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li { display: block; margin: 0; padding: 0; border: 0; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li svg { display: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list::before,
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list::after,
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list :is(li, a)::before,
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list :is(li, a)::after { content: none; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a {
-	display: block;
-	margin-left: -1px;
-	padding: 7px 0 7px 16px;
-	border-left: 2px solid transparent;
-	border-radius: 0;
-	color: var(--bd-nav-text);
-	font-size: 14px;
-	line-height: 1.4;
-	transition: background-color .15s, color .15s, border-color .15s;
-}
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a:hover { color: var(--bd-ink); }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-articles-list li a.active {
-	border-left-color: var(--bd-accent);
-	background: none;
-	color: var(--bd-accent);
-}
 
 /* ----------------------------------------------------------------------------------- 6. Content area (doc) */
 .betterdocs-wrapper .betterdocs-content-area { flex: 1 1 auto; min-width: 0; margin: 0; padding: 0; background: none; }
@@ -540,45 +518,8 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 /* The entry-content's own print button sits in the meta row in some layouts; elsewhere the end of the doc has one. */
 .betterdocs-wrapper .betterdocs-entry-content > .betterdocs-print-pdf:empty { display: none; }
 
-/* Table of contents: the same design as "On this page" in a blog post (assets/single-post/single-post.css): a label with a line
- * under it, a thin rail, the section being read with an accent marker on the rail and a soft tint. No card, one rail. */
-.betterdocs-wrapper .betterdocs-toc { width: 100%; margin: 0; padding: 0 0 0 4px; border: 0; background: none; box-shadow: none; }
-.betterdocs-wrapper .betterdocs-toc .toc-title {
-	display: block;
-	margin: 0 0 14px;
-	padding: 0 0 14px;
-	border-bottom: 1px solid var(--bd-line);
-	color: var(--bd-muted);
-	font-size: 12px;
-	letter-spacing: .12em;
-	text-transform: uppercase;
-}
-.betterdocs-wrapper .betterdocs-toc .toc-list { display: block; gap: 0; margin: 0; padding: 0; border: 0; border-left: 1px solid var(--bd-line); list-style: none; counter-reset: none; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li > :is(ul, ol) { display: block; gap: 0; margin: 0; padding: 0; border: 0; list-style: none; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li { margin: 0; padding: 0; border: 0; }
-.betterdocs-wrapper .betterdocs-toc :is(.toc-list, .toc-list li)::before,
-.betterdocs-wrapper .betterdocs-toc .toc-list::after,
-.betterdocs-wrapper .betterdocs-toc .toc-list li a::before { content: none; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li a {
-	display: block;
-	margin: 0 0 0 -1px;
-	padding: 7px 0 7px 16px;
-	border: 0;
-	border-left: 2px solid transparent;
-	border-radius: 0;
-	background: none;
-	color: var(--bd-nav-text);
-	font-size: 14px;
-	line-height: 1.45;
-	transition: color .2s, border-color .2s;
-}
-.betterdocs-wrapper .betterdocs-toc .toc-list li li a { padding-left: 30px; font-size: 13.5px; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li a:hover { color: var(--bd-ink); }
-.betterdocs-wrapper .betterdocs-toc .toc-list li a.active { border-left-color: var(--bd-accent); background: none; color: var(--bd-accent); }
-.betterdocs-wrapper :is(a.close-toc, .close-toc) { display: none; }
-
 /* Doc page: the category list and the table of contents in the left column, the doc on the right. Both sidebars give up
- * their own box (display: contents), so the grid places their cards: list on top, TOC under it. */
+ * their own box (display: contents), so the grid places their cards (section 13 has the single doc's own grid). */
 @media (min-width: 901px) {
 	.betterdocs-wrapper .betterdocs-content-wrapper:has(> .betterdocs-content-area) {
 		display: grid;
@@ -591,22 +532,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 	.betterdocs-wrapper .betterdocs-content-wrapper:has(> .betterdocs-content-area) > .betterdocs-sidebar { display: contents; }
 	.betterdocs-wrapper .betterdocs-content-wrapper:has(> .betterdocs-content-area) .betterdocs-sidebar-content { grid-area: nav; position: static; max-height: none; margin: 0; }
 	.betterdocs-wrapper .betterdocs-content-wrapper:has(> .betterdocs-content-area) > .betterdocs-content-area { grid-area: main; }
-	.betterdocs-wrapper .betterdocs-content-wrapper > .betterdocs-sidebar > :is(.layout3-toc-container, .sticky-toc-container) {
-		grid-area: toc;
-		display: block;
-		position: sticky;
-		top: calc(var(--bd-top) + 24px);
-		width: 100%;
-		max-width: none;
-		max-height: calc(100vh - var(--bd-top) - 48px);
-		margin: 24px 0 0;
-		padding: 0;
-		overflow: auto;
-		border: 0;
-		background: none;
-		box-shadow: none;
-		scrollbar-width: thin;
-	}
 	/* The plugin's custom scrollbar wrapper would give the TOC a fixed height: the container scrolls itself. */
 	.betterdocs-wrapper .layout3-toc-container :is(.simplebar-wrapper, .simplebar-mask, .simplebar-offset, .simplebar-content-wrapper, .simplebar-content) {
 		position: static; display: block; width: auto; height: auto; max-height: none; margin: 0; padding: 0; overflow: visible; inset: auto;
@@ -878,22 +803,6 @@ body:has(.betterdocs-wrapper) { background: var(--bd-page); }
 .betterdocs-wrapper .betterdocs-entry-footer,
 .betterdocs-wrapper :is(.betterdocs-article-reactions, .betterdocs-social-share, .docs-navigation),
 .betterdocs-wrapper :is(.comments-area, #comments, #respond) { display: none !important; }
-.betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content { padding-top: 12px; }
-
-/* "On this page": one thin rail, the section being read marked on it with a soft tint right next to the marker. */
-.betterdocs-wrapper .betterdocs-toc { overflow: visible; }
-.betterdocs-wrapper .betterdocs-toc .toc-title { margin: 0 0 12px; padding: 0 0 12px; line-height: 1.3; }
-.betterdocs-wrapper .betterdocs-toc .toc-list { position: relative; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li,
-.betterdocs-wrapper .betterdocs-toc .toc-list li.active { position: static; background: none; border: 0; box-shadow: none; }
-.betterdocs-wrapper .betterdocs-toc .toc-list li a {
-	position: relative; margin: 0 0 0 -1px; padding: 8px 12px 8px 16px; border: 0; border-left: 2px solid transparent; border-radius: 0;
-	background: none; box-shadow: none; background-clip: border-box;
-}
-.betterdocs-wrapper .betterdocs-toc .toc-list li a.active {
-	border-left-color: var(--bd-accent); background: linear-gradient(90deg, var(--bd-tint), transparent 90%); color: var(--bd-accent); 
-}
-
 /* Tables in a doc: a rounded card, a quiet header row, lines between rows only, the first column in bold. */
 .betterdocs-wrapper .betterdocs-content figure.wp-block-table { max-width: 100%; margin: 24px 0; overflow-x: auto; border: 1px solid var(--bd-soft-line); border-radius: var(--bd-radius-sm); background: var(--bd-surface); }
 .betterdocs-wrapper .betterdocs-content figure.wp-block-table table,
@@ -948,7 +857,6 @@ body.single-docs .betterdocs-wrapper {
 	body.single-docs .betterdocs-wrapper .betterdocs-entry-header { margin: 0 0 22px !important; padding: 0 !important; border-radius: 0 !important; }
 	body.single-docs .betterdocs-wrapper .betterdocs-sidebar { max-width: none !important; }
 	body.single-docs .betterdocs-wrapper.betterdocs-single-wrapper .docs-single-title .betterdocs-entry-title.betterdocs-entry-title { max-width: 1100px !important; margin: 0 auto !important; }
-	@media (min-width: 901px) { body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-category-sidebar { background: none !important; } }
 	body.single-docs .betterdocs-wrapper .betterdocs-breadcrumb .betterdocs-breadcrumb-item.betterdocs-breadcrumb-item,
 	body.single-docs .betterdocs-wrapper .betterdocs-breadcrumb .betterdocs-breadcrumb-item.betterdocs-breadcrumb-item :is(a, span) { font-size: 15px !important; line-height: 1.5 !important; }
 	body.single-docs .betterdocs-wrapper .betterdocs-doc-meta-start.betterdocs-doc-meta-start .reading-time.reading-time.reading-time :is(p, span) { color: inherit !important; font: inherit !important; }
@@ -985,30 +893,25 @@ body.single-docs .betterdocs-wrapper .betterdocs-content.betterdocs-content > * 
 body.single-docs .betterdocs-wrapper :is(.betterdocs-print-pdf, .betterdocs-print-pdf-2) { display: none; }
 body.single-docs .betterdocs-wrapper .betterdocs-content img { border-radius: 12px; }
 
-/* The left column */
-body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-sidebar-content { max-height: none; padding: 0; overflow: visible; border: 0; border-radius: 0; }
-body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-category-header:hover { background: none; }
-body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content::before { content: "All docs"; display: block; margin: 0 0 4px; padding: 0 0 14px; border-bottom: 1px solid var(--bd-line); color: var(--bd-muted); font-size: 12px; letter-spacing: .12em; line-height: 1.3; text-transform: uppercase; }
-.bd-doc-progress { height: 3px; margin: 0 0 16px; border-radius: 3px; background: var(--bd-line); overflow: hidden; }
-.bd-doc-progress i { display: block; width: 0; height: 100%; background: var(--bd-accent); transition: width .1s linear; }
 @media (min-width: 901px) {
-	/* Layouts with a sidebar on each side: betterdocs.js moves the table of contents to the left one. */
+	/* The left column (its cards: section 5). Layouts with a sidebar on each side: betterdocs.js moves the table of contents to the left one. */
 	body.single-docs .betterdocs-wrapper .betterdocs-content-wrapper.betterdocs-content-wrapper > .betterdocs-full-sidebar-right.betterdocs-sidebar { display: none; }
 	body.single-docs .betterdocs-wrapper .betterdocs-content-wrapper.betterdocs-content-wrapper:has(> .betterdocs-content-area) {
-		grid-template: "crumb crumb" auto "title title" auto "meta meta" auto "side text" 1fr / 240px minmax(0, 1fr); gap: 0 40px;
+		grid-template: "crumb crumb" auto "title title" auto "meta meta" auto "side text" 1fr / 264px minmax(0, 1fr); gap: 0 48px;
 	}
 	body.single-docs .betterdocs-wrapper .betterdocs-breadcrumb { grid-area: crumb; }
 	body.single-docs .betterdocs-wrapper .betterdocs-entry-header { grid-area: title; }
 	body.single-docs .betterdocs-wrapper .betterdocs-doc-meta { grid-area: meta; }
 	body.single-docs .betterdocs-wrapper .betterdocs-entry-content { grid-area: text; }
 	body.single-docs .betterdocs-wrapper .betterdocs-content-wrapper:has(> .betterdocs-content-area) > .betterdocs-sidebar.betterdocs-sidebar {
-		grid-area: side; display: flex; flex-direction: column; gap: 32px; position: sticky; top: calc(var(--bd-stick, var(--bd-top)) + 24px); width: 240px;
-		max-height: calc(100vh - var(--bd-stick, var(--bd-top)) - 48px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--bd-line) transparent;
+		grid-area: side; display: flex; flex-direction: column; gap: 16px; position: sticky; top: calc(var(--bd-stick, var(--bd-top)) + 24px); width: 264px; padding-bottom: 1px;
+		max-height: calc(100vh - var(--bd-stick, var(--bd-top)) - 48px); overflow: auto; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: transparent transparent;
 	}
-	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container) { order: -1; flex: none; position: static; max-height: none; margin: 0; overflow: visible; }
-	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar > .betterdocs-sidebar-content { flex: none; }
-	body.single-docs .betterdocs-wrapper .betterdocs-toc { padding: 0; }
-	@layer docs { body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-toc.betterdocs-toc { height: auto !important; max-height: none !important; overflow: visible !important; } } /* the column scrolls, not the list */
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar:is(:hover, :focus-within) { scrollbar-color: color-mix(in srgb, var(--bd-ink) 22%, var(--bd-surface)) transparent; } /* a long list: the scroll bar shows when you need it */
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container) { order: -1; display: block; flex: none; position: relative; max-height: none; margin: 0; overflow: hidden; } /* clips the progress line to the round corners */
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container):not(:has(.toc-list li)) { display: none; } /* a doc without headings */
+	body.single-docs .betterdocs-wrapper .bd-doc-progress { position: absolute; inset: 0 0 auto; }
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar.betterdocs-sidebar > .betterdocs-sidebar-content { flex: none; max-height: none; overflow: visible; }
 }
 @media (max-width: 900px) {
 	body.single-docs .betterdocs-wrapper .betterdocs-content-wrapper { display: flex; flex-direction: column; align-items: stretch; gap: 0; }
@@ -1018,9 +921,16 @@ body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-con
 	body.single-docs .betterdocs-wrapper .betterdocs-doc-meta { order: -2; }
 	body.single-docs .betterdocs-wrapper .betterdocs-mobile-nav { order: -1; }
 	/* "View Categories" opens the list of docs as a panel over the page. */
-	body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-sidebar-content { max-height: 80vh; padding: 24px 20px; overflow: auto; background: var(--bd-surface); }
-	/* The same for "On this page", on layouts with a button for it. */
-	body.single-docs .betterdocs-wrapper .betterdocs-mobile-toc-wrapper .betterdocs-sidebar.betterdocs-sidebar { max-height: 80vh; padding: 24px 20px; overflow: auto; background: var(--bd-surface); }
+	body.single-docs .betterdocs-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-sidebar-content { max-height: 80vh; overflow: auto; }
+	/* The same for "On this page", on layouts with a button for it: the panel is the card. */
+	body.single-docs .betterdocs-wrapper .betterdocs-mobile-toc-wrapper .betterdocs-sidebar.betterdocs-sidebar { max-height: 80vh; padding: 10px; overflow: auto; }
+	body.single-docs .betterdocs-wrapper .bd-doc-progress { display: none; }
+	@layer docs {
+		body.single-docs .betterdocs-wrapper .betterdocs-mobile-toc-wrapper .betterdocs-sidebar.betterdocs-sidebar > :is(.sticky-toc-container, .layout3-toc-container) { padding: 0 !important; border: 0 !important; background: none !important; }
+		/* Solid, also where the brand's surface colour is see-through (DualCube). */
+		body.single-docs .betterdocs-wrapper .betterdocs-mobile-sidebar-wrapper .betterdocs-sidebar .betterdocs-sidebar-content.betterdocs-sidebar-content,
+		body.single-docs .betterdocs-wrapper .betterdocs-mobile-toc-wrapper .betterdocs-sidebar.betterdocs-sidebar { background: linear-gradient(var(--bd-surface), var(--bd-surface)) var(--bd-page) !important; }
+	}
 	body.single-docs .betterdocs-wrapper .betterdocs-sidebar { order: -1; }
 	body.single-docs .betterdocs-wrapper .betterdocs-entry-content > .betterdocs-toc { margin: 0 0 32px; }
 	@layer docs { body.single-docs .betterdocs-wrapper .betterdocs-content-wrapper.betterdocs-content-wrapper { padding: 32px 0 48px !important; } }
