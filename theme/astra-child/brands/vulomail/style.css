@@ -175,6 +175,18 @@
 @media (min-width: 922px) { .sp { --sp-header: 80px; } }
 /* Blog posts and lists: the site's font (its pages set it on their own sections; Astra's body font is the default). */
 .sp, .sp :is(h1, h2, h3, h4, h5, h6, .sp-title) { }
+/* Posts made with the earlier theme (vm- classes): a line of a numbered or takeaways list is a sentence with bold words,
+   links and code in it. As a flex row (the site CSS) each of them was a column of its own; now the number or the check
+   stands beside the text. The "path of one email" chips are in a row again. In the docs layer, because an !important
+   there wins over the site CSS's own !important. */
+@layer docs {
+	.sp-content :is(.vm-b-ol, .vm-b-takeaways-list) .vm-li.vm-li { display: block !important; }
+	.sp-content .vm-bx-flow .vm-bx-flow-col > .kt-inside-inner-col.kt-inside-inner-col { flex-direction: row !important; }
+}
+.sp-content .vm-b-ol .vm-li.vm-li { padding-left: 2.75rem; }
+.sp-content .vm-b-takeaways-list .vm-li.vm-li { padding-left: 2rem; }
+.sp-content :is(.vm-b-ol, .vm-b-takeaways-list) .vm-li.vm-li::before { position: absolute; top: 0; left: 0; }
+.sp-content .vm-bx-flow .vm-bx-flow-step.vm-bx-flow-step { margin: 0; }
 
 /* "On this page" menus (nav[data-vm-spy], Features …): the site's text links with a line on the left and the red
    bar that follows the section in view (the site's JS moves .vm-spy-bar and sets each link's colour). The converter

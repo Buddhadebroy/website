@@ -253,6 +253,23 @@ final class Astra_Child_Brand {
 	}
 
 	/**
+	 * The table of a post made with a brand's earlier theme (VuloMail 1.x: {"part":"table"}). The converted graphic is
+	 * the <table> itself and has no marker: it is the only table made for the post being shown, else $name (nothing).
+	 */
+	private function post_table( $name ) {
+		$slug   = is_singular() ? (string) get_post_field( 'post_name', get_queried_object_id() ) : '';
+		$tables = array();
+		foreach ( '' === $slug ? array() : ( glob( $this->graphics_dir . '/' . $slug . '-*/graphic.php' ) ?: array() ) as $file ) {
+			$folder = basename( dirname( $file ) );
+			$code   = (string) file_get_contents( $file ); // phpcs:ignore WordPress.WP.AlternativeFunctions
+			if ( preg_match( '/\?>\s*<table\b/', $code ) && in_array( $slug, $this->graphic_pages( $folder ), true ) ) {
+				$tables[] = $folder;
+			}
+		}
+		return 1 === count( $tables ) ? $tables[0] : $name;
+	}
+
+	/**
 	 * HTML of one graphic. Its root element gets the classes (kit-graphic kit-graphic-<name> + class), style and
 	 * other attributes, so there is no wrapper around the graphic's own HTML (the site CSS expects none).
 	 *
@@ -286,7 +303,7 @@ final class Astra_Child_Brand {
 		}
 		$found = $this->cache['_graphic_markers'][ $name ] ?? array();
 		if ( ! $found ) {
-			return $name;
+			return 'table' === $name ? $this->post_table( $name ) : $name;
 		}
 		// The page being shown, by its key, its slug, or parent and slug (/compare/wpforms/ → compare-wpforms).
 		$keys = array( $this->page_key() );

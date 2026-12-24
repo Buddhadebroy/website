@@ -1925,6 +1925,13 @@
 .sp-content .b-route .b-wire { flex-basis: 8px; min-width: 8px; }
 /* A table wider than the screen scrolls inside its frame (it was cut off: the last columns could not be reached). */
 .sp .sp-content :is(.wp-block-table, figure.b-compare) { overflow-x: auto; overflow-y: hidden; -webkit-overflow-scrolling: touch; }
+/* The same for a table in a box with its own inline style (DualCube: overflow:hidden). */
+.sp .sp-content div:has(> table) { overflow-x: auto !important; }
+/* A Row of paragraphs that may not wrap: under each other on a phone, not in narrow columns. */
+@media (max-width: 640px) {
+	.sp .sp-content .is-layout-flex.is-nowrap:has(> p ~ p) { flex-wrap: wrap; }
+	.sp .sp-content .is-layout-flex.is-nowrap:has(> p ~ p) > p { flex: 1 1 100%; margin: 0; }
+}
 @media (max-width: 640px) {
 	.sp .sp-content :is(.b-yes, .b-no, .b-meh) { white-space: normal; }
 	.sp .sp-content .wp-block-table table:has(tr > :nth-child(4)) { min-width: 560px; }

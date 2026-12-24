@@ -59,6 +59,48 @@ function astra_child_reading_minutes( $post_id = 0 ) {
 }
 
 /**
+ * Tables that stand in a post without a frame (pasted HTML, the classic editor, a brand's table graphic) get the Table
+ * block's <figure>: they look like the other tables, and a wide one scrolls inside its frame on a phone instead of
+ * making the page wider. A table that is the first thing in its own box (<figure>, <div>) is left as it is.
+ */
+function astra_child_frame_tables( $content ) {
+	$parts = preg_split( '#(<(script|style|pre|textarea)\b.*?</\2>|<table\b[^>]*>|</table>)#is', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $parts || substr_count( strtolower( $content ), '<table' ) !== substr_count( strtolower( $content ), '</table>' ) ) {
+		return $content;
+	}
+	$out    = '';
+	$depth  = 0;
+	$framed = false;
+	$skip   = false;
+	foreach ( $parts as $part ) {
+		// preg_split() also returns the tag's name of a <script> … (the inner group).
+		if ( $skip ) {
+			$skip = false;
+			continue;
+		}
+		if ( preg_match( '#^<(script|style|pre|textarea)\b#i', $part ) && preg_match( '#</(script|style|pre|textarea)>$#i', $part ) ) {
+			$skip = true;
+			$out .= $part;
+		} elseif ( preg_match( '#^<table\b[^>]*>$#i', $part ) ) {
+			if ( 0 === $depth ) {
+				$before = rtrim( $out );
+				$tag    = '>' === substr( $before, -1 ) ? (string) substr( $before, (int) strrpos( $before, '<' ) ) : '';
+				$framed = ! preg_match( '#^<(?!br\b|hr\b|img\b|input\b)[a-z]#i', $tag );
+				$out   .= $framed ? '<figure class="wp-block-table">' : '';
+			}
+			++$depth;
+			$out .= $part;
+		} elseif ( preg_match( '#^</table>$#i', $part ) ) {
+			--$depth;
+			$out .= $part . ( 0 === $depth && $framed ? '</figure>' : '' );
+		} else {
+			$out .= $part;
+		}
+	}
+	return $out;
+}
+
+/**
  * The current post's content (filtered) with an id on every <h2>, and the table of contents. An empty <h2> is not in
  * it, and two headings with the same text get different ids (…, …-2).
  *
@@ -66,7 +108,9 @@ function astra_child_reading_minutes( $post_id = 0 ) {
  */
 function astra_child_post_content_toc() {
 	$toc     = array();
-	$content = (string) apply_filters( 'the_content', get_the_content() );
+	$content = astra_child_frame_tables( (string) apply_filters( 'the_content', get_the_content() ) );
+	// The post's title is the page's only <h1>: one typed in the text is a section heading like the others.
+	$content = (string) preg_replace( '#<(/?)h1\b#i', '<$1h2', $content );
 	// The ids already in the post.
 	preg_match_all( '/\sid="([^"]+)"/', $content, $ids );
 	$used    = array_fill_keys( $ids[1], true );
