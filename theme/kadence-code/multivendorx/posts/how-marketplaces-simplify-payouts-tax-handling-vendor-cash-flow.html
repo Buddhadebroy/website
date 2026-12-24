@@ -1,0 +1,980 @@
+<!-- wp:paragraph -->
+<p>Running a marketplace gets complicated the moment money starts moving. A customer pays your marketplace. The order belongs to three different sellers. Each seller has a different commission. Taxes may apply differently. Refunds can happen.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Payouts need to be reconciled. And suddenly, what looked like a simple $1,000 customer payment becomes an accounting problem. This is one reason payment architecture matters so much in a marketplace.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Real-time split payments can change the way money flows between customers, marketplaces, and sellers, automatically allocating funds between the parties instead of making the marketplace manually collect, calculate, and distribute every payment. That can mean faster access to earnings for sellers, fewer manual payout operations for marketplace owners, and a cleaner financial trail.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>But there is an important distinction: Split payments don’t eliminate tax or legal compliance. They can, however, help marketplaces structure and automate the movement of funds in a way that may reduce unnecessary financial administration. For a growing marketplace, that difference matters.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2430"} -->
+<h2 class="kt-adv-headingb02a126_2430 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2430">The Hidden Problem With Traditional Marketplace Payments</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Imagine you run a marketplace connecting 500 independent sellers with customers. A customer purchases products worth $5,000 from three different sellers. The customer pays $5,000 to the marketplace. Now you need to:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2495","className":"b-howto"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2495 b-howto"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_2486","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2486 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Identify how much belongs to each seller.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2487","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2487 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Calculate your marketplace commission.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2488","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2488 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Account for applicable taxes and fees.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2489","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2489 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Record the transaction.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2490","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2490 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Determine the seller’s payable amount.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2491","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2491 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Hold or release funds according to your payout policy.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2492","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2492 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Send money to each seller.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2493","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2493 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Reconcile the transactions later.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2494","className":"b-how-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2494 b-how-row"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Handle refunds or disputes if they occur.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>At 10 orders a day, this might be manageable.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-statement"} -->
+<p class="b-statement">At 10,000 orders a day, it becomes infrastructure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And that’s where many marketplace businesses discover an uncomfortable truth: Your payment system isn’t just a checkout feature. It’s part of your marketplace operating model. The more transactions you process, the more important your money-flow architecture becomes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2432"} -->
+<h2 class="kt-adv-headingb02a126_2432 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2432">What Are Real-Time Split Payments?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Real-time split payments allow a marketplace transaction to automatically allocate the payment between the marketplace and one or more sellers according to predefined rules. For example:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-flow"} -->
+<ul class="wp-block-list b-flow"><!-- wp:list-item -->
+<li>Customer pays $1,000</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Payment processor receives the transaction</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller receives their allocated amount</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace receives its commission</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The exact timing, settlement method, fees, reserves, refunds, and availability of funds depend on the payment provider and its marketplace capabilities. The important idea is that the marketplace doesn’t necessarily need to operate as the sole recipient and later redistribute every seller’s share manually.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Instead, the payment infrastructure can automate the allocation. That can significantly simplify marketplace financial operations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2433"} -->
+<h2 class="kt-adv-headingb02a126_2433 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2433">Why This Matters for Marketplace Tax &amp; Compliance</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Here’s where the conversation needs more nuance. A common misconception is: “If the payment goes directly to the seller, my marketplace doesn’t have to worry about taxes.” That’s not necessarily true. Tax obligations depend on factors such as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2506","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2496","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2496 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Your business structure</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2497","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2497 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Where your marketplace operates</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2507","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2498","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2498 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Where sellers are located</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2499","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2499 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Where customers are located</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2508","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2500","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2500 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>What is being sold</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2501","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2501 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Whether you are acting as a marketplace facilitator</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2509","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2502","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2502 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Applicable VAT/GST/sales-tax rules</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2503","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2503 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Payment-provider requirements</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2510","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2504","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2504 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Reporting obligations</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2505","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2505 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Local marketplace regulations</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>So direct or split payments should never be positioned as a way to avoid tax compliance. Instead, the business benefit is operational.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2435"} -->
+<h3 class="kt-adv-headingb02a126_2435 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2435">Split payments can help create a cleaner money trail</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>When seller funds and marketplace commissions are separated at the transaction level, your financial records can become easier to understand. Rather than having:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-flow"} -->
+<ul class="wp-block-list b-flow"><!-- wp:list-item -->
+<li>Customer money</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Manual reconciliation</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>You may be able to structure the flow as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-flow"} -->
+<ul class="wp-block-list b-flow"><!-- wp:list-item -->
+<li>Customer payment</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Automated allocation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller + Marketplace</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This can reduce unnecessary movement of funds and make reconciliation easier. That doesn’t remove your tax responsibilities. It can simply make the underlying financial workflow easier to manage. The result?</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-tiles"} -->
+<ul class="wp-block-list b-tiles"><!-- wp:list-item -->
+<li>Less manual calculation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fewer payout spreadsheets</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Better transaction visibility</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Cleaner reconciliation</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>And potentially less administrative overhead as the marketplace grows.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2437"} -->
+<h2 class="kt-adv-headingb02a126_2437 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2437">The Bigger Advantage: Your Sellers Can Get Paid Faster</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Tax and financial administration are only half the story. The other major advantage is seller cash flow. For many marketplace sellers, waiting seven, fourteen, or thirty days for earnings isn’t a minor inconvenience. It’s working capital. A seller may need that money to:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-strip"} -->
+<ul class="wp-block-list b-strip"><!-- wp:list-item -->
+<li>Replenish inventory</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Pay employees</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Purchase raw materials</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fulfill new orders</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Pay suppliers</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Maintain daily operations</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Now compare two marketplace experiences.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2439"} -->
+<h3 class="kt-adv-headingb02a126_2439 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2439">Marketplace A</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:quote {"className":"is-style-large"} -->
+<blockquote class="wp-block-quote is-style-large"><!-- wp:paragraph -->
+<p>“Your order was completed. Your payout will arrive next week.”</p>
+<!-- /wp:paragraph --></blockquote>
+<!-- /wp:quote -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2513","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-split"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2511","className":"b-split-t"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2511 b-split-t"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2440"} -->
+<h3 class="kt-adv-headingb02a126_2440 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2440">Marketplace B</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2512","className":"b-split-b"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2512 b-split-b"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>“Your share of the transaction has been allocated automatically.” The second experience can make your marketplace significantly more attractive to professional sellers, provided the payment provider’s settlement rules actually support the promised timing. And that creates an important marketplace growth loop:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>Better payout experience → happier sellers → stronger seller retention → more inventory → better customer choice → more marketplace transactions.</strong></p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2441"} -->
+<h2 class="kt-adv-headingb02a126_2441 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2441">Real-Time Does Not Always Mean Literally Instant</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is another point marketplace owners should understand.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-pull"} -->
+<p class="b-pull">“Real-time split payment” and “instant payout” are related, but they are not necessarily the same thing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>A payment provider may support:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Immediate allocation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Automatic splitting</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Same-day settlement</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Scheduled payouts</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Instant payouts</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Delayed settlement</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Reserve periods</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Refund deductions</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The actual availability of funds depends on the payment gateway, seller account status, geography, payment method, risk controls, and other provider-specific conditions. So when evaluating a payment architecture, don’t ask only: “Does it support split payments?” Ask: “When does the seller actually get access to the money?” That’s the metric vendors care about.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2443"} -->
+<h2 class="kt-adv-headingb02a126_2443 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2443">How Real-Time Split Payments Work in a Marketplace</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A typical marketplace flow looks like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2445","className":"b-box"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2445 b-box"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-key"} -->
+<p class="b-key">Step 01</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2444"} -->
+<h3 class="kt-adv-headingb02a126_2444 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2444">Customer places an order</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>The customer purchases one or multiple products through your marketplace. For example: Order value: $3,000</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2447","className":"b-box"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2447 b-box"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p><strong>Step 02</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2446"} -->
+<h3 class="kt-adv-headingb02a126_2446 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2446">The marketplace identifies the sellers</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Suppose the order contains products from three stores:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li><strong>Store A:</strong> $1,200</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Store B:</strong> $1,000</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Store C:</strong> $800</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2450","className":"b-outline"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2450 b-outline"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p><strong>Step 03</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2449"} -->
+<h3 class="kt-adv-headingb02a126_2449 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2449">The payment system applies the marketplace rules</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>The platform determines the appropriate allocation based on the marketplace’s configured commission and payment structure.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2452","className":"b-outline"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2452 b-outline"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p><strong>Step 04</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2451"} -->
+<h3 class="kt-adv-headingb02a126_2451 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2451">Funds are allocated</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>The payment infrastructure handles the relevant distribution between the marketplace and sellers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2514"} -->
+<h3 class="kt-adv-headingb02a126_2514 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2514">Step 05</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2453"} -->
+<h3 class="kt-adv-headingb02a126_2453 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2453">Sellers receive their funds according to settlement rules</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Depending on the gateway, sellers may receive funds immediately, on a defined schedule, or according to the provider’s settlement conditions.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2515"} -->
+<h3 class="kt-adv-headingb02a126_2515 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2515">Step 06</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_2518","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-split"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_2516","className":"b-split-t"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2516 b-split-t"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2455"} -->
+<h3 class="kt-adv-headingb02a126_2455 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2455">The marketplace retains its commission</h3>
+<!-- /wp:kadence/advancedheading --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2517","className":"b-split-b"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2517 b-split-b"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>The marketplace’s revenue can be separated from seller earnings as part of the payment flow. The entire process reduces the need for marketplace administrators to manually calculate and distribute every seller’s share.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2457"} -->
+<h2 class="kt-adv-headingb02a126_2457 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2457">Why Marketplace Owners Should Care</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>The biggest benefit isn’t actually “instant payment.” It’s reducing financial complexity as transaction volume grows. Consider the difference.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2458"} -->
+<h3 class="kt-adv-headingb02a126_2458 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2458">Manual payout model</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>100 sellers × 1,000 orders × Multiple payout calculations That creates thousands of financial events that need to be tracked. Now add:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/iconlist {"uniqueID":"b02a126_2519","icon":"fas_check-circle","className":"b-checks"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb02a126_2519 kt-svg-icon-list-columns-1 alignnone b-checks"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b02a126_2520"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2520"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Refunds</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2521"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2521"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Partial refunds</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2522"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2522"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Cancellations</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2523"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2523"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Failed payments</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2524"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2524"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Payment fees</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2525"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2525"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Discounts</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2526"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2526"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Marketplace commissions</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2527"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2527"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Seller commissions</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2528"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2528"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Tax calculations</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2529"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2529"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Chargebacks</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2530"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2530"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Payout schedules</span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:paragraph -->
+<p>The financial administration quickly becomes one of the most operationally expensive parts of the marketplace. Automating the flow can therefore become a scalability strategy.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2460"} -->
+<h2 class="kt-adv-headingb02a126_2460 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2460">5 Business Benefits of Real-Time Split Payments</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2461"} -->
+<h2 class="kt-adv-headingb02a126_2461 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2461">1. Faster Seller Cash Flow</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Sellers don’t necessarily have to wait for a marketplace administrator to manually initiate every payout. Depending on the payment provider, funds can be allocated and settled according to predefined rules.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2571","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2571 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Remember</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That can make your marketplace more attractive to sellers who value predictable access to their earnings.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2462"} -->
+<h2 class="kt-adv-headingb02a126_2462 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2462">2. Less Manual Payout Administration</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Marketplace teams shouldn’t spend their time maintaining payout spreadsheets. With automated payment allocation, many repetitive financial processes can be handled through the payment infrastructure. That means your operations team can focus on:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Seller success</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Customer experience</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace growth</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fraud prevention</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Catalog quality</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business development</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Instead of constantly checking who needs to be paid.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2464"} -->
+<h2 class="kt-adv-headingb02a126_2464 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2464">3. Cleaner Financial Reconciliation</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A marketplace needs to understand where every rupee or dollar went. Automated allocation can provide a more structured transaction trail between:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-flow"} -->
+<ul class="wp-block-list b-flow"><!-- wp:list-item -->
+<li>Customer payment</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller share</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace commission</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This can make reconciliation and financial reporting easier.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>However, your accounting and tax processes still need to be designed around the rules applicable to your marketplace.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2465"} -->
+<h2 class="kt-adv-headingb02a126_2465 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2465">4. Better Vendor Trust</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Marketplace sellers don’t only evaluate your platform based on sales. They evaluate: “When I make a sale, when do I actually get my money?” A marketplace with transparent and reliable payout processes can build stronger seller confidence.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2572","className":"b-notice"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2572 b-notice"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-notice-title"} -->
+<p class="b-notice-title">In short</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>That can directly influence vendor retention.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2466"} -->
+<h2 class="kt-adv-headingb02a126_2466 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2466">5. Easier Marketplace Scaling</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2573","className":"b-point"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2573 b-point"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Key point</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The payment process that works for 20 sellers might break at 2,000 sellers.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>That’s why marketplace infrastructure needs to be designed for scale from the beginning. Automated split payments can help remove one of the most common scaling bottlenecks: Manually managing money between hundreds or thousands of independent sellers.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2467"} -->
+<h2 class="kt-adv-headingb02a126_2467 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2467">Real-Time Split Payments Across Different Marketplace Models</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>The value isn’t limited to traditional product marketplaces.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2569","className":"b-gloss"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2569 b-gloss"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_2564","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2564 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Product Marketplace</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">A customer buys products from multiple sellers. The payment system can allocate the relevant amounts between sellers and the marketplace. Outcome: Less manual payout management.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2565","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2565 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">B2B Marketplace</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">A buyer places a large order involving multiple suppliers. The platform may need to manage supplier-specific commercial arrangements and marketplace fees. Outcome: More structured transaction and settlement workflows.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2566","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2566 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Franchise Marketplace</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">Multiple franchise locations sell products through one marketplace. Each location may need its own revenue allocation. Outcome: Centralized marketplace management with location-specific financial flows.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2567","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2567 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Service Marketplace</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">A customer books a service provider through the marketplace. The platform takes a commission while the provider earns the remaining amount. Outcome: Automated commission allocation without relying on manual payout calculations.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2568","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2568 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Rental Marketplace</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">A customer rents an item from a seller. The marketplace may need to account for platform fees, seller earnings, deposits, cancellations, and refunds. Outcome: A more structured financial workflow for complex transactions.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2473"} -->
+<h2 class="kt-adv-headingb02a126_2473 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2473">Where MultiVendorX Fits</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is where a marketplace operating system becomes valuable. MultiVendorX isn’t simply about putting multiple sellers on a WooCommerce website. A serious marketplace needs infrastructure for:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/iconlist {"uniqueID":"b02a126_2552","icon":"fas_check-circle","className":"b-checks"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb02a126_2552 kt-svg-icon-list-columns-1 alignnone b-checks"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b02a126_2553"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2553"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Sellers</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2554"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2554"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Stores</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2555"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2555"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Products</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2556"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2556"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Orders</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2557"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2557"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Commissions</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2558"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2558"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Payments</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2559"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2559"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Payouts</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2560"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2560"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Shipping</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2561"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2561"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Refunds</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2562"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2562"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Vendor management</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_2563"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_2563"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Marketplace operations</span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:paragraph -->
+<p>Payments are one part of that larger operating system. With MultiVendorX, marketplace operators can build payment workflows where commissions and seller earnings are managed as part of the marketplace transaction process, while supported payment integrations handle the actual payment movement and settlement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The key benefit is not another payment button. It’s reducing the amount of financial administration sitting between:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-flow"} -->
+<ul class="wp-block-list b-flow"><!-- wp:list-item -->
+<li>Customer</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2475"} -->
+<h2 class="kt-adv-headingb02a126_2475 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2475">Don’t Choose a Payment System Based Only on “Instant”</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you’re building a marketplace in 2026 or 2027, don’t choose a payment solution simply because its website says “instant payments.” Ask these questions instead.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2476"} -->
+<h3 class="kt-adv-headingb02a126_2476 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2476">Payment architecture checklist</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"ordered":true,"className":"list-number"} -->
+<ol class="wp-block-list list-number"><!-- wp:list-item -->
+<li><strong>Can the gateway split payments?</strong> — Can one customer transaction be allocated between the marketplace and sellers?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>When do sellers receive funds?</strong> — Is settlement instant, same-day, scheduled, or delayed?</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Who is responsible for refunds?</strong> — Understand how refunds affect seller balances and marketplace commissions.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>How are payment fees handled?</strong> — Know whether transaction fees are charged to the marketplace, seller, or distributed between parties.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>What happens during disputes?</strong> — Chargebacks and payment disputes need to be part of your financial architecture.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Does the provider support your geography?</strong> — Payment capabilities differ significantly by country and region.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>What compliance responsibilities remain with the marketplace?</strong> — Never assume that a payment provider removes your legal, tax, accounting, or reporting responsibilities.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Can your accounting system reconcile the transactions?</strong> — Payment automation is only useful if your financial records remain accurate.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2478"} -->
+<h2 class="kt-adv-headingb02a126_2478 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2478">The Compliance Conversation Marketplace Owners Should Actually Have</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Instead of asking: “How can I avoid tax compliance?” Ask: “How can I structure my marketplace’s payment flow so that compliance, accounting, reconciliation, and payouts are easier to manage?” That’s the smarter question. Your payment architecture should work alongside your:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Tax strategy</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Accounting system</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Seller agreements</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Invoicing process</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Refund policy</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Commission model</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Payment provider</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Local regulatory requirements</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>For complex or cross-border marketplaces, professional legal and tax advice may be necessary. Technology can automate processes. It cannot replace your compliance obligations.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2480"} -->
+<h2 class="kt-adv-headingb02a126_2480 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2480">The Future of Marketplace Payments</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Marketplace payments are moving toward more automated financial infrastructure. As marketplaces become more distributed, we’re likely to see greater emphasis on:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Automated seller onboarding</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Identity verification</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Automated commission calculation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Split payments</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Faster seller settlement</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Automated reconciliation</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Fraud detection</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Financial reporting</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Multi-currency transactions</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Cross-border payment infrastructure</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>AI-assisted financial operations</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The marketplace of the future won’t necessarily have a finance team manually checking every seller payout. It will have systems doing much of the repetitive work automatically, with people supervising exceptions and making higher-level decisions. That’s the real opportunity.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2482"} -->
+<h2 class="kt-adv-headingb02a126_2482 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2482">Final Takeaway</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A marketplace payment system isn’t just about accepting customer payments. It’s about how money moves through your entire marketplace. If every customer payment has to enter the marketplace, be manually reconciled, have commissions calculated, and then be distributed to sellers, financial operations can become increasingly difficult as you grow.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Real-time split payments can help automate that flow. They can give sellers faster access to earnings, reduce manual payout administration, improve transaction visibility, and potentially make reconciliation simpler. But don’t confuse payment automation with tax avoidance.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The smartest marketplace isn’t the one that tries to escape compliance. It’s the one that builds its financial infrastructure so compliance and operations become easier to manage at scale. And when sellers can make a sale and receive their share through a predictable, automated payment flow, your marketplace doesn’t just become easier to operate. It becomes a better business for everyone involved.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_2484","className":"b-dark"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_2484 b-dark"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_2483"} -->
+<h3 class="kt-adv-headingb02a126_2483 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2483">Key Takeaways</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Split payments are a financial infrastructure decision, not simply a checkout feature.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>They can automate the distribution of customer payments between sellers and the marketplace.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Faster seller settlement can improve vendor cash flow and marketplace retention.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Automated allocation can reduce manual payout and reconciliation work.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Split payments do not eliminate tax compliance.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>The right payment architecture should support your commission, refund, accounting, and compliance workflows.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace owners should evaluate actual settlement timing, not just the phrase “real-time payments.”</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>As marketplaces scale, automated financial operations become increasingly important.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_2485"} -->
+<h2 class="kt-adv-headingb02a126_2485 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_2485">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"What are real-time split payments in a marketplace?","answer":"\u003cp\u003eReal-time split payments allow a marketplace transaction to be automatically allocated between the marketplace and one or more sellers according to configured payment and commission rules.\u003c/p\u003e"},{"question":"Do split payments eliminate marketplace tax obligations?","answer":"\u003cp\u003eNo. Split payments do not automatically eliminate tax, accounting, reporting, or other legal obligations. They can, however, simplify how transaction funds are allocated and recorded.\u003c/p\u003e"},{"question":"Do sellers receive money instantly with split payments?","answer":"\u003cp\u003eNot necessarily. Split payment and instant payout are different concepts. Actual settlement timing depends on the payment provider, account status, geography, payment method, risk controls, and other conditions.\u003c/p\u003e"},{"question":"Why should a marketplace use split payments?","answer":"\u003cp\u003eThe main advantages are automated fund allocation, reduced manual payout administration, potentially faster seller access to earnings, improved financial visibility, and easier reconciliation.\u003c/p\u003e"},{"question":"Are split payments useful for B2B marketplaces?","answer":"\u003cp\u003eYes. They can be useful where a marketplace connects buyers with multiple suppliers and needs structured handling of supplier earnings and marketplace commissions\u003c/p\u003e"},{"question":"Can split payments help marketplace compliance?","answer":"\u003cp\u003eThey can support cleaner financial workflows and transaction records, but they do not themselves make a marketplace compliant. Marketplace owners still need to understand and satisfy applicable tax and regulatory requirements.\u003c/p\u003e"},{"question":"What should marketplace owners check before choosing a split-payment provider?","answer":"\u003cp\u003eCheck supported countries, seller onboarding, settlement timing, commission handling, refunds, chargebacks, payment fees, currencies, compliance requirements, and accounting/reconciliation capabilities.\u003c/p\u003e"}]} /-->

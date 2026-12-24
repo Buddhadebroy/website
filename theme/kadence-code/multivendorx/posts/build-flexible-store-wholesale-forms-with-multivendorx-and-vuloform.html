@@ -1,0 +1,563 @@
+<!-- wp:paragraph -->
+<p>Imagine you are building a marketplace where multiple sellers can register and start selling their products. A new seller visits your website, clicks on the registration button, and starts filling out the form. You ask for the basic details: their store name and email address. Simple enough! But then you start thinking…</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0001"} -->
+<h5 class="kt-adv-headingb02a126_0001 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0001">What if you want to know more about the seller before approving their store?</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:list {"className":"b-strip"} -->
+<ul class="wp-block-list b-strip"><!-- wp:list-item -->
+<li>Perhaps you run a wholesale marketplace and need the company’s registered name, business address, tax details, and supporting documents.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Or maybe you operate a niche marketplace where sellers need to specify their product categories, business experience, or other industry-specific information.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0002"} -->
+<h5 class="kt-adv-headingb02a126_0002 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0002">Suddenly, those two basic fields don’t seem quite enough!</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>You need more than just a registration form. <strong>You need a form that understands how your marketplace works.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>And that’s exactly where the story gets interesting. With MultiVendorX 5.1.0, we’re taking marketplace registration a step further by integrating <strong>VuloForm</strong>, a free WordPress form builder. MultiVendorX has always supported advanced registration fields, but the available field types were limited. We wanted to give marketplace owners more freedom to decide what information they collect and how they collect it.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0003"} -->
+<h5 class="kt-adv-headingb02a126_0003 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0003">So, we’ve brought VuloForm into the picture.</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Now, you can access a much wider range of form fields and customization options, allowing you to create registration experiences that match your business requirements rather than working around a limited set of options. And here’s another reason to smile: if you’re already using MultiVendorX, you don’t have to start from scratch!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0025","className":"b-notice"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0025 b-notice"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-notice-title"} -->
+<p class="b-notice-title">Good to know</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your existing advanced registration fields will be migrated automatically to VuloForm.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Sounds exciting? Let’s explore how it works, what you can build, and how to get started!</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0004"} -->
+<h2 class="kt-adv-headingb02a126_0004 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0004">Understanding the registration fields in MultiVendorX</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Before exploring the integration, let’s understand how registration works in MultiVendorX. With MultiVendorX 5.1.0, store and wholesale seller registration forms include essential fields to collect the basic information required during registration. By default, these forms include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_0030","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-vs"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_0027","className":"b-side"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0027 b-side"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0026"} -->
+<h3 class="kt-adv-headingb02a126_0026 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0026">Store Name</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Allows applicants to enter the name of their store or business.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0029","className":"b-side"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0029 b-side"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0028"} -->
+<h3 class="kt-adv-headingb02a126_0028 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0028">Store Email</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Collects the email address associated with the store.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph -->
+<p>Apart from these essential fields, MultiVendorX also supports additional registration fields. Previously, however, the available advanced field types were limited. This meant that although you could collect additional information, you didn’t always have the flexibility to create forms that matched every business requirement.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0031","className":"b-example"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0031 b-example"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Example</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>For example, a wholesale marketplace might need company information, document uploads, and multiple selection options, while a general marketplace might require additional contact details or other specific business information.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0005"} -->
+<h5 class="kt-adv-headingb02a126_0005 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0005">We wanted to make this experience more flexible.</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0006"} -->
+<h2 class="kt-adv-headingb02a126_0006 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0006">Meet VuloForm: More field options, fewer limitations</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>To overcome the limitations of the previous field selection, MultiVendorX now integrates with VuloForm, a free WordPress form builder.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0032","className":"b-important"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0032 b-important"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Think of it this way</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>MultiVendorX manages your marketplace registration requirements, while VuloForm expands the possibilities of what you can collect through those forms.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>With VuloForm, you are no longer restricted to the limited selection of advanced fields previously available in MultiVendorX. You get access to a much wider range of field types, including:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Text and information fields</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/iconlist {"uniqueID":"b02a126_0033","icon":"fas_exclamation-triangle","className":"b-tradeoffs"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb02a126_0033 kt-svg-icon-list-columns-1 alignnone b-tradeoffs"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b02a126_0034"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_0034"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"><strong>Text Fields</strong> Collect names, company details, and other written information.</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_0035"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_0035"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"><strong>Paragraph Fields</strong> Allow applicants to provide longer descriptions.</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_0036"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_0036"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"><strong>Email Fields</strong> Collect business and contact email addresses.</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_0037"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_0037"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"><strong>Phone Fields</strong> Gather contact numbers.</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_0038"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_0038"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text"><strong>Number Fields</strong> Capture numerical information.</span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Selection fields</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0039","className":"b-mistakes"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0039 b-mistakes"><div class="kt-inside-inner-col"><!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li><strong>Dropdown Fields</strong><br>Let applicants select from predefined options.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Radio Buttons</strong><br>Allow applicants to choose one option.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Checkboxes</strong><br>Enable applicants to select multiple options.</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Advanced input fields</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0046","className":"b-causes"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0046 b-causes"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_0041","className":"b-cause"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0041 b-cause"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0040"} -->
+<h3 class="kt-adv-headingb02a126_0040 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0040">Date and Time Fields</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Collect relevant dates and time-related information.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0043","className":"b-cause"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0043 b-cause"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0042"} -->
+<h3 class="kt-adv-headingb02a126_0042 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0042">File Upload Fields</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Allow applicants to submit supporting documents.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0045","className":"b-cause"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0045 b-cause"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0044"} -->
+<h3 class="kt-adv-headingb02a126_0044 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0044">Page Breaks</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Divide longer registration forms into multiple steps.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>This gives you more freedom to design registration forms according to your marketplace requirements. Whether you want to collect basic business information or detailed wholesale seller details, you can choose the fields that make sense for your business.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0011"} -->
+<h2 class="kt-adv-headingb02a126_0011 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0011">How to set up VuloForm with MultiVendorX (For New Installations)</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you are installing MultiVendorX for the first time, getting started with VuloForm is simple. Let’s walk through the process.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true,"className":"b-timeline"} -->
+<ol class="wp-block-list b-timeline"><!-- wp:list-item -->
+<li><strong>Step 01 · Open the registration settings</strong><br>After installing and activating MultiVendorX, navigate to:<br><strong>WordPress Dashboard → MultiVendorX → Settings → Store Configuration → Registration</strong><br>Here, you can configure the registration forms for your marketplace.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Step 02 · Install VuloForm</strong><br>Inside the registration settings, you will find the <strong>Install VuloForm</strong> button. Click this button to proceed with the installation. You will be redirected to the WordPress plugin installation screen. Click <strong>Install</strong>, and once the installation is complete, click <strong>Activate</strong>. VuloForm is now ready to work with MultiVendorX.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Step 03 · Open the form editor</strong><br>Once VuloForm is activated, return to:<br><strong>MultiVendorX → Settings → Store Configuration → Registration</strong><br>You will now find the <strong>Edit Form Fields</strong> option. Click it to open the form editing interface.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Step 04 · Customize your registration form</strong><br>Inside the form editor, you can add and arrange fields according to your marketplace requirements. For example, if you are running a wholesale marketplace, you might want to collect:<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>Company Name</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business Email</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Contact Number</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business Address</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business Registration Number</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Tax Information</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business Documents</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Select the fields you need, configure their settings, and arrange them in the order you want applicants to complete them.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>You can also use page breaks to divide lengthy registration forms into smaller sections. Once you have finished configuring your form, save your changes.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0012"} -->
+<h5 class="kt-adv-headingb02a126_0012 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0012">That’s it! Your customized registration form is ready.</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0013"} -->
+<h2 class="kt-adv-headingb02a126_0013 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0013">Already using MultiVendorX? Don’t worry about your existing forms!</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you are an existing MultiVendorX user, we have made the transition just as simple. You don’t need to worry about losing your previously configured advanced registration fields or recreating your forms from scratch. With MultiVendorX 5.1.0, we have introduced <strong>100% automatic migration</strong> of your existing advanced registration form fields to VuloForm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0047","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0047 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>All you need to do is install and activate VuloForm.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Here’s how:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0052","className":"b-numgrid"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0052 b-numgrid"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_0048","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0048 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Navigate to <strong>MultiVendorX → Settings → Store Configuration → Registration</strong>.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0049","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0049 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Click <strong>Install VuloForm</strong>.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0050","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0050 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Install and activate the plugin from the WordPress plugin installation screen.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0051","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0051 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Return to the registration settings and open <strong>Edit Form Fields</strong>.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Your existing advanced registration form fields will be transferred automatically to VuloForm. You can continue working with your existing form configuration without manually recreating each field.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>No manual field recreation.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>No starting from scratch.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/advancedheading {"level":5,"uniqueID":"b02a126_0014"} -->
+<h5 class="kt-adv-headingb02a126_0014 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0014">Just install, activate, and continue!</h5>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Once migration is complete, you can review your existing forms, make adjustments, and explore the additional field options available through VuloForm.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0015"} -->
+<h2 class="kt-adv-headingb02a126_0015 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0015">What can you build with this integration? Let’s look at some examples.</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>The real advantage of this integration is that you are no longer restricted by the previous limited field selection. Here are a few practical examples of how different marketplaces can use the expanded form-building options.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0016"} -->
+<h3 class="kt-adv-headingb02a126_0016 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0016">Example 1: General marketplace store registration</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you operate a marketplace where different businesses can register their stores, you might want to collect:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td>Store Name</td><td>Identify the business</td></tr><tr><td>Store Email</td><td>Collect business email</td></tr><tr><td>Contact Number</td><td>Enable communication</td></tr><tr><td>Business Address</td><td>Collect location details</td></tr><tr><td>Business Description</td><td>Understand the business</td></tr><tr><td>Business Logo</td><td>Collect store branding</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0017"} -->
+<h3 class="kt-adv-headingb02a126_0017 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0017">Example 2: Wholesale seller registration</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>A wholesale marketplace may need more detailed information before approving sellers. You can create a registration form with:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:table {"className":"b-compare"} -->
+<figure class="wp-block-table b-compare"><table><thead><tr><th>Field</th><th>Purpose</th></tr></thead><tbody><tr><td>Company Name</td><td>Identify the registered business</td></tr><tr><td>Business Email</td><td>Collect official contact details</td></tr><tr><td>Company Registration Number</td><td>Collect business identification</td></tr><tr><td>Tax Information</td><td>Gather relevant tax details</td></tr><tr><td>Product Categories</td><td>Understand what the seller offers</td></tr><tr><td>Business Documents</td><td>Collect supporting documents</td></tr></tbody></table></figure>
+<!-- /wp:table -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0018"} -->
+<h3 class="kt-adv-headingb02a126_0018 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0018">Example 3: Marketplace with a verification process</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If your marketplace requires additional information before approving store registrations, you can include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-tiles"} -->
+<ul class="wp-block-list b-tiles"><!-- wp:list-item -->
+<li>Identity or business document uploads</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business address</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Contact details</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Business registration information</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Additional questions specific to your marketplace</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This helps you collect relevant information during registration instead of requesting everything separately later.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0053","className":"b-important"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0053 b-important"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Note</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Collect only the information your business actually needs and explain how applicants’ submitted information will be used.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0020"} -->
+<h2 class="kt-adv-headingb02a126_0020 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0020">Why this integration matters</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0054","className":"b-callout"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0054 b-callout"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>The goal is simple: give marketplace owners more flexibility without making registration more complicated.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>With MultiVendorX and VuloForm working together, you get:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0066","className":"b-stages"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0066 b-stages"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_0065","className":"b-stage-grid"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0065 b-stage-grid"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_0056","className":"b-stagecard"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0056 b-stagecard"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stage-n"} -->
+<p class="b-stage-n">Step 1</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0055"} -->
+<h3 class="kt-adv-headingb02a126_0055 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0055">More field options</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Access a wider selection of advanced registration fields.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0058","className":"b-stagecard"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0058 b-stagecard"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stage-n"} -->
+<p class="b-stage-n">Step 2</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0057"} -->
+<h3 class="kt-adv-headingb02a126_0057 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0057">Greater customization</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Build forms around your actual business requirements.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0060","className":"b-stagecard"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0060 b-stagecard"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stage-n"} -->
+<p class="b-stage-n">Step 3</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0059"} -->
+<h3 class="kt-adv-headingb02a126_0059 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0059">Less manual work</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Existing advanced fields migrate automatically.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0062","className":"b-stagecard"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0062 b-stagecard"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stage-n"} -->
+<p class="b-stage-n">Step 4</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0061"} -->
+<h3 class="kt-adv-headingb02a126_0061 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0061">Flexible form design</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Organize registration forms according to the information you need.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0064","className":"b-stagecard"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0064 b-stagecard"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-stage-n"} -->
+<p class="b-stage-n">Step 5</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_0063"} -->
+<h3 class="kt-adv-headingb02a126_0063 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0063">Room to grow</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Update your registration forms as your marketplace evolves.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Whether you are starting a new marketplace or managing an established one, you now have more control over how store owners and wholesale sellers register.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0021"} -->
+<h2 class="kt-adv-headingb02a126_0021 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0021">Want to explore VuloForm further?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>VuloForm is more than just a registration form extension. It is a free WordPress form builder that you can use to create different types of forms for your website. Beyond MultiVendorX registration, you can explore its capabilities for contact forms, enquiry forms, application forms, surveys, and other form-building requirements.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you want to learn more about its features and configuration, check out these resources:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0067","className":"background-white-list"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0067 background-white-list"><div class="kt-inside-inner-col"><!-- wp:list {"className":"b-checklist"} -->
+<ul class="wp-block-list b-checklist"><!-- wp:list-item -->
+<li><a href="https://wordpress.org/plugins/vuloform/" target="_blank" rel="noreferrer noopener">VuloForm on WordPress.org</a>: Install the free plugin and explore its features.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform/docs" target="_blank" rel="noreferrer noopener">VuloForm Documentation</a>: Explore the available guides and learn how to configure VuloForm.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><a href="https://github.com/vulolabs/vulolabs/tree/main/plugins/vuloform" target="_blank" rel="noreferrer noopener">VuloForm Source Code on GitHub</a>: Explore the open-source project.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0022"} -->
+<h2 class="kt-adv-headingb02a126_0022 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0022">Ready to build registration forms without the previous limitations?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>With MultiVendorX 5.1.0 and VuloForm, you get a more flexible way to collect the information your marketplace needs. Start with the essential fields, add the information your business requires, and customize your registration experience as your marketplace grows. And if you are already using MultiVendorX, simply install VuloForm and let the automatic migration take care of your existing advanced fields.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Your marketplace. Your registration requirements. <strong>Your forms.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_0024","className":"b-takeaways"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_0024 b-takeaways"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"uniqueID":"b02a126_0023"} -->
+<h2 class="kt-adv-headingb02a126_0023 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_0023">Key Takeaways</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Here’s a quick recap of what MultiVendorX 5.1.0 and VuloForm bring to your marketplace registration experience:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li><strong>More field options, fewer limitations:</strong> Move beyond the limited advanced field selection previously available in MultiVendorX.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Greater customization:</strong> Build store and wholesale seller registration forms according to your specific business requirements.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Wide range of form fields:</strong> Add text fields, dropdowns, checkboxes, file uploads, date fields, page breaks, and more.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Automatic migration:</strong> Existing advanced registration fields are transferred automatically to VuloForm. No need to recreate your forms manually.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Easy installation:</strong> Install and activate VuloForm directly through MultiVendorX registration settings.</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Flexibility for the future:</strong> Continue updating and customizing your registration forms as your marketplace grows.</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>With VuloForm, MultiVendorX takes marketplace registration a step further, giving you more freedom to collect the information your business needs.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->

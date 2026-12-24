@@ -1,0 +1,808 @@
+<!-- wp:paragraph -->
+<p>One of the most common reasons a WordPress marketplace suddenly stops working is a conflict between plugins or themes. You might notice:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-strip"} -->
+<ul class="wp-block-list b-strip"><!-- wp:list-item -->
+<li>Vendors cannot register</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Products aren’t saving</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Checkout fails</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Dashboard pages become blank</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>JavaScript errors appear</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>AJAX requests fail</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Certain pages load incorrectly after installing a new plugin</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>These issues don’t necessarily mean there’s a bug in MultiVendorX. WordPress sites often run 20 to 50 plugins, custom themes, caching systems, security plugins, optimization tools, page builders, and third-party WooCommerce extensions. Any one of these can conflict with another.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-key"} -->
+<p class="b-key">Fortunately, most conflicts can be identified in just a few minutes using a systematic approach.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This guide will show you exactly how.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12209"} -->
+<h2 class="kt-adv-headingb02a126_12209 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12209">Why Plugin &amp; Theme Conflicts Happen</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Every WordPress plugin and theme loads:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>PHP code</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>CSS</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>JavaScript</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Database queries</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>WooCommerce hooks</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>REST APIs</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>AJAX functions</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>When two plugins modify the same functionality differently, conflicts occur. Common examples include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-ticks"} -->
+<ul class="wp-block-list b-ticks"><!-- wp:list-item -->
+<li>Checkout plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Cart customization plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Security plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Caching plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Performance optimization plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Product add-on plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Custom WooCommerce themes</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Membership plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Marketplace extensions</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph {"className":"b-statement"} -->
+<p class="b-statement">Instead of guessing, it’s best to isolate the issue methodically.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12212"} -->
+<h2 class="kt-adv-headingb02a126_12212 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12212">Common Symptoms of a Conflict</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>You may be experiencing a plugin or theme conflict if:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12266","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12254","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12254 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>White screen of death</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12255","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12255 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Internal Server Error (500)</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12267","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12256","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12256 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Vendors cannot log in</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12257","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12257 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Vendor dashboard not loading</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12268","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12258","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12258 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Products won’t publish</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12259","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12259 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Checkout errors</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12269","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12260","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12260 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Payment gateways fail</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12261","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12261 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Broken layouts</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12270","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12262","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12262 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Missing buttons</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12263","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12263 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Console JavaScript errors</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12271","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0],"className":"b-terms"} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12264","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12264 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Admin pages loading forever</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12265","className":"b-term"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12265 b-term"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Features suddenly stop working after installing or updating another plugin</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:paragraph {"className":"b-pull"} -->
+<p class="b-pull">If any of these sound familiar, continue with the steps below.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12214"} -->
+<h2 class="kt-adv-headingb02a126_12214 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12214">Before You Start: Create a Backup</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Never troubleshoot directly on your live website without a backup.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before making any changes:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12272","className":"background-white-list"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12272 background-white-list"><div class="kt-inside-inner-col"><!-- wp:list {"className":"b-checklist"} -->
+<ul class="wp-block-list b-checklist"><!-- wp:list-item -->
+<li>Backup your database</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Backup all website files</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Verify the backup completed successfully</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>Most hosting providers include automatic backups. You can also use plugins such as:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12273","className":"b-dash"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12273 b-dash"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-dash-h"} -->
+<p class="b-dash-h"><span>What to check</span><span>Check for</span></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-dash-i"} -->
+<p class="b-dash-i">UpdraftPlus</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-dash-i"} -->
+<p class="b-dash-i">All-in-One WP Migration</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-dash-i"} -->
+<p class="b-dash-i">Duplicator</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-dash-i"} -->
+<p class="b-dash-i">BlogVault</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>A backup allows you to restore your website instantly if something unexpected happens.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12217"} -->
+<h2 class="kt-adv-headingb02a126_12217 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12217">Why You Should Always Use a Staging Site</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is the single most important recommendation. A staging site is a private copy of your live website where you can safely test changes without affecting customers. Instead of experimenting on your production marketplace, you perform all troubleshooting in staging.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">Benefits of a Staging Site</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>No downtime for customers</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>No interrupted orders</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Vendors continue selling normally</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>No SEO impact</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Safe plugin testing</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Safe theme testing</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Easy rollback if needed</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12220","className":"b-dark"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12220 b-dark"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>If your marketplace receives live orders, never deactivate plugins on your production website. Always use staging.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12221"} -->
+<h2 class="kt-adv-headingb02a126_12221 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12221">How to Create a Staging Site</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>There are several ways to create one.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12223","className":"b-box"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12223 b-box"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"level":3,"uniqueID":"b02a126_12222"} -->
+<h3 class="kt-adv-headingb02a126_12222 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12222">Option 1: Use Your Hosting Provider (Recommended)</h3>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Most managed WordPress hosts offer one-click staging. Examples include Kinsta, Cloudways, SiteGround, WP Engine, Bluehost (selected plans), and Hostinger (selected plans).</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Typically the process looks like this:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Log in to your hosting dashboard</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Open your website management page</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Select Staging</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Click Create Staging Site</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Wait for the copy to complete</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Log in to the staging site using your normal WordPress credentials</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>You can now safely test without affecting visitors.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12307","className":"b-gloss"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12307 b-gloss"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_12305","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12305 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Option 2: Use a Staging Plugin</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">If your host doesn’t provide staging, you can use WP STAGING, BlogVault, or Duplicator Pro.<br>Most of these tools create a clone of your website inside your WordPress installation.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12306","className":"b-gloss-row"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12306 b-gloss-row"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-gloss-t"} -->
+<p class="b-gloss-t">Option 3: Create a Manual Staging Site</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph {"className":"b-reason-desc"} -->
+<p class="b-reason-desc">Advanced users can create a subdomain, copy website files, duplicate the database, update wp-config.php, replace URLs, and block search engines.<br>This approach requires server knowledge but gives full control.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12228"} -->
+<h2 class="kt-adv-headingb02a126_12228 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12228">Step 1: Update Everything</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Before assuming there’s a conflict, update:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/iconlist {"uniqueID":"b02a126_12283","icon":"fas_check-circle","className":"b-checks"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb02a126_12283 kt-svg-icon-list-columns-1 alignnone b-checks"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b02a126_12284"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12284"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">WordPress</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12285"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12285"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">WooCommerce</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12286"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12286"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">MultiVendorX</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12287"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12287"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Your active theme</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12288"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12288"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">All plugins</span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:paragraph -->
+<p>Many compatibility issues are resolved through updates. After updating, test again.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If the issue disappears, no further troubleshooting is required.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12230"} -->
+<h2 class="kt-adv-headingb02a126_12230 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12230">Step 2: Switch to a Default WordPress Theme</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Themes often override WooCommerce templates and functionality. Temporarily switch to a default theme such as Twenty Twenty-Five, Twenty Twenty-Four, or Twenty Twenty-Three. Then recreate the issue.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12289","className":"b-important"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12289 b-important"><div class="kt-inside-inner-col"><!-- wp:paragraph {"className":"b-label"} -->
+<p class="b-label">If the Issue Disappears</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The problem is likely caused by your theme. Next steps: contact the theme developer, check for theme updates, and test with another compatible WooCommerce theme.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p><strong>If the issue remains, continue.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12233"} -->
+<h2 class="kt-adv-headingb02a126_12233 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12233">Step 3: Disable All Plugins Except WooCommerce &amp; MultiVendorX</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>This is the fastest way to isolate plugin conflicts. Temporarily deactivate everything except:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-strip"} -->
+<ul class="wp-block-list b-strip"><!-- wp:list-item -->
+<li>WooCommerce</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>MultiVendorX</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Any official MultiVendorX add-ons directly related to the issue</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>Now recreate the problem.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/rowlayout {"uniqueID":"b02a126_12237","columns":2,"colLayout":"equal","mobileLayout":"row","kbVersion":2,"padding":[0,0,0,0]} -->
+<!-- wp:kadence/column {"uniqueID":"b02a126_12235","className":"b-box"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12235 b-box"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p><strong>If the Issue Is Gone</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Another plugin is causing the conflict. Proceed to the next step.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12236","className":"b-box"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12236 b-box"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p><strong>If the Issue Still Exists</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>The issue may involve theme compatibility, server configuration, PHP version, database corruption, custom code, or hosting environment.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+<!-- /wp:kadence/rowlayout -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12238"} -->
+<h2 class="kt-adv-headingb02a126_12238 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12238">Step 4: Reactivate Plugins One by One</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Now begin enabling plugins individually. Example workflow:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12295","className":"b-numgrid"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12295 b-numgrid"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_12290","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12290 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Activate one plugin</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12291","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12291 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Test the issue</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12292","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12292 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Activate the next plugin</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12293","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12293 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Test again</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12294","className":"b-ng"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12294 b-ng"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Continue until the issue returns</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>When the issue reappears, you’ve likely identified the conflicting plugin.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>At this point, note:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-chips"} -->
+<ul class="wp-block-list b-chips"><!-- wp:list-item -->
+<li>Plugin name</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Plugin version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>What action triggered the issue</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>This information is extremely helpful for support teams.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12241"} -->
+<h2 class="kt-adv-headingb02a126_12241 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12241">Step 5: Check Must-Use Plugins &amp; Server-Level Conflicts</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Some plugins cannot be disabled from the WordPress dashboard. Examples include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12296","className":"background-white-list"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12296 background-white-list"><div class="kt-inside-inner-col"><!-- wp:list {"className":"b-checklist"} -->
+<ul class="wp-block-list b-checklist"><!-- wp:list-item -->
+<li>Must-Use (MU) plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Drop-ins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Object caching</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Redis</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Memcached</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Server caching</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Security firewalls</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>These can also cause conflicts.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>If you see an MU Plugins or Drop-ins section under Plugins, ask your hosting provider whether any server-level software could be affecting WooCommerce or MultiVendorX.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12243"} -->
+<h2 class="kt-adv-headingb02a126_12243 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12243">Helpful Debugging Tools</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>These tools can make troubleshooting easier:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"className":"b-defs"} -->
+<ul class="wp-block-list b-defs"><!-- wp:list-item -->
+<li><strong>Query Monitor</strong> , identifies PHP errors, slow queries, hooks, AJAX requests, and REST API issues</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Health Check &amp; Troubleshooting</strong> , enables troubleshooting mode without affecting site visitors</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>WP STAGING</strong> , quickly creates a safe staging environment</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li><strong>Meks Quick Plugin Disabler</strong> , temporarily disables plugins without uninstalling them</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>If you’re comfortable using browser developer tools, checking the Console and Network tabs can also reveal JavaScript errors or failed requests.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12245"} -->
+<h2 class="kt-adv-headingb02a126_12245 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12245">Still Can’t Find the Conflict?</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you’ve completed the steps above and the issue persists, don’t worry. Some conflicts involve:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/iconlist {"uniqueID":"b02a126_12297","icon":"fas_check-circle","className":"b-checks"} -->
+<div class="wp-block-kadence-iconlist kt-svg-icon-list-items kt-svg-icon-list-itemsb02a126_12297 kt-svg-icon-list-columns-1 alignnone b-checks"><ul class="kt-svg-icon-list"><!-- wp:kadence/listitem {"uniqueID":"b02a126_12298"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12298"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Custom code snippets</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12299"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12299"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Child theme modifications</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12300"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12300"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Server configuration</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12301"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12301"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">PHP extensions</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12302"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12302"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Database corruption</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12303"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12303"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Hosting-specific optimizations</span></li>
+<!-- /wp:kadence/listitem -->
+
+<!-- wp:kadence/listitem {"uniqueID":"b02a126_12304"} -->
+<li class="wp-block-kadence-listitem kt-svg-icon-list-item-wrap kt-svg-icon-list-item-b02a126_12304"><span data-name="USE_PARENT_DEFAULT_ICON" data-stroke="USE_PARENT_DEFAULT_WIDTH" data-class="kt-svg-icon-list-single" class="kadence-dynamic-icon"></span><span class="kt-svg-icon-list-text">Third-party APIs</span></li>
+<!-- /wp:kadence/listitem --></ul></div>
+<!-- /wp:kadence/iconlist -->
+
+<!-- wp:paragraph -->
+<p><strong>These require a deeper investigation.</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12247"} -->
+<h2 class="kt-adv-headingb02a126_12247 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12247">Contact MultiVendorX Support</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>If you’ve isolated the issue, or even if you haven’t, our support team is happy to help.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>Before contacting support, please create a staging site and reproduce the issue there.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p>This is important because:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12312","className":"b-ruled"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12312 b-ruled"><div class="kt-inside-inner-col"><!-- wp:kadence/column {"uniqueID":"b02a126_12308","className":"b-rule-item"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12308 b-rule-item"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>We never recommend making debugging changes on a live marketplace</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12309","className":"b-rule-item"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12309 b-rule-item"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>A staging environment allows our team to investigate safely</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12310","className":"b-rule-item"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12310 b-rule-item"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>Your customers and vendors won’t experience interruptions</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12311","className":"b-rule-item"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12311 b-rule-item"><div class="kt-inside-inner-col"><!-- wp:paragraph -->
+<p>We can test fixes without affecting live orders or data</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:paragraph -->
+<p>If possible, grant temporary administrator access to the staging site rather than the live site.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12249"} -->
+<h2 class="kt-adv-headingb02a126_12249 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12249">What to Share With Our Support Team</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Providing complete information helps us resolve your issue much faster. Please include:</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list -->
+<ul class="wp-block-list"><!-- wp:list-item -->
+<li>MultiVendorX version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>WooCommerce version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>WordPress version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>PHP version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Active theme name and version</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>List of active plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Exact steps to reproduce the issue</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Screenshots or screen recordings</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Error messages (if any)</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Site Health information</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Debug logs (if available)</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Link to your staging site</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Temporary administrator credentials for the staging site (shared securely through our support portal)</li>
+<!-- /wp:list-item --></ul>
+<!-- /wp:list -->
+
+<!-- wp:paragraph -->
+<p>The more details you provide, the quicker we can identify the root cause.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:kadence/column {"uniqueID":"b02a126_12252","className":"b-dark"} -->
+<div class="wp-block-kadence-column kadence-columnb02a126_12252 b-dark"><div class="kt-inside-inner-col"><!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12251"} -->
+<h2 class="kt-adv-headingb02a126_12251 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12251">Final Thoughts</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:paragraph -->
+<p>Most WordPress plugin and theme conflicts can be resolved by following a structured troubleshooting process instead of guessing.</p>
+<!-- /wp:paragraph -->
+
+<!-- wp:paragraph -->
+<p><strong>To recap:</strong></p>
+<!-- /wp:paragraph -->
+
+<!-- wp:list {"ordered":true} -->
+<ol class="wp-block-list"><!-- wp:list-item -->
+<li>Back up your website</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Create a staging site</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Update WordPress, WooCommerce, MultiVendorX, themes, and plugins</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Switch to a default WordPress theme</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Deactivate all plugins except WooCommerce and MultiVendorX</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Reactivate plugins one at a time until the conflict appears</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>Check MU plugins and server-level caching</li>
+<!-- /wp:list-item -->
+<!-- wp:list-item -->
+<li>If you’re still unable to identify the issue, contact the MultiVendorX Support Team with access to your staging site and all relevant troubleshooting details</li>
+<!-- /wp:list-item --></ol>
+<!-- /wp:list -->
+
+<!-- wp:separator -->
+<hr class="wp-block-separator has-alpha-channel-opacity"/>
+<!-- /wp:separator -->
+
+<!-- wp:paragraph -->
+<p>Following these steps not only helps you identify conflicts faster but also enables our support team to diagnose and resolve issues more efficiently, without putting your live marketplace at risk.</p>
+<!-- /wp:paragraph --></div></div>
+<!-- /wp:kadence/column -->
+
+<!-- wp:kadence/advancedheading {"uniqueID":"b02a126_12253"} -->
+<h2 class="kt-adv-headingb02a126_12253 wp-block-kadence-advancedheading" data-kb-block="kb-adv-headingb02a126_12253">Frequently asked questions</h2>
+<!-- /wp:kadence/advancedheading -->
+
+<!-- wp:vulopilot/faq {"questions":[{"question":"What is a WordPress plugin or theme conflict?","answer":"\u003cp\u003eA plugin or theme conflict occurs when two or more components try to modify the same WordPress or WooCommerce functionality in incompatible ways. This can result in broken layouts, checkout issues, dashboard errors, or features that stop working.\u003c/p\u003e"},{"question":"How do I know if MultiVendorX is causing the issue?","answer":"\u003cp\u003eThe easiest way to find out is by performing a conflict test. Deactivate all plugins except WooCommerce and MultiVendorX, switch to a default WordPress theme, and test the issue. If everything works correctly, another plugin or your theme is likely causing the problem.\u003c/p\u003e"},{"question":"Why should I use a staging site instead of my live website?","answer":"\u003cp\u003eA staging site lets you safely test updates, deactivate plugins, and troubleshoot issues without affecting your customers, vendors, or live orders. It also allows the MultiVendorX Support team to investigate issues without risking your production marketplace.\u003c/p\u003e"},{"question":"How can I create a staging site?","answer":"\u003cp\u003eMost hosting providers offer one-click staging environments. If your hosting doesn’t include this feature, you can use plugins such as WP STAGING, Duplicator Pro, or BlogVault to create a copy of your website for testing.\u003c/p\u003e"},{"question":"Should I deactivate plugins on my live marketplace?","answer":"\u003cp\u003eNo. If your marketplace is accepting orders or has active vendors, avoid troubleshooting on your live website. Always perform conflict testing on a staging site to prevent downtime and disruptions.\u003c/p\u003e"},{"question":"Which plugins should remain active during a conflict test?","answer":"\u003cp\u003eKeep only the following active:\u003cbr\u003eWooCommerce\u003cbr\u003eMultiVendorX\u003cbr\u003eAny official MultiVendorX extension directly related to the issue\u003cbr\u003eTemporarily deactivate all other plugins until you’ve identified the conflicting one.\u003c/p\u003e"},{"question":"My issue disappeared after disabling plugins. What should I do next?","answer":"\u003cp\u003eReactivate each plugin one at a time and test after every activation. When the issue returns, you’ve identified the conflicting plugin. Record its name and version before contacting the plugin developer or the MultiVendorX Support team.\u003c/p\u003e"},{"question":"What if switching to a default WordPress theme fixes the issue?","answer":"\u003cp\u003eThis usually indicates that your active theme is overriding WooCommerce templates or JavaScript in a way that conflicts with MultiVendorX. Contact your theme developer and share the details of the conflict.\u003c/p\u003e"},{"question":"What information should I share with MultiVendorX Support?","answer":"\u003cp\u003eTo help us investigate quickly, please provide:\u003cbr\u003eStaging site URL\u003cbr\u003eTemporary administrator login\u003cbr\u003eMultiVendorX version\u003cbr\u003eWooCommerce version\u003cbr\u003eWordPress version\u003cbr\u003ePHP version\u003cbr\u003eActive theme name\u003cbr\u003eList of active plugins\u003cbr\u003eSteps to reproduce the issue\u003cbr\u003eScreenshots or screen recordings\u003cbr\u003eDebug logs (if available)\u003c/p\u003e"},{"question":"What if I still can’t identify the conflict?","answer":"\u003cp\u003eSome issues are caused by custom code, server configuration, database corruption, caching, or hosting-level optimizations. If you’ve completed all the troubleshooting steps in this guide and the issue still persists, \u003cstrong\u003ecreate a staging site and contact the MultiVendorX Support team\u003c/strong\u003e. We’ll investigate the issue in a safe environment and help you identify the root cause.\u003c/p\u003e"}]} /-->
