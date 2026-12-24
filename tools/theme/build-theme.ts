@@ -352,7 +352,10 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   // 5. Graphics: graphics/<site>/<name>/graphic.php, rendered by the "<Site> Graphic" block (blocks/graphic/).
   // The block's list comes from these files' doc comments (Astra_Child_Brand::graphics()).
   const gdir = join(THEME, "graphics", site);
-  if (existsSync(gdir)) for (const f of readdirSync(gdir)) if (existsSync(join(gdir, f, "graphic.php"))) rmSync(join(gdir, f), { recursive: true });
+  // Graphics shown by the brand's popups (brands/<site>/popups/) are hand-made: the build keeps them.
+  const popups = join(brandDir, "popups");
+  const kept = new Set((existsSync(popups) ? readdirSync(popups) : []).flatMap((f) => [...readFileSync(join(popups, f), "utf8").matchAll(/\/graphic \{"name":"([a-z0-9_-]+)"/g)].map((m) => m[1])));
+  if (existsSync(gdir)) for (const f of readdirSync(gdir)) if (!kept.has(f) && existsSync(join(gdir, f, "graphic.php"))) rmSync(join(gdir, f), { recursive: true });
   const list2 = [...(graphics?.defs.values() ?? [])].sort((a, b) => a.name.localeCompare(b.name));
   // Classes of the blocks (not graphics): a graphic's own classes are the others of its HTML.
   const blockClasses = new Set((kadence?.entries ?? []).filter((e) => e.type !== "graphic").flatMap((e) => e.classes));

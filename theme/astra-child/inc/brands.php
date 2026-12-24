@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas, speed ).
+ * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas, popups, speed ).
  *
  * @return array<string,array>
  */
@@ -43,6 +43,8 @@ function astra_child_brands() {
 			'integrated' => empty( $meta['standalone'] ) && '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
 			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
 			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
+			// The brand's own popups, created once (inc/popups.php): key => array( title, settings ).
+			'popups'     => array_filter( (array) ( $meta['popups'] ?? array() ), 'is_array' ),
 			'speed'      => array_values( array_map( 'strval', (array) ( $meta['speed'] ?? array() ) ) ),
 			// brand.json "editorCanvas": true: style.css goes only into the page of the editor, in the editor's markup (inc/setup.php).
 			'canvas'     => ! empty( $meta['editorCanvas'] ),

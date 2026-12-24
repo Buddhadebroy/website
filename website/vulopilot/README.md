@@ -28,7 +28,7 @@ page `security` under the page `features` (`/features/security/`).
 - `src/header.html`, `src/footer.html`: shared by every page (the mega-menu header and the footer).
 - `src/pages/<name>.html`: one page, split by markers:
   `<!--vp:head-->` CSS in the live order · `<!--vp:body-->` body classes · `<!--vp:pre-->` Astra's markup before the
-  header · `<!--vp:content-->` the page · `<!--vp:scripts-->` the consult popup and the page's scripts.
+  header · `<!--vp:content-->` the page · `<!--vp:scripts-->` the consult popup (a `<dialog data-kit-popup>`, opened by `assets/kit/popup.js`) and the page's scripts. In WordPress the popup is Appearance → Popups → Free consultation.
 - `site.config.ts`: page list, the HTML template and the theme settings (prefix `vp`, mega menus, blog posts, addresses).
 - `assets/` mirrors `wp-content/` (`themes/`, `plugins/`, `uploads/`) and `wp-includes/`, plus `css/inline/`:
   the inline `<style>` blocks from WordPress stored as files; pages that share one reuse the same file.

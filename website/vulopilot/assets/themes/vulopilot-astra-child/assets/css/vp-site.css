@@ -161,17 +161,14 @@ body.vp-template .vp-template-extra { max-width: 72rem; margin: 0 auto; padding:
 @keyframes vpPopIn { from { transform: scale(0); } 70% { transform: scale(1.08); } to { transform: scale(1); } }
 @keyframes vpZoomIn { from { opacity: 0; transform: translateY(1.25rem) scale(.96); } to { opacity: 1; transform: none; } }
 
-/* 5. Consultation popup ----------------------------------------------------- */
-.vp-scope.vp-scope .vp-consult { opacity: 0; visibility: hidden; pointer-events: none; transition: opacity .25s ease, visibility 0s linear .25s; }
-.vp-scope.vp-scope .vp-consult.is-open { opacity: 1; visibility: visible; pointer-events: auto; transition: opacity .25s ease, visibility 0s; }
-.vp-scope .vp-consult-box { transform: translateY(1.875rem) scale(.96); opacity: 0; transition: transform .45s var(--vp-spring), opacity .3s ease; }
-.vp-consult.is-open .vp-consult-box { transform: none; opacity: 1; }
-.vp-scope.vp-scope .vp-consult.is-sent .vp-consult-form,
+/* 5. Consultation popup: the states of its form. The popup itself: assets/kit/popup.css. ------- */
 .vp-consult.is-sent .vp-consult-form { display: none; }
-.vp-scope.vp-scope .vp-consult.is-sent .vp-consult-done,
 .vp-consult.is-sent .vp-consult-done { display: flex; }
 .vp-consult.is-sent .vp-pop-in { animation: vpPopIn .5s var(--vp-ease) .1s both; }
-.vp-scope.vp-scope .vp-consult-err.is-on { display: block; }
+.vp-consult .vp-consult-err.is-on { display: block; }
+/* Every field as tall as the others (Astra gives only the email field a fixed height). */
+.vp-consult .vp-consult-form input { height: auto; }
+@media (max-width: 480px) { .vp-consult .vp-consult-form [type="submit"] { padding-inline: 1rem; font-size: 1rem; } }
 html.vp-lock, html.vp-lock body { overflow: hidden; }
 
 /* 6. Scroll reveal --------------------------------------------------------------

@@ -211,7 +211,7 @@ jQuery(document).ready(function($) {
  * CONTENTS (search for the number, e.g. "7. Image slider")
  *   0. Shared helpers      $, $$, reduce-motion flag
  *   1. Header              mega menu, hover intent, mobile menu, scroll progress line
- *   2. Consultation popup  open/close, exit intent, form submit
+ *   2. Consultation popup  the buttons that open it, form submit
  *   3. Scroll reveal       classes vp-reveal, vp-reveal-left/right/zoom/fade/down, vp-stagger
  *   4. Image zoom + frame  classes vp-zoom, vp-frame
  *   5. Count-up numbers    class vp-count
@@ -499,93 +499,31 @@ jQuery(document).ready(function($) {
 	 * 2. Consultation popup
 	 * ------------------------------------------------------------------ */
 	function initConsult() {
+		// The popup itself (when it opens, closing) is Appearance → Popups → Free consultation: assets/kit/popup.js.
+		// These two open it as well: the buttons that are not links, and the event of the graphics (vp-app.js).
+		var show = function () {
+			if (window.KitPopup) window.KitPopup.open('consult');
+		};
+		window.VP_OPEN_CONSULT = show;
+		window.addEventListener('vp:consult', show);
+		doc.addEventListener('click', function (e) {
+			if (e.target.closest && e.target.closest('.vp-open-consult')) show();
+		});
+
 		var box = $('[data-vp-consult]');
 		if (!box) return;
 		var cfg = window.VP_SITE || {};
-		var KEY = 'vp-consult-dismissed';
-		var store = {
-			get: function () {
-				try {
-					return Number(localStorage.getItem(KEY) || 0);
-				} catch (e) {
-					return 0;
-				}
-			},
-			set: function () {
-				try {
-					localStorage.setItem(KEY, String(Date.now()));
-				} catch (e) {}
-			},
-		};
 		var form = $('.vp-consult-form', box);
 		var err = $('.vp-consult-err', box);
 		var label = $('.vp-consult-label', box);
-		var lastFocus = null;
-
-		function open(fresh) {
-			if (fresh) {
-				box.classList.remove('is-sent');
-				if (err) err.classList.remove('is-on');
-			}
-			lastFocus = doc.activeElement;
-			box.classList.add('is-open');
-			box.setAttribute('aria-hidden', 'false');
-			root.classList.add('vp-lock');
-			setTimeout(function () {
-				var f = $('input[name="name"]', box);
-				if (f && !box.classList.contains('is-sent')) f.focus();
-			}, 250);
-		}
-
-		function close() {
-			box.classList.remove('is-open');
-			box.setAttribute('aria-hidden', 'true');
-			root.classList.remove('vp-lock');
-			store.set();
-			if (lastFocus && lastFocus.focus) lastFocus.focus();
-		}
-
-		window.VP_OPEN_CONSULT = function () {
-			open(true);
-		};
-
-		window.addEventListener('vp:consult', function () {
-			open(true);
-		});
-		doc.addEventListener('click', function (e) {
-			var t = e.target.closest ? e.target.closest('.vp-open-consult, a[href="#consult"], a[href$="#consult"]') : null;
-			if (t) {
-				e.preventDefault();
-				open(true);
-			}
-		});
-		$$('[data-vp-close]', box).forEach(function (b) {
-			b.addEventListener('click', close);
-		});
-		doc.addEventListener('keydown', function (e) {
-			if (e.key === 'Escape' && box.classList.contains('is-open')) close();
-		});
-
-		// Exit intent (desktop) and a late offer on touch screens.
-		if (cfg.exit) {
-			var recent = Date.now() - store.get() < 7 * 24 * 3600 * 1000;
-			var armed = false;
-			setTimeout(function () {
-				armed = true;
-			}, 6000);
-			doc.addEventListener('mouseleave', function (e) {
-				if (armed && !recent && e.clientY <= 0) {
-					armed = false;
-					open(true);
-				}
-			});
-			if (!recent && window.matchMedia('(pointer: coarse)').matches) {
-				setTimeout(function () {
-					if (!box.classList.contains('is-open')) open(true);
-				}, 45000);
-			}
-		}
 		if (!form || !err || !label) return;
+		doc.addEventListener('kit-popup-open', function (e) {
+			if (!e.target.contains(box)) return;
+			box.classList.remove('is-sent');
+			err.classList.remove('is-on');
+			// Ready to type; not on a phone, where the keyboard would cover the popup.
+			if (window.matchMedia('(pointer: fine)').matches) form.elements.name.focus();
+		});
 		form.addEventListener('submit', function (e) {
 			e.preventDefault();
 			if (!form.reportValidity()) return;
@@ -629,7 +567,6 @@ jQuery(document).ready(function($) {
 			req
 				.then(function () {
 					box.classList.add('is-sent');
-					store.set();
 					form.reset();
 				})
 				.catch(function (x) {

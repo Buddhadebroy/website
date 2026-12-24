@@ -201,7 +201,8 @@ function bodyParts(doc: Document) {
   const body = findOne((e) => e.name === "body", doc.children, true);
   const main = body ? findOne((e) => e.name === "main", body.children, true) ?? undefined : undefined;
   const isSprite = (e: Element) => e.name === "svg" && !!findOne((x) => x.name === "symbol", e.children, true);
-  const skip = (e: Element) => ["script", "style", "link"].includes(e.name) || e.attribs.id === "ast-scroll-top";
+  // A popup (<dialog data-kit-popup>) is not part of the footer: it is in brands/<site>/popups/ (Appearance → Popups).
+  const skip = (e: Element) => ["script", "style", "link"].includes(e.name) || e.attribs.id === "ast-scroll-top" || e.attribs["data-kit-popup"] !== undefined;
   const before: Element[] = [];
   const after: Element[] = [];
   for (let node: Element | undefined = main; node && node !== body; node = node.parent as Element | undefined) {
