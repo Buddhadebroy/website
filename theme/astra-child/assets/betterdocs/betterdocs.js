@@ -15,6 +15,18 @@
 		return;
 	}
 
+	// How far an animation holds the header away from its place right now (VuloForm's header slides in when the page opens).
+	function moved( el ) {
+		var y = 0;
+		for ( var node = el; node && node !== document.body; node = node.parentElement ) {
+			if ( node.getAnimations && node.getAnimations().length ) {
+				var transform = window.getComputedStyle( node ).transform;
+				y += transform && 'none' !== transform ? new DOMMatrix( transform ).m42 : 0;
+			}
+		}
+		return y;
+	}
+
 	function update() {
 		var el = header;
 		var style = window.getComputedStyle( el );
@@ -25,7 +37,7 @@
 			el = bar;
 			floats = true;
 		}
-		var bottom = floats ? Math.max( 0, Math.round( el.getBoundingClientRect().bottom ) ) : 0;
+		var bottom = floats ? Math.max( 0, Math.round( el.getBoundingClientRect().bottom - moved( el ) ) ) : 0;
 		root.style.setProperty( '--bd-top', bottom + 'px' );
 		// How much of that header lies over the docs: 0 when the page already leaves room for it.
 		var docs = document.querySelector( '.betterdocs-wrapper' ).getBoundingClientRect().top + window.scrollY;
@@ -125,32 +137,12 @@
 } )();
 
 /*
- * Doc page: the hero says when the doc was updated (BetterDocs prints it after the text, where it is hidden), the line on top
- * of "On this page" shows how far the doc is read, the section being read is marked in it (.bd-now: BetterDocs marks it in
- * some of its layouts only), and on phones a tap closes the panel with the docs.
+ * Doc and category page: the left column stops below a header that stays on screen, and on phones a tap closes the panel
+ * with the docs.
  */
 ( () => {
-	const wrap = document.querySelector( '.single-docs .betterdocs-single-wrapper' );
-	if ( ! wrap ) {
+	if ( ! document.querySelector( '.single-docs .betterdocs-single-wrapper, .betterdocs-wrapper.bd-cat' ) ) {
 		return;
-	}
-
-	const text = wrap.querySelector( '.betterdocs-entry-content' );
-	const meta = wrap.querySelector( '.betterdocs-doc-meta-start' );
-	const date = wrap.querySelector( '.update-date' );
-	if ( meta && date && date.textContent.trim() ) {
-		const updated = document.createElement( 'span' );
-		updated.className = 'bd-doc-updated';
-		updated.textContent = date.textContent.trim();
-		meta.prepend( updated );
-	}
-	// The reading time, also on a site where BetterDocs' own is switched off (200 words a minute, as for blog posts).
-	if ( meta && text && ! wrap.querySelector( '.reading-time' ) ) {
-		const words = ( text.textContent.match( /\S+/g ) || [] ).length;
-		const time = document.createElement( 'span' );
-		time.className = 'reading-time';
-		time.textContent = `${ Math.max( 1, Math.ceil( words / 200 ) ) } min read`;
-		meta.append( time );
 	}
 
 	// Phones: "View Categories" opens a panel that BetterDocs only closes with the Escape key. A tap outside it does the same.
@@ -174,6 +166,48 @@
 		}, 0 );
 		document.documentElement.style.setProperty( '--bd-stick', `${ Math.round( bottom ) }px` );
 	};
+	let waiting = false;
+	window.addEventListener( 'scroll', () => {
+		if ( ! waiting ) {
+			waiting = true;
+			requestAnimationFrame( () => {
+				waiting = false;
+				stick();
+			} );
+		}
+	}, { passive: true } );
+	window.addEventListener( 'resize', stick );
+	stick();
+} )();
+
+/*
+ * Doc page: the hero says when the doc was updated (BetterDocs prints it after the text, where it is hidden), the line on top
+ * of "On this page" shows how far the doc is read, the section being read is marked in it (.bd-now: BetterDocs marks it in
+ * some of its layouts only).
+ */
+( () => {
+	const wrap = document.querySelector( '.single-docs .betterdocs-single-wrapper' );
+	if ( ! wrap ) {
+		return;
+	}
+
+	const text = wrap.querySelector( '.betterdocs-entry-content' );
+	const meta = wrap.querySelector( '.betterdocs-doc-meta-start' );
+	const date = wrap.querySelector( '.update-date' );
+	if ( meta && date && date.textContent.trim() ) {
+		const updated = document.createElement( 'span' );
+		updated.className = 'bd-doc-updated';
+		updated.textContent = date.textContent.trim();
+		meta.prepend( updated );
+	}
+	// The reading time, also on a site where BetterDocs' own is switched off (200 words a minute, the nearest minute).
+	if ( meta && text && ! wrap.querySelector( '.reading-time' ) ) {
+		const words = ( text.textContent.match( /\S+/g ) || [] ).length;
+		const time = document.createElement( 'span' );
+		time.className = 'reading-time';
+		time.textContent = `${ Math.max( 1, Math.round( words / 200 ) ) } min read`;
+		meta.append( time );
+	}
 
 	const toc = wrap.querySelector( '.betterdocs-sidebar :is(.sticky-toc-container, .layout3-toc-container)' );
 	// A layout with a sidebar on each side: the table of contents goes to the left one, above the list of docs.
@@ -226,7 +260,6 @@
 	let waiting = false;
 	const update = () => {
 		waiting = false;
-		stick();
 		if ( ! toc || ! text ) {
 			return;
 		}

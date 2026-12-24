@@ -114,7 +114,7 @@ add_action(
 		wp_enqueue_style( 'astra-child-betterdocs', $uri . 'betterdocs.css', array(), (string) filemtime( __DIR__ . '/betterdocs.css' ) );
 		// The text and the title from Customize -> Global -> Typography (inc/single-post.php).
 		// The title in the layer "docs" with !important: old CSS saved on a site (layer "site") sizes it with !important.
-		$title = '.betterdocs-wrapper :is(.betterdocs-entry-title:not(div), .betterdocs-entry-heading, .docs-single-title h1, .betterdocs-search-heading .heading, .search-header .search-heading, .betterdocs-category-heading :is(h1, h2, .docs-cat-title), .docs-category-heading :is(h1, h2, .docs-cat-title))';
+		$title = '.betterdocs-wrapper :is(.betterdocs-entry-title:not(div), .bd-cat-title, .betterdocs-entry-heading, .docs-single-title h1, .betterdocs-search-heading .heading, .search-header .search-heading, .betterdocs-category-heading :is(h1, h2, .docs-cat-title), .docs-category-heading :is(h1, h2, .docs-cat-title))';
 		wp_add_inline_style(
 			'astra-child-betterdocs',
 			astra_child_type_css( array( 'body' => '.betterdocs-wrapper .betterdocs-entry-content .betterdocs-content' ) )
@@ -132,6 +132,51 @@ add_action(
 		);
 	},
 	35
+);
+
+/** The docs home: the page chosen in BetterDocs' settings, or its own archive. */
+function astra_child_docs_home() {
+	$settings = (array) get_option( 'betterdocs_settings', array() );
+	$page     = empty( $settings['builtin_doc_page'] ) ? (int) ( $settings['docs_page'] ?? 0 ) : 0;
+	return (string) ( $page > 0 ? get_permalink( $page ) : get_post_type_archive_link( 'docs' ) );
+}
+
+/** Reading time of a doc in minutes, counted as BetterDocs does on the doc itself (200 words a minute, the nearest minute). */
+function astra_child_doc_minutes( $id ) {
+	$words = preg_match_all( '/[\p{L}\p{M}]+/u', wp_strip_all_tags( (string) get_post_field( 'post_content', $id ) ) );
+	return max( 1, (int) round( $words / 200 ) );
+}
+
+/**
+ * What a doc is about, in one or two lines: its excerpt, or its first paragraph that is a sentence (its content starts with a
+ * heading, and some docs with a label such as "Brief introduction").
+ */
+function astra_child_doc_summary( $id, $words = 18 ) {
+	$text = has_excerpt( $id ) ? get_the_excerpt( $id ) : '';
+	if ( '' === $text && preg_match_all( '#<p\b[^>]*>(.*?)</p>#is', (string) get_post_field( 'post_content', $id ), $m ) ) {
+		$all  = array_values( array_filter( array_map( static fn( $p ) => trim( wp_strip_all_tags( strip_shortcodes( $p ) ) ), $m[1] ) ) );
+		$long = array_values( array_filter( $all, static fn( $p ) => str_word_count( $p ) > 5 ) );
+		$text = $long[0] ?? $all[0] ?? '';
+	}
+	return '' === $text ? '' : wp_trim_words( $text, $words );
+}
+
+/*
+ * A docs category page: one design for every brand (category.php), in place of BetterDocs' layouts. A BetterDocs without
+ * the parts it uses (a later version) keeps its own template.
+ */
+add_filter(
+	'template_include',
+	static function ( $template ) {
+		if ( ! is_tax( 'doc_category' ) || is_embed() || ! function_exists( 'betterdocs' ) ) {
+			return $template;
+		}
+		$docs = betterdocs();
+		$ok   = is_callable( array( $docs->query ?? null, 'docs_query_args' ) ) && is_callable( array( $docs->template_helper ?? null, 'sidebar' ) )
+			&& is_callable( array( $docs->views ?? null, 'get' ) ) && is_callable( array( $docs->settings ?? null, 'get' ) );
+		return $ok ? __DIR__ . '/category.php' : $template;
+	},
+	100
 );
 
 /*
@@ -181,19 +226,15 @@ add_action(
 		echo '</div><div class="bd-related-cards">';
 		foreach ( $ids as $doc ) {
 			$terms = get_the_terms( $doc, 'doc_category' );
-			$text  = has_excerpt( $doc ) ? get_the_excerpt( $doc ) : '';
-			// No excerpt written: the doc's first paragraph (its content starts with a heading).
-			if ( '' === $text && preg_match_all( '#<p\b[^>]*>(.*?)</p>#is', (string) get_post_field( 'post_content', $doc ), $m ) ) {
-				$text = (string) current( array_filter( array_map( static fn( $p ) => trim( wp_strip_all_tags( strip_shortcodes( $p ) ) ), $m[1] ) ) );
-			}
-			$minutes = astra_child_reading_minutes( $doc );
+			$text  = astra_child_doc_summary( $doc );
+			$minutes = astra_child_doc_minutes( $doc );
 			echo '<a class="bd-related-card" href="' . esc_url( get_permalink( $doc ) ) . '">';
 			if ( $terms && ! is_wp_error( $terms ) ) {
 				echo '<i>' . esc_html( $terms[0]->name ) . '</i>';
 			}
 			echo '<b>' . esc_html( get_the_title( $doc ) ) . '</b>';
 			if ( '' !== $text ) {
-				echo '<span>' . esc_html( wp_trim_words( $text, 18 ) ) . '</span>';
+				echo '<span>' . esc_html( $text ) . '</span>';
 			}
 			/* translators: %d: minutes */
 			echo '<small>' . esc_html( sprintf( _n( '%d min read', '%d min read', $minutes, 'astra-child' ), $minutes ) ) . '</small></a>';
