@@ -179,6 +179,8 @@ export function writeGuide(site: string): string {
   lines.push("");
   lines.push("The import fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.");
   lines.push("");
+  lines.push("**Popups** are in Appearance → **Popups** (after Mega Menus): build one with blocks and choose in **Popup settings** which pages show it, when it opens (the visitor is about to leave, a button with the popup's link, after some seconds) and when it comes back after closing (every visit, after 24 hours, never).");
+  lines.push("");
   lines.push("**Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.");
   const sharedList = Object.values(sharedData);
   if (sharedList.length) {

@@ -56,6 +56,13 @@ brands/<slug>/         brand.json (label, prefix) — generated: assets/ — opt
                        the blog list: set Settings → Reading → Posts page (templates/archive-post.php); its excerpt
                        is the line under the title
 graphics/<slug>/<name>/graphic.php   generated graphics (UI mockups, drawings)
+popups                 Appearance → Popups, after Mega Menus, for every brand with a prefix (inc/popups.php,
+                       assets/kit/popup.css, popup.js, popup-editor.js; post type <prefix>_popup). Built with blocks;
+                       "Popup settings" choose the pages, when it opens (about to leave, a button with the popup's
+                       link, after seconds) and when it comes back (every visit, after 24 hours, never). A page without
+                       popups loads nothing. A brand's own: brand.json "popups" + brands/<slug>/popups/<key>.html,
+                       created once; a graphic used there is hand-made and the build keeps it (VuloPilot: the free
+                       consultation form)
 (no patterns/)         footer, mega menu and shared-section block code is not in the theme: its source is
                        theme/kadence-code/<slug>/patterns/, and it reaches WordPress in <slug>-import.json.gz ("patterns")
 ```
