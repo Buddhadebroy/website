@@ -76,11 +76,12 @@
 .ftr-products .ftr-prod-all { margin-top: 8px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-4) 12%, transparent); }
 
 /* Footer, small bar: a row with the copyright on the left and the links and "Back to top" on the right. Its spacing, colours
-   and direction are Kadence settings; the theme removes Kadence's own display:flex from pasted blocks (inc/kit.php). */
+   and direction are Kadence settings; the theme removes Kadence's own display:flex from pasted
+   blocks that have a class (inc/kit.php). The code of 3.0.226 has no class on these Sections and needs only the last rule. */
 .ftr-bar > .kt-inside-inner-col, .ftr-end > .kt-inside-inner-col, .ftr-links > .kt-inside-inner-col { display: flex; }
 .ftr .ftr-bar.ftr-bar .wp-block-kadence-column.wp-block-kadence-column { flex: 0 1 auto; }
 /* Room below it for the round "scroll up" button, where the page is not wide enough to have the button beside the bar. */
-@media (max-width: 1340px) { .ftr .ftr-bar.ftr-bar > .kt-inside-inner-col { padding-bottom: 80px; } }
+@media (max-width: 1340px) { .ftr .ftr-bar.ftr-bar > .kt-inside-inner-col, .ftr .kt-inside-inner-col.kt-inside-inner-col:has(> .ftr-copy) { padding-bottom: 80px; } }
 
 /* Home, step pictures: "Added by CatalogX" is plain text above the card. As a Kadence box it got the look of the cards
    (.st-vis > div), and its white box went behind the card. Room at the top for it, as on the website. */
@@ -170,3 +171,10 @@
 	.cxt-card.wp-block-kadence-column > .kt-inside-inner-col { gap: 16px; padding: 24px 18px; }
 }
 @media (prefers-reduced-motion: reduce) { .cxt-seal::before, .cxt-lock::after { animation: none; } }
+
+/* Centred page tops on phones: the buttons stay in the middle, under the centred text. The theme leaves out Kadence's
+   "center" (inc/kit.php), so on phones only Kadence's own "flex-start" was left. */
+@media (max-width: 767px) { .phero.center .btns > .kt-inside-inner-col { justify-content: center; } }
+
+/* Policy pages, coloured notes: the icon keeps its size beside a long text (it shrank to 4px on phones). */
+.spol-note > .kt-inside-inner-col > .kt-svg-icons { flex: none; }

@@ -6,6 +6,8 @@
  * the newest version, its date and the latest changes from the Release Notes block of the same page, so it changes by
  * itself with every release. Without that list the card keeps its own text (graphic.php).
  *
+ * The old Releases page (/releases/) opens the CatalogX Pro release notes.
+ *
  * @package AstraChild
  */
 
@@ -98,4 +100,25 @@ add_filter(
 	},
 	10,
 	2
+);
+
+/**
+ * /releases/ is the old Releases page: the same notes are on /pro-release-notes/. By address, so it also works when the
+ * old page is in the bin. Only while the new page is published.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		$path = (string) wp_parse_url( isset( $_SERVER['REQUEST_URI'] ) ? esc_url_raw( wp_unslash( $_SERVER['REQUEST_URI'] ) ) : '', PHP_URL_PATH );
+		$home = (string) wp_parse_url( home_url( '/' ), PHP_URL_PATH );
+		if ( untrailingslashit( $path ) !== untrailingslashit( $home ) . '/releases' || is_preview() ) {
+			return;
+		}
+		$page = get_page_by_path( 'pro-release-notes' );
+		if ( $page && 'publish' === $page->post_status ) {
+			wp_safe_redirect( get_permalink( $page ), 301 );
+			exit;
+		}
+	},
+	1
 );

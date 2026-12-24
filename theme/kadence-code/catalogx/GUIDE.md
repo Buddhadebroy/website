@@ -90,7 +90,6 @@ Every form is a **VuloForm** form: no other form plugin and no form CSS of the w
 
 | Where | VuloForm blocks |
 |---|---|
-| Blog | 1 |
 | Contact Us | 1 |
 | Request a Refund | 1 |
 | Support | 1 |
@@ -108,7 +107,7 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 1 | CatalogX | `home` (home) | `home.html` | 7 | 4 |
 | 2 | About Us | `about` | `about.html` | 4 | 1 |
 | 3 | Blocks Guide | `blocks` | `blocks.html` | 3 | 6 |
-| 4 | Blog | `blog` | `blog.html` | 3 | 7 |
+| 4 | Blog | `blog` | `blog.html` | 2 | 0 |
 | 5 | Community | `community` | `community.html` | 5 | 1 |
 | 6 | Contact Us | `contact` | `contact.html` | 3 | 0 |
 | 7 | Dynamic & Role-Based Pricing | `dynamic-pricing` | `dynamic-pricing.html` | 6 | 9 |
@@ -122,13 +121,14 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 15 | CatalogX Pro Release Notes | `pro-release-notes` | `pro-release-notes.html` | 3 | 1 |
 | 16 | Product Catalog | `product-catalog` | `product-catalog.html` | 6 | 6 |
 | 17 | Quotation | `quotation` | `quotation.html` | 5 | 9 |
-| 18 | Release Notes | `release-notes` | `release-notes.html` | 3 | 1 |
-| 19 | Request a Refund | `request-refund` | `request-refund.html` | 2 | 0 |
-| 20 | Support Policy | `support-policy` | `support-policy.html` | 3 | 0 |
-| 21 | Support | `support` | `support.html` | 4 | 1 |
-| 22 | Terms and Conditions | `terms-and-condition` | `terms-and-condition.html` | 2 | 0 |
-| 23 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
-| 24 | Why CatalogX Does Not Offer a Lifetime Deal | `why-catalogx-does-not-offer-a-lifetime-deal` | `why-catalogx-does-not-offer-a-lifetime-deal.html` | 4 | 0 |
+| 18 | Refund Policy | `refund-policy` | `refund-policy.html` | 3 | 0 |
+| 19 | Release Notes | `release-notes` | `release-notes.html` | 3 | 1 |
+| 20 | Request a Refund | `request-refund` | `request-refund.html` | 2 | 0 |
+| 21 | Support Policy | `support-policy` | `support-policy.html` | 3 | 0 |
+| 22 | Support | `support` | `support.html` | 4 | 1 |
+| 23 | Terms and Conditions | `terms-and-condition` | `terms-and-condition.html` | 2 | 0 |
+| 24 | Wholesale | `wholesale` | `wholesale.html` | 6 | 9 |
+| 25 | Why CatalogX Does Not Offer a Lifetime Deal | `why-catalogx-does-not-offer-a-lifetime-deal` | `why-catalogx-does-not-offer-a-lifetime-deal.html` | 4 | 0 |
 
 ## 9. Sections of every page (for reference)
 In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.
@@ -167,8 +167,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Ideas for stores that sell with quotes | `phero center` | – | – |
-| 2 | WholesaleX losing ground? Why bold stores are upgrading to CatalogX | `sec flush` | `blog-1`, `blog-2`, `blog-3`, `blog-4`, `blog-5`, `blog-6`, `blog-7` | yes |
-| 3 | Get new posts in your inbox | `sec soft` | – | – |
+| 2 | The posts: Blog Archive block, template 7. Keep it inside this section, which gives it the space at the screen edges. | `sec flush` | – | – |
 
 ### Community (`community`)
 
@@ -297,6 +296,14 @@ The plans are the synced pattern "CatalogX: Pz section" (Appearance → Patterns
 | 3 | Start free. Upgrade when you need more. | `sec soft` | `quotation-9` | – |
 | 4 | ↺ shared pattern: **Stores already sell with CatalogX.** (edit in Appearance → Patterns) | – | – | – |
 | 5 | Questions about quotes | `sec soft` | – | – |
+
+### Refund Policy (`refund-policy`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Clear, simple, fair refunds. | `phero center` | – | – |
+| 2 | Three facts: 15 days, within 7 days, talk to support | `sec-sm` | – | – |
+| 3 | The policy with its "On this page" list | `sec flush` | – | – |
 
 ### Release Notes (`release-notes`)
 
