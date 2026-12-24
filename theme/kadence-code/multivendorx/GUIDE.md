@@ -79,12 +79,17 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 | 11 | API documentation | `https://multivendorx.github.io/#introduction` | Resources | – |
 | 12 | Compare Features | `/compare-features/` | Resources | – |
 | 13 | MultiVendorX vs Dokan | `/multivendorx-vs-dokan/` | Resources | – |
-| 14 | Support | `/support/` | Resources | – |
-| 15 | Community | `/community/` | Resources | – |
-| 16 | Migration | `/migration/` | Resources | – |
-| 17 | About Us | `/about-us/` | Resources | – |
-| 18 | Why MultiVendorX | `/why-multivendorx/` | Resources | – |
-| 19 | **Pricing** | `/pricing/` | – | – |
+| 14 | Documentation | `/get-help/knowledgebase/` | Resources | – |
+| 15 | List of Shortcodes | `/list-of-shortcodes/` | Resources | – |
+| 16 | Support | `/support/` | Resources | – |
+| 17 | Community | `/community/` | Resources | – |
+| 18 | Migration | `/migration/` | Resources | – |
+| 19 | FAQs | `/get-help/faqs/` | Resources | – |
+| 20 | Code Snippets | `/get-help/code-snippet/` | Resources | – |
+| 21 | About Us | `/about-us/` | Resources | – |
+| 22 | Why MultiVendorX | `/why-multivendorx/` | Resources | – |
+| 23 | GitHub | `https://github.com/multivendorx/multivendorx` | Resources | – |
+| 24 | **Pricing** | `/pricing/` | – | – |
 
 On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.
 
