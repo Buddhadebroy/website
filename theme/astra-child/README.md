@@ -37,13 +37,12 @@ blocks/features/       Feature List block (<slug>/features): the brand's feature
                        with area menu and filters; [<prefix>_features_count of="all|free|premium|areas"] for page text
 brands/<slug>/         brand.json (label, prefix) — generated: assets/ — optional: style.css, script.js (or assets/css/style.css, assets/js/custom.js)
                        (the site's settings are not in the theme: Customize → Website Brand → Import, inc/import.php)
-                       optional: functions.php (PHP only for that brand, loaded when it is selected; DualCube uses it)
-                       optional in brand.json: "standalone": true — the brand is a whole child theme of its own
-                       (VuloPilot: the vulopilot.com child theme in brands/vulopilot/, its functions.php does everything
-                       that theme did). None of the shared front end applies to it (blog/docs/forms/WooCommerce
-                       design, mega menus, page speed, converted-site runtime, brand style.css loaded by the theme), so
-                       its site looks exactly as with its own theme. Its settings from that theme (theme mods,
-                       Additional CSS) are copied once when it runs (brands/vulopilot/functions.php)
+                       optional: functions.php (PHP only for that brand, loaded when it is selected; CatalogX, DualCube,
+                       MultiVendorX and VuloPilot use it)
+                       optional in brand.json: "standalone": true — the brand is a whole child theme of its own, and its
+                       functions.php does everything that theme did (no brand uses this now). None of the shared front
+                       end applies to it (blog/docs/forms/WooCommerce design, mega menus, page speed, converted-site
+                       runtime, brand style.css loaded by the theme), so its site looks exactly as with its own theme
                        page speed (inc/speed.php), every page of every brand: Kadence block CSS split (first screen in
                        <head>, the rest after </main>), jQuery scripts in the footer, theme scripts deferred, mega menu
                        content sent with the footer, image sizes filled in, first screen shown at once, no emoji script
