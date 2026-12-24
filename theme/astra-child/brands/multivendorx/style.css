@@ -438,6 +438,13 @@ body #ast-desktop-header .ast-header-button-1 .ast-custom-button { box-shadow: i
 }
 @media (max-width: 600px) { .ftr5 .ftr-top > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; } }
 
+/* Footer, small bar: a row with the copyright on the left and the links and "Back to top" on the right. Its spacing, colours
+   and direction are Kadence settings; the theme removes Kadence's own display:flex from pasted blocks (inc/kit.php). */
+.ftr-bar > .kt-inside-inner-col, .ftr-end > .kt-inside-inner-col, .ftr-links > .kt-inside-inner-col { display: flex; }
+.ftr .ftr-bar.ftr-bar .wp-block-kadence-column.wp-block-kadence-column { flex: 0 1 auto; }
+/* Room below it for the round "scroll up" button, where the page is not wide enough to have the button beside the bar. */
+@media (max-width: 1340px) { .ftr .ftr-bar.ftr-bar > .kt-inside-inner-col { padding-bottom: 80px; } }
+
 /* Home, "Under the hood": on hover the module's icon box fills with the brand colour, so its white icon stays visible. */
 #modules .rf-mxcard:hover .mc-ic { background: var(--ast-global-color-0, #5007aa); color: var(--ast-global-color-4, #fff); }
 
