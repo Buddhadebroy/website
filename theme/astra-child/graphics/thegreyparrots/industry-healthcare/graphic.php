@@ -1,0 +1,11 @@
+<?php
+/**
+ * industry-healthcare (sp-3di)
+ * Used on: care-growth, digital-growth, ecommerce-service, fractional-cmo-services, integration-and-automation, performance-marketing, social-media, website-design-development
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<span class="sp-3di" data-graphic="industry-healthcare" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true"><defs><radialGradient id="industry-healthcare-sh"><stop stop-color="color-mix(in srgb, var(--kit-color-22) 54%, var(--ast-global-color-2))" stop-opacity="1"/><stop offset=".55" stop-color="color-mix(in srgb, var(--kit-color-22) 54%, var(--ast-global-color-2))" stop-opacity=".45"/><stop offset="1" stop-color="color-mix(in srgb, var(--kit-color-22) 54%, var(--ast-global-color-2))" stop-opacity="0"/></radialGradient><linearGradient id="industry-healthcare-coral" x2=".6" y2="1"><stop stop-color="color-mix(in srgb, var(--kit-color-10) 84%, var(--ast-global-color-4))"/><stop offset="1" stop-color="color-mix(in srgb, var(--kit-color-6) 97%, var(--ast-global-color-5))"/></linearGradient></defs><ellipse cx="100" cy="182" rx="56" ry="9" fill="url(#industry-healthcare-sh)" opacity="0.22"/><g transform="translate(96 104) rotate(-4) scale(1.58)"><g fill="color-mix(in srgb, var(--kit-color-46) 91%, var(--ast-global-color-8))"><path d="M0 44C-34 20-50 2-50-19C-50-38-37-48-24-48C-13-48-4-42 0-32C4-42 13-48 24-48C37-48 50-38 50-19C50 2 34 20 0 44z" transform="translate(9 5.4)"/><path d="M0 44C-34 20-50 2-50-19C-50-38-37-48-24-48C-13-48-4-42 0-32C4-42 13-48 24-48C37-48 50-38 50-19C50 2 34 20 0 44z" transform="translate(6 3.6)"/><path d="M0 44C-34 20-50 2-50-19C-50-38-37-48-24-48C-13-48-4-42 0-32C4-42 13-48 24-48C37-48 50-38 50-19C50 2 34 20 0 44z" transform="translate(3 1.8)"/></g><path d="M0 44C-34 20-50 2-50-19C-50-38-37-48-24-48C-13-48-4-42 0-32C4-42 13-48 24-48C37-48 50-38 50-19C50 2 34 20 0 44z" fill="url(#industry-healthcare-coral)" stroke="var(--ast-global-color-4)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" stroke-opacity=".38"/><ellipse cx="-27" cy="-28" rx="10" ry="6" fill="var(--ast-global-color-4)" opacity=".45" transform="rotate(-38 -27 -28)"/></g><path d="M96 66v60M66 96h60" fill="none" stroke="var(--ast-global-color-4)" stroke-width="21" stroke-linecap="round" stroke-linejoin="round"/></svg></span>

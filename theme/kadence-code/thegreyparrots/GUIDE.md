@@ -1,6 +1,6 @@
 # The Grey Parrots: install guide
 
-Built 2026-12-26 09:53 UTC. The page code is in this folder (`theme/kadence-code/thegreyparrots/`):
+Built 2026-12-26 10:31 UTC. The page code is in this folder (`theme/kadence-code/thegreyparrots/`):
 
 | What | File |
 |---|---|
@@ -8,24 +8,25 @@ Built 2026-12-26 09:53 UTC. The page code is in this folder (`theme/kadence-code
 | Mega menu code | `mega-menus/<name>.html` |
 | **Import file: settings + every page** | `thegreyparrots-import.json.gz` |
 | Page code, one file per page (the import already has it) | `<page>.html` |
-| Images for the Media Library (79) | `images/` |
+| Images for the Media Library (1) | `images/` |
 
 ## Updating the live site with the new service pages
-The live site already has the header, menu and footer, so only these steps are needed:
+The pictures on these pages are drawings in the theme (**The Grey Parrots Graphic** block), so there are no images to upload. The live site already has the logo, header, menu, footer and the four client screenshots.
 
-1. **Images**: Media → Add New → upload every file of `images/`. Keep the names.
-2. **Theme**: Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → **Replace current with uploaded**.
-3. **Settings**: Appearance → Customize → Website Brand → Import website settings → `thegreyparrots-import.json.gz` → Import. Leave every tick box **off**: your pages, menu and footer stay as they are.
-4. **Pages**: open each page → ⋮ → **Code editor** → select all, paste the file → **Exit code editor** → **Save**: `digital-growth.html`, `performance-marketing.html`, `social-media.html`, `fractional-cmo-services.html`, `website-design-development.html`, `ecommerce-service.html`, `integration-and-automation.html`, `care-growth.html`.
+1. **Theme**: Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → **Replace current with uploaded**.
+2. **Settings**: Appearance → Customize → Website Brand → Import website settings → `thegreyparrots-import.json.gz` → Import. Leave every tick box **off**: your pages, menu and footer stay as they are.
+3. **Pages**: open each page → ⋮ → **Code editor** → select all, paste the file → **Exit code editor** → **Save**: `digital-growth.html`, `performance-marketing.html`, `social-media.html`, `fractional-cmo-services.html`, `website-design-development.html`, `ecommerce-service.html`, `integration-and-automation.html`, `care-growth.html`.
 
-Do steps 2 to 4 in one go: after step 2 the old service pages have no design of their own until the new code is in.
+Do the three steps in one go: between step 1 and step 3 the service pages do not look right yet.
+
+To change a picture: click it in the editor and choose another graphic in the sidebar. Names: `icon-…` (icon tiles), `industry-…`, `<page>-problem-1` to `-3`, and `<page>-1` (the hero picture with its labels).
 
 The rest of this guide is for a new, empty WordPress.
 
 Do the steps in this order.
 
 ## 1. Upload the images
-The theme holds no images. Media → **Add New** → drag in every file of `images/` (79 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
+The theme holds no images. Media → **Add New** → drag in every file of `images/` (1 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
 
 SVG files upload only for administrators (the theme allows them for you).
 
@@ -128,15 +129,15 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 2 | About Us | `about-us` | `about-us.html` | 3 | 1 |
 | 3 | Blog | `blogs` | `blog.html` | 3 | 0 |
 | 4 | Book a Free Strategy Call | `book-strategy-call` | `book-strategy-call.html` | 2 | 0 |
-| 5 | Website Maintenance Services | `care-growth` | `care-growth.html` | 9 | 2 |
-| 6 | SEO & AI Search Services | `digital-growth` | `digital-growth.html` | 9 | 2 |
-| 7 | eCommerce Website Development | `ecommerce-service` | `ecommerce-service.html` | 9 | 2 |
-| 8 | Fractional CMO Services | `fractional-cmo-services` | `fractional-cmo-services.html` | 9 | 2 |
-| 9 | Business Process Automation & Integration | `integration-and-automation` | `integration-and-automation.html` | 9 | 2 |
-| 10 | Performance Marketing Services | `performance-marketing` | `performance-marketing.html` | 9 | 2 |
-| 11 | Social Media Management Services | `social-media` | `social-media.html` | 9 | 2 |
+| 5 | Website Maintenance Services | `care-growth` | `care-growth.html` | 9 | 22 |
+| 6 | SEO & AI Search Services | `digital-growth` | `digital-growth.html` | 9 | 22 |
+| 7 | eCommerce Website Development | `ecommerce-service` | `ecommerce-service.html` | 9 | 22 |
+| 8 | Fractional CMO Services | `fractional-cmo-services` | `fractional-cmo-services.html` | 9 | 20 |
+| 9 | Business Process Automation & Integration | `integration-and-automation` | `integration-and-automation.html` | 9 | 22 |
+| 10 | Performance Marketing Services | `performance-marketing` | `performance-marketing.html` | 9 | 22 |
+| 11 | Social Media Management Services | `social-media` | `social-media.html` | 9 | 22 |
 | 12 | Terms and Conditions | `terms-conditions` | `terms-conditions.html` | 3 | 0 |
-| 13 | Business Website Design & Development | `website-design-development` | `website-design-development.html` | 9 | 2 |
+| 13 | Business Website Design & Development | `website-design-development` | `website-design-development.html` | 9 | 22 |
 | 14 | Our Work | `works` | `work.html` | 5 | 1 |
 
 ## 10. Sections of every page (for reference)
@@ -181,12 +182,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Launch day isn’t the finish line. It’s day one. | `sp sp-hero` | `care-growth-1` | yes |
-| 2 | Most sites don’t break. They slowly decay. | `sp` | – | – |
-| 3 | Check it. Protect it. Grow it. | `sp sp-tint sp-process` | `care-growth-2` | yes |
-| 4 | Care keeps it safe. Growth makes it better. | `sp` | – | – |
+| 1 | Launch day isn’t the finish line. It’s day one. | `sp sp-hero` | `care-growth-hero`, `icon-database`, `icon-check` | yes |
+| 2 | Most sites don’t break. They slowly decay. | `sp` | `care-growth-problem-1`, `care-growth-problem-2`, `care-growth-problem-3` | – |
+| 3 | Check it. Protect it. Grow it. | `sp sp-tint sp-process` | `care-growth-1` | yes |
+| 4 | Care keeps it safe. Growth makes it better. | `sp` | `icon-store`, `icon-shield`, `icon-database`, `icon-sync`, `icon-speed`, `icon-search`, `icon-target`, `icon-growth`, `icon-document` | – |
 | 5 | Same website. Always improving. | `sp sp-tint` | – | – |
-| 6 | Built for businesses that rely on their site. | `sp` | – | – |
+| 6 | Built for businesses that rely on their site. | `sp` | `industry-ecommerce`, `industry-education`, `industry-professional-services`, `industry-healthcare`, `industry-manufacturing`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -195,12 +196,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Get found. Get chosen. | `sp sp-hero` | `digital-growth-1` | yes |
-| 2 | Customers are searching. They’re finding someone else. | `sp` | – | – |
-| 3 | Fix it. Feed it. Grow it. | `sp sp-tint sp-process` | `digital-growth-2` | yes |
-| 4 | Seen on Google. Cited by AI. | `sp` | – | – |
+| 1 | Get found. Get chosen. | `sp sp-hero` | `digital-growth-hero`, `icon-search`, `icon-spark` | yes |
+| 2 | Customers are searching. They’re finding someone else. | `sp` | `digital-growth-problem-1`, `digital-growth-problem-2`, `digital-growth-problem-3` | – |
+| 3 | Fix it. Feed it. Grow it. | `sp sp-tint sp-process` | `digital-growth-1` | yes |
+| 4 | Seen on Google. Cited by AI. | `sp` | `icon-code`, `icon-search`, `icon-document`, `icon-spark`, `icon-pin`, `icon-link`, `icon-pencil`, `icon-target`, `icon-chart` | – |
 | 5 | Same website. Found by more buyers. | `sp sp-tint` | – | – |
-| 6 | Built for businesses buyers search for. | `sp` | – | – |
+| 6 | Built for businesses buyers search for. | `sp` | `industry-education`, `industry-healthcare`, `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -209,12 +210,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Make it ridiculously easy to buy from you. | `sp sp-hero` | `ecommerce-service-1` | yes |
-| 2 | Shoppers want to buy. Your store gets in the way. | `sp` | – | – |
-| 3 | Map it. Build it. Sell more. | `sp sp-tint sp-process` | `ecommerce-service-2` | yes |
-| 4 | Everything to sell. Nothing to patch. | `sp` | – | – |
+| 1 | Make it ridiculously easy to buy from you. | `sp sp-hero` | `ecommerce-service-hero`, `icon-card`, `icon-truck` | yes |
+| 2 | Shoppers want to buy. Your store gets in the way. | `sp` | `ecommerce-service-problem-1`, `ecommerce-service-problem-2`, `ecommerce-service-problem-3` | – |
+| 3 | Map it. Build it. Sell more. | `sp sp-tint sp-process` | `ecommerce-service-1` | yes |
+| 4 | Everything to sell. Nothing to patch. | `sp` | `icon-cart`, `icon-pencil`, `icon-phone`, `icon-check`, `icon-card`, `icon-truck`, `icon-box`, `icon-team`, `icon-shield` | – |
 | 5 | Same traffic. More orders. | `sp sp-tint` | – | – |
-| 6 | Built for businesses that sell online. | `sp` | – | – |
+| 6 | Built for businesses that sell online. | `sp` | `industry-education`, `industry-healthcare`, `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -223,12 +224,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Not another agency. One owner for growth. | `sp sp-hero` | `fractional-cmo-services-1` | yes |
-| 2 | Marketing isn’t the problem. The growth system is. | `sp` | – | – |
-| 3 | Diagnose. Build. Scale what works. | `sp sp-tint sp-process` | `fractional-cmo-services-2` | yes |
-| 4 | Strategy to revenue. One accountable owner. | `sp` | – | – |
+| 1 | Not another agency. One owner for growth. | `sp sp-hero` | `fractional-cmo-services-hero`, `icon-target`, `icon-person` | yes |
+| 2 | Marketing isn’t the problem. The growth system is. | `sp` | `fractional-cmo-services-problem-1`, `fractional-cmo-services-problem-2`, `fractional-cmo-services-problem-3` | – |
+| 3 | Diagnose. Build. Scale what works. | `sp sp-tint sp-process` | `fractional-cmo-services-1` | yes |
+| 4 | Strategy to revenue. One accountable owner. | `sp` | `icon-target`, `icon-flow`, `icon-growth`, `icon-pencil`, `icon-megaphone`, `icon-person`, `icon-sync` | – |
 | 5 | Same budget. Predictable growth. | `sp sp-tint` | – | – |
-| 6 | Built for businesses ready to grow up. | `sp` | – | – |
+| 6 | Built for businesses ready to grow up. | `sp` | `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-education`, `industry-healthcare`, `industry-growing-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -237,12 +238,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Stop doing the same work twice. Let your systems talk. | `sp sp-hero` | `integration-and-automation-1` | yes |
-| 2 | Busywork looks harmless. It eats your week. | `sp` | – | – |
-| 3 | Map it. Connect it. Automate the rest. | `sp sp-tint sp-process` | `integration-and-automation-2` | yes |
-| 4 | Nine services. One connected business. | `sp` | – | – |
+| 1 | Stop doing the same work twice. Let your systems talk. | `sp sp-hero` | `integration-and-automation-hero`, `icon-cart`, `icon-receipt` | yes |
+| 2 | Busywork looks harmless. It eats your week. | `sp` | `integration-and-automation-problem-1`, `integration-and-automation-problem-2`, `integration-and-automation-problem-3` | – |
+| 3 | Map it. Connect it. Automate the rest. | `sp sp-tint sp-process` | `integration-and-automation-1` | yes |
+| 4 | Nine services. One connected business. | `sp` | `icon-person`, `icon-box`, `icon-cart`, `icon-card`, `icon-megaphone`, `icon-sync`, `icon-flow`, `icon-code`, `icon-chart` | – |
 | 5 | Same team. Less busywork. | `sp sp-tint` | – | – |
-| 6 | Built for businesses that juggle tools. | `sp` | – | – |
+| 6 | Built for businesses that juggle tools. | `sp` | `industry-education`, `industry-healthcare`, `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -251,12 +252,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Stop paying for clicks. Pay for customers. | `sp sp-hero` | `performance-marketing-1` | yes |
-| 2 | Clicks are cheap. Customers aren’t. | `sp` | – | – |
-| 3 | Target it. Track it. Scale what sells. | `sp sp-tint sp-process` | `performance-marketing-2` | yes |
-| 4 | Launch to optimise. All tracked. | `sp` | – | – |
+| 1 | Stop paying for clicks. Pay for customers. | `sp sp-hero` | `performance-marketing-hero`, `icon-megaphone`, `icon-person` | yes |
+| 2 | Clicks are cheap. Customers aren’t. | `sp` | `performance-marketing-problem-1`, `performance-marketing-problem-2`, `performance-marketing-problem-3` | – |
+| 3 | Target it. Track it. Scale what sells. | `sp sp-tint sp-process` | `performance-marketing-1` | yes |
+| 4 | Launch to optimise. All tracked. | `sp` | `icon-target`, `icon-megaphone`, `icon-store`, `icon-link`, `icon-flow`, `icon-document`, `icon-card`, `icon-sync`, `icon-growth` | – |
 | 5 | Same budget. More customers. | `sp sp-tint` | – | – |
-| 6 | Built for businesses ready to scale. | `sp` | – | – |
+| 6 | Built for businesses ready to scale. | `sp` | `industry-ecommerce`, `industry-education`, `industry-professional-services`, `industry-healthcare`, `industry-manufacturing`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -265,12 +266,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Stop hoping. Be unmissable. | `sp sp-hero` | `social-media-1` | yes |
-| 2 | Followers aren’t customers. Posting isn’t a plan. | `sp` | – | – |
-| 3 | Find your voice. Show up every week. | `sp sp-tint sp-process` | `social-media-2` | yes |
-| 4 | Strategy to posting. All handled. | `sp` | – | – |
+| 1 | Stop hoping. Be unmissable. | `sp sp-hero` | `social-media-hero`, `icon-person`, `icon-email` | yes |
+| 2 | Followers aren’t customers. Posting isn’t a plan. | `sp` | `social-media-problem-1`, `social-media-problem-2`, `social-media-problem-3` | – |
+| 3 | Find your voice. Show up every week. | `sp sp-tint sp-process` | `social-media-1` | yes |
+| 4 | Strategy to posting. All handled. | `sp` | `icon-target`, `icon-calendar`, `icon-pencil`, `icon-briefcase`, `icon-camera`, `icon-megaphone`, `icon-spark`, `icon-video`, `icon-document` | – |
 | 5 | Same business. Talked about. | `sp sp-tint` | – | – |
-| 6 | Built for businesses worth talking about. | `sp` | – | – |
+| 6 | Built for businesses worth talking about. | `sp` | `industry-education`, `industry-healthcare`, `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |
@@ -287,12 +288,12 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Make your website your best salesperson. | `sp sp-hero` | `website-design-development-1` | yes |
-| 2 | Most websites look fine. They just don’t sell. | `sp` | – | – |
-| 3 | Plan it. Build it. Launch it right. | `sp sp-tint sp-process` | `website-design-development-2` | yes |
-| 4 | Everything to launch. Nothing from a template. | `sp` | – | – |
+| 1 | Make your website your best salesperson. | `sp sp-hero` | `website-design-development-hero`, `icon-speed`, `icon-email` | yes |
+| 2 | Most websites look fine. They just don’t sell. | `sp` | `website-design-development-problem-1`, `website-design-development-problem-2`, `website-design-development-problem-3` | – |
+| 3 | Plan it. Build it. Launch it right. | `sp sp-tint sp-process` | `website-design-development-1` | yes |
+| 4 | Everything to launch. Nothing from a template. | `sp` | `icon-chat`, `icon-pencil`, `icon-spark`, `icon-phone`, `icon-email`, `icon-search`, `icon-chart`, `icon-team`, `icon-shield` | – |
 | 5 | Same business. Better first impression. | `sp sp-tint` | – | – |
-| 6 | Built for businesses that need enquiries. | `sp` | – | – |
+| 6 | Built for businesses that need enquiries. | `sp` | `industry-education`, `industry-healthcare`, `industry-manufacturing`, `industry-ecommerce`, `industry-professional-services`, `industry-local-businesses` | – |
 | 7 | What clients say. | `sp sp-tint` | – | – |
 | 8 | Questions, answered. | `sp` | – | – |
 | 9 | Less busywork. More business. | `final sp-final` | – | yes |

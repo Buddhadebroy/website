@@ -18,7 +18,7 @@ Every new page must look and behave like the homepage (`index.html`, v5). This f
 
 ## Service pages
 
-The 8 service pages (digital-growth, performance-marketing, social-media, fractional-cmo-services, website-design-development, ecommerce-service, integration-and-automation, care-growth) share one design: `assets/css/service.css` (classes `sp-*`, listed in `SERVICE` in `site.config.ts`). Sections, in order: hero, problem, process (a step shows its screen), services, outcomes, who, trust, faq, closing form. Images are in `assets/img/services/`. The hero picture and the process screens carry `data-graphic` and become Graphic blocks; everything else becomes Kadence blocks.
+The 8 service pages (digital-growth, performance-marketing, social-media, fractional-cmo-services, website-design-development, ecommerce-service, integration-and-automation, care-growth) share one design: `assets/css/service.css` (classes `sp-*`, listed in `SERVICE` in `site.config.ts`). Sections, in order: hero, problem, process (a step shows its screen), services, outcomes, who, trust, faq, closing form. The pictures are SVG drawings in the page (no image files): `icon-*`, `industry-*`, `<page>-hero`, `<page>-problem-1..3`. They, and the process screens, carry `data-graphic` and become Graphic blocks; only the four client screenshots are images (already on the live site); everything else becomes Kadence blocks.
 
 The header's dropdown keeps `data-mega="industries"`: it is the key the theme uses to find the live site's mega menu.
 
