@@ -22,7 +22,7 @@ Code: `footer-new.html` (the same as `patterns/footer.html` and the footer in th
 | Brand, Services, Company, Contact | Kadence Row Layout, Text (Adv) and Icon List |
 | Our products | Two Row Layouts of 4 Sections; each Section has the link. The logo is **The Grey Parrots Graphic** (`logo-multivendorx`, `logo-catalogx`, `logo-notifima`, `logo-vuloform`, `logo-vulomail`, `logo-vulopilot`, `logo-moowoodle`, `logo-learncommerce`) |
 | Large name | Text (Adv), class `tgpf-word` |
-| Small bar | Section with the copyright, the links and Social Icons |
+| Small bar | As on MultiVendorX: Section with the copyright, Privacy Policy, Support Policy, Terms & Condition and Social Icons. `/privacy-policy/` and `/support-policy/` must exist as pages on the site |
 
 To add a product, duplicate a product Section and change its logo, name, line and link. Colours, sizes and spacing are Kadence settings; the few rules Kadence has no setting for are in the footer Section's Custom CSS (`tgpf-*`), and the logo tile is `.pmark` in `brands/thegreyparrots/style.css`.
 
