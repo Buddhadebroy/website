@@ -15,6 +15,7 @@ export const SITE_PORTS: Record<string, number> = {
   vulolabs: 4108,
   vulomail: 4109,
   vulopilot: 4110,
+  techmonastic: 4111,
 };
 
 /** A site's local WordPress (npm run wp:<site>): its website port + 100, e.g. vulopilot 4110 → 4210. */
