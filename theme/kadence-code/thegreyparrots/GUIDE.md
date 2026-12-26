@@ -26,6 +26,20 @@ Code: `footer-new.html` (the same as `patterns/footer.html` and the footer in th
 
 To add a product, duplicate a product Section and change its logo, name, line and link. Colours, sizes and spacing are Kadence settings; the few rules Kadence has no setting for are in the footer Section's Custom CSS (`tgpf-*`), and the logo tile is `.pmark` in `brands/thegreyparrots/style.css`.
 
+## Privacy Policy and Support Policy pages
+The footer links to `/privacy-policy/` and `/support-policy/`. Both pages use the design of the Terms page (classes `tc-*`, `assets/css/pages/terms-conditions.css`), so the theme needs no new CSS. Everything is Kadence blocks: Row Layout, Section, Advanced Heading, Icon List and Advanced Button; the icons are **The Grey Parrots Icon** blocks. There are no images, graphics or forms.
+
+| Page | Slug | File |
+|---|---|---|
+| Privacy Policy | `privacy-policy` | `privacy-policy.html` |
+| Support Policy | `support-policy` | `support-policy.html` |
+
+To add them: Appearance → Customize → Website Brand → Import website settings → `thegreyparrots-import.json.gz`, tick only the box that **creates missing pages** → Import. Pages that exist already are not changed. The import also tells the theme which CSS the two pages load, so it is needed even if you paste the code by hand.
+
+**If a page named Privacy Policy exists already** (WordPress makes an empty draft with that name), the import leaves it alone: open that draft, paste `privacy-policy.html` in the Code editor and publish it.
+
+The text describes what the website does today (forms, chat, spam protection, plans). Have the owner check the promises before publishing, and change the date on the page when the text changes.
+
 ## Updating the live site with the new service pages
 The pictures on these pages are drawings in the theme (**The Grey Parrots Graphic** block), so there are no images to upload. The live site already has the logo, header, menu, footer and the four client screenshots.
 

@@ -28,6 +28,9 @@ const SERVICE = new Set([
   "website-design-development", "ecommerce-service", "integration-and-automation", "care-growth",
 ]);
 
+/** The legal pages share the design of the Terms page: assets/css/pages/terms-conditions.css (classes tc-*). */
+const LEGAL = new Set(["terms-conditions", "privacy-policy", "support-policy"]);
+
 export default defineSite({
   name: "The Grey Parrots",
   navKeys: [],
@@ -35,7 +38,7 @@ export default defineSite({
 
   render(page, ctx) {
     const css = `assets/css/pages/${page.src}.css`;
-    const pageCss = (SERVICE.has(page.src) ? ["assets/css/service.css"] : [css])
+    const pageCss = (SERVICE.has(page.src) ? ["assets/css/service.css"] : LEGAL.has(page.src) ? ["assets/css/pages/terms-conditions.css"] : [css])
       .filter((f) => existsSync(join(ctx.dir, f)))
       .map((f) => `<link rel="stylesheet" href="${f}?v=${ctx.ver(f)}">\n`)
       .join("");
