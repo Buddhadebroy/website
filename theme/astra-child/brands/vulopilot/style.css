@@ -426,13 +426,6 @@ body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--as
    but <style> before it); every other section keeps 2rem. Same height as on the site (144px). */
 body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:not(style, link, script) ~ *) > .kt-row-column-wrap { padding-top: 144px; }
 
-/* Docs: the article's text size (.single-docs li: 20px, light, !important) also reached the lists of the footer and the
-   header, so the footer links were too big and wrapped. They keep their own size. In the site layer, where that rule is
-   (an unlayered !important would lose to it). */
-@layer site {
-	body.single-docs :is(footer, #masthead) :is(li, p) { font-size: inherit !important; font-weight: inherit !important; line-height: inherit !important; }
-}
-
 /* Plain pages (Privacy, Support policy, search, 404 …): the same room under the header as the converted pages. */
 body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 144px; }
 

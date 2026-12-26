@@ -1,7 +1,8 @@
 <?php
 /**
  * BetterDocs: the documentation pages' style and script, the same for every brand, loaded on those pages only.
- * Everything for BetterDocs is in this folder (assets/betterdocs/): this file, betterdocs.css and betterdocs.js.
+ * Everything for BetterDocs is in this folder (assets/betterdocs/): this file, category.php,
+ * betterdocs.css and betterdocs.js.
  * Loaded by functions.php only when BetterDocs is active.
  * To remove it: delete that line and this folder.
  *

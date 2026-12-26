@@ -22,7 +22,7 @@ defined( 'ABSPATH' ) || exit;
 </svg>
 <div class="hub" aria-live="polite">
 <div class="hub-p on" data-i="0"><span class="hub-ic"><svg><use href="#i-search"/></svg></span><b>Diagnose</b><small>We report a ranked fix list</small><span class="lk-chip done">Finds all three leaks</span>
-<svg class="mini" viewBox="0 0 160 56"><g class="bars"><rect x="6" y="8" width="140" height="10" rx="5" fill="var(--kit-color-14)"/><rect x="6" y="24" width="104" height="10" rx="5" fill="var(--kit-color-19)"/><rect x="6" y="40" width="64" height="10" rx="5" fill="color-mix(in srgb, var(--kit-color-3) 68%, var(--ast-global-color-8))"/></g></svg></div>
+<svg class="mini" viewBox="0 0 160 56"><g class="bars"><rect x="6" y="8" width="140" height="10" rx="5" fill="var(--kit-color-14)"/><rect x="6" y="24" width="104" height="10" rx="5" fill="var(--kit-color-19)"/><rect x="6" y="40" width="64" height="10" rx="5" fill="color-mix(in srgb, var(--kit-color-5) 80%, var(--ast-global-color-1))"/></g></svg></div>
 <div class="hub-p" data-i="1"><span class="hub-ic"><svg><use href="#i-target"/></svg></span><b>Attract</b><small>We report qualified leads</small><span class="lk-chip">Plugs leak 01 · Ads</span>
 <svg class="mini" viewBox="0 0 160 56"><path class="ln" d="M4 50 L28 44 L52 46 L76 34 L100 30 L124 16 L156 6"/><circle class="dot" cx="156" cy="6" r="4"/></svg></div>
 <div class="hub-p" data-i="2"><span class="hub-ic"><svg><use href="#i-cursor"/></svg></span><b>Convert</b><small>We report conversion rate</small><span class="lk-chip">Plugs leak 02 · Website</span>

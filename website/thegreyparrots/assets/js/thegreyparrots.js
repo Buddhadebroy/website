@@ -179,4 +179,18 @@
 
   /* sticky nav */
   if(hdr){var stick=function(){hdr.classList.toggle('stuck',scrollY>40)};addEventListener('scroll',stick,{passive:true});stick()}
+
+  /* ---------- service pages: a process step shows its screen ---------- */
+  $$('.sp-process').forEach(function(s){
+    var steps=$$('.sp-step',s),screens=$$('.sp-screen',s);
+    function show(i){
+      steps.forEach(function(o,k){o.classList.toggle('on',k===i);o.setAttribute('aria-pressed',k===i)});
+      screens.forEach(function(c,k){c.classList.toggle('on',k===i)});
+    }
+    steps.forEach(function(b,i){
+      b.setAttribute('role','button');b.tabIndex=0;b.setAttribute('aria-pressed',i===0);
+      b.addEventListener('click',function(){show(i)});
+      b.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();show(i)}});
+    });
+  });
 })();

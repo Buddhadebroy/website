@@ -153,12 +153,26 @@ export class Tokenizer {
   private colorUse = new Map<string, number>();
   private cache = new Map<string, string>();
   private extras: { rgb: RGB; lab: RGB; name: string }[] = [];
+  /** Brand colours of the brand's last build that no colour of this build has taken yet. */
+  private known: { rgb: RGB; lab: RGB; name: string }[] = [];
+  private lastNumber = 0;
   private fontNames = new Map<string, string>();
   private fontStacks = new Map<string, Map<string, number>>();
   private familyUse = new Map<string, number>();
   private headingFamilies = new Set<string>();
 
-  constructor(palette: string[]) {
+  /**
+   * @param known the brand colours of the last build (data/tokens.json). A colour keeps its number, and new colours get
+   *   the next free ones: pages already published use these numbers.
+   */
+  constructor(palette: string[], known: Record<string, string> = {}) {
+    for (const [name, value] of Object.entries(known)) {
+      const n = Number(/^kit-color-(\d+)$/.exec(name)?.[1]);
+      const rgb = parse(value)?.slice(0, 3) as RGB | undefined;
+      if (!n || !rgb) continue;
+      this.known.push({ rgb, lab: lab(rgb), name });
+      this.lastNumber = Math.max(this.lastNumber, n);
+    }
     const pal = palette.map((c) => parse(c)!.slice(0, 3) as RGB);
     const v = (i: number) => `var(--ast-global-color-${i})`;
     const seen = new Set<string>();
@@ -181,6 +195,13 @@ export class Tokenizer {
     }
   }
 
+  /** The brand colour of the last build that looks the same (the closest one), if it is still free. */
+  private takeKnown(l: RGB) {
+    const near = this.known.filter((k) => dist(k.lab, l) <= CLOSE).sort((a, b) => dist(a.lab, l) - dist(b.lab, l))[0];
+    if (near) this.known.splice(this.known.indexOf(near), 1);
+    return near;
+  }
+
   /** The Customizer expression for an opaque colour. */
   private opaque(rgb: RGB): string {
     const key = hex(rgb);
@@ -199,7 +220,7 @@ export class Tokenizer {
       // A brand colour (one per group of colours the eye cannot tell apart).
       let extra = this.extras.find((e) => dist(e.lab, l) <= CLOSE);
       if (!extra) {
-        extra = { rgb, lab: l, name: `kit-color-${this.extras.length + 1}` };
+        extra = this.takeKnown(l) ?? { rgb, lab: l, name: `kit-color-${++this.lastNumber}` };
         this.extras.push(extra);
         // Its tints and shades (mixed with a palette colour) can stand for other colours too.
         const ev = `var(--${extra.name})`;
@@ -353,6 +374,9 @@ export class Tokenizer {
   /** The brand colours and fonts the Customizer section edits (data/tokens.json). */
   tokens(): Tokens {
     const fonts: Record<string, string> = {};
-    return { colors: Object.fromEntries(this.extras.map((e) => [e.name, hex(e.rgb)])), fonts };
+    // Also the colours only the last build used: a published page may still use them.
+    const number = (name: string) => Number(name.replace("kit-color-", ""));
+    const all = [...this.extras, ...this.known].sort((a, b) => number(a.name) - number(b.name));
+    return { colors: Object.fromEntries(all.map((e) => [e.name, hex(e.rgb)])), fonts };
   }
 }
