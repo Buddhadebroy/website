@@ -1,0 +1,112 @@
+/* Educube product page layout: hero, feature sections, steps, where it runs and pricing.
+   Linked by the Academy and Corporate Learning pages after educube.css.
+   The Campus page has the same rules inline. */
+
+/* The hero's floating cards reach past the edge on tablets */
+.ec-hero{overflow-x:clip}
+
+/* ---------- The product at a glance ---------- */
+.cp-all{padding:96px 0;background:radial-gradient(46% 80% at 92% 0%,rgba(255,108,48,.24),transparent 70%),var(--dc-dark);color:#fff}
+.cp-all-h{display:grid;grid-template-columns:1.1fr 1fr;gap:24px 64px;align-items:end;margin-bottom:52px}
+.cp-all .ec-h2{margin:0;font-size:clamp(36px,4.8vw,62px);line-height:1.03;letter-spacing:-.035em;color:#fff}
+.cp-all .ec-lead{margin:0 0 22px;color:#cbd5e1}
+.cp-tools{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin:0;padding:0;list-style:none}
+.cp-tools a{display:flex;flex-direction:column;height:100%;padding:22px 20px 20px;border-radius:18px;background:#17172f;color:#fff;transition:transform .2s,background .2s,color .2s}
+.cp-tools svg{margin-bottom:30px;color:#ff8f5a}
+.cp-tools b{font-size:18px;font-weight:700;line-height:1.25}
+.cp-tools span{margin-top:4px;font-size:14.5px;line-height:1.45;color:#b6c0d3}
+.cp-tools a:hover{transform:translateY(-4px);background:#ff6c30;color:#0f172a}
+.cp-tools a:hover svg,.cp-tools a:hover span{color:#0f172a}
+.cp-tools a:focus-visible{outline:3px solid #fff;outline-offset:3px}
+
+/* ---------- Features: the heading stays in view while its details scroll ---------- */
+.cp-svc{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;color:color-mix(in srgb,var(--gc) 70%,#0f172a);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.cp-svc:hover{color:var(--ink)}
+.cp-fts{padding:40px 0 96px;background:#fff}
+.cp-ft{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:28px 64px;align-items:start;padding:72px 0;scroll-margin-top:10px}
+.cp-ft+.cp-ft{border-top:1px solid #e6eaf0}
+.cp-ft-l{position:sticky;top:120px}
+.cp-ft-h .ec-grp-ic{--gc:#ff6c30;width:54px;height:54px;border-radius:15px;box-shadow:none}
+.cp-ft h2{margin-top:18px;font-size:clamp(28px,2.8vw,38px);font-weight:700;line-height:1.1;letter-spacing:-.03em;color:var(--ink)}
+.cp-ft-p{margin-top:12px;font-size:17.5px;line-height:1.6;color:#475569}
+.cp-ft-r{display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.cp-ft .ec-g{padding:48px 40px 34px}
+.cp-ft .sh{width:100%}
+.cp-it{display:grid;grid-template-columns:1fr 1fr;gap:22px 36px;margin:16px 0 0;padding:0;list-style:none}
+.cp-it li{font-size:16px;line-height:1.5;color:#475569}
+.cp-it b{display:block;font-size:17.5px;font-weight:700;color:var(--ink)}
+.cp-fts .ec-next{margin-top:8px}
+
+/* ---------- Standard LMS features: one line each ---------- */
+#standard .ec-all{gap:20px}
+#standard .ec-all>div{padding:26px 20px 28px}
+#standard .ec-all h3{font-size:20px}
+#standard .ec-all ul{gap:14px;margin-top:20px}
+#standard .ec-all li{align-items:center;font-size:16.5px;font-weight:700;line-height:1.3;white-space:nowrap;color:var(--ink)}
+#standard .ec-all li::before{margin:0;width:20px;height:20px;background-size:100%}
+@media (max-width:1220px){#standard .ec-all{grid-template-columns:1fr 1fr}}
+@media (max-width:640px){#standard .ec-all{grid-template-columns:1fr;gap:12px}}
+
+/* ---------- How it works: your part above, DualCube's part below ---------- */
+.cp-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin:0;padding:0;list-style:none}
+.cp-steps li{display:flex;flex-direction:column;overflow:hidden;border:1px solid #e6eaf0;border-radius:22px;background:#fff}
+.cp-steps li>div{padding:26px 28px}
+.cp-steps .n{display:block;font-size:46px;font-weight:800;line-height:1;letter-spacing:-.04em;color:#ff6c30}
+.cp-steps h3{margin-top:12px;font-size:23px;font-weight:700;letter-spacing:-.02em;color:var(--ink)}
+.cp-steps p{margin-top:6px;font-size:16px;line-height:1.55;color:#475569}
+.cp-steps .we{flex:1;display:flex;flex-direction:column;background:#fff4ee}
+.cp-steps .we b{font-size:15px;font-weight:700;color:#c2410c}
+.cp-steps .cp-svc{--gc:#ea580c;margin-top:auto;padding-top:10px}
+
+/* ---------- Where it runs ---------- */
+.cp-band{background:var(--nv);color:#fff;padding:96px 0}
+.cp-band .ec-h2{color:#fff}
+.cp-band .ec-lead{color:#cbd5e1}
+.cp-band-in{display:grid;grid-template-columns:1fr 1.25fr;gap:40px 64px;align-items:center}
+.cp-band .ec-h2{margin-top:0;font-size:clamp(34px,4.2vw,54px);line-height:1.06;letter-spacing:-.03em}
+.cp-where{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cp-where>div{padding:28px;border-radius:20px;background:#fff;color:var(--ink)}
+.cp-where .ui-ic{width:46px;height:46px;border-radius:13px}.cp-where .ui-ic svg{width:24px;height:24px}
+.cp-where h3{margin-top:18px;font-size:21px;font-weight:700;color:var(--ink)}
+.cp-where p{margin-top:6px;font-size:15.5px;line-height:1.55;color:#475569}
+.cp-where a{--gc:#ea580c;margin-top:8px}
+.cp-keep{display:grid;grid-template-columns:repeat(4,1fr);gap:24px 32px;margin:56px 0 0;padding:0;list-style:none}
+.cp-keep li{padding-top:16px;border-top:1px solid #3b4d6f;font-size:15px;line-height:1.55;color:#cbd5e1}
+.cp-keep b{display:block;margin-bottom:2px;font-size:17px;color:#fff}
+
+/* ---------- Small heading for the other plans ---------- */
+.cp-oth{display:grid;grid-template-columns:1fr 2fr;gap:24px 48px;align-items:center}
+.cp-oth h2{font-size:clamp(24px,2.2vw,30px);font-weight:700;letter-spacing:-.02em}
+.cp-oth .ec-other{max-width:none;margin:0;width:100%}
+
+@media (max-width:1000px){
+  /* One column: the name becomes a bar under the site header */
+  .cp-ft{display:block;padding:44px 0}
+  .cp-ft-l{display:contents}
+  .cp-ft-h{position:sticky;top:var(--cp-top,80px);z-index:5;display:flex;align-items:center;gap:12px;margin:0 -24px;padding:12px 24px;background:#fff;border-bottom:1px solid #e6eaf0;box-shadow:0 -40px 0 #fff,0 -80px 0 #fff}
+  .cp-ft+.cp-ft{border-top:0}
+  .cp-ft-h .ec-grp-ic{width:40px;height:40px;border-radius:12px}.cp-ft-h svg{width:22px;height:22px}
+  .cp-ft h2{margin:0;font-size:22px;letter-spacing:-.02em}
+  .cp-ft-p{margin:18px 0 22px}
+  .cp-all-h{grid-template-columns:1fr}
+  .cp-tools{grid-template-columns:repeat(2,1fr)}
+  .cp-band-in,.cp-oth{grid-template-columns:1fr}
+  .cp-steps{grid-template-columns:1fr}
+  .cp-keep{grid-template-columns:1fr 1fr}
+}
+@media (max-width:760px){
+  .cp-ft .ec-g{padding:24px 18px}
+  .cp-it{gap:18px}
+  .cp-all{padding:72px 0}
+  .cp-tools{gap:10px}.cp-tools a{padding:16px}.cp-tools svg{margin-bottom:18px}.cp-tools b{font-size:16.5px}
+  .cp-band{padding:72px 0}
+  .cp-where{grid-template-columns:1fr}
+}
+@media (max-width:560px){.cp-it{grid-template-columns:1fr}}
+@media (max-width:480px){.cp-keep{grid-template-columns:1fr;gap:16px}}
+/* Phones: keep the main screen in each picture and drop the small cards stacked under it */
+@media (max-width:480px){
+  .cp-ft .sh-fl:not(.sh-alert):not(.sh-verify),.cp-ft .sh-phone{display:none}
+  .cp-ft .sh-verify{margin-top:12px}
+  .cp-steps li>div{padding:22px}
+}
