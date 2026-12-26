@@ -92,3 +92,18 @@
 /* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
    Rows use it for top and bottom padding, so one value gives every section 2rem. */
 :root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/*
+ * Service pages (.sp-final): the closing form as in their design. The fields are the VuloForm plugin's, so the website's
+ * CSS (service.css) cannot style them: choices as boxes with a tick, two in a row, and no line before the sub text.
+ */
+.sp-final .final-box.final-box .fin-sub::before { content: none; }
+.thegreyparrots-site .sp-final .vuloform-wrap { --vf-label-size: 16px; --vf-radius: 10px; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-label { grid-column: 1 / -1; margin-bottom: 0; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 12px; border-width: 1px; border-radius: 10px; background: var(--vf-bg); font-size: 15px; font-weight: 600; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice input { position: static; flex: none; width: 18px; height: 18px; margin: 0; opacity: 1; accent-color: var(--ast-global-color-0); }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice:has(input:checked) { background: color-mix(in srgb, var(--ast-global-color-0) 10%, var(--ast-global-color-4)); }
+
+/* "Without us / With us" lists: the round icon is the drawing itself (service.css), so Kadence's box adds no padding. */
+.sp-vs .kt-svg-icon-list-item-wrap .kt-svg-icon-list-single { padding: 0 !important; }

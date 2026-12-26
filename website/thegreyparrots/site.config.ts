@@ -22,6 +22,12 @@ function pages(ctx: SiteContext): Page[] {
     .map((p) => p.page);
 }
 
+/** The 8 service pages share one design: assets/css/service.css (classes sp-*). */
+const SERVICE = new Set([
+  "digital-growth", "performance-marketing", "social-media", "fractional-cmo-services",
+  "website-design-development", "ecommerce-service", "integration-and-automation", "care-growth",
+]);
+
 export default defineSite({
   name: "The Grey Parrots",
   navKeys: [],
@@ -29,7 +35,10 @@ export default defineSite({
 
   render(page, ctx) {
     const css = `assets/css/pages/${page.src}.css`;
-    const pageCss = existsSync(join(ctx.dir, css)) ? `<link rel="stylesheet" href="${css}?v=${ctx.ver(css)}">\n` : "";
+    const pageCss = (SERVICE.has(page.src) ? ["assets/css/service.css"] : [css])
+      .filter((f) => existsSync(join(ctx.dir, f)))
+      .map((f) => `<link rel="stylesheet" href="${f}?v=${ctx.ver(f)}">\n`)
+      .join("");
     const head = ctx.exists(`pages/${page.src}.head.html`) ? ctx.read(`pages/${page.src}.head.html`) : "";
     return `<!DOCTYPE html>
 <html lang="en">
@@ -58,11 +67,9 @@ ${ctx.read("footer.html")}
   },
 
   // Illustrations that become their own block when the theme is built: the home hero parrot, mobile bird,
-  // leak-detector funnel, engine wheel, industry before/after visuals and closing parrot, and every page's hero visual.
-  graphics: [
-    ".stage-wrap", ".bird-m", ".pipe-card", ".fw", ".bxv", ".landing",
-    ".abt", ".cgx", ".dg", ".ec", ".sx", ".pmx", ".so", ".wx", ".wk-stack",
-  ],
+  // leak-detector funnel, engine wheel, industry before/after visuals and closing parrot, and a page's hero visual.
+  // The service pages' charts and website preview carry data-graphic; everything else on them is Kadence blocks.
+  graphics: [".stage-wrap", ".bird-m", ".pipe-card", ".fw", ".bxv", ".landing", ".abt", ".wk-stack"],
 
   // Blog cards → Kadence Posts (the site's posts, newest first).
   posts: { blog: [".bl-grid"] },
@@ -77,6 +84,12 @@ ${ctx.read("footer.html")}
     shareSections: false,
     // Images already in the live site's Media Library: used from there, not uploaded again.
     media: { "assets/img/parrot.png": "https://thegreyparrots.com/wp-content/uploads/2026/08/parrot1.png" },
+    // The live site's VuloForm forms: 1 = Book a strategy call, 2 = the closing "What should we fix first?" form.
+    forms: {
+      "book-strategy-call": 1, home: 2, "about-us": 2, blog: 2, work: 2, "digital-growth": 2, "performance-marketing": 2,
+      "social-media": 2, "fractional-cmo-services": 2, "website-design-development": 2, "ecommerce-service": 2,
+      "integration-and-automation": 2, "care-growth": 2,
+    },
     // The live site's addresses: the blog list is /blogs/.
     slugs: { blog: "blogs", work: "works" },
     // The old single-file draft kept in the folder; not a page of the site.

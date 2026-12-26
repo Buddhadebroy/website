@@ -1,6 +1,6 @@
 # The Grey Parrots: install guide
 
-Built 2026-12-08 14:36 UTC. The page code is in this folder (`theme/kadence-code/thegreyparrots/`):
+Built 2026-12-26 09:53 UTC. The page code is in this folder (`theme/kadence-code/thegreyparrots/`):
 
 | What | File |
 |---|---|
@@ -8,12 +8,24 @@ Built 2026-12-08 14:36 UTC. The page code is in this folder (`theme/kadence-code
 | Mega menu code | `mega-menus/<name>.html` |
 | **Import file: settings + every page** | `thegreyparrots-import.json.gz` |
 | Page code, one file per page (the import already has it) | `<page>.html` |
-| Images for the Media Library (1) | `images/` |
+| Images for the Media Library (79) | `images/` |
+
+## Updating the live site with the new service pages
+The live site already has the header, menu and footer, so only these steps are needed:
+
+1. **Images**: Media → Add New → upload every file of `images/`. Keep the names.
+2. **Theme**: Appearance → Themes → Add New → Upload Theme → `astra-child.zip` → **Replace current with uploaded**.
+3. **Settings**: Appearance → Customize → Website Brand → Import website settings → `thegreyparrots-import.json.gz` → Import. Leave every tick box **off**: your pages, menu and footer stay as they are.
+4. **Pages**: open each page → ⋮ → **Code editor** → select all, paste the file → **Exit code editor** → **Save**: `digital-growth.html`, `performance-marketing.html`, `social-media.html`, `fractional-cmo-services.html`, `website-design-development.html`, `ecommerce-service.html`, `integration-and-automation.html`, `care-growth.html`.
+
+Do steps 2 to 4 in one go: after step 2 the old service pages have no design of their own until the new code is in.
+
+The rest of this guide is for a new, empty WordPress.
 
 Do the steps in this order.
 
 ## 1. Upload the images
-The theme holds no images. Media → **Add New** → drag in every file of `images/` (1 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
+The theme holds no images. Media → **Add New** → drag in every file of `images/` (79 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
 
 SVG files upload only for administrators (the theme allows them for you).
 
@@ -31,6 +43,8 @@ The mega menu and menu steps below are only needed if you build them by hand ins
 
 The import fills in the header for you: logo, top bar, buttons, colours and heights (Appearance → Customize → Header Builder), and creates the footer. Change them there any time.
 
+**Popups** are in Appearance → **Popups** (after Mega Menus): build one with blocks and choose in **Popup settings** which pages show it, when it opens (the visitor is about to leave, a button with the popup's link, after some seconds) and when it comes back after closing (every visit, after 24 hours, never).
+
 **Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.
 
 It also creates **1 shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these.
@@ -47,7 +61,7 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 
 | # | Title | File |
 |---|---|---|
-| 1 | **Industries** | `mega-menus/industries.html` |
+| 1 | **Offerings** | `mega-menus/industries.html` |
 
 ## 6. Menu
 1. Appearance → Menus → **create a new menu** → name: **The Grey Parrots Menu** → Create Menu.
@@ -57,20 +71,19 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 
 | # | Link Text | URL | Sub item of | Mega menu |
 |---|---|---|---|---|
-| 1 | **How we work** | `./#how` | – | – |
-| 2 | **Industries** | `#` | – | Industries |
-| 3 | Integration and Automation | `/integration-and-automation/` | Industries | – |
-| 4 | eCommerce Services | `/ecommerce-service/` | Industries | – |
-| 5 | Social Media | `/social-media/` | Industries | – |
-| 6 | Fractional CMO | `/fractional-cmo-services/` | Industries | – |
-| 7 | Website Design &amp; Development | `/website-design-development/` | Industries | – |
-| 8 | Digital Growth | `/digital-growth/` | Industries | – |
-| 9 | Performance Marketing | `/performance-marketing/` | Industries | – |
-| 10 | Care &amp; Growth | `/care-growth/` | Industries | – |
-| 11 | Let’s Work Together | `https://thegreyparrots.com/contact-us/` | Industries | – |
-| 12 | **Work** | `/works/` | – | – |
-| 13 | **Blog** | `/blogs/` | – | – |
-| 14 | **About** | `/about-us/` | – | – |
+| 1 | **Our Work** | `/works/` | – | – |
+| 2 | **Offerings** | `#` | – | Offerings |
+| 3 | Integration and Automation | `/integration-and-automation/` | Offerings | – |
+| 4 | eCommerce Services | `/ecommerce-service/` | Offerings | – |
+| 5 | Social Media | `/social-media/` | Offerings | – |
+| 6 | Fractional CMO | `/fractional-cmo-services/` | Offerings | – |
+| 7 | Website Design &amp; Development | `/website-design-development/` | Offerings | – |
+| 8 | Digital Growth | `/digital-growth/` | Offerings | – |
+| 9 | Performance Marketing | `/performance-marketing/` | Offerings | – |
+| 10 | Care &amp; Growth | `/care-growth/` | Offerings | – |
+| 11 | Let’s Work Together | `https://thegreyparrots.com/contact-us/` | Offerings | – |
+| 12 | **Blog** | `/blogs/` | – | – |
+| 13 | **About Us** | `/about-us/` | – | – |
 
 On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.
 
@@ -84,24 +97,23 @@ For each row: Posts → Add New → **title** → ⋮ menu → **Code editor** �
 | Everyone told you to “be on social media.” Nobody told you which one actually works for you. | Social media | `posts/blog-perfect-social-media-channel.html` |
 
 ## 8. Forms (VuloForm)
-Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form. The form design is the theme's `assets/vuloform/vuloform.css`, section **thegreyparrots** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
+Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **thegreyparrots** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
 
-| Where | VuloForm blocks |
-|---|---|
-| The Grey Parrots | 1 |
-| About Us | 1 |
-| Blog | 1 |
-| Book a Free Strategy Call | 1 |
-| Website Care & Growth Plans | 1 |
-| Digital Growth | 1 |
-| eCommerce Store Design & Development | 1 |
-| Fractional CMO Services | 1 |
-| Integration & Automation Services | 1 |
-| Performance Marketing | 1 |
-| Social Media Marketing & Management | 1 |
-| Website Design & Development | 1 |
-| Our Work | 1 |
-| Footer | 1 |
+| Where | VuloForm blocks | Form |
+|---|---|---|
+| The Grey Parrots | 1 | `[vuloform id="2"]` |
+| About Us | 1 | `[vuloform id="2"]` |
+| Blog | 1 | `[vuloform id="2"]` |
+| Book a Free Strategy Call | 1 | `[vuloform id="1"]` |
+| Website Maintenance Services | 1 | `[vuloform id="2"]` |
+| SEO & AI Search Services | 1 | `[vuloform id="2"]` |
+| eCommerce Website Development | 1 | `[vuloform id="2"]` |
+| Fractional CMO Services | 1 | `[vuloform id="2"]` |
+| Business Process Automation & Integration | 1 | `[vuloform id="2"]` |
+| Performance Marketing Services | 1 | `[vuloform id="2"]` |
+| Social Media Management Services | 1 | `[vuloform id="2"]` |
+| Business Website Design & Development | 1 | `[vuloform id="2"]` |
+| Our Work | 1 | `[vuloform id="2"]` |
 
 ## 9. Pages, one by one
 For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.
@@ -116,15 +128,15 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 2 | About Us | `about-us` | `about-us.html` | 3 | 1 |
 | 3 | Blog | `blogs` | `blog.html` | 3 | 0 |
 | 4 | Book a Free Strategy Call | `book-strategy-call` | `book-strategy-call.html` | 2 | 0 |
-| 5 | Website Care & Growth Plans | `care-growth` | `care-growth.html` | 4 | 1 |
-| 6 | Digital Growth | `digital-growth` | `digital-growth.html` | 4 | 1 |
-| 7 | eCommerce Store Design & Development | `ecommerce-service` | `ecommerce-service.html` | 4 | 1 |
-| 8 | Fractional CMO Services | `fractional-cmo-services` | `fractional-cmo-services.html` | 4 | 1 |
-| 9 | Integration & Automation Services | `integration-and-automation` | `integration-and-automation.html` | 4 | 1 |
-| 10 | Performance Marketing | `performance-marketing` | `performance-marketing.html` | 4 | 1 |
-| 11 | Social Media Marketing & Management | `social-media` | `social-media.html` | 4 | 1 |
+| 5 | Website Maintenance Services | `care-growth` | `care-growth.html` | 9 | 2 |
+| 6 | SEO & AI Search Services | `digital-growth` | `digital-growth.html` | 9 | 2 |
+| 7 | eCommerce Website Development | `ecommerce-service` | `ecommerce-service.html` | 9 | 2 |
+| 8 | Fractional CMO Services | `fractional-cmo-services` | `fractional-cmo-services.html` | 9 | 2 |
+| 9 | Business Process Automation & Integration | `integration-and-automation` | `integration-and-automation.html` | 9 | 2 |
+| 10 | Performance Marketing Services | `performance-marketing` | `performance-marketing.html` | 9 | 2 |
+| 11 | Social Media Management Services | `social-media` | `social-media.html` | 9 | 2 |
 | 12 | Terms and Conditions | `terms-conditions` | `terms-conditions.html` | 3 | 0 |
-| 13 | Website Design & Development | `website-design-development` | `website-design-development.html` | 4 | 1 |
+| 13 | Business Website Design & Development | `website-design-development` | `website-design-development.html` | 9 | 2 |
 | 14 | Our Work | `works` | `work.html` | 5 | 1 |
 
 ## 10. Sections of every page (for reference)
@@ -140,7 +152,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 4 | Five stages. Every leak plugged. | `fw-sec` | `home-5` | yes |
 | 5 | Three industries. Same leaks, fixed. | `bx` | `home-6`, `home-7`, `home-8` | yes |
 | 6 | What clients say. | `ind` | – | yes |
-| 7 | Stop the leaks. Own your market. | `final` | `home-9` | yes |
+| 7 | Less busywork. More business. | `final` | `home-9` | yes |
 
 ### About Us (`about-us`)
 
@@ -156,7 +168,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | Growth notes. No fluff. | `hero bl-hero` | – | yes |
 | 2 | Read it. Use it. Grow with it. | `bl` | – | – |
-| 3 | Enough reading. Let’s fix it. | `final` | – | yes |
+| 3 | Less busywork. More business. | `final` | – | yes |
 
 ### Book a Free Strategy Call (`book-strategy-call`)
 
@@ -165,68 +177,103 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Let’s talk about what’s achievable. | `v3` | – | yes |
 | 2 | What clients say. | `ind` | – | yes |
 
-### Website Care & Growth Plans (`care-growth`)
+### Website Maintenance Services (`care-growth`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Launch day isn’t the finish line. It’s day one. | `v3` | `care-growth-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Keep it safe. Keep it growing. | `final` | – | yes |
+| 1 | Launch day isn’t the finish line. It’s day one. | `sp sp-hero` | `care-growth-1` | yes |
+| 2 | Most sites don’t break. They slowly decay. | `sp` | – | – |
+| 3 | Check it. Protect it. Grow it. | `sp sp-tint sp-process` | `care-growth-2` | yes |
+| 4 | Care keeps it safe. Growth makes it better. | `sp` | – | – |
+| 5 | Same website. Always improving. | `sp sp-tint` | – | – |
+| 6 | Built for businesses that rely on their site. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
-### Digital Growth (`digital-growth`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Get found. Get chosen. | `v3` | `digital-growth-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Stop hiding. Start ranking. | `final` | – | yes |
-
-### eCommerce Store Design & Development (`ecommerce-service`)
+### SEO & AI Search Services (`digital-growth`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Make it ridiculously easy to buy from you. | `v3` | `ecommerce-service-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Fewer steps. More sales. | `final` | – | yes |
+| 1 | Get found. Get chosen. | `sp sp-hero` | `digital-growth-1` | yes |
+| 2 | Customers are searching. They’re finding someone else. | `sp` | – | – |
+| 3 | Fix it. Feed it. Grow it. | `sp sp-tint sp-process` | `digital-growth-2` | yes |
+| 4 | Seen on Google. Cited by AI. | `sp` | – | – |
+| 5 | Same website. Found by more buyers. | `sp sp-tint` | – | – |
+| 6 | Built for businesses buyers search for. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
+
+### eCommerce Website Development (`ecommerce-service`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Make it ridiculously easy to buy from you. | `sp sp-hero` | `ecommerce-service-1` | yes |
+| 2 | Shoppers want to buy. Your store gets in the way. | `sp` | – | – |
+| 3 | Map it. Build it. Sell more. | `sp sp-tint sp-process` | `ecommerce-service-2` | yes |
+| 4 | Everything to sell. Nothing to patch. | `sp` | – | – |
+| 5 | Same traffic. More orders. | `sp sp-tint` | – | – |
+| 6 | Built for businesses that sell online. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
 ### Fractional CMO Services (`fractional-cmo-services`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Not another agency. One owner for growth. | `v3` | `fractional-cmo-services-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Stop guessing. Start growing. | `final` | – | yes |
+| 1 | Not another agency. One owner for growth. | `sp sp-hero` | `fractional-cmo-services-1` | yes |
+| 2 | Marketing isn’t the problem. The growth system is. | `sp` | – | – |
+| 3 | Diagnose. Build. Scale what works. | `sp sp-tint sp-process` | `fractional-cmo-services-2` | yes |
+| 4 | Strategy to revenue. One accountable owner. | `sp` | – | – |
+| 5 | Same budget. Predictable growth. | `sp sp-tint` | – | – |
+| 6 | Built for businesses ready to grow up. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
-### Integration & Automation Services (`integration-and-automation`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Stop doing the same work twice. Let your systems talk. | `v3` | `integration-and-automation-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Less busywork. More business. | `final` | – | yes |
-
-### Performance Marketing (`performance-marketing`)
+### Business Process Automation & Integration (`integration-and-automation`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Stop paying for clicks. Pay for customers. | `v3` | `performance-marketing-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Less waste. More customers. | `final` | – | yes |
+| 1 | Stop doing the same work twice. Let your systems talk. | `sp sp-hero` | `integration-and-automation-1` | yes |
+| 2 | Busywork looks harmless. It eats your week. | `sp` | – | – |
+| 3 | Map it. Connect it. Automate the rest. | `sp sp-tint sp-process` | `integration-and-automation-2` | yes |
+| 4 | Nine services. One connected business. | `sp` | – | – |
+| 5 | Same team. Less busywork. | `sp sp-tint` | – | – |
+| 6 | Built for businesses that juggle tools. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
-### Social Media Marketing & Management (`social-media`)
+### Performance Marketing Services (`performance-marketing`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Stop hoping. Be unmissable. | `v3` | `social-media-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Stop posting. Start being heard. | `final` | – | yes |
+| 1 | Stop paying for clicks. Pay for customers. | `sp sp-hero` | `performance-marketing-1` | yes |
+| 2 | Clicks are cheap. Customers aren’t. | `sp` | – | – |
+| 3 | Target it. Track it. Scale what sells. | `sp sp-tint sp-process` | `performance-marketing-2` | yes |
+| 4 | Launch to optimise. All tracked. | `sp` | – | – |
+| 5 | Same budget. More customers. | `sp sp-tint` | – | – |
+| 6 | Built for businesses ready to scale. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
+
+### Social Media Management Services (`social-media`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Stop hoping. Be unmissable. | `sp sp-hero` | `social-media-1` | yes |
+| 2 | Followers aren’t customers. Posting isn’t a plan. | `sp` | – | – |
+| 3 | Find your voice. Show up every week. | `sp sp-tint sp-process` | `social-media-2` | yes |
+| 4 | Strategy to posting. All handled. | `sp` | – | – |
+| 5 | Same business. Talked about. | `sp sp-tint` | – | – |
+| 6 | Built for businesses worth talking about. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
 ### Terms and Conditions (`terms-conditions`)
 
@@ -236,14 +283,19 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | At a glance | `tc-glance` | – | – |
 | 3 | A–Z Definitions | `tc-main` | – | – |
 
-### Website Design & Development (`website-design-development`)
+### Business Website Design & Development (`website-design-development`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Make your website your best salesperson. | `v3` | `website-design-development-1` | yes |
-| 2 | What clients say. | `ind` | – | yes |
-| 3 | Questions, answered. | – | – | – |
-| 4 | Look better. Sell more. | `final` | – | yes |
+| 1 | Make your website your best salesperson. | `sp sp-hero` | `website-design-development-1` | yes |
+| 2 | Most websites look fine. They just don’t sell. | `sp` | – | – |
+| 3 | Plan it. Build it. Launch it right. | `sp sp-tint sp-process` | `website-design-development-2` | yes |
+| 4 | Everything to launch. Nothing from a template. | `sp` | – | – |
+| 5 | Same business. Better first impression. | `sp sp-tint` | – | – |
+| 6 | Built for businesses that need enquiries. | `sp` | – | – |
+| 7 | What clients say. | `sp sp-tint` | – | – |
+| 8 | Questions, answered. | `sp` | – | – |
+| 9 | Less busywork. More business. | `final sp-final` | – | yes |
 
 ### Our Work (`works`)
 
@@ -253,4 +305,4 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Real websites. Measured results. | `paper` | – | – |
 | 3 | Social media work. Made to stop the scroll. | – | – | – |
 | 4 | What to expect. Every project. | `paper` | – | – |
-| 5 | You’re next. Let’s build it. | `final` | – | yes |
+| 5 | Less busywork. More business. | `final` | – | yes |

@@ -113,7 +113,9 @@ function writeSvgs(stage: string, kadence: KadenceResult) {
  * and each font stack a font setting. data/tokens.json holds the brand colours and fonts the Customizer edits.
  */
 function tokenize(site: string, stage: string, pdir: string, palette: string[], fontFiles: Map<string, string>, configuredPrimary?: string, graphics: { html: string }[] = []) {
-  const tok = new Tokenizer(palette);
+  // The last build's brand colours (still in .build/data): they keep their numbers.
+  const last = join(buildDir(site), "data", "tokens.json");
+  const tok = new Tokenizer(palette, existsSync(last) ? (JSON.parse(readFileSync(last, "utf8")) as { colors?: Record<string, string> }).colors : {});
   const css = walk(join(stage, "assets")).filter((f) => f.endsWith(".css"));
   const html = [pdir, join(DIST, site)].filter(existsSync).flatMap((d) => walk(d)).filter((f) => f.endsWith(".html") && !f.includes("/.build/"));
   const sources = new Map(css.map((f) => [f, readFileSync(f, "utf8")]));

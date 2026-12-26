@@ -50,6 +50,7 @@ brands/<slug>/         brand.json (label, prefix) — generated: assets/ — opt
                        lazy-loaded, plugin CSS loaded without blocking)
                        blog posts, blog lists and docs pages are shared for every brand, converted or not
                        (templates/, assets/single-post/, assets/betterdocs/): never in a brand folder
+                       (a docs category page: assets/betterdocs/category.php, in place of BetterDocs' layouts)
                        a post's body: one common structure for every brand (Kadence headings, Sections, Row
                        Layouts, buttons; core text, lists, tables; the VuloPilot FAQ block) + the b-* classes,
                        styled only by assets/single-post/single-post.css (tools/blog/: Markdown builder, converter)

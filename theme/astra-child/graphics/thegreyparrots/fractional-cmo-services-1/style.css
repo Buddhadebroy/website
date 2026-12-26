@@ -1,0 +1,28 @@
+@layer site {
+.sp-vis{position:relative;display:grid;place-items:center;aspect-ratio:1240/980}
+.sp-3d{width:104%;max-width:none;height:auto;filter:drop-shadow(0 34px 30px color-mix(in srgb, var(--kit-color-22) 16%, transparent));animation:spBob 7s ease-in-out infinite}
+.sp-chip{position:absolute;display:flex;align-items:center;gap:10px;padding:9px 20px 9px 10px;border:1px solid var(--sp-edge);border-radius:18px;background:var(--sp-paper);box-shadow:0 20px 40px -18px color-mix(in srgb, var(--kit-color-22) 40%, transparent);font-size:17px;line-height:1.25}
+.sp-chip .sp-ic > img, .sp-chip .sp-ic{width:50px;height:50px}
+.sp-chip .sp-pair span:where(:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button)){font-size:15px;color:var(--sp-mut)}
+.sp-chip.a{left:-22px;top:-20px;animation:spBob 6s ease-in-out -2s infinite}
+.sp-chip.b{right:-14px;bottom:-10px;border-color:var(--sp-ink);background:var(--sp-ink);color:var(--ast-global-color-4);animation:spBob 6.5s ease-in-out -4s infinite}
+.sp-chip.b .sp-pair span:where(:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button)){color:color-mix(in srgb, var(--kit-color-22) 25%, var(--ast-global-color-4))}
+.sp-chip.b.mid{bottom:29%}
+
+@keyframes spBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+
+@media(max-width:1024px){
+.sp-vis{width:100%;max-width:640px;margin:20px auto 0}
+.sp-chip.a{left:0}
+.sp-chip.b{right:0}
+}
+@media(max-width:767px){
+.sp-chip{gap:7px;padding:6px 14px 6px 7px;border-radius:15px;font-size:15px}
+.sp-chip .sp-ic > img, .sp-chip .sp-ic{width:40px;height:40px}
+.sp-chip .sp-pair span:where(:not(.kt-svg-icon-list-text, .kb-adv-heading-inner, .kadence-advancedheading-text, .tooltip-ref-wrap, .kit-a, .kit-abbr, .kit-b, .kit-bdi, .kit-bdo, .kit-br, .kit-cite, .kit-code, .kit-data, .kit-dfn, .kit-em, .kit-i, .kit-kbd, .kit-mark, .kit-q, .kit-s, .kit-samp, .kit-small, .kit-strong, .kit-sub, .kit-sup, .kit-time, .kit-u, .kit-var, .kit-del, .kit-ins, .kit-wbr, .kit-label, .kit-button)){font-size:14px}
+.sp-chip.a{left:-4px;top:-14px}
+.sp-chip.b{right:-4px;bottom:-14px}
+.sp-chip.b.mid{bottom:26%}
+}
+
+}

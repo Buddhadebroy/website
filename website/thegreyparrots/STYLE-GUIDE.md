@@ -16,6 +16,12 @@ Every new page must look and behave like the homepage (`index.html`, v5). This f
 3. Styles only that page needs (its hero graphic, for example) go in `assets/css/pages/<name>.css`, which loads only on that page. Shared components go in `assets/css/thegreyparrots.css`, under a `/* ---------- name ---------- */` comment, scoped with `.v3`.
 4. Build: `npx tsx tools/cli.ts site thegreyparrots` (Claude runs this). Do not hand-edit the generated `*.html` in this folder or add page-only `<style>` blocks.
 
+## Service pages
+
+The 8 service pages (digital-growth, performance-marketing, social-media, fractional-cmo-services, website-design-development, ecommerce-service, integration-and-automation, care-growth) share one design: `assets/css/service.css` (classes `sp-*`, listed in `SERVICE` in `site.config.ts`). Sections, in order: hero, problem, process (a step shows its screen), services, outcomes, who, trust, faq, closing form. Images are in `assets/img/services/`. The hero picture and the process screens carry `data-graphic` and become Graphic blocks; everything else becomes Kadence blocks.
+
+The header's dropdown keeps `data-mega="industries"`: it is the key the theme uses to find the live site's mega menu.
+
 ## Brand
 
 | Token | Value | Use |

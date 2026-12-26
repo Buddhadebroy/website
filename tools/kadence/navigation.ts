@@ -152,7 +152,9 @@ export function navigation(nav: Element, rw: Rewriter, convert: (scope: string, 
     const entry: MenuItem = { title, url: href(link, rw) };
     if (item !== link && classList(item).length) entry.classes = classList(item).join(" ");
     if (panel) {
-      let key = slug(title);
+      // data-mega on the menu item: the mega menu's key stays when its menu text changes (the theme finds a live site's
+      // mega menu by this key).
+      let key = item.attribs["data-mega"] || slug(title);
       while (out.megas[key]) key += "-2";
       out.megas[key] = { title, className: classList(panel).join(" ") || "mega", code: convert(`mega:${key}`, panel.children) };
       out.panels.push(panel);
