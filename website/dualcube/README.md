@@ -5,7 +5,7 @@ A draft homepage and the brand assets, taken from dualcube.com.
 There is no `site.config.ts` yet, so the build tools skip this folder. Open `index.html` in a browser; no build step is needed.
 
 ## Pages
-- `index.html`: homepage draft (single file, inline CSS). It uses the theme colours, Nunito Sans and the logo from `assets/`. Placeholders in square brackets are highlighted in blue and must be filled in before publishing: `[Years]`, `[500+]`, `[40k]`, `[Name, role, with permission]` (two testimonials) and `[Confirm before publishing.]` (the content-ownership FAQ answer).
+- `index.html`: the homepage (single file, inline CSS), from the owner's template.
 - `brand.html`: the brand sheet (logo, colours, font).
 - `educube-campus.html`, `educube-academy.html`, `educube-corporate-learning.html`: the Educube product pages. Campus is a single file (inline CSS). Academy and Corporate Learning link `assets/css/brand.css`, `educube.css`, `educube-campus.css` (the same layout rules as the Campus page) and `site-chrome.css`, plus `assets/js/educube.js`. Prices are drafts, shown as blue placeholders. The concept is in `educube-pages-concept.md`.
 - `learncommerce-pro.html`: the LearnCommerce Pro for Moodle product page (single file, inline CSS). Its buy buttons go to the product page on dualcube.com.
