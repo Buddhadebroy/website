@@ -1,6 +1,6 @@
 <?php
 /**
- * logo-moowoodle (pmark): the MooWoodle Pro logo
+ * logo-moowoodle (pmark): the MooWoodle logo
  * Used on: footer
  *
  * @package AstraChild

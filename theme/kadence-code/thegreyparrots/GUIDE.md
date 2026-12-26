@@ -20,7 +20,7 @@ Code: `footer-new.html` (the same as `patterns/footer.html` and the footer in th
 | Part | Built with |
 |---|---|
 | Brand, Services, Company, Contact | Kadence Row Layout, Text (Adv) and Icon List |
-| Our products | Two Row Layouts of 4 Sections; each Section has the link. The logo is **The Grey Parrots Graphic** (`logo-multivendorx`, `logo-catalogx`, `logo-notifima`, `logo-vuloform`, `logo-vulomail`, `logo-vulopilot`, `logo-moowoodle`, `logo-learncommerce`) |
+| Our products | A Section (class `tgpf-prods`, 4 columns; 2 on tablet and phone) with the title and one Section per product; each product Section has the link. The logo is **The Grey Parrots Graphic** (`logo-multivendorx`, `logo-catalogx`, `logo-notifima`, `logo-vuloform`, `logo-vulomail`, `logo-vulopilot`, `logo-moowoodle`) |
 | Large name | Text (Adv), class `tgpf-word` |
 | Small bar | As on MultiVendorX: Section with the copyright, Privacy Policy, Support Policy, Terms & Condition and Social Icons. `/privacy-policy/` and `/support-policy/` must exist as pages on the site |
 
