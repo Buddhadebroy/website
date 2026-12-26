@@ -2,74 +2,43 @@
 /**
  * WooCommerce: checkout, cart and My Account changes, the same for every brand.
  * Everything for WooCommerce is in this folder (assets/woocommerce/): this file, woocommerce.css and fonts/.
- * Loaded by one line in functions.php, only when WooCommerce is active. To remove it: delete that line and this folder.
+ * Loaded by functions.php only when WooCommerce is active. To remove it: delete that line and this folder.
  *
  * @package AstraChild
  */
 
 defined( 'ABSPATH' ) || exit;
 
-if ( ! class_exists( 'WooCommerce' ) ) {
-	return;
-}
-
 /* ---------------------------------------------------------------- Checkout */
 
-// 1. First name & Last name inside the Contact (Personal details) section of the block checkout.
-add_action(
-	'woocommerce_init',
-	static function () {
-		if ( ! function_exists( 'woocommerce_register_additional_checkout_field' ) ) {
-			return;
-		}
-		woocommerce_register_additional_checkout_field(
-			array(
-				'id'       => 'custom/personal-first-name',
-				'label'    => __( 'First name', 'astra-child' ),
-				'location' => 'contact',
-				'required' => true,
-				'type'     => 'text',
-			)
-		);
-		woocommerce_register_additional_checkout_field(
-			array(
-				'id'       => 'custom/personal-last-name',
-				'label'    => __( 'Last name', 'astra-child' ),
-				'location' => 'contact',
-				'required' => true,
-				'type'     => 'text',
-			)
-		);
-	}
-);
+// WooCommerce's own First name & Last name (billing address) are used; checkout.js shows Email right after them.
 
-// 2. Those names become the order's billing first & last name.
-add_action(
-	'woocommerce_set_additional_field_value',
-	static function ( $key, $value, $group, $wc_object ) {
-		if ( 'custom/personal-first-name' === $key && is_callable( array( $wc_object, 'set_billing_first_name' ) ) ) {
-			$wc_object->set_billing_first_name( sanitize_text_field( $value ) );
-		}
-		if ( 'custom/personal-last-name' === $key && is_callable( array( $wc_object, 'set_billing_last_name' ) ) ) {
-			$wc_object->set_billing_last_name( sanitize_text_field( $value ) );
-		}
-	},
-	10,
-	4
-);
-
-// 3. The billing address name fields are optional, so checkout does not block the order.
+// The billing step holds the name, email and address (checkout.js, woocommerce.css): it gets a title that says so,
+// unless the Checkout block already has its own (a title other than WooCommerce's defaults).
+// Filter: astra_child_checkout_billing_step (array( 'title' => …, 'description' => … )).
 add_filter(
-	'woocommerce_default_address_fields',
-	static function ( $fields ) {
-		foreach ( array( 'first_name', 'last_name' ) as $name ) {
-			if ( isset( $fields[ $name ] ) ) {
-				$fields[ $name ]['required'] = false;
+	'render_block_data',
+	static function ( $block ) {
+		if ( 'woocommerce/checkout-billing-address-block' !== ( $block['blockName'] ?? '' ) ) {
+			return $block;
+		}
+		$step     = apply_filters(
+			'astra_child_checkout_billing_step',
+			array(
+				'title'       => __( 'Billing address', 'astra-child' ),
+				'description' => __( 'Your name, email and address for the invoice and receipt.', 'astra-child' ),
+			)
+		);
+		$defaults = array( '', 'Billing address', 'Billing and shipping address', __( 'Billing address', 'woocommerce' ), __( 'Billing and shipping address', 'woocommerce' ) );
+		if ( in_array( $block['attrs']['title'] ?? '', $defaults, true ) ) {
+			$block['attrs']['title'] = $step['title'];
+			$texts                   = array( '', 'Enter the billing and shipping address that matches your payment method.', __( 'Enter the billing and shipping address that matches your payment method.', 'woocommerce' ) );
+			if ( in_array( $block['attrs']['description'] ?? '', $texts, true ) ) {
+				$block['attrs']['description'] = $step['description'];
 			}
 		}
-		return $fields;
-	},
-	999
+		return $block;
+	}
 );
 
 // Checkout opens with the United States selected.
@@ -178,15 +147,34 @@ add_action(
 	}
 );
 
-// Account menu: no Downloads; Affiliate Dashboard and Support Ticket before Logout.
+/**
+ * Whether an affiliate plugin is active (AffiliateWP, SliceWP, YITH Affiliates, Solid Affiliate, Easy Affiliate,
+ * Ultimate Affiliate Pro, Affiliates Manager, Coupon Affiliates). Filter astra_child_affiliate_active for another plugin.
+ */
+function astra_child_affiliate_active() {
+	$active = function_exists( 'affiliate_wp' )
+		|| class_exists( 'SliceWP' )
+		|| function_exists( 'YITH_WCAF' ) || defined( 'YITH_WCAF' )
+		|| defined( 'SOLID_AFFILIATE_DIR' ) || defined( 'SOLID_AFFILIATE_FILE' )
+		|| defined( 'ESAF_VERSION' ) || defined( 'EASY_AFFILIATE_VERSION' )
+		|| defined( 'UAP_PATH' )
+		|| class_exists( 'WPAM_Plugin' )
+		|| function_exists( 'wcusage_get_setting_value' );
+	return (bool) apply_filters( 'astra_child_affiliate_active', $active );
+}
+
+// Account menu: no Downloads, no Support Ticket; Affiliate Dashboard before Logout when an affiliate plugin is active.
 add_filter(
 	'woocommerce_account_menu_items',
 	static function ( $items ) {
-		unset( $items['downloads'] );
+		unset( $items['downloads'], $items['topics'] );
 		$logout = $items['customer-logout'] ?? null;
 		unset( $items['customer-logout'] );
-		$items['affiliate-dashboard'] = __( 'Affiliate Dashboard', 'astra-child' );
-		$items['topics']              = __( 'Support Ticket', 'astra-child' );
+		if ( astra_child_affiliate_active() ) {
+			$items['affiliate-dashboard'] = __( 'Affiliate Dashboard', 'astra-child' );
+		} else {
+			unset( $items['affiliate-dashboard'] );
+		}
 		if ( null !== $logout ) {
 			$items['customer-logout'] = $logout;
 		}
@@ -205,7 +193,110 @@ add_filter(
 	2
 );
 
+/* ----------------------------------------------- Shop page that is a converted page */
+
+/** The Shop page's ID when it is a converted page, else 0. */
+function astra_child_kit_shop_page() {
+	$shop = (int) wc_get_page_id( 'shop' );
+	return astra_child_is_kit_post( $shop ) ? $shop : 0;
+}
+
+/*
+ * A converted page set as WooCommerce's Shop page (Pricing as the shop): WooCommerce turns its address into the
+ * product archive, so the page's blocks end up in the archive description, without the page's own CSS and layout,
+ * above a product grid. When the Shop page is a converted page, its address shows the page itself, like any page;
+ * WooCommerce still uses it as the Shop page for its links. Product search and category/tag archives stay archives.
+ */
+add_action(
+	'pre_get_posts',
+	static function ( $q ) {
+		if ( is_admin() || ! $q->is_main_query() || '' !== (string) $q->get( 's' ) || ! $q->is_post_type_archive( 'product' ) || $q->is_tax() ) {
+			return;
+		}
+		$shop = astra_child_kit_shop_page();
+		if ( ! $shop ) {
+			return;
+		}
+		$q->set( 'post_type', 'page' );
+		$q->set( 'page_id', $shop );
+		$q->set( 'tax_query', array() );
+		$q->set( 'meta_query', array() );
+		$q->set( 'wc_query', '' );
+		$q->is_post_type_archive = false;
+		$q->is_archive           = false;
+		$q->is_page              = true;
+		$q->is_singular          = true;
+	},
+	20
+);
+
+/* That page: WordPress's page template (WooCommerce would load its product archive template for the Shop page). */
+add_filter(
+	'template_include',
+	static function ( $template ) {
+		$shop = astra_child_kit_shop_page();
+		if ( $shop && is_page( $shop ) ) {
+			$page = get_page_template();
+			return $page ? $page : ( get_singular_template() ? get_singular_template() : $template );
+		}
+		return $template;
+	},
+	100
+);
+
 /* ------------------------------------------------------------------ Assets */
+
+/**
+ * The theme's corner radius for WooCommerce pages: the button radius of Customize → Global → Buttons (Astra), the
+ * same on the site's buttons. woocommerce.css uses it for buttons, and up to 10px for boxes (--wc-radius).
+ */
+function astra_child_wc_radius() {
+	$fields = function_exists( 'astra_get_option' ) ? astra_get_option( 'button-radius-fields' ) : null;
+	$top    = is_array( $fields ) && isset( $fields['desktop']['top'] ) && '' !== $fields['desktop']['top'] ? (float) $fields['desktop']['top'] : 6;
+	$unit   = is_array( $fields ) && ! empty( $fields['desktop-unit'] ) && in_array( $fields['desktop-unit'], array( 'px', 'em', 'rem', '%' ), true ) ? $fields['desktop-unit'] : 'px';
+	return $top . $unit;
+}
+
+/**
+ * Does this page need WooCommerce's shop scripts (add to cart, woocommerce.js, blockUI)? Its own pages (shop, product,
+ * cart, checkout, account), a page whose content has WooCommerce blocks, shortcodes or AJAX add-to-cart buttons, and
+ * any page while the cart has items (the header mini cart removes them with add-to-cart.js).
+ */
+function astra_child_needs_wc_scripts() {
+	if ( is_woocommerce() || is_cart() || is_checkout() || is_account_page() ) {
+		return true;
+	}
+	if ( function_exists( 'WC' ) && WC()->cart && ! WC()->cart->is_empty() ) {
+		return true;
+	}
+	if ( is_singular() ) {
+		$content = (string) get_post_field( 'post_content', get_queried_object_id() );
+		foreach ( array( 'wp:woocommerce/', '[product', '[add_to_cart', '[woocommerce', 'ajax_add_to_cart', 'wp:kadence/products', 'kadence-woo' ) as $marker ) {
+			if ( false !== stripos( $content, $marker ) ) {
+				return true;
+			}
+		}
+	}
+	return (bool) apply_filters( 'astra_child_needs_wc_scripts', false );
+}
+
+/*
+ * Other pages: without WooCommerce's shop scripts. Kept on every page: the cart fragments (the header cart count) and
+ * order attribution (it records where a buyer first came from, often a page outside the shop). A script another
+ * script needs is still printed: WordPress prints dependencies whether they are queued or not.
+ */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_admin() || astra_child_needs_wc_scripts() ) {
+			return;
+		}
+		foreach ( array( 'wc-add-to-cart', 'woocommerce', 'wc-jquery-blockui', 'jquery-blockui' ) as $handle ) {
+			wp_dequeue_script( $handle );
+		}
+	},
+	100
+);
 
 // On WooCommerce pages only, before the brand's style.css (priority 30), so a brand can still override it.
 add_action(
@@ -220,7 +311,11 @@ add_action(
 		wp_add_inline_style(
 			'astra-child-woocommerce',
 			'@font-face{font-family:"WooCommerce";src:url("' . esc_url( $fonts . 'WooCommerce.woff2' ) . '") format("woff2"),url("' . esc_url( $fonts . 'WooCommerce.woff' ) . '") format("woff");font-weight:400;font-style:normal;font-display:block}'
+			. ':root{--wc-radius:' . astra_child_wc_radius() . '}'
 		);
+		if ( is_checkout() ) {
+			wp_enqueue_script( 'astra-child-checkout', get_stylesheet_directory_uri() . '/assets/woocommerce/checkout.js', array(), (string) filemtime( __DIR__ . '/checkout.js' ), array( 'in_footer' => true ) );
+		}
 	},
 	25
 );

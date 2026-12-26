@@ -9,6 +9,8 @@
 		var html =
 			'<p><input type="file" accept=".gz,.json"></p>' +
 			'<p><label><input type="checkbox" data-o="pages"> ' + t.pages + '</label></p>' +
+			'<p><label><input type="checkbox" data-o="patterns"> ' + t.patterns + '</label></p>' +
+			'<p><label><input type="checkbox" data-o="overwrite"> ' + t.overwrite + '</label></p>' +
 			'<p><label><input type="checkbox" data-o="reset"> ' + t.reset + '</label></p>' +
 			'<p><button type="button" class="button button-primary">' + t.button + '</button></p>' +
 			'<p class="description" data-msg></p>';

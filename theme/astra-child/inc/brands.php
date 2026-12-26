@@ -15,7 +15,7 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * Every brand: slug => array( label, prefix, dir, uri, integrated ).
+ * Every brand: slug => array( label, prefix, dir, uri, integrated, domains, megas, popups, speed ).
  *
  * @return array<string,array>
  */
@@ -39,11 +39,31 @@ function astra_child_brands() {
 			'prefix'     => (string) ( $meta['prefix'] ?? '' ),
 			'dir'        => $root . '/' . $slug,
 			'uri'        => get_stylesheet_directory_uri() . '/brands/' . $slug,
-			'integrated' => '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
+			// A standalone brand (its own theme code) never runs the converted websites' runtime.
+			'integrated' => empty( $meta['standalone'] ) && '' !== (string) ( $meta['prefix'] ?? '' ) && ( isset( $imported[ $slug ] ) || file_exists( $root . '/' . $slug . '/data/pages.json' ) ),
+			'domains'    => array_map( 'strtolower', array_map( 'strval', (array) ( $meta['domains'] ?? array() ) ) ),
+			'megas'      => array_map( 'strval', (array) ( $meta['megas'] ?? array() ) ),
+			// The brand's own popups, created once (inc/popups.php): key => array( title, settings ).
+			'popups'     => array_filter( (array) ( $meta['popups'] ?? array() ), 'is_array' ),
+			'speed'      => array_values( array_map( 'strval', (array) ( $meta['speed'] ?? array() ) ) ),
+			// brand.json "editorCanvas": true: style.css goes only into the page of the editor, in the editor's markup (inc/setup.php).
+			'canvas'     => ! empty( $meta['editorCanvas'] ),
+			// A whole child theme of its own (brand.json "standalone": true): see astra_child_standalone().
+			'standalone' => ! empty( $meta['standalone'] ),
 		);
 	}
 	ksort( $brands );
 	return $brands;
+}
+
+/**
+ * Is the selected brand a whole child theme of its own (brand.json "standalone": true)? Its functions.php then does
+ * everything its own theme did, and nothing of the theme's shared front end applies to it: no shared blog, docs,
+ * forms or WooCommerce design, no mega menus, no speed changes, no brand style.css / script.js loaded by the theme.
+ * Its site looks exactly as it did with its own theme.
+ */
+function astra_child_standalone() {
+	return ! empty( astra_child_brands()[ astra_child_active_brand() ]['standalone'] );
 }
 
 /** Brand slug => label, for the selector. */
@@ -61,7 +81,29 @@ function astra_child_active_brand() {
 		$old    = get_option( 'theme_mods_universal-astra-child' );
 		$active = is_array( $old ) ? (string) ( $old['uac_active_brand'] ?? '' ) : '';
 	}
+	if ( ! isset( $brands[ $active ] ) ) {
+		// No brand chosen yet (the theme just replaced another one): the brand of this site's domain.
+		$active = astra_child_brand_for_host( (string) wp_parse_url( home_url(), PHP_URL_HOST ) );
+	}
 	return isset( $brands[ $active ] ) ? $active : $default;
+}
+
+/**
+ * The brand of a domain: the one whose brand.json "domains" lists it, else the one whose slug is its name
+ * (dualcube.com → dualcube, www. and the ending ignored). '' when none matches (localhost, a staging domain …).
+ */
+function astra_child_brand_for_host( $host ) {
+	$host = strtolower( preg_replace( '/^www\./i', '', $host ) );
+	if ( '' === $host ) {
+		return '';
+	}
+	foreach ( astra_child_brands() as $slug => $brand ) {
+		if ( in_array( $host, $brand['domains'], true ) ) {
+			return $slug;
+		}
+	}
+	$name = strtolower( (string) strtok( $host, '.' ) );
+	return isset( astra_child_brands()[ $name ] ) ? $name : '';
 }
 
 /* Body classes: <brand>-site on every page, pg-<slug> on single pages (legacy brand CSS uses them). */

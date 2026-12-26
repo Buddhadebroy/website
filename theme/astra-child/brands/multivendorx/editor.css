@@ -1,0 +1,49 @@
+/* Only in the page of the editor (inc/setup.php): what the editor's extra wrappers undo in the site's layout. */
+
+/* The page's outer Section is as wide as the page. */
+.editor-styles-wrapper .is-root-container > .kadence-column:has(.kit-row) { max-width: none !important; }
+
+/* A Row's space above and below comes from the site CSS; the editor's drag handles would add it a second time. */
+.mvx-home-box .kit-row.wp-block-kadence-rowlayout > .components-resizable-box__container:not(:hover) { height: 0 !important; min-height: 0 !important; }
+
+/* Buttons: only the outer box is drawn (assets/kit/editor.css), also against rules written for "#section .btn". */
+:is(.editor-styles-wrapper, #kit#kit) .kit-btn-styled :is(.kt-button, .kb-button) { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; margin: 0 !important; min-height: 0 !important; color: inherit !important; }
+
+/* Lists of tags: side by side, as on the site. */
+.kit-list > .kt-svg-icon-list-container > :is(.bx-chips, .nx-checks) { display: flex !important; flex-wrap: wrap; }
+.kit-list > .kt-svg-icon-list-container > :is(.bx-chips, .nx-checks) > * { width: auto; flex: none; }
+
+/* Hero */
+.kit-id-top .hs-pill { justify-self: center; align-self: center; width: auto; }
+.kit-id-top .mvx-rf-live-text { justify-self: center; margin-top: 22px !important; width: min(640px, 100%); }
+.kit-id-top .mvx-rf-live-box-2 > .kadence-inner-column-inner { justify-content: center !important; }
+
+/* Four steps: picture and text change sides */
+.hw-row:not(.hw-flip) .hw-vis { grid-column: 3; }
+
+/* The store dashboard: menu 18%, content the rest */
+.mvx-nx-sec-box-3 > .kadence-inner-column-inner > .mvx-nx-sec-box-4 { flex: 0 0 18% !important; }
+.mvx-nx-sec-box-3 > .kadence-inner-column-inner > .mvx-nx-sec-box-6 { flex: 1 1 0 !important; }
+
+/* Marketplace cards: picture first in the small ones, texts one after the other, the link in the lower corner */
+.kit-id-types .bx:not(.bx-0):not(.bx-5) .bx-tx { order: 3; }
+.kit-id-types .bx:not(.bx-0):not(.bx-5) .bx-vis { flex: none; }
+.kit-id-types .bx-tx :is(.bx-h, .kit-list) { flex-grow: 0 !important; }
+.kit-id-types .bx-a .bx-a { position: static !important; display: inline-flex; width: auto !important; height: auto !important; font-size: 16px !important; background: none !important; white-space: nowrap; }
+
+/* Modules: the Free / Pro tag in the card's corner */
+.kit-id-modules .mc-h { position: static !important; }
+
+/* "Moving in?": the frame's inner box is as high as the frame */
+.kit-id-migrate .rf-dgi > .kadence-inner-column-inner { height: 100%; }
+
+/* Growth plan: the ribbon keeps its size */
+.np-rib { flex-grow: 0 !important; width: max-content !important; left: auto !important; }
+
+/* "10,000+ marketplace owners": the line below it, as on the site */
+.tw-proof .kadence-advancedheading-text, .tw-proof .kb-adv-heading-inner { display: block !important; }
+.tw-proof b { display: block; }
+.tw-card > .kadence-inner-column-inner { column-gap: 24px; }
+
+/* Nothing moves while the page is edited: every animated part shows its finished state. */
+.is-root-container :is(.kit-graphic, .kit-graphic *, .rf *, .rf *::before, .rf *::after) { animation: none !important; }

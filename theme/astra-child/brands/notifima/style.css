@@ -3,7 +3,7 @@
 .kit-posts .loop-entry { display: flex; flex-direction: column; overflow: hidden; background: var(--ast-global-color-4); border: 1px solid var(--ast-global-color-7); border-radius: 18px; box-shadow: none; transition: box-shadow .2s, transform .2s; }
 .kit-posts .loop-entry:hover { transform: translateY(-3px); box-shadow: 0 18px 40px -24px rgba(15, 23, 42, .35); }
 .kit-posts .entry-content-wrap { padding: 12px 24px 26px; }
-.kit-posts .entry-taxonomies a { font-size: 13px; font-weight: 500; color: var(--ast-global-color-0); background: none; padding: 0; }
+.kit-posts .entry-taxonomies a { font-size: 13px; color: var(--ast-global-color-0); background: none; padding: 0; }
 .kit-posts .entry-title a { color: var(--ast-global-color-2); text-decoration: none; }
 .kit-posts .entry-summary { color: var(--ast-global-color-3); font-size: 15.5px; }
 /* Blog (class feat-post): the newest post large on the left (16:9 image); the next ones on the right as compact
@@ -27,13 +27,100 @@
 @media (max-width: 1100px) { .kit-posts.feat-post { grid-template-columns: 1fr; } .kit-posts.feat-post > li:first-child { grid-row: auto; } .kit-posts.feat-post > li:first-child .entry-content-wrap { padding: 16px 22px 22px; } }
 @media (max-width: 640px) { .kit-posts.feat-post > li:not(:first-child) .loop-entry { grid-template-columns: 110px 1fr; gap: 14px; } }
 
-/* FAQ (Rank Math FAQ block, class kit-faq): the website's question list (.faq / .qa in the site CSS). */
+/* FAQ (VuloPilot FAQ block, class kit-faq; shared basics assets/kit/faq.css): the website's question list (.faq / .qa). */
 .kit-faq.faq { max-width: 860px; margin: 48px auto 0; border-top: 1px solid var(--ast-global-color-7); }
-.kit-faq .rank-math-list { display: block; }
-.kit-faq .rank-math-list-item, .kit-faq .rank-math-faq-item { margin: 0; border-bottom: 1px solid var(--ast-global-color-7); }
-.kit-faq .rank-math-question { display: flex; align-items: center; justify-content: space-between; gap: 20px; margin: 0; padding: 24px 0; font-size: 19px; line-height: 1.4; font-weight: 500; color: var(--ast-global-color-2); cursor: pointer; }
-.kit-faq .rank-math-question:hover { color: var(--ast-global-color-0); }
-.kit-faq .rank-math-question::after { content: "+"; flex: none; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; border: 1.5px solid var(--ast-global-color-7); color: var(--ast-global-color-0); font-size: 18px; line-height: 1; transition: transform .25s, background .25s, color .25s; }
-.kit-faq .active > .rank-math-question::after { transform: rotate(45deg); background: var(--ast-global-color-0); border-color: var(--ast-global-color-0); color: var(--ast-global-color-4); }
-.kit-faq .rank-math-answer { padding: 0 56px 26px 0; font-size: 17px; color: var(--ast-global-color-3); }
-@media (max-width: 767px) { .kit-faq .rank-math-question { font-size: 17px; } .kit-faq .rank-math-answer { padding-right: 0; } }
+.kit-faq {
+  --faq-item-gap: 0; --faq-item-radius: 0; --faq-item-background: transparent;
+  --faq-question-padding-top: 24px; --faq-question-padding-right: 0; --faq-question-padding-bottom: 24px; --faq-question-padding-left: 0;
+  --faq-question-font-size: 19px; --faq-question-font-weight: 500; --faq-expanded-question-color: var(--ast-global-color-2);
+  --faq-icon-size: 36px; --faq-icon-radius: 50%; --faq-icon-background: transparent; --kit-faq-icon-border: 1.5px solid var(--ast-global-color-7); --kit-faq-icon-font-size: 18px;
+  --faq-answer-padding-top: 0; --faq-answer-padding-right: 56px; --faq-answer-padding-bottom: 26px; --faq-answer-padding-left: 0;
+  --faq-answer-font-size: 17px;
+  --kit-faq-open-plus: block; --kit-faq-open-minus: none; --kit-faq-open-turn: 45deg;
+}
+.kit-faq.faq .vulopilot-faq__item { border-width: 0 0 1px; }
+.kit-faq.faq .vulopilot-faq__question:hover { color: var(--ast-global-color-0); }
+@media (max-width: 767px) { .kit-faq { --faq-question-font-size: 17px; --faq-answer-padding-right: 0; } }
+
+/* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
+   Rows use it for top and bottom padding, so one value gives every section 2rem. */
+:root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/* FAQ inside a blog post (the block gets kit-faq automatically, inc/kit.php): the same ruled list, inside the article column. */
+.sp-content .kit-faq.vulopilot-faq { max-width: none; margin: 32px 0; border-top: 1px solid var(--ast-global-color-7); }
+.sp-content .kit-faq .vulopilot-faq__item { border-width: 0 0 1px; }
+.sp-content .kit-faq .vulopilot-faq__question:hover { color: var(--ast-global-color-0); }
+
+/* Pricing "Every plan includes": heading on the left (260px), the 3-column feature list on the right. The generated rule
+   (site.css) has zero specificity, so Kadence's own column layout (stacked, centred) won; this one wins. */
+.incl.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: 260px 1fr; align-items: center; justify-items: stretch; gap: 28px; text-align: left; }
+.incl.wp-block-kadence-column > .kt-inside-inner-col > .wp-block-kadence-iconlist { width: 100%; }
+@media (max-width: 1100px) { .incl.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr; } }
+
+/* Footer: the brand plus four link columns (Product, Quick links, Contact us, Our products). The generated 4-column
+   rule (site.css) has zero specificity, so this one carries the real layout. */
+.ftr-top.wp-block-kadence-column > .kt-inside-inner-col { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.1fr 1.3fr; gap: 40px; }
+@media (max-width: 1100px) { .ftr-top.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; } .ftr-top.wp-block-kadence-column > .kt-inside-inner-col > .ftr-brand { grid-column: 1 / -1; } }
+@media (max-width: 640px) { .ftr-top.wp-block-kadence-column > .kt-inside-inner-col { grid-template-columns: 1fr 1fr; gap: 32px; } }
+
+/* Footer "Our products": a name with a one-line description under it, and a link to VuloLabs at the end. */
+.ftr-products .ftr-prod a, .ftr-products .ftr-prod-all a { display: inline-block; padding: 0; color: var(--ast-global-color-4); text-decoration: none; transition: color .15s; }
+.ftr-products .ftr-prod a:hover, .ftr-products .ftr-prod-all a:hover { color: color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)); }
+.ftr-products .ftr-prod-all { margin-top: 8px; padding-top: 14px; border-top: 1px solid color-mix(in srgb, var(--ast-global-color-4) 10%, transparent); }
+
+/* Footer, small bar: a row with the copyright on the left and the links and "Back to top" on the right. Its spacing, colours
+   and direction are Kadence settings; the theme removes Kadence's own display:flex from pasted
+   blocks that have a class (inc/kit.php). The code of 3.0.226 has no class on these Sections and needs only the last rule. */
+.ftr-bar > .kt-inside-inner-col, .ftr-end > .kt-inside-inner-col, .ftr-links > .kt-inside-inner-col { display: flex; }
+.ftr .ftr-bar.ftr-bar .wp-block-kadence-column.wp-block-kadence-column { flex: 0 1 auto; }
+/* Room below it for the round "scroll up" button, where the page is not wide enough to have the button beside the bar. */
+@media (max-width: 1340px) { .ftr .ftr-bar.ftr-bar > .kt-inside-inner-col, .ftr .kt-inside-inner-col.kt-inside-inner-col:has(> .ftr-copy) { padding-bottom: 80px; } }
+
+/* Hero top space: 80px below the header on every page and screen size (.hero home, .phero the other pages). Each page's
+   Kadence row says 170px; the header's own height is added separately, so this is the space that is seen. */
+.kit-row:is(.hero, .phero) > .kt-row-column-wrap { padding-top: 80px; }
+
+/* Mega menu, dark card: round the outer box too, or its purple glow shows as a square corner at the bottom right. */
+.mg-feat.wp-block-kadence-column { border-radius: 16px; }
+
+/* Terms and Conditions has its own older hero (no .phero): the same 80px, instead of the row's and the column's space added up. */
+.notifima-site .kb-row-layout-id480_de08c6-28 > .kt-row-column-wrap { padding-top: 0; }
+.notifima-site .kadence-column480_9e6c01-64 > .kt-inside-inner-col { padding-top: 80px; }
+
+/* Hero width: the title 80% of the screen (never wider than the page column) and the text under it a little less, not the
+   900px / 640px each page's Kadence blocks say, so every hero is as wide as the one on Contact Us. */
+@media (min-width: 1125px) {
+	.notifima-site #content .kit-row:is(.hero, .phero) :is(h1, .hero-top) { max-width: min(80vw, 100%); }
+	.notifima-site #content .kit-row:is(.hero, .phero) h1 { text-wrap: balance; }
+	.notifima-site #content .kit-row:is(.hero, .phero) .lead { max-width: min(72vw, 1040px); text-wrap: pretty; }
+}
+/* About Us: from here on its title fits on one line, so without its line break (the margin is the space between the words). */
+@media (min-width: 1340px) {
+	.notifima-site.pg-about-us #content .phero h1 br { display: none; }
+	.notifima-site.pg-about-us #content .phero h1 .ac { margin-right: .22em; }
+}
+
+/* Money back guarantee, Data security, Accepted payment methods: the three cards on the home, pricing and features pages. */
+.notifima-site #content .gt-cards.kit-grid { max-width: none; margin: 44px 0 0; }
+.notifima-site #content .gt-cards.kit-grid > .kt-row-column-wrap { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+.notifima-site #content .gt-card { transition: transform .3s; }
+.notifima-site #content .gt-card > .kt-inside-inner-col { display: flex; flex-flow: row nowrap; align-items: center; text-align: left; box-shadow: 0 1px 2px color-mix(in srgb, var(--ast-global-color-2) 4%, transparent), 0 8px 24px -12px color-mix(in srgb, var(--ast-global-color-2) 12%, transparent); }
+.notifima-site #content .gt-card .gt-tx { flex: 1 1 0; min-width: 0; width: auto; }
+.notifima-site #content .gt-card .gt-tx p { color: var(--mut); text-align: left; }
+.notifima-site #content .gt-card .gt-tx p a { color: var(--ast-global-color-0); font-weight: 500; }
+.notifima-site #content :is(.gt-seal, .gt-lock) { position: relative; flex: none; display: grid; place-items: center; width: 84px; height: 84px; margin: 0; border-radius: 50%; background: var(--p-50); }
+.notifima-site #content .gt-seal::before { content: ""; position: absolute; inset: 0; background: var(--ast-global-color-0); -webkit-mask: var(--gt-ring) center / 100% 100% no-repeat; mask: var(--gt-ring) center / 100% 100% no-repeat; animation: gt-spin 16s linear infinite; --gt-ring: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3Cpath id='r' d='M12 50a38 38 0 1 1 76 0a38 38 0 1 1-76 0'/%3E%3C/defs%3E%3Ctext font-family='Outfit,Arial,sans-serif' font-weight='700' font-size='8.5' textLength='236' lengthAdjust='spacing'%3E%3CtextPath href='%23r' textLength='236' lengthAdjust='spacing'%3ERISK-FREE · 15 DAYS · RISK-FREE · 15 DAYS ·%3C/textPath%3E%3C/text%3E%3C/svg%3E"); }
+.notifima-site #content .gt-seal b { position: relative; display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--ast-global-color-0); color: var(--ast-global-color-4); font-size: 20px; line-height: 1; font-weight: 600; }
+.notifima-site #content .gt-lock { background: var(--ok-bg); }
+.notifima-site #content .gt-lock::before, .notifima-site #content .gt-lock::after { content: ""; position: absolute; inset: 18px; border-radius: 50%; background: var(--ok); }
+.notifima-site #content .gt-lock::after { background: none; border: 2px solid var(--ok); animation: gt-ping 2.4s ease-out infinite; }
+.notifima-site #content .gt-lock svg { position: relative; z-index: 1; display: block; width: 20px; height: 20px; color: var(--ast-global-color-4); }
+.notifima-site #content .gt-pays { flex: none; display: grid; gap: 4px; width: 84px; margin: 0; }
+.notifima-site #content .gt-pays span { display: grid; place-items: center; height: 24px; border: 1px solid var(--line-2); border-radius: 7px; background: var(--tint); font-size: 11px; line-height: 1; font-weight: 700; color: #635bff; }
+.notifima-site #content .gt-pays span:nth-child(2) { color: #0070e0; }
+.notifima-site #content .gt-pays span:nth-child(3) { color: var(--ast-global-color-2); }
+.notifima-site #content .gt-pays :is(svg, img) { display: block; width: 16px; height: 16px; }
+@keyframes gt-spin { to { transform: rotate(360deg); } }
+@keyframes gt-ping { 0% { transform: scale(1); opacity: .8; } 100% { transform: scale(1.7); opacity: 0; } }
+@media (max-width: 1100px) { .notifima-site #content .gt-cards.kit-grid > .kt-row-column-wrap { grid-template-columns: minmax(0, 1fr); } .notifima-site #content .gt-cards.kit-grid { max-width: 480px; margin-left: auto; margin-right: auto; } }
+@media (prefers-reduced-motion: reduce) { .notifima-site #content .gt-seal::before, .notifima-site #content .gt-lock::after { animation: none; } }

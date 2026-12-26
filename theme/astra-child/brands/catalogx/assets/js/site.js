@@ -74,6 +74,7 @@
         var $r = $(this), ok = (cat === 'all' || $r.data('cat') === cat) && (tier === 'all' || $r.data('tier') === tier) && (!q || $r.text().toLowerCase().indexOf(q) > -1);
         $r.toggleClass('hide', !ok); if (ok) n++;
       });
+      $w.find('.fx-grp').each(function () { $(this).toggle($(this).find('.fx:not(.hide)').length > 0); });
       $w.find('.fx-count b').text(n);
       $w.find('.fx-empty').toggle(n === 0);
     }
@@ -94,6 +95,17 @@
       var g = $(this).data('cat');
       $w.find('.fx-cat').removeClass('on'); $(this).addClass('on');
       $w.find('tbody tr').each(function () { $(this).toggleClass('hide', g !== 'all' && $(this).data('g') !== g); });
+      setClip(g === 'all');
+    });
+    var $more = $w.find('.cmp-more button');
+    function setClip(on) {
+      $w.find('.cmp').toggleClass('clip', on);
+      $more.attr('aria-expanded', on ? 'false' : 'true').text(on ? 'Show full comparison' : 'Show less').parent().toggle(on || $w.find('.fx-cat.on').data('cat') === 'all');
+    }
+    $more.on('click', function () {
+      var open = $w.find('.cmp').hasClass('clip');
+      setClip(!open);
+      if (!open) { $w[0].scrollIntoView({ block: 'start' }); }
     });
   });
 
@@ -113,5 +125,36 @@
     $('.blog-wrap .post').each(function () { $(this).toggleClass('hide', c !== 'all' && $(this).data('cat') !== c); });
   });
 })(jQuery);
+
+/* home story tour: fill the timeline and light each stop as the reader scrolls */
+(function () {
+  var st = document.querySelector('.daytour .st');
+  if (!st) return;
+  var chs = st.querySelectorAll('.st-ch');
+  st.classList.add('on');
+  var tick = function () {
+    var r = st.getBoundingClientRect(), mid = window.innerHeight * 0.55;
+    var pct = Math.max(0, Math.min(1, (mid - r.top) / r.height));
+    st.style.setProperty('--st', (pct * 100).toFixed(1) + '%');
+    chs.forEach(function (c) {
+      var d = c.querySelector('.st-dot').getBoundingClientRect();
+      c.classList.toggle('lit', d.top + d.height / 2 < mid);
+    });
+  };
+  window.addEventListener('scroll', tick, { passive: true });
+  window.addEventListener('resize', tick);
+  tick();
+})();
+
+/* home hero: count the CatalogX total up once it is revealed */
+(function(){
+  var el=document.querySelector('.ab [data-count]'); if(!el||!('IntersectionObserver' in window)) return;
+  if(window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var end=+el.getAttribute('data-count'), done=false;
+  new IntersectionObserver(function(es,o){ if(!es[0].isIntersecting||done) return; done=true; o.disconnect();
+    setTimeout(function(){ var t0=null; function f(t){ if(!t0)t0=t; var k=Math.min(1,(t-t0)/1100); k=1-Math.pow(1-k,3);
+      el.textContent='$'+Math.round(end*k).toLocaleString('en-US'); if(k<1) requestAnimationFrame(f); } requestAnimationFrame(f); },1600);
+  },{threshold:.4}).observe(el);
+})();
 
 ;

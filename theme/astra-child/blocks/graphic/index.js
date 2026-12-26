@@ -30,7 +30,22 @@
 							el( c.RangeControl, { label: 'Max width (px, 0 = full)', value: a.maxWidth, min: 0, max: 1400, step: 10, onChange: function ( v ) { props.setAttributes( { maxWidth: v || 0 } ); } } )
 						)
 					),
-					el( 'div', { style: { pointerEvents: 'none' } }, el( SSR, { block: name, attributes: a } ) )
+					// The preview is not interactive; a click on the graphic selects this block (its wrapper takes no space
+					// and cannot take the focus in the editor, assets/kit/editor.css, so WordPress would select the block
+					// around it).
+					el(
+						'div',
+						{
+							style: { pointerEvents: 'none' },
+							onMouseDown: function ( e ) {
+								// No focus move to the block around it (which would select that one instead).
+								e.preventDefault();
+								e.stopPropagation();
+								wp.data.dispatch( 'core/block-editor' ).selectBlock( props.clientId );
+							},
+						},
+						el( SSR, { block: name, attributes: a } )
+					)
 				);
 			},
 			save: function () {

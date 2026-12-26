@@ -5,7 +5,7 @@
  */
 ( function ( wp ) {
 	wp.hooks.addFilter( 'blocks.registerBlockType', 'kit/attributes', function ( settings, name ) {
-		if ( 0 !== name.indexOf( 'kadence/' ) && [ 'core/image', 'core/table', 'rank-math/faq-block', 'core/social-links' ].indexOf( name ) < 0 ) {
+		if ( 0 !== name.indexOf( 'kadence/' ) && [ 'core/image', 'core/table', 'vulopilot/faq', 'core/social-links' ].indexOf( name ) < 0 ) {
 			return settings;
 		}
 		return Object.assign( {}, settings, {
@@ -32,6 +32,32 @@
 		}
 		return attributes;
 	} );
+
+	/*
+	 * Blocks the site shows only after a click (kitAttrs.hidden: the other texts of a tab, see the site's JS): hidden in
+	 * the editor too, so the page looks as on the site. Selected (List View), the block shows and can be edited.
+	 */
+	if ( wp.compose && wp.element ) {
+		wp.hooks.addFilter(
+			'editor.BlockListBlock',
+			'kit/hidden',
+			wp.compose.createHigherOrderComponent( function ( BlockListBlock ) {
+				return function ( props ) {
+					var a = props.attributes && props.attributes.kitAttrs;
+					var add = a && 'object' === typeof a && Object.prototype.hasOwnProperty.call( a, 'hidden' ) ? ' kit-hidden' : '';
+					// The block's HTML anchor is not printed in the editor: as a class, for the site CSS written for "#anchor".
+					var anchor = props.attributes && props.attributes.anchor;
+					if ( anchor && /^[\w-]+$/.test( anchor ) ) {
+						add += ' kit-id-' + anchor;
+					}
+					if ( ! add ) {
+						return wp.element.createElement( BlockListBlock, props );
+					}
+					return wp.element.createElement( BlockListBlock, Object.assign( {}, props, { className: ( ( props.className || '' ) + add ).trim() } ) );
+				};
+			}, 'kitHidden' )
+		);
+	}
 
 	/*
 	 * Duplicated, pasted or inserted copies of a converter block keep the same Kadence ID (uniqueID) as the original.

@@ -1,6 +1,6 @@
 <?php
 /**
- * home-3 (ui)
+ * home-3 (bc-art)
  * Used on: home
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="ui" aria-hidden="true"><div class="mp-body"><div class="mp-img t-a"><svg class="i" aria-hidden="true"><use href="#chair"/></svg></div><div class="mp-info"><h4>Oak Lounge Chair</h4><div class="mp-lock"><svg class="i" aria-hidden="true"><use href="#lock"/></svg> Log in to see the price</div><p class="mp-d">Made to order in 3 finishes.</p></div></div></div>
+<div class="bc-art img"><img src="/wp-content/uploads/catalogx-blog-catalog.jpg" alt="A shop with prices hidden behind login" loading="lazy" width="800" height="450"><span class="bc-chip">Guide</span></div>

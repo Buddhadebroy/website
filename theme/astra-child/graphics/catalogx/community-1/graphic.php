@@ -1,6 +1,6 @@
 <?php
 /**
- * community-1 (ui)
+ * community-1 (cm-orb)
  * Used on: community
  *
  * @package AstraChild
@@ -8,14 +8,11 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="ui forum rv" aria-hidden="true">
-      <div class="ui-bar"><i></i><i></i><i></i><span>community.catalogx.com</span></div>
-      <div class="ui-body">
-        <div class="dash-top"><h5 style="margin:0">Feature requests</h5><div class="dash-tabs" style="margin:0"><span class="on">Top</span><span>New</span><span>Shipped</span></div></div>
-        <div class="ui-row"><span class="votes bump"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>128</span><div class="grow"><b>Bulk edit wholesale prices from a CSV</b><small>Started by Rishi R. · 24 replies</small><div class="tags"><span class="pill">Wholesale</span><span class="pill ok">Planned</span></div></div><span class="av a2">RR</span></div>
-        <div class="ui-row"><span class="votes"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>96</span><div class="grow"><b>Quote expiry reminders by email</b><small>Started by Anna M. · 17 replies</small><div class="tags"><span class="pill">Quotation</span><span class="pill blue">In progress</span></div></div><span class="av">AM</span></div>
-        <div class="ui-row"><span class="votes"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>71</span><div class="grow"><b>Enquiry button inside product grids</b><small>Started by @y4niv · 9 replies</small><div class="tags"><span class="pill">Enquiry</span><span class="pill gray">Under review</span></div></div><span class="av a4">Y4</span></div>
-        <div class="ui-row"><span class="votes"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg>54</span><div class="grow"><b>How I set up VIP pricing tiers</b><small>Guide by Diana · 31 replies</small><div class="tags"><span class="pill">Dynamic pricing</span><span class="pill warn">Popular</span></div></div><span class="av a5">DI</span></div>
-        <div class="typing" style="margin:10px 0 0 10px"><i></i><i></i><i></i></div>
-      </div>
+<div class="cm-orb rv" aria-hidden="true">
+      <div class="cm-ring r2"><span class="cm-av a1" style="--a:0deg"><b>LT</b></span><span class="cm-av a2" style="--a:60deg"><b>AM</b></span><span class="cm-av a3" style="--a:120deg"><b>RR</b></span><span class="cm-av a4" style="--a:180deg"><b>MI</b></span><span class="cm-av a5" style="--a:240deg"><b>DS</b></span><span class="cm-av a6" style="--a:300deg"><b>Y4</b></span></div>
+      <div class="cm-ring r1"><span class="cm-av sm a4" style="--a:30deg"><b>JK</b></span><span class="cm-av sm a1" style="--a:150deg"><b>PS</b></span><span class="cm-av sm a3" style="--a:270deg"><b>NB</b></span></div>
+      <div class="cm-core"><img src="/wp-content/uploads/catalogx-logo-brand-logo.png" alt></div>
+      <span class="cm-chip c1"><svg class="i" aria-hidden="true"><use href="#msg"/></svg> Question answered</span>
+      <span class="cm-chip c2"><svg class="i" aria-hidden="true"><use href="#bulb"/></svg> Idea shipped</span>
+      <span class="cm-chip c3"><svg class="i" aria-hidden="true"><use href="#check"/></svg> Bug fixed</span>
     </div>

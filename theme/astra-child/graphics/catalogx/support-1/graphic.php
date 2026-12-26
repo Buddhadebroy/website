@@ -1,6 +1,6 @@
 <?php
 /**
- * support-1 (ui)
+ * support-1 (sp-chat)
  * Used on: support
  *
  * @package AstraChild
@@ -8,12 +8,15 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="ui rv" aria-hidden="true"><div class="ui-bar"><i></i><i></i><i></i><span>Support ticket #4821</span></div><div class="ui-body">
-      <div class="dash-top"><h5 style="margin:0">Quote button not showing on variable products</h5><span class="pill blue">In progress</span></div>
-      <div class="hub-chat" style="border-radius:var(--r-sm)">
-        <div class="bub">Hi, the Add to Quote button disappears when I pick a size.</div>
-        <div class="bub me">Thanks! Enable "Variable Product Support" in Quotation settings. Here's a short guide.</div>
-        <div class="bub att"><svg class="i" aria-hidden="true"><use href="#file"/></svg> variable-products.pdf</div>
-        <div class="typing"><i></i><i></i><i></i></div>
+<div class="sp-chat rv" aria-hidden="true">
+      <div class="spc-hd"><div class="spc-avs"><span class="a1">AK</span><span class="a2">SR</span><span class="a3">PD</span></div><div><b>CatalogX Support</b><small><i></i>The team is online</small></div></div>
+      <div class="spc-body">
+        <div class="spc-m me m1">The quote button disappears when I pick a size.</div>
+        <div class="spc-typing t1"><i></i><i></i><i></i></div>
+        <div class="spc-m them m2"><span class="av">AK</span><p>Easy fix. Turn on <b>Variable Product Support</b> in Quotation settings.</p></div>
+        <div class="spc-doc m3"><svg class="i" aria-hidden="true"><use href="#book"/></svg><div><b>Quotes on variable products</b><small>Guide · 2 min read</small></div></div>
+        <div class="spc-m me m4">That fixed it. Thank you!</div>
+        <div class="spc-done m5"><svg class="i" aria-hidden="true"><use href="#check"/></svg> Resolved</div>
       </div>
-    </div></div>
+      <div class="spc-in"><span>Write a message…</span><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></div>
+    </div>

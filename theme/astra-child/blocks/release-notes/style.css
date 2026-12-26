@@ -1,7 +1,10 @@
 /* Release Notes: the layout every design shares. Designs (templates/*.css) set shapes and layout only. Every colour is an Astra
-   global colour (Customize → Global → Colors) or a mix of them: 0 brand, 1 alternate, 2 headings, 3 text, 4 white, 5 light background. */
+   global colour (Customize → Global → Colors) or a mix of them: 0 brand, 1 alternate, 2 headings, 3 text, 4 white, 5 light background.
+   Only the status labels have fixed colours, the same for every brand, because each colour has a meaning: green = added,
+   blue = updated, red = fixed, amber = security, dark grey = removed, light grey = other.
+   .rn-t: the same labels in the CatalogX page graphics. */
+.acr,.rn-t{--acr-added:#166534;--acr-added-bg:#dcfce7;--acr-improved:#1d4ed8;--acr-improved-bg:#dbeafe;--acr-fixed:#b91c1c;--acr-fixed-bg:#fee2e2;--acr-security:#92400e;--acr-security-bg:#fef3c7;--acr-removed:#ffffff;--acr-removed-bg:#475569;--acr-other:#475569;--acr-other-bg:#e2e8f0}
 .acr{--acr-p:var(--ast-global-color-0);--acr-on:var(--ast-global-color-4);--acr-head:var(--ast-global-color-2);--acr-txt:var(--ast-global-color-3);--acr-card:var(--ast-global-color-4);--acr-tint:var(--ast-global-color-5);--acr-mut:color-mix(in srgb,var(--acr-txt) 78%,var(--acr-card));--acr-line:color-mix(in srgb,var(--acr-txt) 16%,var(--acr-card));--acr-sh:color-mix(in srgb,var(--acr-head) 10%,transparent);--acr-r:12px;--acr-pill:999px;--acr-tag-r:999px;
---acr-added:color-mix(in srgb,var(--acr-p) 70%,var(--acr-head));--acr-added-bg:color-mix(in srgb,var(--acr-p) 14%,var(--acr-card));--acr-improved:var(--acr-head);--acr-improved-bg:color-mix(in srgb,var(--acr-head) 9%,var(--acr-card));--acr-fixed:var(--acr-on);--acr-fixed-bg:color-mix(in srgb,var(--acr-txt) 88%,var(--acr-card));--acr-security:var(--acr-on);--acr-security-bg:var(--acr-head);--acr-removed:var(--acr-mut);--acr-removed-bg:var(--acr-tint);--acr-other:var(--acr-txt);--acr-other-bg:var(--acr-tint);
 display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:start;color:var(--acr-txt)}
 .acr.acr-full{grid-template-columns:minmax(0,1fr)}
 .acr-side{position:sticky;top:120px;display:grid;gap:22px;min-width:0}
@@ -30,10 +33,10 @@ display:grid;grid-template-columns:240px minmax(0,1fr);gap:56px;align-items:star
 .acr .acr-rel[hidden],.acr .acr-list li[hidden]{display:none}
 .acr-text{min-width:0;overflow-wrap:anywhere}
 .acr-tag{flex:none;min-width:76px;text-align:center;font-size:12px;font-weight:500;line-height:1.5;border-radius:var(--acr-tag-r);padding:3px 10px;color:var(--acr-other);background:var(--acr-other-bg)}
-.acr-tag-added{color:var(--acr-added);background:var(--acr-added-bg)}
-.acr-tag-improved{color:var(--acr-improved);background:var(--acr-improved-bg)}
-.acr-tag-fixed{color:var(--acr-fixed);background:var(--acr-fixed-bg)}
-.acr-tag-security{color:var(--acr-security);background:var(--acr-security-bg)}
+.acr-tag-added,.rn-t.add{color:var(--acr-added);background:var(--acr-added-bg)}
+.acr-tag-improved,.rn-t.upd,.rn-t.enh{color:var(--acr-improved);background:var(--acr-improved-bg)}
+.acr-tag-fixed,.rn-t.fix{color:var(--acr-fixed);background:var(--acr-fixed-bg)}
+.acr-tag-security,.rn-t.sec{color:var(--acr-security);background:var(--acr-security-bg)}
 .acr-tag-removed{color:var(--acr-removed);background:var(--acr-removed-bg)}
 .acr-empty{padding:24px;border:1px dashed currentColor;border-radius:8px;text-align:center}
 @media (max-width:960px){.acr{grid-template-columns:minmax(0,1fr);gap:28px}.acr-side{position:static}.acr-versions{display:none}}

@@ -252,7 +252,11 @@ jQuery(function ($) {
       if (e.target !== t || e.originalEvent.propertyName !== 'height') return; // the table's own fade also ends here
       $(t).off('transitionend.cmp'); done();
     });
-    $b.attr('aria-expanded', open).find('span').text(open ? 'Show less' : 'Show the full comparison');
+    // Only the words: in WordPress the icon is in a span too, and it must stay.
+    $b.attr('aria-expanded', open).find('span').filter(function () { return !this.children.length; }).last().text(open ? 'Show less' : 'Show the full comparison');
+  }).not('button, a').attr({ role: 'button', tabindex: 0 }).on('keydown', function (e) {
+    // In WordPress the button is a box: Enter and Space work as on a real button.
+    if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); $(this).trigger('click'); }
   });
 
   /* fake form submit (static site) */
@@ -418,7 +422,7 @@ $(function(){
   }
   var $w=$('.nx-mods');
   if(!$w.length)return;
-  var open=false,LIMIT=12;
+  var open=false,LIMIT=9;
   var cut=function(){
     var n=0;
     $w.find('.rf-mxcard').each(function(){var $c=$(this);$c.removeClass('is-cut');if(!$c.hasClass('is-off')){n++;if(n>LIMIT)$c.addClass('is-cut')}});
@@ -479,9 +483,20 @@ $(function(){
   var TOT={rs:48,rp:1284,ro:3906},SP={rs:[12,40],rp:[28,72],ro:[48,96]};
   var STEPS=[[0,12],[12,40],[28,72],[48,96],[96,999]];
   var ICON={rs:['#5007aa','M3 9l1.5-5h15L21 9M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0zM5 14v6h14v-6'],rp:['#2563eb','M21 8l-9-5-9 5 9 5 9-5zM3 8v8l9 5 9-5V8M12 13v8'],ro:['#16a34a','M6 2h12v20l-3-2-3 2-3-2-3 2zM9 7h6M9 11h6M9 15h4']};
-  var TY={rs:34,rp:52,ro:70},DL={rs:[0,.8],rp:[.3,1.1],ro:[.6,1.4]};
+  var TY={rs:34,rp:52,ro:70},KEYS=['rs','rp','ro'],X=[30,60],DL={rs:[0,.8],rp:[.3,1.1],ro:[.6,1.4]};
   var $pk=$m.find('[data-pk]'),flows={};
-  var pkHtml=function(k){var y=ys[src];return DL[k].map(function(d){return '<span style="--x1:30%;--y1:'+y+'%;--x2:60%;--y2:'+TY[k]+'%;animation-delay:'+d+'s"><span><svg viewBox="0 0 24 24" stroke="'+ICON[k][0]+'"><path d="'+ICON[k][1]+'"/></svg></span></span>'}).join('')};
+  var pkHtml=function(k){var y=ys[src];return DL[k].map(function(d){return '<span style="--x1:'+X[0]+'%;--y1:'+y+'%;--x2:'+X[1]+'%;--y2:'+TY[k]+'%;animation-delay:'+d+'s"><span><svg viewBox="0 0 24 24" stroke="'+ICON[k][0]+'"><path d="'+ICON[k][1]+'"/></svg></span></span>'}).join('')};
+  /* The lines and the moving icons start at the source card and end at the Stores, Products and Orders rows, wherever these are drawn. */
+  var measure=function(){
+    var g=$m.find('[data-mig]')[0],b=g&&g.getBoundingClientRect(),$to=$m.find('[data-row]').first().closest('.rf-card');
+    if(!b||!b.height||!$to.length)return;
+    var mid=function(e){var q=e.getBoundingClientRect();return +((q.top+q.height/2-b.top)/b.height*100).toFixed(2)};
+    $m.find('[data-src]').each(function(){ys[+$(this).attr('data-src')]=mid(this);X[0]=+((this.getBoundingClientRect().right-b.left)/b.width*100).toFixed(2)});
+    KEYS.forEach(function(k){var e=$m.find('[data-row="'+k+'"]')[0];if(e)TY[k]=mid(e)});
+    X[1]=+(($to[0].getBoundingClientRect().left-b.left)/b.width*100).toFixed(2);
+  };
+  /* After a resize once more, when the cards have finished moving (their transition is .4s). */
+  var mt;$(window).on('load resize',function(){measure();clearTimeout(mt);mt=setTimeout(measure,500)});measure();
   var prog=function(a,b){return Math.max(0,Math.min(1,(t-a)/(b-a)))};
   var render=function(){
     var done=t>=96,scan=t<12;
@@ -499,7 +514,7 @@ $(function(){
       $(this).children('span').first().css('background',on?A:'#b6b3c4');
       $(this).find('[data-st]').text(on?(scan?'Scanning…':(done?'Exported ✓':'Exporting…')):'Supported');
     });
-    $m.find('[data-line]').each(function(){var y=ys[src];$(this).attr('d','M30 '+y+' C45 '+y+' 45 '+[34,52,70][+$(this).attr('data-line')]+' 60 '+[34,52,70][+$(this).attr('data-line')])});
+    $m.find('[data-line]').each(function(){var y=ys[src],e=TY[KEYS[+$(this).attr('data-line')]],m=(X[0]+X[1])/2;$(this).attr('d','M'+X[0]+' '+y+' C'+m+' '+y+' '+m+' '+e+' '+X[1]+' '+e)});
     $m.find('[data-mh]').text(done?'Complete':(scan?'Waiting':'Importing…')).css('color',done?'#15803d':A);
     $m.find('[data-done]').css('opacity',done?1:0);
     $m.find('[data-mstep]').each(function(){
@@ -510,7 +525,7 @@ $(function(){
   };
   var reduce=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   render();
-  setInterval(function(){t++;if(t>125){t=0;src=(src+1)%3}render()},80);
+  setInterval(function(){t++;if(t>125){t=0;src=(src+1)%3;measure()}render()},80);
 });
 
 /* Home: how-it-works timeline reveal + progress line */
@@ -748,5 +763,13 @@ document.querySelectorAll('[data-story]').forEach(function(s){
   s.addEventListener('mouseleave',function(){s.classList.remove('paused');restart()});
   go(0);
 });
+
+/* home hero: run the money-split animation only while it is on screen */
+(function(){
+  var s=document.querySelector('.hx-flow,.hs'); if(!s) return;
+  if(!('IntersectionObserver' in window)){ s.classList.add('hf-on'); return; }
+  new IntersectionObserver(function(e){ s.classList.toggle('hf-on', e[e.length-1].isIntersecting); },{threshold:.15}).observe(s);
+})();
+
 
 ;

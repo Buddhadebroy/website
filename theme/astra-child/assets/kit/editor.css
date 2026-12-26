@@ -10,9 +10,19 @@
 .editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] > div:not([class*="-graphic"]),
 .editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] > div > div:not([class*="-graphic"]),
 .editor-styles-wrapper .kit-btns > .block-editor-inner-blocks,
-.editor-styles-wrapper .kit-btns > .block-editor-inner-blocks > .block-editor-block-list__layout {
+.editor-styles-wrapper .kit-btns > .block-editor-inner-blocks > .block-editor-block-list__layout,
+.editor-styles-wrapper .kit-btns > .block-editor-block-list__layout {
   display: contents;
 }
+
+/* Blocks the site shows only after a click (assets/kit/editor.js, kit-hidden): shown when selected in List View. */
+.editor-styles-wrapper .kit-hidden:not(.is-selected):not(.has-child-selected) { display: none !important; }
+
+/* A Posts block with a site class (".bl-grid": the site's card grid). On the site the class and Kadence's grid are one
+   element; in the editor the class is on a wrapper around Kadence's grid, which would make two grids, one inside the
+   other (cards squeezed into the first column). The wrapper is a plain box; Kadence's grid inside lays the cards out. */
+.editor-styles-wrapper .wp-block-kadence-posts.block-editor-block-list__block { display: block !important; }
+.editor-styles-wrapper .wp-block-kadence-posts.block-editor-block-list__block > .kb-posts { gap: inherit; }
 
 /* No WordPress spacing between blocks (the blocks' own margins are in their Kadence settings). */
 /* Not the width of Sections and not the margins of Icon Lists: the site CSS sets those on the block itself. */
@@ -45,10 +55,19 @@
 }
 
 /* The button's text sits where the site CSS of the button puts it (centred, at the start …). */
+.editor-styles-wrapper .kit-btn-styled .kt-button { text-align: inherit; }
 .editor-styles-wrapper .kit-btn-styled > .btn-inner-wrap { justify-content: inherit; }
 .editor-styles-wrapper .kit-btn-styled > .btn-inner-wrap,
 .editor-styles-wrapper .kit-btn-styled .tooltip-ref-wrap,
 .editor-styles-wrapper .kit-btn-styled .kt-button { gap: inherit; }
+/* A builder button without a site class (a plain link in a card): plain, as on the site (assets/kit/bridge.css), not
+   Kadence's filled default. Same weight as Kadence's rule, after it: the block's own colour settings still win. */
+:where(.editor-styles-wrapper .kit-btns .wp-block-kadence-singlebtn:not(.kit-btn-styled)) .kt-button.kb-btn-global-fill {
+  background: none;
+  color: inherit;
+  border-radius: 0;
+}
+
 /* Text and arrow on one line, like the link's own text and icon on the site. */
 .editor-styles-wrapper .kit-btn-styled .kt-button-text { display: inline-flex; align-items: center; gap: inherit; white-space: nowrap; }
 
@@ -66,6 +85,10 @@
   gap: inherit;
   grid-template-columns: inherit;
 }
+/* In a grid text block (sprite.js: kit-grid-text) those wrappers are one item of the grid: they span every column,
+   so their own grid has the full width. */
+.editor-styles-wrapper .kit-grid-text > .kadence-advancedheading-text,
+.editor-styles-wrapper .kit-grid-text > .kadence-advancedheading-text > .kb-adv-heading-inner { grid-column: 1 / -1; }
 
 /* A mega menu in the editor: the content area holds the site's panel classes (.mega …), which on the site hide
    the panel until its menu item is hovered and place it under the header. Here it is always shown, in place. */
@@ -98,3 +121,23 @@
 :where(.editor-styles-wrapper) sub { position: relative; }
 :where(.editor-styles-wrapper) sup { top: -0.5em; }
 :where(.editor-styles-wrapper) sub { bottom: -0.25em; }
+
+/*
+ * Graphics: the preview is not interactive (blocks/graphic/index.js), but the graphic itself takes the click, so the
+ * block is selected (its wrapper takes no space here, see the top of this file), and shows that it is.
+ */
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic {
+	pointer-events: auto !important;
+	cursor: pointer;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic * {
+	pointer-events: none !important;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"] .kit-graphic:hover {
+	outline: 1px dashed var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}
+.editor-styles-wrapper .block-editor-block-list__block[data-type$="/graphic"].is-selected .kit-graphic {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 2px;
+}

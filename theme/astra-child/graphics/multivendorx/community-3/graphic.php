@@ -1,6 +1,6 @@
 <?php
 /**
- * community-3 (cm-arrows)
+ * community-3 (links)
  * Used on: community
  *
  * @package AstraChild
@@ -8,4 +8,4 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="cm-arrows rv s" aria-hidden="true"><span class="a1"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span><span class="xh"><i></i><svg class="i" aria-hidden="true"><use href="#repeat"/></svg></span><span class="a2"><svg class="i" aria-hidden="true"><use href="#arrow"/></svg></span></div>
+<svg class="links" viewBox="0 0 1000 520" preserveAspectRatio="none" aria-hidden="true"><path d="M500 260 L170 90 M500 260 L170 260 M500 260 L170 430 M500 260 L830 90 M500 260 L830 260 M500 260 L830 430"/></svg>

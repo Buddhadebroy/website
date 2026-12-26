@@ -1,0 +1,608 @@
+/*
+ * VuloPilot: brand-only CSS (loaded only when Customize → Website Brand is VuloPilot).
+ */
+
+/* Mega menu panels (Product, Solutions, Compare, Learn): the live site's .vp-pop drop-and-fade, opened by the theme's
+   header.js, which puts .open on the menu item (assets/kit/mega.css). The live rule needs a .vp-scope around the
+   panel; in WordPress the panel itself carries .vp-scope, so it is set here on the panel. */
+#ast-desktop-header .kit-mega-panel.vp-pop {
+	position: absolute; left: 0; right: 0; top: 100%; padding-top: .75rem;
+	opacity: 0; visibility: hidden; pointer-events: none;
+	transform: translateY(-.375rem) scale(.99); transform-origin: 50% 0;
+	transition: opacity .2s ease, transform .2s var(--vp-ease), visibility 0s linear .2s;
+}
+#ast-desktop-header .kit-has-mega.open > .kit-mega-panel.vp-pop {
+	opacity: 1; visibility: visible; pointer-events: auto; transform: none;
+	transition: opacity .3s var(--vp-ease), transform .42s var(--vp-soft-spring), visibility 0s;
+}
+
+/*
+ * Links of the live PHP templates (Home, Pricing …) that the conversion made Kadence buttons, with their own Tailwind
+ * look (rounded-sm bg-ink px-7 py-3.5 …). The live site's custom CSS gives every .kb-button its button look with
+ * !important (background, padding, border, font size); on live these were plain links, so it never reached them.
+ * Here their own classes decide again, as on the live site. In the site layer, where that rule is (an unlayered
+ * !important would lose to it); more specific, so it wins.
+ */
+@layer site {
+	.vp-scope .kb-button.rounded-sm.rounded-sm {
+		background: var(--vp-btn-bg, transparent) !important;
+		padding: var(--vp-btn-py, 0) var(--vp-btn-px, 0) !important;
+		border: var(--vp-btn-bw, 0) solid var(--vp-btn-bc, transparent) !important;
+		font-size: var(--vp-btn-fs, 1rem) !important;
+	}
+	.vp-scope .kb-button.rounded-sm.rounded-sm:hover {
+		background: var(--vp-btn-bg-h, var(--vp-btn-bg, transparent)) !important;
+		border-color: var(--vp-btn-bc-h, var(--vp-btn-bc, transparent)) !important;
+	}
+	.kb-button.bg-ink { --vp-btn-bg: var(--ink); }
+	.kb-button.bg-sage { --vp-btn-bg: var(--sage); }
+	.kb-button.bg-bg { --vp-btn-bg: var(--bg); }
+	.kb-button.bg-surface { --vp-btn-bg: var(--surface); }
+	.kb-button.bg-surface\/70 { --vp-btn-bg: color-mix(in oklab, var(--surface) 70%, transparent); }
+	.kb-button.hover\:bg-ink { --vp-btn-bg-h: var(--ink); }
+	.kb-button.hover\:bg-sage { --vp-btn-bg-h: var(--sage); }
+	.kb-button.hover\:bg-flare { --vp-btn-bg-h: var(--flare); }
+	.kb-button.border { --vp-btn-bw: 0.0625rem; --vp-btn-bc: var(--line); }
+	.kb-button.hover\:border-ink { --vp-btn-bc-h: var(--ink); }
+	.kb-button.px-3\.5 { --vp-btn-px: calc(var(--spacing) * 3.5); }
+	.kb-button.px-4 { --vp-btn-px: calc(var(--spacing) * 4); }
+	.kb-button.px-5 { --vp-btn-px: calc(var(--spacing) * 5); }
+	.kb-button.px-7 { --vp-btn-px: calc(var(--spacing) * 7); }
+	.kb-button.py-2\.5 { --vp-btn-py: calc(var(--spacing) * 2.5); }
+	.kb-button.py-3 { --vp-btn-py: calc(var(--spacing) * 3); }
+	.kb-button.py-3\.5 { --vp-btn-py: calc(var(--spacing) * 3.5); }
+	.kb-button.text-sm { --vp-btn-fs: var(--text-sm); }
+	.kb-button.px-2 { --vp-btn-px: calc(var(--spacing) * 2); }
+	.kb-button.py-1\.5 { --vp-btn-py: calc(var(--spacing) * 1.5); }
+	.kb-button.text-\[13px\] { --vp-btn-fs: .8125rem; }
+}
+
+/* The header custom CSS limits menu links to 1rem (.main-header-menu :where(a,.kit-a)); inside a mega panel that
+   collapsed every row, so panel links keep their natural height. */
+@layer site {
+	.main-header-menu .kit-mega-panel :where(a, .kit-a) { max-height: none; }
+}
+
+/* Mega panel text links (rows, "All comparisons", the caption): plain left-aligned links as on the live site. The
+   site's generic .kb-button rule (dark button, !important) is for real buttons; the ones with rounded-sm keep it. */
+@layer site {
+	.kit-mega-panel.vp-scope .kb-button:not(.rounded-sm) {
+		background: transparent !important; padding: 0 !important; border: 0 !important; box-shadow: none !important;
+		justify-content: flex-start; text-align: left; font-size: .875rem;
+	}
+	.kit-mega-panel.vp-scope .kb-button:not(.rounded-sm), .kit-mega-panel.vp-scope .kb-button:not(.rounded-sm) .kt-btn-inner-text { font-size: .875rem !important; line-height: 1.3 !important; text-align: left; }
+	.kit-mega-panel.vp-scope .vp-row-li > .kt-inside-inner-col { width: 100%; margin: 0; }
+	.kit-mega-panel.vp-scope .vp-row-li { width: 100%; justify-content: flex-start; justify-self: stretch; align-items: center; min-height: 2.25rem; margin-bottom: .5rem; }
+	.kit-mega-panel.vp-scope .vp-row-li .kb-button { width: 100%; justify-content: flex-start; text-align: left; }
+	.kit-mega-panel.vp-scope .vp-row-li .kt-btn-inner-text { text-align: left; }
+}
+
+/* Boxes the conversion made Kadence Sections. Kadence prints each Section's own margin and, in a horizontal Section,
+   flex:1 on its children, which beat the site's classes. */
+@layer site {
+	/* mx-auto: Kadence's "margin: 63px 0 0" of the block pushed the hero picture to the left edge. */
+	.vp-scope.vp-scope .wp-block-kadence-column.mx-auto { margin-left: auto !important; margin-right: auto !important; }
+	/* Icon tiles were plain boxes as wide as the icon on the live site. */
+	.wp-block-kadence-column.kb-section-dir-horizontal > .kt-inside-inner-col > .wp-block-kadence-column.wp-block-outermost-icon-block { flex: 0 0 auto; }
+}
+
+/* Parts of the live site's Kadence blocks that the shared kit resets for plain HTML. */
+:root { --ast-global-color-9: var(--ast-global-color-7); --wp--preset--color--ast-global-color-9: var(--ast-global-color-7); } /* Astra has no preset 9: icon tiles were empty */
+/* Icon List text is one text box ("Title. Sentence"), not separate flex items. */
+.wp-block-kadence-iconlist .wp-block-kadence-iconlist.kit-list .kt-svg-icon-list-text:not(:has(> .kb-svg-icon-wrap)) { display: block; }
+@layer site {
+	.vp-step-progress.vp-step-progress { padding-left: 0; }
+	/* Buttons of the live Kadence pages: the theme's button weight. */
+	.kb-button:is([class*="kb-btn1"], [class*="kb-btn2"], [class*="kb-btn3"], [class*="kb-btn4"], [class*="kb-btn5"], [class*="kb-btn6"], [class*="kb-btn7"], [class*="kb-btn8"], [class*="kb-btn9"]) { font-weight: 600; }
+}
+
+/* Kadence's colour palette (--kb-token): WordPress prints Kadence's defaults after the site CSS, so table links were
+   light blue and the featured price card grey. The live site's palette, as in assets/css/site.css. */
+:root:root {
+	--kb-token--primitive--color--brand--primary: var(--ast-global-color-0);
+	--kb-token--primitive--color--brand--secondary: var(--ast-global-color-1);
+	--kb-token--primitive--color--neutral--0: color-mix(in srgb, var(--kit-color-2) 16%, var(--ast-global-color-4));
+	--kb-token--primitive--color--neutral--50: var(--ast-global-color-0);
+	--kb-token--primitive--color--neutral--100: var(--ast-global-color-7);
+	--kb-token--primitive--color--neutral--200: var(--ast-global-color-5);
+	--kb-token--primitive--color--neutral--700: var(--ast-global-color-3);
+	--kb-token--primitive--color--neutral--900: var(--ast-global-color-2);
+	--kb-token--primitive--color--custom--custom-1: color-mix(in srgb, var(--kit-color-13) 87.8%, transparent);
+	--kb-token--primitive--color--custom--custom-2: color-mix(in srgb, var(--kit-color-12) 12%, var(--ast-global-color-4));
+	--kb-token--semantic--color--text: var(--kb-token--primitive--color--neutral--900);
+	--kb-token--semantic--color--surface: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--surface-alt: var(--kb-token--primitive--color--neutral--50);
+	--kb-token--semantic--color--border: var(--kb-token--primitive--color--neutral--200);
+	--kb-token--semantic--color--link: var(--kb-token--primitive--color--brand--primary);
+	--kb-token--semantic--color--button-text: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--button-text-hover: var(--kb-token--primitive--color--neutral--0);
+	--kb-token--semantic--color--icon-hover: var(--kb-token--primitive--color--brand--primary);
+	--kb-token--semantic--shadow--card: 0px 2px 8px 0px var(--kb-token--primitive--color--neutral--900);
+}
+
+@layer site {
+	/* A box that was not a Kadence Section on the live site keeps its own width in a row (icons, the home page's quotes,
+	   the slider): the site CSS has a copy of Kadence's "flex: 1 for every Section in a horizontal Section". */
+	:where(.wp-block-kadence-column.kb-section-dir-horizontal > .kt-inside-inner-col) > .wp-block-kadence-column:where(:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"])) { flex: 0 1 auto; }
+
+	/* Plain text links that the conversion made Kadence buttons (no kb-btn<number> of the live site): never the site's
+	   dark .kb-button box; their own classes decide (the --vp-btn-* values above). */
+	.kb-button.wp-block-kadence-singlebtn:not([class*="kb-btn1"], [class*="kb-btn2"], [class*="kb-btn3"], [class*="kb-btn4"], [class*="kb-btn5"], [class*="kb-btn6"], [class*="kb-btn7"], [class*="kb-btn8"], [class*="kb-btn9"], .rounded-sm) {
+		background: var(--vp-btn-bg, transparent) !important; padding: var(--vp-btn-py, 0) var(--vp-btn-px, 0) !important;
+		border: var(--vp-btn-bw, 0) solid var(--vp-btn-bc, transparent) !important; font-size: var(--vp-btn-fs, inherit) !important;
+	}
+	.kb-button.text-xs { --vp-btn-fs: var(--text-xs); }
+	/* Full-width buttons (price cards). */
+	.kit-btns .kb-button.kt-btn-width-type-full { width: 100%; }
+	.vp-billing.vp-billing button { font-size: 13px; }
+
+	/* Key takeaways (guides): the list has its own tick icons. */
+	.key-takeaways.key-takeaways li.kt-svg-icon-list-item-wrap { padding-left: 0; }
+	.key-takeaways.key-takeaways li.kt-svg-icon-list-item-wrap::before { content: none; }
+
+	/* Tailwind space-y-* on lists: in the Icon List block the items are not direct children. */
+	.kit-list.space-y-1\.5 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 1.5); }
+	.kit-list.space-y-2 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 2); }
+	.kit-list.space-y-3 .kt-svg-icon-list-item-wrap:not(:last-child) { margin-bottom: calc(var(--spacing) * 3); }
+}
+
+/* Text pages (Privacy, Terms, Refund and Support policy): text as wide as the page's content, real bullets. */
+@layer site {
+	body.vulopilot-site.page .entry-content > :is(p, h1, h2, h3, h4, h5, h6, table, figure, hr, .wp-block-kadence-iconlist):not(.alignfull, .alignwide) {
+		width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+	}
+}
+.wp-block-kadence-iconlist.kit-list.wp-block-list { padding-left: 20px; margin-top: 18px; margin-bottom: 18px; }
+.wp-block-kadence-iconlist.kit-list.wp-block-list .kt-svg-icon-list-item-wrap { display: list-item; list-style: disc outside; }
+.wp-block-kadence-iconlist.kit-list.wp-block-list .kt-svg-icon-list-text { display: inline; }
+
+/* FAQ (VuloPilot FAQ block, class kit-faq; shared basics in assets/kit/faq.css): one white box with lines between the
+   questions, the live site's own plus sign (drawn by its CSS, so not also the block's + and -). */
+.kit-faq {
+	--faq-item-gap: 0; --faq-item-radius: 0; --faq-item-border-width: 0; --faq-item-background: transparent;
+	--faq-question-padding-top: 1.25rem; --faq-question-padding-bottom: 1.25rem; --faq-question-padding-left: 1.5rem; --faq-question-padding-right: 1.5rem;
+	--faq-question-font-size: 1.125rem; --faq-question-font-weight: 500; --faq-question-color: var(--ast-global-color-2);
+	--faq-icon-size: 1.125rem; --faq-icon-radius: 0; --faq-icon-background: transparent; --faq-icon-color: var(--ast-global-color-2);
+	--faq-expanded-icon-background: transparent; --faq-expanded-icon-color: var(--ast-global-color-2); --faq-expanded-background: transparent;
+	--faq-answer-padding-top: 0; --faq-answer-padding-left: 1.5rem; --faq-answer-padding-right: 1.5rem; --faq-answer-color: var(--ast-global-color-3);
+}
+.kit-faq .vulopilot-faq__item + .vulopilot-faq__item { border-top: 1px solid var(--ast-global-color-7); }
+.kit-faq .vulopilot-faq__icon > :is(.vulopilot-faq__icon-closed, .vulopilot-faq__icon-open) { display: none !important; }
+
+/* Header: as wide as on the live site, and the button's bolt. */
+#ast-desktop-header .site-primary-header-wrap { max-width: none; }
+
+@layer site {
+	/* Section titles: the Pricing page's own CSS (3.25rem) loads after the site CSS here, before it on the live site. */
+	.title-text.title-text { font-size: 2.25rem !important; line-height: 2.8125rem; }
+	/* Price cards: the button fills the card. */
+	.vp-plan-btns > .kt-inside-inner-col { width: 100%; }
+	/* Footer "Request a free consultation" (a <button> on the live site). */
+	.vp-open-consult.kit-button { display: inline-block; text-align: center; line-height: 1.4; }
+}
+.kit-faq.vulopilot-faq { width: 95%; margin-left: auto; margin-right: auto; }
+
+/* The header button's bolt icon. */
+.ast-header-button-1 { --vp-bolt: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.914 4a1.5 1.5 0 00-2.474-1.561l-9 9A1.5 1.5 0 005.5 14h4.002a.5.5 0 01.471.666L8.086 20a1.5 1.5 0 002.475 1.56l9-9A1.5 1.5 0 0018.5 10h-3.997a.5.5 0 01-.472-.667z'/%3E%3C/svg%3E"); }
+#ast-desktop-header .ast-header-button-1 .ast-custom-button::before {
+	content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6px; vertical-align: -2px; background: currentColor;
+	-webkit-mask: var(--vp-bolt) center / contain no-repeat; mask: var(--vp-bolt) center / contain no-repeat;
+}
+
+/* Top menu: no highlighted items, as on the live site (Pricing is also inside two mega menus, which lit up three). */
+#ast-desktop-header .ast-builder-menu-1 .main-header-menu > .menu-item:is(.current-menu-item, .current-menu-ancestor):not(:hover, .focus) > .menu-link { color: var(--ast-global-color-3); }
+
+@layer site {
+	/* Price card icon: its 40px tile rule also reached the icon's own box inside the tile. */
+	.pricing-card-icon.pricing-card-icon .wp-block-kadence-column > .kt-inside-inner-col { min-width: 0 !important; min-height: 0 !important; max-height: none !important; }
+}
+
+@layer site {
+	/* Icon tiles (40px, class icon-section-40 and the like): the tile's min size also reached the icon's own box. */
+	.wp-block-kadence-column.wp-block-outermost-icon-block.wp-block-outermost-icon-block > .kt-inside-inner-col { min-width: 0 !important; min-height: 0 !important; max-height: none !important; }
+	/* Checklists: the box's own width (inline style on the live site) before max-w-5xl. */
+	.vp-scope.vp-scope .vp-px-5-mx-auto-2.vp-px-5-mx-auto-2 { max-width: 1024px; }
+}
+
+/* WordPress screens that are not converted pages (search, 404, empty pages, plugin archives): the site's background and
+   room for the floating header, as on the live site. */
+body.vulopilot-site:not(.kit-page) { background-color: var(--ast-global-color-6); }
+body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 110px; }
+
+@layer site {
+	/* Card shadow (.theme-light-box-shadow): only on the card, not on the boxes the conversion added inside it. */
+	.theme-light-box-shadow.theme-light-box-shadow .wp-block-kadence-column:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"]) > .kt-inside-inner-col:first-child { box-shadow: none; }
+}
+
+@layer site {
+	/* Shadows, gradients and blur of a Section are drawn on its inner box, but Tailwind's variables for them do not
+	   inherit (@property … inherits: false): hand them down. */
+	:where(.wp-block-kadence-column > .kt-inside-inner-col) { --tw-shadow: inherit; --tw-shadow-color: inherit; --tw-inset-shadow: inherit; --tw-ring-shadow: inherit; --tw-inset-ring-shadow: inherit; --tw-ring-offset-shadow: inherit; --tw-gradient-position: inherit; --tw-gradient-from: inherit; --tw-gradient-via: inherit; --tw-gradient-to: inherit; --tw-gradient-stops: inherit; --tw-gradient-via-stops: inherit; --tw-gradient-from-position: inherit; --tw-gradient-via-position: inherit; --tw-gradient-to-position: inherit; --tw-backdrop-blur: inherit; }
+	/* Lists that became Sections: no list indent of Astra (.entry-content ul). */
+	:where(.entry-content) :where(ul, ol).wp-block-kadence-column { padding-left: 0; list-style: none; }
+	/* Graphics straight on a page: as wide as the page's content, as on the live site. */
+	.entry-content > .kit-graphic.vp-graphic-block { max-width: 1200px; margin-left: auto; margin-right: auto; }
+}
+
+@layer site {
+	/* A Section that clips its content (overflow-hidden) would clip the shadow of its inner box too: draw it outside. */
+	.wp-block-kadence-column.overflow-hidden[class*="shadow-"] { box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow); }
+}
+
+@layer site {
+	/* Kadence gives every Section z-index 1; boxes that were plain <div>s on the live site have none (the step line ran
+	   over its icons). */
+	:where(.wp-block-kadence-column:not([class*="kadence-column1"], [class*="kadence-column2"], [class*="kadence-column3"], [class*="kadence-column4"], [class*="kadence-column5"], [class*="kadence-column6"], [class*="kadence-column7"], [class*="kadence-column8"], [class*="kadence-column9"])) { z-index: auto; }
+}
+
+@layer site {
+	/* Cards that clip their content: clip in the inner box, so its shadow shows. */
+	.wp-block-kadence-column.card.overflow-hidden { overflow: visible; }
+	.wp-block-kadence-column.card.overflow-hidden > .kt-inside-inner-col { overflow: hidden; }
+}
+
+@layer site {
+	/* Half-transparent borders: the block settings had a width but no colour (Kadence: "transparent"). */
+	.vp-scope .border-rose\/30:not(:hover) { border-color: color-mix(in oklab, var(--rose) 30%, transparent) !important; }
+	.vp-scope .border-sage\/30:not(:hover) { border-color: color-mix(in oklab, var(--sage) 30%, transparent) !important; }
+}
+
+@layer site {
+	/* Linked icons (card arrows) that became buttons: the link colour, not a button's white text. */
+	.kb-button.icon-container { color: var(--ast-global-color-0); }
+}
+
+/* Body text colour of the live site (lists and other text without a colour of their own were lighter). */
+body.vulopilot-site { color: color-mix(in srgb, var(--kit-color-4) 80%, var(--ast-global-color-7)); }
+/* Phone and tablet header: a floating bar with space at both sides, as on the live site. */
+#ast-mobile-header .main-header-bar { width: calc(100% - 36px); margin-left: 18px; margin-right: 18px; }
+
+/* Phones: the closing box of the feature pages put the text and its button side by side, and the button ran off the
+   screen. The button goes under the text. */
+@media (max-width: 767px) {
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col:has(> .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap) { flex-wrap: wrap !important; row-gap: 24px; }
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col:has(> .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap) > .wp-block-kadence-column { flex: 0 0 100% !important; max-width: 100%; }
+	.entry-content .vp-stagger.kb-section-dir-horizontal > .kt-inside-inner-col > .vp-reveal-item > .kt-inside-inner-col > .kb-buttons-wrap > .kt-inside-inner-col { justify-content: flex-start !important; }
+}
+
+/* Privacy policy: its headings sit in a Section; same width as the text around them. */
+@layer site {
+	body.vulopilot-site.page .entry-content > .wp-block-kadence-column[class*="uagb-block-"]:not(.alignfull, .alignwide) {
+		width: min(1200px, 100% - 40px); margin-left: auto !important; margin-right: auto !important; box-sizing: border-box;
+	}
+}
+
+/* Tablet and phone: body text 17px, as on the HTML site. The root size (rem) stays 18px, so this is not Astra's body
+   size setting, which changes both. */
+@media (max-width: 921px) { body.vulopilot-site { font-size: 17px; } }
+
+/* Desktop header: the same measures as the HTML header (bar 65px, logo - menu - button with equal space between them). */
+@media (min-width: 922px) {
+	#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row { display: flex; justify-content: space-between; align-items: center; gap: 0; min-height: 63px; padding: 0 2px; }
+	#ast-desktop-header .ast-primary-header-bar .site-header-section { flex: none; min-height: 0; }
+	#ast-desktop-header .ast-primary-header-bar :is(.site-header-primary-section-left-center, .site-header-primary-section-right-center) { display: none; }
+	#ast-desktop-header .ast-primary-header-bar :is(.ast-builder-layout-element, .site-logo-img) { padding-left: 0; padding-right: 0; }
+	#ast-desktop-header .ast-primary-header-bar .site-branding { padding-block: 0; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link { padding: 6.75px 13.5px; font-size: 15.75px; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle { display: inline-flex; align-items: center; margin: 1px 0 0 7px; padding: 0 2.5px 0 0; width: auto; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-icon.icon-arrow { width: auto; display: inline-flex; margin: 0; }
+	#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-arrow-svg { margin: 0; }
+	#ast-desktop-header .ast-header-button-1 .ast-custom-button { padding: 9px 18px; font-size: 15.75px; line-height: 22.5px; word-spacing: 2px; }
+}
+
+/* Header bar: one translucent white (Astra has two boxes, each had it), rounded, and the red line that shows how far the
+   page is scrolled. The line is CSS only; a browser without scroll timelines just has no line. */
+#ast-desktop-header .ast-primary-header-bar { background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+@supports (animation-timeline: scroll()) {
+	#ast-desktop-header .site-primary-header-wrap::after, #ast-mobile-header .main-header-bar::after {
+		content: ""; display: block; position: absolute; left: 1px; right: 1px; bottom: 1px; width: auto; height: 2px; background: var(--kit-color-2); pointer-events: none;
+		transform: scaleX(0); transform-origin: left; animation: vp-read linear both; animation-timeline: scroll(root);
+	}
+	@keyframes vp-read { to { transform: scaleX(1); } }
+}
+
+/* Top menu: dark text on hover, and a pill with the arrow turned up on the item whose panel is open. */
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link { display: flex; align-items: center; box-sizing: border-box; height: 36px; line-height: 22.5px; border-radius: 4.5px; transition: color .2s, background-color .2s; }
+#ast-desktop-header .ast-builder-menu-1 .main-header-menu > .menu-item:is(:hover, .open, .focus) > .menu-link { color: var(--ast-global-color-2); }
+#ast-desktop-header .main-header-menu > .kit-has-mega:is(.open, :hover) > .menu-link { background-color: var(--ast-global-color-7); }
+#ast-desktop-header .main-header-menu > .menu-item > .menu-link .ast-arrow-svg { transition: transform .2s; }
+#ast-desktop-header .main-header-menu > .kit-has-mega:is(.open, :hover) > .menu-link .ast-arrow-svg { transform: rotate(180deg); }
+
+/* Header button: the red that slides in from the left on hover; on phones and tablets the short text "SuperPower". */
+.ast-header-button-1 .ast-custom-button { position: relative; overflow: hidden; isolation: isolate; white-space: nowrap; }
+.ast-header-button-1 .ast-custom-button::after { content: ""; position: absolute; inset: 0; z-index: -1; background: var(--kit-color-2); transform: translateX(-101%); transition: transform .5s; }
+.ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button { background-color: var(--ast-global-color-0); }
+.ast-header-button-1 .ast-custom-button-link:hover .ast-custom-button::after { transform: none; }
+
+/* Phone and tablet header: logo, "SuperPower" button and the round menu icon, as on the HTML site. The button's full text
+   stays for screen readers; its end is cut off. The logo keeps its shape where the bar is narrow. */
+#ast-mobile-header .main-header-bar .ast-builder-grid-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; min-height: 63px; padding: 0 2px; }
+#ast-mobile-header .site-header-primary-section-left { flex: 0 1 auto; min-width: 0; }
+#ast-mobile-header .site-header-primary-section-right { flex: none; gap: 9px; }
+#ast-mobile-header :is(.ast-builder-layout-element, .site-logo-img) { padding: 0; margin: 0; min-width: 0; }
+#ast-mobile-header .site-logo-img img { width: 166px; max-width: 100%; height: auto; }
+#ast-mobile-header .ast-header-button-1 .ast-custom-button { box-sizing: border-box; width: 150px; padding: 9px 0 9px 18px; border-right: 18px solid var(--ast-global-color-0); font-size: 15.75px; line-height: 22.5px; word-spacing: 12px; }
+#ast-mobile-header .ast-header-button-1 .ast-custom-button::before {
+	content: ""; display: inline-block; width: 14px; height: 14px; margin-right: 6.75px; vertical-align: -2px; background: currentColor;
+	-webkit-mask: var(--vp-bolt) center / contain no-repeat; mask: var(--vp-bolt) center / contain no-repeat;
+}
+#ast-mobile-header .ast-button-wrap .menu-toggle { display: grid; place-items: center; width: 40.5px; height: 40.5px; padding: 0; border: 1px solid var(--ast-global-color-5); border-radius: 50%; background: none; color: var(--ast-global-color-2); }
+#ast-mobile-header .ast-button-wrap .menu-toggle svg { width: 16px; height: 16px; fill: currentColor; }
+
+/* Menu links: the old site's CSS limits them to one line of 1rem, which cut the phone menu down to nothing. */
+.main-header-menu.main-header-menu .menu-item > .menu-link { max-height: none; }
+
+/* Phone and tablet menu: a card under the header bar (Customize → Header: menu type "Dropdown"), as on the HTML site. */
+#ast-mobile-header .ast-mobile-header-content {
+	position: fixed; top: 96px; left: 18px; right: 18px; width: auto; max-height: 75vh; overflow: auto; box-sizing: border-box; padding: 18px;
+	background: var(--ast-global-color-4); border: 1px solid var(--ast-global-color-5); border-radius: 4.5px; box-shadow: 0 28px 56px -13px rgb(0 0 0 / .25);
+}
+#ast-mobile-header .ast-mobile-header-content :is(.main-header-menu, .menu-item, .sub-menu, .menu-link) { background: none !important; }
+#ast-mobile-header .main-header-menu { width: 100%; }
+#ast-mobile-header .main-header-menu > .menu-item > .menu-link { padding: 9px 13.5px; font-size: 18px; font-weight: 600; line-height: 27px; color: var(--ast-global-color-2); }
+#ast-mobile-header .main-header-menu > .menu-item:not(.menu-item-has-children) { order: -1; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle { right: 0; width: 45px; height: 45px; padding: 0; color: var(--ast-global-color-2); }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-arrow-svg { width: 11px; height: 11px; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle, #ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle:is(:hover, :focus) { background: none; border: 0; box-shadow: none; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-icon { display: grid; place-items: center; height: 45px; }
+#ast-mobile-header .main-header-menu > .menu-item > .ast-menu-toggle .ast-arrow-svg { position: static; margin: 0; transition: transform .2s; }
+#ast-mobile-header .main-header-menu > .ast-submenu-expanded > .ast-menu-toggle .ast-arrow-svg { transform: rotate(180deg); }
+#ast-mobile-header .sub-menu { padding: 0 0 9px !important; }
+#ast-mobile-header .sub-menu .menu-item { flex-wrap: wrap; }
+#ast-mobile-header .sub-menu .menu-item > .menu-link { width: 100%; padding: 6.75px 13.5px; font-size: 15.75px; line-height: 22.5px; color: var(--ast-global-color-3); }
+#ast-mobile-header .sub-menu .menu-item > .menu-link:is(:hover, :focus) { color: var(--ast-global-color-0); }
+#ast-mobile-header .sub-menu .menu-link .ast-icon { display: none; }
+/* The long lists have the group names of the HTML menu above each group's first link. */
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/features/search-visibility/"], > [href$="/solutions/wordpress-seo/"], > [href$="/for/website-owners/"], > [href$="/use-cases/fix-seo-problems/"], > [href$="/problems/not-showing-on-google/"], > [href$="/vulopilot-vs-yoast-seo/"], > [href$="/vulopilot-vs-wp-rocket/"], > [href$="/vulopilot-vs-semrush/"], > [href$="/vulopilot-vs-google-search-console/"], > [href$="/vulopilot-vs-manual-seo-audits/"], > [href$="/guides/wordpress-seo/"], > [href$="/checklist/seo-checklist/"])::before {
+	content: var(--vp-group, "Features"); flex: 0 0 100%; padding: 10px 13.5px 2px; font-size: 12.375px; font-weight: 600; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--ast-global-color-0);
+}
+#ast-mobile-header .menu-item:has(> [href$="/solutions/wordpress-seo/"]) { --vp-group: "Solutions"; }
+#ast-mobile-header .menu-item:has(> [href$="/for/website-owners/"]) { --vp-group: "For"; }
+#ast-mobile-header .menu-item:has(> [href$="/use-cases/fix-seo-problems/"]) { --vp-group: "Use cases"; }
+#ast-mobile-header .menu-item:has(> [href$="/problems/not-showing-on-google/"]) { --vp-group: "Problems"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-yoast-seo/"]) { --vp-group: "SEO plugins"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-wp-rocket/"]) { --vp-group: "Optimization"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-semrush/"]) { --vp-group: "SEO platforms"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-google-search-console/"]) { --vp-group: "Google tools"; }
+#ast-mobile-header .menu-item:has(> [href$="/vulopilot-vs-manual-seo-audits/"]) { --vp-group: "General"; }
+#ast-mobile-header .menu-item:has(> [href$="/guides/wordpress-seo/"]) { --vp-group: "Guides"; }
+#ast-mobile-header .menu-item:has(> [href$="/checklist/seo-checklist/"]) { --vp-group: "Checklists"; }
+
+/* Mega menus: the measures of the HTML site (links close together, small text in the line at the bottom). */
+@layer site {
+	.kit-mega-panel.kit-mega-panel.vp-scope .vp-row-li { margin-bottom: 0; }
+	.kit-mega-panel.kit-mega-panel.vp-scope [class*="border-t border-line px-2"] .kb-button:not(.rounded-sm), .kit-mega-panel.kit-mega-panel.vp-scope [class*="border-t border-line px-2"] .kb-button:not(.rounded-sm) .kt-btn-inner-text { font-size: 13.5px !important; line-height: 18px; }
+}
+.kit-mega-panel .vp-rail-pill > .kt-inside-inner-col { height: 100%; box-sizing: border-box; border-radius: 4.5px; box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 1px 3px rgb(0 0 0 / .1), 0 1px 2px -1px rgb(0 0 0 / .1); }
+.kit-mega-panel .vp-row-hl > .kt-inside-inner-col { height: 100%; border-radius: 4.5px; }
+
+/* Phone menu, like the HTML one: no dotted box around a tapped arrow (keyboard focus keeps it), no panel footer links
+   (All features, See how it works …: the second /docs/ link, "Install and first scan", is the one before Blog),
+   a "Blog & Docs" group, and the icons script.js copies from the mega panels in front of each link and group name. */
+#ast-mobile-header .main-header-menu .ast-menu-toggle:focus:not(:focus-visible) { outline: 0; }
+#ast-mobile-header .sub-menu > .menu-item:has(> :is([href$="/features/"], [href$="/how-it-works/"], [href$="/pricing/"], [href$="/#pricing"], [href$="/solutions/"], [href$="/for/"], [href$="/use-cases/"], [href$="/problems/"], [href$="/compare/"], [href$="/guides/"], [href$="/checklist/"])),
+#ast-mobile-header .sub-menu > .menu-item:has(> [href$="/docs/"]):has(~ .menu-item > [href$="/blog/"]) { display: none; }
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/blog/"]) { --vp-group: "Blog & Docs"; }
+#ast-mobile-header .sub-menu .menu-item:has(> [href$="/blog/"])::before {
+	content: var(--vp-group); flex: 0 0 100%; padding: 10px 13.5px 2px; font-size: 12.375px; font-weight: 600; line-height: 18px; letter-spacing: .1em; text-transform: uppercase; color: var(--ast-global-color-0);
+}
+#ast-mobile-header .sub-menu .menu-item:has(> .vp-mgi) { position: relative; }
+#ast-mobile-header .sub-menu .menu-item:has(> .vp-mgi)::before { padding-left: calc(13.5px + 13px + 6.75px); }
+#ast-mobile-header .sub-menu .vp-mgi { position: absolute; top: 12.5px; left: 13.5px; width: 13px; height: 13px; color: var(--ast-global-color-0); pointer-events: none; }
+#ast-mobile-header .sub-menu .menu-link:has(> .vp-mi) { display: flex; align-items: center; gap: 11.25px; }
+#ast-mobile-header .sub-menu .vp-mi { flex: none; width: 15px; height: 15px; color: var(--ast-global-color-0); }
+#ast-mobile-header .menu-toggle:focus:not(:focus-visible) { outline: 0; }
+#ast-mobile-header .sub-menu > .menu-item:first-child::before { padding-top: 0; }
+#ast-mobile-header .sub-menu > .menu-item:first-child > .vp-mgi { top: 2.5px; }
+
+/* FAQ questions, as in the HTML: without a heading 1.125rem, weight 600 (.9375rem on phones, the plugin's size); with a
+   heading level (the text is an h5) the heading is 18px, weight 500, 27px lines. On the block, so a size or weight set
+   in the block editor still wins. */
+.kit-faq { --faq-question-font-weight: 600; }
+@media (max-width: 37.5rem) { .kit-faq { --faq-question-font-size: .9375rem; } }
+.kit-faq .vulopilot-faq__question-text { margin: 0; font-family: inherit; font-size: 1rem; font-weight: 500; line-height: 1.5; letter-spacing: inherit; text-transform: none; color: inherit; }
+/* Privacy: its FAQ (from the old site) is a 1140px box. */
+.pg-privacy .kit-faq { max-width: 1140px; margin-inline: auto; }
+@media (max-width: 767px) { .pg-privacy .kit-faq { max-width: calc(100% - 57px); } }
+/* The old site's own blocks (checklists, the pricing comparison, graphics) placed straight in the page: in the HTML they
+   are not full width but in the page column (1200px, 20px at the sides). */
+.entry-content > :is(.vp-chk, .vp-cm, .wp-block-vulopilot-graphic) { box-sizing: border-box; max-width: 1240px; margin-inline: auto; padding-inline: 20px; }
+/* Pricing comparison, phones: the HTML's header row is wider than the screen (its "Paid" button is cut off); here
+   "Expand all" goes under "Paid extras only" so the row fits. */
+@media (max-width: 639px) { .vp-cm .kb-section-dir-horizontal:has(> .kt-inside-inner-col > .kit-button) > .kt-inside-inner-col { flex-wrap: wrap; row-gap: 6px; } }
+/* "Eleven areas" graphic below lg: its one grid column grew to the width of the tab strip, so the page scrolled sideways
+   (on the HTML site too); the column keeps to the page and the tabs scroll in their own strip. */
+@media not all and (min-width: 64rem) { .vp-graphic-features .grid:has(> .overflow-x-auto) { grid-template-columns: minmax(0, 1fr); } }
+/* Pricing: the Monthly / Yearly switch has the body's tablet and phone size (17px) up to 921px, as on the HTML site. */
+.vp-billing.vp-billing button { font-weight: 600; letter-spacing: .2px; }
+@media (max-width: 921px) { .vp-billing.vp-billing button { font-size: 17px; line-height: 17px; } }
+
+/* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
+   Rows use it for top and bottom padding, so one value gives every section 2rem. */
+:root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/* First section of a page: room for the floating header above it. The 2rem section spacing above also took away the
+   first section's top padding, so its label and heading slid under the header. Only a row that opens the page (nothing
+   but <style> before it); every other section keeps 2rem. Same height as on the site (144px). */
+body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:not(style, link, script) ~ *) > .kt-row-column-wrap { padding-top: 144px; }
+
+/* Plain pages (Privacy, Support policy, search, 404 …): the same room under the header as the converted pages. */
+body.vulopilot-site:is(.search, .error404, .post-type-archive, .page:not(.kit-page)) #content { padding-top: 144px; }
+
+/* Phone and tablet header: Astra's own zero margins (more specific) had pushed the floating bar into the top left corner. */
+#masthead #ast-mobile-header .ast-primary-header-bar.main-header-bar { margin: 18px 18px 0; }
+@media (max-width: 921px) {
+	/* Docs: the article and its "View Categories" button started under the header. */
+	body.vulopilot-site:is(.single-docs, .tax-doc_category) #content { padding-top: 72px; }
+}
+/* Below the content width, sections without a side padding of their own touched the screen edges. */
+@media (max-width: 1240px) {
+	body.vulopilot-site.kit-page .entry-content > .kb-row-layout-wrap:not(:has(> .kt-row-column-wrap > [class*="px-"], > .kt-row-column-wrap > * > .kt-inside-inner-col > [class*="px-"])) > .kt-row-column-wrap { padding-left: 20px; padding-right: 20px; }
+}
+
+/* Privacy and Support policy: 110px (vp-site.css) left their first line tighter under the header than on other pages. */
+body.vulopilot-site.vp-header-on:is(.pg-privacy, .pg-support-policy) #content { padding-top: 144px; }
+
+/* Phone and tablet: decorative glows wider than the screen made some pages scroll sideways. */
+@media (max-width: 921px) { body.vulopilot-site #content { overflow-x: clip; } }
+
+/* One page grid: header bar, content and footer all 1200px wide, 20px from the screen edge below that. (The header,
+   the footer and the home page were 1350px wide, every other page 1200px.) */
+#masthead #ast-desktop-header .ast-primary-header-bar.main-header-bar { width: min(1200px, 100% - 40px); max-width: none; margin-left: auto; margin-right: auto; }
+#masthead #ast-mobile-header .ast-primary-header-bar.main-header-bar { width: calc(100% - 40px); margin-left: 20px; margin-right: 20px; }
+body.vulopilot-site footer .max-w-6xl.max-w-6xl { max-width: 1200px; }
+body.vulopilot-site footer .kt-inside-inner-col:has(> .max-w-6xl) { padding-left: 20px; padding-right: 20px; }
+body.vulopilot-site.pg-home #content :is(.max-w-6xl.max-w-6xl, .bg-ink.max-w-5xl) { max-width: 1200px; }
+body.vulopilot-site.pg-home #content .kb-row-layout-wrap.px-5 > .kt-row-column-wrap { padding-left: 20px; padding-right: 20px; }
+/* The home page's decorative glows are wider than the screen: no sideways scroll. */
+body.vulopilot-site.pg-home #content { overflow-x: clip; }
+/* Some sections (About, guides, comparisons) had 15px of padding inside the 1200px column. */
+@media (min-width: 1241px) {
+	body.vulopilot-site.kit-page:not(.pg-pricing) .entry-content > .kb-row-layout-wrap > .kt-row-column-wrap.kb-theme-content-width { padding-left: 0; padding-right: 0; }
+}
+/* Graphics such as "Eleven areas" had their own side padding inside the 1200px column. */
+body.vulopilot-site:not(.pg-home) #content .kit-graphic .px-5:has(> .max-w-6xl) { padding-left: 0; padding-right: 0; }
+
+/* ---------------------------------------------------------------------------------------------------------- Docs
+   In the "docs" layer with !important: the old docs CSS (site layer, !important) wins over anything outside a layer.
+   Colours come from the Customizer (--bd-*, assets/betterdocs/betterdocs.css). */
+@layer docs {
+	/* Docs home: less empty space above the search; a real title. */
+	body.vulopilot-site.post-type-archive-docs #content { padding-top: 0 !important; }
+	/* Cards: as wide as their grid column (on tablets BetterDocs forces them to 30% of it). */
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-category-grid-inner-wrapper > .betterdocs-single-category-wrapper { min-width: 100% !important; margin: 0 !important; }
+	/* Cards: the count is a small pill at the right end of the title. */
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-category-title { flex: 1 1 auto !important; min-width: 0 !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-category-items-counts { flex: none !important; justify-content: center !important; min-width: 28px !important; height: 24px !important; margin: 0 !important; padding: 0 8px !important; border-radius: 999px !important; background: var(--bd-tint) !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-category-items-counts span { display: inline !important; width: auto !important; height: auto !important; margin: 0 !important; padding: 0 !important; background: none !important; line-height: 1 !important; }
+	/* Cards: the hover box goes around the icon and the text, as wide as the card (it started under the icon). */
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list { display: block !important; width: auto !important; margin: 0 -10px !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li { position: relative !important; display: flex !important; align-items: flex-start !important; gap: 10px !important; margin: 0 !important; padding: 8px 10px !important; border-radius: 8px !important; transition: background-color .15s !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li a { margin: 0 !important; padding: 0 !important; border-radius: 0 !important; background: none !important; color: var(--bd-text) !important; line-height: 1.45 !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li a::after { content: "" !important; position: absolute !important; inset: 0 !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li svg { margin: 3px 0 0 !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li:is(:hover, :focus-within) { background: var(--bd-tint) !important; }
+	body.vulopilot-site .betterdocs-docs-archive-wrapper .betterdocs-articles-list li:is(:hover, :focus-within) a { color: var(--bd-accent) !important; }
+
+	/* The left column of a doc ("On this page", "All docs") has no rules here: one design for every brand, assets/betterdocs/betterdocs.css, section 5. */
+	body.vulopilot-site.single-docs .betterdocs-wrapper .reading-time.reading-time :is(p, span) { color: var(--bd-muted) !important; }
+}
+@media (max-width: 921px) {
+	@layer docs {
+		body.vulopilot-site.post-type-archive-docs #content { padding-top: 72px !important; }
+		body.vulopilot-site .betterdocs-searchform { flex-flow: row nowrap !important; align-items: center !important; }
+		body.vulopilot-site .betterdocs-searchform-input-wrap { height: auto !important; margin: 0 !important; }
+	}
+}
+
+/* Section label ("• All guides"): one design on every page, written as typed (not in capitals). The home page, the
+   graphics and the "How every … works" / "Why one scan" / "Refund request" labels had their own versions. Kadence prints each block's own size and
+   capitals, so these need !important. */
+body.vulopilot-site :is(
+	.title-tag,
+	.inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase,
+	.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85,
+	.kt-adv-heading2178_ea4c7e-6a, .kt-adv-heading3296_a8c6cd-e4
+) {
+	position: relative !important; display: inline-block !important; width: fit-content !important; max-width: 100%;
+	padding: 5px 14px 5px 26px !important; border: 1px solid var(--ast-global-color-5) !important; border-radius: 0 !important;
+	background: var(--ast-global-color-4) !important; color: var(--ast-global-color-0) !important;
+	font-size: 13px !important; line-height: 18px !important; font-weight: 400 !important; letter-spacing: .2px !important; text-transform: none !important;
+}
+body.vulopilot-site :is(
+	.title-tag,
+	.inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase,
+	.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85,
+	.kt-adv-heading2178_ea4c7e-6a, .kt-adv-heading3296_a8c6cd-e4
+)::before {
+	content: ""; position: absolute; left: 12px; top: 50%; width: 7px; height: 7px; border-radius: 50%; background: red; transform: translateY(-50%);
+}
+body.vulopilot-site .title-tag::first-letter { text-transform: uppercase; }
+/* The graphics' own dot: the label draws it. */
+body.vulopilot-site .inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase > span.rounded-full { display: none; }
+body.vulopilot-site .kt-adv-heading3296_a8c6cd-e4 { display: block !important; margin-inline: auto !important; } /* centred, as its heading */
+/* Room between the label and a heading that follows it directly. */
+body.vulopilot-site :is(.kt-adv-heading2577_eccc64-a7, .kt-adv-heading2559_653ed7-07, .kt-adv-heading2239_f8facb-11, .kt-adv-heading1892_3935ed-85, .kt-adv-heading3296_a8c6cd-e4) { margin-bottom: 14px !important; }
+body.vulopilot-site .inline-flex.rounded-sm.border.border-line.px-3.py-1.font-mono.uppercase:not([class*="kt-adv-heading"]):has(+ h2) { margin-bottom: 14px; }
+
+/* Blog posts: the dark panels (Key takeaways, In short, big number …) use Astra's colour 6, which is a very light grey here:
+   their white text could not be read. The brand's navy instead. */
+body .sp { --sp-dark: var(--ast-global-color-2, #0a1230); }
+
+/* ===== Page fixes ===== */
+/* Pricing (feature groups) and home (questions): an opened group stays open. Its script clears its own height at the end, and
+   the closed state's "height: 0" then closed the group again. */
+.vp-px-5-overflow-hidden:not([hidden]) { height: auto; opacity: 1; }
+/* Sliders: every slide is as wide as the slider; a tall screenshot shows its top part, so it does not make the slider tall. */
+.image-slider-wrapper .slider-image .kt-inside-inner-col { width: 100%; }
+.image-slider-wrapper .slider-image .vp-shot-top img { aspect-ratio: 1.6; object-fit: cover; object-position: top; }
+/* ===== end Page fixes ===== */
+
+/* ===== Footer (vpf): "VuloPilot Footer" pattern: links in a light sky, below them the products on a horizon with a coral light
+   flying along it. Colours, spacing, columns and type are Kadence settings; only what they cannot do is here. ===== */
+/* Kadence's flex is removed from Sections that have a class. */
+.vp-footer-wrap > .kt-inside-inner-col, .vpf > .kt-inside-inner-col { display: flex; flex-direction: column; }
+.vpf > .kt-inside-inner-col > .wp-block-kadence-column { width: 100%; }
+.vpf { overflow: clip; }
+/* The sky: a trace of the home page's blue and coral haze, clear at the top so the page runs into it. */
+.vpf > .kt-inside-inner-col {
+	position: relative; z-index: 0;
+	background-image:
+		linear-gradient(var(--ast-global-color-6), transparent 200px),
+		radial-gradient(480px 360px at 0 46%, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent), transparent),
+		radial-gradient(480px 360px at 100% 40%, color-mix(in srgb, var(--kit-color-2) 10%, transparent), transparent);
+}
+/* The horizon. --r: radius; --d1, --d2: how far the edge has dropped at the second and the outer products; --half: half an icon. */
+.vpf .vpf-orbit { --r: 1800px; --d1: 16px; --d2: 65px; --half: 38px; position: relative; }
+.vpf .vpf-orbit::before {
+	content: ""; position: absolute; z-index: -1; top: var(--half); left: 50%; width: calc(2 * var(--r)); height: calc(2 * var(--r)); margin-left: calc(-1 * var(--r)); border-radius: 50%;
+	background:
+		repeating-radial-gradient(closest-side, transparent 0 88px, color-mix(in srgb, var(--ast-global-color-0) 7%, transparent) 89px, transparent 90px),
+		radial-gradient(closest-side, var(--ast-global-color-4) calc(100% - 330px), var(--ast-global-color-7) calc(100% - 4px));
+	box-shadow: 0 0 0 2px color-mix(in srgb, var(--ast-global-color-0) 55%, var(--ast-global-color-4)), 0 0 60px 6px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent);
+}
+/* The light on the edge: a short arc that turns around the middle of the planet. */
+.vpf .vpf-orbit::after {
+	--at: circle at 50% calc(var(--r) + 10px);
+	--arc: radial-gradient(var(--at), transparent calc(var(--r) - 9px), rgb(0 0 0 / .3) calc(var(--r) - 1.5px), #000 calc(var(--r) - 1px) calc(var(--r) + 2.5px), rgb(0 0 0 / .3) calc(var(--r) + 3px), transparent calc(var(--r) + 10px));
+	content: ""; position: absolute; z-index: -1; top: calc(var(--half) - 10px); left: 50%; width: 280px; height: 32px; margin-left: -140px;
+	background: linear-gradient(90deg, transparent, var(--kit-color-2) 85%);
+	-webkit-mask: var(--arc); mask: var(--arc);
+	transform-origin: 50% calc(var(--r) + 10px); transform: rotate(-19deg); animation: vpf-fly 13s linear infinite;
+}
+@keyframes vpf-fly { from { transform: rotate(-38deg); } to { transform: rotate(38deg); } }
+@media (prefers-reduced-motion: reduce) { .vpf .vpf-orbit::after { animation: none; } }
+/* A product: icon on the edge, name and line below; all of it is the link. */
+.vpf .vpf-o { position: relative; }
+.vpf .vpf-o > .kt-inside-inner-col { display: flex; flex-direction: column; align-items: center; text-align: center; }
+.vpf .vpf-o:is(:nth-of-type(2), :nth-of-type(4)) { margin-top: var(--d1); } /* of-type: Kadence prints style tags between them */
+.vpf .vpf-o:is(:nth-of-type(1), :nth-of-type(5)) { margin-top: var(--d2); }
+.vpf .vpf-ic img { width: calc(2 * var(--half)); height: calc(2 * var(--half)); box-shadow: 0 0 0 1px var(--ast-global-color-5), 0 14px 32px color-mix(in srgb, var(--ast-global-color-0) 16%, transparent); transition: transform .25s, box-shadow .25s; }
+.vpf .vpf-o:hover .vpf-ic img { transform: translateY(-6px); box-shadow: 0 0 0 1px var(--kit-color-2), 0 20px 38px color-mix(in srgb, var(--ast-global-color-0) 22%, transparent); }
+.vpf .vpf-o:hover .vpf-name a { color: var(--ast-global-color-0); }
+.vpf .vpf-name a::after { content: ""; position: absolute; z-index: 1; inset: 0; }
+/* No room kept for the lists' (unused) icon. */
+.vpf .kt-svg-icon-list-item-wrap { column-gap: 0; }
+.vpf .kt-svg-icon-list-item-wrap > :not(.kt-svg-icon-list-text) { display: none; }
+/* VuloPilot's buttons take their size and colours from these variables, not from the block. */
+.vpf .kb-button { --vp-btn-fs: 14px; }
+.vpf .vpf-cta { --vp-btn-bg: var(--ast-global-color-0); --vp-btn-px: 24px; --vp-btn-py: 14px; --vp-btn-fs: 16px; }
+.vpf .vpf-cta:hover { --vp-btn-bg: var(--ast-global-color-2); }
+.vpf a:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+@media (min-width: 1921px) { .vpf .vpf-orbit { --r: 3000px; --d1: 10px; --d2: 39px; } }
+@media (max-width: 1240px) { .vpf .vpf-orbit { --r: 1400px; --d1: 15px; --d2: 60px; } }
+@media (max-width: 1024px) { .vpf .vpf-orbit { --r: 1100px; --d1: 13px; --d2: 52px; --half: 34px; } }
+@media (min-width: 768px) { .vpf .vpf-cta { align-self: flex-start; } }
+@media (max-width: 767px) {
+	.vpf > .kt-inside-inner-col { background-image: none; }
+	/* Three products on the edge, two below them in the middle. */
+	.vpf .vpf-orbit { --r: 600px; --d1: 0px; --d2: 11px; --half: 32px; }
+	.vpf .vpf-orbit > .kt-row-column-wrap { grid-template-columns: repeat(6, minmax(0, 1fr)); row-gap: 28px; }
+	.vpf .vpf-orbit > .kt-row-column-wrap > .vpf-o { grid-column: span 2; }
+	.vpf .vpf-orbit > .kt-row-column-wrap > .vpf-o:nth-of-type(4) { grid-column: 2 / span 2; }
+	.vpf .vpf-o:nth-of-type(3) { margin-top: var(--d2); }
+	.vpf .vpf-o:nth-of-type(5) { margin-top: 0; }
+}
+/* Room for the scroll-up button beside the small bar. */
+@media (max-width: 1340px) { .vpf .kt-inside-inner-col.kt-inside-inner-col:has(> .vpf-copy) { padding-bottom: 80px; } }
+/* ===== end Footer (vpf) ===== */

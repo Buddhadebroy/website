@@ -40,6 +40,101 @@ if ( Astra_Child_Brand::active() ) {
 	Astra_Child_Brand::active()->register_active();
 }
 
+/*
+ * A brand without a converted website (DualCube …) gets the same mega menus as the converted ones: Appearance → Mega
+ * Menus and "Mega menu" on menu items, mega.css and header.js; its code in brands/<brand>/mega/<key>.html (brand.json
+ * "megas": key => menu item title). Its CSS styles the panels. Its blog posts, blog lists and docs pages are the
+ * shared ones (templates/, assets/single-post/, assets/betterdocs/), as on the converted websites.
+ */
+$astra_child_plain = astra_child_brands()[ astra_child_active_brand() ] ?? null;
+// Not for a standalone brand (astra_child_standalone()): its own theme code has its blog and its menus.
+if ( ! Astra_Child_Brand::active() && $astra_child_plain && ! $astra_child_plain['standalone'] ) {
+	Astra_Child_Brand::register_plain_blog();
+}
+if ( ! Astra_Child_Brand::active() && $astra_child_plain && ! $astra_child_plain['standalone'] && '' !== $astra_child_plain['prefix'] ) {
+	$astra_child_meta = '_' . $astra_child_plain['prefix'] . '_mega_class';
+	Astra_Child_Brand::register_mega_menus(
+		$astra_child_plain['prefix'],
+		static function ( $id ) use ( $astra_child_meta ) {
+			return (string) get_post_meta( $id, $astra_child_meta, true );
+		}
+	);
+	add_action(
+		'wp_enqueue_scripts',
+		static function () {
+			wp_enqueue_style( 'astra-child-kit-mega', astra_child_kit_url( 'mega.css' ), array(), astra_child_kit_ver( 'mega.css' ) );
+			wp_style_add_data( 'astra-child-kit-mega', 'path', get_stylesheet_directory() . '/assets/kit/mega.css' );
+			wp_enqueue_script( 'astra-child-kit-header', astra_child_kit_url( 'header.js' ), array(), astra_child_kit_ver( 'header.js' ), true );
+		},
+		21
+	);
+	// Its mega menus are created once per theme version (never changed once they exist).
+	add_action(
+		'admin_init',
+		static function () use ( $astra_child_plain ) {
+			$done = $astra_child_plain['prefix'] . '_megas_version';
+			if ( $astra_child_plain['megas'] && current_user_can( 'edit_theme_options' ) && get_option( $done ) !== astra_child_version() ) {
+				astra_child_setup_plain_megas( $astra_child_plain );
+				update_option( $done, astra_child_version(), false );
+			}
+		},
+		20
+	);
+}
+
+/**
+ * The mega menus of a brand without a converted website: each one missing in Appearance → Mega Menus is created from
+ * its file; one that exists is never changed (it may have been edited). A top-level item of the header menu with the
+ * mega menu's title, and no mega menu yet, gets it.
+ */
+function astra_child_setup_plain_megas( array $brand ) {
+	$type = $brand['prefix'] . '_mega';
+	if ( ! post_type_exists( $type ) ) {
+		return;
+	}
+	$ids = array();
+	foreach ( $brand['megas'] as $key => $title ) {
+		$key  = sanitize_key( $key );
+		$file = $brand['dir'] . '/mega/' . $key . '.html';
+		if ( '' === $key || ! is_readable( $file ) ) {
+			continue;
+		}
+		$found = get_posts(
+			array(
+				'post_type'      => $type,
+				'post_status'    => 'any',
+				'meta_key'       => '_' . $brand['prefix'] . '_mega_key', // phpcs:ignore WordPress.DB.SlowDBQuery
+				'meta_value'     => $key, // phpcs:ignore WordPress.DB.SlowDBQuery
+				'posts_per_page' => 1,
+				'fields'         => 'ids',
+			)
+		);
+		if ( $found ) {
+			$ids[ $title ] = (int) $found[0];
+			continue;
+		}
+		$id = wp_insert_post(
+			array(
+				'post_type'    => $type,
+				'post_status'  => 'publish',
+				'post_title'   => $title,
+				'post_content' => wp_slash( (string) file_get_contents( $file ) ), // phpcs:ignore WordPress.WP.AlternativeFunctions
+			)
+		);
+		if ( $id && ! is_wp_error( $id ) ) {
+			update_post_meta( $id, '_' . $brand['prefix'] . '_mega_key', $key );
+			$ids[ $title ] = (int) $id;
+		}
+	}
+	$menu = get_nav_menu_locations()['primary'] ?? 0;
+	$meta = '_' . $brand['prefix'] . '_mega';
+	foreach ( $menu ? (array) wp_get_nav_menu_items( $menu ) : array() as $item ) {
+		if ( ! (int) $item->menu_item_parent && isset( $ids[ $item->title ] ) && ! get_post_meta( $item->ID, $meta, true ) ) {
+			update_post_meta( $item->ID, $meta, $ids[ $item->title ] );
+		}
+	}
+}
+
 /* ------------------------------------------------------------------ CSS layers */
 
 /**
@@ -377,6 +472,10 @@ add_filter(
 				$html
 			);
 		}
+		// An empty element the converter kept with a zero-width space (the editor drops empty elements): empty again.
+		if ( false !== strpos( $html, "\u{200B}<" ) ) {
+			$html = (string) preg_replace( '#(<([a-z][a-z0-9]*)\b[^>]*>)\x{200B}(</\2>)#u', '$1$3', $html );
+		}
 		return astra_child_swap_svgs( astra_child_add_attrs( $html, $block['attrs']['kitAttrs'] ?? array() ) );
 	},
 	20,
@@ -388,7 +487,7 @@ add_filter(
 	'register_block_type_args',
 	static function ( $args, $name ) {
 		$extra = array();
-		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'rank-math/faq-block', 'core/social-links' ), true ) ) {
+		if ( 0 === strpos( $name, 'kadence/' ) || in_array( $name, array( 'core/image', 'core/table', 'vulopilot/faq', 'core/social-links' ), true ) ) {
 			$extra = array(
 				'kitAttrs' => array( 'type' => 'object' ),
 				'kitPage'  => array( 'type' => 'string' ),
@@ -436,12 +535,77 @@ add_filter(
 	2
 );
 
-/* FAQ blocks (Rank Math) open and close with one shared script, loaded only where there is one. */
+/*
+ * Converted social icons (kit-social): the site's icon and background colours. They are Customizer colours or mixes of
+ * them (color-mix(…)), which WordPress's style filter removes from each link (style=""), so the links showed each
+ * network's own colours. A link whose style came out empty gets the block's colours back.
+ */
 add_filter(
-	'render_block_rank-math/faq-block',
+	'render_block_core/social-links',
 	static function ( $html, $block ) {
-		if ( ! is_admin() && preg_match( '/\bkit-faq\b/', (string) ( $block['attrs']['className'] ?? '' ) ) ) {
-			wp_enqueue_script( 'astra-child-kit-faq', astra_child_kit_url( 'faq.js' ), array( 'jquery' ), astra_child_kit_ver( 'faq.js' ), true );
+		$attrs = (array) ( $block['attrs'] ?? array() );
+		if ( is_admin() || ! preg_match( '/\bkit-social\b/', (string) ( $attrs['className'] ?? '' ) ) ) {
+			return $html;
+		}
+		// Only colour values: names, #hex, var(), color-mix(), rgb() … (no ; { } or quotes).
+		$clean = static function ( $v ) {
+			$v = trim( (string) $v );
+			return preg_match( '/^[#\w\s(),.%-]+$/', $v ) ? $v : '';
+		};
+		$style = array();
+		$fg    = $clean( $attrs['iconColorValue'] ?? '' );
+		$bg    = $clean( $attrs['iconBackgroundColorValue'] ?? '' );
+		if ( '' !== $fg ) {
+			$style[] = 'color:' . $fg;
+		}
+		if ( '' !== $bg ) {
+			$style[] = 'background-color:' . $bg;
+		}
+		if ( ! $style ) {
+			return $html;
+		}
+		$p = new WP_HTML_Tag_Processor( $html );
+		while ( $p->next_tag( array( 'tag_name' => 'li' ) ) ) {
+			if ( $p->has_class( 'wp-social-link' ) && '' === trim( (string) $p->get_attribute( 'style' ) ) ) {
+				$p->set_attribute( 'style', implode( ';', $style ) );
+			}
+		}
+		return $p->get_updated_html();
+	},
+	10,
+	2
+);
+
+/*
+ * FAQ blocks (VuloPilot FAQ, class kit-faq): one shared stylesheet (assets/kit/faq.css), the brand sets its look with
+ * --faq-* variables. Loaded only where there is one: in <head> when the page's content has one, else when it renders.
+ */
+function astra_child_kit_faq_css() {
+	wp_enqueue_style( 'astra-child-kit-faq', astra_child_kit_url( 'faq.css' ), array(), astra_child_kit_ver( 'faq.css' ) );
+}
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( is_singular() && has_block( 'vulopilot/faq', get_queried_object() ) ) {
+			astra_child_kit_faq_css();
+		}
+	},
+	20
+);
+add_filter(
+	'render_block_vulopilot/faq',
+	static function ( $html, $block ) {
+		if ( is_admin() ) {
+			return $html;
+		}
+		$class = (string) ( $block['attrs']['className'] ?? '' );
+		// A FAQ inside a blog post gets the brand's FAQ look without anyone adding the class (kit-faq).
+		if ( ! preg_match( '/\bkit-faq\b/', $class ) && is_singular( 'post' ) ) {
+			$html  = preg_replace( '/class="/', 'class="kit-faq ', $html, 1 );
+			$class = 'kit-faq';
+		}
+		if ( preg_match( '/\bkit-faq\b/', $class ) ) {
+			astra_child_kit_faq_css();
 		}
 		return $html;
 	},
@@ -449,64 +613,15 @@ add_filter(
 	2
 );
 
-/* ---------------------------------------------- WooCommerce Shop page that is a converted page */
+/* --------------------------------------------------------------- Converted pages */
 
-/** Is this page a converted page (pasted from theme/kadence-code/<site>/, it carries its "kitPage" key)? */
+/**
+ * Is this page a converted page (pasted from theme/kadence-code/<site>/, it carries its "kitPage" key)? Also used by
+ * the WooCommerce add-on (a converted page as the Shop page, assets/woocommerce/woocommerce.php).
+ */
 function astra_child_is_kit_post( $post_id ) {
 	return $post_id > 0 && false !== strpos( (string) get_post_field( 'post_content', $post_id ), '"kitPage":"' );
 }
-
-/** The Shop page's ID when it is a converted page, else 0. */
-function astra_child_kit_shop_page() {
-	if ( ! function_exists( 'wc_get_page_id' ) ) {
-		return 0;
-	}
-	$shop = (int) wc_get_page_id( 'shop' );
-	return astra_child_is_kit_post( $shop ) ? $shop : 0;
-}
-
-/*
- * A converted page set as WooCommerce's Shop page (Pricing as the shop): WooCommerce turns its address into the
- * product archive, so the page's blocks end up in the archive description, without the page's own CSS and layout,
- * above a product grid. When the Shop page is a converted page, its address shows the page itself, like any page;
- * WooCommerce still uses it as the Shop page for its links. Product search and category/tag archives stay archives.
- */
-add_action(
-	'pre_get_posts',
-	static function ( $q ) {
-		if ( is_admin() || ! $q->is_main_query() || '' !== (string) $q->get( 's' ) || ! $q->is_post_type_archive( 'product' ) || $q->is_tax() ) {
-			return;
-		}
-		$shop = astra_child_kit_shop_page();
-		if ( ! $shop ) {
-			return;
-		}
-		$q->set( 'post_type', 'page' );
-		$q->set( 'page_id', $shop );
-		$q->set( 'tax_query', array() );
-		$q->set( 'meta_query', array() );
-		$q->set( 'wc_query', '' );
-		$q->is_post_type_archive = false;
-		$q->is_archive           = false;
-		$q->is_page              = true;
-		$q->is_singular          = true;
-	},
-	20
-);
-
-/* That page: WordPress's page template (WooCommerce would load its product archive template for the Shop page). */
-add_filter(
-	'template_include',
-	static function ( $template ) {
-		$shop = astra_child_kit_shop_page();
-		if ( $shop && is_page( $shop ) ) {
-			$page = get_page_template();
-			return $page ? $page : ( get_singular_template() ? get_singular_template() : $template );
-		}
-		return $template;
-	},
-	100
-);
 
 /** Shared section key → synced pattern ID, the selected brand's first. */
 function astra_child_shared_ids() {
@@ -539,7 +654,7 @@ add_filter(
 add_action(
 	'enqueue_block_editor_assets',
 	static function () {
-		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks', 'wp-data' ), astra_child_kit_ver( 'editor.js' ), false );
+		wp_enqueue_script( 'astra-child-kit-editor', astra_child_kit_url( 'editor.js' ), array( 'wp-hooks', 'wp-blocks', 'wp-data', 'wp-compose', 'wp-element' ), astra_child_kit_ver( 'editor.js' ), false );
 		wp_add_inline_script( 'astra-child-kit-editor', 'window.KIT_SHARED=' . wp_json_encode( (object) astra_child_shared_ids() ) . ';', 'before' );
 	}
 );

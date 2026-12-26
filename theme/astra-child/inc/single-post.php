@@ -14,6 +14,10 @@ defined( 'ABSPATH' ) || exit;
  * and not WooCommerce or other post types): the shared blog design.
  */
 function astra_child_is_blog_view() {
+	// A standalone brand's blog is its own theme's (astra_child_standalone()).
+	if ( astra_child_standalone() ) {
+		return false;
+	}
 	if ( is_singular( 'post' ) ) {
 		return true;
 	}
@@ -27,7 +31,8 @@ function astra_child_is_blog_view() {
 function astra_child_archive_heading() {
 	if ( is_home() ) {
 		$page = (int) get_option( 'page_for_posts' );
-		return array( $page ? get_the_title( $page ) : __( 'Blog', 'astra-child' ), '' );
+		// The posts page's title, and its excerpt (Page → Excerpt) as the line under it.
+		return array( $page ? get_the_title( $page ) : __( 'Blog', 'astra-child' ), $page && has_excerpt( $page ) ? get_the_excerpt( $page ) : '' );
 	}
 	if ( is_author() ) {
 		return array( get_the_author_meta( 'display_name', (int) get_query_var( 'author' ) ), get_the_author_meta( 'description', (int) get_query_var( 'author' ) ) );
@@ -41,6 +46,12 @@ add_filter(
 	static fn( $prefix ) => astra_child_is_blog_view() ? '' : $prefix
 );
 
+/* A post's title is in the blog design: not Astra's title banner (Customize → Single Post → Layout 2) above it as well. */
+add_filter(
+	'astra_apply_hero_header_banner',
+	static fn( $on ) => is_singular( 'post' ) && astra_child_is_blog_view() ? false : $on
+);
+
 /** Reading time of a post in minutes (200 words a minute, at least 1). */
 function astra_child_reading_minutes( $post_id = 0 ) {
 	$words = str_word_count( wp_strip_all_tags( (string) get_post_field( 'post_content', $post_id ? $post_id : get_the_ID() ) ) );
@@ -48,22 +59,79 @@ function astra_child_reading_minutes( $post_id = 0 ) {
 }
 
 /**
- * The current post's content (filtered) with an id on every <h2>, and the table of contents.
+ * Tables that stand in a post without a frame (pasted HTML, the classic editor, a brand's table graphic) get the Table
+ * block's <figure>: they look like the other tables, and a wide one scrolls inside its frame on a phone instead of
+ * making the page wider. A table that is the first thing in its own box (<figure>, <div>) is left as it is.
+ */
+function astra_child_frame_tables( $content ) {
+	$parts = preg_split( '#(<(script|style|pre|textarea)\b.*?</\2>|<table\b[^>]*>|</table>)#is', $content, -1, PREG_SPLIT_DELIM_CAPTURE );
+	if ( ! $parts || substr_count( strtolower( $content ), '<table' ) !== substr_count( strtolower( $content ), '</table>' ) ) {
+		return $content;
+	}
+	$out    = '';
+	$depth  = 0;
+	$framed = false;
+	$skip   = false;
+	foreach ( $parts as $part ) {
+		// preg_split() also returns the tag's name of a <script> … (the inner group).
+		if ( $skip ) {
+			$skip = false;
+			continue;
+		}
+		if ( preg_match( '#^<(script|style|pre|textarea)\b#i', $part ) && preg_match( '#</(script|style|pre|textarea)>$#i', $part ) ) {
+			$skip = true;
+			$out .= $part;
+		} elseif ( preg_match( '#^<table\b[^>]*>$#i', $part ) ) {
+			if ( 0 === $depth ) {
+				$before = rtrim( $out );
+				$tag    = '>' === substr( $before, -1 ) ? (string) substr( $before, (int) strrpos( $before, '<' ) ) : '';
+				$framed = ! preg_match( '#^<(?!br\b|hr\b|img\b|input\b)[a-z]#i', $tag );
+				$out   .= $framed ? '<figure class="wp-block-table">' : '';
+			}
+			++$depth;
+			$out .= $part;
+		} elseif ( preg_match( '#^</table>$#i', $part ) ) {
+			--$depth;
+			$out .= $part . ( 0 === $depth && $framed ? '</figure>' : '' );
+		} else {
+			$out .= $part;
+		}
+	}
+	return $out;
+}
+
+/**
+ * The current post's content (filtered) with an id on every <h2>, and the table of contents. An empty <h2> is not in
+ * it, and two headings with the same text get different ids (…, …-2).
  *
  * @return array{0:string,1:array<int,array{0:string,1:string}>} Content HTML, and [ anchor, text ] per heading.
  */
 function astra_child_post_content_toc() {
 	$toc     = array();
-	$content = (string) apply_filters( 'the_content', get_the_content() );
+	$content = astra_child_frame_tables( (string) apply_filters( 'the_content', get_the_content() ) );
+	// The post's title is the page's only <h1>: one typed in the text is a section heading like the others.
+	$content = (string) preg_replace( '#<(/?)h1\b#i', '<$1h2', $content );
+	// The ids already in the post.
+	preg_match_all( '/\sid="([^"]+)"/', $content, $ids );
+	$used    = array_fill_keys( $ids[1], true );
 	$content = (string) preg_replace_callback(
 		'#<h2\b([^>]*)>(.*?)</h2>#is',
-		static function ( $m ) use ( &$toc ) {
-			$text = trim( wp_strip_all_tags( $m[2] ) );
+		static function ( $m ) use ( &$toc, &$used ) {
+			$text = trim( str_replace( array( '&nbsp;', "\xC2\xA0" ), ' ', wp_strip_all_tags( $m[2] ) ) );
+			if ( '' === $text ) {
+				return $m[0];
+			}
 			if ( preg_match( '/\bid="([^"]+)"/', $m[1], $id ) ) {
 				$anchor = $id[1];
 				$attrs  = $m[1];
 			} else {
-				$anchor = sanitize_title( $text );
+				$base   = sanitize_title( $text );
+				$base   = '' === $base ? 'section' : $base;
+				$anchor = $base;
+				for ( $n = 2; isset( $used[ $anchor ] ); $n++ ) {
+					$anchor = $base . '-' . $n;
+				}
+				$used[ $anchor ] = true;
 				$attrs  = $m[1] . ' id="' . esc_attr( $anchor ) . '"';
 			}
 			$toc[] = array( $anchor, $text );
@@ -142,8 +210,8 @@ function astra_child_post_icon( $name ) {
 function astra_child_post_styles() {
 	return array(
 		'sidebar'  => __( 'Sidebar: table of contents beside the article', 'astra-child' ),
-		'centered' => __( 'Centered: one narrow column, table of contents on top', 'astra-child' ),
-		'magazine' => __( 'Magazine: coloured hero band, table of contents on the right', 'astra-child' ),
+		'guide'    => __( 'Guide: table of contents on the left, title and byline beside it', 'astra-child' ),
+		'feature'  => __( 'Feature: patterned hero with author card, table of contents on the left', 'astra-child' ),
 	);
 }
 
@@ -178,9 +246,101 @@ add_action(
 				'priority'    => 20,
 			)
 		);
+		$wp_customize->add_setting(
+			'astra_child_post_radius',
+			array(
+				'default'           => '',
+				'sanitize_callback' => static fn( $v ) => '' === trim( (string) $v ) ? '' : (string) min( 40, max( 0, absint( $v ) ) ),
+				'transport'         => 'refresh',
+			)
+		);
+		$wp_customize->add_control(
+			'astra_child_post_radius',
+			array(
+				'type'        => 'number',
+				'section'     => 'astra_child_brand_section',
+				'label'       => __( 'Blog corner radius (px)', 'astra-child' ),
+				'description' => __( 'Corners of the boxes and cards in blog posts; small items get half. Empty: 12.', 'astra-child' ),
+				'input_attrs' => array(
+					'min'  => 0,
+					'max'  => 40,
+					'step' => 1,
+				),
+				'priority'    => 21,
+			)
+		);
 	},
 	20
 );
+
+/** The blog's corner radius (Customize → Website Brand → Blog corner radius) as CSS, or '' for the default 12px. */
+function astra_child_post_radius_css() {
+	$r = (string) get_theme_mod( 'astra_child_post_radius', '' );
+	if ( '' === $r ) {
+		return '';
+	}
+	$r = min( 40, max( 0, absint( $r ) ) );
+	return 'body{--sp-site-radius:' . $r . 'px;--sp-site-radius-sm:' . (int) round( $r / 2 ) . 'px}';
+}
+
+/**
+ * The site's own typography (Customize → Global → Typography) for elements Astra's CSS does not reach by itself: the text of
+ * a post or doc (a brand's website CSS sets its own size on <body>) and a doc's title (BetterDocs may print it as an H2).
+ * Only what is set in the Customizer is printed; the theme has no sizes of its own for them.
+ *
+ * @param array $map       Typography setting ('body', 'h1' … 'h6') => CSS selector.
+ * @param bool  $important With !important, for a rule in a CSS layer.
+ * @return string CSS.
+ */
+function astra_child_type_css( array $map, $important = false ) {
+	if ( ! function_exists( 'astra_get_option' ) ) {
+		return '';
+	}
+	$css = array( 'desktop' => '', 'tablet' => '', 'mobile' => '' );
+	foreach ( $map as $tag => $selector ) {
+		$body = 'body' === $tag;
+		$size = (array) astra_get_option( 'font-size-' . $tag );
+		$rule = array( 'desktop' => '', 'tablet' => '', 'mobile' => '' );
+		foreach ( array_keys( $rule ) as $device ) {
+			$value = $size[ $device ] ?? '';
+			$unit  = ! empty( $size[ $device . '-unit' ] ) ? $size[ $device . '-unit' ] : 'px';
+			if ( is_numeric( $value ) && $value > 0 && in_array( $unit, array( 'px', 'rem', 'em', 'vw', '%' ), true ) ) {
+				$rule[ $device ] = 'font-size:' . (float) $value . $unit . ';';
+			}
+		}
+		$extras = (array) astra_get_option( $body ? 'body-font-extras' : 'font-extras-' . $tag );
+		$line   = $extras['line-height'] ?? '';
+		$unit   = $extras['line-height-unit'] ?? '';
+		if ( is_numeric( $line ) && $line > 0 ) {
+			$rule['desktop'] .= 'line-height:' . (float) $line . ( in_array( $unit, array( 'px', 'em' ), true ) ? $unit : '' ) . ';';
+		}
+		$space = $extras['letter-spacing'] ?? '';
+		$unit  = $extras['letter-spacing-unit'] ?? 'px';
+		if ( is_numeric( $space ) ) {
+			$rule['desktop'] .= 'letter-spacing:' . (float) $space . ( in_array( $unit, array( 'px', 'em', 'rem' ), true ) ? $unit : 'px' ) . ';';
+		} elseif ( ! $body ) {
+			$rule['desktop'] .= 'letter-spacing:normal;'; // Not set: a plugin's own spacing and capitals do not count.
+		}
+		if ( ! $body ) {
+			$case             = $extras['text-transform'] ?? '';
+			$rule['desktop'] .= 'text-transform:' . ( in_array( $case, array( 'uppercase', 'lowercase', 'capitalize' ), true ) ? $case : 'none' ) . ';';
+			$weight = (string) astra_get_option( 'font-weight-' . $tag );
+			$weight = is_numeric( $weight ) ? $weight : (string) astra_get_option( 'headings-font-weight' );
+			if ( is_numeric( $weight ) ) {
+				$rule['desktop'] .= 'font-weight:' . (int) $weight . ';';
+			}
+		}
+		foreach ( $rule as $device => $declarations ) {
+			$declarations    = $important ? str_replace( ';', ' !important;', $declarations ) : $declarations;
+			$css[ $device ] .= $declarations ? $selector . '{' . $declarations . '}' : '';
+		}
+	}
+	$tablet = function_exists( 'astra_get_tablet_breakpoint' ) ? (int) astra_get_tablet_breakpoint() : 921;
+	$mobile = function_exists( 'astra_get_mobile_breakpoint' ) ? (int) astra_get_mobile_breakpoint() : 544;
+	return $css['desktop']
+		. ( $css['tablet'] ? '@media (max-width:' . $tablet . 'px){' . $css['tablet'] . '}' : '' )
+		. ( $css['mobile'] ? '@media (max-width:' . $mobile . 'px){' . $css['mobile'] . '}' : '' );
+}
 
 /* Blog posts: the shared design's CSS and JS (one file each, every brand), and the style class on <body>. */
 add_action(
@@ -193,6 +353,11 @@ add_action(
 		$uri = get_stylesheet_directory_uri() . '/assets/single-post/';
 		wp_enqueue_style( 'astra-child-single-post', $uri . 'single-post.css', array(), (string) filemtime( $dir . 'single-post.css' ) );
 		wp_style_add_data( 'astra-child-single-post', 'path', $dir . 'single-post.css' );
+		wp_add_inline_style( 'astra-child-single-post', astra_child_type_css( array( 'body' => '.sp-content' ) ) );
+		$radius = astra_child_post_radius_css();
+		if ( $radius ) {
+			wp_add_inline_style( 'astra-child-single-post', $radius );
+		}
 		wp_enqueue_script( 'astra-child-single-post', $uri . 'single-post.js', array(), (string) filemtime( $dir . 'single-post.js' ), array( 'in_footer' => true, 'strategy' => 'defer' ) );
 	},
 	32

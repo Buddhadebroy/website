@@ -1,29 +1,7 @@
 /*
- * Astra's header with the site's mega menus (inc/header.php). The panels' own look is the site CSS
- * (assets/kit/header-site.css and the site's files); this file only places and opens them.
+ * Astra's header of a converted website: fixes on Astra's markup, the mini cart and the header icons. The mega menu
+ * placement is in mega.css (also used by brands without a converted website).
  */
-
-/* The panel sits under the whole header row, not under its menu item. */
-#ast-desktop-header .ast-primary-header-bar{position:relative}
-#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row-container,
-#ast-desktop-header .ast-primary-header-bar .ast-builder-grid-row,
-#ast-desktop-header .ast-primary-header-bar .site-header-section,
-#ast-desktop-header .ast-primary-header-bar .ast-builder-layout-element,
-#ast-desktop-header .ast-primary-header-bar .ast-builder-menu,
-#ast-desktop-header .ast-primary-header-bar .main-header-bar-navigation,
-#ast-desktop-header .ast-primary-header-bar .ast-main-header-bar-alignment,
-#ast-desktop-header .ast-primary-header-bar .main-navigation,
-#ast-desktop-header .ast-primary-header-bar .main-header-menu,
-#ast-desktop-header .ast-primary-header-bar .menu-item.kit-has-mega{position:static}
-
-/* Desktop: the mega menu replaces the item's dropdown. */
-#ast-desktop-header .kit-has-mega>.sub-menu{display:none!important}
-#ast-desktop-header .kit-has-mega.open>.kit-mega-panel{display:block;opacity:1;visibility:visible;transform:none;pointer-events:auto}
-
-/* Phones: the sub items, never the panel. */
-#ast-mobile-header .kit-mega-panel,
-.ast-mobile-popup-drawer .kit-mega-panel,
-.ast-header-break-point .kit-mega-panel{display:none!important}
 
 /* Astra's HTML elements (top bar, icon links): Astra wraps their text in <p>. */
 .ast-header-html .ast-builder-html-element>p{margin:0}
@@ -34,3 +12,318 @@
 #ast-desktop-header .main-header-menu>.menu-item,
 #ast-desktop-header .main-header-menu>.menu-item>.menu-link,
 #ast-desktop-header .main-header-menu>.menu-item>.menu-link .dropdown-menu-toggle{line-height:inherit}
+
+/*
+ * Astra's Cart element: the WooCommerce mini cart, the same for every brand in its colours (Astra global colours).
+ * WooCommerce's stylesheets are not loaded on converted pages (inc/class-brand.php), so the whole look is here: the
+ * icon with its count, and the panel that opens under it on hover or keyboard focus. #masthead: over Astra's own
+ * rules on shop pages.
+ */
+#masthead .ast-site-header-cart {
+	position: relative;
+	display: flex;
+	align-items: center;
+	--mc-radius: min(var(--wc-radius, 8px), 12px);
+	--mc-line: var(--ast-global-color-7, #e5e7eb);
+	--mc-ink: var(--ast-global-color-2, #1e293b);
+	--mc-muted: var(--ast-global-color-8, #64748b);
+	--mc-accent: var(--ast-global-color-0, #046bd2);
+}
+/*
+ * The header's icon buttons, Cart and Account: the same round button, a soft tint of the brand colour, the icon in the
+ * heading colour and the brand colour on hover or focus.
+ */
+#masthead .ast-site-header-cart .cart-container,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]) {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 40px;
+	height: 40px;
+	padding: 0;
+	border: 1px solid color-mix(in srgb, var(--ast-global-color-0, #046bd2) 14%, transparent);
+	border-radius: 50%;
+	background: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 7%, #fff);
+	color: var(--ast-global-color-2, #1e293b);
+	line-height: 0;
+	text-decoration: none;
+	transition: background-color .2s, border-color .2s, color .2s;
+}
+#masthead .ast-site-header-cart:is(:hover, :focus-within) .cart-container,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]):is(:hover, :focus-visible) {
+	border-color: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 30%, transparent);
+	background: color-mix(in srgb, var(--ast-global-color-0, #046bd2) 14%, #fff);
+	color: var(--ast-global-color-0, #046bd2);
+}
+#masthead .ast-site-header-cart .cart-container:focus-visible,
+#masthead .ast-header-account-wrap :is(.ast-header-account-link, a[class*="ast-header-account-type"]):focus-visible {
+	outline: 2px solid color-mix(in srgb, var(--ast-global-color-0, #046bd2) 45%, transparent);
+	outline-offset: 2px;
+}
+/* Their wrappers: the cart's 60px high, the account's with a hairline of bottom padding, so both icons line up. */
+.ast-site-header-cart-li {
+	display: flex;
+	align-items: center;
+	height: 60px;
+}
+.ast-builder-layout-element.site-header-focus-item.ast-header-account {
+	display: flex;
+	align-items: center;
+	padding-bottom: 0.063rem;
+}
+#masthead .ast-header-account-wrap { display: flex; align-items: center; height: auto; }
+#masthead .ast-header-account-wrap :is(.ahfb-svg-iconset, .ast-header-account-type-icon) { display: inline-flex; line-height: 0; }
+#masthead .ast-header-account-wrap svg { width: 18px; height: 18px; }
+#masthead .ast-header-account-wrap svg,
+#masthead .ast-header-account-wrap svg path:not(.ast-hf-account-unfill),
+#masthead .ast-site-header-cart .astra-icon svg,
+#masthead .ast-site-header-cart .astra-icon svg path { fill: currentColor; }
+/* A signed-in avatar (Account style "Avatar") fills the circle. */
+#masthead .ast-header-account-wrap img.avatar { width: 100%; height: 100%; margin: 0; border-radius: 50%; object-fit: cover; }
+/* With an icon (Cart icon type other than "default") Astra's count box is not shown. */
+#masthead .ast-site-header-cart .cart-container:has(.astra-icon) .ast-cart-menu-wrap { display: none; }
+#masthead .ast-site-header-cart .ast-addon-cart-wrap { display: inline-flex; align-items: center; padding: 0; border: 0; background: none; }
+#masthead .ast-site-header-cart .astra-icon {
+	position: relative;
+	display: inline-flex;
+	line-height: 0;
+}
+#masthead .ast-site-header-cart .astra-icon svg {
+	width: 18px;
+	height: 18px;
+}
+#masthead .ast-site-header-cart .astra-icon[data-cart-total]::after {
+	content: attr(data-cart-total);
+	position: absolute;
+	top: -14px;
+	right: -15px;
+	min-width: 16px;
+	height: 17px;
+	padding: 0 4px;
+	box-sizing: border-box;
+	border-radius: 99px;
+	background: var(--mc-accent);
+	box-shadow: 0 0 0 2px #fff;
+	color: #fff;
+	font-size: 10px;
+	font-style: normal;
+	font-weight: 700;
+	line-height: 17px;
+	text-align: center;
+}
+#masthead .ast-site-header-cart .astra-icon[data-cart-total="0"]::after { display: none; }
+#masthead .ast-site-header-cart .astra-icon { font-style: normal; }
+#masthead .ast-site-header-cart .ast-woo-header-cart-info-wrap { display: none; }
+
+/* The panel: hidden until the cart is hovered or focused. */
+#masthead .ast-site-header-cart .ast-site-header-cart-data {
+	position: absolute;
+	top: 75%;
+	right: -8px;
+	z-index: 1000;
+	width: 320px;
+	max-width: calc(100vw - 24px); /* never wider than the screen: the panel is not cut at the edge */
+	padding-top: 10px;
+	visibility: hidden;
+	opacity: 0;
+	transform: translateY(6px);
+	transition: opacity .18s, transform .18s, visibility .18s;
+	pointer-events: none;
+}
+#masthead .ast-site-header-cart:is(:hover, :focus-within) .ast-site-header-cart-data {
+	visibility: visible;
+	opacity: 1;
+	transform: none;
+	pointer-events: auto;
+}
+#masthead .ast-site-header-cart .widget_shopping_cart {
+	position: static;
+	width: auto;
+	margin: 0;
+	padding: 16px;
+	visibility: visible;
+	opacity: 1;
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+	background: #fff;
+	box-shadow: 0 18px 40px -16px color-mix(in srgb, var(--mc-ink) 28%, transparent);
+	color: var(--mc-ink);
+	font-size: 14px;
+	line-height: 1.45;
+	text-align: left;
+}
+#masthead .ast-site-header-cart .widget_shopping_cart::before,
+#masthead .ast-site-header-cart .widget_shopping_cart::after { display: none; }
+
+/* WooCommerce's empty line and Astra's own: only Astra's, centred. */
+#masthead .ast-site-header-cart .widget_shopping_cart_content > .woocommerce-mini-cart__empty-message { display: none; }
+#masthead .ast-site-header-cart .ast-mini-cart-empty { text-align: center; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart__empty-message {
+	margin: 4px 0 14px;
+	color: var(--mc-muted);
+}
+
+/* Items: picture, name, quantity × price; remove (×) at the end. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart {
+	max-height: 300px;
+	margin: 0;
+	padding: 6px 4px 0 0; /* room for the remove (×) circle: the list scrolls, so it would clip anything outside its box */
+	overflow-x: hidden;
+	overflow-y: auto;
+	list-style: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item {
+	position: relative;
+	display: block;
+	min-height: 48px;
+	margin: 0;
+	padding: 10px 26px 10px 60px;
+	border-bottom: 1px solid var(--mc-line);
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child { padding-top: 4px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child img { top: 4px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a:not(.remove) {
+	display: block;
+	margin: 0;
+	color: var(--mc-ink);
+	font-weight: 600;
+	text-decoration: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item img {
+	position: absolute;
+	transform: none; /* WooCommerce's CSS (loaded on some pages) moves it up by half its height: the list cut it off */
+	top: 10px;
+	left: 0;
+	width: 48px;
+	height: 48px;
+	margin: 0;
+	object-fit: cover;
+	border: 1px solid var(--mc-line);
+	border-radius: var(--mc-radius);
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .quantity {
+	display: block;
+	margin-top: 2px;
+	color: var(--mc-muted);
+	font-size: 13px;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .variation { margin: 2px 0 0; color: var(--mc-muted); font-size: 12px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item .variation :is(dt, dd, p) { display: inline; margin: 0; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove {
+	position: absolute;
+	top: 8px;
+	right: 0;
+	margin: 0;
+	transform: none;
+	opacity: 1;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: 20px;
+	height: 20px;
+	border: 1px solid var(--mc-line);
+	border-radius: 50%;
+	color: var(--mc-muted);
+	font-size: 14px;
+	line-height: 1;
+	text-decoration: none;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove svg { width: 12px; height: 12px; fill: currentColor; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove .ast-inline-flex { display: inline-flex; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:first-child a.remove { top: 2px; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item a.remove:hover { border-color: #dc2626; background: #dc2626; color: #fff; }
+
+/* Subtotal and the two buttons. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart__total {
+	display: flex;
+	justify-content: space-between;
+	margin: 0;
+	padding: 12px 0;
+	border: 0;
+	font-weight: 600;
+}
+/* The same on every page: WooCommerce's CSS, loaded on some pages only, made the price light and the button narrower. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart__total .amount { padding: 0; font-weight: inherit; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons::before,
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons::after { display: none; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons {
+	display: flex;
+	gap: 8px;
+	margin: 0;
+	padding: 0;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button {
+	flex: 1;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	margin: 0;
+	padding: 9px 14px;
+	border: 1px solid var(--mc-accent);
+	border-radius: var(--mc-radius);
+	background: #fff;
+	color: var(--mc-accent);
+	font-size: 14px;
+	font-weight: 600;
+	line-height: 1.2;
+	text-decoration: none;
+	transition: background-color .2s, color .2s;
+}
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button:is(.checkout, :last-child),
+#masthead .ast-site-header-cart .woocommerce-mini-cart__buttons .button:hover {
+	background: var(--mc-accent);
+	color: #fff;
+}
+#masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons { justify-content: center; }
+#masthead .ast-site-header-cart .ast-mini-cart-empty .woocommerce-mini-cart__buttons .button { flex: 0 1 auto; }
+/* No grey loading overlay over the panel while WooCommerce refreshes it. */
+#masthead .ast-site-header-cart .blockUI { display: none !important; }
+/* While an item is removed (WooCommerce blocks the item, or the whole cart, with its .blockUI layers): the item fades
+   and its × turns into a small spinner, instead of WooCommerce's own spinner image over the panel. */
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI),
+#masthead .ast-site-header-cart .widget_shopping_cart_content:has(> .blockUI) { opacity: .55; pointer-events: none; transition: opacity .15s; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove { position: absolute; color: transparent; border-color: transparent; background: none; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove > * { visibility: hidden; }
+#masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove::after {
+	content: ""; position: absolute; inset: 2px; box-sizing: border-box; border: 2px solid var(--mc-line); border-top-color: var(--ast-global-color-0, #2563eb); border-radius: 50%; animation: mc-spin .7s linear infinite;
+}
+@keyframes mc-spin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { #masthead .ast-site-header-cart .woocommerce-mini-cart-item:has(> .blockUI) a.remove::after { animation-duration: 2s; } }
+
+/*
+ * The first section runs behind a see-through sticky header (header.js, body.kit-under-header). At the top of the
+ * page the header is fully clear, so the hero's background shows without a band; once the page scrolls
+ * (#masthead.scrolled) the brand's own header background and blur come back.
+ */
+.kit-under-header #page #masthead { transition: background-color .25s ease, backdrop-filter .25s ease, -webkit-backdrop-filter .25s ease; }
+.kit-under-header #page #masthead:not(.scrolled) { background-color: transparent; -webkit-backdrop-filter: none; backdrop-filter: none; }
+/*
+ * A logo drawn on white would show as a white box on the clear header: the header blends into the hero (multiply:
+ * white disappears, dark text and buttons stay). Not while it is in use (hover, keyboard, an open menu), so menus
+ * and panels stay solid.
+ */
+.kit-under-header #page #masthead:not(.scrolled):not(:hover):not(:focus-within):not(:has(.open, .toggled, [aria-expanded="true"])) { mix-blend-mode: multiply; }
+
+/* Scroll to top (Astra's #ast-scroll-top, every brand): a round-cornered brand-coloured button with the arrow truly centred.
+   Astra's own rule is a 2.1em square with a translated arrow; this wins by the extra `html` and keeps Astra's show/hide. */
+html #ast-scroll-top.ast-scroll-top-icon {
+  width: 44px; height: 44px; line-height: 1; padding: 0; border-radius: 14px; border: 0;
+  background: var(--ast-global-color-0); color: var(--ast-global-color-4);
+  box-shadow: 0 10px 26px -10px color-mix(in srgb, var(--ast-global-color-0) 70%, transparent);
+  transition: transform .2s ease, box-shadow .2s ease, background-color .2s ease;
+}
+html #ast-scroll-top.ast-scroll-top-icon.ast-scroll-to-top-right { right: 24px; bottom: 24px; }
+html #ast-scroll-top.ast-scroll-top-icon.ast-scroll-to-top-left { left: 24px; bottom: 24px; }
+html #ast-scroll-top.ast-scroll-top-icon:hover, html #ast-scroll-top.ast-scroll-top-icon:focus-visible {
+  transform: translateY(-3px); background: var(--ast-global-color-1, var(--ast-global-color-0));
+  box-shadow: 0 16px 30px -10px color-mix(in srgb, var(--ast-global-color-0) 80%, transparent);
+}
+html #ast-scroll-top .ast-icon.icon-arrow { display: grid; place-items: center; width: 100%; height: 100%; }
+html #ast-scroll-top .ast-icon.icon-arrow svg { margin: 0; width: 18px; height: 18px; vertical-align: initial; transform: rotate(180deg); }
+@media (max-width: 544px) { html #ast-scroll-top.ast-scroll-top-icon { width: 40px; height: 40px; border-radius: 12px; } }
+@media (prefers-reduced-motion: reduce) { html #ast-scroll-top.ast-scroll-top-icon { transition: none; } }
+
+/* Mobile menu button: show the hamburger, and the cross only while the menu is open (both icons were visible together). */
+#ast-mobile-header .menu-toggle .ast-close-svg { display: none; }
+#ast-mobile-header .menu-toggle.toggled .ast-close-svg { display: inline-block; }
+#ast-mobile-header .menu-toggle.toggled .ast-menu-svg { display: none; }

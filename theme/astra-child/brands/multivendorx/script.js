@@ -19,3 +19,15 @@ jQuery( function ( $ ) {
 		apply();
 	} );
 } );
+
+/* Release notes page: the type buttons show only the versions with that kind of change. */
+jQuery( function ( $ ) {
+	$( '.rn-pills' ).on( 'click', 'button', function () {
+		var t = $( this ).data( 't' );
+		$( this ).addClass( 'on' ).siblings( 'button' ).removeClass( 'on' );
+		$( '.rn-rel' ).each( function () {
+			var types = String( $( this ).data( 'types' ) || '' ).split( ' ' );
+			$( this ).toggle( 'all' === t || types.indexOf( t ) > -1 );
+		} );
+	} );
+} );

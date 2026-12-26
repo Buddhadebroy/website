@@ -1,0 +1,14 @@
+<?php
+/**
+ * wholesale-9 (table)
+ * Used on: wholesale
+ *
+ * @package AstraChild
+ */
+
+defined( 'ABSPATH' ) || exit;
+?>
+<table>
+        <thead><tr><th>Feature</th><th class="pro">Pro<small>See plans</small></th></tr></thead>
+        <tbody><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#user"/></svg><span><b>Wholesale Customer Role</b><small>A new role for wholesale buyers, with its own prices and rules.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#eyeoff"/></svg><span><b>Show/Hide Retail Prices</b><small>Hide retail prices from wholesale customers, or show both.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#tag"/></svg><span><b>Wholesale Pricing Input Fields</b><small>Set wholesale prices on simple and variable products.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#percent"/></svg><span><b>Coupon Restriction for Wholesale</b><small>Block WooCommerce coupons for wholesale orders.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#eye"/></svg><span><b>Hide Products Without Wholesale Prices</b><small>Wholesale buyers only see products priced for them.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#globe"/></svg><span><b>Global Wholesale Pricing</b><small>One rule to set wholesale pricing across the whole store.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#cart"/></svg><span><b>Minimum Cart Quantity</b><small>Require a minimum number of items for wholesale orders.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#box"/></svg><span><b>Per-Product Minimum Requirement</b><small>Set minimum quantities product by product.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr><tr><td><span class="qt-f"><svg class="i" aria-hidden="true"><use href="#list"/></svg><span><b>Wholesale Order Form</b><small>A fast order list page for bulk buyers.</small></span></span></td><td class="y pro"><svg class="i" aria-hidden="true"><use href="#check"/></svg></td></tr></tbody>
+      </table>

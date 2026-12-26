@@ -1,6 +1,6 @@
 <?php
 /**
- * home-9 (wp-block-vuloform-graphic)
+ * home-9 (wp-block-vuloform-graphic). Its CSS: brands/vuloform/style.css, "Home page graphics".
  * Used on: home
  *
  * @package AstraChild
@@ -8,12 +8,10 @@
 
 defined( 'ABSPATH' ) || exit;
 ?>
-<div class="wp-block-vuloform-graphic"><div class="vf-scope vf-graphic vf-graphic-feature-colors"><div class="mt-6 flex items-center gap-3">
-		<span class="vf-reveal-pop h-9 w-9 rounded-full ring-4 ring-white" style="background:var(--navy);--vf-delay:0.3s"></span>
-		<span class="vf-reveal-pop h-9 w-9 rounded-full ring-4 ring-white" style="background:var(--mint);--vf-delay:0.37s"></span>
-		<span class="vf-reveal-pop h-9 w-9 rounded-full ring-4 ring-white" style="background:var(--lilac-ink);--vf-delay:0.44s"></span>
-		<span class="vf-reveal-pop h-9 w-9 rounded-full ring-4 ring-white" style="background:var(--orange);--vf-delay:0.51s"></span>
-		<span class="vf-reveal-pop h-9 w-9 rounded-full ring-4 ring-white" style="background:var(--ink);--vf-delay:0.58s"></span>
-		<span class="ml-2 rounded-lg bg-white px-3 py-2 text-xs font-semibold">+ custom CSS class</span>
+<div class="wp-block-vuloform-graphic"><div class="vf-scope vf-graphic vf-graphic-feature-colors">
+<div class="vfg-minis">
+	<div class="vfg-mini is-a" aria-hidden="true"><span>Email</span><i></i><b></b><em>Rounded, blue</em></div>
+	<div class="vfg-mini is-b" aria-hidden="true"><span>Email</span><i></i><b></b><em>Square, green</em></div>
+	<div class="vfg-mini is-c" aria-hidden="true"><span>Email</span><i></i><b></b><em>Pill, purple</em></div>
 </div>
 </div></div>

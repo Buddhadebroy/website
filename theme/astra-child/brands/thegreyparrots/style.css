@@ -1,0 +1,109 @@
+/*
+ * The Grey Parrots: only what the generated CSS cannot say.
+ *
+ * Header, as on the website: fixed at the top, transparent over the hero; once the page scrolls (assets/kit/header.js
+ * adds .scrolled to #masthead) or the phone menu is open, the frosted pill. The website marks that state with .stuck on
+ * its own bar, which Astra's header does not have.
+ */
+#page #masthead#masthead .ast-primary-header-bar {
+	background: transparent;
+	border-color: transparent;
+	box-shadow: none;
+	transition: background-color 0.3s, border-color 0.3s, box-shadow 0.3s;
+}
+#page #masthead#masthead:is(.scrolled, .is-scrolled, .is-open) .ast-primary-header-bar,
+.ast-main-header-nav-open #page #masthead#masthead .ast-primary-header-bar {
+	background: color-mix(in srgb, var(--ast-global-color-4) 82%, transparent);
+	border-color: color-mix(in srgb, var(--ast-global-color-7) 90%, transparent);
+	box-shadow: 0 10px 30px color-mix(in srgb, var(--ast-global-color-2) 7%, transparent);
+	-webkit-backdrop-filter: blur(14px) saturate(1.4);
+	backdrop-filter: blur(14px) saturate(1.4);
+}
+
+/*
+ * Closing call-to-action (.final-box: heading left, enquiry form right). A soft brand tint across the box, the heading
+ * centred against the form, and the form in its own white card so it reads as one step. The same on every page: a page's
+ * .v3 wrapper (the work page) must not change it, so the second part undoes the website's .v3 .final-box rules.
+ */
+.final-box.final-box > .kt-inside-inner-col {
+	position: relative;
+	align-items: center;
+	overflow: hidden;
+	border: 1px solid color-mix(in srgb, var(--ast-global-color-0) 12%, var(--ast-global-color-7));
+	background:
+		radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--ast-global-color-0) 16%, transparent), transparent 70%),
+		radial-gradient(50% 60% at 100% 0%, color-mix(in srgb, var(--ast-global-color-0) 10%, transparent), transparent 70%),
+		var(--ast-global-color-4);
+}
+.final-box.final-box .fin-l { align-self: center; min-height: 0; }
+.final-box.final-box .fin-sub {
+	display: flex;
+	align-items: center;
+	gap: 12px;
+}
+.final-box.final-box .fin-sub::before {
+	content: "";
+	flex: none;
+	width: 28px;
+	height: 3px;
+	border-radius: 3px;
+	background: var(--ast-global-color-0);
+}
+.final-box.final-box .kit-form > .kt-inside-inner-col {
+	padding: 28px;
+	border: 1px solid var(--ast-global-color-7);
+	border-radius: 22px;
+	background: var(--ast-global-color-4);
+	box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--ast-global-color-2) 22%, transparent);
+}
+@media (max-width: 980px) {
+	.final-box.final-box .kit-form > .kt-inside-inner-col { padding: 22px 18px; }
+}
+
+/* In the website's own layer: its !important rules win over anything outside it. */
+@layer site {
+	.v3 .final-box.final-box { color: var(--slate) !important; font-size: 17px; line-height: 1.6; }
+	.v3 .final-box.final-box > .kt-inside-inner-col {
+		padding: 70px;
+		gap: 60px;
+		border-color: color-mix(in srgb, var(--ast-global-color-0) 12%, var(--ast-global-color-7)) !important;
+		background:
+			radial-gradient(60% 80% at 0% 100%, color-mix(in srgb, var(--ast-global-color-0) 16%, transparent), transparent 70%),
+			radial-gradient(50% 60% at 100% 0%, color-mix(in srgb, var(--ast-global-color-0) 10%, transparent), transparent 70%),
+			var(--ast-global-color-4) !important;
+	}
+	.v3 .final-box.final-box h2 { color: inherit !important; letter-spacing: -.03em; }
+	.v3 .final-box.final-box h2 .c1 { color: var(--tail) !important; }
+	.v3 .final-box.final-box .kit-form.enq { margin-top: 0; color: inherit; }
+	.v3 .final-box.final-box .kit-form.enq > .kt-inside-inner-col {
+		box-shadow: 0 24px 48px -24px color-mix(in srgb, var(--ast-global-color-2) 22%, transparent) !important;
+	}
+	@media (max-width: 980px) {
+		.v3 .final-box.final-box > .kt-inside-inner-col { padding: 40px 26px; gap: 40px; }
+	}
+}
+
+/*
+ * Header dropdown position, set by hand (also in assets/kit/header-site.css, which the build regenerates with the
+ * website's value). Keep.
+ */
+#page .dd-panel { top: 70%; }
+
+/* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand.
+   Rows use it for top and bottom padding, so one value gives every section 2rem. */
+:root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/*
+ * Service pages (.sp-final): the closing form as in their design. The fields are the VuloForm plugin's, so the website's
+ * CSS (service.css) cannot style them: choices as boxes with a tick, two in a row, and no line before the sub text.
+ */
+.sp-final .final-box.final-box .fin-sub::before { content: none; }
+.thegreyparrots-site .sp-final .vuloform-wrap { --vf-label-size: 16px; --vf-radius: 10px; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-fieldset { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-label { grid-column: 1 / -1; margin-bottom: 0; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice { display: flex; align-items: center; gap: 10px; min-height: 50px; padding: 6px 12px; border-width: 1px; border-radius: 10px; background: var(--vf-bg); font-size: 15px; font-weight: 600; }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice input { position: static; flex: none; width: 18px; height: 18px; margin: 0; opacity: 1; accent-color: var(--ast-global-color-0); }
+.thegreyparrots-site .sp-final .vuloform-wrap .vuloform-field--checkboxes .vuloform-choice:has(input:checked) { background: color-mix(in srgb, var(--ast-global-color-0) 10%, var(--ast-global-color-4)); }
+
+/* "Without us / With us" lists: the round icon is the drawing itself (service.css), so Kadence's box adds no padding. */
+.sp-vs .kt-svg-icon-list-item-wrap .kt-svg-icon-list-single { padding: 0 !important; }

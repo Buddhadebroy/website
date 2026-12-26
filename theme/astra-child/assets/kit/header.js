@@ -66,5 +66,41 @@
     };
     window.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
+    underHeader(header);
+  }
+
+  /*
+   * A sticky header with a see-through background sits on its own white strip at the top of the page, so the first
+   * section's background (a hero glow, a gradient) stops in a hard line under the header. The first full-width
+   * section is moved up under the header instead: its top padding grows by the header's height, so its content
+   * stays where it was, and its background now runs behind the header. Not on blog posts (single-post.css).
+   */
+  function underHeader(header) {
+    var body = document.body;
+    if (body.classList.contains("kit-single") || body.classList.contains("single-post")) return;
+    var cs = getComputedStyle(header);
+    if (!/sticky|fixed/.test(cs.position) || alphaOf(cs.backgroundColor) >= 1) return;
+    var content = document.querySelector(".site-content .entry-content");
+    var first = content && content.firstElementChild;
+    if (!first || !first.matches(".kb-row-layout-wrap, .alignfull, .wp-block-cover")) return;
+    if (cs.zIndex === "auto") header.style.zIndex = "99";
+    var pad = parseFloat(getComputedStyle(first).paddingTop) || 0;
+    function place() {
+      var h = header.offsetHeight;
+      // !important: the kit sets the row's own padding to 0 !important (Kadence pads its inner wrap).
+      first.style.setProperty("margin-top", -h + "px", "important");
+      first.style.setProperty("padding-top", pad + h + "px", "important");
+    }
+    place();
+    body.classList.add("kit-under-header");
+    if (window.ResizeObserver) new ResizeObserver(place).observe(header);
+    else window.addEventListener("resize", place);
+  }
+  function alphaOf(color) {
+    if (!color || color === "transparent") return 0;
+    var slash = color.split("/")[1];
+    if (slash) return parseFloat(slash);
+    var n = color.match(/[\d.]+/g);
+    return n && n.length > 3 ? parseFloat(n[3]) : 1;
   }
 })();
