@@ -11,6 +11,7 @@ There is no `site.config.ts` yet, so the build tools skip this folder. Open `ind
 - `learncommerce-pro.html`: the LearnCommerce Pro for Moodle product page (single file, inline CSS). Its buy buttons go to the product page on dualcube.com.
 - `stripe-payment-pro.html`, `stripe-payment-gateway.html`, `paypal-payment-gateway.html`: the Stripe Payment Pro, Stripe Payment Gateway and PayPal Payment Gateway for Moodle product pages (single files, inline CSS). Their buy buttons go to the product pages on dualcube.com.
 - `moodle-plugins-themes.html`: every DualCube plugin and theme for Moodle, with search and filters (single file, inline CSS). All pages link to it for "Free Moodle plugins and themes".
+- `moowoodle-pro.html`: the MooWoodle Pro product page. It links `assets/css/brand.css`, `educube.css`, `pages.css` (the shared layout of the product and service pages), `moowoodle.css` and `site-chrome.css`, plus `assets/js/educube.js`. `pages.css` and `moowoodle.css` hold the same rules the single-file product pages have inline. Its buy buttons go to the product page on dualcube.com.
 - The Products menu (desktop and phone) on every page above lists all the Moodle products: MooWoodle Pro, Stripe Payment Pro, LearnCommerce Pro, Stripe Payment Gateway, PayPal Payment Gateway and the free plugins.
 
 ## Files
