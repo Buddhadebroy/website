@@ -10,6 +10,22 @@ Built 2026-12-26 10:31 UTC. The page code is in this folder (`theme/kadence-code
 | Page code, one file per page (the import already has it) | `<page>.html` |
 | Images for the Media Library (1) | `images/` |
 
+## The footer (theme 3.0.240)
+
+Code: `footer-new.html` (the same as `patterns/footer.html` and the footer in the import file). The logos need theme 3.0.240 or later, so upload the theme first.
+
+1. Appearance → Themes → Add New → Upload Theme → the 3.0.240 ZIP → **Replace active with uploaded**.
+2. Open the pattern **The Grey Parrots Footer** (`/wp-admin/edit.php?post_type=wp_block`) → ⋮ → **Code editor** → replace everything with the code of `footer-new.html` → Save.
+
+| Part | Built with |
+|---|---|
+| Brand, Services, Company, Contact | Kadence Row Layout, Text (Adv) and Icon List |
+| Our products | Two Row Layouts of 4 Sections; each Section has the link. The logo is **The Grey Parrots Graphic** (`logo-multivendorx`, `logo-catalogx`, `logo-notifima`, `logo-vuloform`, `logo-vulomail`, `logo-vulopilot`, `logo-moowoodle`, `logo-learncommerce`) |
+| Large name | Text (Adv), class `tgpf-word` |
+| Small bar | Section with the copyright, the links and Social Icons |
+
+To add a product, duplicate a product Section and change its logo, name, line and link. Colours, sizes and spacing are Kadence settings; the few rules Kadence has no setting for are in the footer Section's Custom CSS (`tgpf-*`), and the logo tile is `.pmark` in `brands/thegreyparrots/style.css`.
+
 ## Updating the live site with the new service pages
 The pictures on these pages are drawings in the theme (**The Grey Parrots Graphic** block), so there are no images to upload. The live site already has the logo, header, menu, footer and the four client screenshots.
 
