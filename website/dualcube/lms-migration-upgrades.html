@@ -4,1170 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LMS Migration and Moodle Upgrades | DualCube</title>
-<meta name="description" content="Move platforms or upgrade Moodle without losing courses, users, grades or certificates. Trial migration first, checked record by record, with a rollback plan.">
+<meta name="description" content="DualCube moves or upgrades your learning platform with every course, learner and grade checked: a trial run first, a rollback plan and integrations reconnected. Fixed quote, no upfront investment.">
 <link rel="icon" href="assets/img/logo/favicon.png">
 <link rel="stylesheet" href="assets/css/brand.css">
-<style>
-:root{
-  /* DualCube theme colours (assets/css/brand.css): primary #ff6c30, secondary #045cb4, heading #0f172a, text #364151, dark #070614 */
-  --p:var(--dc-primary,#ff6c30);--p-d:#e5571d;--p-dd:#a63c12;--p-50:#fff4ee;--p-100:#ffe3d6;--p-200:#ffc7ad;--p-300:#ffa47e;
-  --ink:var(--dc-heading,#0f172a);--ink-2:var(--dc-text,#364151);--mut:#5b6578;--line:#e9e3d6;--line-2:#f2eee5;--soft:#fcf9f2;--dark:var(--dc-dark,#070614);
-  --ok:#14915a;--ok-bg:#e3f6ec;--warn:#b26b00;--warn-bg:#fff1d6;--bad:#c43d3d;--bad-bg:#fde8e8;
-  --blue:#045cb4;--blue-bg:#e6eefe;--peach-bg:#fff0e3;--pink-bg:#fbe9ef;--mint-bg:#e7f6ef;--sky-bg:#e7f1fd;
-  --r-sm:10px;--r:14px;--r-lg:20px;
-  --sh:0 1px 2px rgba(15,23,42,.05),0 4px 14px rgba(15,23,42,.06);
-  --sh-lg:0 2px 4px rgba(15,23,42,.04),0 18px 48px rgba(166,60,18,.14);
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:90px}
-body{font-family:var(--dc-font);color:var(--ink);background:#fff;line-height:1.6;-webkit-font-smoothing:antialiased}
-a{color:inherit;text-decoration:none}
-ul{list-style:none}
-.wrap{max-width:1200px;margin:0 auto;padding:0 24px}
-h1,h2,h3,h4{font-weight:600;letter-spacing:-.02em;color:inherit;line-height:1.12}
-h2{font-size:clamp(30px,3.8vw,44px)}
-.hl{color:var(--p)}
-.hero h1 .hl{background:linear-gradient(90deg,#ff6c30,#ff9a3c);-webkit-background-clip:text;background-clip:text;color:transparent;position:relative;white-space:nowrap}
-.hero h1 .hl::after{content:"";position:absolute;left:2%;right:4%;bottom:.02em;height:.11em;border-radius:99px;background:linear-gradient(90deg,var(--blue),#3b8fe0);transform-origin:left;animation:underline 1s .4s cubic-bezier(.2,.8,.2,1) both}
-@keyframes underline{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:var(--p);background:var(--p-50);border:1px solid var(--p-100);padding:5px 12px;border-radius:99px}
-.eyebrow::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
-.lead{font-size:18px;color:var(--mut);max-width:640px}
-.sec{padding:96px 0}
-.sec-soft{background:var(--soft)}
-.head{text-align:center;max-width:780px;margin:0 auto 52px}
-.head h2{margin-top:16px}
-.head .lead{margin:14px auto 0}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;height:50px;padding:0 22px;border-radius:12px;font-weight:500;font-size:15.5px;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;white-space:nowrap}
-.btn:hover{transform:translateY(-1px)}
-.btn-p{background:var(--p);color:#fff;box-shadow:0 6px 18px -6px rgba(255,108,48,.6)}
-.btn-p:hover{background:var(--p-d)}
-.btn-o{background:#fff;color:var(--ink);border-color:rgba(15,23,42,.2)}
-.btn-o:hover{border-color:var(--p-300)}
-.btn-w{background:#fff;color:var(--p)}
-.btn-ow{color:#fff;border-color:rgba(255,255,255,.5)}
-.btn-ow:hover{background:rgba(255,255,255,.1)}
-.btn-sm{height:40px;padding:0 16px;font-size:14px;border-radius:10px}
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.link{font-weight:500;color:var(--p);display:inline-flex;align-items:center;gap:6px}
-.link:hover{color:var(--p-d);text-decoration:underline;text-underline-offset:3px}
-.ph{background:#e6eefe;color:#1159af;border:1px dashed #7aa7dc;border-radius:6px;padding:0 6px;font-style:normal}
-
-/* Header */
-.site-head{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.88);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid var(--line-2)}
-.head-in{display:flex;align-items:center;gap:28px;height:72px}
-.logo{display:flex;align-items:center}
-.logo img{height:34px;width:auto;display:block}
-.nav{display:flex;gap:4px;flex:1}
-.nav a{display:inline-flex;align-items:center;height:40px;padding:0 14px;border-radius:10px;font-weight:500;font-size:15px;color:var(--ink-2)}
-.nav a:hover{background:var(--p-50);color:var(--p)}
-
-.eyebrow .ch{font-weight:600;color:#fff;background:var(--p);border-radius:99px;padding:1px 8px;margin-left:-6px;letter-spacing:.04em}
-.dark .eyebrow .ch{background:var(--p);color:#fff}
-.eyebrow:has(.ch)::before{display:none}
-.story{font-style:italic;color:var(--ink-2)}
-
-.bridge{display:flex;width:max-content;max-width:100%;align-items:center;gap:10px;margin:56px auto 0;font-size:17px;font-weight:500;color:var(--ink-2);background:#fff;border:1px solid var(--line);border-radius:99px;padding:12px 14px 12px 22px;box-shadow:var(--sh);transition:border-color .2s,transform .2s}
-.bridge span{width:30px;height:30px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-size:15px;animation:nudge 1.8s ease-in-out infinite}
-.bridge:hover{border-color:var(--p-300);transform:translateY(-2px)}
-.bridge-d{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.16);color:#fff}
-@keyframes nudge{50%{transform:translateY(4px)}}
-@media (prefers-reduced-motion:reduce){.bridge span{animation:none}}
-@media (max-width:760px){.bridge{width:auto;font-size:15px;text-align:left}}
-
-/* Hero */
-.hero{padding:72px 0 80px;background:radial-gradient(900px 460px at 92% 8%,rgba(255,108,48,.16),transparent 60%),radial-gradient(700px 420px at 0% 100%,rgba(4,92,180,.10),transparent 60%),linear-gradient(180deg,#fffaf6 0%,#fff 100%);position:relative;overflow:hidden}
-.hero-in{display:grid;grid-template-columns:1.02fr 1fr;gap:56px;align-items:center}
-.hero h1{font-size:clamp(40px,5vw,62px);margin:22px 0 0;letter-spacing:-.035em}
-.hero .lead{margin:24px 0 0;font-size:19px;max-width:560px}
-.hero .btns{margin-top:34px}
-.hero-meta{display:flex;flex-wrap:wrap;gap:10px 24px;margin-top:26px;font-size:14px;color:var(--mut);font-weight:500}
-.hero-meta li{display:flex;align-items:center;gap:8px}
-.chk{width:18px;height:18px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;flex:none}
-.chk svg{width:10px;height:10px}
-
-/* Hero graphic (sample): a calm, static view of an institution's own learning portal */
-.pv{position:relative;width:100%;max-width:620px;margin-left:auto;container-type:inline-size;color:var(--ink)}
-.pv-win{background:#fff;border:1px solid var(--line);border-radius:8px;box-shadow:0 1px 2px rgba(15,23,42,.06),0 24px 60px -28px rgba(15,23,42,.35);overflow:hidden}
-.pv-bar{display:flex;align-items:center;gap:1.1cqw;padding:1.6cqw 2.2cqw;background:#f8fafc;border-bottom:1px solid var(--line-2)}
-.pv-bar i{width:1.5cqw;height:1.5cqw;border-radius:50%;background:#d5dbe3}
-.pv-bar span{margin-left:1.6cqw;flex:1;max-width:46cqw;font-size:1.75cqw;font-weight:500;color:var(--mut);background:#fff;border:1px solid var(--line-2);border-radius:4px;padding:.5cqw 1.6cqw}
-.pv-top{display:flex;align-items:center;gap:2.4cqw;padding:2cqw 3cqw;border-bottom:1px solid var(--line-2)}
-.pv-logo{display:flex;align-items:center;gap:1.2cqw;font-size:2.15cqw;font-weight:600;color:var(--navy)}
-.pv-logo i{width:3.4cqw;height:3.4cqw;border-radius:4px;background:var(--navy);display:grid;place-items:center;color:#fff;font-style:normal;font-family:var(--serif);font-size:2cqw}
-.pv-nav{display:flex;gap:2.4cqw;margin-left:auto;font-size:1.8cqw;font-weight:500;color:var(--mut)}
-.pv-nav b{color:var(--navy);border-bottom:2px solid var(--p);padding-bottom:.4cqw}
-.pv-body{display:grid;grid-template-columns:1.55fr 1fr;gap:2.6cqw;padding:3cqw}
-.pv-video{position:relative;aspect-ratio:16/9;border-radius:6px;background:linear-gradient(135deg,#0f172a,#1e3a5f);display:grid;place-items:center;overflow:hidden}
-.pv-video::before{content:"";width:7cqw;height:7cqw;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35)}
-.pv-video::after{content:"";position:absolute;border-left:2cqw solid #fff;border-top:1.25cqw solid transparent;border-bottom:1.25cqw solid transparent;margin-left:.5cqw}
-.pv-cap{position:absolute;left:0;right:0;bottom:0;display:flex;justify-content:space-between;padding:1.2cqw 1.6cqw;font-size:1.6cqw;font-weight:500;color:rgba(255,255,255,.85);background:linear-gradient(transparent,rgba(0,0,0,.45))}
-.pv-crs small{display:block;margin-top:2cqw;font-size:1.55cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-3)}
-.pv-crs h4{font-family:var(--serif);font-size:3cqw;font-weight:600;margin:.4cqw 0 .6cqw;color:var(--navy)}
-.pv-crs p{font-size:1.7cqw;color:var(--mut)}
-.pv-prog{display:flex;align-items:center;gap:1.6cqw;margin-top:1.8cqw;font-size:1.6cqw;font-weight:500;color:var(--navy)}
-.pv-prog span{flex:1;height:.9cqw;border-radius:99px;background:#e8edf3;overflow:hidden}
-.pv-prog span i{display:block;height:100%;width:64%;background:var(--navy-3)}
-.pv-side{display:flex;flex-direction:column;gap:1.8cqw}
-.pv-card{border:1px solid var(--line);border-radius:6px;padding:1.8cqw 2cqw}
-.pv-card h5{font-size:1.5cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin-bottom:1cqw}
-.pv-card p{font-size:1.85cqw;font-weight:500;color:var(--navy);line-height:1.35}
-.pv-card p small{display:block;font-size:1.6cqw;font-weight:500;color:var(--mut)}
-.pv-join{display:inline-block;margin-top:1.2cqw;font-size:1.6cqw;font-weight:600;color:#fff;background:var(--p);border-radius:4px;padding:.6cqw 1.6cqw}
-.pv-gb{display:flex;justify-content:space-between;align-items:center;font-size:1.7cqw;font-weight:500;color:var(--ink-2);padding:.7cqw 0}
-.pv-gb+.pv-gb{border-top:1px solid var(--line-2)}
-.pv-gb b{font-size:1.5cqw;font-weight:600;color:var(--ok);background:var(--ok-bg);border-radius:4px;padding:.2cqw 1cqw}
-.pv-cert{display:flex;align-items:center;gap:1.4cqw}
-.pv-cert i{flex:none;width:4.4cqw;height:4.4cqw;border-radius:4px;border:1px solid var(--rule);display:grid;place-items:center;color:var(--p);font-style:normal;font-size:2.4cqw}
-.pv-note{position:absolute;left:-4cqw;bottom:3cqw;display:flex;align-items:center;gap:1.6cqw;background:#fff;border:1px solid var(--line);border-left:3px solid var(--p);border-radius:6px;padding:1.8cqw 2.4cqw;box-shadow:0 18px 40px -22px rgba(15,23,42,.4);font-size:1.8cqw;font-weight:500;color:var(--navy)}
-.pv-note small{display:block;font-size:1.55cqw;font-weight:500;color:var(--mut)}
-.pv-cap2{display:block;margin-top:7cqw;text-align:right;font-size:1.6cqw;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
-@media (max-width:1080px){.hero-in{grid-template-columns:1fr;gap:40px}.pv{margin:0 auto}}
-@media (max-width:560px){.pv-nav{display:none}.pv-note{left:2cqw}}
-
-/* Product scene */
-.scene-sec{padding:40px 0 96px;background:linear-gradient(180deg,#fff 0%,#fff 100%)}
-.scene{position:relative;max-width:1040px;margin:0 auto;padding:40px 0 30px}
-.win{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--sh-lg);overflow:hidden;width:82%}
-.win-bar{display:flex;align-items:center;gap:6px;padding:12px 16px;border-bottom:1px solid var(--line-2);background:var(--soft)}
-.win-bar i{width:10px;height:10px;border-radius:50%;background:#e4e1ee}
-.win-bar span{margin-left:12px;font-size:12px;color:var(--mut);font-weight:500;background:#fff;border:1px solid var(--line);padding:3px 12px;border-radius:99px}
-.win-body{display:grid;grid-template-columns:200px 1fr}
-.side{border-right:1px solid var(--line-2);padding:18px 14px;display:flex;flex-direction:column;gap:4px}
-.side .s-logo{display:flex;align-items:center;gap:8px;font-weight:600;font-size:13px;margin-bottom:14px;padding:0 8px}
-.side .s-logo i{width:22px;height:22px;border-radius:7px;background:var(--p)}
-.side a{font-size:13px;font-weight:500;color:var(--ink-2);padding:8px 10px;border-radius:8px;display:flex;align-items:center;gap:9px}
-.side a::before{content:"";width:14px;height:14px;border-radius:4px;background:var(--line)}
-.side a.on{background:var(--p-50);color:var(--p)}
-.side a.on::before{background:var(--p-300)}
-.main{padding:22px 24px}
-.main-top{display:flex;justify-content:space-between;align-items:center}
-.main-top h4{font-size:17px}
-.main-top small{font-size:12px;color:var(--mut);font-weight:500;border:1px solid var(--line);padding:4px 10px;border-radius:8px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.kpi{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.kpi small{display:block;font-size:11.5px;color:var(--mut);font-weight:500}
-.kpi b{display:block;font-size:22px;font-weight:600;letter-spacing:-.02em;margin-top:2px}
-.kpi em{font-style:normal;font-size:11px;font-weight:500;color:var(--ok);background:var(--ok-bg);padding:1px 7px;border-radius:99px}
-.grid2{display:grid;grid-template-columns:1.1fr 1fr;gap:12px;margin-top:12px}
-.chart{border:1px solid var(--line);border-radius:12px;padding:12px 14px}
-.chart-top{display:flex;justify-content:space-between;font-size:12px;font-weight:500;color:var(--mut)}
-.bars{display:flex;align-items:flex-end;gap:8px;height:96px;margin-top:12px}
-.bars i{flex:1;border-radius:6px 6px 3px 3px;background:linear-gradient(var(--p),#ff9566)}
-.bars i.lo{background:var(--p-200)}
-.roster{display:grid;gap:8px}
-.row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:12px}
-.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;color:#fff;font-size:11px;font-weight:600;flex:none}
-.row b{font-size:13px;font-weight:500;display:block;line-height:1.2}
-.row small{font-size:11px;color:var(--mut);font-weight:500}
-.ring{margin-left:auto;width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center}
-.ring span{width:20px;height:20px;border-radius:50%;background:#fff}
-.phone{position:absolute;right:0;bottom:0;width:24%;min-width:180px;background:var(--ink);border-radius:30px;padding:10px;box-shadow:0 34px 60px -24px rgba(15,23,42,.6)}
-.phone-screen{background:#fff;border-radius:22px;padding:16px 14px 18px;min-height:330px}
-.phone-screen small{font-size:10px;color:var(--p);font-weight:500;letter-spacing:.06em;text-transform:uppercase}
-.phone-screen h5{font-size:15px;font-weight:600;margin:4px 0 12px;line-height:1.25;letter-spacing:-.01em}
-.video{height:104px;border-radius:14px;background:linear-gradient(135deg,var(--p-dd),var(--p));display:grid;place-items:center}
-.video::after{content:"";border-left:14px solid #fff;border-top:9px solid transparent;border-bottom:9px solid transparent;margin-left:4px}
-.meter{height:6px;border-radius:99px;background:var(--p-100);margin-top:14px;overflow:hidden}
-.meter i{display:block;height:100%;width:60%;background:var(--p)}
-.next{margin-top:12px;font-size:11.5px;font-weight:500;padding:9px 10px;border-radius:10px;background:var(--p-50);color:var(--p-d)}
-.float{position:absolute;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:var(--sh-lg);padding:12px 14px;display:flex;align-items:center;gap:12px;animation:bob 10s ease-in-out infinite}
-.float.f1{top:0;right:8%;max-width:300px}
-.float.f2{left:-20px;bottom:56px;animation-delay:-3s}
-.float p{font-size:13px;font-weight:500;line-height:1.35}
-.float p b{color:var(--p)}
-.float small{display:block;font-size:11px;color:var(--mut);font-weight:500}
-.tick-circle{width:34px;height:34px;border-radius:50%;background:var(--ok-bg);color:var(--ok);display:grid;place-items:center;font-weight:600;flex:none}
-.scene-cap{display:block;text-align:center;margin-top:18px;font-size:11.5px;font-weight:500;color:var(--mut);letter-spacing:.06em;text-transform:uppercase}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
-@media (prefers-reduced-motion:reduce){.float{animation:none}}
-
-/* Who it's for: before-and-after bento. Each audience card contrasts "Today" with "With your academy". */
-.ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;color:var(--p);background:var(--p-50)}
-.ico svg{width:22px;height:22px}
-.bento{display:grid;grid-template-columns:repeat(6,1fr);gap:16px}
-.bc{grid-column:span 2;position:relative;display:flex;flex-direction:column;border-radius:24px;background:#fff;border:1px solid var(--line);overflow:hidden;transition:transform .25s,box-shadow .25s,border-color .25s}
-.bc:nth-child(1),.bc:nth-child(2){grid-column:span 3}
-.bc:hover{transform:translateY(-4px);box-shadow:var(--sh-lg);border-color:var(--p-200)}
-.bc-top{display:flex;align-items:center;gap:14px;padding:22px 24px 18px}
-.bc-top .ico{width:48px;height:48px;border-radius:14px;background:var(--c-bg);color:var(--c)}
-.bc-top h3{font-size:20px;letter-spacing:-.02em;color:var(--ink)}
-.bc-top .link{margin-left:auto;font-size:14px;white-space:nowrap}
-.bc:nth-child(1){--c:#ff6c30;--c-bg:#fff1e8}
-.bc:nth-child(2){--c:#045cb4;--c-bg:#e8f2fd}
-.bc:nth-child(3){--c:#14915a;--c-bg:#e6f6ee}
-.bc:nth-child(4){--c:#c0335f;--c-bg:#fdecf2}
-.bc:nth-child(5){--c:#7a4bd1;--c-bg:#f1ebfd}
-@media (max-width:1080px){.bento{grid-template-columns:1fr 1fr}.bc,.bc:nth-child(1),.bc:nth-child(2){grid-column:span 1}.bc:nth-child(5){grid-column:span 2}}
-@media (max-width:760px){.bento{grid-template-columns:1fr}.bc:nth-child(5){grid-column:span 1}.bc-top{flex-wrap:wrap}.bc-top .link{margin-left:62px}}
-
-/* Cost (dark) */
-.dark{background:var(--dark);color:#fff;position:relative;overflow:hidden}
-.dark::before{content:"";position:absolute;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(255,108,48,.45),transparent 65%);top:-360px;right:-200px;pointer-events:none}
-.dark .wrap{position:relative}
-.dark .eyebrow{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.2);color:#ffc08a}
-.dark .hl{color:#ffb27a}
-.costs{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.cost{border-radius:var(--r-lg);padding:30px 28px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
-.cost .c-ico{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:rgba(196,61,61,.18);color:#ff9b9b;margin-bottom:18px}
-.cost .c-ico svg{width:22px;height:22px}
-.cost h3{font-size:20px;margin-bottom:8px}
-.cost p{color:#bdb8d2;font-size:15.5px}
-.cost-close{margin-top:44px;text-align:center;font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em}
-
-/* Solution */
-.sl-journey{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px;max-width:1100px;margin:0 auto;position:relative;counter-reset:st}
-.sl-journey::before{content:"";position:absolute;left:12%;right:12%;top:118px;height:2px;background:repeating-linear-gradient(90deg,#9cc1ea 0 8px,transparent 8px 16px);z-index:0}
-.sl-step{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:var(--sh)}
-.sl-vis{background:linear-gradient(165deg,#f3f8ff,#e3eefc);border-bottom:1px solid #d6e4f7;padding:22px;height:236px;display:flex;flex-direction:column;justify-content:center}
-.sl-body{padding:24px 24px 26px;display:flex;flex-direction:column;flex:1}
-.sl-k{display:flex;align-items:center;gap:10px}
-.sl-k::before{counter-increment:st;content:counter(st);width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--p);color:#fff;font-size:13px;font-weight:600}
-.sl-k b{font-size:12px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--p)}
-.sl-body h3{font-size:22px;margin:12px 0 8px}
-.sl-body>p{color:var(--mut);margin:0}
-.sl-ui{background:#fff;border-radius:16px;box-shadow:0 18px 40px -22px rgba(4,92,180,.45),0 1px 2px rgba(15,23,42,.06);padding:15px;display:flex;flex-direction:column;gap:10px}
-.sl-ui-h{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;font-weight:600;color:var(--mut);letter-spacing:.05em;text-transform:uppercase}
-.sl-ui-h i{font-style:normal;color:var(--blue);background:var(--blue-bg);padding:3px 8px;border-radius:99px;letter-spacing:0;text-transform:none;white-space:nowrap;display:inline-flex;align-items:center;gap:5px}
-.sl-flow{display:flex;align-items:center;gap:5px}
-.sl-flow span{flex:1;text-align:center;font-size:12px;font-weight:500;color:var(--ink);background:#fff7f1;border:1px solid #fbdcc8;border-radius:10px;padding:9px 4px;opacity:.35;animation:flowIn 6s infinite}
-.sl-flow span:nth-child(3){animation-delay:.8s}.sl-flow span:nth-child(5){animation-delay:1.6s}
-.sl-flow b{color:#f3a47c;font-size:13px}
-.sl-flow span.sl-ok{background:#e7f6ef;border-color:#bfe6d2;color:#0f7a4b}
-@keyframes flowIn{0%,8%{opacity:.35;transform:translateY(4px)}16%,90%{opacity:1;transform:none}100%{opacity:.35}}
-.sl-note{display:flex;gap:10px;align-items:center;font-size:12px;font-weight:500;color:var(--ink-2);background:var(--soft);border-radius:10px;padding:9px 11px}
-.sl-note em{font-style:normal;margin-left:auto;font-weight:600;color:#0f7a4b;white-space:nowrap}
-.sl-row{display:grid;grid-template-columns:72px 1fr 54px;align-items:center;gap:8px;font-size:12px;font-weight:500;color:var(--ink)}
-.sl-bar{height:8px;border-radius:99px;background:#edf2f9;overflow:hidden}
-.sl-bar i{display:block;height:100%;border-radius:99px;width:var(--w);background:var(--c);transform-origin:left;animation:grow 6s infinite}
-@keyframes grow{0%{transform:scaleX(0)}20%,100%{transform:scaleX(1)}}
-.sl-tag{font-size:10.5px;font-weight:600;text-align:center;border-radius:99px;padding:3px 0;color:var(--c);background:var(--cb)}
-.sl-r1{--c:#0f9d63;--cb:#e7f6ef;--w:86%}.sl-r2{--c:#d97706;--cb:#fef3e2;--w:38%}.sl-r3{--c:#ff6c30;--cb:#fff0e3;--w:18%}
-.sl-r3 .sl-tag{animation:slNudge 2s infinite}
-@keyframes slNudge{0%,70%,100%{transform:none}80%{transform:translateX(-2px)}90%{transform:translateX(2px)}}
-.sl-live{width:7px;height:7px;border-radius:50%;background:#0f9d63;animation:ping 2s infinite}
-@keyframes ping{0%{box-shadow:0 0 0 0 rgba(15,157,99,.5)}70%,100%{box-shadow:0 0 0 7px rgba(15,157,99,0)}}
-.sl-brandbar{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:600;color:var(--ink);background:var(--soft);border-radius:10px;padding:8px 10px}
-.sl-logo{width:22px;height:22px;border-radius:7px;background:#ff6c30;animation:sw 6s infinite}
-@keyframes sw{0%,30%{background:#ff6c30}35%,63%{background:#045cb4}68%,96%{background:#0f9d63}100%{background:#ff6c30}}
-.sl-sws{display:flex;gap:6px}.sl-sws i{width:16px;height:16px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #d6e4f7}
-.sl-lines i{display:block;height:7px;border-radius:99px;background:#edf2f9;margin-top:6px}.sl-lines i:nth-child(2){width:70%}
-@media (prefers-reduced-motion:reduce){.sl-flow span,.sl-bar i,.sl-r3 .sl-tag,.sl-logo,.sl-live{animation:none;opacity:1}}
-.fit{margin:36px auto 0;max-width:760px;text-align:center;font-size:17px;font-weight:500;color:var(--ink-2);background:var(--soft);border:1px solid var(--line);border-radius:var(--r);padding:18px 24px}
-
-/* Steps */
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;position:relative}
-.steps::before{content:"";position:absolute;top:44px;left:16%;right:16%;border-top:2px dashed var(--p-200)}
-.step{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:28px;position:relative}
-.num{width:36px;height:36px;border-radius:50%;background:var(--p);color:#fff;display:grid;place-items:center;font-weight:600;font-size:14px;box-shadow:0 0 0 6px var(--p-50)}
-.step h3{font-size:21px;margin:20px 0 8px}
-.step p{color:var(--mut);font-size:15.5px}
-.time{margin-top:16px;display:inline-flex;align-items:center;gap:6px;font-weight:500;font-size:13px;color:var(--blue);background:var(--blue-bg);padding:4px 10px;border-radius:99px}
-
-/* Proof */
-.stat-band{background:radial-gradient(500px 220px at 0% 0%,rgba(255,108,48,.35),transparent 60%),radial-gradient(500px 220px at 100% 100%,rgba(4,92,180,.45),transparent 60%),linear-gradient(135deg,#0f172a,var(--dark));border-radius:24px;padding:12px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px;color:#fff;box-shadow:0 24px 50px -24px rgba(7,6,20,.7)}
-.stat{padding:26px 16px;text-align:center;border-radius:var(--r);background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16)}
-.stat b{display:block;color:#ff8a55;font-size:clamp(28px,3.2vw,38px);font-weight:600;letter-spacing:-.03em;line-height:1.1}
-.stat b .ph{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.7);font-size:.8em}
-.stat span{display:block;margin-top:8px;color:rgba(255,255,255,.82);font-weight:500;font-size:14px}
-.quotes{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px}
-.quote{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:30px}
-.quote.feat{background:var(--dark);color:#fff;border-color:var(--dark);position:relative;overflow:hidden}
-.quote.feat::after{content:"”";position:absolute;right:22px;top:-30px;font-size:180px;font-weight:600;color:rgba(255,178,122,.18);line-height:1}
-.stars{color:#f5a524;letter-spacing:2px;font-size:16px}
-.quote p{font-size:19px;margin-top:14px;font-weight:500;letter-spacing:-.01em;line-height:1.5}
-.quote figcaption{display:flex;align-items:center;gap:10px;margin-top:20px;color:var(--mut);font-weight:500;font-size:14px}
-.quote.feat figcaption{color:#bdb8d2}
-.quote .av{background:var(--p-100);color:var(--p)}
-
-/* Products */
-.products{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.product{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:24px;display:flex;gap:16px;align-items:flex-start;transition:border-color .2s,box-shadow .2s}
-.product:hover{border-color:var(--p-300);box-shadow:var(--sh)}
-.product h3{font-size:17.5px;letter-spacing:-.015em}
-.product p{color:var(--mut);font-size:14.5px;margin-top:4px}
-.more{margin-top:30px;text-align:center}
-
-/* FAQ */
-.faq-split{display:grid;grid-template-columns:360px 1fr;gap:56px;align-items:start}
-.faq-split h2{margin-top:16px}
-.faq{display:grid;gap:10px}
-.faq details{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:0 22px;transition:border-color .2s,box-shadow .2s}
-.faq details[open]{border-color:var(--p-200);box-shadow:var(--sh)}
-.faq summary{cursor:pointer;font-weight:500;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center;padding:18px 0}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";flex:none;width:28px;height:28px;border-radius:8px;background:var(--p-50);color:var(--p);display:grid;place-items:center;font-size:18px;font-weight:500}
-.faq details[open] summary::after{content:"–";background:var(--p);color:#fff}
-.faq details p{padding:0 0 20px;color:var(--mut);margin-top:-4px}
-
-/* CTA */
-.cta-band{padding:0 0 88px}
-.cta-in{background:radial-gradient(600px 300px at 15% 0%,rgba(255,108,48,.45),transparent 60%),radial-gradient(600px 300px at 90% 100%,rgba(4,92,180,.5),transparent 60%),linear-gradient(135deg,#0f172a,var(--dark));border-radius:24px;padding:64px 48px;text-align:center;color:#fff;position:relative;overflow:hidden}
-.cta-in::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.1) 1px,transparent 1px);background-size:22px 22px;mask-image:radial-gradient(ellipse at center,#000 20%,transparent 75%)}
-.cta-in>*{position:relative}
-.cta-in h2{font-size:clamp(32px,4.4vw,50px);max-width:760px;margin:0 auto}
-.cta-in p{font-size:18px;color:rgba(255,255,255,.9);margin:16px auto 0;max-width:620px}
-.cta-in .btns{justify-content:center;margin-top:32px}
-
-/* Footer */
-footer{background:var(--soft);border-top:1px solid var(--line);padding:64px 0 0;overflow:hidden}
-.foot{display:grid;grid-template-columns:1.5fr 1fr 1fr 1fr;gap:40px}
-.foot h4{font-size:14px;font-weight:500;color:var(--ink);margin-bottom:14px;letter-spacing:0}
-.foot ul{display:grid;gap:10px;font-size:14.5px;color:var(--mut);font-weight:500}
-.foot ul a:hover{color:var(--p)}
-.foot .about p{color:var(--mut);margin-top:14px;max-width:320px;font-size:14.5px}
-.foot .about .btn{margin-top:20px}
-.legal{margin-top:48px;padding:22px 0;border-top:1px solid var(--line);display:flex;justify-content:space-between;color:var(--mut);font-size:13.5px;font-weight:500;flex-wrap:wrap;gap:12px;position:relative;z-index:1}
-.legal a:hover{color:var(--p)}
-.wordmark{font-size:clamp(90px,19vw,270px);font-weight:600;letter-spacing:-.06em;line-height:.8;text-align:center;background:linear-gradient(180deg,var(--p-100),rgba(255,228,209,0));-webkit-background-clip:text;background-clip:text;color:transparent;user-select:none;margin-top:12px}
-
-/* Responsive */
-@media (max-width:1080px){
-  .paths{grid-template-columns:repeat(3,1fr)}
-  .products{grid-template-columns:repeat(2,1fr)}
-  .faq-split{grid-template-columns:1fr;gap:32px}
-  .foot{grid-template-columns:1fr 1fr}
-  .win{width:100%}
-  .phone{display:none}
-  .float.f1{right:0}
-}
-@media (max-width:760px){
-  .nav{display:none}
-  .head-in{justify-content:space-between}
-  .sec{padding:68px 0}
-  .hero{padding:56px 0 24px}
-  .costs,.pillars,.steps,.products,.quotes,.paths{grid-template-columns:1fr}
-  .steps::before{display:none}
-  .sl-journey{grid-template-columns:minmax(0,1fr)}
-  .sl-journey::before{display:none}
-  .stat-band{grid-template-columns:1fr 1fr}
-  .cta-in{padding:44px 22px;border-radius:18px}
-  .foot{grid-template-columns:1fr}
-  .win-body{grid-template-columns:1fr}
-  .side{display:none}
-  .grid2{grid-template-columns:1fr}
-  .kpi b{font-size:18px}
-  .float.f1{position:relative;right:auto;top:auto;margin:0 0 14px;max-width:none}
-  .float.f2{display:none}
-  .scene{padding-top:0}
-  .head-cta{display:none}
-}
-
-/* ===== Formal theme: for teachers, professors and senior officials =====
-   Serif headings, navy as the lead colour, DualCube orange only as a fine accent,
-   square-ish corners, quiet backgrounds and no playful motion. Overrides the styles above. */
-:root{
-  /* Colours from dualcube.com (Astra global colours): #ff6c30 primary, #045cb4 secondary, #0f172a heading, #364151 text, #faf4e6 cream, #070614 dark */
-  --navy:var(--dc-heading,#0f172a);--navy-2:#1e293b;--navy-3:var(--dc-secondary,#045cb4);--ice:#e8f0fa;--ice-2:#f1f6fd;--rule:#d6e2f0;
-  --serif:var(--dc-font);
-  --line:#e1e8f0;--line-2:#edf2f8;--soft:#f6f9fc;--mut:#5b6578;
-  --r-sm:4px;--r:6px;--r-lg:8px;
-  --sh:0 1px 2px rgba(11,37,69,.06);--sh-lg:0 1px 2px rgba(11,37,69,.06),0 10px 30px -12px rgba(11,37,69,.18);
-}
-h1,h2,h3,h4{font-family:var(--serif);font-weight:600;letter-spacing:-.02em;line-height:1.15;color:var(--navy)}
-.dark h1,.dark h2,.dark h3,.cta-in h2,.quote.feat p{color:#fff}
-h2{font-size:clamp(30px,3.4vw,42px)}
-.hl,.dark .hl{color:var(--navy-3);font-style:normal;font-weight:inherit}
-.hero h1 .hl{background:none;-webkit-background-clip:initial;background-clip:initial;color:var(--navy-3)}
-.hero h1 .hl::after{height:2px;bottom:.04em;border-radius:0;background:var(--p);animation:none;left:0;right:0}
-.lead{color:var(--mut)}
-/* Section labels: no pills, a small-caps line with a short orange rule */
-.eyebrow,.dark .eyebrow{background:none;border:0;padding:0;border-radius:0;color:var(--navy-3);font-size:12.5px;letter-spacing:.14em;gap:12px}
-.dark .eyebrow{color:#cbd5e1}
-.eyebrow::before,.eyebrow:has(.ch)::before{display:block;content:"";width:28px;height:2px;border-radius:0;background:var(--p)}
-.eyebrow .ch,.dark .eyebrow .ch{background:none;color:inherit;padding:0;margin:0;font-weight:600}
-.eyebrow .ch::after{content:" ·";font-weight:400}
-.head{margin-bottom:56px}
-.sec{padding:104px 0}
-.sec-soft{background:var(--ice-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
-/* Buttons: navy, square-ish, no lift */
-.btn{border-radius:var(--r);height:48px;font-weight:500;letter-spacing:.01em}
-.btn:hover{transform:none}
-.btn-p{background:var(--p);color:#fff;box-shadow:none}
-.btn-p:hover{background:var(--p-d)}
-.btn-o{border-color:var(--navy);color:var(--navy)}
-.btn-o:hover{border-color:var(--navy);background:var(--ice)}
-.btn-w{color:var(--navy)}
-.btn-sm{border-radius:var(--r)}
-.link{color:var(--navy-3)}
-.link:hover{color:var(--navy)}
-.nav a{border-radius:var(--r)}
-.nav a:hover{background:var(--ice);color:var(--navy)}
-/* Bridges: quiet text links, no bounce */
-.bridge{border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:none;padding:22px 0 0;gap:12px;font-family:var(--serif);font-style:normal;font-weight:500;font-size:17px;color:var(--navy)}
-.bridge:hover{transform:none;color:var(--navy-3)}
-.bridge span{animation:none;background:none;color:var(--p);width:auto;height:auto;font-style:normal;font-family:var(--dc-font)}
-.bridge-d{color:#fff;border-top-color:rgba(255,255,255,.2)}
-/* Hero */
-.hero{background:linear-gradient(180deg,var(--ice-2),#fff);border-bottom:1px solid var(--line-2)}
-.hero h1{font-weight:600}
-/* Picture this: dashboard window */
-.win,.phone,.float,.kpi,.chart,.row{border-radius:var(--r)}
-.side a{border-radius:var(--r-sm)}
-.bars i{background:var(--navy-3);border-radius:2px 2px 0 0}
-.bars i.lo{background:#b5cdea}
-.float{box-shadow:var(--sh-lg)}
-/* Who it's for: one restrained palette */
-.bento{gap:20px}
-.bc{border-radius:var(--r-lg);transition:border-color .2s,box-shadow .2s}
-.bc:hover{transform:none;box-shadow:var(--sh-lg);border-color:var(--rule)}
-.bc:nth-child(n){--c:var(--navy);--c-bg:var(--ice)}
-.bc-top h3{font-size:21px;color:var(--navy)}
-.bc-top .ico{border-radius:var(--r)}
-.ico{border-radius:var(--r);color:var(--navy);background:var(--ice)}
-/* The problem: deep navy, no glow */
-.dark{background:var(--navy)}
-.dark::before{display:none}
-.cost{border-radius:var(--r-lg);background:rgba(255,255,255,.04);border-color:rgba(255,255,255,.14)}
-.cost .c-ico{border-radius:var(--r);background:rgba(255,255,255,.08);color:#ffb38f}
-.cost p{color:#cbd5e1}
-.cost-close{font-family:var(--serif)}
-.cost-close .hl{color:#ffb38f}
-/* The solution */
-.sl-step{border-radius:var(--r-lg)}
-.sl-vis{background:var(--ice);border-bottom-color:var(--line)}
-.sl-ui{border-radius:var(--r);box-shadow:0 1px 2px rgba(11,37,69,.08),0 10px 24px -14px rgba(11,37,69,.35)}
-.sl-k::before{background:var(--navy);border-radius:var(--r-sm)}
-.sl-k b{color:var(--navy-3)}
-.sl-journey::before{background:repeating-linear-gradient(90deg,#9dbbe0 0 6px,transparent 6px 12px)}
-.sl-flow span,.sl-note,.sl-brandbar,.sl-ui-h i,.sl-tag{border-radius:var(--r-sm)}
-.sl-logo{animation:none;background:var(--navy);border-radius:var(--r-sm)}
-.sl-r3 .sl-tag{animation:none}
-.fit{border-radius:var(--r);background:#fff;border-color:var(--rule);border-left:3px solid var(--p);text-align:left;font-family:var(--serif);font-style:normal;font-weight:500;font-size:17px;color:var(--navy)}
-/* How it works */
-.steps::before{border-top:1px solid var(--rule)}
-.step{border-radius:var(--r-lg)}
-.num{border-radius:var(--r-sm);background:var(--navy);box-shadow:none;font-family:var(--serif)}
-.time{border-radius:var(--r-sm);background:var(--ice);color:var(--navy)}
-/* Proof: white figures with rules, no stars */
-.stat-band{background:#fff;color:var(--navy);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:none;padding:0;gap:0}
-.stat{background:none;border:0;border-radius:0;padding:30px 18px}
-.stat+.stat{border-left:1px solid var(--line)}
-.stat b{color:var(--navy);font-family:var(--serif);font-weight:600}
-.stat b .ph{background:var(--ice);color:var(--navy-3);border-color:#9dbbe0}
-.stat span{color:var(--mut)}
-.stars{display:none}
-.quote{border-radius:var(--r-lg)}
-.quote p{font-family:var(--serif);font-weight:500;font-size:19px;margin-top:0;color:var(--navy)}
-.quote.feat{background:var(--navy);border-color:var(--navy)}
-.quote.feat::after{font-family:var(--serif);color:rgba(255,255,255,.12)}
-.quote.feat figcaption{color:#cbd5e1}
-.quote .av{background:var(--ice);color:var(--navy)}
-/* Products, FAQ, CTA, footer */
-.product{border-radius:var(--r-lg)}
-.product:hover{border-color:var(--rule);box-shadow:var(--sh-lg)}
-.product h3{font-size:19px}
-.faq details{border-radius:var(--r)}
-.faq details[open]{border-color:var(--rule);box-shadow:none;border-left:3px solid var(--navy)}
-.faq summary{font-family:var(--serif);font-weight:500;font-size:17px;color:var(--navy)}
-.faq summary::after{border-radius:var(--r-sm);background:var(--ice);color:var(--navy)}
-.faq details[open] summary::after{background:var(--navy)}
-.cta-in{background:var(--navy);border-radius:var(--r-lg)}
-.cta-in::before{display:none}
-.cta-in .btn-w{background:#fff;color:var(--navy)}
-.cta-in .btn-p:hover{background:var(--p-d)}
-footer{background:var(--ice-2)}
-.foot h4{font-family:var(--dc-font);font-weight:600;font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--navy)}
-.wordmark{display:none}
-.foot .about .btn{background:var(--p)}
-.side .s-logo i{background:var(--navy);border-radius:var(--r-sm)}
-.side a.on{background:var(--ice);color:var(--navy)}
-.side a.on::before{background:var(--navy-3)}
-.phone{border-radius:18px}
-.phone-screen small{color:var(--navy-3)}
-.video{border-radius:var(--r);background:linear-gradient(135deg,var(--navy),var(--navy-3))}
-.meter i{background:var(--navy-3)}
-.next{border-radius:var(--r-sm);background:var(--ice);color:var(--navy)}
-.float p b{color:var(--navy)}
-.f1 .av{background:var(--p)!important;border-radius:var(--r)}
-.sl-flow span{background:#fff;border-color:var(--rule)}
-.sl-flow b{color:#9dbbe0}
-/* Who it's for: a small sample portal for each audience, in the hero's style */
-.mp{margin:0 18px 14px;border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden;box-shadow:0 1px 2px rgba(15,23,42,.05),0 14px 30px -22px rgba(15,23,42,.35);font-size:12.5px}
-.mp-bar{display:flex;align-items:center;gap:5px;padding:7px 10px;background:#f8fafc;border-bottom:1px solid var(--line-2)}
-.mp-bar i{width:7px;height:7px;border-radius:50%;background:#d5dbe3}
-.mp-bar span{margin-left:8px;font-size:11px;font-weight:500;color:var(--mut);background:#fff;border:1px solid var(--line-2);border-radius:4px;padding:1px 8px}
-.mp-h{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:10px 12px 4px}
-.mp-h b{font-family:var(--serif);font-size:14.5px;font-weight:600;color:var(--navy)}
-.mp-h em{font-style:normal;font-size:10.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--navy-3)}
-.mp-b{padding:4px 12px 12px;display:flex;flex-direction:column;gap:6px}
-.mp-r{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:5px 0;border-bottom:1px solid var(--line-2);font-weight:500;color:var(--ink-2)}
-.mp-r b{font-size:11px;font-weight:600;border-radius:4px;padding:1px 7px;white-space:nowrap}
-.mp-r b.ok{color:var(--ok);background:var(--ok-bg)}
-.mp-r b.warn{color:var(--warn);background:var(--warn-bg)}
-.mp-v{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--line-2);border-radius:5px}
-.mp-v i{flex:none;width:54px;height:34px;border-radius:4px;background:linear-gradient(135deg,#0f172a,#1e3a5f);position:relative}
-.mp-v i::after{content:"";position:absolute;left:23px;top:11px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
-.mp-v span{flex:1;font-weight:500;color:var(--navy);line-height:1.3}
-.mp-v small{display:block;font-size:11px;font-weight:500;color:var(--mut)}
-.mp-v u{text-decoration:none;font-size:11px;font-weight:600;color:var(--navy-3);border:1px solid var(--rule);border-radius:4px;padding:3px 8px}
-.mp-v u.p{color:#fff;background:var(--p);border-color:var(--p)}
-.mp-pg{display:flex;align-items:center;gap:10px;font-weight:500;color:var(--ink-2);padding-top:2px}
-.mp-pg i{flex:1;height:6px;border-radius:99px;background:#e8edf3;overflow:hidden}
-.mp-pg s{display:block;height:100%;background:var(--navy-3)}
-.mp-btn{align-self:flex-start;font-size:11.5px;font-weight:600;color:#fff;background:var(--navy);border-radius:4px;padding:5px 12px;margin-top:2px}
-.mp-al{font-weight:500;color:var(--navy);background:var(--ice);border-left:3px solid var(--navy-3);border-radius:4px;padding:6px 10px}
-.mp-acc{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-weight:500;color:var(--mut);font-size:11.5px}
-.mp-acc b{border:1px solid var(--rule);border-radius:4px;width:22px;text-align:center;color:var(--navy);font-size:11px}
-.mp-acc b.m{font-size:13px}.mp-acc b.l{font-size:15px}
-.mp-acc .g{margin-left:auto}
-.mp-f{border:1px solid var(--rule);border-radius:4px;padding:5px 9px;color:var(--mut);font-weight:500}
-.bc-one{margin:0 18px 20px;font-size:15px;font-weight:500;color:var(--navy);line-height:1.45}
-.bc .mp{flex:1}
-/* Client logos in the first fold, in full colour */
-.hero{padding-bottom:40px}
-.clients{margin-top:44px;padding-top:26px;border-top:1px solid var(--line)}
-.clients-h{text-align:center;font-size:16px;font-weight:500;color:var(--ink-2);margin-bottom:16px}
-.clients-row{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:14px}
-.clients-row li{background:#fff;border:1px solid var(--line);border-radius:var(--r);height:76px;display:grid;place-items:center;padding:10px 14px}
-.clients-row img{max-width:100%;max-height:48px;width:auto;height:auto;display:block}
-.trust{padding-top:48px}
-@media (max-width:900px){.clients-row{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media (max-width:480px){.clients-row{grid-template-columns:repeat(2,minmax(0,1fr))}.clients-row li{height:64px}}
-/* Trust band, learner and teacher experience (Tutor LMS-style flow) */
-.trust{padding:44px 0 52px;border-bottom:1px solid var(--line-2)}
-.trust-line{text-align:center;font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:22px}
-.scene-sec{padding:104px 0;background:var(--ice-2);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
-.lx{display:grid;grid-template-columns:1fr 250px 1fr;gap:28px;align-items:center;max-width:960px;margin:0 auto;padding:44px 40px;background:var(--ice);border:1px solid var(--line);border-radius:var(--r-lg)}
-.lx .phone{position:relative;right:auto;bottom:auto;width:auto;min-width:0;background:var(--navy)}
-.lx .phone-screen{min-height:0}
-.lx-card{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:20px;box-shadow:var(--sh-lg)}
-.lx-card small{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--navy-3)}
-.lx-card h4{font-size:18px;margin:6px 0 14px}
-.lx-card ol{list-style:none;counter-reset:l;display:flex;flex-direction:column;gap:6px}
-.lx-card li{counter-increment:l;display:flex;gap:10px;align-items:center;font-size:13.5px;font-weight:500;color:var(--mut);padding:6px 8px;border-radius:var(--r-sm)}
-.lx-card li::before{content:counter(l);width:20px;height:20px;border-radius:var(--r-sm);display:grid;place-items:center;font-size:11px;font-weight:600;background:var(--ice);color:var(--navy)}
-.lx-card li.d::before{content:"✓";background:var(--ok-bg);color:var(--ok)}
-.lx-card li.on{background:var(--ice);color:var(--navy);font-weight:600}
-.lx-card li.on::before{background:var(--navy);color:#fff}
-.lx-opt{font-size:14px;font-weight:500;color:var(--ink-2);border:1px solid var(--line);border-radius:var(--r-sm);padding:10px 12px;margin-top:8px}
-.lx-opt.on{border-color:var(--ok);background:var(--ok-bg);color:var(--ok)}
-.xp-feats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;max-width:1100px;margin:52px auto 0}
-.xp-f h3{font-size:19px;margin:14px 0 6px}
-.xp-f p{font-size:15px;color:var(--mut)}
-#teachers .scene{max-width:1040px}
-#teachers .win{margin:0 auto;width:88%}
-#teachers .float.f1{right:2%}
-#teachers .float.f2{left:0}
-@media (max-width:900px){.lx .phone{display:block}.lx{grid-template-columns:1fr;max-width:420px;padding:24px}.xp-feats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media (max-width:560px){.xp-feats{grid-template-columns:1fr}.lx .lx-card:last-child{display:none}}
-@media (max-width:760px){.stat+.stat{border-left:0}.stat:nth-child(even){border-left:1px solid var(--line)}.stat:nth-child(n+3){border-top:1px solid var(--line)}}
-
-/* ===== Modern colour system (2026): orange-led, electric blue as backup =====
-   Based on current UI trends: tinted ("elevated") neutrals instead of flat white, soft blurred
-   gradient meshes in hero areas, one saturated lead colour for actions, a vivid secondary used
-   sparingly, and blue-tinted midnight instead of grey for dark sections.
-   Lead:    orange  #ff6c30 -> amber #ff9f43 (gradient)
-   Backup:  electric blue #2f6bff (variant of the brand blue #045cb4), deep #1a3fd1
-   Dark:    midnight #0b1430
-   Neutral: warm off-white #fffaf6, white cards, ink #0f172a */
-:root{
-  --o:#ff6c30;--o2:#ff9f43;--o-d:#e85a1f;--o-dd:#c2410c;--o-t:#fff3ec;--o-t2:#ffe2d1;--o-lt:#ffb38f;
-  --b:#2f6bff;--b-d:#1a3fd1;--b-t:#eef3ff;--b-t2:#dbe5ff;--b-lt:#9db8ff;
-  --mid:#0b1430;--mid-2:#142150;
-  --grad-o:linear-gradient(120deg,#ff6c30 0%,#ff9f43 100%);
-  --grad-ob:linear-gradient(120deg,#ff6c30 0%,#ff8f5a 45%,#2f6bff 100%);
-  --line:#f0e6de;--line-2:#f7f0ea;--soft:#fffaf6;--rule:#f1dccd;
-}
-body{background:#fffaf6}
-/* Hero: soft gradient mesh */
-.hero{background:radial-gradient(620px 420px at 88% 8%,rgba(255,108,48,.22),transparent 62%),radial-gradient(520px 380px at 70% 70%,rgba(47,107,255,.14),transparent 62%),radial-gradient(520px 360px at 0% 100%,rgba(255,159,67,.14),transparent 62%),#fffaf6}
-.hero h1 .hl{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero h1 .hl::after{background:var(--grad-ob);height:4px;border-radius:99px}
-.hl{color:var(--o)}
-.eyebrow{color:var(--b)}
-.eyebrow::before,.eyebrow:has(.ch)::before{background:var(--grad-o);height:3px;border-radius:99px}
-/* Surfaces */
-.sec,#learners,#solution,#proof,#faq{background:#fffaf6}
-.sec-soft,#paths,#how,#products{background:#fff;border-color:var(--line)}
-footer{background:#fff;border-top-color:var(--line)}
-.clients{border-top-color:var(--line)}
-.clients-row li,.bc,.step,.product,.quote:not(.feat),.faq details,.sl-step,.stat-band{border-color:var(--line);box-shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px -16px rgba(15,23,42,.18)}
-/* Actions: orange gradient */
-.btn-p{background:var(--grad-o);box-shadow:0 10px 24px -10px rgba(255,108,48,.7)}
-.btn-p:hover{background:linear-gradient(120deg,#f25d22,#ff8f2e)}
-.btn-o{border-color:var(--ink)}
-.btn-o:hover{background:#fff;border-color:var(--o);color:var(--o-dd)}
-.pv-join,.mp-v u.p,.mp-btn{background:var(--grad-o);border-color:transparent}
-/* Numbers: gradient */
-.stat b{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
-.stat:nth-child(even) b{background:linear-gradient(120deg,#2f6bff,#6a8dff);-webkit-background-clip:text;background-clip:text}
-/* Icons alternate orange / blue chips */
-.ico,.bc-top .ico,.xp-f .ico,.product .ico{background:var(--o-t);color:var(--o-dd)}
-.bc:nth-child(even) .bc-top .ico,.xp-f:nth-child(even) .ico,.product:nth-child(even) .ico{background:var(--b-t);color:var(--b)}
-.chk{background:var(--o-t2);color:var(--o-dd)}
-/* Badges, markers, UI mocks */
-.sl-k::before,.num{background:var(--grad-o)}
-.sl-step:nth-child(2) .sl-k::before,.step:nth-child(2) .num{background:linear-gradient(120deg,#2f6bff,#5b86ff)}
-.sl-k b{color:var(--o-dd)}
-.sl-step:nth-child(2) .sl-k b{color:var(--b)}
-.sl-vis{background:linear-gradient(160deg,var(--o-t),#fff);border-bottom-color:var(--line)}
-.sl-step:nth-child(2) .sl-vis{background:linear-gradient(160deg,var(--b-t),#fff)}
-.sl-journey::before{background:repeating-linear-gradient(90deg,var(--o-lt) 0 6px,transparent 6px 12px)}
-.steps::before{border-top:2px dashed var(--o-t2)}
-.time{background:var(--o-t);color:var(--o-dd)}
-.step:nth-child(2) .time{background:var(--b-t);color:var(--b-d)}
-.pv-logo i,.sl-logo,.side .s-logo i{background:var(--grad-o)}
-.pv-video,.video,.mp-v i{background:linear-gradient(135deg,var(--mid),var(--b-d))}
-.pv-prog span i,.meter i,.mp-pg s{background:linear-gradient(90deg,#2f6bff,#6a8dff)}
-.pv-nav b{border-bottom-color:var(--o)}
-.lx{background:radial-gradient(420px 260px at 0% 0%,rgba(255,108,48,.14),transparent 65%),radial-gradient(420px 260px at 100% 100%,rgba(47,107,255,.14),transparent 65%),#fff;border-color:var(--line)}
-.lx .phone{background:var(--mid)}
-.lx-card li.on{background:var(--o-t);color:var(--o-dd)}
-.lx-card li.on::before{background:var(--o)}
-.lx-card small,.pv-crs small,.pv-card h5,.bc .mp-h em{color:var(--b)}
-.side a.on{background:var(--o-t);color:var(--o-dd)}
-.bars i{background:linear-gradient(180deg,#ff9f43,#ff6c30)}
-.bars i.lo{background:var(--b-t2)}
-.f1 .av{background:var(--grad-o)!important}
-.bc{border-top:1px solid var(--line)}
-.bc:nth-child(n){--c:var(--o);--c-bg:var(--o-t)}
-.bc .mp-bar{background:var(--soft)}
-.bc-one{color:var(--ink)}
-.fit{background:linear-gradient(120deg,var(--o-t),var(--b-t));border-color:var(--line);border-left:3px solid var(--o);color:var(--ink)}
-.link{color:var(--b)}
-.link:hover{color:var(--b-d)}
-.bridge{color:var(--ink)}
-.bridge span{color:var(--o)}
-.faq summary::after{background:var(--o-t);color:var(--o-dd)}
-.faq details[open]{border-left-color:var(--o)}
-.faq details[open] summary::after{background:var(--grad-o)}
-.ph,.stat b .ph{background:var(--b-t);color:var(--b-d);border-color:var(--b-lt);-webkit-text-fill-color:currentColor}
-.foot h4{color:var(--o-dd)}
-/* Midnight band (teachers) with orange + blue glow */
-#teachers{background:radial-gradient(640px 380px at 100% 0%,rgba(255,108,48,.30),transparent 60%),radial-gradient(640px 420px at 0% 100%,rgba(47,107,255,.30),transparent 60%),var(--mid);border:0;color:#fff}
-#teachers h2,#teachers .xp-f h3{color:#fff}
-#teachers .win,#teachers .float{color:var(--ink)}
-#teachers .hl{background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent}
-#teachers .lead,#teachers .xp-f p{color:rgba(255,255,255,.78)}
-#teachers .eyebrow{color:var(--b-lt)}
-#teachers .scene-cap{color:rgba(255,255,255,.55)}
-#teachers .xp-f .ico{background:rgba(255,108,48,.18);color:var(--o-lt)}
-#teachers .xp-f:nth-child(even) .ico{background:rgba(47,107,255,.22);color:var(--b-lt)}
-#teachers .bridge{color:#fff;border-top-color:rgba(255,255,255,.2)}
-#teachers .win{box-shadow:0 30px 80px -30px rgba(0,0,0,.75)}
-.quote.feat{background:radial-gradient(360px 220px at 100% 0%,rgba(255,108,48,.35),transparent 65%),linear-gradient(150deg,var(--mid-2),var(--mid));border-color:var(--mid)}
-.quote.feat::after{color:rgba(255,159,67,.4)}
-/* Final call to action: orange-to-blue gradient */
-.cta-in{background:radial-gradient(520px 320px at 100% 100%,rgba(255,255,255,.16),transparent 65%),radial-gradient(520px 320px at 0% 0%,rgba(255,159,67,.45),transparent 65%),linear-gradient(120deg,#ff6c30,#f2541c)}
-.cta-in::before{display:none}
-.cta-in .btn-p{background:#fff;color:var(--o-dd);box-shadow:0 10px 24px -10px rgba(0,0,0,.35)}
-.cta-in .btn-p:hover{background:#fff7f2}
-.cta-in .btn-ow{border-color:rgba(255,255,255,.8);color:#fff}
-.cta-in p{color:rgba(255,255,255,.95)}
-/* Header navigation: mega menus (hover / keyboard focus), mobile drawer without JavaScript */
-.site-head{background:rgba(255,250,246,.86);border-bottom:1px solid var(--line)}
-.head-in{gap:20px}
-.nav{display:flex;align-items:center;gap:2px;flex:1}
-.nv{position:relative}
-.nv-t,.nv-l{display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 14px;border:0;background:none;border-radius:8px;font:500 15px/1 var(--dc-font);color:var(--ink);cursor:pointer}
-.nv-t .chev{width:12px;height:12px;transition:transform .2s;color:var(--mut)}
-.nv-t:hover,.nv-l:hover,.nv:focus-within .nv-t{background:var(--o-t);color:var(--o-dd)}
-.nv:hover .nv-t .chev,.nv:focus-within .nv-t .chev{transform:rotate(180deg);color:var(--o)}
-.mm{position:absolute;top:calc(100% + 10px);left:-12px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.28);padding:18px;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .18s,transform .18s,visibility .18s;z-index:60}
-.mm::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.nv:hover .mm,.nv:focus-within .mm{opacity:1;visibility:visible;transform:none}
-.mm-wide{display:grid;grid-template-columns:1.25fr 1fr;gap:10px;width:640px}
-.mm-side{background:linear-gradient(160deg,var(--o-t),var(--b-t));border-radius:10px;padding:12px}
-.mm-h{font-size:11.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--b);margin:2px 10px 8px}
-.nav .mm a{display:flex;height:auto;gap:12px;align-items:flex-start;padding:9px 10px;border-radius:8px;color:var(--ink);font-size:inherit}
-.nav .mm a:hover{background:var(--o-t);color:var(--ink)}
-.mm a:hover{background:var(--o-t)}
-.mm-side a:hover{background:rgba(255,255,255,.7)}
-.mm a b{display:block;font-size:14.5px;font-weight:500;line-height:1.3}
-.mm a small{display:block;font-size:12.5px;color:var(--mut);margin-top:2px;line-height:1.35}
-.mm a:hover b{color:var(--o-dd)}
-.mm-ic{flex:none;width:34px;height:34px;border-radius:8px;display:grid;place-items:center;background:var(--o-t);color:var(--o-dd)}
-.mm-col a:nth-of-type(even) .mm-ic{background:var(--b-t);color:var(--b)}
-.mm-ic svg{width:18px;height:18px}
-.mm a.mm-cta{display:inline-flex;margin-top:6px;font-size:14px;font-weight:600;color:var(--o-dd)}
-.mm-prod{width:560px}
-.mm-aud{width:380px}
-.head-in{position:relative}.nv-sol{position:static}
-.mm-sol{left:0;right:0;margin:0 auto;top:calc(100% - 4px);width:min(920px,100%);display:grid;grid-template-columns:1fr 2fr;gap:8px 14px}
-.mm-sol-l{border-right:1px solid var(--line);padding-right:12px}
-.mm-sol-r .mm-grid{gap:2px 6px}
-.mm-sol .mm-h2{margin-top:14px}
-.mm-sol::before{top:-24px;height:24px}
-.mm-sol .mm-cta{grid-column:1/-1;justify-self:start}
-.mm-sol .mm-grid a:nth-child(even) .mm-ic,.mm-sol-l a:nth-of-type(even) .mm-ic{background:var(--b-t);color:var(--b)}
-.mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
-.head-quote{font-weight:500;font-size:15px;color:var(--ink);white-space:nowrap}
-.head-quote:hover{color:var(--o-dd)}
-.mnav{display:none;position:relative}
-.mnav summary{list-style:none;width:42px;height:42px;border-radius:10px;border:1px solid var(--line);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px;cursor:pointer;background:#fff}
-.mnav summary::-webkit-details-marker{display:none}
-.mnav summary span{width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .2s,opacity .2s}
-.mnav[open] summary span:nth-child(1){transform:translateY(6px) rotate(45deg)}
-.mnav[open] summary span:nth-child(2){opacity:0}
-.mnav[open] summary span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
-.mnav-p{position:absolute;right:0;top:52px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 90px);overflow:auto;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 24px 60px -20px rgba(15,23,42,.3);padding:14px;display:flex;flex-direction:column}
-.mnav-p a:not(.btn){padding:10px;border-radius:8px;font-weight:500;color:var(--ink)}
-.mnav-p a:not(.btn):hover{background:var(--o-t)}
-.mnav-p .mm-h{margin:10px 10px 4px}
-.mnav-p .btn{margin-top:12px}
-@media (max-width:1080px){.head-quote{display:none}}
-@media (max-width:980px){.nav{display:none}.mnav{display:block}.head-in{justify-content:space-between}.head-cta{margin-left:auto}}
-@media (max-width:760px){.head-cta{display:none}}
-/* ===== Education page ===== */
-/* Hero graphic: the teacher's to-do list the platform clears */
-.td{position:relative;max-width:540px;margin-left:auto;width:100%}
-.td-card{background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 80px -30px rgba(11,20,48,.28),0 2px 0 rgba(255,255,255,.8) inset;padding:22px 22px 18px;position:relative;z-index:1}
-.td-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
-.td-h small{display:block;font-size:12px;font-weight:500;color:var(--mut);letter-spacing:.02em}
-.td-h b{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-top:2px}
-.td-pill{display:inline-flex;align-items:center;gap:7px;font-size:12px;font-weight:600;color:var(--b-d);background:var(--b-t);border-radius:99px;padding:6px 11px;white-space:nowrap}
-.td-pill i{width:7px;height:7px;border-radius:50%;background:var(--b);animation:tdPulse 1.6s ease-in-out infinite}
-@keyframes tdPulse{50%{opacity:.3;transform:scale(.7)}}
-.td-list{margin:10px 0 0;padding:0;list-style:none}
-.td-list li{display:grid;grid-template-columns:24px 1fr auto;align-items:center;gap:12px;padding:11px 4px;border-bottom:1px dashed var(--line)}
-.td-box{width:22px;height:22px;border-radius:7px;border:2px solid #d8cfc6;position:relative;animation:tdBox .4s var(--d) both}
-.td-box::after{content:"";position:absolute;left:6px;top:2px;width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) scale(0);animation:tdTick .3s calc(var(--d) + .15s) both}
-@keyframes tdBox{to{background:#14915a;border-color:#14915a}}
-@keyframes tdTick{to{transform:rotate(45deg) scale(1)}}
-.td-t{font-size:15px;font-weight:500;color:var(--ink);position:relative;width:max-content;max-width:100%}
-.td-t small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
-.td-t::after{content:"";position:absolute;left:0;top:.7em;height:2px;background:#9aa3b2;width:0;animation:tdStrike .5s calc(var(--d) + .1s) forwards}
-@keyframes tdStrike{to{width:100%}}
-.td-list li .td-t{transition:color .3s}
-.td-list em{font-style:normal;font-size:11.5px;font-weight:600;color:#0e7a4b;background:#e6f6ee;border-radius:99px;padding:4px 9px;opacity:0;transform:translateX(6px);animation:tdTag .35s calc(var(--d) + .3s) forwards;white-space:nowrap}
-@keyframes tdTag{to{opacity:1;transform:none}}
-.td-left{display:flex;align-items:center;gap:14px;margin-top:16px;padding:14px 16px;border-radius:14px;background:var(--grad-o);color:#fff;box-shadow:0 16px 30px -14px rgba(255,108,48,.7);animation:tdTag .5s 3.4s both}
-.td-left small{display:block;font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;opacity:.85}
-.td-left b{font-size:18px;font-weight:600}
-.td-star{width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.22);display:grid;place-items:center;font-size:18px}
-.td-float{position:absolute;left:-30px;bottom:-14px;z-index:2;background:var(--mid);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 24px 40px -18px rgba(11,20,48,.6);animation:tdTag .5s 3.8s both}
-.td-float b{display:block;font-size:15px}
-.td-float small{font-size:12px;color:#b9c4e6}
-.td::before{content:"";position:absolute;inset:-30px -20px auto auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.18),transparent 70%);z-index:0}
-.td-cap{display:block;text-align:right;margin-top:16px;font-size:11.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#9aa3b2}
-
-/* The situation: a teacher's week as one bar */
-.wk{max-width:980px;margin:0 auto;background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 32px 22px;box-shadow:0 30px 60px -36px rgba(11,20,48,.25)}
-.wk-top{display:flex;align-items:baseline;gap:14px;margin-bottom:18px}
-.wk-top b{font-size:clamp(40px,5vw,56px);font-weight:600;letter-spacing:-.04em;color:var(--ink);line-height:1}
-.wk-top span{font-size:16px;font-weight:500;color:var(--mut)}
-.wk-bar{display:flex;height:112px;border-radius:16px;overflow:hidden;gap:4px}
-.wk-bar>div{display:flex;flex-direction:column;justify-content:flex-end;padding:14px 16px;color:#fff;min-width:0}
-.wk-bar b{font-size:22px;font-weight:600;line-height:1.1}
-.wk-bar span{font-size:13px;font-weight:500;opacity:.9;line-height:1.3}
-.wk-teach{flex:46;background:var(--grad-o)}
-.wk-grade{flex:20;background:var(--b)}
-.wk-admin{flex:34;background:repeating-linear-gradient(135deg,#e9e4df 0 10px,#e2dcd6 10px 20px);color:var(--ink-2)!important}
-.wk-admin b{font-size:16px!important;color:var(--ink)}
-.wk-ticks{display:flex;justify-content:space-between;margin-top:10px;font-size:12px;font-weight:500;color:#9aa3b2;padding:0 4px}
-.wk-src{margin-top:12px;font-size:13px}
-.wk-line{max-width:760px;margin:40px auto 0;text-align:center;font-size:clamp(20px,2.2vw,26px);font-weight:500;color:var(--ink-2);line-height:1.4;letter-spacing:-.01em}
-.wk-line b{color:var(--o-dd)}
-
-/* One term, start to finish */
-.tm{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:22px;counter-reset:tm;position:relative}
-.tm-c{position:relative;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 20px 44px -34px rgba(11,20,48,.3);transition:transform .25s,box-shadow .25s;counter-increment:tm}
-.tm-c:hover{transform:translateY(-4px);box-shadow:0 30px 60px -30px rgba(11,20,48,.35)}
-.tm-when{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--b)}
-.tm-when::before{content:counter(tm,decimal-leading-zero);display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:var(--grad-o);color:#fff;font-size:11px;letter-spacing:0}
-.tm-c h3{font-size:19px;margin-top:18px;color:var(--ink)}
-.tm-c p{font-size:15px;color:var(--mut);margin-top:8px;line-height:1.55}
-.tm-ui{margin-top:16px;background:linear-gradient(180deg,#fffaf6,#fff);border:1px solid var(--line);border-radius:14px;padding:12px;display:grid;gap:8px;min-height:150px;align-content:start}
-.tm-uh{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.tm-uh b{font-size:13px;font-weight:600;color:var(--ink)}
-.tm-uh em,.tm-r b.b{font-style:normal;font-size:11px;font-weight:600;border-radius:99px;padding:3px 8px;background:var(--o-t);color:var(--o-dd)}
-.tm-uh em.b,.tm-r b.b{background:var(--b-t);color:var(--b-d)}
-.tm-uh em.g{background:#e6f6ee;color:#0e7a4b}
-.tm-r{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12.5px;font-weight:500;color:var(--ink-2);background:#fff;border:1px solid var(--line-2);border-radius:9px;padding:7px 10px}
-.tm-r b{font-weight:600;color:var(--ink)}
-.tm-r b.ok{color:#0e7a4b}
-.tm-btn{text-align:center;font-size:12.5px;font-weight:600;color:#fff;background:var(--grad-o);border-radius:9px;padding:8px}
-.tm-cal{display:grid;grid-template-columns:1.4fr 1.4fr 1fr 1fr;gap:4px}
-.tm-cal i{font-style:normal;font-size:11px;font-weight:600;color:#fff;border-radius:7px;padding:9px 4px;text-align:center}
-.tm-cal .a{background:var(--o)}.tm-cal .b{background:var(--o2)}.tm-cal .c{background:var(--b)}.tm-cal .d{background:#0e9f6e}
-.tm-dots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;padding:4px 2px}
-.tm-dots i{aspect-ratio:1;border-radius:50%;background:#14915a;box-shadow:inset 0 0 0 3px #d6f1e3}
-.tm-dots i.x{background:#fff;box-shadow:inset 0 0 0 2px #f3b5a0}
-.tm-vid{position:relative;height:84px;border-radius:10px;background:linear-gradient(135deg,var(--mid),#1d3a8f 60%,var(--b));display:flex;align-items:flex-end;padding:8px 10px}
-.tm-vid small{color:#fff;font-size:11.5px;font-weight:500}
-.tm-play{position:absolute;left:50%;top:42%;transform:translate(-50%,-50%);width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95)}
-.tm-play::after{content:"";position:absolute;left:14px;top:11px;border-left:11px solid var(--o);border-top:7px solid transparent;border-bottom:7px solid transparent}
-.tm-hist{display:flex;align-items:flex-end;gap:8px;height:64px;padding:0 6px;border-bottom:1px solid var(--line)}
-.tm-hist i{flex:1;border-radius:5px 5px 0 0;background:linear-gradient(180deg,var(--b),#7aa0ff)}
-.tm-hist i:nth-child(3){background:var(--grad-o)}
-.tm-cta{text-align:center;margin-top:36px}
-
-/* Compare */
-.cmp{max-width:920px;margin:0 auto;display:grid;gap:14px}
-.cmp-h{display:grid;grid-template-columns:1fr 56px 1.2fr;font-size:12px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);padding:0 6px}
-.cmp-h span:last-child{color:var(--o-dd)}
-.cmp-r{display:grid;grid-template-columns:1fr 56px 1.2fr;align-items:center}
-.cmp-old{display:flex;align-items:center;gap:12px;padding:18px 20px;border-radius:16px;background:#f4f1ee;color:#7b8394;font-size:16px;font-weight:500;text-decoration:line-through;text-decoration-color:rgba(123,131,148,.5)}
-.cmp-x{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-size:12px;background:#fff;color:#c0392b;text-decoration:none}
-.cmp-ar{justify-self:center;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;background:var(--b-t);color:var(--b);font-weight:600}
-.cmp-new{display:flex;align-items:center;gap:14px;padding:18px 20px;border-radius:16px;background:#fff;border:1px solid var(--o-t2);box-shadow:0 18px 40px -26px rgba(255,108,48,.55)}
-.cmp-new b{display:block;font-size:17px;color:var(--ink)}
-.cmp-new small{font-size:14px;color:var(--mut);font-weight:500}
-.cmp-ok{flex:none;width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--grad-o);color:#fff;font-weight:600}
-
-/* The honest part: midnight band */
-.sec.hon{background:radial-gradient(600px 400px at 90% 0%,rgba(47,107,255,.35),transparent 60%),radial-gradient(500px 360px at 0% 100%,rgba(255,108,48,.22),transparent 60%),var(--mid);color:#fff}
-.hon-in{display:grid;grid-template-columns:1fr 1.05fr;gap:56px;align-items:center}
-.hon h2{margin-top:16px;color:#fff}
-.hon .hl{color:var(--o2)}
-.eyebrow.eyebrow-d{background:none;border:0;padding-left:0;color:#9db8ff}
-.hon-p{color:#c3cbe3;font-size:17px;margin-top:16px;max-width:520px}
-.hon-list{list-style:none;padding:0;margin:26px 0 0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.hon-list li{display:flex;align-items:center;gap:10px;font-weight:500;font-size:15px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:11px 14px}
-.hon-list li::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--grad-o);flex:none}
-.yr{position:relative}
-.yr-card{background:#fff;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.yr-h{display:flex;justify-content:space-between;align-items:baseline}
-.yr-h b{font-size:17px;font-weight:600}
-.yr-h small{font-size:12px;font-weight:600;color:var(--b)}
-.yr-m{display:flex;justify-content:space-between;margin:16px 0 8px;font-size:11.5px;font-weight:500;color:#9aa3b2;border-bottom:1px solid var(--line);padding-bottom:6px}
-.yr-lane{position:relative;height:34px;margin-top:8px;background:repeating-linear-gradient(90deg,transparent 0 calc(16.66% - 1px),var(--line-2) calc(16.66% - 1px) 16.66%)}
-.yr-lane i{position:absolute;top:3px;bottom:3px;border-radius:8px;font-style:normal;font-size:11.5px;font-weight:600;color:#fff;display:flex;align-items:center;padding:0 8px;white-space:nowrap;overflow:hidden}
-.yr-lane .o{background:var(--o)}.yr-lane .o2{background:var(--o2)}.yr-lane .b{background:var(--b)}.yr-lane .g{background:#0e9f6e}.yr-lane .p{background:#7c5cff}.yr-lane .s{background:var(--b-t2);color:var(--b-d)}
-.yr-zero{position:absolute;right:-14px;top:-30px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--grad-o);color:#fff;border-radius:16px;padding:10px 16px 10px 12px;box-shadow:0 20px 40px -16px rgba(255,108,48,.7)}
-.yr-zero b{font-size:36px;line-height:1;font-weight:600}
-.yr-zero span{font-size:13px;font-weight:600;line-height:1.2;max-width:84px}
-
-/* Why DualCube */
-.why{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
-.why-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:26px}
-.why-c h3{font-size:19px;margin-top:16px}
-.why-c p{font-size:15px;color:var(--mut);margin-top:8px}
-.why-c:nth-child(2) .ico{background:var(--b-t);color:var(--b)}
-.prods{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:34px}
-.prods>span{font-size:14px;font-weight:500;border-radius:99px;padding:9px 16px;background:#fff;border:1px solid var(--line);color:var(--ink-2)}
-.prods .prods-rate{background:var(--mid);color:#fff;border-color:var(--mid)}
-.prods .prods-rate b{color:var(--o2)}
-.prods .prods-more{background:var(--o-t);border-color:var(--o-t2);color:var(--o-dd)}
-
-/* In their words + who it's for */
-.bigq{max-width:860px;margin:0 auto;text-align:center;position:relative}
-.bigq-m{display:block;font-size:110px;line-height:.7;font-weight:600;background:var(--grad-o);-webkit-background-clip:text;background-clip:text;color:transparent;height:60px}
-.bigq blockquote{font-size:clamp(24px,3vw,34px);font-weight:500;letter-spacing:-.02em;line-height:1.3;color:var(--ink);margin:0}
-.bigq figcaption{margin-top:18px;font-size:15px;font-weight:500;color:var(--b)}
-.who{margin:64px auto 0;max-width:900px;text-align:center;border-top:1px solid var(--line);padding-top:40px}
-.who-h{font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
-.who ul{list-style:none;padding:0;margin:16px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
-.who li{font-weight:500;font-size:15px;padding:10px 18px;border-radius:99px;background:#fff;border:1px solid var(--line);box-shadow:0 8px 20px -16px rgba(11,20,48,.4)}
-.who li:nth-child(odd){border-color:var(--o-t2)}
-.who li:nth-child(even){border-color:var(--b-t2)}
-.who-p{margin-top:16px;color:var(--mut)}
-
-@media (max-width:1000px){
-  .tm,.why{grid-template-columns:1fr 1fr}
-  .hon-in{grid-template-columns:1fr}
-  .td{margin:0 auto}
-  .td-float{left:-8px}
-}
-@media (max-width:700px){
-  .tm,.why{grid-template-columns:1fr}
-  .wk{padding:22px 18px}
-  .wk-bar{flex-direction:column;height:auto}
-  .wk-bar>div{padding:12px 14px}
-  .wk-teach,.wk-grade,.wk-admin{flex:none}
-  .wk-ticks{display:none}
-  .cmp-h{display:none}
-  .cmp-r{grid-template-columns:1fr;gap:8px}
-  .cmp-ar{transform:rotate(90deg)}
-  .hon-list{grid-template-columns:1fr}
-  .td-list li{grid-template-columns:22px 1fr}
-  .td-list em{grid-column:2;justify-self:start}
-  .td-float{display:none}
-  .yr-zero{right:6px}
-  .hero-in>*{min-width:0}
-  .hero h1 .hl{white-space:normal}
-  .hero .eyebrow{white-space:normal;line-height:1.5}
-  .td-h{flex-direction:column}
-  .wk-top{flex-wrap:wrap;gap:4px 12px}.wk-top b{white-space:nowrap}
-  .yr-card{padding:18px 14px}
-  .yr-lane i{font-size:10px;padding:0 5px}
-}
-@media (prefers-reduced-motion:reduce){.td *{animation-duration:.01s!important;animation-delay:0s!important}}
-/* ===== Audience pages: shared components (corporate, healthcare, government, nonprofits) ===== */
-.hero-in>*{min-width:0}
-.hero h1{font-size:clamp(36px,4.2vw,54px)}
-.hero h1 .hl{white-space:normal}
-.hero h1 .hl::after{display:none}
-.hc{position:relative;max-width:540px;margin-left:auto;width:100%}
-.hc::before{content:"";position:absolute;inset:-30px -20px auto auto;width:200px;height:200px;border-radius:50%;background:radial-gradient(circle,rgba(47,107,255,.18),transparent 70%);z-index:0}
-.hc-card{position:relative;z-index:1;background:#fff;border:1px solid var(--line);border-radius:20px;box-shadow:0 40px 80px -30px rgba(11,20,48,.28);padding:22px}
-.hc-h{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
-.hc-h small{display:block;font-size:12px;font-weight:500;color:var(--mut)}
-.hc-h b{display:block;font-size:18px;font-weight:600;color:var(--ink);margin-top:2px}
-.hc-float{position:absolute;z-index:2;left:-30px;bottom:-14px;background:var(--mid);color:#fff;border-radius:14px;padding:12px 16px;box-shadow:0 24px 40px -18px rgba(11,20,48,.6);animation:tdTag .5s 2.6s both}
-.hc-float b{display:block;font-size:15px}.hc-float small{font-size:12px;color:#b9c4e6}
-.hc-float.r{left:auto;right:-24px;top:-20px;bottom:auto;background:var(--grad-o)}
-.hc-float.r small{color:#fff;opacity:.9}
-/* chat (AI tutor) */
-.chat{display:grid;gap:10px;margin-top:14px}
-.bub{max-width:82%;font-size:14px;font-weight:500;line-height:1.45;padding:11px 14px;border-radius:16px;opacity:0;animation:tdTag .45s var(--d,0s) forwards}
-.bub.q{justify-self:end;background:var(--b);color:#fff;border-bottom-right-radius:5px}
-.bub.a{justify-self:start;background:var(--o-t);color:var(--ink);border-bottom-left-radius:5px}
-.bub.a small{display:block;margin-top:6px;font-size:11.5px;font-weight:600;color:var(--o-dd)}
-.typing{justify-self:start;display:flex;gap:4px;padding:12px 14px;background:var(--o-t);border-radius:16px;animation:tdTyping 1s .9s both}
-.typing i{width:6px;height:6px;border-radius:50%;background:var(--o);animation:tdPulse 1s infinite}
-.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
-@keyframes tdTyping{0%{opacity:1}99%{opacity:1;height:auto}100%{opacity:0;height:0;padding:0;margin:-5px 0}}
-.mod{display:flex;align-items:center;gap:12px;margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--soft)}
-.rng{--p:70;flex:none;width:44px;height:44px;border-radius:50%;background:conic-gradient(var(--o) calc(var(--p)*1%),var(--o-t2) 0);display:grid;place-items:center}
-.rng::after{content:"";width:32px;height:32px;border-radius:50%;background:#fff}
-.mod b{display:block;font-size:14px}.mod small{font-size:12px;color:var(--mut);font-weight:500}
-.mod em{margin-left:auto;font-style:normal;font-size:12px;font-weight:600;color:var(--b-d);background:var(--b-t);border-radius:99px;padding:4px 10px;white-space:nowrap}
-/* status rows (credentials, departments) */
-.st{display:grid;gap:8px;margin-top:14px}
-.st-r{display:grid;grid-template-columns:36px 1fr auto;align-items:center;gap:12px;padding:11px 12px;border:1px solid var(--line-2);border-radius:12px;background:#fff;opacity:0;animation:tdTag .4s var(--d,0s) forwards}
-.st-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;background:var(--b-t);color:var(--b);font-weight:600;font-size:13px}
-.st-r b{display:block;font-size:14.5px;color:var(--ink)}.st-r small{font-size:12px;color:var(--mut);font-weight:500}
-.chip{font-size:11.5px;font-weight:600;border-radius:99px;padding:4px 10px;white-space:nowrap;background:#e6f6ee;color:#0e7a4b}
-.chip.w{background:#fff4dc;color:#9a5b00}.chip.b{background:var(--b-t);color:var(--b-d)}.chip.o{background:var(--o-t);color:var(--o-dd)}.chip.r{background:#fde8e4;color:#b3261e}
-.st-r.hot{border-color:#ffd9a8;background:#fffaf0}
-.st-note{margin-top:12px;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:500;color:var(--ink-2);background:var(--soft);border-radius:12px;padding:10px 12px;opacity:0;animation:tdTag .4s var(--d,0s) forwards}
-.st-note i{width:8px;height:8px;border-radius:50%;background:var(--o);flex:none;animation:tdPulse 1.6s infinite}
-/* accessible portal (government) */
-.acc{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px;padding:10px 12px;border-radius:12px;background:var(--soft);font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.acc .sz{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:8px;background:#fff;border:1px solid var(--line);font-weight:600;color:var(--ink)}
-.acc .sz.m{font-size:15px}.acc .sz.l{font-size:18px;outline:3px solid var(--b);outline-offset:1px}
-.acc .lng{margin-left:auto;display:flex;gap:4px}
-.acc .lng span{padding:4px 9px;border-radius:99px;background:#fff;border:1px solid var(--line)}
-.acc .lng span.on{background:var(--b);border-color:var(--b);color:#fff}
-.dep{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
-.dep div{border:1px solid var(--line);border-radius:12px;padding:10px;background:#fff}
-.dep small{display:block;font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
-.dep b{display:block;font-size:20px;color:var(--ink);margin-top:2px}
-.dep i{display:block;height:6px;border-radius:99px;background:var(--b-t);margin-top:8px;overflow:hidden}
-.dep i s{display:block;height:100%;border-radius:99px;background:var(--grad-o)}
-.kbd{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.kbd kbd{font:600 11px/1 var(--dc-font);border:1px solid var(--line);border-bottom-width:3px;border-radius:6px;padding:5px 7px;background:#fff;color:var(--ink)}
-/* phone (nonprofits) */
-.phn-wrap{display:flex;justify-content:center;align-items:center;gap:18px;position:relative;z-index:1}
-.phn{width:250px;background:var(--mid);border-radius:36px;padding:10px;box-shadow:0 40px 80px -30px rgba(11,20,48,.55)}
-.phn-s{background:#fff;border-radius:28px;padding:16px 14px 18px;min-height:440px;display:flex;flex-direction:column;gap:10px}
-.phn-s .nt{width:70px;height:6px;border-radius:99px;background:#e8e2dc;margin:0 auto 4px}
-.phn-s small{font-size:11.5px;font-weight:600;color:var(--b);letter-spacing:.04em;text-transform:uppercase}
-.phn-s h5{font-size:17px;font-weight:600;color:var(--ink);line-height:1.25}
-.phn-v{height:118px;border-radius:14px;background:linear-gradient(135deg,var(--o),var(--o2) 55%,#ffc48f);position:relative}
-.phn-v::after{content:"";position:absolute;left:50%;top:50%;width:40px;height:40px;margin:-20px 0 0 -20px;border-radius:50%;background:rgba(255,255,255,.95)}
-.phn-v::before{content:"";position:absolute;z-index:1;left:50%;top:50%;margin:-8px 0 0 -4px;border-left:13px solid var(--o);border-top:8px solid transparent;border-bottom:8px solid transparent}
-.phn-steps{display:flex;gap:4px}.phn-steps i{flex:1;height:6px;border-radius:99px;background:var(--o)}.phn-steps i.n{background:var(--o-t2)}
-.phn-q{font-size:13px;font-weight:500;color:var(--ink-2)}
-.phn-o{font-size:13px;font-weight:500;padding:9px 12px;border-radius:10px;border:1px solid var(--line);color:var(--ink)}
-.phn-o.on{border-color:#14915a;background:#e6f6ee;color:#0e7a4b}
-.phn-btn{margin-top:auto;text-align:center;font-size:13.5px;font-weight:600;color:#fff;background:var(--grad-o);border-radius:12px;padding:11px}
-.side-cards{display:grid;gap:12px;width:210px}
-.side-cards .sc{background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px;box-shadow:0 20px 40px -26px rgba(11,20,48,.35);opacity:0;animation:tdTag .45s var(--d,0s) forwards}
-.sc small{display:block;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.sc b{display:block;font-size:16px;color:var(--ink);margin-top:4px}
-.sc .lngs{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
-.sc .lngs span{font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--b-t);color:var(--b-d)}
-/* situation: stat trio + visual */
-.trio{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;max-width:1040px;margin:0 auto}
-.trio-c{background:#fff;border:1px solid var(--line);border-radius:20px;padding:24px;box-shadow:0 24px 50px -36px rgba(11,20,48,.3)}
-.trio-c b{display:block;font-size:clamp(36px,4vw,48px);font-weight:600;letter-spacing:-.04em;line-height:1;color:var(--ink)}
-.trio-c:nth-child(1) b{color:var(--o-dd)}.trio-c:nth-child(2) b{color:var(--b)}
-.trio-c span{display:block;margin-top:10px;font-size:15px;font-weight:500;color:var(--mut)}
-.trio-c .meter{height:10px;border-radius:99px;background:var(--line-2);margin-top:18px;overflow:hidden}
-.trio-c .meter i{display:block;height:100%;border-radius:99px;background:var(--grad-o)}
-.trio-c:nth-child(2) .meter i{background:var(--b)}
-.trio-c:nth-child(3) .meter i{background:#9aa3b2}
-.ppl{max-width:1040px;margin:22px auto 0;background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px 24px}
-.ppl-h{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;font-size:14px;font-weight:500;color:var(--mut);margin-bottom:14px}
-.ppl-h b{color:var(--ink)}
-.ppl-g{display:flex;flex-wrap:wrap;gap:6px}
-.ppl-g i{width:22px;height:22px;border-radius:50% 50% 40% 40%;background:#d9e3ff;position:relative}
-.ppl-g i.o{background:var(--o)}
-.ppl-g.big{justify-content:center;gap:12px}
-.ppl-g.big i{width:56px;height:56px}
-.ppl-g.big i.x{background:#e7e2dd}
-.ppl-g.big i.ok{background:var(--grad-o)}
-.ppl-key{display:flex;flex-wrap:wrap;gap:16px;margin-top:14px;font-size:13px;font-weight:500;color:var(--ink-2)}
-.ppl-key span{display:flex;align-items:center;gap:8px}
-.ppl-key span::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--c)}
-/* band graphics */
-.bnum{position:absolute;right:-14px;top:-30px;z-index:2;display:flex;align-items:center;gap:10px;background:var(--grad-o);color:#fff;border-radius:16px;padding:10px 16px 10px 12px;box-shadow:0 20px 40px -16px rgba(255,108,48,.7)}
-.bnum b{font-size:34px;line-height:1;font-weight:600}
-.bnum span{font-size:13px;font-weight:600;line-height:1.2;max-width:150px}
-.bcard{background:#fff;color:var(--ink);border-radius:20px;padding:22px;box-shadow:0 40px 80px -30px rgba(0,0,0,.6)}
-.bcard-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;margin-bottom:12px}
-.bcard-h b{font-size:17px;font-weight:600}.bcard-h small{font-size:12px;font-weight:600;color:var(--b)}
-.bcard .tm-r{margin-top:8px}
-.bcard .sub{font-size:11.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mut);margin:16px 0 4px}
-.cost svg{width:100%;height:auto;display:block}
-.cost-key{display:flex;gap:16px;flex-wrap:wrap;margin-top:10px;font-size:12.5px;font-weight:500;color:var(--ink-2)}
-.cost-key span{display:flex;align-items:center;gap:8px}.cost-key span::before{content:"";width:18px;height:4px;border-radius:99px;background:var(--c)}
-.cost-cap{margin-top:8px;font-size:11.5px;font-weight:500;color:#9aa3b2}
-.budget{display:flex;height:54px;border-radius:12px;overflow:hidden;gap:3px;margin-top:6px}
-.budget div{display:flex;align-items:center;padding:0 10px;font-size:12px;font-weight:600;color:#fff;white-space:nowrap;overflow:hidden}
-.why-intro{max-width:760px;margin:0 auto 30px;text-align:center;color:var(--mut)}
-.mm-aud6{width:380px}
-@media (max-width:1000px){.trio{grid-template-columns:1fr 1fr}.hc{margin:0 auto}.hc-float{left:-8px}.side-cards{display:none}}
-@media (max-width:700px){
-  .trio{grid-template-columns:1fr}
-  .hc-float,.hc-float.r{display:none}
-  .hc-h{flex-direction:column}
-  .dep{grid-template-columns:1fr 1fr 1fr}.dep b{font-size:16px}
-  .acc .lng{margin-left:0}
-  .bnum{right:6px}
-  .ppl-g.big i{width:40px;height:40px}
-  .mod{flex-wrap:wrap}.mod>div{flex:1;min-width:150px}.mod em{margin-left:56px}
-  .st-r{grid-template-columns:32px 1fr}.st-r .chip{grid-column:2;justify-self:start}
-}
-@media (prefers-reduced-motion:reduce){.hc *,.phn-wrap *{animation-duration:.01s!important;animation-delay:0s!important}}
-
-/* ===== Service pages: extra components ===== */
-.pm{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.pm span{font-size:12.5px;font-weight:600;padding:7px 11px;border-radius:10px;border:1px solid var(--line);background:#fff;color:var(--ink-2)}
-.pm span.on{border-color:var(--b);background:var(--b-t);color:var(--b-d)}
-.co-line{display:flex;justify-content:space-between;align-items:center;margin-top:14px;padding:12px 14px;border-radius:12px;background:var(--soft);font-size:14px;color:var(--ink-2)}
-.co-line b{font-size:18px;color:var(--ink);font-weight:600}
-.co-pay{margin-top:12px;text-align:center;font-size:14.5px;font-weight:600;color:#fff;background:var(--grad-o);border-radius:12px;padding:12px}
-.ok-note{margin-top:12px;display:flex;align-items:center;gap:12px;padding:12px 14px;border-radius:12px;background:#e6f6ee;color:#0e7a4b;font-size:14px;font-weight:600;opacity:0;animation:tdTag .45s var(--d,1.6s) forwards}
-.ok-note i{flex:none;width:28px;height:28px;border-radius:50%;background:#14915a;color:#fff;display:grid;place-items:center;font-style:normal}
-.ok-note small{display:block;font-weight:500;color:#2f7a55}
-.shop{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
-.shop div{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.shop i{display:block;height:58px;background:linear-gradient(135deg,var(--o),var(--o2))}
-.shop div:nth-child(2) i{background:linear-gradient(135deg,var(--b),#7aa0ff)}
-.shop div:nth-child(3) i{background:linear-gradient(135deg,#0e9f6e,#5fd3a6)}
-.shop b{display:block;font-size:12.5px;font-weight:600;color:var(--ink);padding:8px 9px 0;line-height:1.3}
-.shop small{display:block;font-size:12px;color:var(--o-dd);font-weight:600;padding:2px 9px 9px}
-.coupon{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:12px;padding:10px 12px;border:1.5px dashed var(--o-lt);border-radius:12px;background:var(--o-t);font-size:13px;font-weight:600;color:var(--o-dd)}
-.lyr{display:grid;gap:8px;margin-top:14px}
-.lyr div{display:grid;grid-template-columns:110px 1fr;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid var(--line);background:#fff;opacity:0;animation:tdTag .4s var(--d,0s) forwards}
-.lyr small{font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
-.lyr p{display:flex;flex-wrap:wrap;gap:5px;margin:0}
-.lyr p span{font-size:12px;font-weight:600;padding:4px 9px;border-radius:99px;background:var(--b-t);color:var(--b-d)}
-.lyr div:nth-child(odd) p span{background:var(--o-t);color:var(--o-dd)}
-.two{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.scr{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
-.scr-h{display:flex;align-items:center;gap:6px;padding:8px 10px;font-size:11.5px;font-weight:600;color:#fff;background:#8a93a3}
-.scr-b{padding:10px;display:grid;gap:6px}
-.scr-b i{display:block;height:8px;border-radius:99px;background:#e9e6e2}
-.scr-b i.s{width:60%}
-.scr-b u{display:block;height:34px;border-radius:8px;background:#efedea;text-decoration:none}
-.scr.new .scr-h{background:var(--grad-o)}
-.scr.new .scr-b i{background:var(--o-t2)}
-.scr.new .scr-b u{background:linear-gradient(135deg,var(--b),#7aa0ff)}
-.scr-cap{display:block;text-align:center;font-size:12px;font-weight:600;color:var(--mut);margin-top:6px}
-.scr-cap.n{color:var(--o-dd)}
-.mig-bar{margin-top:14px;height:10px;border-radius:99px;background:var(--line-2);overflow:hidden}
-.mig-bar i{display:block;height:100%;width:0;border-radius:99px;background:var(--grad-o);animation:migFill 2.6s .3s ease forwards}
-@keyframes migFill{to{width:100%}}
-.mig-top{display:flex;justify-content:space-between;margin-top:12px;font-size:12.5px;font-weight:600;color:var(--mut)}
-.verdict{margin-top:12px;padding:14px;border-radius:14px;background:var(--mid);color:#fff;opacity:0;animation:tdTag .45s var(--d,1.8s) forwards}
-.verdict small{display:block;font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:#9db8ff}
-.verdict b{display:block;font-size:17px;font-weight:600;margin-top:3px}
-.flow{display:grid;gap:8px;margin-top:14px}
-.flow div{display:grid;grid-template-columns:1fr 26px 1fr auto;align-items:center;gap:8px;padding:10px 12px;border:1px solid var(--line-2);border-radius:12px;background:#fff;font-size:13.5px;font-weight:600;color:var(--ink);opacity:0;animation:tdTag .4s var(--d,0s) forwards}
-.flow em{font-style:normal;text-align:center;color:var(--o);font-weight:600}
-.flow span:nth-of-type(2){color:var(--b-d)}
-/* Statement band */
-.sec.stmt{background:radial-gradient(600px 400px at 90% 0%,rgba(47,107,255,.35),transparent 60%),radial-gradient(500px 360px at 0% 100%,rgba(255,108,48,.22),transparent 60%),var(--mid);color:#fff;text-align:center}
-.stmt h2{max-width:900px;margin:16px auto 0;color:#fff;font-size:clamp(28px,3.4vw,42px)}
-.stmt .hl{color:var(--o2)}
-.stmt .btns{justify-content:center;margin-top:30px}
-.stmt .btn-ow{background:transparent;color:#fff;border:1px solid rgba(255,255,255,.4)}
-.ph-q{display:block;font-size:13px;font-weight:600;color:var(--o-dd);margin-top:8px}
-@media (max-width:700px){
-  .shop{grid-template-columns:1fr 1fr}.shop div:nth-child(3){display:none}
-  .lyr div{grid-template-columns:1fr}
-  .flow div{grid-template-columns:1fr 20px 1fr}.flow div .chip{grid-column:1/-1;justify-self:start}
-}
-
-
-/* Menu v3: Solutions / Services / Resources, mirroring dualcube.com */
-.nav{gap:6px}
-.mm-3{grid-template-columns:1.1fr 1fr!important}
-.mm-3 .mm-col1+.mm-col1{border-left:1px solid var(--line);padding-left:14px}
-.mm-res{width:240px}
-.mm-res a{padding:8px 10px!important}
-@media (max-width:980px){.mnav-p .mm-h{margin-top:14px}}
-
-
-/* Menu polish */
-.site-head{background:rgba(255,250,246,.9)}
-.nav .nv-t{border-radius:99px;padding:0 16px}
-.nav .nv:hover .nv-t,.nav .nv:focus-within .nv-t{background:#fff;color:var(--o-dd);box-shadow:0 6px 16px -10px rgba(255,108,48,.6),inset 0 0 0 1px var(--o-t2)}
-.mm{border-radius:20px;border:1px solid rgba(240,230,222,.9);box-shadow:0 40px 80px -30px rgba(11,20,48,.35),0 12px 24px -16px rgba(11,20,48,.12);padding:22px;overflow:hidden}
-.mm::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--grad-ob)}
-.mm-h{display:flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.14em;color:var(--mut);margin:2px 10px 10px}
-.mm-h::after{content:"";flex:1;height:1px;background:var(--line)}
-.nav .mm a{border-radius:12px;padding:10px;transition:background .15s,transform .15s}
-.nav .mm a:hover{background:linear-gradient(90deg,var(--o-t),#fff);transform:translateX(2px)}
-.nav .mm a:hover b{color:var(--o-dd)}
-.nav .mm a b{font-size:14.5px;font-weight:500;color:var(--ink)}
-.nav .mm a small{font-size:12.5px}
-.mm-ic{width:38px;height:38px;border-radius:11px;background:linear-gradient(145deg,#fff3ec,#ffe2d1);color:var(--o-dd);box-shadow:inset 0 0 0 1px rgba(255,108,48,.14);transition:transform .15s}
-.mm a:nth-of-type(even) .mm-ic,.mm-col a:nth-of-type(even) .mm-ic,.mm-sol .mm-grid a:nth-child(even) .mm-ic,.mm-sol-l a:nth-of-type(even) .mm-ic{background:linear-gradient(145deg,#eef3ff,#dbe5ff);color:var(--b);box-shadow:inset 0 0 0 1px rgba(47,107,255,.14)}
-.nav .mm a:hover .mm-ic{transform:scale(1.06)}
-.mm-sol .mm-cta,.mm-3 .mm-cta{display:none!important}
-.mm-strip{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:16px;margin:10px -22px -22px;padding:14px 22px;background:linear-gradient(90deg,#fff6f0,#f3f6ff);border-top:1px solid var(--line);font-size:14px;color:var(--ink-2)}
-.nav .mm a.mm-strip-btn{display:inline-flex;align-items:center;padding:9px 16px;border-radius:99px;background:var(--grad-o);color:#fff;font-size:13.5px;font-weight:500;white-space:nowrap;box-shadow:0 10px 20px -10px rgba(255,108,48,.8)}
-.nav .mm a.mm-strip-btn:hover{background:var(--grad-o);color:#fff;transform:translateY(-1px)}
-.mm-res{width:320px}
-.mm-res a{padding:9px 10px!important}
-
-/* ===== Font weights matched to dualcube.com =====
-   dualcube.com: h1/h2 400, h3 500, body text and menu 300, buttons 500, small labels 600, strong 700.
-   All heavier weights above are stepped down one notch; these rules set the base. */
-body,p,li,.lead,.nav a,.nv-t,.nv-l,.faq p,.mnav-p a:not(.btn){font-weight:300}
-h1,h2,.hero h1,.head h2,.cta-in h2{font-weight:400}
-h3,h4,.faq summary{font-weight:500}
-.btn,.nv-t,.nv-l,.head-quote{font-weight:500}
-.eyebrow,.mm-h,.tm-when,.who-h{font-weight:600}
-strong,b{font-weight:600}
-.nav .nv-t,.nav .nv-l,.head-quote{font-weight:400}
-/* ===== Why us: "you might already be running our code" as a graphic =====
-   Left: a Moodle plugin screen where our plugins switch on, with the WordPress.org rating.
-   Right: the three reasons on a connected path. Soft background, #ff6c30 accent. */
-#why{background:linear-gradient(180deg,#fff 0%,#fffaf6 50%,#fff 100%)}
-#why .why-intro{max-width:720px;margin:0 auto 44px}
-.wy{display:grid;grid-template-columns:1fr 1.05fr;gap:48px;align-items:center}
-.wy-vis{position:relative;display:block;padding:34px 10px 70px}
-.wy-vis::before{content:"";position:absolute;inset:0 8% 10% 0;border-radius:50%;background:radial-gradient(circle,rgba(255,108,48,.16),transparent 65%);filter:blur(10px);animation:wyDrift 12s ease-in-out infinite}
-@keyframes wyDrift{50%{transform:translate(30px,-20px) scale(1.08)}}
-.wy-win{position:relative;background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 30px 60px -34px rgba(15,23,42,.35);overflow:hidden}
-.wy-bar{display:flex;align-items:center;gap:6px;padding:11px 14px;border-bottom:1px solid var(--line);background:#fffaf6}
-.wy-bar i{width:9px;height:9px;border-radius:50%;background:#f1e4d8}
-.wy-bar span{margin-left:8px;font-size:11.5px;color:var(--mut);background:#fff;border:1px solid var(--line);border-radius:99px;padding:2px 10px}
-.wy-h{display:flex;justify-content:space-between;align-items:center;padding:14px 18px 6px;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mut);font-weight:600}
-.wy-h em{font-style:normal;letter-spacing:0;text-transform:none;font-weight:500;color:#15803d;background:#dcfce7;border-radius:99px;padding:2px 9px;display:inline-flex;align-items:center;gap:6px}
-.wy-h em::before{content:"";width:6px;height:6px;border-radius:50%;background:#16a34a;animation:wyPing 2s infinite}
-@keyframes wyPing{0%{box-shadow:0 0 0 0 rgba(22,163,74,.5)}70%,100%{box-shadow:0 0 0 7px rgba(22,163,74,0)}}
-.wy-rows{padding:4px 12px 14px}
-.wy-row{display:flex;align-items:center;gap:12px;padding:11px 8px;border-radius:12px}
-.wy-row+.wy-row{border-top:1px dashed var(--line)}
-.wy-row .prods-p{all:unset;flex:1;font-size:15px;font-weight:500;color:var(--ink)}
-.wy-ic{width:36px;height:36px;border-radius:10px;display:grid;place-items:center;flex:none;background:linear-gradient(145deg,#fff3ec,#ffe2d1);color:var(--o-dd,#c2410c);font-weight:600;font-size:14px}
-.wy-sw{width:38px;height:22px;border-radius:99px;background:#e5e7eb;position:relative;flex:none;animation:wySw 7s infinite}
-.wy-sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.2);animation:wyKnob 7s infinite}
-.wy-row:nth-child(2) .wy-sw,.wy-row:nth-child(2) .wy-sw::after{animation-delay:.5s}
-.wy-row:nth-child(3) .wy-sw,.wy-row:nth-child(3) .wy-sw::after{animation-delay:1s}
-@keyframes wySw{0%,8%{background:#e5e7eb}14%,92%{background:#ff6c30}100%{background:#e5e7eb}}
-@keyframes wyKnob{0%,8%{transform:none}14%,92%{transform:translateX(16px)}100%{transform:none}}
-.wy-rate{position:absolute;right:-14px;top:-26px;z-index:2;display:flex;align-items:center;gap:12px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 16px;box-shadow:0 20px 40px -22px rgba(15,23,42,.35);animation:wyBob 6s ease-in-out infinite}
-.wy-rate .prods-rate{all:unset;font-size:13px;color:var(--mut);line-height:1.25}
-.wy-rate .prods-rate b{display:block;font-size:24px;font-weight:500;color:var(--ink)}
-.wy-stars{position:relative;font-size:16px;letter-spacing:2px;color:#f1e4d8;line-height:1}
-.wy-stars::before{content:"★★★★★";position:absolute;left:0;top:0;width:86%;overflow:hidden;color:#f59e0b;white-space:nowrap}
-.wy-more{position:absolute;left:24px;bottom:12px;z-index:2;display:flex;align-items:center;gap:10px;background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 14px 6px 6px;box-shadow:0 14px 30px -20px rgba(15,23,42,.35);animation:wyBob 7s 1s ease-in-out infinite}
-.wy-more .prods-more{all:unset;font-size:13px;color:var(--ink-2)}
-.wy-stack{display:flex}.wy-stack i{width:24px;height:24px;border-radius:7px;border:2px solid #fff;margin-left:-7px;background:#ff6c30}
-.wy-stack i:first-child{margin-left:0}.wy-stack i:nth-child(2){background:#ff9f43}.wy-stack i:nth-child(3){background:#ffc9a8}.wy-stack i:nth-child(4){background:#0f172a}
-@keyframes wyBob{50%{transform:translateY(-7px)}}
-/* Reasons on a path */
-#why .why.wy-list{display:flex;flex-direction:column;gap:16px;position:relative;grid-template-columns:none}
-#why .wy-list::before{content:"";position:absolute;left:31px;top:30px;bottom:30px;width:2px;background:repeating-linear-gradient(180deg,#ffb38f 0 6px,transparent 6px 12px)}
-#why .why-c{position:relative;display:grid;grid-template-columns:auto 1fr;column-gap:18px;align-items:start;background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px 18px 12px;box-shadow:0 1px 2px rgba(15,23,42,.04),0 14px 30px -22px rgba(15,23,42,.25);transition:transform .35s cubic-bezier(.2,.8,.2,1),border-color .3s,box-shadow .3s}
-#why .why-c:hover{transform:translateX(6px);border-color:#ffb38f;box-shadow:0 20px 40px -24px rgba(194,65,12,.45)}
-#why .why-c .ico,#why .why-c:nth-child(2) .ico{grid-row:span 2;position:relative;z-index:1;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;background:#fff3ec;color:#c2410c;border:1px solid #ffe2d1;transition:background .3s,color .3s}
-#why .why-c:hover .ico{background:#ff6c30;color:#fff;border-color:#ff6c30}
-#why .why-c h3{margin-top:2px;font-size:18px}
-#why .why-c p{margin-top:4px}
-@media (max-width:900px){.wy{grid-template-columns:1fr;gap:36px}.wy-vis{max-width:520px;width:100%;margin:0 auto}}
-@media (max-width:480px){.wy-vis{padding:0!important}.wy-rate{position:relative;right:auto;top:auto;margin:14px 0 0 auto;width:fit-content}.wy-more{position:relative;left:auto;bottom:auto;margin-top:10px;width:fit-content}.wy-vis{padding:10px 0 0}}
-@media (prefers-reduced-motion:reduce){.wy-vis::before,.wy-sw,.wy-sw::after,.wy-rate,.wy-more,.wy-h em::before{animation:none}.wy-sw{background:#ff6c30}.wy-sw::after{transform:translateX(16px)}}
-</style>
+<link rel="stylesheet" href="assets/css/educube.css">
+<link rel="stylesheet" href="assets/css/pages.css">
+<link rel="stylesheet" href="assets/css/payment.css">
 <link rel="stylesheet" href="assets/css/site-chrome.css">
 </head>
 <body>
@@ -1177,8 +19,8 @@ strong,b{font-weight:600}
     <a href="index.html" class="logo">
       <img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515">
     </a>
-    <nav class="nav" aria-label="Main"><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-prod"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span><p class="mx-k">Products</p><p class="mx-t">Ready-made software</p><p class="mx-p">Sign up and start using it. Nothing to build.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Educube · your own learning platform</p><div class="mx-list"><a href="educube-campus.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Educube Campus</b><small>For schools, colleges and universities</small></span></a><a href="educube-academy.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Educube Academy</b><small>For course creators and coaching centres</small></span></a><a href="educube-corporate-learning.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Educube Corporate Learning</b><small>For companies training their people</small></span></a></div></div><div class="mx-g "><p class="mm-h">For Moodle · add to the Moodle you run</p><div class="mx-list"><a href="https://buddhadebroy.github.io/website/dualcube/moowoodle-pro.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><span><b>MooWoodle Pro</b><small>Sell on WooCommerce, enrol in Moodle</small></span></a><a href="https://dualcube.com/product/moodle-stripe-payment-pro/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span><b>Stripe Payment Pro for Moodle</b><small>Take card payments in Moodle</small></span></a><a href="https://buddhadebroy.github.io/website/dualcube/moodle-plugins-themes.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span><b>Free Moodle plugins and themes<em class="mx-tag">Free</em></b><small>Free, listed on Moodle.org</small></span></a></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-serv"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><p class="mx-k">Services</p><p class="mx-t">Work our team does for you</p><p class="mx-p">We build, design, connect or advise. Made to fit your project.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Talk about your project →</a></div><div class="mx-body"><div class="mx-g mx-two"><p class="mm-h">Build and design your LMS</p><div class="mx-list"><a href="custom-lms-development.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 13h6"/></svg></span><span><b>Custom LMS Development</b><small>A learning platform built for you</small></span></a><a href="ai-learning-platform.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span><b>AI Learning Platform</b><small>An AI assistant inside your platform</small></span></a><a href="lms-branding-ui-design.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1.5-1 2.5-2 3 4 1 8-.5 8-4z"/></svg></span><span><b>LMS Branding &amp; UI Design</b><small>Your brand on every screen</small></span></a><a href="theme-development-for-moodle.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><b>Theme Development for Moodle</b><small>A custom look for Moodle</small></span></a><a href="plugin-development-for-moodle.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><span><b>Plugin Development for Moodle</b><small>New features for your Moodle</small></span></a><a href="lms-migration-upgrades.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20 4v16"/></svg></span><span><b>LMS Migration &amp; Upgrades</b><small>Move or upgrade, nothing lost</small></span></a></div></div><div class="mx-col"><div class="mx-g "><p class="mm-h">Payments and connections</p><div class="mx-list"><a href="payment-gateway-integration.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span><b>Payment Gateway Integration</b><small>Students pay online, get access at once</small></span></a><a href="commerce-integrations.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/></svg></span><span><b>Commerce Integrations</b><small>Sell your courses like a shop</small></span></a><a href="api-development-integrations.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span><span><b>API Development &amp; Integrations</b><small>Connect your LMS to CRM and HR tools</small></span></a></div></div><div class="mx-g "><p class="mm-h">Advice</p><div class="mx-list"><a href="technical-consulting.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><span><b>Technical Consulting</b><small>Expert advice before you build</small></span></a></div></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Who it’s for<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-who"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 3.9 1.9 4.5 4.5"/></svg></span><p class="mx-k">Who it’s for</p><p class="mx-t">Find your organisation</p><p class="mx-p">Pick the one like yours to see what DualCube does for it.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Not sure? Ask us →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Education</p><div class="mx-list"><a href="education.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Schools and colleges</b><small>Rewatchable classes, clear gradebooks</small></span></a><a href="coaching-centres.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span><b>Coaching centres</b><small>Sell courses, see who falls behind</small></span></a></div></div><div class="mx-g mx-two"><p class="mm-h">Organisations</p><div class="mx-list"><a href="corporate-training.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>Companies</b><small>Training that gets finished and proven</small></span></a><a href="healthcare.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span><b>Healthcare</b><small>Audit-ready records and renewals</small></span></a><a href="government.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span><span><b>Government</b><small>Secure, accessible portals</small></span></a><a href="nonprofits.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h2"/></svg></span><span><b>Nonprofits</b><small>Volunteer training people finish</small></span></a></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-res"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><p class="mx-k">Resources</p><p class="mx-t">Learn and get help</p><p class="mx-p">Guides, set-up docs and a real team when you need one.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Talk to a person →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Learn</p><div class="mx-list"><a href="https://dualcube.com/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Blog</b><small>Guides and ideas on online learning</small></span></a><a href="https://dualcube.com/docs/moowoodle-pro/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>Documentation</b><small>Set-up guides for our products</small></span></a></div></div><div class="mx-g "><p class="mm-h">Company</p><div class="mx-list"><a href="about-us.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/></svg></span><span><b>About us</b><small>The team behind DualCube</small></span></a><a href="support.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><b>Support</b><small>Help with your platform or plugin</small></span></a><a href="contact-us.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><span><b>Contact us</b><small>Talk to a real person</small></span></a></div></div></div></div></div></nav>
-    <a href="/get-a-quote/" class="head-quote">Get a quote</a>
+    <nav class="nav" aria-label="Main"><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Products<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-prod"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 8l-9-5-9 5 9 5 9-5z"/><path d="M3 8v8l9 5 9-5V8M12 13v8"/></svg></span><p class="mx-k">Products</p><p class="mx-t">Ready-made software</p><p class="mx-p">Sign up and start using it. Nothing to build.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Educube · your own learning platform</p><div class="mx-list"><a href="educube-campus.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Educube Campus</b><small>For schools, colleges and universities</small></span></a><a href="educube-academy.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span><span><b>Educube Academy</b><small>For course creators and coaching centres</small></span></a><a href="educube-corporate-learning.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span><span><b>Educube Corporate Learning</b><small>For companies training their people</small></span></a></div></div><div class="mx-g "><p class="mm-h">For Moodle · add to the Moodle you run</p><div class="mx-list"><a href="moowoodle-pro.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 11a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></span><span><b>MooWoodle Pro</b><small>Sell on WooCommerce, enrol in Moodle</small></span></a><a href="stripe-payment-pro.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span><b>Stripe Payment Pro for Moodle</b><small>Take card payments in Moodle</small></span></a><a href="learncommerce-pro.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l1.5-5h15L21 9"/><path d="M3 9h18v2a3 3 0 0 1-6 0 3 3 0 0 1-6 0 3 3 0 0 1-6 0z"/><path d="M5 13v8h14v-8"/></svg></span><span><b>LearnCommerce Pro</b><small>A complete course store inside Moodle</small></span></a><a href="stripe-payment-gateway.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>Stripe Payment Gateway</b><small>Course subscriptions through Stripe</small></span></a><a href="paypal-payment-gateway.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 13.7-5.6M20 12a8 8 0 0 1-13.7 5.6"/><path d="M18 3v4h-4M6 21v-4h4"/></svg></span><span><b>PayPal Payment Gateway</b><small>Course subscriptions through PayPal</small></span></a><a href="moodle-plugins-themes.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></svg></span><span><b>Free Moodle plugins and themes<em class="mx-tag">Free</em></b><small>Free, listed on Moodle.org</small></span></a></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Services<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-serv"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span><p class="mx-k">Services</p><p class="mx-t">Work our team does for you</p><p class="mx-p">We build, design, connect or advise. Made to fit your project.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Talk about your project →</a></div><div class="mx-body"><div class="mx-g mx-two"><p class="mm-h">Build and design your LMS</p><div class="mx-list"><a href="custom-lms-development.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M7 9h10M7 13h6"/></svg></span><span><b>Custom LMS Development</b><small>A learning platform built for you</small></span></a><a href="ai-learning-platform.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.8 4.7L18.5 9.5l-4.7 1.8L12 16l-1.8-4.7L5.5 9.5l4.7-1.8z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span><b>AI Learning Platform</b><small>An AI assistant inside your platform</small></span></a><a href="lms-branding-ui-design.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 3l3 3-9 9-3-3z"/><path d="M9 12c-3 0-5 2-5 5 0 1.5-1 2.5-2 3 4 1 8-.5 8-4z"/></svg></span><span><b>LMS Branding &amp; UI Design</b><small>Your brand on every screen</small></span></a><a href="theme-development-for-moodle.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M3 9h18M9 21V9"/></svg></span><span><b>Theme Development for Moodle</b><small>A custom look for Moodle</small></span></a><a href="plugin-development-for-moodle.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><span><b>Plugin Development for Moodle</b><small>New features for your Moodle</small></span></a><a href="lms-migration-upgrades.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h13M13 7l5 5-5 5"/><path d="M20 4v16"/></svg></span><span><b>LMS Migration &amp; Upgrades</b><small>Move or upgrade, nothing lost</small></span></a></div></div><div class="mx-col"><div class="mx-g "><p class="mm-h">Payments and connections</p><div class="mx-list"><a href="payment-gateway-integration.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20M6 15h4"/></svg></span><span><b>Payment Gateway Integration</b><small>Students pay online, get access at once</small></span></a><a href="commerce-integrations.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.5 12h11l2-8H6.2"/></svg></span><span><b>Commerce Integrations</b><small>Sell your courses like a shop</small></span></a><a href="api-development-integrations.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-5 4 5 4M16 8l5 4-5 4M14 5l-4 14"/></svg></span><span><b>API Development &amp; Integrations</b><small>Connect your LMS to CRM and HR tools</small></span></a></div></div><div class="mx-g "><p class="mm-h">Advice</p><div class="mx-list"><a href="technical-consulting.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/><path d="M8 11h8M8 14h5"/></svg></span><span><b>Technical Consulting</b><small>Expert advice before you build</small></span></a></div></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Who it’s for<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-who"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14.5c2.3.2 3.9 1.9 4.5 4.5"/></svg></span><p class="mx-k">Who it’s for</p><p class="mx-t">Find your organisation</p><p class="mx-p">Pick the one like yours to see what DualCube does for it.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Not sure? Ask us →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Education</p><div class="mx-list"><a href="education.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 9l10-5 10 5-10 5z"/><path d="M6 11v5c3 2 9 2 12 0v-5"/></svg></span><span><b>Schools and colleges</b><small>Rewatchable classes, clear gradebooks</small></span></a><a href="coaching-centres.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4M9 10l2 2 4-4"/></svg></span><span><b>Coaching centres</b><small>Sell courses, see who falls behind</small></span></a></div></div><div class="mx-g mx-two"><p class="mm-h">Organisations</p><div class="mx-list"><a href="corporate-training.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18"/></svg></span><span><b>Companies</b><small>Training that gets finished and proven</small></span></a><a href="healthcare.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M12 9v5M9.5 11.5h5"/></svg></span><span><b>Healthcare</b><small>Audit-ready records and renewals</small></span></a><a href="government.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V10M19 21V10M9 21V10M15 21V10M2 10l10-6 10 6z"/></svg></span><span><b>Government</b><small>Secure, accessible portals</small></span></a><a href="nonprofits.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-9-9.5C1.6 7.8 4 4 7.5 4c2 0 3.5 1.2 4.5 2.6C13 5.2 14.5 4 16.5 4 20 4 22.4 7.8 21 11.5 19 16.5 12 21 12 21z"/><path d="M8 12h2l1.5-3 2 6 1.5-3h2"/></svg></span><span><b>Nonprofits</b><small>Volunteer training people finish</small></span></a></div></div></div></div></div><div class="nv nv-sol"><button class="nv-t" type="button" aria-haspopup="true">Resources<svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button><div class="mm mx mx-res"><div class="mx-in"><span class="mx-bi" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5V21h16"/></svg></span><p class="mx-k">Resources</p><p class="mx-t">Learn and get help</p><p class="mx-p">Guides, set-up docs and a real team when you need one.</p><a class="mx-go" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Talk to a person →</a></div><div class="mx-body"><div class="mx-g "><p class="mm-h">Learn</p><div class="mx-list"><a href="https://dualcube.com/blog/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16v16H4z"/><path d="M8 8h8M8 12h8M8 16h5"/></svg></span><span><b>Blog</b><small>Guides and ideas on online learning</small></span></a><a href="https://dualcube.com/docs/moowoodle-pro/"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/></svg></span><span><b>Documentation</b><small>Set-up guides for our products</small></span></a></div></div><div class="mx-g "><p class="mm-h">Company</p><div class="mx-list"><a href="about-us.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.5"/></svg></span><span><b>About us</b><small>The team behind DualCube</small></span></a><a href="support.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.7M12 17h.01"/></svg></span><span><b>Support</b><small>Help with your platform or plugin</small></span></a><a href="contact-us.html"><span class="mm-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16v12H4z"/><path d="M4 7l8 6 8-6"/></svg></span><span><b>Contact us</b><small>Talk to a real person</small></span></a></div></div></div></div></div></nav>
+    <a href="https://dualcube.com/get-a-quote/" class="head-quote">Get a quote</a>
     <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p btn-sm head-cta">Book a free call</a>
     <details class="mnav">
       <summary aria-label="Open menu"><span></span><span></span><span></span></summary>
@@ -1186,176 +28,116 @@ strong,b{font-weight:600}
         <p class="mm-h">Products · Educube</p>
         <a href="educube-campus.html">Educube Campus</a><a href="educube-academy.html">Educube Academy</a><a href="educube-corporate-learning.html">Educube Corporate Learning</a>
         <p class="mm-h">Products · for Moodle</p>
-        <a href="https://buddhadebroy.github.io/website/dualcube/moowoodle-pro.html">MooWoodle Pro</a><a href="https://dualcube.com/product/moodle-stripe-payment-pro/">Stripe Payment Pro for Moodle</a><a href="https://buddhadebroy.github.io/website/dualcube/moodle-plugins-themes.html">Free Moodle plugins and themes</a>
+        <a href="moowoodle-pro.html">MooWoodle Pro</a><a href="stripe-payment-pro.html">Stripe Payment Pro for Moodle</a><a href="learncommerce-pro.html">LearnCommerce Pro</a><a href="stripe-payment-gateway.html">Stripe Payment Gateway</a><a href="paypal-payment-gateway.html">PayPal Payment Gateway</a><a href="moodle-plugins-themes.html">Free Moodle plugins and themes</a>
         <p class="mm-h">Services</p>
         <a href="payment-gateway-integration.html">Payment Gateway Integration</a><a href="commerce-integrations.html">Commerce Integrations</a><a href="api-development-integrations.html">API Development &amp; Integrations</a><a href="technical-consulting.html">Technical Consulting</a><a href="ai-learning-platform.html">AI Learning Platform</a><a href="custom-lms-development.html">Custom LMS Development</a><a href="plugin-development-for-moodle.html">Plugin Development for Moodle</a><a href="lms-branding-ui-design.html">LMS Branding &amp; UI Design</a><a href="lms-migration-upgrades.html">LMS Migration &amp; Upgrades</a><a href="theme-development-for-moodle.html">Theme Development for Moodle</a>
         <p class="mm-h">Who it’s for</p>
         <a href="education.html">Schools and colleges</a><a href="coaching-centres.html">Coaching centres</a><a href="corporate-training.html">Companies</a><a href="healthcare.html">Healthcare</a><a href="government.html">Government</a><a href="nonprofits.html">Nonprofits</a>
         <p class="mm-h">Resources</p>
         <a href="https://dualcube.com/blog/">Blog</a><a href="https://dualcube.com/docs/moowoodle-pro/">Documentation</a><a href="about-us.html">About us</a><a href="support.html">Support</a><a href="contact-us.html">Contact us</a>
-        <a href="/get-a-quote/">Get a quote</a>
+        <a href="https://dualcube.com/get-a-quote/">Get a quote</a>
         <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Book a free call</a>
       </div>
     </details>
   </div>
 </header>
 
-<main id="top">
+<main id="top" class="pg">
 
-  <section class="hero">
-    <div class="wrap hero-in">
-      <div>
-        <span class="eyebrow">Migration and upgrades</span>
-        <h1>Move platforms. <span class="hl">Keep your history.</span></h1>
-        <p class="lead">Every course, learner and grade moved and checked, without your learners noticing.</p>
-        <div class="btns">
-          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Talk to an LMS expert →</a>
-          <a href="/get-a-quote/" class="btn btn-o">Get a quote</a>
+  <!-- 1. Hero -->
+  <section class="p5-hero" id="top-hero">
+    <div class="wrap p5-split">
+      <div class="p5-tx">
+        <span class="pg-eb"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg>LMS migration and upgrades</span>
+        <h1><span class="ln">Move platforms.</span> <span class="ln">Keep your history.</span> <span class="hl">Nothing lost.</span></h1>
+        <p class="lead">We move or upgrade your learning platform with every course, learner and grade checked.</p>
+        <ul class="p5-ticks"><li>A full trial run before anything moves</li><li>Grades checked record by record</li><li>Scheduled around your calendar</li><li>A rollback plan, always</li></ul>
+        <p class="pg-usp"><b>No upfront investment.</b> You grow, then you pay.</p>
+      </div>
+      <form class="pq" id="plan" action="https://dualcube.com/get-a-quote/" method="get" aria-label="Plan your move" data-fmt="from {from} to {to}, keeping {keep}." data-lab="Your move:" data-svc="LMS migration and upgrades">
+        <div class="pq-hd"><b>Plan your move</b><span>Fixed quote</span></div>
+        <fieldset class="pq-g" data-g="from" data-empty="your current platform" data-single><legend><i>1</i>Moving from</legend><div class="pq-c"><button type="button" data-v="an older Moodle" aria-pressed="true"><svg class="lg-moodle " aria-hidden="true" focusable="false" viewBox="-0.050 -0.050 24.100 24.100" xmlns="http://www.w3.org/2000/svg"><path fill="#F98012" d="M12 0C5.3726 0 0 5.3726 0 12s5.3726 12 12 12 12-5.3726 12-12S18.6274 0 12 0Zm1.1348 5.7402.0351.123-2.7363 1.9903c.3694.2606.7968.609 1.0078.8438l.0762.1035c-1.2878 2.2571-3.737 3.0557-6.3164 2.1816l.0195-.1601h-.002c-.0784-.5679-.0962-1.0524-.0585-1.463-.7507-.003-1.5298-.0402-2.2832-.0663l-.5157.0175c-.0994.8449-.0351 2.135-.0254 2.3223.3492 1.2819.2977 2.2907.295 3.5293-.4134-1.0028-.8995-2.097-.416-3.4668l-.0098-.3183c-.0007-.0143-.0683-1.1532.037-2.0625l-.4081.0136-.0371-.1191C5.7922 6.8402 8.5032 6.218 13.1348 5.7402Zm1.623 2.5137c1.2202 0 2.1885.2691 2.9043.8066.8138.601 1.2207 1.4866 1.2207 2.6582v5.6856h-2.7344v-5.3691c0-1.1225-.4634-1.6836-1.3906-1.6836-.9278 0-1.3906.561-1.3906 1.6836v5.3691h-2.7344v-5.3691c0-.5183-.0986-.9144-.293-1.1934.6172-.435 1.1534-1.0124 1.5723-1.7246.0297.029.0597.0574.0879.0879.5044-.6349 1.4233-.9512 2.7578-.9512zm-9.6094 3.2344c.932.3 1.8614.393 2.7364.287a3.5455 3.5455 0 0 0-.0098.2599v5.3691H5.1426v-5.6855c0-.0787.0022-.1544.0058-.2305z"/></svg>Older Moodle</button><button type="button" data-v="another LMS" aria-pressed="false">Another LMS</button><button type="button" data-v="a WordPress LMS" aria-pressed="false"><svg class="lg-wordpress " aria-hidden="true" focusable="false" viewBox="-0.050 -0.050 24.100 24.100" xmlns="http://www.w3.org/2000/svg"><path fill="#21759B" d="M21.469 6.825c.84 1.537 1.318 3.3 1.318 5.175 0 3.979-2.156 7.456-5.363 9.325l3.295-9.527c.615-1.54.82-2.771.82-3.864 0-.405-.026-.78-.07-1.11m-7.981.105c.647-.03 1.232-.105 1.232-.105.582-.075.514-.93-.067-.899 0 0-1.755.135-2.88.135-1.064 0-2.85-.15-2.85-.15-.585-.03-.661.855-.075.885 0 0 .54.061 1.125.09l1.68 4.605-2.37 7.08L5.354 6.9c.649-.03 1.234-.1 1.234-.1.585-.075.516-.93-.065-.896 0 0-1.746.138-2.874.138-.2 0-.438-.008-.69-.015C4.911 3.15 8.235 1.215 12 1.215c2.809 0 5.365 1.072 7.286 2.833-.046-.003-.091-.009-.141-.009-1.06 0-1.812.923-1.812 1.914 0 .89.513 1.643 1.06 2.531.411.72.89 1.643.89 2.977 0 .915-.354 1.994-.821 3.479l-1.075 3.585-3.9-11.61.001.014zM12 22.784c-1.059 0-2.081-.153-3.048-.437l3.237-9.406 3.315 9.087c.024.053.05.101.078.149-1.12.393-2.325.609-3.582.609M1.211 12c0-1.564.336-3.05.935-4.39L7.29 21.709C3.694 19.96 1.212 16.271 1.211 12M12 0C5.385 0 0 5.385 0 12s5.385 12 12 12 12-5.385 12-12S18.615 0 12 0"/></svg>WordPress LMS</button><button type="button" data-v="files and spreadsheets" aria-pressed="false">Files and spreadsheets</button></div></fieldset><fieldset class="pq-g" data-g="to" data-empty="a new platform" data-single><legend><i>2</i>Moving to</legend><div class="pq-c"><button type="button" data-v="a current Moodle" aria-pressed="true">Current Moodle</button><button type="button" data-v="Educube" aria-pressed="false">Educube</button><button type="button" data-v="a new host" aria-pressed="false">A new host</button></div></fieldset><fieldset class="pq-g" data-g="keep" data-empty="everything"><legend><i>3</i>What must come across</legend><div class="pq-c"><button type="button" data-v="courses" aria-pressed="true">Courses</button><button type="button" data-v="users" aria-pressed="false">Users and roles</button><button type="button" data-v="grades" aria-pressed="true">Grades</button><button type="button" data-v="certificates" aria-pressed="false">Certificates</button><button type="button" data-v="integrations" aria-pressed="false">Integrations</button></div></fieldset>
+        <div class="pq-sum" aria-live="polite"><p id="pq-line"><b>Your move:</b> …</p>
+          <ul><li>Trial run on a copy</li><li>Checked record by record</li><li>Rollback plan ready</li><li>Integrations reconnected</li></ul></div>
+        <div class="pq-cta"><a class="btn btn-p" id="pq-go" href="https://dualcube.com/get-a-quote/">Get my fixed quote</a><small>or <a href="https://calendly.com/moodle-partner/meeting-with-dualcube">book a free 30-minute call</a></small></div>
+        <p class="pq-nt">Moving to a ready platform? <a href="educube-campus.html">See Educube</a></p>
+      </form>
+    </div>
+  </section>
+  <!-- 2. Is this you? -->
+  <section class="pg-sec soft" id="fit">
+    <div class="wrap">
+      <div class="pg-h c ec-r"><div><span class="pg-eb">Is this you?</span><h2>Most platform disasters happen during the move. <span class="hl">We plan for that.</span></h2></div></div>
+      <ul class="p5-fit"><li class="ec-r"><p class="pr"><span><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>You find out at go-live what didn’t come across.</p><p class="fx"><span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="t"><b>We fix it:</b> We run a full trial migration first, so you see it work.</i></p></li><li class="ec-r"><p class="pr"><span><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>Your Moodle version is no longer supported.</p><p class="fx"><span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="t"><b>We fix it:</b> We bring it to a supported release, with your customisations.</i></p></li><li class="ec-r"><p class="pr"><span><svg class="xx" viewBox="0 0 16 16" aria-hidden="true"><path d="M4.5 4.5l7 7M11.5 4.5l-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></span>The move would land in the middle of term.</p><p class="fx"><span><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span><i class="t"><b>We fix it:</b> We schedule it around your calendar.</i></p></li></ul>
+    </div>
+  </section>
+  <!-- 3. What we do -->
+  <section class="pg-sec" id="services">
+    <div class="wrap">
+      <div class="pg-h  ec-r"><div><span class="pg-eb">What we do</span><h2>Six things that <span class="hl">survive the move.</span></h2></div><p>Checked, not hoped for.</p></div>
+      <ul class="p5-sv"><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h6a3 3 0 0 1 3 3v13a2.5 2.5 0 0 0-2.5-2.5H4zM20 4h-6a3 3 0 0 0-3 3"/><path d="M20 4v13.5h-6.5A2.5 2.5 0 0 0 11 20"/></svg></span><h3>Courses and content</h3><p>Every course, module, resource and activity, with the structure kept.</p></li><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.5 3.4-5.5 6.5-5.5s5.7 2 6.5 5.5"/><circle cx="17" cy="9" r="2.6"/><path d="M16 14.6c2.8 0 4.8 1.8 5.5 5"/></svg></span><h3>Users and roles</h3><p>Accounts, permissions and cohorts, mapped correctly.</p></li><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2.5"/><path d="m8 9 1.5 1.5L12 8M8 15l1.5 1.5L12 14M15 9.5h2M15 15.5h2"/></svg></span><h3>Grades and history</h3><p>Every learner’s record, checked against the old system.</p></li><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 7 5-3 5 3-1.5-7"/></svg></span><h3>Certificates and compliance</h3><p>Audit trails intact, so nothing breaks at your next inspection.</p></li><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4"/></svg></span><h3>Integrations</h3><p>Payments, sign-in, video and reporting, reconnected.</p></li><li class="ec-r"><span class="pg-i"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><h3>Old Moodle, made current</h3><p>An ageing install brought to a supported release.</p></li></ul>
+    </div>
+  </section>
+  <!-- 4. Common moves -->
+  <section class="pg-sec soft" id="moves">
+    <div class="wrap">
+      <div class="pg-h c ec-r"><div><span class="pg-eb">Common moves</span><h2>Whatever you move from, <span class="hl">your history comes too.</span></h2></div></div>
+      <ul class="p5-pl"><li class="ec-r"><div class="lg"><svg class="lg-moodle big" aria-hidden="true" focusable="false" viewBox="-0.050 -0.050 24.100 24.100" xmlns="http://www.w3.org/2000/svg"><path fill="#F98012" d="M12 0C5.3726 0 0 5.3726 0 12s5.3726 12 12 12 12-5.3726 12-12S18.6274 0 12 0Zm1.1348 5.7402.0351.123-2.7363 1.9903c.3694.2606.7968.609 1.0078.8438l.0762.1035c-1.2878 2.2571-3.737 3.0557-6.3164 2.1816l.0195-.1601h-.002c-.0784-.5679-.0962-1.0524-.0585-1.463-.7507-.003-1.5298-.0402-2.2832-.0663l-.5157.0175c-.0994.8449-.0351 2.135-.0254 2.3223.3492 1.2819.2977 2.2907.295 3.5293-.4134-1.0028-.8995-2.097-.416-3.4668l-.0098-.3183c-.0007-.0143-.0683-1.1532.037-2.0625l-.4081.0136-.0371-.1191C5.7922 6.8402 8.5032 6.218 13.1348 5.7402Zm1.623 2.5137c1.2202 0 2.1885.2691 2.9043.8066.8138.601 1.2207 1.4866 1.2207 2.6582v5.6856h-2.7344v-5.3691c0-1.1225-.4634-1.6836-1.3906-1.6836-.9278 0-1.3906.561-1.3906 1.6836v5.3691h-2.7344v-5.3691c0-.5183-.0986-.9144-.293-1.1934.6172-.435 1.1534-1.0124 1.5723-1.7246.0297.029.0597.0574.0879.0879.5044-.6349 1.4233-.9512 2.7578-.9512zm-9.6094 3.2344c.932.3 1.8614.393 2.7364.287a3.5455 3.5455 0 0 0-.0098.2599v5.3691H5.1426v-5.6855c0-.0787.0022-.1544.0058-.2305z"/></svg></div><h3>Moodle upgrade</h3><p>An unsupported release brought current, with your customisations kept.</p></li><li class="ec-r"><div class="lg ic"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4"/></svg></div><h3>From another LMS</h3><p>Courses, users and grades moved into Moodle or Educube.</p></li><li class="ec-r"><div class="lg"><span class="p5-ec">E</span></div><h3>Into Educube</h3><p>Your courses and learners moved onto a ready platform.</p><a href="educube-campus.html">About Educube →</a></li></ul>
+    </div>
+  </section>
+  <!-- 5. How it works -->
+  <section class="pg-sec" id="how">
+    <div class="wrap">
+      <div class="pg-h c ec-r"><div><span class="pg-eb">How it works</span><h2>From a free call <span class="hl">to a quiet go-live.</span></h2></div></div>
+      <ol class="p5-steps"><li class="ec-r"><span class="n">1</span><span class="pg-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z"/></svg></span><h3>Free call</h3><p>Tell us what you run, what must come across and when term starts.</p></li><li class="ec-r"><span class="n">2</span><span class="pg-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></svg></span><h3>Fixed quote and plan</h3><p>One price, a migration plan and a rollback plan, in writing.</p></li><li class="ec-r"><span class="n">3</span><span class="pg-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3"/></svg></span><h3>Trial run</h3><p>We move everything to a copy first, and you check it.</p></li><li class="ec-r"><span class="n">4</span><span class="pg-i"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5L20 7"/></svg></span><h3>Move and check</h3><p>The real move, scheduled around you, checked record by record.</p></li></ol>
+      <div class="p5-cost ec-r">
+        <div><p class="t">What does it cost?</p><p class="d">A fixed price, agreed before we start. <b>No upfront investment: you grow, then you pay.</b></p></div>
+        <a class="btn btn-p" href="https://dualcube.com/get-a-quote/">Get a free quote</a>
+      </div>
+    </div>
+  </section>
+  <!-- 6. Why DualCube -->
+  <section class="pg-sec p5-trust" id="why">
+    <div class="wrap">
+      <div class="pg-h  ec-r"><div><span class="pg-eb">Why DualCube</span><h2>Rehearsed, <span class="hl">not improvised.</span></h2></div><p>Every move is practised on a copy before anything real moves.</p></div>
+      <ul class="p5-plug"><li class="ec-r"><span class="lg ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1 1 0 0 0 1 2h14a1 1 0 0 0 1-2l-6-10V3"/></svg></span><div><h3>Trial run first</h3><p>You see the new platform working before go-live.</p></div></li><li class="ec-r"><span class="lg ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-3-6.7L21 8"/><path d="M21 3v5h-5"/></svg></span><div><h3>A way back</h3><p>A rollback plan is ready, so a bad day never becomes a bad month.</p></div></li><li class="ec-r"><span class="lg ic"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="12" r="3"/><circle cx="18" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2"/></svg></span><div><h3>Open standards</h3><p>Moodle, SCORM and LTI, so you are not locked in again.</p></div></li></ul>
+      <ul class="p5-nums"><li class="ec-r"><b>12+</b><span>years building learning platforms</span></li><li class="ec-r"><b>500+</b><span>LMS projects delivered</span></li><li class="ec-r"><b>30+</b><span>countries</span></li><li class="ec-r"><b>35k+</b><span>active learners on our platforms</span></li></ul>
+      
+    </div>
+  </section>
+  <!-- 7. FAQ -->
+  <section class="pg-sec soft" id="faq">
+    <div class="wrap">
+      <div class="pg-h c ec-r"><div><span class="pg-eb">Questions</span><h2>Questions people <span class="hl">ask us first.</span></h2></div></div><div class="pg-faq "><details class="ec-r" open><summary>Will learners lose their grades?</summary><p>No. We check grades and history record by record against the old system before go-live.</p></details><details class="ec-r"><summary>Can you upgrade an old Moodle version?</summary><p>Yes. We bring it to a supported release and keep your customisations, testing everything on a copy first.</p></details><details class="ec-r"><summary>Can you move us from another LMS?</summary><p>Yes. We move courses, users, grades and certificates into Moodle or Educube.</p></details><details class="ec-r"><summary>Will the platform be down?</summary><p>We schedule the move around your calendar and keep downtime short. The plan you approve says exactly when.</p></details><details class="ec-r"><summary>What if something goes wrong?</summary><p>Every move has a rollback plan, so we can return to the old platform.</p></details><details class="ec-r"><summary>What does it cost?</summary><p>It depends on how much is moving. After a free call you get a fixed quote in writing, with no upfront investment.</p></details></div>
+    </div>
+  </section>
+  <!-- 8. Final call -->
+  <section class="pg-sec" id="start">
+    <div class="wrap">
+      <div class="p5-final ec-r">
+        <div>
+          <h2>Move with nothing left behind.</h2>
+          <p>Tell us what you run today. We’ll plan the move, rehearse it and send you a fixed quote.</p>
+          <div class="btns"><a class="btn btn-p" href="https://dualcube.com/get-a-quote/">Get a free quote</a><a class="btn btn-o" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call</a></div>
+          <p class="nb"><b>No upfront investment.</b> You grow, then you pay.</p>
         </div>
-        <ul class="hero-meta"><li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>10+ years of Moodle migrations</li><li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Trial run before anything moves</li><li><span class="chk"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M2 6.5 5 9l5-6"/></svg></span>Rollback plan, always</li></ul>
-      </div>
-      <div class="hc" role="img" aria-label="A migration checklist on a staging rehearsal: courses, users, grades, certificates and audit trails verified record by record, and integrations reconnected, with a rollback plan ready.">
-        <div class="hc-card" aria-hidden="true">
-          <div class="hc-h"><div><small>Migration · trial run on staging</small><b>Moving your history, checked</b></div><span class="td-pill"><i></i>Rollback ready</span></div>
-          <div class="mig-top"><span>Verified record by record</span><span>Learners notice nothing</span></div><div class="mig-bar"><i></i></div><div class="st"><div class="st-r" style="--d:0.6s"><span class="st-ic">CO</span><div><b>Courses and content</b><small>Structure preserved</small></div><span class="chip ">Verified</span></div><div class="st-r" style="--d:1.0s"><span class="st-ic">US</span><div><b>Users and roles</b><small>Accounts, permissions, cohorts</small></div><span class="chip ">Verified</span></div><div class="st-r" style="--d:1.4s"><span class="st-ic">GR</span><div><b>Grades and history</b><small>Every learner’s record</small></div><span class="chip ">Verified</span></div><div class="st-r" style="--d:1.8s"><span class="st-ic">CE</span><div><b>Certificates and audit trails</b><small>Intact</small></div><span class="chip ">Verified</span></div><div class="st-r" style="--d:2.2s"><span class="st-ic">IN</span><div><b>Payments, SSO, video</b><small>Reconnected</small></div><span class="chip b">Reconnected</span></div></div>
-        </div>
-        <div class="hc-float" aria-hidden="true"><b>Go-live is the boring part</b><small>Rehearsed before anything moves</small></div>
-        <span class="td-cap" aria-hidden="true">Sample migration</span>
+        <ul><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Trial run on a copy</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Grades checked record by record</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Scheduled around your calendar</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Integrations reconnected</li><li><svg class="ck" viewBox="0 0 16 16" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>A rollback plan, ready</li></ul>
       </div>
     </div>
   </section>
-  <section class="sec sec-soft" id="build">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">What it does</span>
-        <h2>Six things that <span class="hl">survive the move.</span></h2>
-        <p class="lead">Verified, not hoped for.</p>
-      </div>
-      <ol class="tm">
-        <li class="tm-c">
-          <span class="tm-when">Courses</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Courses</b><em class="g">Moved</em></div><div class="tm-r"><span>Modules</span><b class="ok">Preserved</b></div><div class="tm-r"><span>Activities</span><b class="ok">Preserved</b></div><div class="tm-r"><span>Structure</span><b class="ok">Intact</b></div></div>
-          <h3>Courses and content</h3>
-          <p>Every course, module, resource and activity, with the structure preserved.</p>
-        </li>
-        <li class="tm-c">
-          <span class="tm-when">Users</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Users</b><em class="g">Mapped</em></div><div class="tm-r"><span>Accounts</span><b class="ok">Moved</b></div><div class="tm-r"><span>Permissions</span><b class="ok">Mapped</b></div><div class="tm-r"><span>Cohorts</span><b class="ok">Mapped</b></div></div>
-          <h3>Users and roles</h3>
-          <p>Accounts, permissions and cohorts, mapped correctly on the other side.</p>
-        </li>
-        <li class="tm-c">
-          <span class="tm-when">Grades</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Gradebook</b><em class="b">Checked</em></div><div class="tm-r"><span>Old system</span><b class="">Record 1 of N</b></div><div class="tm-r"><span>New system</span><b class="ok">Matches</b></div><div class="tm-r"><span>Method</span><b class="">Record by record</b></div></div>
-          <h3>Grades and history</h3>
-          <p>The record of what every learner has done. The part you can’t afford to lose.</p>
-        </li>
-        <li class="tm-c">
-          <span class="tm-when">Certificates</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Compliance</b><em class="g">Intact</em></div><div class="tm-r"><span>Certificates</span><b class="ok">Moved</b></div><div class="tm-r"><span>Audit trails</span><b class="ok">Intact</b></div></div>
-          <h3>Certificates and compliance</h3>
-          <p>Audit trails intact, so nothing breaks at your next inspection.</p>
-        </li>
-        <li class="tm-c">
-          <span class="tm-when">Integrations</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Integrations</b><em class="b">Reconnected</em></div><div class="tm-r"><span>Payments</span><b class="ok">On</b></div><div class="tm-r"><span>SSO</span><b class="ok">On</b></div><div class="tm-r"><span>Video and reporting</span><b class="ok">On</b></div></div>
-          <h3>Integrations</h3>
-          <p>Payments, SSO, video and reporting, reconnected on the new platform.</p>
-        </li>
-        <li class="tm-c">
-          <span class="tm-when">Upgrades</span>
-          <div class="tm-ui" aria-hidden="true"><div class="tm-uh"><b>Moodle version</b><em class="">Upgraded</em></div><div class="tm-r"><span>Before</span><b class="">Unsupported release</b></div><div class="tm-r"><span>After</span><b class="ok">Supported release</b></div><div class="tm-r"><span>Customisations</span><b class="ok">Kept</b></div></div>
-          <h3>Old Moodle, made current</h3>
-          <p>An ageing install brought to a secure, supported release, customisations included.</p>
-        </li>
-      </ol>
-      <div class="tm-cta"><a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Get expert advice →</a></div>
-      <a class="bridge" href="#compare">Watch the risk disappear. Put the old way next to the new.<span aria-hidden="true">↓</span></a>
-    </div>
-  </section>
-
-  <section class="sec " id="compare">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Before and after</span>
-        <h2>Most platform disasters happen during the move. <span class="hl">That’s exactly why we plan for one.</span></h2>
-        <p class="lead">How migrations usually go, and how ours do.</p>
-      </div>
-      <div class="cmp">
-        <div class="cmp-h" aria-hidden="true"><span>Usual migrations</span><span></span><span>Ours</span></div>
-        <div class="cmp-r"><div class="cmp-old"><span class="cmp-x">✕</span>Finding out at go-live what didn’t come across</div><span class="cmp-ar" aria-hidden="true">→</span><div class="cmp-new"><span class="cmp-ok">✓</span><div><b>Full trial migration first.</b><small>You see it work before anything real moves.</small></div></div></div>
-        <div class="cmp-r"><div class="cmp-old"><span class="cmp-x">✕</span>Hoping the grades made it</div><span class="cmp-ar" aria-hidden="true">→</span><div class="cmp-new"><span class="cmp-ok">✓</span><div><b>Checked record by record.</b><small>Nothing “probably” transferred.</small></div></div></div>
-        <div class="cmp-r"><div class="cmp-old"><span class="cmp-x">✕</span>Downtime in the middle of term</div><span class="cmp-ar" aria-hidden="true">→</span><div class="cmp-new"><span class="cmp-ok">✓</span><div><b>Scheduled around your calendar.</b><small>Learners keep learning while we work.</small></div></div></div>
-        <div class="cmp-r"><div class="cmp-old"><span class="cmp-x">✕</span>No way back if it goes wrong</div><span class="cmp-ar" aria-hidden="true">→</span><div class="cmp-new"><span class="cmp-ok">✓</span><div><b>A rollback plan, ready.</b><small>The bad day never becomes a bad month.</small></div></div></div>
-        <div class="cmp-r"><div class="cmp-old"><span class="cmp-x">✕</span>Landing on another platform you can’t leave</div><span class="cmp-ar" aria-hidden="true">→</span><div class="cmp-new"><span class="cmp-ok">✓</span><div><b>Open, standard foundations.</b><small>You own the platform you land on.</small></div></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec stmt" id="point">
-    <div class="wrap">
-      <span class="eyebrow eyebrow-d">The whole point</span>
-      <h2>Most platform disasters happen during the move. <span class="hl">That’s exactly why we plan for one.</span></h2>
-      <div class="btns">
-        <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Talk to an LMS expert →</a>
-        <a href="/get-a-quote/" class="btn btn-ow">Get a quote</a>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec sec-soft" id="why">
-    <div class="wrap">
-      <div class="head">
-        <span class="eyebrow">Why us</span>
-        <h2>You might already be <span class="hl">running our code.</span></h2>
-      </div>
-      <p class="why-intro">MooWoodle, Stripe Payment Pro and Quiz Analytics, the plugins we’ve built, are live on thousands of Moodle sites today. When we build this for you, we’re working on ground we’ve stood on for over a decade, not practising on your project.</p>
-      <div class="wy">
-        <div class="wy-vis">
-          <div class="wy-win">
-            <div class="wy-bar" aria-hidden="true"><i></i><i></i><i></i><span>yourmoodle.com/admin/plugins</span></div>
-            <div class="wy-h" aria-hidden="true">Plugins <em>Live</em></div>
-            <div class="wy-rows">
-            <div class="wy-row"><span class="wy-ic">M</span><span class="prods-p">MooWoodle</span><i class="wy-sw" aria-hidden="true"></i></div>
-            <div class="wy-row"><span class="wy-ic">S</span><span class="prods-p">Stripe Payment Pro</span><i class="wy-sw" aria-hidden="true"></i></div>
-            <div class="wy-row"><span class="wy-ic">Q</span><span class="prods-p">Quiz Analytics</span><i class="wy-sw" aria-hidden="true"></i></div>
-            </div>
-          </div>
-          <div class="wy-rate"><span class="wy-stars" aria-hidden="true">★★★★★</span><span class="prods-rate"><b>★ 4.3</b> on WordPress.org</span></div>
-          <div class="wy-more"><span class="wy-stack" aria-hidden="true"><i></i><i></i><i></i><i></i></span><span class="prods-more">15+ products for Moodle and WordPress</span></div>
-        </div>
-        <div class="why wy-list">
-        <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><h3>We’ve done this for a decade</h3><p>We know where migrations break, from question banks to completion data and custom fields, because we’ve fixed all of it before.</p></div>
-        <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span><h3>Nothing moves untested</h3><p>A full rehearsal on staging, verified record by record. Go-live is the boring part.</p></div>
-        <div class="why-c"><span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></span><h3>You land somewhere open</h3><p>We move you onto standards-based foundations you own. The next move, if you ever need one, is yours to make.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec " id="words">
-    <div class="wrap">
-      <figure class="bigq">
-        <span class="bigq-m" aria-hidden="true">“</span>
-        <blockquote>Term started on Monday and not one student noticed anything had changed.</blockquote>
-        <figcaption>IT manager, training institute</figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <section class="cta-band">
-    <div class="wrap">
-      <div class="cta-in">
-        <h2>See what your platform is missing.</h2>
-        <p>Tell us how your team works today. We’ll show you where AI genuinely helps, and where it doesn’t.</p>
-        <div class="btns">
-          <a href="https://calendly.com/moodle-partner/meeting-with-dualcube" class="btn btn-p">Talk to an LMS expert →</a>
-          <a href="/get-a-quote/" class="btn btn-ow">Get a quote</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
+<script>
+(function(){var f=document.getElementById('plan');if(!f)return;
+function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
+function upd(){var t=f.dataset.fmt,q=[];
+ [].forEach.call(f.querySelectorAll('fieldset[data-g]'),function(fs){var v=[].map.call(fs.querySelectorAll('[aria-pressed="true"]'),function(b){return b.dataset.v});
+  t=t.replace('{'+fs.dataset.g+'}',v.length?list(v):fs.dataset.empty);q.push(fs.dataset.g+'='+encodeURIComponent(v.join(', ')))});
+ document.getElementById('pq-line').innerHTML='<b>'+f.dataset.lab+'</b> '+t.charAt(0).toUpperCase()+t.slice(1);
+ var a=document.getElementById('pq-go');a.href=a.href.split('?')[0]+'?service='+encodeURIComponent(f.dataset.svc)+'&'+q.join('&')}
+f.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var fs=b.closest('fieldset');
+ if(fs.hasAttribute('data-single')){[].forEach.call(fs.querySelectorAll('button[data-v]'),function(x){x.setAttribute('aria-pressed',x===b?'true':'false')})}
+ else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');upd()});
+f.addEventListener('submit',function(e){e.preventDefault()});upd()})();
+</script>
 </main>
 
 
@@ -1364,14 +146,14 @@ strong,b{font-weight:600}
     <div class="sf-main">
       <div class="sf-brand">
         <a href="index.html" class="sf-logo"><img src="assets/img/logo/logo.png" alt="DualCube" width="2560" height="515" loading="lazy"></a>
-        <p>We build, brand and run online learning platforms for schools, academies and companies, so you can focus on teaching.</p>
+        <p>DualCube is the eLearning solution for schools, colleges, training institutes and companies. We set it up, run it and support you, so you can focus on teaching.</p>
         <ul class="sf-facts"><li><b>12+</b> years</li><li><b>30+</b> countries</li><li><b>35k+</b> learners</li></ul>
         <div class="sf-btns"><a class="sf-btn" href="https://calendly.com/moodle-partner/meeting-with-dualcube">Book a free call</a><a class="sf-link" href="contact-us.html">Contact us →</a></div>
       </div>
-      <nav class="sf-col" aria-label="Products"><h4>Products</h4><ul><li><a href="educube-campus.html">Educube Campus</a></li><li><a href="educube-academy.html">Educube Academy</a></li><li><a href="educube-corporate-learning.html">Educube Corporate Learning</a></li><li><a href="https://buddhadebroy.github.io/website/dualcube/moowoodle-pro.html">MooWoodle Pro</a></li><li><a href="https://dualcube.com/product/moodle-stripe-payment-pro/">Stripe Payment Pro</a></li><li><a href="https://buddhadebroy.github.io/website/dualcube/moodle-plugins-themes.html">Free Moodle plugins</a></li></ul></nav>
+      <nav class="sf-col" aria-label="Products"><h4>Products</h4><ul><li><a href="educube-campus.html">Educube Campus</a></li><li><a href="educube-academy.html">Educube Academy</a></li><li><a href="educube-corporate-learning.html">Educube Corporate Learning</a></li><li><a href="moowoodle-pro.html">MooWoodle Pro</a></li><li><a href="stripe-payment-pro.html">Stripe Payment Pro</a></li><li><a href="learncommerce-pro.html">LearnCommerce Pro</a></li><li><a href="stripe-payment-gateway.html">Stripe Payment Gateway</a></li><li><a href="paypal-payment-gateway.html">PayPal Payment Gateway</a></li><li><a href="moodle-plugins-themes.html">Free Moodle plugins</a></li></ul></nav>
       <nav class="sf-col" aria-label="Services"><h4>Services</h4><ul><li><a href="custom-lms-development.html">Custom LMS development</a></li><li><a href="plugin-development-for-moodle.html">Moodle plugin development</a></li><li><a href="theme-development-for-moodle.html">Moodle theme development</a></li><li><a href="lms-branding-ui-design.html">LMS branding and UI</a></li><li><a href="lms-migration-upgrades.html">Migration and upgrades</a></li><li><a href="payment-gateway-integration.html">Payment integration</a></li><li><a href="technical-consulting.html">Technical consulting</a></li></ul></nav>
       <nav class="sf-col" aria-label="Industries"><h4>Industries</h4><ul><li><a href="education.html">Schools and colleges</a></li><li><a href="coaching-centres.html">Coaching centres</a></li><li><a href="corporate-training.html">Corporate training</a></li><li><a href="healthcare.html">Healthcare</a></li><li><a href="government.html">Government</a></li><li><a href="nonprofits.html">Nonprofits</a></li></ul></nav>
-      <nav class="sf-col" aria-label="Company"><h4>Company</h4><ul><li><a href="about-us.html">About us</a></li><li><a href="https://dualcube.com/blog/">Blog</a></li><li><a href="https://dualcube.com/docs/moowoodle-pro/">Documentation</a></li><li><a href="support.html">Support</a></li><li><a href="contact-us.html">Contact us</a></li><li><a href="/get-a-quote/">Get a quote</a></li></ul></nav>
+      <nav class="sf-col" aria-label="Company"><h4>Company</h4><ul><li><a href="about-us.html">About us</a></li><li><a href="https://dualcube.com/blog/">Blog</a></li><li><a href="https://dualcube.com/docs/moowoodle-pro/">Documentation</a></li><li><a href="support.html">Support</a></li><li><a href="contact-us.html">Contact us</a></li><li><a href="https://dualcube.com/get-a-quote/">Get a quote</a></li></ul></nav>
     </div>
     <div class="sf-legal">
       <span>© DualCube. All rights reserved.</span>
@@ -1381,5 +163,6 @@ strong,b{font-weight:600}
   </div>
 </footer>
 
+<script src="assets/js/educube.js"></script>
 </body>
 </html>
