@@ -73,8 +73,20 @@ export interface ThemeOptions {
   /**
    * Sections that are the same on several pages become one synced pattern each (edited once, for every page). false:
    * they stay normal blocks in every page, so all their text is edited right in the page (default true).
+   * { parts }: only sections that are the same down to their questions, links and pictures, and the parts inside a
+   * section with these classes (class → name of the pattern).
    */
-  shareSections?: boolean;
+  shareSections?: boolean | { parts: Record<string, string> };
+  /**
+   * Top-level titles only the header menu from before the conversion has. While the live header shows a menu with one of
+   * them, the import puts the website's menu in its place; the old menu is kept (Appearance → Menus).
+   */
+  oldMenuItems?: string[];
+  /**
+   * Pictures of images/ that the live Media Library already has under another name: file name → its place in uploads
+   * ("2026/07/logo-2-1.png"). They need no second upload; a file uploaded with its own name is still found first.
+   */
+  uploads?: Record<string, string>;
   /**
    * Sections use their own gap on tablets and phones too (default false: the values are written, but Kadence prints only
    * the desktop gap). Set it before a site is first converted; it changes the gaps of a site that is already live.

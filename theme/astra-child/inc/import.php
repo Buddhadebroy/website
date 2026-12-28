@@ -44,10 +44,11 @@ function astra_child_imported_data( $slug ) {
  * Import a website from the text of an import file (JSON, gzip allowed).
  *
  * @param string $raw  File contents.
- * @param array  $args pages (bool, create the missing pages), overwrite (bool, also replace existing pages), patterns
+ * @param array  $args pages (bool, create the missing pages), overwrite (bool, also replace existing pages), products
+ *                     (bool, replace the descriptions of existing WooCommerce products), patterns
  *                     (bool, update the footer, mega menus and shared sections to the theme's code, edited or not), select (bool, select the website), reset (bool, write the
  *                     Astra header, colours, fonts, buttons, the menu's sub items and the mega menus again).
- * @return array|WP_Error array( slug, label, pages => list of titles ).
+ * @return array|WP_Error array( slug, label, pages => list of titles, products => list of titles ).
  */
 function astra_child_import( $raw, $args = array() ) {
 	$args = wp_parse_args(
@@ -55,6 +56,7 @@ function astra_child_import( $raw, $args = array() ) {
 		array(
 			'pages'     => false,
 			'overwrite' => false,
+			'products'  => false,
 			'patterns'  => false,
 			'select'    => true,
 			'reset'  => false,
@@ -155,6 +157,32 @@ function astra_child_import( $raw, $args = array() ) {
 		}
 	}
 
+	// WooCommerce products, by slug, only on request and only ones that exist: their description. Name, prices, plans and
+	// every other setting stay. A description that is not the website's own is kept in the product's data.
+	$products = array();
+	if ( $args['products'] && post_type_exists( 'product' ) && current_user_can( 'edit_others_posts' ) ) {
+		foreach ( (array) ( $file['products'] ?? array() ) as $item ) {
+			$product = get_page_by_path( sanitize_title( (string) ( $item['slug'] ?? '' ) ), OBJECT, 'product' );
+			$code    = (string) ( $item['content'] ?? '' );
+			if ( ! $product || '' === $code || $code === $product->post_content ) {
+				continue;
+			}
+			if ( '' !== $product->post_content && false === strpos( $product->post_content, '"kitPage"' ) ) {
+				update_post_meta( $product->ID, '_astra_child_old_description', wp_slash( $product->post_content ) );
+			}
+			$id = wp_update_post(
+				array(
+					'ID'           => $product->ID,
+					'post_content' => wp_slash( $code ),
+				),
+				true
+			);
+			if ( ! is_wp_error( $id ) ) {
+				$products[] = $product->post_title;
+			}
+		}
+	}
+
 	if ( $args['select'] ) {
 		set_theme_mod( 'astra_child_brand', $slug );
 	}
@@ -171,6 +199,7 @@ function astra_child_import( $raw, $args = array() ) {
 		'slug'  => $slug,
 		'label' => $brands[ $slug ]['label'],
 		'pages' => $done,
+		'products' => $products,
 	);
 }
 
@@ -250,6 +279,7 @@ add_action(
 						array(
 							'pages'     => rest_sanitize_boolean( $request['pages'] ) || rest_sanitize_boolean( $request['overwrite'] ),
 							'overwrite' => rest_sanitize_boolean( $request['overwrite'] ),
+							'products'  => rest_sanitize_boolean( $request['products'] ),
 							'patterns'  => rest_sanitize_boolean( $request['patterns'] ),
 							'select'    => true,
 							'reset'  => rest_sanitize_boolean( $request['reset'] ),
@@ -259,9 +289,11 @@ add_action(
 						$result->add_data( array( 'status' => 400 ) );
 						return $result;
 					}
+					/* translators: %d: number of products */
+					$products = $result['products'] ? sprintf( _n( '%d product description replaced. ', '%d product descriptions replaced. ', count( $result['products'] ), 'astra-child' ), count( $result['products'] ) ) : '';
 					return array(
 						/* translators: 1: website name, 2: number of pages */
-						'message' => $result['pages'] ? sprintf( __( '%1$s imported, with %2$d pages. Reloading…', 'astra-child' ), $result['label'], count( $result['pages'] ) ) : sprintf( __( '%s imported. Reloading…', 'astra-child' ), $result['label'] ),
+						'message' => $products . $result['pages'] ? sprintf( __( '%1$s imported, with %2$d pages. Reloading…', 'astra-child' ), $result['label'], count( $result['pages'] ) ) : sprintf( __( '%s imported. Reloading…', 'astra-child' ), $result['label'] ),
 					);
 				},
 			)
@@ -320,6 +352,7 @@ add_action(
 				'pages'    => __( 'Also create the pages that do not exist yet (existing pages are not changed)', 'astra-child' ),
 				'patterns' => __( 'Update the footer, mega menus and shared sections to the code in this import file, even if they were edited', 'astra-child' ),
 				'overwrite' => __( 'Replace existing pages with the website\'s code (your page edits and links are lost)', 'astra-child' ),
+				'products' => __( 'Replace the descriptions of existing WooCommerce products with the website\'s (prices, plans and settings stay; your edits in these descriptions are lost)', 'astra-child' ),
 				'reset'    => __( 'Reset the Astra header, colours, fonts, buttons, menu and mega menus to the website\'s', 'astra-child' ),
 				'button'   => __( 'Import', 'astra-child' ),
 				'busy'     => __( 'Importing…', 'astra-child' ),

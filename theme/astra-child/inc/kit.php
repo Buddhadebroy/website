@@ -635,18 +635,32 @@ function astra_child_shared_ids() {
 	return ( $active ? $active->shared_ids() : array() ) + $ids;
 }
 
-/* Site: a pasted page's shared sections point to their synced pattern. */
-add_filter(
-	'render_block_data',
-	static function ( $block ) {
-		if ( 'core/block' === ( $block['blockName'] ?? '' ) && empty( $block['attrs']['ref'] ) && ! empty( $block['attrs']['kitShared'] ) ) {
-			$ids = astra_child_shared_ids();
-			$key = (string) $block['attrs']['kitShared'];
-			if ( isset( $ids[ $key ] ) ) {
-				$block['attrs']['ref'] = $ids[ $key ];
-			}
+/** A page's shared section (kitShared) with the ID of its synced pattern. */
+function astra_child_shared_ref( $block ) {
+	if ( is_array( $block ) && 'core/block' === ( $block['blockName'] ?? '' ) && empty( $block['attrs']['ref'] ) && ! empty( $block['attrs']['kitShared'] ) ) {
+		$ids = astra_child_shared_ids();
+		$key = (string) $block['attrs']['kitShared'];
+		if ( isset( $ids[ $key ] ) ) {
+			$block['attrs']['ref'] = $ids[ $key ];
 		}
-		return $block;
+	}
+	return $block;
+}
+
+/* Site: a pasted page's shared sections point to their synced pattern. */
+add_filter( 'render_block_data', 'astra_child_shared_ref' );
+
+/*
+ * Kadence prints a pattern's CSS in the page's head only when it knows the pattern's ID (a page pasted in the editor has
+ * it, an imported one does not). Otherwise a <style> stands before every block of the pattern, and the site's
+ * :first-child and :nth-child rules miss. For websites whose data names a page for each pattern (tools/kadence/shared.ts).
+ */
+add_filter(
+	'kadence_blocks_frontend_build_css',
+	static function ( $block ) {
+		$key    = is_array( $block ) ? (string) ( $block['attrs']['kitShared'] ?? '' ) : '';
+		$active = '' !== $key ? Astra_Child_Brand::active() : null;
+		return $active && ! empty( $active->data( 'shared' )[ $key ]['page'] ) ? astra_child_shared_ref( $block ) : $block;
 	}
 );
 

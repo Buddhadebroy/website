@@ -9,7 +9,7 @@
  * clear which section shows which graphic, not because anything has to be added by hand.
  */
 import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
-import { join, relative } from "node:path";
+import { basename, join, relative } from "node:path";
 import postcss from "postcss";
 import { pathToFileURL } from "node:url";
 import { DIST, ROOT, siteDir, THEME, THEME_SLUG, buildDir, patternsDir } from "./lib/paths.ts";
@@ -161,6 +161,12 @@ export function writeGuide(site: string): string {
     h2("Upload the images");
     lines.push(`The theme holds no images. Media → **Add New** → drag in every file of \`images/\` (${images.length} files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.`);
     lines.push("");
+    const known = (JSON.parse(inZip("data/theme.json") || "{}") as { uploads?: Record<string, string> }).uploads ?? {};
+    const needed = images.filter((f) => !known[basename(f)]).map((f) => `\`${basename(f)}\``);
+    if (needed.length < images.length) {
+      lines.push(`On the live site ${images.length - needed.length} of them are already in the Media Library under another name, and the theme uses those (after the settings import). There, upload only: ${needed.join(", ") || "nothing"}.`);
+      lines.push("");
+    }
     lines.push("SVG files upload only for administrators (the theme allows them for you).");
     lines.push("");
   }
@@ -185,7 +191,7 @@ export function writeGuide(site: string): string {
   const sharedList = Object.values(sharedData);
   if (sharedList.length) {
     lines.push("");
-    lines.push(`It also creates **${sharedList.length} shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these.`);
+    lines.push(`It also creates **${sharedList.length} shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these. Import the settings **before** you paste the pages: a shared section stays empty until its pattern exists.`);
     lines.push("");
     lines.push("| Pattern | Used on |");
     lines.push("|---|---|");
@@ -231,7 +237,7 @@ export function writeGuide(site: string): string {
   const products = existsSync(productDir) ? readdirSync(productDir).filter((f) => f.endsWith(".html")) : [];
   if (products.length) {
     h2("Products (WooCommerce)");
-    lines.push("These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/" + site + "/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.");
+    lines.push("These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/" + site + "/woocommerce/content-single-product.php`). The quickest way: in Customize → Website Brand → **Import website settings** tick **Replace the descriptions of existing WooCommerce products**; prices, plans and settings stay. Or by hand, for each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.");
     lines.push("");
     lines.push("| Product slug | Code |");
     lines.push("|---|---|");
@@ -318,7 +324,10 @@ export function writeGuide(site: string): string {
       const names = [...s.code.matchAll(/wp:[\w-]+\/graphic \{"name":"([\w-]+)"/g)].map((m) => m[1]);
       const gList = names.map((n) => `\`${n}\``).join(", ") || "–";
       const anim = new Set([...animOf(s.code), ...names.flatMap((n) => animOf(g(n)?.html ?? ""))]);
-      lines.push(`| ${i + 1} | ${title.replace(/\|/g, "/").slice(0, 70) || "–"} | ${cls ? `\`${cls}\`` : "–"} | ${gList} | ${anim.size ? "yes" : "–"} |`);
+      // Patterns used for parts of this section (a logo strip, a numbers row …).
+      const within = [...s.code.matchAll(/<!-- wp:block \{"kitShared":"([\w-]+)"\}/g)].map((m) => `**${sharedData[m[1]]?.title ?? m[1]}**`);
+      const uses = within.length ? ` ↺ with the shared pattern${within.length > 1 ? "s" : ""} ${within.join(", ")}` : "";
+      lines.push(`| ${i + 1} | ${title.replace(/\|/g, "/").slice(0, 70) || "–"}${uses} | ${cls ? `\`${cls}\`` : "–"} | ${gList} | ${anim.size ? "yes" : "–"} |`);
     });
   }
   lines.push("");

@@ -923,6 +923,11 @@ final class Astra_Child_Brand {
 				$pages = $this->data( 'pages' );
 				$post  = get_post();
 				$key   = $post && preg_match( '/"kitPage":"([a-z0-9_-]+)"/', (string) $post->post_content, $m ) ? $m[1] : '';
+				// A shared section opened on its own (Appearance → Patterns): the CSS of a page that has it, when the
+				// website's data names one.
+				if ( '' === $key && $post && 'wp_block' === $post->post_type ) {
+					$key = (string) ( $this->data( 'shared' )[ (string) get_post_meta( $post->ID, '_' . $this->prefix . '_shared_key', true ) ]['page'] ?? '' );
+				}
 				// The editor copies (*.editor.css): same rules without the "site" layer, because the editor's own CSS
 				// (WordPress, Kadence) is not layered there.
 				$css = array_map(
@@ -1165,6 +1170,45 @@ final class Astra_Child_Brand {
 		return true;
 	}
 
+	/**
+	 * The menus from before the website was converted: the website's own (by name) and the header's, when one of their
+	 * top-level items has a title only the old menu had (the website's data "old"). None is deleted; one that has the
+	 * website's menu name gets "(old)" after it, so that the website's menu can be made. Returns their IDs.
+	 */
+	private function retire_menus( $name, array $titles ) {
+		$plain     = static function ( $title ) {
+			return strtolower( trim( wp_strip_all_tags( (string) $title ) ) );
+		};
+		$titles    = array_map( $plain, $titles );
+		$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+		$ids       = array();
+		foreach ( $titles ? array( $name, $locations['primary'] ?? 0, $locations['mobile_menu'] ?? 0 ) : array() as $menu ) {
+			$menu = $menu ? wp_get_nav_menu_object( $menu ) : false;
+			foreach ( $menu ? (array) wp_get_nav_menu_items( $menu->term_id ) : array() as $item ) {
+				if ( ! (int) $item->menu_item_parent && in_array( $plain( $item->title ), $titles, true ) ) {
+					$ids[] = (int) $menu->term_id;
+					break;
+				}
+			}
+		}
+		$ids  = array_values( array_unique( $ids ) );
+		$same = $ids ? wp_get_nav_menu_object( $name ) : false;
+		if ( $same && in_array( (int) $same->term_id, $ids, true ) ) {
+			// WordPress also finds a menu by its slug, so that changes too.
+			$old = $name . ' (old)';
+			$old = wp_get_nav_menu_object( $old ) ? $name . ' (old ' . $same->term_id . ')' : $old;
+			wp_update_term(
+				$same->term_id,
+				'nav_menu',
+				array(
+					'name' => $old,
+					'slug' => sanitize_title( $old ),
+				)
+			);
+		}
+		return $ids;
+	}
+
 	/** The footer pattern, when it is not created yet: list of names. */
 	private function header_missing() {
 		$footer = (string) ( $this->data( 'theme' )['footerPattern'] ?? '' );
@@ -1318,6 +1362,7 @@ final class Astra_Child_Brand {
 
 		// 2. The menu (Appearance → Menus), in Astra's Primary Menu and Mobile Menu locations.
 		$menu_name = $this->label . ' Menu';
+		$retired   = $with_menu && ! empty( $data['menu'] ) ? $this->retire_menus( $menu_name, (array) ( $data['old'] ?? array() ) ) : array();
 		if ( $with_menu && ! empty( $data['menu'] ) && ! wp_get_nav_menu_object( $menu_name ) ) {
 			$menu_id = wp_create_nav_menu( $menu_name );
 			if ( ! is_wp_error( $menu_id ) ) {
@@ -1351,6 +1396,20 @@ final class Astra_Child_Brand {
 				set_theme_mod( 'nav_menu_locations', $locations );
 				$created[] = $menu_name;
 			}
+		}
+
+		// The website's menu in the place of the one from before the website was converted.
+		$menu = $retired ? wp_get_nav_menu_object( $menu_name ) : false;
+		if ( $menu ) {
+			$locations = (array) get_theme_mod( 'nav_menu_locations', array() );
+			foreach ( array( 'primary', 'mobile_menu' ) as $location ) {
+				if ( in_array( (int) ( $locations[ $location ] ?? 0 ), $retired, true ) ) {
+					$locations[ $location ] = (int) $menu->term_id;
+				}
+			}
+			set_theme_mod( 'nav_menu_locations', $locations );
+			/* translators: %s: menu name */
+			$created[] = sprintf( __( '%s in the header (the old menu is kept in Appearance → Menus)', 'astra-child' ), $menu_name );
 		}
 
 		// 2b. The menu was already there (made by an earlier version, or by hand). Its top-level items, matched by title:

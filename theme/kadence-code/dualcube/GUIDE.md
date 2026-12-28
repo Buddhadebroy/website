@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 10:51 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 12:19 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -14,6 +14,8 @@ Do the steps in this order.
 
 ## 1. Upload the images
 The theme holds no images. Media → **Add New** → drag in every file of `images/` (18 files) and keep their names. The page code links to them by name, and the theme finds them wherever WordPress stores them. Do this first, so the pages show their images as soon as you paste them.
+
+On the live site 17 of them are already in the Media Library under another name, and the theme uses those (after the settings import). There, upload only: `dualcube-brands-moowoodle.png`.
 
 SVG files upload only for administrators (the theme allows them for you).
 
@@ -34,6 +36,24 @@ The import fills in the header for you: logo, top bar, buttons, colours and heig
 **Popups** are in Appearance → **Popups** (after Mega Menus): build one with blocks and choose in **Popup settings** which pages show it, when it opens (the visitor is about to leave, a button with the popup's link, after some seconds) and when it comes back after closing (every visit, after 24 hours, never).
 
 **Fonts** come from Appearance → Customize → Global → **Typography** (body font and heading font). The theme sets them to the site's fonts once; Astra loads them and serves them from your own site. Change the font there and every page follows. The theme holds no font files.
+
+It also creates **13 shared sections** as synced patterns: sections that are the same on several pages. Edit one in Appearance → **Patterns** and every page that uses it changes. The page code already uses them, so there is nothing to paste for these. Import the settings **before** you paste the pages: a shared section stays empty until its pattern exists.
+
+| Pattern | Used on |
+|---|---|
+| **DualCube: Simple yearly pricing. Pick your sites.** | PayPal subscriptions for Moodle, Stripe subscriptions for Moodle |
+| **DualCube: Price cards** | LearnCommerce Pro for Moodle, Stripe Payment Pro for Moodle |
+| **DualCube: Customer logos** | LMS Development Company &amp; eLearning Solutions, LMS for Coaching Centres, Built and Run for You, Corporate Training LMS, Built and Run for You, LMS for Schools and Colleges, Built and Run for You, LMS for Government, Built and Run for You, Healthcare Training LMS, Built and Run for You, LMS for Nonprofits, Built and Run for You |
+| **DualCube: Plugin reviews** | Course Store and WooCommerce Integration for Moodle, Payment gateway integration for Moodle and WordPress |
+| **DualCube: From the team behind MooWoodle and Stripe Payment Pro.** | PayPal subscriptions for Moodle, Stripe subscriptions for Moodle |
+| **DualCube: What DualCube does for you** | eLearning Solution for Course Creators, Educube Campus, eLearning Solution for Companies |
+| **DualCube: Proven with organisations around the world.** | Corporate Training LMS, Built and Run for You, LMS for Government, Built and Run for You, Healthcare Training LMS, Built and Run for You, LMS for Nonprofits, Built and Run for You |
+| **DualCube: Proven with educators around the world.** | LMS Development Company &amp; eLearning Solutions, LMS for Coaching Centres, Built and Run for You, LMS for Schools and Colleges, Built and Run for You |
+| **DualCube: See what your platform is missing** | Notes from the eLearning trenches, Frequently asked questions, Stripe Payment Pro changelog, Refund policy, All solutions |
+| **DualCube: Questions? We are here to help.** | MooWoodle Pro changelog, Privacy policy, Request a refund, Support policy, Terms and conditions |
+| **DualCube: DualCube in numbers** | AI Learning Platform and AI Assistant for Moodle, LMS API Development and Integrations, Course Store and WooCommerce Integration for Moodle, Custom LMS Development on Moodle, Get a Fixed Quote for Your LMS Project, LMS Branding and UI Design, LMS Migration and Moodle Upgrades, Payment gateway integration for Moodle and WordPress, Moodle Plugin Development, LMS Technical Consulting, Moodle Theme Development |
+| **DualCube: What does it cost?** | AI Learning Platform and AI Assistant for Moodle, LMS API Development and Integrations, Course Store and WooCommerce Integration for Moodle, Custom LMS Development on Moodle, LMS Branding and UI Design, LMS Migration and Moodle Upgrades, Payment gateway integration for Moodle and WordPress, Moodle Plugin Development, LMS Technical Consulting, Moodle Theme Development |
+| **DualCube: Educube facts** | eLearning Solution for Course Creators, eLearning Solution for Companies |
 
 ## 4. Settings
 1. Settings → Permalinks → **Post name** → Save Changes.
@@ -98,7 +118,7 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.
 
 ## 7. Products (WooCommerce)
-These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/dualcube/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.
+These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/dualcube/woocommerce/content-single-product.php`). The quickest way: in Customize → Website Brand → **Import website settings** tick **Replace the descriptions of existing WooCommerce products**; prices, plans and settings stay. Or by hand, for each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.
 
 | Product slug | Code |
 |---|---|
@@ -174,7 +194,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Let’s bring your teaching and training online. | `v7-hero` | `home-1` | yes |
-| 2 | Trusted by schools, colleges, academies and companies around | `hm-logos` | `home-2` | yes |
+| 2 | Trusted by schools, colleges, academies and companies around ↺ with the shared pattern **Customer logos** | `hm-logos` | – | – |
 | 3 | You teach. We do the rest. | `hm-sec x-how` | `home-3` | yes |
 | 4 | Bring your courses with you. | `sec x-move hm-sec` | `home-4` | yes |
 | 5 | DualCube eLearning, wherever people learn. Schools Colleges  | `hm-ed3` | – | yes |
@@ -187,7 +207,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 12 | AI that helps, without taking over. | `hm-sec hm-ai` | `home-13` | yes |
 | 13 | Your learners’ data, safe and yours. | `hm-sec hm-sec-dk` | `home-14` | yes |
 | 14 | Need something different? We build that too. | `hm-sec hm-soft` | – | yes |
-| 15 | Proven with educators around the world. | `hm-proof` | – | – |
+| 15 | ↺ shared pattern: **Proven with educators around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 16 | You’ll know the price before we build anything. | `sec v13-price pq hm-sec` | `home-15` | yes |
 | 17 | Fair questions, straight answers. | `hm-sec` | – | yes |
 | 18 | See your academy before you decide. | `hm-end` | – | – |
@@ -214,8 +234,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Your team is busy. Not all of it needs them. | `pg-sec soft` | – | yes |
 | 3 | Six jobs it takes off your plate. | `pg-sec` | – | yes |
 | 4 | Inside the platform you already have. | `pg-sec soft` | – | yes |
-| 5 | From a free call to a working assistant. | `pg-sec` | – | yes |
-| 6 | A decade of learning platforms, not a pivot. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to a working assistant. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | A decade of learning platforms, not a pivot. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | See where AI would help. | `pg-sec` | – | – |
 
@@ -227,8 +247,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Your LMS knows everything. Your other systems don’t. | `pg-sec soft` | – | yes |
 | 3 | Six connections we build. | `pg-sec` | – | yes |
 | 4 | The right connection for each system. | `pg-sec soft` | – | yes |
-| 5 | From a free call to data that moves itself. | `pg-sec` | – | yes |
-| 6 | Built to hand over, not to lock you in. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to data that moves itself. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Built to hand over, not to lock you in. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Let your systems talk to each other. | `pg-sec` | – | – |
 
@@ -239,13 +259,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Notes from the eLearning trenches | `pg-sec tp-hero` | – | yes |
 | 2 | Online learning has changed dramatically. Learners now expec | `pg-sec soft` | – | – |
 | 3 | Questions educators ask us first. | `pg-sec` | – | yes |
-| 4 | See what your platform is missing | `pg-end` | – | yes |
+| 4 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### LMS for Coaching Centres, Built and Run for You (`coaching-centres`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your centre’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `coaching-centres-1`, `home-2` | yes |
+| 1 | Your centre’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `coaching-centres-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `coaching-centres-2` | yes |
 | 3 | Lessons, mock tests and scores, on their phone. | `hm-sec` | `coaching-centres-3` | yes |
 | 4 | Fewer than half of paying students finish. We follow up on the rest. | `hm-sec hm-soft` | `coaching-centres-4` | yes |
@@ -256,7 +276,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 9 | From the first call to your first paid student. | `hm-sec hm-soft` | – | yes |
 | 10 | Start with a ready platform, or keep the store you have. | `hm-sec hm-dark` | – | yes |
 | 11 | What you get from the first day. | `hm-sec` | – | yes |
-| 12 | Proven with educators around the world. | `hm-proof` | – | – |
+| 12 | ↺ shared pattern: **Proven with educators around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 13 | Questions people ask us first. | `hm-sec` | – | yes |
 | 14 | Tell us how your centre teaches. | `hm-end` | – | – |
 
@@ -268,8 +288,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | You built the courses. Let them sell themselves. | `pg-sec soft` | – | yes |
 | 3 | Six things a real store gives you. | `pg-sec` | – | yes |
 | 4 | A store on WordPress, or inside Moodle itself. | `pg-sec soft` | – | yes |
-| 5 | From a free call to your first sale. | `pg-sec` | – | yes |
-| 6 | We built the plugin this store runs on. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to your first sale. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | We built the plugin this store runs on. ↺ with the shared patterns **DualCube in numbers**, **Plugin reviews** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Open your course store. | `pg-sec` | – | – |
 
@@ -286,7 +306,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your company’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `corporate-training-1`, `home-2` | yes |
+| 1 | Your company’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `corporate-training-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `corporate-training-2` | yes |
 | 3 | One plan, with what is due first. | `hm-sec` | `corporate-training-3` | yes |
 | 4 | Less than a third of a manager’s time goes to their people. We take so | `hm-sec hm-soft` | `corporate-training-4` | yes |
@@ -296,7 +316,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | From the first call to your first course going live. | `hm-sec hm-soft` | – | yes |
 | 9 | Start with a ready platform, or build around your company. | `hm-sec hm-dark` | – | yes |
 | 10 | What you can use today, and what you cannot yet. | `hm-sec` | – | yes |
-| 11 | Proven with organisations around the world. | `hm-proof` | – | – |
+| 11 | ↺ shared pattern: **Proven with organisations around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your company trains. | `hm-end` | – | – |
 
@@ -308,8 +328,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Your organisation is unique. Your LMS should be too. | `pg-sec soft` | – | yes |
 | 3 | We build what a ready-made LMS rarely fits. | `pg-sec` | – | yes |
 | 4 | We start from what works, and build only what is missing. | `pg-sec soft` | – | yes |
-| 5 | From a free call to the handover. | `pg-sec` | – | yes |
-| 6 | Built by the team behind popular Moodle plugins. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to the handover. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Built by the team behind popular Moodle plugins. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Ready to plan your platform? | `pg-sec` | – | – |
 
@@ -317,7 +337,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your school’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `education-1`, `home-2` | yes |
+| 1 | Your school’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `education-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `education-2` | yes |
 | 3 | Everything for their courses, in one place. | `hm-sec` | `education-3` | yes |
 | 4 | Less than half of the job is teaching. We take some of the rest. | `hm-sec hm-soft` | `education-4` | yes |
@@ -327,7 +347,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | From the first call to the first day of term. | `hm-sec hm-soft` | – | yes |
 | 9 | A ready platform, or one built around your rules. | `hm-sec hm-dark` | – | yes |
 | 10 | What you can use today, and what you cannot yet. | `hm-sec` | – | yes |
-| 11 | Proven with educators around the world. | `hm-proof` | – | – |
+| 11 | ↺ shared pattern: **Proven with educators around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your school teaches. | `hm-end` | – | – |
 
@@ -335,13 +355,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Sell your courses on your own platform. | `ec-hero` | `educube-academy-1` | yes |
+| 1 | Sell your courses on your own platform. ↺ with the shared pattern **Educube facts** | `ec-hero` | `educube-academy-1` | yes |
 | 2 | What you get with Educube Academy | `cp-all` | – | – |
 | 3 | Sell your courses any way you like | `cp-fts` | `educube-academy-2`, `educube-academy-3`, `educube-academy-4`, `educube-academy-5`, `educube-academy-6`, `educube-academy-7`, `educube-academy-8`, `educube-academy-9`, `educube-academy-10`, `educube-academy-11`, `educube-academy-12`, `educube-academy-13`, `educube-academy-14`, `educube-academy-15`, `educube-academy-16` | yes |
 | 4 | Standard LMS features, also included | `ec-sec ec-soft` | – | yes |
 | 5 | How we set it up for you | `ec-sec` | – | yes |
 | 6 | Choose where your data is stored | `cp-band` | – | – |
-| 7 | One monthly price, sized to your academy | `ec-sec` | – | yes |
+| 7 | One monthly price, sized to your academy ↺ with the shared pattern **What DualCube does for you** | `ec-sec` | – | yes |
 | 8 | Frequently asked questions | `ec-sec ec-soft ec-faq` | – | – |
 | 9 | DualCube eLearning for other organisations | `ec-sec dc-educube-academy-ec-sec` | – | yes |
 | 10 | Book a free 30-minute call | `ec-cta` | `educube-academy-17` | yes |
@@ -356,7 +376,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 4 | Standard LMS features, also included | `ec-sec ec-soft` | – | yes |
 | 5 | How we set it up for you | `ec-sec` | – | yes |
 | 6 | Choose where your data is stored | `cp-band` | – | – |
-| 7 | One yearly price per student | `ec-sec` | – | yes |
+| 7 | One yearly price per student ↺ with the shared pattern **What DualCube does for you** | `ec-sec` | – | yes |
 | 8 | Frequently asked questions | `ec-sec ec-soft ec-faq` | – | – |
 | 9 | Educube for other organisations | `ec-sec dc-educube-campus-ec-sec` | – | yes |
 | 10 | Book a free 30-minute call | `ec-cta` | `educube-academy-17` | yes |
@@ -365,13 +385,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Train every employee on one platform. | `ec-hero` | `educube-corporate-learning-1` | yes |
+| 1 | Train every employee on one platform. ↺ with the shared pattern **Educube facts** | `ec-hero` | `educube-corporate-learning-1` | yes |
 | 2 | What you get with Educube Corporate Learning | `cp-all` | – | – |
 | 3 | Sign in with your work account | `cp-fts` | `educube-corporate-learning-2`, `educube-corporate-learning-3`, `educube-corporate-learning-4`, `educube-corporate-learning-5`, `educube-corporate-learning-6`, `educube-campus-12`, `educube-corporate-learning-7`, `educube-campus-8`, `educube-corporate-learning-8`, `educube-campus-14`, `educube-corporate-learning-9`, `educube-corporate-learning-10`, `educube-corporate-learning-11`, `educube-corporate-learning-12`, `educube-corporate-learning-13` | yes |
 | 4 | Standard LMS features, also included | `ec-sec ec-soft` | – | yes |
 | 5 | How we set it up for you | `ec-sec` | – | yes |
 | 6 | Choose where your data is stored | `cp-band` | – | – |
-| 7 | One price per active employee | `ec-sec` | – | yes |
+| 7 | One price per active employee ↺ with the shared pattern **What DualCube does for you** | `ec-sec` | – | yes |
 | 8 | Frequently asked questions | `ec-sec ec-soft ec-faq` | – | – |
 | 9 | DualCube eLearning for other organisations | `ec-sec dc-educube-corporate-learning-ec-sec` | – | yes |
 | 10 | Book a free 30-minute call | `ec-cta` | `educube-academy-17` | yes |
@@ -382,7 +402,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | Frequent Questions | `pg-sec tp-hero` | – | yes |
 | 2 | – | `pg-sec soft` | – | – |
-| 3 | See what your platform is missing | `pg-end` | – | yes |
+| 3 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### Get a Fixed Quote for Your LMS Project (`get-a-quote`)
 
@@ -390,14 +410,14 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | Your project. One fixed price. In writing. | `p5-hero qh` | `get-a-quote-1`, `get-a-quote-2` | yes |
 | 2 | From your brief to a fixed price. | `pg-sec` | – | yes |
-| 3 | Trusted by schools, institutes and educators around the worl | `pg-sec soft qt` | – | – |
+| 3 | Trusted by schools, institutes and educators around the worl ↺ with the shared pattern **DualCube in numbers** | `pg-sec soft qt` | – | – |
 | 4 | Questions people ask us first. | `pg-sec` | – | yes |
 
 ### LMS for Government, Built and Run for You (`government`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your department’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `government-1`, `home-2` | yes |
+| 1 | Your department’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `government-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `government-2` | yes |
 | 3 | Required training, done on any device. | `hm-sec` | `government-3` | yes |
 | 4 | Over a quarter of federal staff are 55 or older. We help pass on what  | `hm-sec hm-soft` | `government-4` | yes |
@@ -407,7 +427,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | From the first call to your first course going live. | `hm-sec hm-soft` | – | yes |
 | 9 | Staff training is one job. Public courses are another. | `hm-sec hm-dark` | – | yes |
 | 10 | What you can use today, and what you cannot yet. | `hm-sec` | – | yes |
-| 11 | Proven with organisations around the world. | `hm-proof` | – | – |
+| 11 | ↺ shared pattern: **Proven with organisations around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your department trains. | `hm-end` | – | – |
 
@@ -415,7 +435,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your hospital’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `healthcare-1`, `home-2` | yes |
+| 1 | Your hospital’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `healthcare-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `healthcare-2` | yes |
 | 3 | Training that fits between shifts. | `hm-sec` | `healthcare-3` | yes |
 | 4 | Over a quarter of compliance work falls on clinicians. We take the tra | `hm-sec hm-soft` | `healthcare-4` | yes |
@@ -425,7 +445,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | From the first call to your first course going live. | `hm-sec hm-soft` | – | yes |
 | 9 | A hospital trains its staff. A health educator sells courses. | `hm-sec hm-dark` | – | yes |
 | 10 | What you can use today, and what you cannot yet. | `hm-sec` | – | yes |
-| 11 | Proven with organisations around the world. | `hm-proof` | – | – |
+| 11 | ↺ shared pattern: **Proven with organisations around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your organisation trains. | `hm-end` | – | – |
 
@@ -437,8 +457,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Your platform should look like yours, and be easy to use. | `pg-sec soft` | – | yes |
 | 3 | Six things a stock theme won’t do. | `pg-sec` | – | yes |
 | 4 | On the platform you already run. | `pg-sec soft` | – | yes |
-| 5 | From a free call to a platform that looks like yours. | `pg-sec` | – | yes |
-| 6 | Designed and built by one team. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to a platform that looks like yours. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Designed and built by one team. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Make your platform unmistakably yours. | `pg-sec` | – | – |
 
@@ -450,8 +470,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Most platform disasters happen during the move. We plan for that. | `pg-sec soft` | – | yes |
 | 3 | Six things that survive the move. | `pg-sec` | – | yes |
 | 4 | Whatever you move from, your history comes too. | `pg-sec soft` | – | yes |
-| 5 | From a free call to a quiet go-live. | `pg-sec` | – | yes |
-| 6 | Rehearsed, not improvised. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to a quiet go-live. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Rehearsed, not improvised. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Move with nothing left behind. | `pg-sec` | – | – |
 
@@ -472,7 +492,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | Moodle Stripe Payment Pro Changelog | `pg-sec tp-hero` | – | yes |
 | 2 | 1.2.4 – 2026- 11- 12 | `pg-sec soft` | – | – |
-| 3 | See what your platform is missing | `pg-end` | – | yes |
+| 3 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### MooWoodle Pro changelog (`moowoodle-pro-changelog`)
 
@@ -480,13 +500,13 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | MooWoodle Pro changelog | `pg-sec tp-hero` | – | yes |
 | 2 | 1.4.0 – 2026-11-19 | `pg-sec soft` | – | – |
-| 3 | Questions? We are here to help. | `pg-end` | – | yes |
+| 3 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### LMS for Nonprofits, Built and Run for You (`nonprofits`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your charity’s own learning platform. Built and run for you. | `hm-hero ed-hero` | `nonprofits-1`, `home-2` | yes |
+| 1 | Your charity’s own learning platform. Built and run for you. ↺ with the shared pattern **Customer logos** | `hm-hero ed-hero` | `nonprofits-1` | yes |
 | 2 | You bring the courses. We build the platform. | `hm-sec hm-soft` | `nonprofits-2` | yes |
 | 3 | Short lessons on the phone they already have. | `hm-sec` | `nonprofits-3` | yes |
 | 4 | One in three volunteers don’t come back. We take some of the onboardin | `hm-sec hm-soft` | `nonprofits-4` | yes |
@@ -496,7 +516,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | From the first call to your first volunteer trained. | `hm-sec hm-soft` | – | yes |
 | 9 | Train your volunteers, or teach the people you serve. | `hm-sec hm-dark` | – | yes |
 | 10 | What you can use today, and what you cannot yet. | `hm-sec` | – | yes |
-| 11 | Proven with organisations around the world. | `hm-proof` | – | – |
+| 11 | ↺ shared pattern: **Proven with organisations around the world.** (edit in Appearance → Patterns) | – | – | – |
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your charity trains. | `hm-end` | – | – |
 
@@ -517,8 +537,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | You sell courses. Getting paid shouldn’t be manual. | `pg-sec soft` | – | yes |
 | 3 | We set up the whole checkout. You keep teaching. | `pg-sec` | – | yes |
 | 4 | It works on the site you already have. | `pg-sec soft` | – | yes |
-| 5 | From a free call to your first payment. | `pg-sec` | – | yes |
-| 6 | We build the payment plugins Moodle sites already run. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to your first payment. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | We build the payment plugins Moodle sites already run. ↺ with the shared patterns **DualCube in numbers**, **Plugin reviews** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Ready to take payments online? | `pg-sec` | – | – |
 
@@ -530,8 +550,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Moodle can’t do it yet? We’ll build it. | `pg-sec soft` | – | yes |
 | 3 | Six gaps we close. | `pg-sec` | – | yes |
 | 4 | We build plugins Moodle sites already run. | `pg-sec soft` | – | yes |
-| 5 | From a free call to your new feature. | `pg-sec` | – | yes |
-| 6 | Custom development you can trust again. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to your new feature. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Custom development you can trust again. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Show us the workaround. | `pg-sec` | – | – |
 
@@ -563,7 +583,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 22 | Links to Other Websites | `pg-sec soft tp-doc-sec` | – | – |
 | 23 | Changes to Privacy Policy | `pg-sec tp-doc-sec` | – | – |
 | 24 | Contact Us | `pg-sec soft tp-doc-sec` | – | – |
-| 25 | Questions? We are here to help. | `pg-end` | – | yes |
+| 25 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Refund policy (`refund-policy`)
 
@@ -576,14 +596,14 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 5 | When Refund Requests Are Rejected | `pg-sec tp-doc-sec` | – | – |
 | 6 | Things to Keep in Mind | `pg-sec soft tp-doc-sec` | – | – |
 | 7 | Questions educators ask us first. | `pg-sec tp-doc-sec` | – | – |
-| 8 | See what your platform is missing | `pg-end` | – | yes |
+| 8 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### Request a refund (`refund-request`)
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Request a refund | `pg-sec tp-hero` | – | yes |
-| 2 | Questions? We are here to help. | `pg-end` | – | yes |
+| 2 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Services and engagement rates (`service-rates`)
 
@@ -636,7 +656,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 6 | $99 /year | `pg-sec soft` | – | yes |
 | 7 | $199 /year | `pg-sec` | – | yes |
 | 8 | Questions educators ask us first. | `pg-sec soft` | – | yes |
-| 9 | See what your platform is missing | `pg-end` | – | yes |
+| 9 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### Support policy (`support-policy`)
 
@@ -651,7 +671,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 7 | Requests Covered by Technical Support | `pg-sec tp-doc-sec` | – | – |
 | 8 | Requests NOT Covered by Technical Support | `pg-sec soft tp-doc-sec` | – | – |
 | 9 | Custom development services | `pg-sec tp-doc-sec` | – | – |
-| 10 | Questions? We are here to help. | `pg-end` | – | yes |
+| 10 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Support for DualCube products (`support`)
 
@@ -673,8 +693,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Big decisions deserve a second look. | `pg-sec soft` | – | yes |
 | 3 | Six questions we answer. | `pg-sec` | – | yes |
 | 4 | A decision you can act on, with any vendor. | `pg-sec soft` | – | yes |
-| 5 | From a free call to a clear decision. | `pg-sec` | – | yes |
-| 6 | Practitioners, not slideware. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to a clear decision. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | Practitioners, not slideware. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Know before you commit. | `pg-sec` | – | – |
 
@@ -704,7 +724,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 20 | Account suspension and deletion | `pg-sec soft tp-doc-sec` | – | – |
 | 21 | API usage terms | `pg-sec tp-doc-sec` | – | – |
 | 22 | Questions educators ask us first. | `pg-sec soft tp-doc-sec` | – | – |
-| 23 | Questions? We are here to help. | `pg-end` | – | yes |
+| 23 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Moodle Theme Development (`theme-development-for-moodle`)
 
@@ -714,8 +734,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Moodle underneath. Your platform on top. | `pg-sec soft` | – | yes |
 | 3 | Six things a custom theme does for you. | `pg-sec` | – | yes |
 | 4 | A new theme, or a better version of yours. | `pg-sec soft` | – | yes |
-| 5 | From a free call to your new theme. | `pg-sec` | – | yes |
-| 6 | You might already be running our code. | `pg-sec p5-trust` | – | yes |
+| 5 | From a free call to your new theme. ↺ with the shared pattern **What does it cost?** | `pg-sec` | – | yes |
+| 6 | You might already be running our code. ↺ with the shared pattern **DualCube in numbers** | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Make Moodle feel like your platform. | `pg-sec` | – | – |
 
@@ -727,7 +747,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | Your shop lives in Moodle. Pro turns it into a business. | `pg-sec soft mz-flow` | `learncommerce-pro-2` | yes |
 | 3 | Start with the free store. Grow with Pro. | `pg-sec` | – | yes |
 | 4 | Everything a growing course business needs. | `pg-sec soft` | – | yes |
-| 5 | Simple yearly pricing. Pick your sites. | `pg-sec` | – | yes |
+| 5 | Simple yearly pricing. Pick your sites. ↺ with the shared pattern **Price cards** | `pg-sec` | – | yes |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want your store set up for you? | `pg-sec` | – | – |
 
@@ -754,8 +774,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Sell courses by subscription. Let PayPal keep every learner enrolled. | `mx-hero mz-h4` | – | yes |
 | 2 | Learners subscribe in PayPal. They stay enrolled in Moodle. | `pg-sec soft mz-flow` | `paypal-payment-gateway-1` | yes |
 | 3 | Subscriptions that look after themselves. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
+| 4 | ↺ shared pattern: **Simple yearly pricing. Pick your sites.** (edit in Appearance → Patterns) | – | – | – |
+| 5 | ↺ shared pattern: **From the team behind MooWoodle and Stripe Payment Pro.** (edit in Appearance → Patterns) | – | – | – |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want it set up for you? | `pg-sec` | – | – |
 
@@ -766,8 +786,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Sell courses by subscription. Sync every seat to Moodle. | `mx-hero mz-h4` | – | yes |
 | 2 | Learners subscribe in Stripe. Their seat stays in sync. | `pg-sec soft mz-flow` | `stripe-payment-gateway-1` | yes |
 | 3 | Recurring revenue, without the admin. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
+| 4 | ↺ shared pattern: **Simple yearly pricing. Pick your sites.** (edit in Appearance → Patterns) | – | – | – |
+| 5 | ↺ shared pattern: **From the team behind MooWoodle and Stripe Payment Pro.** (edit in Appearance → Patterns) | – | – | – |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want it set up for you? | `pg-sec` | – | – |
 
@@ -778,7 +798,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Take course payments in Moodle, the easy way. | `mx-hero mz-h4` | – | yes |
 | 2 | Students pay in Stripe. They learn in Moodle. | `pg-sec soft mz-flow` | `stripe-payment-pro-2` | yes |
 | 3 | Everything you need to sell a course. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
+| 4 | Simple yearly pricing. Pick your sites. ↺ with the shared pattern **Price cards** | `pg-sec soft` | – | yes |
 | 5 | Help from the people who built it. | `pg-sec` | – | yes |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want it set up for you? | `pg-sec` | – | – |

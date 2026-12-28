@@ -94,3 +94,5 @@ once in the site CSS (`.btn-ghost`, `.btn-o` …): button blocks carry only the 
 
 Sections with the same design on several pages (a pricing table on the home and pricing pages, the band before the
 footer) are one synced pattern, "*Brand*: *title*", with the first page's text: edit it once in Appearance → Patterns.
+With `theme.shareSections: { parts }` in `site.config.ts` (DualCube) only sections that are the same down to their
+questions, links and pictures are shared, and the listed parts inside a section (a logo strip, price cards …).

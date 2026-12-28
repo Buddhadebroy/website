@@ -58,6 +58,7 @@ function astra_child_media_url( $name ) {
 
 /**
  * An image the user has not uploaded under its Kadence code name, when the site has the same file anyway:
+ *   any name                  the place in uploads that the website's settings give for it (theme.uploads)
  *   <brand>-2026-11-logo.png  the site's own upload it was copied from: uploads/2026/11/logo.png
  *   <brand>-family-name.png   a file the theme ships for the brand: brands/<brand>/family/name.png
  *
@@ -68,6 +69,13 @@ function astra_child_media_fallback( $name ) {
 	foreach ( astra_child_brands() as $slug => $brand ) {
 		if ( 0 !== strpos( $name, $slug . '-' ) ) {
 			continue;
+		}
+		$place = (string) ( astra_child_imported_data( $slug )['theme']['uploads'][ $name ] ?? '' );
+		if ( '' !== $place && 0 === validate_file( $place ) ) {
+			$uploads = wp_get_upload_dir();
+			if ( is_file( $uploads['basedir'] . '/' . $place ) ) {
+				return $uploads['baseurl'] . '/' . $place;
+			}
 		}
 		$rest = substr( $name, strlen( $slug ) + 1 );
 		if ( preg_match( '/^(\d{4})-(\d{2})-(.+)$/', $rest, $m ) ) {

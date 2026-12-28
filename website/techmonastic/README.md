@@ -6,6 +6,8 @@ Live preview: https://buddhadebroy.github.io/website/techmonastic/
 ## Pages
 - `index.html` Home: hero, partner logos, the three brands (MultiVendorX, DualCube, The Grey Parrots), services, history,
   client quotes, careers and contact.
+- `home-2.html` to `home-5.html`: four other designs for the same home page, to choose from. They are hidden from search
+  engines (`noindex`) and no page links to them.
 
 Only the home page is redesigned. About, Services, Careers and Contact us link to the live techmonastic.com pages.
 
@@ -23,7 +25,24 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 - Footer: contact details in large type and the full-width name.
 - With reduced motion nothing moves and the finished state shows. Graphics pause when they are off screen.
 
+## The four other home page designs
+Same text and logo as the home page, but each has its own layout, font, header, footer and animation.
+- `home-2` "Studio" (dark, Instrument Sans): the hero is a canvas with the real websites of the brands; a camera glides over
+  it, and visitors can pick a brand or drag. Services scroll next to a picture that changes with them.
+- `home-3` "Type" (white, Host Grotesk): the headline fills the screen and pictures open between its words. Text fills with
+  colour while scrolling, services are one sentence, and the year of the history rolls like a counter.
+- `home-4` "Dots" (Funnel Display): one cloud of dots becomes a new shape for every part (shells, marketplace, cube, parrot,
+  service pictures, years, 60,000+, Hello) and the page changes colour with it. The shapes are in `assets/js/pages/home-4.js`.
+- `home-5` "Board" (Onest): the whole page is a board of tiles. Choosing a goal, such as "Run a marketplace", rearranges it.
+
+How they are built: `"solo"` in `src/pages/home-N.page.json` makes a page bring its own header and footer and load only
+`assets/css/solo.css` and `assets/js/solo.js` (shared base: reset, menu, reveals, counters, office status) plus its own
+`assets/css/pages/home-N.css` and `assets/js/pages/home-N.js`. `index.html` does not use any of these files. When a design
+is chosen, remove the others together with their files.
+
 ## Pictures
+- `assets/img/screens/` screenshots of pages in `website/<brand>/`, used by the four other designs.
+- `assets/img/logo/techmonastic-logo-light.png` the same logo with white text, for dark backgrounds.
 - `assets/img/studio/` the ceramics are original 3D renders made for this page (no stock photos), glazed in the logo's blue,
   green and orange. `src/studio/render.c` is the program that draws them (its scenes: hero, vase, mug, bowl, plates, moon,
   bottle, wheel).

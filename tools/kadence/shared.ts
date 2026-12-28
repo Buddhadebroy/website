@@ -11,6 +11,9 @@
  * "The same design" = the same blocks with the same classes, and the same block code once the block IDs (<prefix><6 hex>_<4 hex>,
  * different on every page) are left out, or text that differs by less than 3 %. The pattern keeps the text of the
  * first page that has the section. Same-design sections with different content (each page's own FAQ) stay in the pages.
+ *
+ * With theme.shareSections = { parts } "the same" is strict: whole sections (and the parts listed by class) whose block code
+ * is the same, so also the FAQ questions, links and pictures in the blocks' settings.
  */
 
 export interface SharedSection {
@@ -18,6 +21,8 @@ export interface SharedSection {
   /** Page keys that use it, in page order. */
   pages: string[];
   code: string;
+  /** Strict mode: the page whose CSS the editor loads when the pattern is opened on its own (inc/class-brand.php). */
+  page?: string;
 }
 
 const COMMENT = /<!-- (\/?)wp:([\w/-]+)(.*?)(\/?)-->/g;
@@ -88,6 +93,19 @@ function units(section: string, out: string[] = [], top = true): string[] {
   return out;
 }
 
+const classes = (block: string) => (/"className":"([^"]*)"/.exec(block.slice(0, block.indexOf("-->")))?.[1] ?? "").split(/\s+/);
+
+/** Strict mode: the section itself, and the blocks inside it with one of the classes in `parts` (never a Row's column). */
+function namedParts(block: string, parts_: Record<string, string>, out: string[] = [block]): string[] {
+  const { name, inner } = parts(block);
+  if (!LAYOUT.has(name)) return out;
+  for (const c of tops(inner)) {
+    if (name !== "kadence/rowlayout" && classes(c).some((x) => x in parts_)) out.push(c);
+    namedParts(c, parts_, out);
+  }
+  return out;
+}
+
 /** The design of some block code: its block names and classes, in order (no text, no IDs). */
 const design = (code: string) =>
   [...code.matchAll(/<!-- wp:([\w/-]+)(?: (\{[^]*?\}))? \/?-->/g)].map((m) => m[1] + (/"className":"([^"]*)"/.exec(m[2] ?? "")?.[1] ?? "")).join("|");
@@ -105,19 +123,20 @@ const SAME_TEXT = 0.97;
 
 /**
  * @param pages page key → block code (in page order)
+ * @param strict strict mode: the classes of parts inside a section that count too → the pattern's name
  * @returns the pages' code with the shared sections replaced, and the shared sections by key
  */
-export function shareSections(pages: Map<string, string>, prefix: string): { pages: Map<string, string>; shared: Record<string, SharedSection> } {
+export function shareSections(pages: Map<string, string>, prefix: string, strict?: Record<string, string>): { pages: Map<string, string>; shared: Record<string, SharedSection> } {
   const ids = new RegExp(`${prefix}_?[0-9a-f]{6}_[0-9a-f]{4}`, "g");
   const norm = (c: string) => c.replace(ids, "ID");
   // Every section, and every block inside one that sits in a layout block, grouped by design.
   const byDesign = new Map<string, { page: string; code: string }[]>();
   for (const [page, code] of pages) {
     for (const s of sections(code)) {
-      for (const u of units(s)) {
+      for (const u of strict ? namedParts(s, strict) : units(s)) {
         // The block that carries the page key must stay in the page (the theme finds the page by it).
         if (u.includes('"kitPage"') || u.length < 400) continue;
-        const k = design(u);
+        const k = strict ? norm(u) : design(u);
         if (!byDesign.has(k)) byDesign.set(k, []);
         byDesign.get(k)!.push({ page, code: u });
       }
@@ -148,12 +167,13 @@ export function shareSections(pages: Map<string, string>, prefix: string): { pag
     // Its heading (h1/h2), else its class ("price-shell" → "Price shell section"), else its first words.
     const words = text(first).split(" ").slice(0, 6).join(" ");
     const named = cls ? `${cls.replace(/[-_]+/g, " ").replace(/^./, (c) => c.toUpperCase())} section` : "";
-    let title = (heading ? text(heading[1]) : "") || named || words || "Section";
-    let key = slug(heading ? text(heading[1]) : cls || words || title);
+    const part = strict && classes(first).find((c) => c in strict);
+    let title = (part && strict[part]) || (heading ? text(heading[1]) : "") || named || words || "Section";
+    let key = slug(part ? strict[part] : heading ? text(heading[1]) : cls || words || title);
     const titles = Object.values(shared).map((x) => x.title);
     for (let n = 2; titles.includes(title.slice(0, 70)); n++) title = `${title.replace(/ \(\d+\)$/, "")} (${n})`;
     while (shared[key]) key += "-2";
-    shared[key] = { title: title.slice(0, 70), pages: onPages, code: first };
+    shared[key] = { title: title.slice(0, 70), pages: onPages, code: first, ...(strict && { page: onPages[0] }) };
     for (const { page, code } of live) out.set(page, out.get(page)!.replace(code, `<!-- wp:block {"kitShared":"${key}"} /-->`));
   }
   return { pages: out, shared };

@@ -17,8 +17,8 @@
  * its pages go into one import file, theme/kadence-code/<site>/<site>-import.json.gz (Customize → Website Brand → Import,
  * inc/import.php). Its settings also stay in .build/data/ for the guide.
  */
-import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from "node:fs";
-import { dirname, join, posix, relative } from "node:path";
+import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { basename, dirname, join, posix, relative } from "node:path";
 import { gzipSync, zipSync } from "fflate";
 import postcss from "postcss";
 import { parseDocument } from "htmlparser2";
@@ -206,17 +206,11 @@ function writeProducts(site: string, products: SiteConfig["theme"]["products"]) 
   mkdirSync(out, { recursive: true });
   const file = join(buildDir(site), "manifest.json");
   const { pages, posts, menu, ...rest } = JSON.parse(readFileSync(file, "utf8")) as { pages: { key: string; slug: string; file: string }[]; posts: unknown; menu: unknown };
-  // Prices on the page: sample plans for a new product in the local WordPress (tools/dev/fixtures/products.php).
-  const prices: Record<string, string[]> = {};
   for (const [key, slug] of Object.entries(products.pages)) {
-    const page = join(DIST, site, `${key}.html`);
-    const code = readFileSync(page, "utf8");
-    prices[key] = [...code.matchAll(/<b>\$(\d+)<\/b>/g)].map((m) => m[1]);
-    writeFileSync(join(out, `${slug}.html`), products.code(code, slug));
-    rmSync(page);
+    renameSync(join(DIST, site, `${key}.html`), join(out, `${slug}.html`));
   }
   const isProduct = (p: { key: string }) => p.key in products.pages;
-  const list = pages.filter(isProduct).map((p) => ({ ...p, file: `products/${products.pages[p.key]}.html`, prices: prices[p.key] }));
+  const list = pages.filter(isProduct).map((p) => ({ ...p, file: `products/${products.pages[p.key]}.html` }));
   writeFileSync(file, JSON.stringify({ ...rest, pages: pages.filter((p) => !isProduct(p)), products: list, posts, menu }, null, 2) + "\n");
   log.ok(`${Object.keys(products.pages).length} product descriptions → theme/kadence-code/${site}/products/`);
 }
@@ -290,7 +284,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   writeFileSync(join(stage, "data", "pages.json"), JSON.stringify({ _default: shared, ...pages }, null, 1) + "\n");
   writeFileSync(
     join(stage, "data", "theme.json"),
-    JSON.stringify({ site: config.name, prefix: config.theme.prefix, footerPattern: `${config.name} Footer` }, null, 2) + "\n",
+    JSON.stringify({ site: config.name, prefix: config.theme.prefix, footerPattern: `${config.name} Footer`, uploads: config.theme.uploads }, null, 2) + "\n",
   );
 
   // 3b. Site CSS for the Kadence markup (css.ts), in the "site" layer so Kadence settings win over it.
@@ -339,7 +333,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     // Astra header (inc/class-brand.php): menu + mega menus, Customizer settings, logo, and the site's header CSS.
     if (h.menu.length) {
       const megas = Object.fromEntries(Object.entries(h.megas).map(([k, m]) => [k, { title: m.title, className: m.className }]));
-      writeFileSync(join(hdir, "menu.json"), JSON.stringify({ menu: h.menu, megas, linkClass: h.linkClass ?? "", activeClass: "on" }, null, 1) + "\n");
+      writeFileSync(join(hdir, "menu.json"), JSON.stringify({ menu: h.menu, megas, linkClass: h.linkClass ?? "", activeClass: "on", old: config.theme.oldMenuItems }, null, 1) + "\n");
       mkdirSync(join(pdir, "mega"), { recursive: true });
       for (const [k, m] of Object.entries(h.megas)) writeFileSync(join(pdir, "mega", `${k}.html`), m.code);
     }
@@ -360,7 +354,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
       const sdir = join(pdir, "shared");
       mkdirSync(sdir, { recursive: true });
       for (const [k, x] of Object.entries(kadence.shared)) writeFileSync(join(sdir, `${k}.html`), x.code);
-      writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages }])), null, 1) + "\n");
+      writeFileSync(join(stage, "data", "shared.json"), JSON.stringify(Object.fromEntries(Object.entries(kadence.shared).map(([k, x]) => [k, { title: x.title, pages: x.pages, page: x.page }])), null, 1) + "\n");
     }
     normalizeAssets(site, stage, pages, shared, config.theme.oneSiteFile);
     const sp = config.theme.singlePost;
@@ -426,16 +420,19 @@ export function writeImport(site: string, dataDir: string) {
   const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8")) as {
     site: string;
     pages: { slug: string; title: string; file: string; frontPage?: boolean }[];
+    products?: { title: string; file: string }[];
   };
   const pages = manifest.pages
     .filter((p) => existsSync(join(DIST, site, p.file)))
     .map((p) => ({ slug: p.slug, title: p.title, ...(p.frontPage ? { front: true } : {}), content: readFileSync(join(DIST, site, p.file), "utf8") }));
+  // Product descriptions, by the product's slug: replaced on request only (inc/import.php "products").
+  const products = (manifest.products ?? []).map((p) => ({ slug: basename(p.file, ".html"), title: p.title, content: readFileSync(join(DIST, site, p.file), "utf8") }));
   // Block code of the footer, mega menus, shared sections and hand-made insert patterns: in the import file only
   // (their source is theme/kadence-code/<site>/patterns/, not the theme).
   data.patterns = readPatterns(site);
   const version = /^Version:\s*(\S+)/m.exec(readFileSync(join(THEME, "style.css"), "utf8"))?.[1] ?? "";
   const file = join(DIST, site, `${site}-import.json.gz`);
-  const json = JSON.stringify({ format: "astra-child-import", site, label: manifest.site, version, data, pages });
+  const json = JSON.stringify({ format: "astra-child-import", site, label: manifest.site, version, data, pages, ...(products.length && { products }) });
   writeFileSync(file, gzipSync(new TextEncoder().encode(json), { level: 9 }));
   log.ok(`${relative(ROOT, file)} (${(statSync(file).size / 1024).toFixed(0)} KB: settings + ${pages.length} pages) → Customize → Website Brand → Import`);
   return file;

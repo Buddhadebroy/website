@@ -403,7 +403,15 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   await closeBrowser();
   // Sections that are the same on several pages: one synced pattern each (shared.ts), unless the site keeps them as
   // normal blocks in every page (theme.shareSections: false), so their text is edited in the page itself.
-  const { pages: finalCodes, shared } = config.theme.shareSections === false ? { pages: new Map(codes), shared: {} as ReturnType<typeof shareSections>["shared"] } : shareSections(codes, prefix);
+  // Pages that are products: their own code first (prices from the shop …), so what is shared is what the shop shows.
+  for (const [key, slug] of Object.entries(config.theme.products?.pages ?? {})) {
+    const code = codes.get(key)!;
+    // Prices on the page: sample plans for a new product in the local WordPress (tools/dev/fixtures/products.php).
+    pages.find((p) => p.key === key)!.prices = [...code.matchAll(/<b>\$(\d+)<\/b>/g)].map((m) => m[1]);
+    codes.set(key, config.theme.products!.code(code, slug));
+  }
+  const share = config.theme.shareSections;
+  const { pages: finalCodes, shared } = share === false ? { pages: new Map(codes), shared: {} as ReturnType<typeof shareSections>["shared"] } : shareSections(codes, prefix, typeof share === "object" ? share.parts : undefined);
   if (singleEnd) shared["single-post-end"] = { title: "Blog post end", pages: [singleKey], code: singleEnd };
   // Colours that are the site's main colours: Astra's global colours (palette.ts), like the demo pages.
   const palette = sitePalette(cssSources);

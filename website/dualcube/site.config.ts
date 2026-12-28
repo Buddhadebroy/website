@@ -201,8 +201,41 @@ export default defineSite({
   theme: {
     prefix: "dc",
     primaryButton: "btn-p",
-    // Same design, but each page has its own questions, prices and steps: they stay in their page.
-    shareSections: false,
+    // A section that is the same on two or more pages is one synced pattern; each page's own questions, prices and steps
+    // stay in the page. Also these parts inside a section:
+    shareSections: {
+      parts: {
+        "hm-trust-in": "Customer logos",
+        "p5-nums": "DualCube in numbers",
+        "p5-cost": "What does it cost?",
+        "pg-rv": "Plugin reviews",
+        "ec-incl": "What DualCube does for you",
+        "ec-facts": "Educube facts",
+        "mz-plans": "Price cards",
+      },
+    },
+    // The live header's menu from before this website: "All solutions, Services, Resources".
+    oldMenuItems: ["All solutions", "Our solutions", "Solutions"],
+    // Already in the live Media Library (checked 2026-12-28); only dualcube-brands-moowoodle.png was not.
+    uploads: {
+      "dualcube-logo-logo.png": "2023/01/DualCube-1color-scaled.png",
+      "dualcube-inline-c87156c4.png": "2023/01/DualCube-1color-scaled.png",
+      "dualcube-logo-favicon.png": "2023/01/cropped-DualCube-Final-Fav-icon-192x192.png",
+      "dualcube-inline-61a0cb29.png": "2023/01/cropped-DualCube-Final-Fav-icon-192x192.png",
+      "dualcube-inline-96aaaf66.png": "2023/01/cropped-DualCube-Final-Fav-icon-192x192.png",
+      "dualcube-clients-aracy.png": "2026/07/logo-2-1.png",
+      "dualcube-inline-e3d7d12c.png": "2026/07/logo-2-1.png",
+      "dualcube-clients-australian-institute-of-accreditation.png": "2026/07/logo-3-1.png",
+      "dualcube-inline-ac8c7cf5.png": "2026/07/logo-3-1.png",
+      "dualcube-clients-edutony.png": "2026/07/logo-4-1.png",
+      "dualcube-inline-d7766897.png": "2026/07/logo-4-1.png",
+      "dualcube-clients-club-argentino-del-estomago-y-duodeno.png": "2026/07/logo-6-1.png",
+      "dualcube-inline-e1bf06f1.png": "2026/07/logo-6-1.png",
+      "dualcube-clients-formacaonline.png": "2026/07/logo-7-1.png",
+      "dualcube-inline-cad468c4.png": "2026/07/logo-7-1.png",
+      "dualcube-clients-child-australia.png": "2026/07/logo-8-1.png",
+      "dualcube-inline-532a5081.png": "2026/07/logo-8-1.png",
+    },
     deviceGaps: true,
     phoneHeader: { button: true, menu: "dropdown" },
     products: { pages: PRODUCTS, code: productCode },
