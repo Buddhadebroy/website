@@ -12,9 +12,11 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 ## Design
 - Same family as the MultiVendorX, Notifima and Vulo sites: light page, floating white header, large centred headline with
   a coloured last line, product UI as the pictures.
-- Idea: one company, three brands. The logo's blue, green and orange become three light ribbons (canvas) that run from the
-  TechMonastic logo to each brand's card. When a light arrives, that card does its next step. In the footer the three
-  ribbons meet at the logo.
+- Hero picture: a team plans, designs, develops and grows a website in a 14 second loop. The timing is in `data-` attributes
+  in `src/pages/home.html`; the script plays them. Without the script or with reduced motion the finished site shows.
+- Services: three large tiles show the work (one page on three screens, plugins that dock into Moodle, a website that climbs
+  in search), and four small tiles come from the live Services page.
+- Footer: contact details in large type, and the logo's three people wave from behind the full-width name.
 - Our brands: one flat row of three panels; pointing at, pressing or linking to a panel opens it. On tablets and phones
   all three are open. Colours follow each brand: MultiVendorX blue, DualCube orange, The Grey Parrots green.
 - Colours: `--blue` is the one accent for buttons and links; the logo's green and orange are only used in pictures.
@@ -23,7 +25,7 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 
 ## Files
 - `assets/css/techmonastic.css` all styles
-- `assets/js/techmonastic.js` mobile menu, ribbons, hero cards, reveals, office status (Kolkata time), footer year
+- `assets/js/techmonastic.js` mobile menu, hero film, brand panels, reveals, office status (Kolkata time), footer year
 - `assets/img/logo/` the logo from techmonastic.com; `brands/`, `partners/`, `people/` other images
 - `src/header.html`, `src/footer.html` shared parts; `src/pages/home.html` the page body; `src/pages/home.page.json`
   its title and description

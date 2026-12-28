@@ -74,7 +74,7 @@ ${ctx.read("footer.html")}
   },
 
   // Illustrations that become their own blocks when the theme is built.
-  graphics: [".hero-art", ".brand-art", ".mini"],
+  graphics: [".hero-art", ".brand-art", ".tile-art", ".ftr-name"],
 
   theme: {
     prefix: "tm",
