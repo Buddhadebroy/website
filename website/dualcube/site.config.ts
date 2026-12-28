@@ -180,10 +180,13 @@ export default defineSite({
       .replace(/src="data:image\/png;base64,[^"]+"( alt="DualCube" width="2560" height="515")/g, 'src="assets/img/logo/logo.png"$1')
       // The contact form's Back / Next steps: only for the website's own form (WordPress shows a VuloForm form).
       .replace("d.querySelectorAll('.fm').forEach(", "d.querySelectorAll('.fm:has([data-back])').forEach(")
+      // … the same for the support form's steps …
+      .replace("getElementById('sp-form');if(!f)return;", "getElementById('sp-form');if(!f||!f.querySelector('.sp-pane'))return;")
       // … and the step names above it, also on the support page.
       .replace(/<(div|ol) class="(?:fm|sp)-steps"[^>]*>[\s\S]*?<\/\1>/, "");
     html = quoteForm(html)
-      // The website's "this preview form is not connected yet" notes: the VuloForm forms are.
+      // The website's "this preview form is not connected yet" notes, and the form's own submit script that shows them: the VuloForm forms are.
+      .replace(/(<form\b[^>]*?) onsubmit="[^"]*"/g, "$1")
       .replace(/<p class="(?:fm|sp)-note"[\s\S]*?<\/p>/g, "")
       // The page's scope class (.pg …) is on <main>. In WordPress <main> is Astra's: <body> carries it.
       .replace(/<body>([\s\S]*?)<main id="top" class="([^"]+)">/, '<body class="$2">$1<main id="top">');
@@ -198,9 +201,15 @@ export default defineSite({
   // planners, the plugin catalogue with its search and filters).
   graphics: [".qf-plan", ".ec-g", ".hx", ".hz", "[id=plan]", ".mz-pt", ".mz-bar", ".ap-search", ".ap-filters", ".ap-bar", ".ap-grid"],
 
+  // The blog page's list: the theme's Blog Archive block, so new posts appear by themselves (as on the live site since 2026-12-28).
+  posts: { blog: [".tp-posts"] },
+
   theme: {
     prefix: "dc",
     primaryButton: "btn-p",
+    // The VuloForm forms on dualcube.com (the user's list, 2026-12-28): 1 quote, 2 get-support,
+    // 3 have-an-lms-challenge-lets-talk-it-through, 4 refund-form, 5 faq.
+    forms: { "get-a-quote": 1, support: 2, "contact-us": 3, "refund-request": 4, faqs: 5 },
     // A section that is the same on two or more pages is one synced pattern; each page's own questions, prices and steps
     // stay in the page. Also these parts inside a section:
     shareSections: {

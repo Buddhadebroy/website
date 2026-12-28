@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 12:19 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 13:49 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -135,9 +135,11 @@ Every form is a **VuloForm** form: no other form plugin and no form CSS of the w
 
 | Where | VuloForm blocks | Form |
 |---|---|---|
-| Contact DualCube | 1 | choose in the sidebar |
-| Get a Fixed Quote for Your LMS Project | 1 | choose in the sidebar |
-| Support for DualCube products | 1 | choose in the sidebar |
+| Contact DualCube | 1 | `[vuloform id="3"]` |
+| Frequently asked questions | 1 | `[vuloform id="5"]` |
+| Get a Fixed Quote for Your LMS Project | 1 | `[vuloform id="1"]` |
+| Request a refund | 1 | `[vuloform id="4"]` |
+| Support for DualCube products | 1 | `[vuloform id="2"]` |
 
 ## 9. Pages, one by one
 For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.
@@ -162,7 +164,7 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 12 | eLearning Solution for Course Creators | `educube-academy` | `educube-academy.html` | 10 | 17 |
 | 13 | Educube Campus | `educube-campus` | `educube-campus.html` | 10 | 19 |
 | 14 | eLearning Solution for Companies | `educube-corporate-learning` | `educube-corporate-learning.html` | 10 | 17 |
-| 15 | Frequently asked questions | `faqs` | `faqs.html` | 3 | 0 |
+| 15 | Frequently asked questions | `faqs` | `faqs.html` | 4 | 0 |
 | 16 | Get a Fixed Quote for Your LMS Project | `get-a-quote` | `get-a-quote.html` | 4 | 2 |
 | 17 | LMS for Government, Built and Run for You | `government` | `government.html` | 13 | 8 |
 | 18 | Healthcare Training LMS, Built and Run for You | `healthcare` | `healthcare.html` | 13 | 8 |
@@ -177,9 +179,9 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 27 | Moodle Plugin Development | `plugin-development-for-moodle` | `plugin-development-for-moodle.html` | 8 | 1 |
 | 28 | Privacy policy | `privacy-policy` | `privacy-policy.html` | 25 | 0 |
 | 29 | Refund policy | `refund-policy` | `refund-policy.html` | 8 | 0 |
-| 30 | Request a refund | `refund-request` | `refund-request.html` | 2 | 0 |
-| 31 | Services and engagement rates | `service-rates` | `service-rates.html` | 34 | 0 |
-| 32 | All solutions | `solutions` | `solutions.html` | 9 | 0 |
+| 30 | Request a refund | `refund-request` | `refund-request.html` | 3 | 0 |
+| 31 | Services and engagement rates | `service-rates` | `service-rates.html` | 5 | 0 |
+| 32 | All solutions | `solutions` | `solutions.html` | 7 | 0 |
 | 33 | Support policy | `support-policy` | `support-policy.html` | 10 | 0 |
 | 34 | Support for DualCube products | `support` | `support.html` | 7 | 2 |
 | 35 | LMS Technical Consulting | `technical-consulting` | `technical-consulting.html` | 8 | 1 |
@@ -257,7 +259,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Notes from the eLearning trenches | `pg-sec tp-hero` | – | yes |
-| 2 | Online learning has changed dramatically. Learners now expec | `pg-sec soft` | – | – |
+| 2 | – | `pg-sec soft` | – | – |
 | 3 | Questions educators ask us first. | `pg-sec` | – | yes |
 | 4 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
@@ -402,7 +404,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 |---|---|---|---|---|
 | 1 | Frequent Questions | `pg-sec tp-hero` | – | yes |
 | 2 | – | `pg-sec soft` | – | – |
-| 3 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
+| 3 | Can’t find yours? Ask us. | `pg-sec` | – | yes |
+| 4 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### Get a Fixed Quote for Your LMS Project (`get-a-quote`)
 
@@ -603,7 +606,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
 | 1 | Request a refund | `pg-sec tp-hero` | – | yes |
-| 2 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
+| 2 | Tell us what happened. We’ll review it. | `pg-sec soft` | – | yes |
+| 3 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Services and engagement rates (`service-rates`)
 
@@ -612,37 +616,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 1 | Engineering standard-setting eLearning ecosystems. | `pg-sec tp-hero` | – | yes |
 | 2 | Why Transparent Pricing? | `pg-sec soft` | – | yes |
 | 3 | Choose Your Engagement Model | `pg-sec` | – | yes |
-| 4 | $120 /hour | `pg-sec soft` | – | yes |
-| 5 | Flexible /resource | `pg-sec` | – | yes |
-| 6 | Compare Plans in Detail | `pg-sec soft` | – | yes |
-| 7 | $**** | `pg-sec` | – | yes |
-| 8 | /hour | `pg-sec soft` | – | yes |
-| 9 | $**** | `pg-sec` | – | yes |
-| 10 | /hour | `pg-sec soft` | – | yes |
-| 11 | $**** | `pg-sec` | – | yes |
-| 12 | /hour | `pg-sec soft` | – | yes |
-| 13 | $**** | `pg-sec` | – | yes |
-| 14 | /hour | `pg-sec soft` | – | yes |
-| 15 | $**** | `pg-sec` | – | yes |
-| 16 | /hour | `pg-sec soft` | – | yes |
-| 17 | $**** | `pg-sec` | – | yes |
-| 18 | /hour | `pg-sec soft` | – | yes |
-| 19 | $**** | `pg-sec` | – | yes |
-| 20 | /hour | `pg-sec soft` | – | yes |
-| 21 | $**** | `pg-sec` | – | yes |
-| 22 | /hour | `pg-sec soft` | – | yes |
-| 23 | $**** | `pg-sec` | – | yes |
-| 24 | /hour | `pg-sec soft` | – | yes |
-| 25 | $**** | `pg-sec` | – | yes |
-| 26 | /hour | `pg-sec soft` | – | yes |
-| 27 | Our Process Pathway | `pg-sec` | – | yes |
-| 28 | Phase 1 | `pg-sec soft` | – | yes |
-| 29 | Phase 2 | `pg-sec` | – | yes |
-| 30 | Phase 3 | `pg-sec soft` | – | yes |
-| 31 | Phase 4 | `pg-sec` | – | yes |
-| 32 | Phase 5 | `pg-sec soft` | – | yes |
-| 33 | Phase 6 | `pg-sec` | – | yes |
-| 34 | Questions? We are here to help. | `pg-end` | – | yes |
+| 4 | Our Process Pathway | `pg-sec soft` | – | yes |
+| 5 | Questions? We are here to help. | `pg-end` | – | yes |
 
 ### All solutions (`solutions`)
 
@@ -653,10 +628,8 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 3 | Three platforms. Three different problems. | `pg-sec` | – | yes |
 | 4 | Your platform, not a stock template with your logo on it. | `pg-sec soft` | – | yes |
 | 5 | Plugins running on thousands of Moodle sites today. | `pg-sec` | – | yes |
-| 6 | $99 /year | `pg-sec soft` | – | yes |
-| 7 | $199 /year | `pg-sec` | – | yes |
-| 8 | Questions educators ask us first. | `pg-sec soft` | – | yes |
-| 9 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
+| 6 | Questions educators ask us first. | `pg-sec soft` | – | yes |
+| 7 | ↺ shared pattern: **See what your platform is missing** (edit in Appearance → Patterns) | – | – | – |
 
 ### Support policy (`support-policy`)
 

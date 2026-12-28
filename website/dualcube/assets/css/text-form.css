@@ -1,0 +1,27 @@
+/* A form in a card, with notes beside it (refund request) or on its own (FAQs) */
+.tp-req{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:24px;align-items:start}
+.tp-form{padding:30px;border-radius:24px;background:#fff;border:1px solid rgba(15,23,42,.1)}
+.tp-ask{max-width:720px;margin:0 auto}
+.tp-form label{display:block;margin-top:16px;font-size:14px;font-weight:700;color:#0f172a}
+.tp-form input[type=text],.tp-form input[type=email],.tp-form input[type=file],.tp-form textarea{display:block;width:100%;margin-top:7px;padding:12px 14px;border-radius:12px;border:1px solid #d7dde6;font:inherit;font-weight:500;color:#0f172a;background:#fff}
+.tp-form input:focus,.tp-form textarea:focus{outline:none;border-color:#ff6c30;box-shadow:0 0 0 4px rgba(255,108,48,.15)}
+.tp-form small{display:block;margin-top:6px;font-size:13px;font-weight:500;color:#5b6578}
+.tp-form fieldset{margin:20px 0 0;padding:0;border:0;min-width:0}
+.tp-form legend{padding:0;font-size:14px;font-weight:700;color:#0f172a}
+.tp-form .btn{margin-top:24px;cursor:pointer;font:inherit;font-weight:600}
+.tp-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.tp-row label:first-child,.tp-row label+label{margin-top:0}
+.tp-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
+.tp-form .tp-chip{position:relative;margin:0;cursor:pointer}
+.tp-chip input{position:absolute;opacity:0;pointer-events:none}
+.tp-chip span{display:block;padding:9px 14px;border-radius:12px;border:1px solid #e0e5ec;font-weight:600;color:#364151;transition:border-color .15s,background .15s}
+.tp-chip input:checked+span{border-color:#ff6c30;background:#fff4ee;color:#c2410c}
+.tp-chip input:focus-visible+span{outline:3px solid #ff6c30;outline-offset:2px}
+.tp-form .sp-note{margin:18px 0 0;padding:12px 14px;border-radius:12px;background:#fff4ee;font-size:14px;color:#8a3412}
+.tp-side{display:grid;gap:16px}
+.tp-note{padding:26px;border-radius:22px;background:#fff;border:1px solid rgba(15,23,42,.1)}
+.tp-note h3{margin:0 0 12px;font-size:18px;font-weight:700;color:#0f172a}
+.tp-note p{margin:0;font-size:15.5px;line-height:1.6;color:#364151}
+.tp-note a{color:#c2410c;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+@media (max-width:960px){.tp-req{grid-template-columns:1fr}}
+@media (max-width:640px){.tp-form{padding:22px 18px}.tp-row{grid-template-columns:1fr;gap:0}.tp-row label+label{margin-top:16px}}
