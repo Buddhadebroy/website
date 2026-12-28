@@ -53,12 +53,17 @@
     var hold = function () { if (since) { left = Math.max(400, left - (Date.now() - since)); since = 0; } };
     var next = function () { left = HOLD; since = 0; show(+stage.getAttribute("data-scene") % 4 + 1); run(); };
     steps.forEach(function (b) { b.addEventListener("click", function () { auto = false; run(); show(+b.getAttribute("data-to")); }); });
-    stage.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; hold(); run(); } });
-    stage.addEventListener("pointerleave", function () { if (over) { over = false; run(); } });
+    var scene = stage.querySelector(".scene");
+    scene.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; hold(); run(); } });
+    scene.addEventListener("pointerleave", function () { if (over) { over = false; run(); } });
+    /* the things on the table shift a little with the pointer */
+    if (!still && window.matchMedia("(hover: hover) and (min-width: 1081px)").matches) stage.addEventListener("pointermove", function (e) {
+      scene.style.setProperty("--px", (e.clientX / window.innerWidth * 2 - 1).toFixed(2));
+    }, { passive: true });
     if (canWatch) new IntersectionObserver(function (es) {
       var now = es[es.length - 1].isIntersecting;
       if (now !== seen) { if (!now) hold(); seen = now; run(); }
-    }, { threshold: .25 }).observe(stage);
+    }, { threshold: .25 }).observe(scene);
     show(1);
     run();
   }

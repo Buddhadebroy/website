@@ -1,7 +1,7 @@
 import { readFileSync, readdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import postcss from "postcss";
+import postcss, { type Rule } from "postcss";
 import { defineSite, type Page } from "../../tools/lib/types.ts";
 
 /**
@@ -29,6 +29,42 @@ const unbody = (selector: string) => {
   return m ? m[1].replace(/(\.[\w-]+)(?!.*\.[\w-])/s, "$1$1") : selector;
 };
 
+/**
+ * The header's own rules from the pages' shared stylesheet, as a first <style> on every page: so they are in
+ * css/site.css, which WordPress also loads where there is no converted page (blog post, shop, My Account, search).
+ * Without them the menu's panels are open there. On the converted pages the same rules follow again.
+ */
+const HEADER_CSS = (() => {
+  const root = postcss.parse(readFileSync(join(DIR, "assets/css/educube.css"), "utf8"));
+  const own = /^\.(?:site-head|head-in|head-cta|head-quote|logo|nav|nv|mm|mnav)(?!\w)/;
+  const vars: Rule[] = [];
+  root.walkComments((c) => void c.remove());
+  root.walkRules((r) => {
+    if (r.selector === ":root") return void vars.push(r);
+    const mine = r.selectors.filter((x) => own.test(x.trim()));
+    if (mine.length) r.selectors = mine;
+    else r.remove();
+  });
+  root.walkAtRules((a) => {
+    if (!a.nodes?.length) a.remove();
+  });
+  // Only the variables these rules use, also through another variable.
+  const used = new Set<string>();
+  const note = (text: string) => [...text.matchAll(/var\((--[\w-]+)/g)].forEach((m) => used.add(m[1]));
+  root.walkDecls((d) => {
+    if (!d.prop.startsWith("--")) note(d.value);
+  });
+  for (let size = -1; size !== used.size; ) {
+    size = used.size;
+    vars.forEach((r) => r.walkDecls((d) => void (used.has(d.prop) && note(d.value))));
+  }
+  vars.forEach((r) => {
+    r.walkDecls((d) => void (used.has(d.prop) || d.remove()));
+    if (!r.nodes.length) r.remove();
+  });
+  return `/* Header on every page */\n${root.toString().trim()}`;
+})();
+
 /** The brand sheet (logo, colours, font) is not a page of the website. */
 const NOT_PAGES = ["brand.html"];
 
@@ -36,6 +72,67 @@ const PAGES: Page[] = readdirSync(DIR)
   .filter((f) => f.endsWith(".html") && !NOT_PAGES.includes(f))
   .sort()
   .map((file) => ({ file, src: file.replace(/\.html$/, ""), title: "", desc: "", nav: "" }));
+
+/** The five plugins sold in the shop: page → product. Their pages are also the products' descriptions. */
+const PRODUCTS: Record<string, string> = {
+  "moowoodle-pro": "moowoodle-pro",
+  "learncommerce-pro": "learncommerce-pro",
+  "stripe-payment-pro": "moodle-stripe-payment-pro",
+  "stripe-payment-gateway": "moodle-stripe-payment-gateway",
+  "paypal-payment-gateway": "moodle-paypal-payment-gateway",
+};
+
+/**
+ * A page as a product description: the plan picker with its Buy Now button and the price bar are printed by
+ * [variation_display] from the product's variations (brands/dualcube/inc/shortcodes.php). The price cards' buttons get
+ * their plan's cart link from the page's script; without it they go to the picker.
+ */
+function productCode(code: string, slug: string): string {
+  const picker = /<!-- wp:dualcube\/graphic [^\n]*\/-->\s*<!-- wp:kadence\/advancedbtn [^\n]*-->\n[^\n]*"className":"btn mz-buynow"[^\n]*\n<!-- \/wp:kadence\/advancedbtn -->/;
+  const bar = /\s*<!-- wp:dualcube\/graphic [^\n]*\/-->\s*$/;
+  if (!picker.test(code) || !bar.test(code)) throw new Error(`dualcube: no plan picker or price bar in the page of ${slug}`);
+  return code
+    .replace(picker, "<!-- wp:shortcode -->\n[variation_display]\n<!-- /wp:shortcode -->")
+    .replace(bar, "\n")
+    .replaceAll(`https://dualcube.com/product/${slug}/`, "#buy");
+}
+
+/**
+ * The quote form in WordPress: a VuloForm form in the website's card (its header, the plan carried over from a service
+ * page, the privacy note). The page's script does there what the website's own does: the choices get their icons, and a
+ * plan in the address (?service=…&key=value) is shown in the card, ticked in the form and written into its text field.
+ */
+function quoteForm(html: string): string {
+  const form = /<form class="pq qf" id="quote"[\s\S]*?<\/form>/.exec(html)?.[0];
+  if (!form) return html;
+  const icons = Object.fromEntries(
+    [...form.matchAll(/<button type="button" data-v="([^"]+)"[^>]*>(<svg[\s\S]*?<\/svg>|<span class="qf-ec"[^>]*>E<\/span>)([^<]+)<\/button>/g)].map((m) => [m[3], [m[1], m[2]]]),
+  );
+  const own = form
+    .replace('<div class="qf-body">', "")
+    .replace(/<\/div>\s*<div class="qf-done"[\s\S]*(?=<\/form>)/, "")
+    .replace(/<div class="pq-cta">[\s\S]*?<small>or (<a [\s\S]*?<\/a>)<\/small><\/div>\s*<p class="pq-nt">/, '<p class="pq-nt">Or $1. ');
+  const script = /(<script>\n\(function\(\)\{var f=document\.getElementById\('quote'\)[\s\S]*?),E=f\.elements;([\s\S]*?)if\(svc\|\|rows\.length\)\{[\s\S]*?<\/script>/;
+  if (own.includes("qf-done") || own.includes("pq-cta") || !script.test(html)) throw new Error("dualcube: the quote form changed; see quoteForm() in site.config.ts");
+  return html.replace(form, () => own).replace(script, (_, head: string, plan: string) => `${head};${plan}
+var IC=${JSON.stringify(icons)},ic=document.getElementById('qf-plan-ic');
+[].forEach.call(f.querySelectorAll('.vuloform-choice input[type=checkbox]'),function(c){var o=IC[c.value];if(!o)return;
+ c.insertAdjacentHTML('afterend',o[1]);
+ if(svc&&o[0].toLowerCase()===svc.toLowerCase()){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));ic.innerHTML=o[1]}});
+if(!svc&&!rows.length)return;
+document.getElementById('qf-plan').hidden=false;
+document.getElementById('qf-plan-svc').textContent=svc||'Your plan';
+fill(document.getElementById('qf-plan-rows'),rows);
+var ed=document.getElementById('qf-plan-edit');if(PAGE[svc])ed.href='../'+PAGE[svc].replace('.html','/')+'#plan';else ed.hidden=true;
+if(!ic.firstChild)ic.style.display='none';
+var t=f.querySelector('.vuloform textarea');
+if(t){t.value=(svc?'Service: '+svc+'\\n':'')+rows.map(function(r){return r[0]+': '+r[1]}).join('\\n')+'\\n\\n';t.dispatchEvent(new Event('input',{bubbles:true}))}
+})();
+</script>`);
+}
+
+/** The drawings' icon tiles (.hx-at, .bt-a) are in Graphic blocks: "li>span" there is no Kadence list. */
+const inDrawing = (selector: string) => (/\.(?:hx-at|bt-a) li\s*>\s*span/.test(selector) ? selector.replace(/li\s*>\s*span/, "li span") : selector);
 
 export default defineSite({
   name: "DualCube",
@@ -47,6 +144,7 @@ export default defineSite({
     const root = postcss.parse(source);
     root.walkRules((r) => {
       if (r.selector.includes("body ")) r.selectors = r.selectors.map(unbody);
+      if (/hx-at|bt-a/.test(r.selector)) r.selectors = r.selectors.map(inDrawing);
     });
     return root.toString();
   },
@@ -68,11 +166,12 @@ export default defineSite({
       .replace("d.querySelectorAll('.fm').forEach(", "d.querySelectorAll('.fm:has([data-back])').forEach(")
       // … and the step names above it, also on the support page.
       .replace(/<(div|ol) class="(?:fm|sp)-steps"[^>]*>[\s\S]*?<\/\1>/, "");
-    html = html
-      // The quote form is a VuloForm form in WordPress: its script has nothing to fill in there.
-      .replace("var f=document.getElementById('quote');if(!f)return;", "var f=document.getElementById('quote');if(!f||!f.elements)return;")
+    html = quoteForm(html)
+      // The website's "this preview form is not connected yet" notes: the VuloForm forms are.
+      .replace(/<p class="(?:fm|sp)-note"[\s\S]*?<\/p>/g, "")
       // The page's scope class (.pg …) is on <main>. In WordPress <main> is Astra's: <body> carries it.
       .replace(/<body>([\s\S]*?)<main id="top" class="([^"]+)">/, '<body class="$2">$1<main id="top">');
+    html = html.replace(/(?=<style\b|<link rel="stylesheet")/, () => `<style>${HEADER_CSS}</style>\n`);
     // The buy bar is after </main>, where the converter expects the footer: it belongs to its page.
     const bar = /<div class="mz-bar"[\s\S]*?\n<\/div>\n/.exec(html)?.[0];
     if (bar) html = html.replace(bar, "").replace("</main>", () => `${bar}</main>`);
@@ -81,7 +180,7 @@ export default defineSite({
 
   // One Graphic block each: product screens and drawings, and the parts the pages' scripts work on (plan pickers, quote
   // planners, the plugin catalogue with its search and filters).
-  graphics: [".ec-g", ".hx", ".hz", "[id=plan]", ".mz-pt", ".mz-bar", ".ap-search", ".ap-filters", ".ap-bar", ".ap-grid"],
+  graphics: [".qf-plan", ".ec-g", ".hx", ".hz", "[id=plan]", ".mz-pt", ".mz-bar", ".ap-search", ".ap-filters", ".ap-bar", ".ap-grid"],
 
   theme: {
     prefix: "dc",
@@ -90,5 +189,6 @@ export default defineSite({
     shareSections: false,
     deviceGaps: true,
     phoneHeader: { button: true, menu: "dropdown" },
+    products: { pages: PRODUCTS, code: productCode },
   },
 });

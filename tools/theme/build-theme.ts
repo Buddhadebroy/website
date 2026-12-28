@@ -29,6 +29,7 @@ import { DIST, ROOT, siteDir, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite, 
 import { log } from "../lib/log.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
+import type { SiteConfig } from "../lib/types.ts";
 import { iconSprite } from "../kadence/svg-store.ts";
 import { isMediaImage, mediaName } from "../kadence/rewrite.ts";
 import { Tokenizer } from "../kadence/tokens.ts";
@@ -194,6 +195,16 @@ function copyImages(site: string, inLibrary: Record<string, string> = {}) {
   log.ok(`${n} images → theme/kadence-code/${site}/images/ (upload in Media → Add New)`);
 }
 
+/** The product descriptions (site.config theme.products): theme/kadence-code/<site>/products/<slug>.html. */
+function writeProducts(site: string, products: SiteConfig["theme"]["products"]) {
+  if (!products) return;
+  const out = join(DIST, site, "products");
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  for (const [key, slug] of Object.entries(products.pages)) writeFileSync(join(out, `${slug}.html`), products.code(readFileSync(join(DIST, site, `${key}.html`), "utf8"), slug));
+  log.ok(`${Object.keys(products.pages).length} product descriptions → theme/kadence-code/${site}/products/`);
+}
+
 /**
  * Raise the last number of the theme's version (style.css "Version: 3.0.0" → 3.0.1), so every zip built gets a new
  * version and WordPress sees it as an update.
@@ -339,6 +350,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     const sp = config.theme.singlePost;
     singlePostAssets(site, stage, sp ? pageKey(sp.page) : "", (sp?.more ?? []).map(pageKey));
     tokenize(site, stage, pdir, kadence.palette, fontFiles, config.theme.primaryButton, [...(graphics?.defs.values() ?? [])]);
+    writeProducts(site, config.theme.products);
   }
 
   // 4. Into the theme: replace only this brand's generated files (assets/ is all generated). Its settings (data/)

@@ -263,58 +263,58 @@
 	--vf-btn-radius: 10px;
 }
 
-/* ---- DualCube: pill fields on a lavender fill, orange accent, radio choices as pills. */
+/* ---- DualCube: the website's forms: white fields, choices as chips, an orange gradient button, a bar per step. */
 .dualcube-site .vuloform-wrap {
-	--vf-gap: 20px;
-	--vf-label: #222;
-	--vf-label-size: 15px;
-	--vf-text: #222;
-	--vf-muted: #999;
-	--vf-font-size: 14px;
-	--vf-bg: #f3f3fd;
-	--vf-border: #d0d1ef;
-	--vf-radius: 22px;
-	--vf-pad: 9px 14px;
-	--vf-focus: #9999d9;
-	--vf-focus-ring: transparent;
-	--vf-accent: #fa7818;
-	--vf-accent-hover: #e9670b;
-	--vf-btn-radius: 30px;
-	--vf-btn-pad: 11px 25px;
-	--vf-required: #ed3333;
+	--vf-gap: 16px;
+	--vf-label: var(--ast-global-color-2);
+	--vf-label-size: 14px;
+	--vf-text: var(--ast-global-color-2);
+	--vf-muted: var(--ast-global-color-8);
+	--vf-font-size: 15px;
+	--vf-radius: 12px;
+	--vf-pad: 11px 14px;
+	--vf-focus: var(--ast-global-color-1);
+	--vf-accent: var(--ast-global-color-1);
+	--vf-accent-hover: var(--ast-global-color-1);
+	--vf-btn-radius: 10px;
+	--vf-btn-pad: 0 20px;
+	--vf-required: var(--ast-global-color-1);
 }
-.dualcube-site .vuloform-wrap .vuloform-fields { row-gap: 22px; }
-.dualcube-site .vuloform-wrap .vuloform-label { margin-bottom: 10px; }
-.dualcube-site .vuloform-wrap .vuloform-sublabel { margin: 5px 0 0; color: #666; }
-.dualcube-site .vuloform-wrap .vuloform-part { display: flex; flex-direction: column-reverse; }
-.dualcube-site .vuloform-wrap .vuloform-input { min-height: 40px; }
-.dualcube-site .vuloform-wrap .vuloform-input:focus { background-color: #fff; }
-.dualcube-site .vuloform-wrap .vuloform-description { display: none; }
-.dualcube-site .vuloform-wrap .vuloform-field--radio .vuloform-fieldset,
-.dualcube-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-fieldset { display: flex; flex-wrap: wrap; gap: 10px 12px; }
-.dualcube-site .vuloform-wrap .vuloform-field--radio .vuloform-label,
-.dualcube-site .vuloform-wrap .vuloform-field--checkboxes .vuloform-label { width: 100%; }
-.dualcube-site .vuloform-wrap .vuloform-choice {
-	justify-content: center;
-	min-height: 32px;
-	margin: 0;
-	padding: 5px 16px;
-	border: 1px solid #d0d1ef;
-	border-radius: 22px;
-	background: #fff;
-	color: #606060;
-	font-size: 14px;
-	transition: all .2s ease;
-}
+.dualcube-site .vuloform-wrap .vuloform-heading { margin: 0; font-size: 21px; font-weight: 700; line-height: 1.3; }
+.dualcube-site .vuloform-wrap .vuloform-label { margin-bottom: 7px; }
+.dualcube-site .vuloform-wrap .vuloform-label.vuloform-sr-only { margin: 0; }
+.dualcube-site .vuloform-wrap .vuloform-choice { position: relative; color: var(--ast-global-color-3); font-size: 14px; font-weight: 600; }
 .dualcube-site .vuloform-wrap .vuloform-choice input { position: absolute; width: 1px; height: 1px; opacity: 0; }
-.dualcube-site .vuloform-wrap .vuloform-choice:hover { border-color: #fa7818; }
-.dualcube-site .vuloform-wrap .vuloform-choice:has(input:checked) { border-color: #fa7818; background: #fff3e9; color: #e9680d; }
-.dualcube-site .vuloform-wrap .vuloform-choice:has(input:focus-visible) { outline: 2px solid #fa7818; outline-offset: 3px; }
-.dualcube-site .vuloform-wrap .vuloform-submit { min-width: 102px; font-size: 14px; font-weight: 600; border: 0; }
-.dualcube-site .vuloform-wrap .vuloform-submit:hover { transform: translateY(-1px); }
-@media (max-width: 600px) {
-	.dualcube-site .vuloform-wrap { --vf-gap: 20px; }
-	.dualcube-site .vuloform-wrap .vuloform-parts { gap: 12px; }
-	.dualcube-site .vuloform-wrap .vuloform-choice { padding: 6px 13px; font-size: 13px; }
-	.dualcube-site .vuloform-wrap textarea.vuloform-input { min-height: 110px; }
+.dualcube-site .vuloform-wrap .vuloform-choice:has(input:checked) { color: var(--ast-global-color-1); }
+.dualcube-site .vuloform-wrap .vuloform-choice:has(input:focus-visible) { outline: 2px solid var(--ast-global-color-1); outline-offset: 2px; }
+.dualcube-site .vuloform-wrap .vuloform-actions { margin-top: 24px; }
+.dualcube-site .vuloform-wrap .vuloform-button {
+	min-height: 44px;
+	border: 0;
+	background: linear-gradient(120deg, var(--kit-color-1, var(--ast-global-color-1)), color-mix(in srgb, var(--kit-color-1, var(--ast-global-color-1)) 55%, var(--kit-color-31, var(--ast-global-color-1))));
+	box-shadow: 0 10px 24px -10px color-mix(in srgb, var(--kit-color-1, var(--ast-global-color-1)) 70%, transparent);
+	font-size: 15px;
+	font-weight: 600;
 }
+.dualcube-site .vuloform-wrap .vuloform-button:hover { transform: translateY(-1px); }
+.dualcube-site .vuloform-wrap .vuloform-button--secondary { border: 1px solid var(--ast-global-color-2); background: var(--ast-global-color-4); box-shadow: none; color: var(--ast-global-color-2); }
+/* A form in steps: "Step 1 of 3" under one bar per step, Back on the left and Next on the right. */
+.dualcube-site .vuloform-progress--steps { display: flex; flex-direction: column-reverse; gap: 10px; margin: 0 0 24px; }
+.dualcube-site .vuloform-progress--steps .vuloform-progress-label { margin: 0; color: var(--ast-global-color-1); font-size: 13px; font-weight: 700; line-height: 1.4; }
+.dualcube-site .vuloform-progress--steps .vuloform-progress-steps { display: flex; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.dualcube-site .vuloform-progress--steps .vuloform-progress-steps li { flex: 1; width: auto; height: 4px; margin: 0; border-radius: 4px; background: var(--ast-global-color-7); list-style: none; }
+.dualcube-site .vuloform-progress--steps .vuloform-progress-steps li:is(.is-current, .is-done, .is-complete):not(#_), .dualcube-site .vuloform-progress--steps .vuloform-progress-steps li:has(~ .is-current) { background: var(--kit-color-1, var(--ast-global-color-1)); }
+.dualcube-site .vuloform-progress--steps ~ .vuloform-actions { justify-content: flex-end; }
+.dualcube-site .vuloform-progress--steps ~ .vuloform-actions .vuloform-prev { margin-right: auto; }
+@media (max-width: 600px) {
+	.dualcube-site .vuloform-wrap .vuloform-choice { padding: 8px 12px; font-size: 13.5px; }
+}
+/* Contact us: the step's question in the page's medium weight, round choices. */
+.dualcube-site .fm .vuloform-wrap .vuloform-heading { font-weight: 500; }
+.dualcube-site .fm .vuloform-wrap .vuloform-choice { border-radius: 99px; font-weight: 500; }
+/* Get a quote: the form under the card's header, choices with an icon (the page's script adds it). */
+.dualcube-site .qf .vuloform-wrap { margin-top: 18px; }
+.dualcube-site .qf .vuloform-wrap .vuloform-choices { gap: 8px; }
+.dualcube-site .qf .vuloform-wrap .vuloform-choice { gap: 7px; min-height: 38px; padding: 6px 12px; border-radius: 10px; font-size: 13.5px; font-weight: 700; }
+.dualcube-site .qf .vuloform-choice .qf-ec { display: grid; place-items: center; width: 18px; height: 18px; border-radius: 5px; background: var(--kit-color-1, var(--ast-global-color-1)); color: var(--ast-global-color-4); font-size: 11px; font-weight: 900; }
+.dualcube-site .qf .pq-nt a { white-space: nowrap; }

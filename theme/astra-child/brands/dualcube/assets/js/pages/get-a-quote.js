@@ -1,6 +1,6 @@
-/* js/inline-get-a-quote-f3a1.js */
-(function(){var f=document.getElementById('quote');if(!f||!f.elements)return;
-var LAB={"Custom LMS development": {"who": "Who learns", "connect": "Connect it to", "size": "How many learners"}, "AI learning platform": {"platform": "Your platform", "jobs": "What it should do", "who": "Who uses it"}, "LMS branding and UI design": {"platform": "Your platform", "areas": "What needs work", "assets": "Your brand"}, "Theme development for Moodle": {"start": "Start from", "pages": "Pages to design", "version": "Your Moodle"}, "Plugin development for Moodle": {"does": "What it should do", "who": "Who uses it", "version": "Your Moodle"}, "LMS migration and upgrades": {"from": "Moving from", "to": "Moving to", "keep": "What must come across"}, "Commerce integrations": {"store": "Your store", "what": "What you sell", "gateway": "Your gateway"}, "API development and integrations": {"lms": "Your LMS", "systems": "Connect it to", "what": "What should happen"}, "Technical consulting": {"need": "What you need", "platform": "Where you are", "size": "How many learners"}, "Payment gateway integration": {"platform": "Your platform", "gateway": "Your gateway", "pricing": "How you charge"}},PAGE={"Custom LMS development": "custom-lms-development.html", "AI learning platform": "ai-learning-platform.html", "LMS branding and UI design": "lms-branding-ui-design.html", "Theme development for Moodle": "theme-development-for-moodle.html", "Plugin development for Moodle": "plugin-development-for-moodle.html", "LMS migration and upgrades": "lms-migration-upgrades.html", "Commerce integrations": "commerce-integrations.html", "API development and integrations": "api-development-integrations.html", "Technical consulting": "technical-consulting.html", "Payment gateway integration": "payment-gateway-integration.html"},E=f.elements;
+/* js/inline-get-a-quote-cd6b.js */
+(function(){var f=document.getElementById('quote');if(!f)return;
+var LAB={"Custom LMS development": {"who": "Who learns", "connect": "Connect it to", "size": "How many learners"}, "AI learning platform": {"platform": "Your platform", "jobs": "What it should do", "who": "Who uses it"}, "LMS branding and UI design": {"platform": "Your platform", "areas": "What needs work", "assets": "Your brand"}, "Theme development for Moodle": {"start": "Start from", "pages": "Pages to design", "version": "Your Moodle"}, "Plugin development for Moodle": {"does": "What it should do", "who": "Who uses it", "version": "Your Moodle"}, "LMS migration and upgrades": {"from": "Moving from", "to": "Moving to", "keep": "What must come across"}, "Commerce integrations": {"store": "Your store", "what": "What you sell", "gateway": "Your gateway"}, "API development and integrations": {"lms": "Your LMS", "systems": "Connect it to", "what": "What should happen"}, "Technical consulting": {"need": "What you need", "platform": "Where you are", "size": "How many learners"}, "Payment gateway integration": {"platform": "Your platform", "gateway": "Your gateway", "pricing": "How you charge"}},PAGE={"Custom LMS development": "custom-lms-development.html", "AI learning platform": "ai-learning-platform.html", "LMS branding and UI design": "lms-branding-ui-design.html", "Theme development for Moodle": "theme-development-for-moodle.html", "Plugin development for Moodle": "plugin-development-for-moodle.html", "LMS migration and upgrades": "lms-migration-upgrades.html", "Commerce integrations": "commerce-integrations.html", "API development and integrations": "api-development-integrations.html", "Technical consulting": "technical-consulting.html", "Payment gateway integration": "payment-gateway-integration.html"};
 function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
 function list(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' and '+a[a.length-1]}
 function picked(g){return [].map.call(f.querySelectorAll('[data-g="'+g+'"] [aria-pressed="true"]'),function(b){return b.dataset.v})}
@@ -12,42 +12,19 @@ var KNOWN=LAB[svc];
 P.forEach(function(v,k){v=(v||'').trim();if(k==='service'||!v)return;
  if(KNOWN){if(!KNOWN[k])return}else if(/^(utm_|gclid$|fbclid$|msclkid$|ref$|_ga)/.test(k))return;
  rows.push([KNOWN?KNOWN[k]:cap(k.replace(/_/g,' ')),cap(v)])});
-if(svc||rows.length){
- document.getElementById('qf-plan').hidden=false;
- document.getElementById('qf-plan-svc').textContent=svc||'Your plan';
- fill(document.getElementById('qf-plan-rows'),rows);
- var ed=document.getElementById('qf-plan-edit');if(PAGE[svc])ed.href=PAGE[svc]+'#plan';else ed.hidden=true;
- E.plan.value=(svc?'Service: '+svc+'\n':'')+rows.map(function(r){return r[0]+': '+r[1]}).join('\n');
- document.getElementById('qf-dl').textContent='Anything else we should know?';E.details.placeholder='Deadlines, systems we haven’t covered, or anything else.';
- [].forEach.call(f.querySelectorAll('[data-g="services"] button'),function(b){if(b.dataset.v.toLowerCase()===svc.toLowerCase()){b.setAttribute('aria-pressed','true');
-  var i=b.querySelector('svg,.qf-ec');if(i)document.getElementById('qf-plan-ic').appendChild(i.cloneNode(true))}});
- if(!document.getElementById('qf-plan-ic').firstChild)document.getElementById('qf-plan-ic').style.display='none';
-}
-function err(id,on,el){var p=document.getElementById('err-'+id);if(p)p.hidden=!on;if(el)el.setAttribute('aria-invalid',on?'true':'false')}
-f.addEventListener('click',function(e){var b=e.target.closest('button[data-v]');if(!b)return;var g=b.closest('[data-g]');
- if(g.hasAttribute('data-single')){[].forEach.call(g.querySelectorAll('button[data-v]'),function(x){x.setAttribute('aria-pressed',x===b&&x.getAttribute('aria-pressed')!=='true'?'true':'false')})}
- else b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')==='true'?'false':'true');
- if(g.dataset.g==='services')err('svc',false)});
-function emailOk(){return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(E.email.value.trim())}
-E.first_name.addEventListener('input',function(){if(this.value.trim())err('first',false,this)});
-E.email.addEventListener('input',function(){if(emailOk())err('email',false,this)});
-E.details.addEventListener('input',function(){if(this.value.trim())err('det',false,this)});
-f.addEventListener('submit',function(e){e.preventDefault();if(E.website.value)return;
- var s=picked('services'),first=null;
- function chk(id,el,bad,focus){err(id,bad,el);if(bad&&!first)first=focus||el}
- chk('svc',null,!s.length,f.querySelector('[data-g="services"] button'));
- chk('det',E.details,s.length===1&&s[0]==='Something else'&&!E.details.value.trim());
- chk('first',E.first_name,!E.first_name.value.trim());
- chk('email',E.email,!emailOk());
- if(first){first.focus();return}
- E.services.value=s.join(', ');E.start.value=picked('start').join('');E.budget.value=picked('budget').join('');
- if(f.dataset.endpoint){f.action=f.dataset.endpoint;f.submit();return}
- var out=[['Services',list(s)]].concat(rows);
- if(E.start.value)out.push(['Start',E.start.value]);if(E.budget.value)out.push(['Budget',E.budget.value]);
- fill(document.getElementById('qf-done-rows'),out);
- document.getElementById('qf-done-h').textContent='Thanks, '+E.first_name.value.trim()+'. Your brief is with our team.';
- f.classList.add('is-sent');var d=document.getElementById('qf-done');d.hidden=false;d.focus();
- if(f.getBoundingClientRect().top<0)f.scrollIntoView({block:'start'})});
+
+var IC={"Custom LMS":["Custom LMS development","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 2 2 7l10 5 10-5z\"/><path d=\"m2 17 10 5 10-5M2 12l10 5 10-5\"/></svg>"],"Educube platform":["Educube platform","<span class=\"qf-ec\" aria-hidden=\"true\">E</span>"],"AI assistant":["AI learning platform","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M21 12a8 8 0 0 1-11.6 7.1L3 21l1.9-6.4A8 8 0 1 1 21 12z\"/></svg>"],"Branding and UI":["LMS branding and UI design","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M18.4 2.6a2 2 0 0 1 2.8 2.8L11 15.6 8.4 13z\"/><path d=\"M8 14c-2 0-4 1.5-4 4 0 1-1 2-2 2 1.5 1.5 4 2 6 1 2-1 2.5-3 2-4.5z\"/></svg>"],"Moodle theme":["Theme development for Moodle","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 3v18M12 3a9 9 0 0 1 0 18\" /></svg>"],"Moodle plugin":["Plugin development for Moodle","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 2v6M15 2v6M6 8h12v4a6 6 0 0 1-12 0zM12 18v4\"/></svg>"],"Migration or upgrade":["LMS migration and upgrades","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M8 3 4 7l4 4M4 7h16M16 21l4-4-4-4M20 17H4\"/></svg>"],"Payment gateway":["Payment gateway integration","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><rect x=\"2\" y=\"5\" width=\"20\" height=\"14\" rx=\"2\"/><path d=\"M2 10h20M6 15h4\"/></svg>"],"Course store":["Commerce integrations","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M3 9 5 4h14l2 5M4 9v11h16V9M3 9h18M9 20v-6h6v6\"/></svg>"],"APIs and integrations":["API development and integrations","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><circle cx=\"6\" cy=\"12\" r=\"3\"/><circle cx=\"18\" cy=\"6\" r=\"3\"/><circle cx=\"18\" cy=\"18\" r=\"3\"/><path d=\"m8.6 10.6 6.8-3.2M8.6 13.4l6.8 3.2\"/></svg>"],"Technical consulting":["Technical consulting","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M9 4 3 6v14l6-2 6 2 6-2V4l-6 2z\"/><path d=\"M9 4v14M15 6v14\"/></svg>"],"Hosting and support":["Hosting and support","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6z\"/><path d=\"m8.5 12 2.5 2.5 4.5-5\"/></svg>"],"Something else":["Something else","<svg viewBox=\"0 0 24 24\" width=\"16\" height=\"16\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.8\" stroke-linecap=\"round\" stroke-linejoin=\"round\"><path d=\"M4 5h16v11H9l-5 4z\"/><path d=\"M8 9h8M8 12h5\"/></svg>"]},ic=document.getElementById('qf-plan-ic');
+[].forEach.call(f.querySelectorAll('.vuloform-choice input[type=checkbox]'),function(c){var o=IC[c.value];if(!o)return;
+ c.insertAdjacentHTML('afterend',o[1]);
+ if(svc&&o[0].toLowerCase()===svc.toLowerCase()){c.checked=true;c.dispatchEvent(new Event('change',{bubbles:true}));ic.innerHTML=o[1]}});
+if(!svc&&!rows.length)return;
+document.getElementById('qf-plan').hidden=false;
+document.getElementById('qf-plan-svc').textContent=svc||'Your plan';
+fill(document.getElementById('qf-plan-rows'),rows);
+var ed=document.getElementById('qf-plan-edit');if(PAGE[svc])ed.href='../'+PAGE[svc].replace('.html','/')+'#plan';else ed.hidden=true;
+if(!ic.firstChild)ic.style.display='none';
+var t=f.querySelector('.vuloform textarea');
+if(t){t.value=(svc?'Service: '+svc+'\n':'')+rows.map(function(r){return r[0]+': '+r[1]}).join('\n')+'\n\n';t.dispatchEvent(new Event('input',{bubbles:true}))}
 })();
 
 ;

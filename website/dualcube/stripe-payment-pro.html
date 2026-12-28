@@ -2222,7 +2222,85 @@ body .nav .mx .mm-ic,body .nav .mx a:nth-of-type(even) .mm-ic{background:#fff4ec
 <script>
 (function(){var t=document.querySelectorAll('.mz-pt button');t.forEach(function(x){x.addEventListener('click',function(){t.forEach(function(y){y.setAttribute('aria-checked',y===x)})})})})();
 </script>
+<style>/* Sticky buy bar: a frosted strip at the bottom with one sliding plan highlight. It shows once the hero has scrolled out of view and hides while the hero is on screen */
+.mz-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:rgba(255,255,255,.86);-webkit-backdrop-filter:saturate(180%) blur(16px);backdrop-filter:saturate(180%) blur(16px);border-top:1px solid rgba(15,23,42,.08);box-shadow:0 -14px 34px -24px rgba(15,23,42,.35);transform:translateY(105%);visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility .4s}
+.mz-bar.on{transform:none;visibility:visible}
+body.mz-bar-on .site-foot{padding-bottom:112px}
+.mz-bar-in{display:flex;align-items:center;gap:28px;max-width:1180px;margin:0 auto;padding:12px 24px}
+.mz-bar-note{flex:1;min-width:0;margin:0;font-size:14px;line-height:1.4;color:#64748b}
+.mz-bar-note b{display:block;font-size:15px;font-weight:700;color:#0f172a}
+.mz-bar-pt{position:relative;display:flex;gap:4px;padding:4px;background:#eef1f5;border-radius:16px}
+.mz-bar-ind{position:absolute;top:4px;bottom:4px;left:0;width:0;border-radius:12px;background:linear-gradient(135deg,#ff6b2c,#ff8a3d);box-shadow:0 8px 18px -8px rgba(255,107,44,.85);transition:transform .4s cubic-bezier(.2,.8,.2,1),width .4s cubic-bezier(.2,.8,.2,1)}
+.mz-bar-pt button{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:116px;padding:8px 18px;font:inherit;text-align:center;color:#475569;background:none;border:0;border-radius:12px;cursor:pointer;transition:color .3s}
+.mz-bar-pt button:hover{color:#0f172a}
+.mz-bar-pt button[aria-checked="true"],.mz-bar-pt button[aria-checked="true"]:hover{color:#fff}
+.mz-bar-pt button:focus-visible{outline:2px solid #ff6b2c;outline-offset:2px}
+.mz-bar-pt .n{font-size:13px;font-weight:600;line-height:1.2}
+.mz-bar-pt .p{font-size:18px;font-weight:800;line-height:1.25;letter-spacing:-.02em}
+.mz-bar-pt .p small{font-size:12px;font-weight:600;letter-spacing:0;opacity:.8}
+.mz-bar .mz-buynow{flex:none;display:inline-flex;align-items:center;justify-content:center;gap:10px;height:52px;width:auto;margin-top:0;padding:0 24px;border-radius:14px;font-size:15px;font-weight:700;white-space:nowrap;background:#0f172a!important;border-color:#0f172a!important;color:#fff!important;box-shadow:0 14px 26px -14px rgba(15,23,42,.9);transition:background .2s,transform .2s}
+.mz-bar .mz-buynow:hover{background:#1e293b!important;border-color:#1e293b!important;transform:translateY(-1px)}
+.mz-bar .mz-buynow svg{width:16px;height:16px;flex:none;transition:transform .2s}
+.mz-bar .mz-buynow:hover svg{transform:translateX(3px)}
+@media (max-width:760px){
+  .mz-bar-in{gap:10px;padding:10px 12px}
+  .mz-bar-note{display:none}
+  .mz-bar-pt{flex:1;min-width:0}
+  .mz-bar-pt button{flex:1;min-width:0;padding:6px 4px;min-width:0}
+  .mz-bar-pt .n{font-size:12px}
+  .mz-bar-pt .p{font-size:15px}
+  .mz-bar-pt .p small{display:none}
+  .mz-bar .mz-buynow{height:48px;padding:0 16px;font-size:14px;gap:6px}
+  .mz-bar .mz-buynow svg{width:14px;height:14px}
+  body.mz-bar-on .site-foot{padding-bottom:100px}
+}
+</style>
+<script>
+document.addEventListener('DOMContentLoaded',function(){
+  var hero=document.getElementById('top-hero')||document.getElementById('buy'),bar=document.getElementById('mz-bar');
+  var heroOpts=[].slice.call(document.querySelectorAll('#buy button')),barOpts=[].slice.call(bar.querySelectorAll('.mz-bar-pt button'));
+  var ind=bar.querySelector('.mz-bar-ind'),cur=0;
+  var buy=[].slice.call(document.querySelectorAll('.mz-buynow')),cards=[].slice.call(document.querySelectorAll('.mz-plans .mz-pb'));
+  /* In the shop each plan has its own cart link (data-cart): Buy Now opens the selected plan, a price card its own */
+  function link(a,i){var u=heroOpts[i]&&heroOpts[i].getAttribute('data-cart');if(u)a.href=u}
+  /* Slide the highlight under the selected plan */
+  function place(){var b=barOpts[cur];ind.style.width=b.offsetWidth+'px';ind.style.transform='translateX('+b.offsetLeft+'px)'}
+  function pick(i){
+    cur=i;
+    heroOpts.forEach(function(b,j){b.setAttribute('aria-checked',j===i)});
+    barOpts.forEach(function(b,j){b.setAttribute('aria-checked',j===i)});
+    buy.forEach(function(a){link(a,i)});
+    place();
+  }
+  heroOpts.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+  barOpts.forEach(function(b,i){b.addEventListener('click',function(){pick(i)})});
+  /* Show the bar only after the whole hero has scrolled above the screen */
+  function check(){
+    var on=hero.getBoundingClientRect().bottom<=0;
+    bar.classList.toggle('on',on);
+    document.body.classList.toggle('mz-bar-on',on);
+  }
+  addEventListener('scroll',check,{passive:true});
+  addEventListener('resize',function(){check();place()});
+  cards.forEach(link);
+  pick(0);
+  check();
+});
+</script>
 </main>
+
+<div class="mz-bar" id="mz-bar" role="region" aria-label="Choose a plan and buy">
+  <div class="mz-bar-in">
+    <p class="mz-bar-note"><b>Every plan has every feature.</b>Pick how many sites you run.</p>
+    <div class="mz-bar-pt" role="radiogroup" aria-label="Choose a plan">
+      <span class="mz-bar-ind" aria-hidden="true"></span>
+      <button type="button" role="radio" aria-checked="true"><span class="n">1 site</span><span class="p">$99<small>/yr</small></span></button>
+      <button type="button" role="radio" aria-checked="false"><span class="n">3 sites</span><span class="p">$199<small>/yr</small></span></button>
+      <button type="button" role="radio" aria-checked="false"><span class="n">10 sites</span><span class="p">$299<small>/yr</small></span></button>
+    </div>
+    <a class="btn mz-buynow" href="https://dualcube.com/product/moodle-stripe-payment-pro/">Buy Now<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+  </div>
+</div>
 
 
 <footer class="site-foot">

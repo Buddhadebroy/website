@@ -768,15 +768,17 @@ final class Astra_Child_Brand {
 				$first = static function ( $family ) {
 					return trim( explode( ',', (string) $family )[0], "'\" " );
 				};
+				// Weights besides 400–800 that a brand's design uses (its functions.php).
+				$more  = array_map( 'strval', (array) apply_filters( 'astra_child_font_weights', array() ) );
 				$mine  = array_diff( array( $first( self::astra( 'body-font-family', '' ) ), $first( self::astra( 'headings-font-family', '' ) ) ), array( '', 'inherit' ) );
 				foreach ( (array) $fonts as $name => $font ) {
 					if ( in_array( $first( $name ), $mine, true ) ) {
-						$fonts[ $name ]['variants'] = array_values( array_unique( array_merge( array_map( 'strval', (array) ( $font['variants'] ?? array() ) ), array( '400', '500', '600', '700', '800' ) ) ) );
+						$fonts[ $name ]['variants'] = array_values( array_unique( array_merge( array_map( 'strval', (array) ( $font['variants'] ?? array() ) ), array( '400', '500', '600', '700', '800' ), $more ) ) );
 					}
 				}
 				// Astra keeps its downloaded font files until they are flushed: once after these fonts change, so the
 				// added weights are fetched (the same as Customize → Performance → Flush Local Font Files).
-				$sign = implode( '|', $mine ) . ':400-800';
+				$sign = implode( '|', $mine ) . ':400-800' . ( $more ? ',' . implode( ',', $more ) : '' );
 				if ( $mine && ! is_admin() && ! is_customize_preview() && get_option( 'astra_child_font_files' ) !== $sign ) {
 					update_option( 'astra_child_font_files', $sign );
 					if ( function_exists( 'astra_webfont_loader_instance' ) ) {

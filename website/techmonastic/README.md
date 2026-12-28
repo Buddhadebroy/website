@@ -12,9 +12,11 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 ## Design
 - White page, near-black type, one blue accent (`--blue`). Colour comes from pictures and real screens, not from coloured
   blocks. Type: Google Sans Flex, from Google Fonts. Colours and sizes are variables at the top of the CSS file.
-- Hero: an example pottery shop, "Juniper", grows in four steps. Launch (web development), Sell (MultiVendorX), Teach
-  (DualCube), Grow (The Grey Parrots). One picture frame moves through the four pages. It plays by itself, waits while the
-  pointer is on it, and stops when someone picks a step. The step is `data-scene` on `.stage`.
+- Hero: a sunlit room. The website of an example pottery shop, "Juniper", stands on a table with its real products around
+  it, and grows in four steps: Launch (web development), Sell (MultiVendorX), Teach (DualCube), Grow (The Grey Parrots).
+  A small card shows what happens in each step. It plays by itself, waits while the pointer is on it, and stops when
+  someone picks a step. The step is `data-scene` on `.stage`. `room.webp` is the empty room with the shadows; the mug, the
+  vase and the branches are layers on top of it (`room-mug`, `room-vase`, `room-stem`), placed with the unit `--m`.
 - Our brands: three large cards that stack while scrolling. Each shows the brand's real home page, moving slowly.
 - Services: a row of six cards to swipe or move with the arrow buttons.
 - Footer: contact details in large type and the full-width name.
@@ -23,7 +25,7 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 ## Pictures
 - `assets/img/studio/` the ceramics are original 3D renders made for this page (no stock photos), glazed in the logo's blue,
   green and orange. `src/studio/render.c` is the program that draws them (its scenes: hero, vase, mug, bowl, plates, moon,
-  bottle, wheel).
+  bottle, wheel, room, room-mug, room-vase, room-stem).
 - `assets/img/brands/<brand>-site.webp` screenshots of the home pages in `website/<brand>/`. Take them again when those
   pages change.
 

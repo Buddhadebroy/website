@@ -227,6 +227,20 @@ export function writeGuide(site: string): string {
     lines.push("");
   }
 
+  const productDir = join(out, "products");
+  const products = existsSync(productDir) ? readdirSync(productDir).filter((f) => f.endsWith(".html")) : [];
+  if (products.length) {
+    h2("Products (WooCommerce)");
+    lines.push("The single product page shows only the product's description, in the website's design (`brands/" + site + "/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.");
+    lines.push("");
+    lines.push("| Product slug | Code |");
+    lines.push("|---|---|");
+    for (const f of products) lines.push(`| \`${f.replace(/\.html$/, "")}\` | \`products/${f}\` |`);
+    lines.push("");
+    lines.push("`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.");
+    lines.push("");
+  }
+
   if (manifest.posts?.length) {
     h2("Blog posts");
     lines.push("Blog posts are not pages: the theme gives every post the blog post design (hero with category, date, reading time and author; a table of contents made from the post's H2 headings; related posts; the **" + manifest.site + ": Blog post end** pattern). Its CSS is the brand's `css/single.css`, its JS `js/single.js`, loaded only on blog posts.");

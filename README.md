@@ -36,6 +36,7 @@ Each website has its own port (`tools/lib/ports.ts`), clear of the ports zyra an
 | vulomail | `npm run env:vulomail` | http://localhost:4109/ |
 | vulopilot | `npm run env:vulopilot` | http://localhost:4110/ |
 | techmonastic | `npm run env:techmonastic` | http://localhost:4111/ |
+| purnendudash-new | `npm run env:purnendudash-new` | http://localhost:4112/ |
 
 These are the HTML websites. WordPress versions run in Docker, one per website (login admin / admin). The first start installs it and creates the pages; later starts keep your edits. Add `:stop` to stop one.
 

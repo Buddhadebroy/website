@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 08:20 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 09:32 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -97,7 +97,20 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 
 On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.
 
-## 7. Forms (VuloForm)
+## 7. Products (WooCommerce)
+The single product page shows only the product's description, in the website's design (`brands/dualcube/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.
+
+| Product slug | Code |
+|---|---|
+| `learncommerce-pro` | `products/learncommerce-pro.html` |
+| `moodle-paypal-payment-gateway` | `products/moodle-paypal-payment-gateway.html` |
+| `moodle-stripe-payment-gateway` | `products/moodle-stripe-payment-gateway.html` |
+| `moodle-stripe-payment-pro` | `products/moodle-stripe-payment-pro.html` |
+| `moowoodle-pro` | `products/moowoodle-pro.html` |
+
+`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.
+
+## 8. Forms (VuloForm)
 Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **dualcube** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
 
 | Where | VuloForm blocks | Form |
@@ -106,7 +119,7 @@ Every form is a **VuloForm** form: no other form plugin and no form CSS of the w
 | Get a Fixed Quote for Your LMS Project | 1 | choose in the sidebar |
 | Support for DualCube products | 1 | choose in the sidebar |
 
-## 8. Pages, one by one
+## 9. Pages, one by one
 For each row: Pages → Add New → **title** and **slug** from the table (slug: Page settings → URL) → ⋮ menu → **Code editor** → paste the whole file → **Exit code editor** → **Publish**.
 
 **Graphics and animations are already inside the code.** Each graphic is a *DualCube Graphic* block in its section, and the animations come from the theme's CSS and JS, so there is nothing to add by hand. The section lists at the end only show where each one is.
@@ -130,16 +143,16 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 13 | Educube Campus | `educube-campus` | `educube-campus.html` | 10 | 19 |
 | 14 | eLearning Solution for Companies | `educube-corporate-learning` | `educube-corporate-learning.html` | 10 | 17 |
 | 15 | Frequently asked questions | `faqs` | `faqs.html` | 3 | 0 |
-| 16 | Get a Fixed Quote for Your LMS Project | `get-a-quote` | `get-a-quote.html` | 4 | 1 |
+| 16 | Get a Fixed Quote for Your LMS Project | `get-a-quote` | `get-a-quote.html` | 4 | 2 |
 | 17 | LMS for Government, Built and Run for You | `government` | `government.html` | 13 | 8 |
 | 18 | Healthcare Training LMS, Built and Run for You | `healthcare` | `healthcare.html` | 13 | 8 |
-| 19 | LearnCommerce Pro for Moodle | `learncommerce-pro` | `learncommerce-pro.html` | 7 | 2 |
+| 19 | LearnCommerce Pro for Moodle | `learncommerce-pro` | `learncommerce-pro.html` | 8 | 3 |
 | 20 | LMS Branding and UI Design | `lms-branding-ui-design` | `lms-branding-ui-design.html` | 8 | 1 |
 | 21 | LMS Migration and Moodle Upgrades | `lms-migration-upgrades` | `lms-migration-upgrades.html` | 8 | 1 |
 | 22 | Moodle plugins and themes by DualCube | `moodle-plugins-themes` | `moodle-plugins-themes.html` | 6 | 4 |
 | 23 | Stripe Payment Pro changelog | `moodle-stripe-payment-pro-changelog` | `moodle-stripe-payment-pro-changelog.html` | 3 | 0 |
 | 24 | MooWoodle Pro changelog | `moowoodle-pro-changelog` | `moowoodle-pro-changelog.html` | 3 | 0 |
-| 25 | MooWoodle Pro | `moowoodle-pro` | `moowoodle-pro.html` | 10 | 3 |
+| 25 | MooWoodle Pro | `moowoodle-pro` | `moowoodle-pro.html` | 11 | 4 |
 | 26 | LMS for Nonprofits, Built and Run for You | `nonprofits` | `nonprofits.html` | 13 | 8 |
 | 27 | Page not found | `not-found` | `not-found.html` | 4 | 0 |
 | 28 | Payment gateway integration for Moodle and WordPress | `payment-gateway-integration` | `payment-gateway-integration.html` | 8 | 1 |
@@ -150,15 +163,15 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 33 | Request a refund | `refund-request` | `refund-request.html` | 2 | 0 |
 | 34 | Services and engagement rates | `service-rates` | `service-rates.html` | 34 | 0 |
 | 35 | All solutions | `solutions` | `solutions.html` | 9 | 0 |
-| 36 | Stripe subscriptions for Moodle | `stripe-payment-gateway` | `stripe-payment-gateway.html` | 7 | 2 |
-| 37 | Stripe Payment Pro for Moodle | `stripe-payment-pro` | `stripe-payment-pro.html` | 7 | 2 |
+| 36 | Stripe subscriptions for Moodle | `stripe-payment-gateway` | `stripe-payment-gateway.html` | 8 | 3 |
+| 37 | Stripe Payment Pro for Moodle | `stripe-payment-pro` | `stripe-payment-pro.html` | 8 | 3 |
 | 38 | Support policy | `support-policy` | `support-policy.html` | 10 | 0 |
 | 39 | Support for DualCube products | `support` | `support.html` | 7 | 2 |
 | 40 | LMS Technical Consulting | `technical-consulting` | `technical-consulting.html` | 8 | 1 |
 | 41 | Terms and conditions | `terms-and-condition` | `terms-and-condition.html` | 23 | 0 |
 | 42 | Moodle Theme Development | `theme-development-for-moodle` | `theme-development-for-moodle.html` | 8 | 1 |
 
-## 9. Sections of every page (for reference)
+## 10. Sections of every page (for reference)
 In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.
 
 ### LMS Development Company &amp; eLearning Solutions (`home`)
@@ -380,7 +393,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Your project. One fixed price. In writing. | `p5-hero qh` | `get-a-quote-1` | yes |
+| 1 | Your project. One fixed price. In writing. | `p5-hero qh` | `get-a-quote-1`, `get-a-quote-2` | yes |
 | 2 | From your brief to a fixed price. | `pg-sec` | – | yes |
 | 3 | Trusted by schools, institutes and educators around the worl | `pg-sec soft qt` | – | – |
 | 4 | Questions people ask us first. | `pg-sec` | – | yes |
@@ -432,6 +445,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 5 | Simple yearly pricing. Pick your sites. | `pg-sec` | – | yes |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want your store set up for you? | `pg-sec` | – | – |
+| 8 | – | – | `learncommerce-pro-3` | yes |
 
 ### LMS Branding and UI Design (`lms-branding-ui-design`)
 
@@ -500,6 +514,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 9 | No more enrolling buyers by hand. | `pg-sec` | – | yes |
 | 10 | Need more than a plugin? | `pg-end` | – | – |
+| 11 | – | – | `moowoodle-pro-4` | yes |
 
 ### LMS for Nonprofits, Built and Run for You (`nonprofits`)
 
@@ -681,6 +696,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want it set up for you? | `pg-sec` | – | – |
+| 8 | – | – | `stripe-payment-gateway-2` | yes |
 
 ### Stripe Payment Pro for Moodle (`stripe-payment-pro`)
 
@@ -693,6 +709,7 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 5 | Help from the people who built it. | `pg-sec` | – | yes |
 | 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 7 | Want it set up for you? | `pg-sec` | – | – |
+| 8 | – | – | `stripe-payment-pro-3` | yes |
 
 ### Support policy (`support-policy`)
 
