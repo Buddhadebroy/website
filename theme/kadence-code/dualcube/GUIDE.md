@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 13:49 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 14:10 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|

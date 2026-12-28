@@ -145,6 +145,10 @@
 .pg-end-in::before, .site-foot::before { content: none; }
 .pg-end-in.pg-end-in > .kt-inside-inner-col { background-image: radial-gradient(193px circle at calc(100% - 90px) 50px, color-mix(in srgb, var(--kit-color-1) 35%, transparent), transparent); }
 footer.site-foot.site-foot > .kt-inside-inner-col { background-image: radial-gradient(600px 320px at 100% 0%, color-mix(in srgb, var(--kit-color-1) 8%, transparent), transparent 70%); }
+/* The small bar of the footer before 3.0.253 (one text block): keeps its row until the new footer is imported. */
+.sf-legal, .sf-legal > span:last-child { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 20px; }
+/* The small bar: room below it for the round "scroll up" button, where the page is not wide enough to have the button beside the bar. */
+@media (max-width: 1340px) { .sf-bar.sf-bar.sf-bar > .kt-inside-inner-col { padding-bottom: 80px; } }
 
 /* Icons in list links and cards keep the size they have on the website (Kadence's list makes them 1em). In the "kit" layer:
    above Kadence, below the website's own sizes. */

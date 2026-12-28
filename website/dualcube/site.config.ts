@@ -172,6 +172,9 @@ export default defineSite({
       .replace(/<div>(?=<details[ >])/g, '<div class="qa-faq">')
       // Links to the GitHub preview are links between the pages.
       .replace(/https:\/\/buddhadebroy\.github\.io\/website\/dualcube\//g, "")
+      // The footer's "Our products" icons are in the theme (brands/dualcube/family/): nothing to upload. "Back to top" goes to Astra's page wrapper.
+      .replaceAll('src="assets/family/', 'src="/wp-content/themes/astra-child/brands/dualcube/family/')
+      .replaceAll('href="#top"', 'href="#page"')
       // The shop's products are on the same WordPress site.
       .replaceAll("https://dualcube.com/product/", "/product/")
       // The menu's panels, as the converter knows them (navigation.ts: a class starting with "mega").
