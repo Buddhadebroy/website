@@ -24,10 +24,11 @@ function pages(ctx: SiteContext): Page[] {
     .map((p) => p.page);
 }
 
+/** The TechMonastic mark, redrawn from the logo as circles. */
 const FAVICON =
   "data:image/svg+xml," +
   encodeURIComponent(
-    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32"><path d="M3 31V15a13 13 0 0 1 26 0v16Z" fill="#E4641C"/><path d="M11 31v-9.5a5 5 0 0 1 10 0V31Z" fill="#15130F"/><circle cx="16" cy="11" r="2" fill="#FFF7EE"/></svg>',
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 -4 882 882"><path d="M869.1 396A434 434 0 1 0 430.2 870.9A371 371 0 1 1 869.1 396Z" fill="#3E8EC9"/><circle cx="113" cy="113" r="149" fill="#fff"/><circle cx="113" cy="113" r="112" fill="#3E8EC9"/><path d="M706.6 766.1A325 325 0 1 0 319.4 766.1A268.5 268.5 0 1 1 706.6 766.1Z" fill="#8C9E3A"/><circle cx="508" cy="178" r="117" fill="#fff"/><circle cx="508" cy="178" r="86" fill="#8C9E3A"/><path d="M450.8 799.6A225.5 225.5 0 1 0 285.2 563.8A185 185 0 1 1 450.8 799.6Z" fill="#F28620"/><circle cx="714" cy="440" r="90" fill="#fff"/><circle cx="714" cy="440" r="66" fill="#F28620"/></svg>',
   );
 
 export default defineSite({
@@ -47,7 +48,7 @@ export default defineSite({
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${page.title}</title>
 <meta name="description" content="${page.desc}">
-<meta name="theme-color" content="#F7F3EB">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="canonical" href="${url}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="TechMonastic">
@@ -57,7 +58,7 @@ export default defineSite({
 <link rel="icon" href="${FAVICON}">
 ${head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/techmonastic.css?v=${ctx.ver("assets/css/techmonastic.css")}">
 ${pageCss}</head>
 <body class="pg-${page.src}">
@@ -72,8 +73,8 @@ ${ctx.read("footer.html")}
 `;
   },
 
-  // Illustration that becomes its own block when the theme is built: the home hero arch with its product cards.
-  graphics: [".hero-art"],
+  // Illustrations that become their own blocks when the theme is built.
+  graphics: [".hero-art", ".brand-art", ".mini"],
 
   theme: {
     prefix: "tm",
