@@ -1,9 +1,8 @@
 <?php
 /**
- * consult: the free consultation form
+ * consult: the free consultation form. It shows the VuloForm contact form (form 1).
  * Used on: Appearance → Popups → Free consultation (brands/vulopilot/popups/consult.html)
  *
- * Sent by assets/js/site.js to the address in ../../../brands/vulopilot/functions.php.
  *
  * @package AstraChild
  */
@@ -29,26 +28,9 @@ defined( 'ABSPATH' ) || exit;
 			</div>
 		</div>
 		<div class="p-7 sm:p-9">
-			<div class="vp-consult-done hidden h-full min-h-[300px] flex-col items-center justify-center text-center">
-				<span class="vp-pop-in grid h-16 w-16 place-items-center rounded-full bg-sage-soft text-sage"><svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-check-circle2 " aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m16 9-5.5 5.5L8 12"/></svg></span>
-				<h3 class="mt-5 text-2xl font-semibold">Thank you.</h3>
-				<p class="mt-2 max-w-xs text-muted">We have your question and will reply soon.</p>
-				<button type="button" data-popup-close class="mt-6 rounded-sm bg-ink px-6 py-2.5 text-sm font-semibold text-bg hover:bg-sage">Close</button>
-			</div>
-			<form class="vp-consult-form space-y-3.5" novalidate>
-				<div class="md:hidden"><h2 class="text-2xl font-semibold tracking-tight">Got a question?</h2><p class="mt-1 text-sm text-muted">Request a free consultation.</p></div>
-				<div class="hidden text-sm font-semibold text-sage md:block">Request a free consultation</div>
-				<div class="grid gap-3.5 sm:grid-cols-2">
-					<label class="block text-xs font-semibold">Your name<input name="name" required autocomplete="name" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="Jane Doe"></label>
-					<label class="block text-xs font-semibold">Email<input name="email" type="email" required autocomplete="email" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="jane@company.com"></label>
-				</div>
-				<label class="block text-xs font-semibold">Website <span class="font-normal text-muted">(optional)</span><input name="site" autocomplete="url" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10" placeholder="yourwebsite.com"></label>
-				<label class="block text-xs font-semibold">Your question<textarea name="question" required rows="4" class="mt-1.5 w-full rounded-sm border border-line bg-bg px-4 py-3 text-sm outline-none transition focus:border-sage focus:bg-surface focus:ring-4 focus:ring-sage/10 resize-none" placeholder="What would you like to know?"></textarea></label>
-				<input type="text" name="company_url" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true">
-				<p role="alert" class="vp-consult-err hidden text-sm text-rose"></p>
-				<button type="submit" class="group flex w-full items-center justify-center gap-2 rounded-sm bg-sage px-6 py-3.5 font-semibold text-white transition hover:bg-ink disabled:opacity-60"><span class="vp-consult-label">Request free consultation</span><svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-send transition group-hover:translate-x-0.5" aria-hidden="true"><path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"/><path d="m21.854 2.147-10.94 10.939"/></svg></button>
-				<p class="text-center text-xs text-muted">We only use your details to reply to this request.</p>
-			</form>
+			<div class="md:hidden"><h2 class="text-2xl font-semibold tracking-tight">Got a question?</h2><p class="mt-1 text-sm text-muted">Request a free consultation.</p></div>
+			<div class="hidden text-sm font-semibold text-sage md:block">Request a free consultation</div>
+			<?php echo do_shortcode( '[vuloform id="1"]' ); ?>
 		</div>
 	</div>
 </div>

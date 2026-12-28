@@ -181,3 +181,16 @@ add_action(
 	},
 	30
 );
+
+/* The consult popup shows the VuloForm contact form (form 1): its styles and script load on every page with a popup. */
+add_action(
+	'wp_enqueue_scripts',
+	static function () {
+		if ( ! function_exists( 'astra_child_popups' ) || ! astra_child_popups() ) {
+			return;
+		}
+		wp_enqueue_style( 'vuloform-form-css' );
+		wp_enqueue_script( 'vuloform-form-js' );
+	},
+	30
+);
