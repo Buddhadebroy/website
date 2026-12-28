@@ -42,7 +42,7 @@ It also creates **3 shared sections** as synced patterns: sections that are the 
 | Pattern | Used on |
 |---|---|
 | **VuloPilot: Kb row layout id2096 5d7d71 03 section** | About Us, VuloPilot Blog, Changelog, AI Search Optimization Checklist, Core Web Vitals Checklist, WordPress SEO Checklist, Website Audit Checklist, Website Health Checklist, Free WordPress Checklists, VuloPilot vs Ahrefs (2026), VuloPilot vs AI SEO Tools, VuloPilot vs AIOSEO, VuloPilot vs Google Lighthouse (2026), VuloPilot vs Google Search Console, VuloPilot vs Jetpack (2026), VuloPilot vs Manual SEO Audits (2026), VuloPilot vs PageSpeed Insights (2026), VuloPilot vs Rank Math (2026), VuloPilot vs Screaming Frog (2026), VuloPilot vs Semrush (2026), VuloPilot vs SEO Plugins (2026), VuloPilot vs SEO tools, VuloPilot vs SEOPress (2026), VuloPilot vs Surfer SEO (2026), VuloPilot vs The SEO Framework (2026), VuloPilot vs Wordfence (2026), VuloPilot vs WP Rocket (2026), VuloPilot vs Yoast SEO (2026), Contact VuloPilot, AI Search Optimization for WordPress, AI Visibility for WordPress, Scheduled WordPress Site Scans & Email Reports, WordPress AI Content Writer & Content Audit Plugin, WordPress Speed Test & Core Web Vitals Plugin, WordPress SEO Audit & Search Visibility Plugin, WordPress Security Scan & Login Protection Plugin, WordPress Site Health Check & Backup Plugin, WooCommerce Store Audit Plugin, VuloPilot Features, WordPress SEO Audit Tool for Agencies, All-in-One WordPress Plugin for Small Business, WordPress SEO & AI Visibility Tool for Marketers, WordPress Plugin for Non-Technical Owners, Find What Is Hurting Your WooCommerce Sales, Who VuloPilot Is For, Answer Engine Optimization (AEO), AI Search Optimization for WordPress, Content Optimization, Core Web Vitals for WordPress, Generative Engine Optimization (GEO), Technical SEO for WordPress, How to Audit a WordPress Website, WordPress Website Health Check, WordPress Performance Optimization, How to Secure a WordPress Website, WooCommerce SEO, WordPress SEO Basics, WordPress SEO & AI Search Guides, Why Did My Website Traffic Drop? Find the Cause, Too Much Manual WordPress Work? Automate It, Not Showing Up in ChatGPT or AI Search? 8 Fixes, WordPress Site Not Showing on Google? 7 Causes & Fixes, WordPress Pages Not Indexed? How to Fix It, Failing Core Web Vitals in WordPress? How to Fix Them, Why Is My WordPress Site Not Ranking? 10 Fixes, Why Is My WooCommerce Store Slow? Causes & Fixes, WordPress Site Health Issues, Common WordPress Security Issues and How to Fix Them, Why Is My WordPress Site So Slow? Causes & Fixes, Common WordPress Problems and How to Fix Them, AI Search Optimization Tool for WordPress, AEO Tool for WordPress, Core Web Vitals Plugin for WordPress, GEO Tool for WordPress, Free WordPress SEO Audit Tool, WordPress Website Audit Tool, Automate WordPress Maintenance, WordPress Site Health Monitoring & Backups, WordPress Performance Plugin, WooCommerce SEO Audit, WordPress Site Health Monitoring & Backups, WordPress SEO Tool, Fix Common WordPress Website Problems, Automate WordPress Website Management, Fix WordPress SEO Problems in the Right Order, Improve AI Visibility, Improve Search Visibility on Google & Bing, Speed Up WordPress Quickly, First Steps to Improve WordPress Security, Monitor WordPress Site Health Automatically, Optimize Website Content in WordPress, Optimize Your WooCommerce Store, Improve Your WordPress Website |
-| **VuloPilot: Wp block paragraph section** | VuloPilot Brand Guidelines, Logo & Brand Assets, Answer Engine Optimization (AEO), AI Search Optimization for WordPress, Content Optimization, Core Web Vitals for WordPress, Generative Engine Optimization (GEO), Technical SEO for WordPress, WordPress Performance Optimization, How to Secure a WordPress Website, WooCommerce SEO, WordPress SEO Basics, WordPress SEO & AI Search Guides, VuloPilot Pricing, Refund Policy, Support policy, Terms and Conditions |
+| **VuloPilot: Wp block paragraph section** | Answer Engine Optimization (AEO), AI Search Optimization for WordPress, Content Optimization, Core Web Vitals for WordPress, Generative Engine Optimization (GEO), Technical SEO for WordPress, WordPress Performance Optimization, How to Secure a WordPress Website, WooCommerce SEO, WordPress SEO Basics, WordPress SEO & AI Search Guides, VuloPilot Pricing, Refund Policy, Support policy, Terms and Conditions |
 | **VuloPilot: Blog post end** | wordpress-website-optimization-complete-guide-for-2027 |
 
 ## 4. Settings
@@ -266,7 +266,7 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 62 | WordPress SEO & AI Search Guides | `guides` | `guides.html` | 9 | 1 |
 | 63 | How VuloPilot Works | `how-it-works` | `how-it-works.html` | 6 | 1 |
 | 64 | VuloPilot Pricing | `pricing` | `pricing.html` | 9 | 1 |
-| 65 | VuloPilot Privacy Policy and Data Protection | `privacy` | `privacy.html` | 175 | 0 |
+| 65 | VuloPilot Privacy Policy and Data Protection | `privacy` | `privacy.html` | 173 | 0 |
 | 66 | Why Did My Website Traffic Drop? Find the Cause | `problems/low-search-traffic` | `problems-low-search-traffic.html` | 13 | 5 |
 | 67 | Too Much Manual WordPress Work? Automate It | `problems/manual-website-management` | `problems-manual-website-management.html` | 13 | 5 |
 | 68 | Not Showing Up in ChatGPT or AI Search? 8 Fixes | `problems/not-appearing-in-ai-search` | `problems-not-appearing-in-ai-search.html` | 13 | 5 |
@@ -294,7 +294,7 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 90 | WordPress Site Health Monitoring & Backups | `solutions/wordpress-security` | `solutions-wordpress-security.html` | 14 | 5 |
 | 91 | WordPress SEO Tool | `solutions/wordpress-seo` | `solutions-wordpress-seo.html` | 14 | 5 |
 | 92 | Fix Common WordPress Website Problems | `solutions` | `solutions.html` | 5 | 2 |
-| 93 | Support policy | `support-policy` | `support-policy.html` | 90 | 0 |
+| 93 | Support policy | `support-policy` | `support-policy.html` | 86 | 0 |
 | 94 | Terms and Conditions | `terms-condition` | `terms-condition.html` | 54 | 0 |
 | 95 | Automate WordPress Website Management | `use-cases/automate-website-management` | `use-cases-automate-website-management.html` | 13 | 5 |
 | 96 | Fix WordPress SEO Problems in the Right Order | `use-cases/fix-seo-problems` | `use-cases-fix-seo-problems.html` | 13 | 5 |
@@ -360,11 +360,17 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 
 ### VuloPilot Brand Guidelines, Logo & Brand Assets (`brand`)
 
+The same layout as MultiVendorX's `/brand-assets/` page, with VuloPilot's logo, colors, font and text.
+
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | The VuloPilot identity, in full. | `kb-row-layout-id2856_21109d-6e background-effect` | – | – |
-| 2 | 01 / Logo | `kb-row-layout-id2856_02fde4-88` | – | – |
-| 3 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
+| 1 | Brand Assets (centred hero) | `background-effect` | – | yes |
+| 2 | 01 Primary logo, 02 Icon, 03 Color palette, 04 Typography, 05 Meet VuloPilot, 06 Usage guidelines, Get our brand assets (all in one row, 816px wide) | – | – | yes |
+| 3 | Brand asset questions (FAQ block) | – | – | yes |
+
+Setup: the **Download Brand Assets** button links to `/wp-content/uploads/2026/12/vulopilot-brand-kit.zip`. Upload `CompanyAssets/VuloPilot/Brand Kit/vulopilot-brand-kit.zip` in Media → Add New; if WordPress gives it another address, put that address in the button.
+
+Everything is made with Kadence settings (rows, sections, headings, icons, button) and Astra's global colors, so the page needs no CSS of its own. Only `vp-reveal` / `vp-stagger` (the fade on scroll) are added as classes. The horizontal boxes have no class on purpose: the theme removes Kadence's flex settings from sections with a class. Space around headings is set as padding, because VuloPilot's CSS sets heading margins to 0.
 
 ### Changelog (`changelog`)
 
@@ -991,6 +997,8 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 4 | The full map, by role. | `kb-row-layout-id1892_7835bb-3c` | – | – |
 | 5 | ↺ shared pattern: **Kb row layout id2096 5d7d71 03 section** (edit in Appearance → Patterns) | – | – | – |
 
+**Side menu "On this page" (all guides with a menu):** the sticky setting is on the menu itself (Section → Sticky, offset 112px), not on its column. The theme stretches a column to the full row, and a sticky box that fills the row has no room to move.
+
 ### Answer Engine Optimization (AEO) (`guides/aeo`)
 Page script: 1 inline script(s), loaded by the theme automatically.
 
@@ -1173,181 +1181,181 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Privacy Policy | `wp-block-heading` | – | – |
-| 2 | We value your trust and are committed to keeping your person | `wp-block-paragraph` | – | – |
-| 3 | Introduction | `wp-block-uagb-advanced-heading uagb-block-8ded2953` | – | – |
-| 4 | This Privacy Policy describes Our policies and procedures on | `wp-block-paragraph` | – | – |
-| 5 | We use Users’ Personal data to provide and improve the produ | `wp-block-paragraph` | – | – |
-| 6 | Interpretation and Definitions | `wp-block-uagb-advanced-heading uagb-block-6bd0382c` | – | – |
-| 7 | I. Interpretation | `wp-block-paragraph` | – | – |
-| 8 | The words of which the initial letter is capitalized have me | `wp-block-paragraph` | – | – |
-| 9 | II. Definitions | `wp-block-paragraph` | – | – |
-| 10 | For this Privacy Policy: | `wp-block-paragraph` | – | – |
-| 11 | Account means a unique account created for Users to access P | `wp-block-list` | – | – |
-| 12 | Collecting and Using Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-74fea81d` | – | – |
-| 13 | The clauses below mention the types of User data collected b | `wp-block-paragraph` | – | – |
-| 14 | Types of Data Collected | – | – | – |
-| 15 | Among the types of Personal Data that this Website collects, | `wp-block-paragraph` | – | – |
-| 16 | I.Personal Data | `wp-block-paragraph` | – | – |
-| 17 | While using our product, We may ask Users to provide Us with | `wp-block-paragraph` | – | – |
-| 18 | Email address First name and last name Phone number Address, | `wp-block-list` | – | – |
-| 19 | II. Usage Data | `wp-block-paragraph` | – | – |
-| 20 | Usage Data is collected automatically when using the product | `wp-block-paragraph` | – | – |
-| 21 | Your Device s Internet Protocol address (e.g. IP address), B | `wp-block-list` | – | – |
-| 22 | When Users access the site by or through a mobile device, We | `wp-block-paragraph` | – | – |
-| 23 | We may also collect information that the browser sends whene | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 24 | Tracking Technologies and Cookies | `wp-block-uagb-advanced-heading uagb-block-8d47dc9b` | – | – |
-| 25 | We use Cookies and similar tracking technologies to track th | `wp-block-paragraph` | – | – |
-| 26 | Cookies or Browser Cookies. A cookie is a small file placed  | `wp-block-list` | – | – |
-| 27 | Cookies can be Persistent or Session Cookies. Persistent Coo | `wp-block-paragraph` | – | – |
-| 28 | We use both Session and Persistent Cookies for the purposes  | `wp-block-paragraph` | – | – |
-| 29 | I.Necessary / Essential Cookies Type : Session Cookies Admin | `wp-block-paragraph` | – | – |
-| 30 | II.Cookies Policy / Notice Acceptance Cookies Type : Persist | `wp-block-paragraph` | – | – |
-| 31 | III.Functionality Cookies Type : Persistent Cookies Administ | `wp-block-paragraph` | – | – |
-| 32 | IV.Tracking and Performance Cookies Type: Persistent Cookies | `wp-block-paragraph` | – | – |
-| 33 | For more information about the cookies we use and your choic | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 34 | Use of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-81540a38` | – | – |
-| 35 | The Company may use Personal Data for the following purposes | `wp-block-paragraph` | – | – |
-| 36 | To provide and maintain our product , including monitoring t | `wp-block-list` | – | – |
-| 37 | We may share Your personal information in the following situ | `wp-block-paragraph` | – | – |
-| 38 | With Service Providers : We may share Your personal informat | `wp-block-list  vp-post-3338-list` | – | – |
-| 39 | Retention of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-0721a47e` | – | – |
-| 40 | The Company will retain Your Personal Data only for as long  | `wp-block-paragraph` | – | – |
-| 41 | The Company will also retain Usage Data for internal analysi | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 42 | Transfer of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-d5aa1068` | – | – |
-| 43 | Your information, including Personal Data, is processed at t | `wp-block-paragraph` | – | – |
-| 44 | Your consent to this Privacy Policy followed by Your submiss | `wp-block-paragraph` | – | – |
-| 45 | The Company will take all steps reasonably necessary to ensu | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 46 | Disclosure of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-dcd1602b` | – | – |
-| 47 | Our policy restricts us from disclosing any kind of personal | `wp-block-paragraph` | – | – |
-| 48 | 1. Business Transactions | `wp-block-paragraph vp-post-3338-text-2` | – | – |
-| 49 | If the Company is involved in a merger, acquisition or asset | `wp-block-paragraph` | – | – |
-| 50 | 2. Law enforcement | `wp-block-paragraph vp-post-3338-text-2` | – | – |
-| 51 | Under certain circumstances, the Company may be required to  | `wp-block-paragraph` | – | – |
-| 52 | 3. Other legal requirements | `wp-block-paragraph vp-post-3338-text-2` | – | – |
-| 53 | The Company may disclose Your Personal Data in the good fait | `wp-block-paragraph` | – | – |
-| 54 | Comply with a legal obligation Protect and defend the rights | `wp-block-list  vp-post-3338-list` | – | – |
-| 55 | Security of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-d15cd44e` | – | – |
-| 56 | The security of Your Personal Data is important to Us, but r | `wp-block-paragraph` | – | – |
-| 57 | Detailed Information on the Processing of Your Personal Data | `wp-block-uagb-advanced-heading uagb-block-6b419610` | – | – |
-| 58 | The Service Providers We use may have access to Your Persona | `wp-block-paragraph` | – | – |
-| 59 | Advertising | `wp-block-uagb-advanced-heading uagb-block-6d3df1c0` | – | – |
-| 60 | This type of service allows User Data to be utilized for adv | `wp-block-paragraph vp-post-3338-text-3` | – | – |
-| 61 | Google Ad Manager | `wp-block-uagb-advanced-heading uagb-block-2ef16b1c` | – | – |
-| 62 | Google Ad Manager is an advertising service provided by Goog | `wp-block-paragraph` | – | – |
-| 63 | Users may decide to disable all the DoubleClick Cookies by g | `wp-block-paragraph` | – | – |
-| 64 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 65 | Twitter Ads | `wp-block-uagb-advanced-heading uagb-block-eeaf5665` | – | – |
-| 66 | Twitter Ad Manager is an advertising service provided by Twi | `wp-block-paragraph` | – | – |
-| 67 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph vp-post-3338-text-3` | – | – |
-| 68 | Analytics | `wp-block-uagb-advanced-heading uagb-block-652c5a13` | – | – |
-| 69 | The services contained in this section enable the Owner to m | `wp-block-paragraph vp-post-3338-text-3` | – | – |
-| 70 | I.Google Analytics: | – | – | – |
-| 71 | Google Analytics is a web analysis service provided by Googl | `wp-block-paragraph` | – | – |
-| 72 | Google may use the Data collected to contextualize and perso | `wp-block-paragraph` | – | – |
-| 73 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
-| 74 | II.Google Analytics Advertising Reporting Features | – | – | – |
-| 75 | Google Analytics on this Website has Advertising Reporting F | `wp-block-paragraph` | – | – |
-| 76 | Users can opt-out of Google s use of cookies by visiting Goo | `wp-block-paragraph` | – | – |
-| 77 | Personal Data processed: Tracker; unique device identifiers  | `wp-block-paragraph` | – | – |
-| 78 | III.Google Analytics Demographics and Interests reports | – | – | – |
-| 79 | Google Analytics Demographics and Interests reports is a Goo | `wp-block-paragraph` | – | – |
-| 80 | Users can opt-out of Google s use of cookies by visiting Goo | `wp-block-paragraph` | – | – |
-| 81 | Personal Data processed: Tracker; unique device identifiers  | `wp-block-paragraph` | – | – |
-| 82 | IV.Facebook Ads conversion tracking (Facebook pixel) | – | – | – |
-| 83 | Facebook Ads conversion tracking (Facebook pixel) is an anal | `wp-block-paragraph` | – | – |
-| 84 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
-| 85 | V.Hotjar | – | – | – |
-| 86 | Hotjar is a technology service that helps understand users’  | `wp-block-paragraph` | – | – |
-| 87 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
-| 88 | Email Marketing | `wp-block-uagb-advanced-heading uagb-block-1413096a` | – | – |
-| 89 | We may use Your Personal Data to contact Users with newslett | `wp-block-paragraph` | – | – |
-| 90 | Mailchimp | – | – | – |
-| 91 | Mailchimp is a marketing automation platform designed and de | `wp-block-paragraph` | – | – |
-| 92 | Personal Data processed: email address; first name; last nam | `wp-block-paragraph` | – | – |
-| 93 | Displaying content from external platforms | `wp-block-uagb-advanced-heading uagb-block-ba0e4b44` | – | – |
-| 94 | This type of service allows you to view content hosted on ex | `wp-block-paragraph` | – | – |
-| 95 | YouTube video widget (Google LLC) | – | – | – |
-| 96 | YouTube is a video content visualization service provided by | `wp-block-paragraph` | – | – |
-| 97 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
-| 98 | Payments | `wp-block-uagb-advanced-heading uagb-block-753ee9e2` | – | – |
-| 99 | We may provide paid products and/or services within the prod | `wp-block-paragraph` | – | – |
-| 100 | We will not store or collect Your payment card details. That | `wp-block-paragraph` | – | – |
-| 101 | Hosting and backend infrastructure | `wp-block-uagb-advanced-heading uagb-block-46be9221` | – | – |
-| 102 | This type of service has the purpose of hosting Data and fil | `wp-block-paragraph` | – | – |
-| 103 | WP Engine | – | – | – |
-| 104 | WP Engine is a website hosting provider aimed at providing m | `wp-block-paragraph` | – | – |
-| 105 | Personal Data processed: various types of Data as specified  | `wp-block-paragraph` | – | – |
-| 106 | Managing support and contact requests | `wp-block-uagb-advanced-heading uagb-block-b2a7219a` | – | – |
-| 107 | This type of service allows this Website to manage support a | `wp-block-paragraph` | – | – |
-| 108 | Help Scout (Help Scout Inc. ) | – | – | – |
-| 109 | Help Scout is a support and contact request management servi | `wp-block-paragraph` | – | – |
-| 110 | Personal Data processed: Data communicated while using the s | `wp-block-paragraph` | – | – |
-| 111 | Registration and authentication | `wp-block-uagb-advanced-heading uagb-block-c3d1874a` | – | – |
-| 112 | By registering or authenticating, Users allow this Website t | `wp-block-paragraph` | – | – |
-| 113 | I.Facebook Authentication (Meta Platforms, Inc.) | – | – | – |
-| 114 | Facebook Authentication is a registration and authentication | `wp-block-paragraph` | – | – |
-| 115 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph` | – | – |
-| 116 | II.Google OAuth (Google LLC) | – | – | – |
-| 117 | Google OAuth is a registration and authentication service pr | `wp-block-paragraph` | – | – |
-| 118 | Personal Data processed: various types of Data as specified  | `wp-block-paragraph` | – | – |
-| 119 | III.WordPress.com Single Sign On (Automattic Inc.) | – | – | – |
-| 120 | WordPress.com Single Sign On is a registration and authentic | `wp-block-paragraph` | – | – |
-| 121 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph` | – | – |
-| 122 | IV.Facebook Oauth | – | – | – |
-| 123 | Facebook Oauth is a registration and authentication service  | `wp-block-paragraph` | – | – |
-| 124 | Personal Data processed: Tracker; various types of Data. | `wp-block-paragraph` | – | – |
-| 125 | Remarketing and behavioral targeting | `wp-block-uagb-advanced-heading uagb-block-fa5ca5f8` | – | – |
-| 126 | This type of service allows this Website and its partners to | `wp-block-paragraph` | – | – |
-| 127 | I.Facebook Custom Audience | – | – | – |
-| 128 | Facebook Custom Audience is a remarketing and behavioral tar | `wp-block-paragraph` | – | – |
-| 129 | Personal Data processed: email address; Tracker. | `wp-block-paragraph` | – | – |
-| 130 | II.Facebook Remarketing | – | – | – |
-| 131 | Facebook Remarketing is a remarketing and behavioural target | `wp-block-paragraph` | – | – |
-| 132 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
-| 133 | Social features | `wp-block-uagb-advanced-heading uagb-block-b4e124f2` | – | – |
-| 134 | Users may have public profiles that other Users can display. | `wp-block-paragraph` | – | – |
-| 135 | Tag Management | `wp-block-uagb-advanced-heading uagb-block-996fc86f` | – | – |
-| 136 | This type of service helps the Owner to manage the tags or s | `wp-block-paragraph` | – | – |
-| 137 | Google Tag Manager (Google LLC) | – | – | – |
-| 138 | Google Tag Manager is a tag management service provided by G | `wp-block-paragraph` | – | – |
-| 139 | Personal Data processed: Usage Data. | `wp-block-paragraph` | – | – |
-| 140 | Place of processing: United States – Privacy Policy . | `wp-block-paragraph` | – | – |
-| 141 | Traffic optimization and distribution | `wp-block-uagb-advanced-heading uagb-block-583d2910` | – | – |
-| 142 | This type of service allows this Website to distribute their | `wp-block-paragraph` | – | – |
-| 143 | Cloudflare (Cloudflare Inc.) | – | – | – |
-| 144 | Cloudflare is a traffic optimization and distribution servic | `wp-block-paragraph` | – | – |
-| 145 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph vp-post-3338-text` | – | – |
-| 146 | GDPR Policy | `wp-block-uagb-advanced-heading uagb-block-c3db756e` | – | – |
-| 147 | Legal Basis for Processing Personal Data under GDPR | `wp-block-paragraph` | – | – |
-| 148 | We may process Personal Data under the following conditions: | `wp-block-paragraph` | – | – |
-| 149 | Consent : Users have given their consent for processing Pers | `wp-block-list` | – | – |
-| 150 | In any case, the Company will gladly help to clarify the spe | `wp-block-paragraph` | – | – |
-| 151 | Your Rights | `wp-block-uagb-advanced-heading uagb-block-e5510dbc` | – | – |
-| 152 | The Company undertakes to respect the confidentiality of You | `wp-block-paragraph` | – | – |
-| 153 | Users have the right under this Privacy Policy, and by law,  | `wp-block-paragraph` | – | – |
-| 154 | Request access to Your Personal Data . The right to access,  | `wp-block-list` | – | – |
-| 155 | Exercising Your Data Protection Rights | `wp-block-uagb-advanced-heading uagb-block-dc2ca13f` | – | – |
-| 156 | Users may exercise their rights of access, rectification, ca | `wp-block-paragraph` | – | – |
-| 157 | Users have the right to complain to a Data Protection Author | `wp-block-paragraph` | – | – |
-| 158 | Minor s Privacy | `wp-block-uagb-advanced-heading uagb-block-cc599540` | – | – |
-| 159 | VuloPilot does not address anyone under the age of 13. We do | `wp-block-paragraph` | – | – |
-| 160 | If We need to rely on consent as a legal basis for processin | `wp-block-paragraph` | – | – |
-| 161 | Dispute Resolution | `wp-block-uagb-advanced-heading uagb-block-8c83ae47` | – | – |
-| 162 | VuloPilot falls under the jurisdiction of Calcutta High Cour | `wp-block-paragraph` | – | – |
-| 163 | Links to Other Websites | `wp-block-uagb-advanced-heading uagb-block-9a112705` | – | – |
-| 164 | VuloPilot may contain links to other websites that we do not | `wp-block-paragraph` | – | – |
-| 165 | We have no control over and assume no responsibility for the | `wp-block-paragraph` | – | – |
-| 166 | Changes to Privacy Policy | `wp-block-uagb-advanced-heading uagb-block-29244451` | – | – |
-| 167 | We may update Our Privacy Policy from time to time. We will  | `wp-block-paragraph` | – | – |
-| 168 | We will let users know via email and/or a prominent notice o | `wp-block-paragraph` | – | – |
-| 169 | Users are advised to review this Privacy Policy periodically | `wp-block-paragraph` | – | – |
-| 170 | Contact Us | `wp-block-uagb-advanced-heading uagb-block-ff057ec9` | – | – |
-| 171 | If you have Privacy Policy-related inquiries, questions, com | `wp-block-paragraph` | – | – |
-| 172 | Last updated June 17, 2025 Email : contact@vulopilot.com Vul | `wp-block-uagb-container uagb-block-d2db3bac alignfull uagb-is-root-container` | – | – |
-| 173 | – | `wp-block-spacer vp-post-3338-box` | – | – |
-| 174 | Frequently asked questions about VuloPilot privacy policy | `wp-block-uagb-advanced-heading uagb-block-45739c88` | – | – |
-| 175 | – | `vulopilot-faq vulopilot-faq\u002d\u002dicon-right vulopilot-faq\u002d\u002dappearance-cards wp-block-vulopilot-faq vp-post-3338-vulopilot-faq` | – | – |
+| 1 | Privacy Policy (hero: title, two buttons, date, three facts) | `background-effect` | – | – |
+| 2 | Introduction | `wp-block-heading` | – | – |
+| 3 | This Privacy Policy describes Our policies and procedures on | `wp-block-paragraph` | – | – |
+| 4 | We use Users’ Personal data to provide and improve the produ | `wp-block-paragraph` | – | – |
+| 5 | Interpretation and Definitions | `wp-block-heading` | – | – |
+| 6 | I. Interpretation | `wp-block-heading` | – | – |
+| 7 | The words of which the initial letter is capitalized have me | `wp-block-paragraph` | – | – |
+| 8 | II. Definitions | `wp-block-heading` | – | – |
+| 9 | For this Privacy Policy: | `wp-block-paragraph` | – | – |
+| 10 | “ Account ” means a unique account created for Users to acce | `wp-block-list` | – | – |
+| 11 | Collecting and Using Your Personal Data | `wp-block-heading` | – | – |
+| 12 | The clauses below mention the types of User data collected b | `wp-block-paragraph` | – | – |
+| 13 | Types of Data Collected | `wp-block-heading` | – | – |
+| 14 | Among the types of Personal Data that this Website collects, | `wp-block-paragraph` | – | – |
+| 15 | I. Personal Data | `wp-block-heading` | – | – |
+| 16 | While using our product, We may ask Users to provide Us with | `wp-block-paragraph` | – | – |
+| 17 | Email address First name and last name Phone number Address, | `wp-block-list` | – | – |
+| 18 | II. Usage Data | `wp-block-heading` | – | – |
+| 19 | Usage Data is collected automatically when using the product | `wp-block-paragraph` | – | – |
+| 20 | Your Device’s Internet Protocol address (e.g. IP address), B | `wp-block-list` | – | – |
+| 21 | When Users access the site by or through a mobile device, We | `wp-block-paragraph` | – | – |
+| 22 | We may also collect information that the browser sends whene | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 23 | Tracking Technologies and Cookies | `wp-block-heading` | – | – |
+| 24 | We use Cookies and similar tracking technologies to track th | `wp-block-paragraph` | – | – |
+| 25 | Cookies or Browser Cookies. A cookie is a small file placed  | `wp-block-list` | – | – |
+| 26 | Cookies can be “Persistent” or “Session” Cookies. Persistent | `wp-block-paragraph` | – | – |
+| 27 | We use both Session and Persistent Cookies for the purposes  | `wp-block-paragraph` | – | – |
+| 28 | I. Necessary / Essential Cookies Type : Session Cookies Admi | `wp-block-paragraph` | – | – |
+| 29 | II. Cookies Policy / Notice Acceptance Cookies Type : Persis | `wp-block-paragraph` | – | – |
+| 30 | III. Functionality Cookies Type : Persistent Cookies Adminis | `wp-block-paragraph` | – | – |
+| 31 | IV. Tracking and Performance Cookies Type: Persistent Cookie | `wp-block-paragraph` | – | – |
+| 32 | For more information about the cookies we use and your choic | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 33 | Use of Your Personal Data | `wp-block-heading` | – | – |
+| 34 | The Company may use Personal Data for the following purposes | `wp-block-paragraph` | – | – |
+| 35 | To provide and maintain our product , including monitoring t | `wp-block-list` | – | – |
+| 36 | We may share Your personal information in the following situ | `wp-block-paragraph` | – | – |
+| 37 | With Service Providers : We may share Your personal informat | `wp-block-list vp-post-3338-list` | – | – |
+| 38 | Retention of Your Personal Data | `wp-block-heading` | – | – |
+| 39 | The Company will retain Your Personal Data only for as long  | `wp-block-paragraph` | – | – |
+| 40 | The Company will also retain Usage Data for internal analysi | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 41 | Transfer of Your Personal Data | `wp-block-heading` | – | – |
+| 42 | Your information, including Personal Data, is processed at t | `wp-block-paragraph` | – | – |
+| 43 | Your consent to this Privacy Policy followed by Your submiss | `wp-block-paragraph` | – | – |
+| 44 | The Company will take all steps reasonably necessary to ensu | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 45 | Disclosure of Your Personal Data | `wp-block-heading` | – | – |
+| 46 | Our policy restricts us from disclosing any kind of personal | `wp-block-paragraph` | – | – |
+| 47 | 1. Business Transactions | `wp-block-heading` | – | – |
+| 48 | If the Company is involved in a merger, acquisition or asset | `wp-block-paragraph` | – | – |
+| 49 | 2. Law enforcement | `wp-block-heading` | – | – |
+| 50 | Under certain circumstances, the Company may be required to  | `wp-block-paragraph` | – | – |
+| 51 | 3. Other legal requirements | `wp-block-heading` | – | – |
+| 52 | The Company may disclose Your Personal Data in the good fait | `wp-block-paragraph` | – | – |
+| 53 | Comply with a legal obligation Protect and defend the rights | `wp-block-list vp-post-3338-list` | – | – |
+| 54 | Security of Your Personal Data | `wp-block-heading` | – | – |
+| 55 | The security of Your Personal Data is important to Us, but r | `wp-block-paragraph` | – | – |
+| 56 | Detailed Information on the Processing of Your Personal Data | `wp-block-heading` | – | – |
+| 57 | The Service Providers We use may have access to Your Persona | `wp-block-paragraph` | – | – |
+| 58 | Advertising | `wp-block-heading` | – | – |
+| 59 | This type of service allows User Data to be utilized for adv | `wp-block-paragraph vp-post-3338-text-3` | – | – |
+| 60 | Google Ad Manager | `wp-block-heading` | – | – |
+| 61 | Google Ad Manager is an advertising service provided by Goog | `wp-block-paragraph` | – | – |
+| 62 | Users may decide to disable all the DoubleClick Cookies by g | `wp-block-paragraph` | – | – |
+| 63 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 64 | Twitter Ads | `wp-block-heading` | – | – |
+| 65 | Twitter Ad Manager is an advertising service provided by Twi | `wp-block-paragraph` | – | – |
+| 66 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph vp-post-3338-text-3` | – | – |
+| 67 | Analytics | `wp-block-heading` | – | – |
+| 68 | The services contained in this section enable the Owner to m | `wp-block-paragraph vp-post-3338-text-3` | – | – |
+| 69 | I. Google Analytics: | `wp-block-heading` | – | – |
+| 70 | Google Analytics is a web analysis service provided by Googl | `wp-block-paragraph` | – | – |
+| 71 | Google may use the Data collected to contextualize and perso | `wp-block-paragraph` | – | – |
+| 72 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
+| 73 | II. Google Analytics Advertising Reporting Features | `wp-block-heading` | – | – |
+| 74 | Google Analytics on this Website has Advertising Reporting F | `wp-block-paragraph` | – | – |
+| 75 | Users can opt-out of Google’s use of cookies by visiting Goo | `wp-block-paragraph` | – | – |
+| 76 | Personal Data processed: Tracker; unique device identifiers  | `wp-block-paragraph` | – | – |
+| 77 | III. Google Analytics Demographics and Interests reports | `wp-block-heading` | – | – |
+| 78 | Google Analytics Demographics and Interests reports is a Goo | `wp-block-paragraph` | – | – |
+| 79 | Users can opt-out of Google’s use of cookies by visiting Goo | `wp-block-paragraph` | – | – |
+| 80 | Personal Data processed: Tracker; unique device identifiers  | `wp-block-paragraph` | – | – |
+| 81 | IV. Facebook Ads conversion tracking (Facebook pixel) | `wp-block-heading` | – | – |
+| 82 | Facebook Ads conversion tracking (Facebook pixel) is an anal | `wp-block-paragraph` | – | – |
+| 83 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
+| 84 | V. Hotjar | `wp-block-heading` | – | – |
+| 85 | Hotjar is a technology service that helps understand users’  | `wp-block-paragraph` | – | – |
+| 86 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
+| 87 | Email Marketing | `wp-block-heading` | – | – |
+| 88 | We may use Your Personal Data to contact Users with newslett | `wp-block-paragraph` | – | – |
+| 89 | Mailchimp | `wp-block-heading` | – | – |
+| 90 | Mailchimp is a marketing automation platform designed and de | `wp-block-paragraph` | – | – |
+| 91 | Personal Data processed: email address; first name; last nam | `wp-block-paragraph` | – | – |
+| 92 | Displaying content from external platforms | `wp-block-heading` | – | – |
+| 93 | This type of service allows you to view content hosted on ex | `wp-block-paragraph` | – | – |
+| 94 | YouTube video widget (Google LLC) | `wp-block-heading` | – | – |
+| 95 | YouTube is a video content visualization service provided by | `wp-block-paragraph` | – | – |
+| 96 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
+| 97 | Payments | `wp-block-heading` | – | – |
+| 98 | We may provide paid products and/or services within the prod | `wp-block-paragraph` | – | – |
+| 99 | We will not store or collect Your payment card details. That | `wp-block-paragraph` | – | – |
+| 100 | Hosting and backend infrastructure | `wp-block-heading` | – | – |
+| 101 | This type of service has the purpose of hosting Data and fil | `wp-block-paragraph` | – | – |
+| 102 | WP Engine | `wp-block-heading` | – | – |
+| 103 | WP Engine is a website hosting provider aimed at providing m | `wp-block-paragraph` | – | – |
+| 104 | Personal Data processed: various types of Data as specified  | `wp-block-paragraph` | – | – |
+| 105 | Managing support and contact requests | `wp-block-heading` | – | – |
+| 106 | This type of service allows this Website to manage support a | `wp-block-paragraph` | – | – |
+| 107 | Help Scout (Help Scout Inc. ) | `wp-block-heading` | – | – |
+| 108 | Help Scout is a support and contact request management servi | `wp-block-paragraph` | – | – |
+| 109 | Personal Data processed: Data communicated while using the s | `wp-block-paragraph` | – | – |
+| 110 | Registration and authentication | `wp-block-heading` | – | – |
+| 111 | By registering or authenticating, Users allow this Website t | `wp-block-paragraph` | – | – |
+| 112 | I. Facebook Authentication (Meta Platforms, Inc.) | `wp-block-heading` | – | – |
+| 113 | Facebook Authentication is a registration and authentication | `wp-block-paragraph` | – | – |
+| 114 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph` | – | – |
+| 115 | II. Google OAuth (Google LLC) | `wp-block-heading` | – | – |
+| 116 | Google OAuth is a registration and authentication service pr | `wp-block-paragraph` | – | – |
+| 117 | Personal Data processed: various types of Data as specified  | `wp-block-paragraph` | – | – |
+| 118 | III. WordPress.com Single Sign On (Automattic Inc.) | `wp-block-heading` | – | – |
+| 119 | WordPress.com Single Sign On is a registration and authentic | `wp-block-paragraph` | – | – |
+| 120 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph` | – | – |
+| 121 | IV. Facebook Oauth | `wp-block-heading` | – | – |
+| 122 | Facebook Oauth is a registration and authentication service  | `wp-block-paragraph` | – | – |
+| 123 | Personal Data processed: Tracker; various types of Data. | `wp-block-paragraph` | – | – |
+| 124 | Remarketing and behavioral targeting | `wp-block-heading` | – | – |
+| 125 | This type of service allows this Website and its partners to | `wp-block-paragraph` | – | – |
+| 126 | I. Facebook Custom Audience | `wp-block-heading` | – | – |
+| 127 | Facebook Custom Audience is a remarketing and behavioral tar | `wp-block-paragraph` | – | – |
+| 128 | Personal Data processed: email address; Tracker. | `wp-block-paragraph` | – | – |
+| 129 | II. Facebook Remarketing | `wp-block-heading` | – | – |
+| 130 | Facebook Remarketing is a remarketing and behavioural target | `wp-block-paragraph` | – | – |
+| 131 | Personal Data processed: Tracker; Usage Data. | `wp-block-paragraph` | – | – |
+| 132 | Social features | `wp-block-heading` | – | – |
+| 133 | Users may have public profiles that other Users can display. | `wp-block-paragraph` | – | – |
+| 134 | Tag Management | `wp-block-heading` | – | – |
+| 135 | This type of service helps the Owner to manage the tags or s | `wp-block-paragraph` | – | – |
+| 136 | Google Tag Manager (Google LLC) | `wp-block-heading` | – | – |
+| 137 | Google Tag Manager is a tag management service provided by G | `wp-block-paragraph` | – | – |
+| 138 | Personal Data processed: Usage Data. | `wp-block-paragraph` | – | – |
+| 139 | Place of processing: United States – Privacy Policy . | `wp-block-paragraph` | – | – |
+| 140 | Traffic optimization and distribution | `wp-block-heading` | – | – |
+| 141 | This type of service allows this Website to distribute their | `wp-block-paragraph` | – | – |
+| 142 | Cloudflare (Cloudflare Inc.) | `wp-block-heading` | – | – |
+| 143 | Cloudflare is a traffic optimization and distribution servic | `wp-block-paragraph` | – | – |
+| 144 | Personal Data processed: Tracker; various types of Data as s | `wp-block-paragraph vp-post-3338-text` | – | – |
+| 145 | GDPR Policy | `wp-block-heading` | – | – |
+| 146 | Legal Basis for Processing Personal Data under GDPR | `wp-block-heading` | – | – |
+| 147 | We may process Personal Data under the following conditions: | `wp-block-paragraph` | – | – |
+| 148 | Consent : Users have given their consent for processing Pers | `wp-block-list` | – | – |
+| 149 | In any case, the Company will gladly help to clarify the spe | `wp-block-paragraph` | – | – |
+| 150 | Your Rights | `wp-block-heading` | – | – |
+| 151 | The Company undertakes to respect the confidentiality of You | `wp-block-paragraph` | – | – |
+| 152 | Users have the right under this Privacy Policy, and by law,  | `wp-block-paragraph` | – | – |
+| 153 | Request access to Your Personal Data . The right to access,  | `wp-block-list` | – | – |
+| 154 | Exercising Your Data Protection Rights | `wp-block-heading` | – | – |
+| 155 | Users may exercise their rights of access, rectification, ca | `wp-block-paragraph` | – | – |
+| 156 | Users have the right to complain to a Data Protection Author | `wp-block-paragraph` | – | – |
+| 157 | Minor’s Privacy | `wp-block-heading` | – | – |
+| 158 | VuloPilot does not address anyone under the age of 13. We do | `wp-block-paragraph` | – | – |
+| 159 | If We need to rely on consent as a legal basis for processin | `wp-block-paragraph` | – | – |
+| 160 | Dispute Resolution | `wp-block-heading` | – | – |
+| 161 | VuloPilot falls under the jurisdiction of Calcutta High Cour | `wp-block-paragraph` | – | – |
+| 162 | Links to Other Websites | `wp-block-heading` | – | – |
+| 163 | VuloPilot may contain links to other websites that we do not | `wp-block-paragraph` | – | – |
+| 164 | We have no control over and assume no responsibility for the | `wp-block-paragraph` | – | – |
+| 165 | Changes to Privacy Policy | `wp-block-heading` | – | – |
+| 166 | We may update Our Privacy Policy from time to time. We will  | `wp-block-paragraph` | – | – |
+| 167 | We will let users know via email and/or a prominent notice o | `wp-block-paragraph` | – | – |
+| 168 | Users are advised to review this Privacy Policy periodically | `wp-block-paragraph` | – | – |
+| 169 | Contact Us | `wp-block-heading` | – | – |
+| 170 | If you have Privacy Policy-related inquiries, questions, com | `wp-block-paragraph` | – | – |
+| 171 | VuloPilot Email: contact@vulopilot.com | `wp-block-paragraph` | – | – |
+| 172 | Frequently asked questions about VuloPilot privacy policy | `wp-block-heading` | – | – |
+| 173 | FAQ: five questions (block vulopilot/faq) | `kit-faq` | – | – |
+
+Setup: the hero row has a top margin of -144px and the hero buttons sit in a plain section without a class, for the same reasons as on Support Policy. The FAQ box is 1140px wide in the theme (`.pg-privacy .kit-faq`), so the FAQ heading has a left padding of 30px on desktop. "Last updated" is in the hero, where the policy text says it is.
 
 ### Why Did My Website Traffic Drop? Find the Cause (`problems/low-search-traffic`)
 Page script: 1 inline script(s), loaded by the theme automatically.
@@ -1611,6 +1619,8 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 37 | If you believe VuloPilot is genuinely not functioning as des | `wp-block-paragraph` | – | – |
 | 38 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
 
+The space above each section heading is its top padding (32px), because the site sets heading margins to 0.
+
 ### VuloPilot Refund Request (`refund-request`)
 
 | # | Section | Class | Graphics | Animated |
@@ -1872,12 +1882,12 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Introduction | `wp-block-heading` | – | – |
-| 2 | Welcome to the VuloPilot Support Policy. | `wp-block-paragraph` | – | – |
-| 3 | VuloPilot is an AI Operating System for WordPress designed t | `wp-block-paragraph` | – | – |
-| 4 | By using VuloPilot and our website, you agree to the terms o | `wp-block-paragraph` | – | – |
-| 5 | We may update this policy from time to time. We recommend ch | `wp-block-paragraph` | – | – |
-| 6 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
+| 1 | Support Policy (hero: title, two buttons, three facts) | `background-effect` | – | – |
+| 2 | Introduction | `wp-block-heading` | – | – |
+| 3 | Welcome to the VuloPilot Support Policy. | `wp-block-paragraph` | – | – |
+| 4 | VuloPilot is an AI Operating System for WordPress designed t | `wp-block-paragraph` | – | – |
+| 5 | By using VuloPilot and our website, you agree to the terms o | `wp-block-paragraph` | – | – |
+| 6 | We may update this policy from time to time. We recommend ch | `wp-block-paragraph` | – | – |
 | 7 | General Overview | `wp-block-heading` | – | – |
 | 8 | This policy explains: | `wp-block-paragraph` | – | – |
 | 9 | Support availability and response-time expectations The type | `wp-block-list` | – | – |
@@ -1886,82 +1896,80 @@ Page script: 1 inline script(s), loaded by the theme automatically.
 | 12 | Support Hours: Monday to Friday, 10:00 AM – 8:00 PM IST (UTC | `wp-block-list` | – | – |
 | 13 | We aim to respond to support requests as quickly as possible | `wp-block-paragraph` | – | – |
 | 14 | Simple questions and common configuration issues can general | `wp-block-paragraph` | – | – |
-| 15 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
-| 16 | Product Documentation | `wp-block-heading` | – | – |
-| 17 | VuloPilot provides documentation and resources to help you g | `wp-block-paragraph` | – | – |
-| 18 | Documentation may include: | `wp-block-paragraph` | – | – |
-| 19 | Product overview and feature information Installation and se | `wp-block-list` | – | – |
-| 20 | Before contacting support, we recommend reviewing the releva | `wp-block-paragraph` | – | – |
-| 21 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
-| 22 | Support Channels & Site Access Policy | `wp-block-heading` | – | – |
-| 23 | Official Technical Support | `wp-block-heading` | – | – |
-| 24 | Technical support is provided exclusively by the VuloPilot s | `wp-block-paragraph` | – | – |
-| 25 | We also provide pre-sales assistance through our available c | `wp-block-paragraph` | – | – |
-| 26 | Technical support is not provided through Facebook, WhatsApp | `wp-block-paragraph` | – | – |
-| 27 | Our social communities may be used for discussions, feedback | `wp-block-paragraph` | – | – |
-| 28 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
-| 29 | Site Access for Troubleshooting | `wp-block-heading` | – | – |
-| 30 | In some cases, our support team may need temporary access to | `wp-block-paragraph` | – | – |
-| 31 | If access is required: | `wp-block-paragraph` | – | – |
-| 32 | We may request temporary WordPress administrator or other ap | `wp-block-list` | – | – |
-| 33 | By providing access, you authorize the VuloPilot support tea | `wp-block-paragraph` | – | – |
-| 34 | Although we take reasonable care when investigating issues,  | `wp-block-paragraph` | – | – |
-| 35 | For your security, never share your WordPress, hosting, FTP, | `wp-block-paragraph` | – | – |
-| 36 | Information and credentials shared with our support team wil | `wp-block-paragraph` | – | – |
-| 37 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
-| 38 | How to Submit a Support Request | `wp-block-heading` | – | – |
-| 39 | To help us investigate your issue efficiently, please follow | `wp-block-paragraph` | – | – |
-| 40 | 1. Use the Latest Versions | `wp-block-heading` | – | – |
-| 41 | Before submitting a support request, make sure you are using | `wp-block-paragraph` | – | – |
-| 42 | WordPress VuloPilot Any required dependencies Your WordPress | `wp-block-list` | – | – |
-| 43 | Using outdated software can cause compatibility, security, a | `wp-block-paragraph` | – | – |
-| 44 | 2. Check for Plugin or Theme Conflicts | `wp-block-heading` | – | – |
-| 45 | If you are experiencing unexpected behavior: | `wp-block-paragraph` | – | – |
-| 46 | Temporarily disable other plugins where appropriate. Switch  | `wp-block-list` | – | – |
-| 47 | 3. Use a Staging Environment | `wp-block-heading` | – | – |
-| 48 | Whenever possible, reproduce the issue on a staging or devel | `wp-block-paragraph` | – | – |
-| 49 | This helps us investigate issues without unnecessarily affec | `wp-block-paragraph` | – | – |
-| 50 | 4. Provide Detailed Information | `wp-block-heading` | – | – |
-| 51 | When submitting a support request, please include: | `wp-block-paragraph` | – | – |
-| 52 | A clear description of the issue The VuloPilot feature or mo | `wp-block-list` | – | – |
-| 53 | The more information you provide, the faster our team can in | `wp-block-paragraph` | – | – |
-| 54 | Requests Covered by Technical Support | `wp-block-heading` | – | – |
-| 55 | VuloPilot technical support can assist with issues related t | `wp-block-paragraph` | – | – |
-| 56 | VuloPilot installation and activation VuloPilot configuratio | `wp-block-list` | – | – |
-| 57 | Where reasonably necessary, our team may review relevant log | `wp-block-paragraph` | – | – |
-| 58 | Requests Not Covered by Technical Support | `wp-block-heading` | – | – |
-| 59 | VuloPilot support is focused on the VuloPilot product and it | `wp-block-paragraph` | – | – |
-| 60 | Support does not include: | `wp-block-paragraph` | – | – |
-| 61 | Full custom WordPress development Building custom WordPress  | `wp-block-list` | – | – |
-| 62 | Where an issue is caused by a third-party plugin, theme, hos | `wp-block-paragraph` | – | – |
-| 63 | AI, Third-Party Services, and External Integrations | `wp-block-heading` | – | – |
-| 64 | Some VuloPilot features may rely on external services, APIs, | `wp-block-paragraph` | – | – |
-| 65 | While we will assist with issues directly related to VuloPil | `wp-block-paragraph` | – | – |
-| 66 | Changes, outages, rate limits, API restrictions, service int | `wp-block-paragraph` | – | – |
-| 67 | In such cases, our support team will investigate the issue a | `wp-block-paragraph` | – | – |
-| 68 | Security-Related Issues | `wp-block-heading` | – | – |
-| 69 | If you believe you have identified a security vulnerability  | `wp-block-paragraph` | – | – |
-| 70 | When reporting a security issue, please provide sufficient i | `wp-block-paragraph` | – | – |
-| 71 | Security reports may require additional investigation and ma | `wp-block-paragraph` | – | – |
-| 72 | Support Response Times | `wp-block-heading` | – | – |
-| 73 | We aim to respond to support requests within: | `wp-block-paragraph` | – | – |
-| 74 | Business days: Typically within 24 hours Weekends and holida | `wp-block-list` | – | – |
-| 75 | These are response-time targets and not guaranteed resolutio | `wp-block-paragraph` | – | – |
-| 76 | Complex issues involving website configurations, third-party | `wp-block-paragraph` | – | – |
-| 77 | Custom Development Services | `wp-block-heading` | – | – |
-| 78 | If your requirements go beyond the standard functionality of | `wp-block-paragraph` | – | – |
-| 79 | Examples include: | `wp-block-paragraph` | – | – |
-| 80 | Custom integrations Custom automation workflows New function | `wp-block-list` | – | – |
-| 81 | For such requirements, please contact us at custom.dev@VuloP | `wp-block-paragraph` | – | – |
-| 82 | Custom development services may be subject to separate prici | `wp-block-paragraph` | – | – |
-| 83 | Important Notice | `wp-block-heading` | – | – |
-| 84 | VuloPilot support is intended to help customers use and trou | `wp-block-paragraph` | – | – |
-| 85 | Customers are responsible for maintaining appropriate backup | `wp-block-paragraph` | – | – |
-| 86 | We strongly recommend maintaining a reliable backup and, whe | `wp-block-paragraph` | – | – |
-| 87 | VuloPilot reserves the right to modify or update this Suppor | `wp-block-paragraph` | – | – |
-| 88 | For additional information about how we handle your informat | `wp-block-paragraph` | – | – |
-| 89 | – | `wp-block-spacer vp-post-358-box` | – | – |
-| 90 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
+| 15 | Product Documentation | `wp-block-heading` | – | – |
+| 16 | VuloPilot provides documentation and resources to help you g | `wp-block-paragraph` | – | – |
+| 17 | Documentation may include: | `wp-block-paragraph` | – | – |
+| 18 | Product overview and feature information Installation and se | `wp-block-list` | – | – |
+| 19 | Before contacting support, we recommend reviewing the releva | `wp-block-paragraph` | – | – |
+| 20 | Support Channels & Site Access Policy | `wp-block-heading` | – | – |
+| 21 | Official Technical Support | `wp-block-heading` | – | – |
+| 22 | Technical support is provided exclusively by the VuloPilot s | `wp-block-paragraph` | – | – |
+| 23 | We also provide pre-sales assistance through our available c | `wp-block-paragraph` | – | – |
+| 24 | Technical support is not provided through Facebook, WhatsApp | `wp-block-paragraph` | – | – |
+| 25 | Our social communities may be used for discussions, feedback | `wp-block-paragraph` | – | – |
+| 26 | Site Access for Troubleshooting | `wp-block-heading` | – | – |
+| 27 | In some cases, our support team may need temporary access to | `wp-block-paragraph` | – | – |
+| 28 | If access is required: | `wp-block-paragraph` | – | – |
+| 29 | We may request temporary WordPress administrator or other ap | `wp-block-list` | – | – |
+| 30 | By providing access, you authorize the VuloPilot support tea | `wp-block-paragraph` | – | – |
+| 31 | Although we take reasonable care when investigating issues,  | `wp-block-paragraph` | – | – |
+| 32 | For your security, never share your WordPress, hosting, FTP, | `wp-block-paragraph` | – | – |
+| 33 | Information and credentials shared with our support team wil | `wp-block-paragraph` | – | – |
+| 34 | How to Submit a Support Request | `wp-block-heading` | – | – |
+| 35 | To help us investigate your issue efficiently, please follow | `wp-block-paragraph` | – | – |
+| 36 | 1. Use the Latest Versions | `wp-block-heading` | – | – |
+| 37 | Before submitting a support request, make sure you are using | `wp-block-paragraph` | – | – |
+| 38 | WordPress VuloPilot Any required dependencies Your WordPress | `wp-block-list` | – | – |
+| 39 | Using outdated software can cause compatibility, security, a | `wp-block-paragraph` | – | – |
+| 40 | 2. Check for Plugin or Theme Conflicts | `wp-block-heading` | – | – |
+| 41 | If you are experiencing unexpected behavior: | `wp-block-paragraph` | – | – |
+| 42 | Temporarily disable other plugins where appropriate. Switch  | `wp-block-list` | – | – |
+| 43 | 3. Use a Staging Environment | `wp-block-heading` | – | – |
+| 44 | Whenever possible, reproduce the issue on a staging or devel | `wp-block-paragraph` | – | – |
+| 45 | This helps us investigate issues without unnecessarily affec | `wp-block-paragraph` | – | – |
+| 46 | 4. Provide Detailed Information | `wp-block-heading` | – | – |
+| 47 | When submitting a support request, please include: | `wp-block-paragraph` | – | – |
+| 48 | A clear description of the issue The VuloPilot feature or mo | `wp-block-list` | – | – |
+| 49 | The more information you provide, the faster our team can in | `wp-block-paragraph` | – | – |
+| 50 | Requests Covered by Technical Support | `wp-block-heading` | – | – |
+| 51 | VuloPilot technical support can assist with issues related t | `wp-block-paragraph` | – | – |
+| 52 | VuloPilot installation and activation VuloPilot configuratio | `wp-block-list` | – | – |
+| 53 | Where reasonably necessary, our team may review relevant log | `wp-block-paragraph` | – | – |
+| 54 | Requests Not Covered by Technical Support | `wp-block-heading` | – | – |
+| 55 | VuloPilot support is focused on the VuloPilot product and it | `wp-block-paragraph` | – | – |
+| 56 | Support does not include: | `wp-block-paragraph` | – | – |
+| 57 | Full custom WordPress development Building custom WordPress  | `wp-block-list` | – | – |
+| 58 | Where an issue is caused by a third-party plugin, theme, hos | `wp-block-paragraph` | – | – |
+| 59 | AI, Third-Party Services, and External Integrations | `wp-block-heading` | – | – |
+| 60 | Some VuloPilot features may rely on external services, APIs, | `wp-block-paragraph` | – | – |
+| 61 | While we will assist with issues directly related to VuloPil | `wp-block-paragraph` | – | – |
+| 62 | Changes, outages, rate limits, API restrictions, service int | `wp-block-paragraph` | – | – |
+| 63 | In such cases, our support team will investigate the issue a | `wp-block-paragraph` | – | – |
+| 64 | Security-Related Issues | `wp-block-heading` | – | – |
+| 65 | If you believe you have identified a security vulnerability  | `wp-block-paragraph` | – | – |
+| 66 | When reporting a security issue, please provide sufficient i | `wp-block-paragraph` | – | – |
+| 67 | Security reports may require additional investigation and ma | `wp-block-paragraph` | – | – |
+| 68 | Support Response Times | `wp-block-heading` | – | – |
+| 69 | We aim to respond to support requests within: | `wp-block-paragraph` | – | – |
+| 70 | Business days: Typically within 24 hours Weekends and holida | `wp-block-list` | – | – |
+| 71 | These are response-time targets and not guaranteed resolutio | `wp-block-paragraph` | – | – |
+| 72 | Complex issues involving website configurations, third-party | `wp-block-paragraph` | – | – |
+| 73 | Custom Development Services | `wp-block-heading` | – | – |
+| 74 | If your requirements go beyond the standard functionality of | `wp-block-paragraph` | – | – |
+| 75 | Examples include: | `wp-block-paragraph` | – | – |
+| 76 | Custom integrations Custom automation workflows New function | `wp-block-list` | – | – |
+| 77 | For such requirements, please contact us at custom.dev@VuloP | `wp-block-paragraph` | – | – |
+| 78 | Custom development services may be subject to separate prici | `wp-block-paragraph` | – | – |
+| 79 | Important Notice | `wp-block-heading` | – | – |
+| 80 | VuloPilot support is intended to help customers use and trou | `wp-block-paragraph` | – | – |
+| 81 | Customers are responsible for maintaining appropriate backup | `wp-block-paragraph` | – | – |
+| 82 | We strongly recommend maintaining a reliable backup and, whe | `wp-block-paragraph` | – | – |
+| 83 | VuloPilot reserves the right to modify or update this Suppor | `wp-block-paragraph` | – | – |
+| 84 | For additional information about how we handle your informat | `wp-block-paragraph` | – | – |
+| 85 | – | `wp-block-spacer vp-post-358-box` | – | – |
+| 86 | ↺ shared pattern: **Wp block paragraph section** (edit in Appearance → Patterns) | – | – | – |
+
+Setup: the hero row has a top margin of -144px on purpose. The theme gives this page 144px of space above its content (`brands/vulopilot/style.css`, `.pg-support-policy #content`), from the time it had no hero. If that rule is ever removed, set the margin to 0. The two hero buttons sit in a plain Kadence section without a class; adding a class there makes the theme drop its flex setting and the 9px gap is lost.
 
 ### Terms and Conditions (`terms-condition`)
 

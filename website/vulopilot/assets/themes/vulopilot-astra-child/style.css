@@ -257,8 +257,9 @@ blockquote p::after {
 	line-height: 1;
 	text-transform: capitalize !important;
 }
-.single-docs p.wp-block-paragraph,
-.single-docs li,
+/* Only the article (#content): the menu and the footer keep their own text sizes. */
+.single-docs :where(#content) p.wp-block-paragraph,
+.single-docs :where(#content) li,
 .single-docs .toc-list.betterdocs-hierarchial-toc a {
 	margin: 0.125rem 0 !important;
 	font-size: 1.25rem !important;
@@ -1920,3 +1921,9 @@ ol.vp-tk-list li::before {
 	.vpf-bar .vpf-up { padding-left: 0; border-left: 0; }
 }
 /* ===== end Footer (vpf) ===== */
+
+/* ===== Side menu "On this page" (Brand, guides) =====
+   Stays 112px from the top, below the fixed header. flex-grow: in WordPress the theme stretches this box to the whole
+   column, and a sticky box that fills its column has no room to move. */
+.kb-section-is-sticky { --kb-section-setting-offset: 112px !important; }
+.kb-section-is-sticky > .kt-inside-inner-col { flex-grow: 0 !important; }
