@@ -106,8 +106,9 @@ export interface ThemeOptions {
   /** Links that are PHP printed as text in a copied site (href="?php echo esc_url( vf_docs_url() ); ?"): function → address. */
   phpLinks?: Record<string, string>;
   /**
-   * Pages that are also the description of a WooCommerce product: page key → product slug. The build writes each one's
-   * block code, changed by `code`, to theme/kadence-code/<site>/products/<slug>.html.
+   * Pages that are WooCommerce products in WordPress: page key → product slug. The build writes each one's block code,
+   * changed by `code`, to theme/kadence-code/<site>/products/<slug>.html (the product's description) and not as a page;
+   * links to it go to /product/<slug>/.
    */
   products?: { pages: Record<string, string>; code(code: string, slug: string): string };
   /** The site's own VuloForm form per page key, e.g. { "contact-us": 1 } = [vuloform id="1"]. Other pages: 0, chosen in the editor. */

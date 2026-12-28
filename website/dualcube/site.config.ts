@@ -73,7 +73,7 @@ const PAGES: Page[] = readdirSync(DIR)
   .sort()
   .map((file) => ({ file, src: file.replace(/\.html$/, ""), title: "", desc: "", nav: "" }));
 
-/** The five plugins sold in the shop: page → product. Their pages are also the products' descriptions. */
+/** The five plugins sold in the shop: page → product. In WordPress they are products (/product/<slug>/), not pages, as on the live site. */
 const PRODUCTS: Record<string, string> = {
   "moowoodle-pro": "moowoodle-pro",
   "learncommerce-pro": "learncommerce-pro",
@@ -84,17 +84,21 @@ const PRODUCTS: Record<string, string> = {
 
 /**
  * A page as a product description: the plan picker with its Buy Now button and the price bar are printed by
- * [variation_display] from the product's variations (brands/dualcube/inc/shortcodes.php). The price cards' buttons get
+ * [variation_display] from the product's variations (brands/dualcube/inc/shortcodes.php), the latest release and its date
+ * by [api_meta] from the product's meta (the website's own value while the product has none). The price cards' buttons get
  * their plan's cart link from the page's script; without it they go to the picker.
  */
 function productCode(code: string, slug: string): string {
   const picker = /<!-- wp:dualcube\/graphic [^\n]*\/-->\s*<!-- wp:kadence\/advancedbtn [^\n]*-->\n[^\n]*"className":"btn mz-buynow"[^\n]*\n<!-- \/wp:kadence\/advancedbtn -->/;
   const bar = /\s*<!-- wp:dualcube\/graphic [^\n]*\/-->\s*$/;
-  if (!picker.test(code) || !bar.test(code)) throw new Error(`dualcube: no plan picker or price bar in the page of ${slug}`);
+  const release = /<b>([\d.]+)<\/b>(?=<span>Latest Release<)/;
+  if (!picker.test(code) || !bar.test(code) || !release.test(code)) throw new Error(`dualcube: no plan picker, price bar or latest release in the page of ${slug}`);
   return code
     .replace(picker, "<!-- wp:shortcode -->\n[variation_display]\n<!-- /wp:shortcode -->")
     .replace(bar, "\n")
-    .replaceAll(`https://dualcube.com/product/${slug}/`, "#buy");
+    .replace(release, '<b>[api_meta key="_api_new_version" default="$1"]</b>')
+    .replace(/<b>([^<]+)<\/b>(?=<span>Last Updated<)/, '<b>[api_meta key="_api_last_updated" format="date" default="$1"]</b>')
+    .replaceAll(`"/product/${slug}/"`, '"#buy"');
 }
 
 /**
@@ -158,6 +162,8 @@ export default defineSite({
       .replace(/<div>(?=<details[ >])/g, '<div class="qa-faq">')
       // Links to the GitHub preview are links between the pages.
       .replace(/https:\/\/buddhadebroy\.github\.io\/website\/dualcube\//g, "")
+      // The shop's products are on the same WordPress site.
+      .replaceAll("https://dualcube.com/product/", "/product/")
       // The menu's panels, as the converter knows them (navigation.ts: a class starting with "mega").
       .replace(/class="mm mx\b/g, 'class="mega mm mx')
       // The home page's logo: the logo file, as on the other pages.

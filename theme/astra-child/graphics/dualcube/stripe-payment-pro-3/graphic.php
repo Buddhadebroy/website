@@ -17,6 +17,6 @@ defined( 'ABSPATH' ) || exit;
       <button type="button" role="radio" aria-checked="false"><span class="n">3 sites</span><span class="p">$199<small>/yr</small></span></button>
       <button type="button" role="radio" aria-checked="false"><span class="n">10 sites</span><span class="p">$299<small>/yr</small></span></button>
     </div>
-    <a class="btn mz-buynow" href="https://dualcube.com/product/moodle-stripe-payment-pro/">Buy Now<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <a class="btn mz-buynow" href="/product/moodle-stripe-payment-pro/">Buy Now<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
   </div>
 </div>

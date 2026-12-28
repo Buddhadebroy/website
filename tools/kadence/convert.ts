@@ -226,7 +226,9 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
   const config = await loadSite(site);
   const { prefix } = config.theme;
   const dir = siteDir(site);
-  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs, config.theme.media);
+  // Pages that are products: their links go to the product (/product/<slug>/).
+  const slugs = { ...config.theme.slugs, ...Object.fromEntries(Object.entries(config.theme.products?.pages ?? {}).map(([key, slug]) => [key, `product/${slug}`])) };
+  const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, slugs, config.theme.media);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
   mkdirSync(out, { recursive: true });
@@ -384,7 +386,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
     pages.push({
       key,
       title: title.split(" | ")[0].split(": ")[0],
-      slug: config.theme.slugs?.[key] ?? key,
+      slug: slugs[key] ?? key,
       frontPage: key === "home" || undefined,
       file: `${key}.html`,
       nav: navOf.get(file) || undefined,

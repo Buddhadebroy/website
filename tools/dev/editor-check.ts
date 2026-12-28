@@ -20,7 +20,7 @@ if (!site) {
   console.error("Usage: npx tsx tools/dev/editor-check.ts <site> [page …]");
   process.exit(1);
 }
-const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8")) as { prefix: string; theme: string; pages: { key: string; slug: string; title: string }[] };
+const manifest = JSON.parse(readFileSync(join(buildDir(site), "manifest.json"), "utf8")) as { prefix: string; theme: string; pages: { key: string; slug: string; title: string }[]; products?: { key: string; slug: string; title: string }[] };
 const out = join(buildDir(site), "editor-check");
 mkdirSync(out, { recursive: true });
 const manifestTheme = manifest.theme;
@@ -55,7 +55,7 @@ await Promise.all([p.waitForNavigation({ waitUntil: "networkidle2" }), p.click("
 await p.evaluate(() => localStorage.clear());
 
 const report: Record<string, unknown>[] = [];
-for (const page of manifest.pages.filter((x) => !only.length || only.includes(x.key))) {
+for (const page of [...manifest.pages, ...(manifest.products ?? [])].filter((x) => !only.length || only.includes(x.key))) {
   const id = await devPageId(page.slug);
   if (!id) {
     console.log(`  ✗ ${page.key}: not in WordPress`);

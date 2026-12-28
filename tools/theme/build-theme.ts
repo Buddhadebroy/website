@@ -195,13 +195,25 @@ function copyImages(site: string, inLibrary: Record<string, string> = {}) {
   log.ok(`${n} images → theme/kadence-code/${site}/images/ (upload in Media → Add New)`);
 }
 
-/** The product descriptions (site.config theme.products): theme/kadence-code/<site>/products/<slug>.html. */
+/**
+ * The product descriptions (site.config theme.products): theme/kadence-code/<site>/products/<slug>.html instead of a page
+ * file, and "products" instead of "pages" in the manifest, so neither the import file nor the local WordPress makes a page.
+ */
 function writeProducts(site: string, products: SiteConfig["theme"]["products"]) {
   if (!products) return;
   const out = join(DIST, site, "products");
   rmSync(out, { recursive: true, force: true });
   mkdirSync(out, { recursive: true });
-  for (const [key, slug] of Object.entries(products.pages)) writeFileSync(join(out, `${slug}.html`), products.code(readFileSync(join(DIST, site, `${key}.html`), "utf8"), slug));
+  const file = join(buildDir(site), "manifest.json");
+  const { pages, posts, menu, ...rest } = JSON.parse(readFileSync(file, "utf8")) as { pages: { key: string; slug: string; file: string }[]; posts: unknown; menu: unknown };
+  for (const [key, slug] of Object.entries(products.pages)) {
+    const page = join(DIST, site, `${key}.html`);
+    writeFileSync(join(out, `${slug}.html`), products.code(readFileSync(page, "utf8"), slug));
+    rmSync(page);
+  }
+  const isProduct = (p: { key: string }) => p.key in products.pages;
+  const list = pages.filter(isProduct).map((p) => ({ ...p, file: `products/${products.pages[p.key]}.html` }));
+  writeFileSync(file, JSON.stringify({ ...rest, pages: pages.filter((p) => !isProduct(p)), products: list, posts, menu }, null, 2) + "\n");
   log.ok(`${Object.keys(products.pages).length} product descriptions → theme/kadence-code/${site}/products/`);
 }
 

@@ -79,6 +79,12 @@ if ls "$K"/*.html >/dev/null 2>&1; then
 else
   wp eval --user=admin '$r = astra_child_import( (string) file_get_contents( "'"$K/$SITE-import.json.gz"'" ), array( "pages" => true, "overwrite" => true, "select" => true ) ); echo is_wp_error( $r ) ? "pages: " . $r->get_error_message() . "\n" : "pages from the import file: " . count( $r["pages"] ) . "\n";'
 fi
+# Pages that are WooCommerce products (manifest "products"): the product with its description and sample plans.
+if php -r 'exit(empty(json_decode(file_get_contents("'$M'"),true)["products"])?1:0);'; then
+  wp plugin is-installed woocommerce || wp plugin install woocommerce
+  wp plugin is-active woocommerce || wp plugin activate woocommerce >/dev/null
+  wp eval-file /fixtures/products.php "$K" --user=admin
+fi
 # Blog posts in the site's single-post design (manifest "posts": the article body from theme/kadence-code/<site>/posts/).
 php -r '$m=json_decode(file_get_contents("'$M'"),true); foreach(($m["posts"]??array()) as $p) echo $p["key"],"\t",$p["title"],"\t",$p["file"],"\t",($p["category"]?:"Uncategorized"),"\t",$p["excerpt"],"\n";' |
 while IFS=$'\t' read -r key title file cat excerpt; do

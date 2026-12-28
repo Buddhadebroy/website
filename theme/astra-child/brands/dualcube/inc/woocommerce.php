@@ -75,6 +75,30 @@ add_action(
 	21
 );
 
+/*
+ * The plugins are products, not pages. Their file names on the static website (moowoodle-pro.html) go to the product;
+ * without this WordPress guesses an address that starts the same, e.g. the changelog page.
+ */
+add_action(
+	'template_redirect',
+	static function () {
+		$products = array(
+			'moowoodle-pro'          => 'moowoodle-pro',
+			'learncommerce-pro'      => 'learncommerce-pro',
+			'stripe-payment-pro'     => 'moodle-stripe-payment-pro',
+			'stripe-payment-gateway' => 'moodle-stripe-payment-gateway',
+			'paypal-payment-gateway' => 'moodle-paypal-payment-gateway',
+		);
+		$name = is_404() ? trim( (string) $GLOBALS['wp']->request, '/' ) : '';
+		$post = isset( $products[ $name ] ) ? get_page_by_path( $products[ $name ], OBJECT, 'product' ) : null;
+		if ( $post && 'publish' === $post->post_status ) {
+			wp_safe_redirect( get_permalink( $post ), 301 );
+			exit;
+		}
+	},
+	5
+);
+
 /* Products are edited in the block editor. */
 add_filter(
 	'use_block_editor_for_post_type',

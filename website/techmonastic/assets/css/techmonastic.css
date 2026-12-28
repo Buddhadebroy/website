@@ -68,11 +68,11 @@ h1 em { display: block; font-style: normal; color: var(--blue); }
 .proof { margin-top: 30px; color: #44515c; }
 .proof b { color: var(--ink); }
 .scene { position: relative; container-type: inline-size; aspect-ratio: 780 / 500; --m: 12.8205cqw; }
-.room { position: absolute; z-index: -1; left: -128.205%; bottom: calc(var(--m) * -2.6); width: 294.872%; max-width: none; -webkit-mask: linear-gradient(transparent, #000 16%, #000 88%, transparent), linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in; mask: linear-gradient(transparent, #000 16%, #000 88%, transparent) intersect, linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent); }
+.room { position: absolute; z-index: -1; left: -128.205%; bottom: calc(var(--m) * -2.6); width: 294.872%; max-width: none; }
 .obj { position: absolute; max-width: none; pointer-events: none; translate: calc(var(--px, 0) * -5px) 0; }
 .obj-vase, .obj-stem { left: 92.308%; width: 43.59%; }
 .obj-vase { bottom: calc(var(--m) * -.8); }
-.obj-stem { bottom: calc(var(--m) * 1.4); transform-origin: 37.4% 95%; }
+.obj-stem { will-change: transform; bottom: calc(var(--m) * 1.4); transform-origin: 37.4% 95.6%; }
 .obj-mug { left: -22.436%; width: 28.205%; bottom: calc(var(--m) * -.4); }
 
 /* one small card per step */
@@ -97,7 +97,7 @@ h1 em { display: block; font-style: normal; color: var(--blue); }
 /* the example shop: one picture frame moves through four pages. Sizes are in design pixels of a 780 x 500 page. */
 .site { position: relative; container-type: inline-size; height: 100%; border-radius: 22px; box-shadow: 0 0 0 1px rgba(20, 50, 80, .07), 0 34px 60px -34px rgba(20, 50, 80, .42); }
 /* the window light of the room also falls on the screen */
-.site::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: url("../img/studio/room.webp") 65.79% 48% / 294.872% auto; mix-blend-mode: multiply; opacity: .55; pointer-events: none; }
+.site::after { content: ""; position: absolute; inset: 0; border-radius: 22px; background: url("../img/studio/room-light.webp") 0 0 / 100% 100%; pointer-events: none; }
 .pg { --u: calc(100cqw / 780); position: relative; height: calc(var(--u) * 500); overflow: hidden; border-radius: 22px; background: #fff; font-size: calc(var(--u) * 14); line-height: 1.4; }
 .pg > *, .s > * { position: absolute; }
 .pg strong { font-weight: 500; letter-spacing: -.03em; line-height: 1.05; }
@@ -144,7 +144,7 @@ h1 em { display: block; font-style: normal; color: var(--blue); }
 .find span { overflow: hidden; white-space: nowrap; }
 .hit { left: calc(var(--u) * 24); width: calc(var(--u) * 440); padding-top: calc(var(--u) * 18); border-top: 1px solid var(--line); }
 .hit span { display: block; font-size: calc(var(--u) * 13); color: var(--mute); }
-.hit b { display: block; font-size: calc(var(--u) * 18); line-height: 1.25; letter-spacing: -.015em; }
+.hit b { display: block; font-size: calc(var(--u) * 18); line-height: 1.25; letter-spacing: -.015em; text-wrap: balance; }
 .hit-1 { left: calc(var(--u) * 164); top: calc(var(--u) * 110); width: calc(var(--u) * 300); padding: 0; border: 0; }
 .hit-1 b { color: var(--blue); }
 .hit-1 p { margin-top: calc(var(--u) * 5); line-height: 1.4; }
@@ -169,7 +169,7 @@ h1 em { display: block; font-style: normal; color: var(--blue); }
 [data-scene="4"] .top { opacity: 0; transform: translateY(-100%); }
 
 /* partner logos */
-.trust { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 30px 0; border-block: 1px solid var(--line); }
+.trust { display: flex; align-items: center; justify-content: space-between; gap: 40px; padding: 32px 0; border-bottom: 1px solid var(--line); }
 .trust h2 { flex: none; max-width: 9em; font-size: 16px; font-weight: 400; line-height: 1.4; letter-spacing: 0; color: var(--mute); }
 .trust ul { display: flex; flex: 1; align-items: center; justify-content: space-between; gap: 24px; max-width: 1000px; }
 .trust img { filter: grayscale(1); opacity: .68; mix-blend-mode: multiply; transition: filter .3s, opacity .3s; }

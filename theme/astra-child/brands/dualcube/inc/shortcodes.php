@@ -161,19 +161,21 @@ add_shortcode(
 );
 
 /**
- * [api_meta key="" product_id="" label="" format=""]
- * A product meta value, format="date" as "1st January, 2026".
+ * [api_meta key="" product_id="" label="" format="" default=""]
+ * A product meta value, format="date" as "1st January, 2026". default: the text shown while the product has no value.
  */
 add_shortcode(
 	'api_meta',
 	static function ( $atts ) {
-		$atts    = shortcode_atts( array( 'key' => '', 'product_id' => 0, 'label' => '', 'format' => '' ), $atts, 'api_meta' );
+		$atts    = shortcode_atts( array( 'key' => '', 'product_id' => 0, 'label' => '', 'format' => '', 'default' => '' ), $atts, 'api_meta' );
 		$product = astra_child_dc_shortcode_product( $atts['product_id'] );
 		$value   = $product && '' !== $atts['key'] ? get_post_meta( $product->get_id(), $atts['key'], true ) : '';
 		if ( ! is_scalar( $value ) || '' === (string) $value ) {
-			return '';
-		}
-		if ( 'date' === $atts['format'] && false !== strtotime( (string) $value ) ) {
+			$value = $atts['default'];
+			if ( '' === $value ) {
+				return '';
+			}
+		} elseif ( 'date' === $atts['format'] && false !== strtotime( (string) $value ) ) {
 			$value = date_i18n( 'jS F, Y', strtotime( (string) $value ) );
 		}
 		return ( '' !== $atts['label'] ? '<span class="label">' . esc_html( $atts['label'] ) . '</span> ' : '' ) . '<span class="value">' . esc_html( $value ) . '</span>';

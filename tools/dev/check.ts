@@ -142,7 +142,7 @@ export async function devCheck(site: string, only: string[], width = 1440, withE
     await login.close();
   }
   const report: Record<string, unknown>[] = [];
-  for (const p of manifest.pages as { key: string; slug: string; frontPage?: boolean }[]) {
+  for (const p of [...manifest.pages, ...(manifest.products ?? [])] as { key: string; slug: string; frontPage?: boolean }[]) {
     if (only.length && !only.includes(p.key)) continue;
     const file = p.key === "home" ? "index.html" : `${p.key}.html`;
     const html = await shot(b, pathToFileURL(join(siteDir(site), file)).href, join(out, `${p.key}-html.png`), width);

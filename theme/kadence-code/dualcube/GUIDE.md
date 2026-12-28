@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 09:32 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 10:27 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -61,11 +61,11 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 | 3 | Educube Campus | `/educube-campus/` | Products | – |
 | 4 | Educube Academy | `/educube-academy/` | Products | – |
 | 5 | Educube Corporate Learning | `/educube-corporate-learning/` | Products | – |
-| 6 | MooWoodle Pro | `/moowoodle-pro/` | Products | – |
-| 7 | Stripe Payment Pro for Moodle | `/stripe-payment-pro/` | Products | – |
-| 8 | LearnCommerce Pro | `/learncommerce-pro/` | Products | – |
-| 9 | Stripe Payment Gateway | `/stripe-payment-gateway/` | Products | – |
-| 10 | PayPal Payment Gateway | `/paypal-payment-gateway/` | Products | – |
+| 6 | MooWoodle Pro | `/product/moowoodle-pro/` | Products | – |
+| 7 | Stripe Payment Pro for Moodle | `/product/moodle-stripe-payment-pro/` | Products | – |
+| 8 | LearnCommerce Pro | `/product/learncommerce-pro/` | Products | – |
+| 9 | Stripe Payment Gateway | `/product/moodle-stripe-payment-gateway/` | Products | – |
+| 10 | PayPal Payment Gateway | `/product/moodle-paypal-payment-gateway/` | Products | – |
 | 11 | Free Moodle plugins and themes | `/moodle-plugins-themes/` | Products | – |
 | 12 | **Services** | `#` | – | Services |
 | 13 | Talk about your project → | `https://calendly.com/moodle-partner/meeting-with-dualcube` | Services | – |
@@ -98,7 +98,7 @@ For each row: Appearance → **Mega Menus** → Add New → type the **title** e
 On a computer a mega menu item opens its panel; on phones it opens its sub items, which is why they are in the menu too.
 
 ## 7. Products (WooCommerce)
-The single product page shows only the product's description, in the website's design (`brands/dualcube/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.
+These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/dualcube/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.
 
 | Product slug | Code |
 |---|---|
@@ -108,7 +108,7 @@ The single product page shows only the product's description, in the website's d
 | `moodle-stripe-payment-pro` | `products/moodle-stripe-payment-pro.html` |
 | `moowoodle-pro` | `products/moowoodle-pro.html` |
 
-`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.
+`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. `[api_meta key="_api_new_version"]` and `[api_meta key="_api_last_updated" format="date"]` show the latest release and its date from the product (WooCommerce API Manager); `default="…"` is the text shown while the product has none. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.
 
 ## 8. Forms (VuloForm)
 Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **dualcube** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).
@@ -146,30 +146,25 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 16 | Get a Fixed Quote for Your LMS Project | `get-a-quote` | `get-a-quote.html` | 4 | 2 |
 | 17 | LMS for Government, Built and Run for You | `government` | `government.html` | 13 | 8 |
 | 18 | Healthcare Training LMS, Built and Run for You | `healthcare` | `healthcare.html` | 13 | 8 |
-| 19 | LearnCommerce Pro for Moodle | `learncommerce-pro` | `learncommerce-pro.html` | 8 | 3 |
-| 20 | LMS Branding and UI Design | `lms-branding-ui-design` | `lms-branding-ui-design.html` | 8 | 1 |
-| 21 | LMS Migration and Moodle Upgrades | `lms-migration-upgrades` | `lms-migration-upgrades.html` | 8 | 1 |
-| 22 | Moodle plugins and themes by DualCube | `moodle-plugins-themes` | `moodle-plugins-themes.html` | 6 | 4 |
-| 23 | Stripe Payment Pro changelog | `moodle-stripe-payment-pro-changelog` | `moodle-stripe-payment-pro-changelog.html` | 3 | 0 |
-| 24 | MooWoodle Pro changelog | `moowoodle-pro-changelog` | `moowoodle-pro-changelog.html` | 3 | 0 |
-| 25 | MooWoodle Pro | `moowoodle-pro` | `moowoodle-pro.html` | 11 | 4 |
-| 26 | LMS for Nonprofits, Built and Run for You | `nonprofits` | `nonprofits.html` | 13 | 8 |
-| 27 | Page not found | `not-found` | `not-found.html` | 4 | 0 |
-| 28 | Payment gateway integration for Moodle and WordPress | `payment-gateway-integration` | `payment-gateway-integration.html` | 8 | 1 |
-| 29 | PayPal subscriptions for Moodle | `paypal-payment-gateway` | `paypal-payment-gateway.html` | 8 | 3 |
-| 30 | Moodle Plugin Development | `plugin-development-for-moodle` | `plugin-development-for-moodle.html` | 8 | 1 |
-| 31 | Privacy policy | `privacy-policy` | `privacy-policy.html` | 25 | 0 |
-| 32 | Refund policy | `refund-policy` | `refund-policy.html` | 8 | 0 |
-| 33 | Request a refund | `refund-request` | `refund-request.html` | 2 | 0 |
-| 34 | Services and engagement rates | `service-rates` | `service-rates.html` | 34 | 0 |
-| 35 | All solutions | `solutions` | `solutions.html` | 9 | 0 |
-| 36 | Stripe subscriptions for Moodle | `stripe-payment-gateway` | `stripe-payment-gateway.html` | 8 | 3 |
-| 37 | Stripe Payment Pro for Moodle | `stripe-payment-pro` | `stripe-payment-pro.html` | 8 | 3 |
-| 38 | Support policy | `support-policy` | `support-policy.html` | 10 | 0 |
-| 39 | Support for DualCube products | `support` | `support.html` | 7 | 2 |
-| 40 | LMS Technical Consulting | `technical-consulting` | `technical-consulting.html` | 8 | 1 |
-| 41 | Terms and conditions | `terms-and-condition` | `terms-and-condition.html` | 23 | 0 |
-| 42 | Moodle Theme Development | `theme-development-for-moodle` | `theme-development-for-moodle.html` | 8 | 1 |
+| 19 | LMS Branding and UI Design | `lms-branding-ui-design` | `lms-branding-ui-design.html` | 8 | 1 |
+| 20 | LMS Migration and Moodle Upgrades | `lms-migration-upgrades` | `lms-migration-upgrades.html` | 8 | 1 |
+| 21 | Moodle plugins and themes by DualCube | `moodle-plugins-themes` | `moodle-plugins-themes.html` | 6 | 4 |
+| 22 | Stripe Payment Pro changelog | `moodle-stripe-payment-pro-changelog` | `moodle-stripe-payment-pro-changelog.html` | 3 | 0 |
+| 23 | MooWoodle Pro changelog | `moowoodle-pro-changelog` | `moowoodle-pro-changelog.html` | 3 | 0 |
+| 24 | LMS for Nonprofits, Built and Run for You | `nonprofits` | `nonprofits.html` | 13 | 8 |
+| 25 | Page not found | `not-found` | `not-found.html` | 4 | 0 |
+| 26 | Payment gateway integration for Moodle and WordPress | `payment-gateway-integration` | `payment-gateway-integration.html` | 8 | 1 |
+| 27 | Moodle Plugin Development | `plugin-development-for-moodle` | `plugin-development-for-moodle.html` | 8 | 1 |
+| 28 | Privacy policy | `privacy-policy` | `privacy-policy.html` | 25 | 0 |
+| 29 | Refund policy | `refund-policy` | `refund-policy.html` | 8 | 0 |
+| 30 | Request a refund | `refund-request` | `refund-request.html` | 2 | 0 |
+| 31 | Services and engagement rates | `service-rates` | `service-rates.html` | 34 | 0 |
+| 32 | All solutions | `solutions` | `solutions.html` | 9 | 0 |
+| 33 | Support policy | `support-policy` | `support-policy.html` | 10 | 0 |
+| 34 | Support for DualCube products | `support` | `support.html` | 7 | 2 |
+| 35 | LMS Technical Consulting | `technical-consulting` | `technical-consulting.html` | 8 | 1 |
+| 36 | Terms and conditions | `terms-and-condition` | `terms-and-condition.html` | 23 | 0 |
+| 37 | Moodle Theme Development | `theme-development-for-moodle` | `theme-development-for-moodle.html` | 8 | 1 |
 
 ## 10. Sections of every page (for reference)
 In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.
@@ -434,19 +429,6 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 12 | Questions people ask us first. | `hm-sec` | – | yes |
 | 13 | Tell us how your organisation trains. | `hm-end` | – | – |
 
-### LearnCommerce Pro for Moodle (`learncommerce-pro`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Run a complete course store inside Moodle. | `mx-hero mz-h4` | `learncommerce-pro-1` | yes |
-| 2 | Your shop lives in Moodle. Pro turns it into a business. | `pg-sec soft mz-flow` | `learncommerce-pro-2` | yes |
-| 3 | Start with the free store. Grow with Pro. | `pg-sec` | – | yes |
-| 4 | Everything a growing course business needs. | `pg-sec soft` | – | yes |
-| 5 | Simple yearly pricing. Pick your sites. | `pg-sec` | – | yes |
-| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
-| 7 | Want your store set up for you? | `pg-sec` | – | – |
-| 8 | – | – | `learncommerce-pro-3` | yes |
-
 ### LMS Branding and UI Design (`lms-branding-ui-design`)
 
 | # | Section | Class | Graphics | Animated |
@@ -500,22 +482,6 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 2 | 1.4.0 – 2026-11-19 | `pg-sec soft` | – | – |
 | 3 | Questions? We are here to help. | `pg-end` | – | yes |
 
-### MooWoodle Pro (`moowoodle-pro`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Sell your Moodle courses in WooCommerce. | `mx-hero mz-h4` | `moowoodle-pro-1` | yes |
-| 2 | Your courses live in Moodle. You sell them in WordPress. | `pg-sec soft mz-flow` | `moowoodle-pro-2` | yes |
-| 3 | Set it up once. Every sale after that runs itself. | `pg-sec` | – | yes |
-| 4 | Everything you need to sell, enrol and manage. | `pg-sec soft` | – | yes |
-| 5 | Start free. Upgrade when you grow. | `pg-sec` | `moowoodle-pro-3` | yes |
-| 6 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 7 | ★ 4.3 from 40+ reviews. Here’s what they say. | `pg-sec` | – | yes |
-| 8 | Questions people ask us first. | `pg-sec soft` | – | yes |
-| 9 | No more enrolling buyers by hand. | `pg-sec` | – | yes |
-| 10 | Need more than a plugin? | `pg-end` | – | – |
-| 11 | – | – | `moowoodle-pro-4` | yes |
-
 ### LMS for Nonprofits, Built and Run for You (`nonprofits`)
 
 | # | Section | Class | Graphics | Animated |
@@ -555,19 +521,6 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 6 | We build the payment plugins Moodle sites already run. | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Ready to take payments online? | `pg-sec` | – | – |
-
-### PayPal subscriptions for Moodle (`paypal-payment-gateway`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Sell courses by subscription. Let PayPal keep every learner enrolled. | `mx-hero mz-h4` | `learncommerce-pro-1` | yes |
-| 2 | Learners subscribe in PayPal. They stay enrolled in Moodle. | `pg-sec soft mz-flow` | `paypal-payment-gateway-1` | yes |
-| 3 | Subscriptions that look after themselves. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
-| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
-| 7 | Want it set up for you? | `pg-sec` | – | – |
-| 8 | – | – | `paypal-payment-gateway-2` | yes |
 
 ### Moodle Plugin Development (`plugin-development-for-moodle`)
 
@@ -685,32 +638,6 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 8 | Questions educators ask us first. | `pg-sec soft` | – | yes |
 | 9 | See what your platform is missing | `pg-end` | – | yes |
 
-### Stripe subscriptions for Moodle (`stripe-payment-gateway`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Sell courses by subscription. Sync every seat to Moodle. | `mx-hero mz-h4` | `moowoodle-pro-1` | yes |
-| 2 | Learners subscribe in Stripe. Their seat stays in sync. | `pg-sec soft mz-flow` | `stripe-payment-gateway-1` | yes |
-| 3 | Recurring revenue, without the admin. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
-| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
-| 7 | Want it set up for you? | `pg-sec` | – | – |
-| 8 | – | – | `stripe-payment-gateway-2` | yes |
-
-### Stripe Payment Pro for Moodle (`stripe-payment-pro`)
-
-| # | Section | Class | Graphics | Animated |
-|---|---|---|---|---|
-| 1 | Take course payments in Moodle, the easy way. | `mx-hero mz-h4` | `stripe-payment-pro-1` | yes |
-| 2 | Students pay in Stripe. They learn in Moodle. | `pg-sec soft mz-flow` | `stripe-payment-pro-2` | yes |
-| 3 | Everything you need to sell a course. | `pg-sec` | – | yes |
-| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
-| 5 | Help from the people who built it. | `pg-sec` | – | yes |
-| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
-| 7 | Want it set up for you? | `pg-sec` | – | – |
-| 8 | – | – | `stripe-payment-pro-3` | yes |
-
 ### Support policy (`support-policy`)
 
 | # | Section | Class | Graphics | Animated |
@@ -791,3 +718,67 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 | 6 | You might already be running our code. | `pg-sec p5-trust` | – | yes |
 | 7 | Questions people ask us first. | `pg-sec soft` | – | yes |
 | 8 | Make Moodle feel like your platform. | `pg-sec` | – | – |
+
+### LearnCommerce Pro for Moodle (`product/learncommerce-pro`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Run a complete course store inside Moodle. | `mx-hero mz-h4` | – | yes |
+| 2 | Your shop lives in Moodle. Pro turns it into a business. | `pg-sec soft mz-flow` | `learncommerce-pro-2` | yes |
+| 3 | Start with the free store. Grow with Pro. | `pg-sec` | – | yes |
+| 4 | Everything a growing course business needs. | `pg-sec soft` | – | yes |
+| 5 | Simple yearly pricing. Pick your sites. | `pg-sec` | – | yes |
+| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
+| 7 | Want your store set up for you? | `pg-sec` | – | – |
+
+### MooWoodle Pro (`product/moowoodle-pro`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Sell your Moodle courses in WooCommerce. | `mx-hero mz-h4` | – | yes |
+| 2 | Your courses live in Moodle. You sell them in WordPress. | `pg-sec soft mz-flow` | `moowoodle-pro-2` | yes |
+| 3 | No more enrolling buyers by hand. | `pg-sec` | – | yes |
+| 4 | The bridge between your courses and your store. | `pg-sec soft` | – | yes |
+| 5 | Start free. Upgrade when you grow. | `pg-sec` | `moowoodle-pro-3` | yes |
+| 6 | What Pro unlocks. The difference you’ll feel. | `pg-sec soft` | – | yes |
+| 7 | Simple yearly pricing. Pick your sites. | `pg-sec` | – | yes |
+| 8 | Connected in three steps. | `pg-sec soft` | – | yes |
+| 9 | ★ 4.3 from 40+ reviews. Here’s what they say. | `pg-sec` | – | yes |
+| 10 | Questions people ask us first. | `pg-sec soft` | – | yes |
+| 11 | Need more than a plugin? | `pg-end pg-end-t` | – | – |
+
+### PayPal subscriptions for Moodle (`product/moodle-paypal-payment-gateway`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Sell courses by subscription. Let PayPal keep every learner enrolled. | `mx-hero mz-h4` | – | yes |
+| 2 | Learners subscribe in PayPal. They stay enrolled in Moodle. | `pg-sec soft mz-flow` | `paypal-payment-gateway-1` | yes |
+| 3 | Subscriptions that look after themselves. | `pg-sec` | – | yes |
+| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
+| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
+| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
+| 7 | Want it set up for you? | `pg-sec` | – | – |
+
+### Stripe subscriptions for Moodle (`product/moodle-stripe-payment-gateway`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Sell courses by subscription. Sync every seat to Moodle. | `mx-hero mz-h4` | – | yes |
+| 2 | Learners subscribe in Stripe. Their seat stays in sync. | `pg-sec soft mz-flow` | `stripe-payment-gateway-1` | yes |
+| 3 | Recurring revenue, without the admin. | `pg-sec` | – | yes |
+| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
+| 5 | From the team behind MooWoodle and Stripe Payment Pro. | `pg-sec` | – | yes |
+| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
+| 7 | Want it set up for you? | `pg-sec` | – | – |
+
+### Stripe Payment Pro for Moodle (`product/moodle-stripe-payment-pro`)
+
+| # | Section | Class | Graphics | Animated |
+|---|---|---|---|---|
+| 1 | Take course payments in Moodle, the easy way. | `mx-hero mz-h4` | – | yes |
+| 2 | Students pay in Stripe. They learn in Moodle. | `pg-sec soft mz-flow` | `stripe-payment-pro-2` | yes |
+| 3 | Everything you need to sell a course. | `pg-sec` | – | yes |
+| 4 | Simple yearly pricing. Pick your sites. | `pg-sec soft` | – | yes |
+| 5 | Help from the people who built it. | `pg-sec` | – | yes |
+| 6 | Questions people ask us first. | `pg-sec soft` | – | yes |
+| 7 | Want it set up for you? | `pg-sec` | – | – |

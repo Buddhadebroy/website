@@ -16,7 +16,8 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
   it, and grows in four steps: Launch (web development), Sell (MultiVendorX), Teach (DualCube), Grow (The Grey Parrots).
   A small card shows what happens in each step. It plays by itself, waits while the pointer is on it, and stops when
   someone picks a step. The step is `data-scene` on `.stage`. `room.webp` is the empty room with the shadows; the mug, the
-  vase and the branches are layers on top of it (`room-mug`, `room-vase`, `room-stem`), placed with the unit `--m`.
+  vase and the branches are layers on top of it (`room-mug`, `room-vase`, `room-stem`), placed with the unit `--m`. `room-light.webp`
+  is the window light on the screen.
 - Our brands: three large cards that stack while scrolling. Each shows the brand's real home page, moving slowly.
 - Services: a row of six cards to swipe or move with the arrow buttons.
 - Footer: contact details in large type and the full-width name.

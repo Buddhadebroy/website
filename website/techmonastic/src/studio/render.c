@@ -98,7 +98,7 @@ int main(int ac,char**av){const char*sc=av[1];int W=atoi(av[2]),H=atoi(av[3]),S=
   K=.50f;put(LATHE,BOWL,N(BOWL),.05f,0,v(8.35f,0,2.65f),BL,CLY,.34f,.25f,.03f)->g=1;K=.60f;O*m=put(MUG,CUP,N(CUP),.05f,0,v(-.32f,0,1.2f),OR,CLY,.3f,.22f,.03f);m->g=4;m->flip=3.45f;
   if(!strcmp(sc,"room")){hidden=7;x0=-10;x1=13;y0=-2.6f;y1=7.4f;}
   else if(!strcmp(sc,"room-vase")){matte=1;x0=7.2f;x1=10.6f;y0=-.8f;y1=2.4f;}
-  else if(!strcmp(sc,"room-stem")){matte=2;x0=7.2f;x1=10.6f;y0=1.4f;y1=5.6f;}
+  else if(!strcmp(sc,"room-stem")){matte=2;x0=7.2f;x1=10.6f;y0=1.4f;y1=6.2f;}
   else if(!strcmp(sc,"room-mug")){matte=4;x0=-1.75f;x1=.45f;y0=-.4f;y1=1.4f;}
   else{x0=-4;x1=11;y0=-1.6f;y1=6.8f;}
   eye=v(3.9f,2.9f,17);at=v(3.9f,2.9f,0);ap=.03f;}

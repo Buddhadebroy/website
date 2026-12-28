@@ -29,7 +29,7 @@ export function writeGuide(site: string): string {
   const out = join(DIST, site);
   const manifestFile = join(buildDir(site), "manifest.json");
   if (!existsSync(manifestFile)) throw new Error(`No build for ${site}: ${relative(ROOT, manifestFile)} is missing.`);
-  const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[]; posts?: { key: string; title: string; file: string; category: string }[] };
+  const manifest = JSON.parse(readFileSync(manifestFile, "utf8")) as { site: string; theme: string; prefix: string; pages: Page[]; products?: Page[]; posts?: { key: string; title: string; file: string; category: string }[] };
 
   // The brand's files in the theme.
   const zipName = `${THEME_SLUG}.zip`;
@@ -140,7 +140,7 @@ export function writeGuide(site: string): string {
       return {};
     }
   })();
-  const titleOf = (key: string) => manifest.pages.find((p) => p.key === key)?.title ?? key;
+  const titleOf = (key: string) => [...manifest.pages, ...(manifest.products ?? [])].find((p) => p.key === key)?.title ?? key;
   const front = manifest.pages.find((p) => p.frontPage);
   let step = 0;
   const h2 = (t: string) => lines.push(`## ${++step}. ${t}`);
@@ -231,13 +231,13 @@ export function writeGuide(site: string): string {
   const products = existsSync(productDir) ? readdirSync(productDir).filter((f) => f.endsWith(".html")) : [];
   if (products.length) {
     h2("Products (WooCommerce)");
-    lines.push("The single product page shows only the product's description, in the website's design (`brands/" + site + "/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.");
+    lines.push("These are WooCommerce products, not pages: do not create pages for them. The menu, the footer and every button link to `/product/<slug>/`. The single product page shows only the product's description, in the website's design (`brands/" + site + "/woocommerce/content-single-product.php`). For each row: Products → the product with this slug → ⋮ menu → **Code editor** → paste the whole file in place of the old description → **Update**.");
     lines.push("");
     lines.push("| Product slug | Code |");
     lines.push("|---|---|");
     for (const f of products) lines.push(`| \`${f.replace(/\.html$/, "")}\` | \`products/${f}\` |`);
     lines.push("");
-    lines.push("`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.");
+    lines.push("`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. `[api_meta key=\"_api_new_version\"]` and `[api_meta key=\"_api_last_updated\" format=\"date\"]` show the latest release and its date from the product (WooCommerce API Manager); `default=\"…\"` is the text shown while the product has none. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.");
     lines.push("");
   }
 
@@ -291,13 +291,15 @@ export function writeGuide(site: string): string {
     return secs;
   }
   const pageSections = manifest.pages.map((p) => ({ p, secs: existsSync(join(out, p.file)) ? pageSectionsOf(readFileSync(join(out, p.file), "utf8")) : [] }));
+  // The products, for the section lists below only.
+  const productSections = (manifest.products ?? []).map((p) => ({ p, secs: existsSync(join(out, p.file)) ? pageSectionsOf(readFileSync(join(out, p.file), "utf8")) : [] }));
   pageSections.forEach(({ p, secs }, i) => {
     lines.push(`| ${i + 1} | ${p.title} | \`${p.slug}\`${p.frontPage ? " (home)" : ""} | \`${p.file}\` | ${secs.length} | ${p.graphics ?? 0} |`);
   });
   lines.push("");
   h2("Sections of every page (for reference)");
   lines.push("In the order they appear. *Graphic* = the graphic block in that section (pick another one in its block sidebar). *Animated* = moves on its own or when scrolled into view.");
-  for (const { p, secs } of pageSections) {
+  for (const { p, secs } of [...pageSections, ...productSections]) {
     lines.push("");
     lines.push(`### ${p.title} (\`${p.slug}\`)`);
     if (scripts[p.key]?.length) lines.push(`Page script: ${scripts[p.key].length} inline script(s), loaded by the theme automatically.`);

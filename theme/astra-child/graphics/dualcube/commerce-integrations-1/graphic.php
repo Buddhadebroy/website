@@ -14,5 +14,5 @@ defined( 'ABSPATH' ) || exit;
         <div class="pq-sum" aria-live="polite"><p id="pq-line"><b>Your store:</b> …</p>
           <ul><li>Courses synced from Moodle</li><li>Paid means enrolled</li><li>Coupons and bundles</li><li>Tested before launch</li></ul></div>
         <div class="pq-cta"><a class="btn btn-p" id="pq-go" href="/get-a-quote/">Get my fixed quote</a><small>or <a href="https://calendly.com/moodle-partner/meeting-with-dualcube">book a free 30-minute call</a></small></div>
-        <p class="pq-nt">Prefer to set it up yourself? <a href="/moowoodle-pro/">See MooWoodle Pro</a></p>
+        <p class="pq-nt">Prefer to set it up yourself? <a href="/product/moowoodle-pro/">See MooWoodle Pro</a></p>
       </form>
