@@ -8,6 +8,8 @@ M=$K/.build/manifest.json
 for i in $(seq 60); do wp db check >/dev/null 2>&1 && break; sleep 2; done
 if ! wp core is-installed 2>/dev/null; then
   wp core install --url="$URL" --title="$SITE (dev)" --admin_user=admin --admin_password=admin --admin_email=dev@example.com --skip-email
+  # WordPress's own draft "Privacy Policy" holds that address: the site's page would become /privacy-policy-2/.
+  wp post delete "$(wp option get wp_page_for_privacy_policy)" --force >/dev/null 2>&1 || true
 fi
 wp option update siteurl "$URL" >/dev/null; wp option update home "$URL" >/dev/null
 wp rewrite structure '/%postname%/' >/dev/null

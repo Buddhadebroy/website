@@ -42,6 +42,7 @@ These are the HTML websites. WordPress versions run in Docker, one per website (
 | WordPress | Command | Address |
 |---|---|---|
 | catalogx | `npm run wp:catalogx` | http://localhost:4201/wp-admin/ |
+| dualcube | `npm run wp:dualcube` | http://localhost:4202/wp-admin/ |
 | multivendorx | `npm run wp:multivendorx` | http://localhost:4203/wp-admin/ |
 | thegreyparrots | `npm run wp:thegreyparrots` | http://localhost:4206/wp-admin/ |
 | vuloform | `npm run wp:vuloform` | http://localhost:4207/wp-admin/ |
