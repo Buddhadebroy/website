@@ -2228,10 +2228,67 @@ body .nav .mx .mm-ic,body .nav .mx a:nth-of-type(even) .mm-ic{background:#fff4ec
       </div>
     </div>
   </section>
+<style>/* Sticky buy bar: a full-width dark strip at the bottom. It shows once the hero has scrolled out of view and hides while the hero is on screen */
+.mz-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;background:#0f172a;box-shadow:0 -10px 30px -18px rgba(15,23,42,.6);transform:translateY(105%);visibility:hidden;transition:transform .35s cubic-bezier(.2,.8,.2,1),visibility .35s}
+.mz-bar.on{transform:none;visibility:visible}
+body.mz-bar-on .site-foot{padding-bottom:104px}
+.mz-bar-in{display:flex;align-items:center;justify-content:space-between;gap:24px;max-width:1180px;margin:0 auto;padding:14px 24px}
+.mz-bar-sum{display:flex;align-items:baseline;gap:10px;min-width:0;white-space:nowrap}
+.mz-bar-sum b{font-size:30px;font-weight:800;letter-spacing:-.02em;line-height:1;color:#fff}
+.mz-bar-sum small{font-size:14px;font-weight:600;color:#94a3b8}
+.mz-bar-pt{display:flex;gap:8px}
+.mz-bar-pt button{padding:10px 18px;font:inherit;font-size:15px;font-weight:600;line-height:1;white-space:nowrap;cursor:pointer;color:#cbd5e1;background:transparent;border:1px solid rgba(255,255,255,.2);border-radius:999px;transition:background .15s,border-color .15s,color .15s}
+.mz-bar-pt button:hover{border-color:rgba(255,255,255,.5);color:#fff}
+.mz-bar-pt button[aria-checked="true"]{background:#ff6b2c;border-color:#ff6b2c;color:#fff}
+.mz-bar-pt button:focus-visible{outline:2px solid #ff6b2c;outline-offset:3px}
+.mz-bar .mz-buynow{flex:none;display:inline-flex;align-items:center;justify-content:center;height:48px;width:auto;margin-top:0;padding:0 26px;border-radius:999px;font-size:16px;font-weight:700;white-space:nowrap}
+@media (max-width:760px){
+  .mz-bar-in{gap:8px;padding:10px 10px}
+  .mz-bar-sum{display:none}
+  .mz-bar-pt{flex:1;min-width:0;gap:4px}
+  .mz-bar-pt button{flex:1;min-width:0;padding:9px 2px;font-size:13px}
+  .mz-bar .mz-buynow{height:44px;padding:0 14px;font-size:14px;flex:none}
+  body.mz-bar-on .site-foot{padding-bottom:92px}
+}
+</style>
 <script>
-(function(){var t=document.querySelectorAll('.mz-pt button');t.forEach(function(x){x.addEventListener('click',function(){t.forEach(function(y){y.setAttribute('aria-checked',y===x)})})})})();
+document.addEventListener('DOMContentLoaded',function(){
+  var hero=document.getElementById('top-hero'),bar=document.getElementById('mz-bar');
+  var heroOpts=[].slice.call(document.querySelectorAll('#buy button')),barOpts=[].slice.call(bar.querySelectorAll('button'));
+  var sum=bar.querySelector('.mz-bar-sum');
+  function pick(i){
+    heroOpts.forEach(function(b,j){b.setAttribute('aria-checked',j===i)});
+    barOpts.forEach(function(b,j){b.setAttribute('aria-checked',j===i)});
+    sum.querySelector('b').textContent=barOpts[i].dataset.price;
+    sum.querySelector('small').textContent='/year · '+barOpts[i].dataset.label;
+  }
+  heroOpts.concat(barOpts).forEach(function(b){
+    b.addEventListener('click',function(){pick(heroOpts.indexOf(b)>-1?heroOpts.indexOf(b):barOpts.indexOf(b))});
+  });
+  /* Show the bar only after the whole hero has scrolled above the screen */
+  function check(){
+    var on=hero.getBoundingClientRect().bottom<=0;
+    bar.classList.toggle('on',on);
+    document.body.classList.toggle('mz-bar-on',on);
+  }
+  addEventListener('scroll',check,{passive:true});
+  addEventListener('resize',check);
+  check();
+});
 </script>
 </main>
+
+<div class="mz-bar" id="mz-bar" role="region" aria-label="Choose a plan and buy">
+  <div class="mz-bar-in">
+    <div class="mz-bar-sum" aria-live="polite"><b>$49</b><small>/year · 1 site</small></div>
+    <div class="mz-bar-pt" role="radiogroup" aria-label="Choose a plan">
+      <button type="button" role="radio" aria-checked="true" data-price="$49" data-label="1 site">1 site</button>
+      <button type="button" role="radio" aria-checked="false" data-price="$69" data-label="3 sites">3 sites</button>
+      <button type="button" role="radio" aria-checked="false" data-price="$99" data-label="10 sites">10 sites</button>
+    </div>
+    <a class="btn mz-buynow" href="https://dualcube.com/product/moodle-paypal-payment-gateway/">Buy Now</a>
+  </div>
+</div>
 
 
 <footer class="site-foot">
