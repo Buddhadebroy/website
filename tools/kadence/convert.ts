@@ -21,7 +21,7 @@ import { decodeHTML } from "entities";
 import { findAll, findOne, removeElement, textContent } from "domutils";
 import render from "dom-serializer";
 import type { ChildNode, Document, Element } from "domhandler";
-import { DIST, SITES, THEME_SLUG, buildDir, loadSite } from "../lib/paths.ts";
+import { DIST, siteDir, THEME_SLUG, buildDir, loadSite } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { idMaker } from "./ids.ts";
 import { rewriter, rewriteTree, type Rewriter } from "./rewrite.ts";
@@ -87,6 +87,14 @@ export interface HeaderParts {
 
 /** Page key: index.html → home, pricing.html → pricing. */
 export const pageKey = (file: string) => (file === "index.html" ? "home" : file.replace(/\.html$/, ""));
+
+/** ThemeOptions.deviceGaps: a Section's tablet and phone gaps are used, not only written. */
+const deviceGaps = (code: string) =>
+  code.replace(/"(gutter|rowGap)":\[([^\]]*)\],"\1Variable":\["custom","",""\]/g, (_, name: string, values: string) => {
+    const [, tablet, mobile] = JSON.parse(`[${values}]`) as (number | "")[];
+    const use = (v?: number | "") => (typeof v === "number" ? "custom" : "");
+    return `"${name}":[${values}],"${name}Variable":["custom","${use(tablet)}","${use(mobile)}"]`;
+  });
 
 interface Shared {
   prefix: string;
@@ -180,7 +188,7 @@ export const themeUrl = (site: string, siteUrl?: string) => `${(siteUrl ?? "").r
 
 /** Static pages of a site folder (every .html file in it, except 404 pages). */
 export function sitePages(site: string, skip: string[] = []) {
-  return readdirSync(join(SITES, site))
+  return readdirSync(siteDir(site))
     .filter((f) => f.endsWith(".html") && !/^(404|\.)/.test(f) && !skip.includes(f))
     .sort((a, b) => (a === "index.html" ? -1 : b === "index.html" ? 1 : a.localeCompare(b)));
 }
@@ -217,7 +225,7 @@ function bodyParts(doc: Document) {
 export async function buildKadence(site: string, opts: KadenceOptions = {}): Promise<KadenceResult> {
   const config = await loadSite(site);
   const { prefix } = config.theme;
-  const dir = join(SITES, site);
+  const dir = siteDir(site);
   const rw = rewriter(themeUrl(site, opts.siteUrl), opts.siteUrl ? opts.siteUrl.replace(/\/?$/, "/") : "/", site, config.theme.phpLinks, config.theme.slugs, config.theme.media);
   // The brand's folder holds the page files, mega-menus/, GUIDE.md and .build/: only the old code is removed.
   const out = join(DIST, site);
@@ -370,7 +378,7 @@ export async function buildKadence(site: string, opts: KadenceOptions = {}): Pro
       count(page);
       continue;
     }
-    codes.set(key, page.code);
+    codes.set(key, config.theme.deviceGaps ? deviceGaps(page.code) : page.code);
     if (page.scripts.length) scripts[key] = page.scripts;
     count(page);
     pages.push({
@@ -502,6 +510,6 @@ async function cachedCapture(html: string, files: { css: string[]; js: string[] 
 /** Page list without reading src files (nav names only). */
 function contextless(site: string) {
   const fail = () => "";
-  return { dir: join(SITES, site), read: fail, exists: () => true, list: () => [], ver: fail, header: fail };
+  return { dir: siteDir(site), read: fail, exists: () => true, list: () => [], ver: fail, header: fail };
 }
 

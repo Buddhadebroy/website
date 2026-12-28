@@ -25,7 +25,7 @@ import { parseDocument } from "htmlparser2";
 import { findAll, findOne } from "domutils";
 import render from "dom-serializer";
 import type { Element } from "domhandler";
-import { DIST, ROOT, SITES, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite, patternsDir } from "../lib/paths.ts";
+import { DIST, ROOT, siteDir, THEME, THEME_SLUG, THEME_ZIP, buildDir, loadSite, patternsDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { pageKey, sitePages } from "../kadence/convert.ts";
 import type { KadenceResult } from "../kadence/convert.ts";
@@ -181,12 +181,12 @@ function copyImages(site: string, inLibrary: Record<string, string> = {}) {
   const out = join(DIST, site, "images");
   rmSync(out, { recursive: true, force: true });
   // assets/img/ (built sites) and assets/uploads/ (sites copied from WordPress).
-  const files = ["img", "uploads"].flatMap((d) => (existsSync(join(SITES, site, "assets", d)) ? walk(join(SITES, site, "assets", d)) : []));
+  const files = ["img", "uploads"].flatMap((d) => (existsSync(join(siteDir(site), "assets", d)) ? walk(join(siteDir(site), "assets", d)) : []));
   if (!files.length) return;
   mkdirSync(out, { recursive: true });
   let n = 0;
   for (const file of files) {
-    const rel = relative(join(SITES, site), file).split("\\").join("/");
+    const rel = relative(siteDir(site), file).split("\\").join("/");
     if (!isMediaImage(rel) || inLibrary[rel]) continue;
     cpSync(file, join(out, mediaName(site, rel)));
     n++;
@@ -230,7 +230,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   }
 
   // 2. The site's CSS and JS (minus its own jQuery copy). Not its fonts and images: see the header comment.
-  const assets = join(SITES, site, "assets");
+  const assets = join(siteDir(site), "assets");
   if (existsSync(assets)) {
     cpSync(assets, join(stage, "assets"), { recursive: true, filter: (p) => !isJquery(p) && !/^(fonts|img|uploads)(\/|$)/.test(relative(assets, p).split("\\").join("/")) });
   }
@@ -243,7 +243,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
   const navOf = new Map(config.pages({ dir: "", read: () => "", exists: () => true, list: () => [], ver: () => "", header: () => "" }).map((p) => [p.file, p.nav]));
   const pages: Record<string, PageAssets> = {};
   for (const file of files) {
-    const info = readPage(readFileSync(join(SITES, site, file), "utf8"));
+    const info = readPage(readFileSync(join(siteDir(site), file), "utf8"));
     const drop = new Set(config.theme.dropBodyClasses ?? []);
     info.body = info.body.filter((c) => !drop.has(c));
     // Copied stylesheets and scripts that stay out of the theme (theme.dropAssets): WordPress, a plugin or the
@@ -276,7 +276,7 @@ export async function buildTheme(site: string, kadence?: KadenceResult, { bump =
     // A class the JS toggles that an element already carries in the page markup (the first tab ".hub-p.on"): that
     // element's state is the initial one, so the editor keeps it ("hub-p.on" pairs, see editorRevealCss).
     for (const file of files)
-      for (const m of readFileSync(join(SITES, site, file), "utf8").matchAll(/\sclass="([^"]+)"/g)) {
+      for (const m of readFileSync(join(siteDir(site), file), "utf8").matchAll(/\sclass="([^"]+)"/g)) {
         const cls = m[1].split(/\s+/).filter(Boolean);
         for (const t of cls) if (toggled.has(t)) for (const c of cls) if (c !== t) present.add(`${c}.${t}`);
       }
@@ -458,11 +458,11 @@ function guardWpClasses(css: string): string {
  * CSS from Customize → Global → Typography, where it can be changed.
  */
 export function astraTypography(site: string, files: string[]): Record<string, unknown> {
-  const dir = join(SITES, site, "assets", "css", "inline");
+  const dir = join(siteDir(site), "assets", "css", "inline");
   if (!existsSync(dir)) return {};
   const candidates = readdirSync(dir).filter((f) => /^astra-theme-css-[0-9a-f]+\.css$/.test(f));
   if (!candidates.length) return {};
-  const uses = (f: string) => files.filter((p) => readFileSync(join(SITES, site, p), "utf8").includes(f)).length;
+  const uses = (f: string) => files.filter((p) => readFileSync(join(siteDir(site), p), "utf8").includes(f)).length;
   const file = candidates.map((f) => [f, uses(f)] as const).sort((a, b) => b[1] - a[1])[0][0];
   const css = readFileSync(join(dir, file), "utf8");
   const decl = (body: string, prop: string) => [...body.matchAll(new RegExp(`(?:^|;)\\s*${prop}\\s*:\\s*([^;]+)`, "g"))].map((m) => m[1].trim());

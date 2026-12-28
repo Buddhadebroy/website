@@ -76,6 +76,11 @@ export interface ThemeOptions {
    */
   shareSections?: boolean;
   /**
+   * Sections use their own gap on tablets and phones too (default false: the values are written, but Kadence prints only
+   * the desktop gap). Set it before a site is first converted; it changes the gaps of a site that is already live.
+   */
+  deviceGaps?: boolean;
+  /**
    * WordPress addresses that differ from the file name: { changelog: "release-notes" } makes changelog.html the
    * page /release-notes/ (keeps a live site's URLs). Links to the file follow it.
    */
@@ -111,6 +116,14 @@ export interface SiteConfig {
   navKeys: string[];
   /** Pages built from src/. Pages in the site folder that are not listed here are kept as they are. */
   pages(ctx: SiteContext): Page[];
+  /**
+   * The pages in the site folder are finished and are the source themselves (no src/): they are never written. `render`
+   * gets a page's HTML from them, and the converter reads a copy with the inline CSS, JS and images as files
+   * (tools/site/split-inline.ts).
+   */
+  finished?: boolean;
+  /** `finished` sites: changes a stylesheet of the split copy (not the website's own file). */
+  css?(source: string): string;
   /** Full HTML of one page. {i:name} icons are turned into SVG afterwards. */
   render(page: Page, ctx: SiteContext): string;
   /** Theme settings for this brand (theme/astra-child/brands/<site>/). */

@@ -1,0 +1,121 @@
+/* DualCube: what Kadence settings and the generated CSS (assets/) cannot do. The generated files are replaced on every build; this one is kept. */
+
+/* Section spacing: Kadence's default section padding (--global-kb-spacing-4xl) is 8rem, far too much for this brand. */
+:root:root, .editor-styles-wrapper { --global-kb-spacing-4xl: 2rem; }
+
+/* FAQ (VuloPilot FAQ block, class kit-faq; shared basics assets/kit/faq.css): the website's ruled question list with a plus that turns into a cross. */
+.kit-faq {
+  --faq-item-gap: 0; --faq-item-radius: 0; --faq-item-background: transparent; --faq-item-border-width: 0;
+  --faq-question-padding-top: 22px; --faq-question-padding-right: 0; --faq-question-padding-bottom: 22px; --faq-question-padding-left: 0;
+  --faq-question-font-size: 18px; --faq-question-font-weight: 700; --faq-question-color: var(--ast-global-color-2); --faq-expanded-question-color: var(--ast-global-color-2);
+  --faq-icon-size: 30px; --faq-icon-radius: 50%; --kit-faq-icon-font-size: 20px;
+  --faq-icon-background: color-mix(in srgb, var(--ast-global-color-1) 9%, var(--ast-global-color-4)); --faq-icon-color: var(--ast-global-color-1);
+  --faq-expanded-icon-background: color-mix(in srgb, var(--ast-global-color-1) 9%, var(--ast-global-color-4)); --faq-expanded-icon-color: var(--ast-global-color-1);
+  --faq-answer-padding-top: 0; --faq-answer-padding-right: 54px; --faq-answer-padding-bottom: 24px; --faq-answer-padding-left: 0;
+  --faq-answer-font-size: 16.5px; --faq-answer-line-height: 1.65; --faq-answer-color: var(--ast-global-color-3); --faq-answer-link-color: var(--ast-global-color-1);
+  --kit-faq-open-plus: block; --kit-faq-open-minus: none; --kit-faq-open-turn: 45deg;
+}
+.kit-faq.pg-faq.vulopilot-faq, .kit-faq.faq.vulopilot-faq { max-width: 880px; margin-inline: auto; }
+.kit-faq .vulopilot-faq__item { border-bottom: 1px solid var(--ast-global-color-7); }
+/* The website draws its plus with summary::after; the block has its own. */
+.kit-faq .vulopilot-faq__question::after { content: none; }
+@media (max-width: 640px) { .kit-faq { --faq-question-font-size: 16.5px; --faq-answer-padding-right: 0; } }
+/* The website's own paragraph spacing inside an answer is already the block's. */
+.kit-faq .vulopilot-faq__answer p { padding: 0; }
+/* Home and "Who it's for" pages: a plain plus, a line above the first question too. */
+.hm-faq .kit-faq {
+  --faq-question-line-height: 1.6;
+  --faq-question-font-size: 18.5px; --faq-question-font-weight: 600; --faq-icon-size: 28px; --kit-faq-icon-font-size: 28px;
+  --faq-icon-background: transparent; --faq-expanded-icon-background: transparent;
+  --faq-answer-padding-right: 44px; --faq-answer-padding-bottom: 22px; --faq-answer-line-height: 1.6; --faq-answer-color: var(--ast-global-color-8);
+}
+.hm-faq .kit-faq .vulopilot-faq__item:first-child { border-top: 1px solid var(--ast-global-color-7); }
+.hm-faq .kit-faq .vulopilot-faq__answer a { font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+/* Educube pages: smaller, the plus on a rounded square. */
+.ec-faq .kit-faq {
+  --faq-question-padding-top: 20px; --faq-question-padding-bottom: 20px; --faq-question-font-size: 17px; --faq-question-font-weight: 600;
+  --faq-icon-size: 28px; --faq-icon-radius: 8px; --kit-faq-icon-font-size: 18px;
+  --faq-answer-padding-right: 44px; --faq-answer-padding-bottom: 20px; --faq-answer-font-size: 15.5px;
+}
+
+/* Rows made from the website's card grids: the website's grid rule also reaches the row's outer element, which would squeeze the
+   row into its own first or second column. The columns are the Kadence row's (kit-grid) or its inner box's (cp-ft). */
+.kb-row-layout-wrap.kit-grid, .kb-row-layout-wrap.cp-ft { display: block; }
+/* Card rows that the website stacks before Kadence does (Kadence keeps two columns on tablets). */
+@media (max-width: 1000px) { .kb-row-layout-wrap:is(.ec-price, .ed-paths) > .kt-row-column-wrap.kt-row-column-wrap { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 960px) { .kb-row-layout-wrap:is(.ab-do, .ab-vp, .mx-groups, .pl-ways) > .kt-row-column-wrap.kt-row-column-wrap { grid-template-columns: minmax(0, 1fr); } }
+/* Educube feature sections: the title on the left, the screen and its points on the right (as on the website from 1001px). */
+@media (min-width: 1001px) { .cp-ft > .kt-row-column-wrap > .kit-row-col > .kt-inside-inner-col { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 28px 64px; } }
+
+/* Header: a floating bar in the middle of the page, the menu in the middle of the bar, an arrow on the button. */
+#page #masthead { border-bottom: 0; }
+#page #masthead .ast-primary-header-bar { margin-inline: auto; }
+@media (min-width: 922px) {
+  #page #ast-desktop-header .ast-builder-grid-row { grid-template-columns: minmax(0, 1fr) auto; }
+  #page #ast-desktop-header .site-header-primary-section-left > .ast-builder-menu-1, #page #ast-desktop-header .site-header-primary-section-left > .ast-builder-menu { flex: 1; justify-content: center; }
+}
+/* Between Astra's phone header (up to 921px) and the website's (up to 980px) the menu stays in the bar. */
+@media (min-width: 922px) and (max-width: 980px) { #page #ast-desktop-header .main-header-menu { display: flex; } }
+#page #ast-desktop-header .ast-builder-button-wrap .ast-custom-button::after { content: "→"; display: inline-block; margin-left: 8px; transition: transform .2s; }
+#page #ast-desktop-header .ast-builder-button-wrap .ast-custom-button:hover::after { transform: translateX(3px); }
+#page #ast-desktop-header .main-header-menu > .menu-item > .menu-link .dropdown-menu-toggle .ast-arrow-svg { transition: transform .2s; }
+#page #ast-desktop-header .main-header-menu > .kit-has-mega.open > .menu-link .dropdown-menu-toggle .ast-arrow-svg { transform: rotate(180deg); }
+/* Mega menu: the orange line at the top runs over the dark panel on the left too. */
+#page #ast-desktop-header .kit-mega-panel.mm::after { z-index: 2; }
+/* Mega menu: the "Free" badge beside its link's title. */
+.kit-mega-panel b:has(+ .mx-tag) { display: inline; }
+.kit-mega-panel b + .mx-tag { margin-left: 6px; }
+/* Phones and tablets: Astra's phone header with the website's grey menu button (three lines, a cross when open) and its menu card: every
+   link visible, the menu names as small labels above their links. */
+@media (max-width: 921.98px) {
+  #page #ast-mobile-header { position: relative; }
+  #page #ast-mobile-header .site-header-primary-section-right { gap: 10px; }
+  #page #ast-mobile-header .menu-toggle {
+    display: grid; place-items: center; width: 40px; height: 40px; margin: 0; padding: 0; border: 0; border-radius: 10px;
+    background: color-mix(in srgb, var(--ast-global-color-8) 7%, var(--ast-global-color-4)); color: var(--ast-global-color-2);
+  }
+  #page #ast-mobile-header .menu-toggle .mobile-menu-toggle-icon { color: inherit; }
+  #page #ast-mobile-header .menu-toggle svg { width: 20px; height: 20px; fill: currentColor; }
+  #page #ast-mobile-header .ast-mobile-header-content {
+    position: absolute; z-index: 5; top: calc(100% + 8px); right: 10px; width: min(320px, calc(100vw - 20px)); max-height: calc(100dvh - 110px);
+    padding: 14px; overflow-y: auto; overscroll-behavior: contain; border: 1px solid var(--ast-global-color-7); border-radius: 16px;
+    background: var(--ast-global-color-4); box-shadow: 0 24px 60px -20px color-mix(in srgb, var(--ast-global-color-2) 30%, transparent);
+  }
+  /* One list for the whole card, so that "Book a free call" (first link of Products) can stand last, as a button. */
+  #page #ast-mobile-header .ast-mobile-header-content .main-header-menu { display: flex; flex-direction: column; }
+  #page #ast-mobile-header .ast-mobile-header-content :is(.menu-item-has-children, .sub-menu) { display: contents !important; }
+  #page #ast-mobile-header .ast-mobile-header-content .menu-link { height: auto; }
+  #page #ast-mobile-header .ast-mobile-header-content :is(.main-header-menu, .menu-item, .sub-menu, .menu-link) { border: 0; background: transparent; box-shadow: none; }
+  #page #ast-mobile-header .ast-mobile-header-content .sub-menu .menu-item { display: block; line-height: 1.4; }
+  #page #ast-mobile-header .ast-mobile-header-content :is(.ast-menu-toggle, .sub-menu .ast-icon, .dropdown-menu-toggle) { display: none; }
+  #page #ast-mobile-header .ast-mobile-header-content .main-header-menu > .menu-item > .menu-link {
+    display: flex; align-items: center; gap: 10px; min-height: 0; padding: 14px 10px 4px; pointer-events: none;
+    font-size: 12px; font-weight: 700; line-height: 1.5; letter-spacing: .08em; text-transform: uppercase; color: var(--ast-global-color-8);
+  }
+  #page #ast-mobile-header .ast-mobile-header-content .main-header-menu > .menu-item > .menu-link::after { content: ""; flex: 1; height: 1px; background: var(--ast-global-color-7); }
+  #page #ast-mobile-header .ast-mobile-header-content .sub-menu .menu-link { display: block; min-height: 0; padding: 10px; border-radius: 8px; font-size: 15.5px; line-height: 1.4; white-space: normal; color: var(--ast-global-color-2); }
+  #page #ast-mobile-header .ast-mobile-header-content .sub-menu .menu-link:is(:hover, :focus-visible) { background: color-mix(in srgb, var(--ast-global-color-1) 8%, var(--ast-global-color-4)); color: var(--ast-global-color-1); }
+  #page #ast-mobile-header .ast-mobile-header-content .menu-item:first-child > .sub-menu > .menu-item:first-child { order: 1; margin-top: 12px; }
+  #page #ast-mobile-header .ast-mobile-header-content .menu-item:first-child > .sub-menu > .menu-item:first-child > .menu-link {
+    padding: 12px 16px; border-radius: 12px; text-align: center; font-weight: 600; background: var(--ast-global-color-1); color: var(--ast-global-color-4);
+  }
+}
+@media (max-width: 760px) { #page #ast-mobile-header .ast-header-button-1 { display: none; } }
+
+/* Phones: section headings start at the left (Kadence's phone size begins at 767px, the website's at 700px). */
+@media (max-width: 700px) {
+  .kadence-column.hm-h.hm-h { margin-bottom: 34px; }
+  .kadence-column.hm-h.hm-h, .kadence-column.hm-h.hm-h > .kt-inside-inner-col, .hm-h.hm-h :is(.wp-block-kadence-advancedheading, .kit-p) { text-align: left; }
+  .hm-h.hm-h :is(.wp-block-kadence-advancedheading, .kit-p) { margin-left: 0; }
+}
+
+/* Educube "Book a free call" band: its side padding depends on the page width, which Kadence's padding setting cannot hold. */
+.kb-row-layout-wrap.ec-cta > .kt-row-column-wrap.kt-row-column-wrap { padding: 96px max(24px, calc((100% - 1200px) / 2)); }
+@media (max-width: 760px) { .kb-row-layout-wrap.ec-cta > .kt-row-column-wrap.kt-row-column-wrap { padding-block: 72px; } }
+
+/* Educube "What you get": the icons' size. */
+.cp-tools.cp-tools li svg { width: 26px; height: 26px; }
+
+/* Support: one arrow per link, at the end of its box. */
+.sp-routes a.kb-section-link-overlay::after { content: none; }
+.sp-routes .kb-section-has-link::after { position: absolute; right: 17px; top: 50%; transform: translateY(-50%); }

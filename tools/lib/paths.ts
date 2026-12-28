@@ -27,6 +27,12 @@ export const patternsDir = (site: string) => join(DIST, site, "patterns");
 export const buildDir = (site: string) => join(DIST, site, ".build");
 /** The websites (GitHub Pages publishes this folder). */
 export const SITES = join(ROOT, "website");
+/**
+ * The pages and assets the converter reads: website/<site>/, or for a site whose finished pages are its source
+ * (site.config.ts `finished`) their split copy, which `buildSite` writes (site/split-inline.ts).
+ */
+export const splitDir = (site: string) => join(buildDir(site), "site");
+export const siteDir = (site: string) => (existsSync(join(splitDir(site), "index.html")) ? splitDir(site) : join(SITES, site));
 /** Brand source files (logos, website images, design-token notes) — see tools/lib/brands.ts. */
 export const COMPANY_ASSETS = join(ROOT, "CompanyAssets");
 

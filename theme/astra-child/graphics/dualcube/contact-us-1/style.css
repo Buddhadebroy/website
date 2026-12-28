@@ -1,0 +1,20 @@
+@layer site {
+@keyframes cpRise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes cpBob{50%{transform:translateY(-7px)}}
+.cp-ico{width:46px;height:46px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb, var(--kit-color-6) 8%, var(--ast-global-color-4));color:var(--kit-color-3);border:1px solid color-mix(in srgb, var(--kit-color-6) 19%, var(--ast-global-color-4));flex:none;transition:background .3s,color .3s}
+.cp-ico svg{width:22px;height:22px}
+.cp-ico{position:relative;z-index:1}
+.ab-w:hover .cp-ico{background:var(--kit-color-1);color:var(--ast-global-color-4);border-color:var(--kit-color-1)}
+.ct-rows{display:grid;gap:12px;padding:22px;max-width:440px;margin:0 auto;animation:cpRise .9s .2s both;position:relative}
+.ct-r{display:flex;align-items:center;gap:12px;padding:12px;border:1px solid var(--line);border-radius:14px;opacity:0;animation:cpRise .6s forwards}
+.ct-r:nth-child(1){animation-delay:.5s}.ct-r:nth-child(2){animation-delay:1s}.ct-r:nth-child(3){animation-delay:1.5s}.ct-r:nth-child(4){animation-delay:2s}
+.ct-r :where(b, .kit-b){font-size:14.5px;font-weight:500;display:block}.ct-r :where(small, .kit-small){font-size:12.5px;color:var(--mut)}
+.ct-r .ok{margin-left:auto;width:24px;height:24px;border-radius:50%;background:var(--kit-color-1);color:var(--ast-global-color-4);display:grid;place-items:center;font-size:12px;transform:scale(0);animation:cpPop .4s forwards}
+.ct-r:nth-child(1) .ok{animation-delay:1s}.ct-r:nth-child(2) .ok{animation-delay:1.5s}.ct-r:nth-child(3) .ok{animation-delay:2s}.ct-r:nth-child(4) .ok{animation-delay:2.5s}
+@keyframes cpPop{to{transform:scale(1)}}
+.ct-tag{position:absolute;left:-18px;bottom:-18px;background:var(--ast-global-color-4);border:1px solid var(--line);border-radius:12px;padding:10px 14px;font-size:13px;font-weight:500;box-shadow:0 14px 30px -18px color-mix(in srgb, var(--ast-global-color-2) 40%, transparent);animation:cpBob 6s ease-in-out infinite;display:flex;gap:8px;align-items:center}
+.ct-tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--kit-color-4)}
+@media (max-width:600px){.ct-tag{left:0}}
+@media (prefers-reduced-motion:reduce){.ct-tag{animation:none}.ct-r,.ct-r .ok{animation:none;opacity:1;transform:none}}
+
+}

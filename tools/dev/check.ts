@@ -10,7 +10,7 @@ import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import type { Browser, Page } from "puppeteer-core";
-import { SITES, THEME, THEME_SLUG, buildDir } from "../lib/paths.ts";
+import { siteDir, THEME, THEME_SLUG, buildDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { chromePath } from "../kadence/capture.ts";
 import { DEV_URL, devPageId } from "./dev.ts";
@@ -145,7 +145,7 @@ export async function devCheck(site: string, only: string[], width = 1440, withE
   for (const p of manifest.pages as { key: string; slug: string; frontPage?: boolean }[]) {
     if (only.length && !only.includes(p.key)) continue;
     const file = p.key === "home" ? "index.html" : `${p.key}.html`;
-    const html = await shot(b, pathToFileURL(join(SITES, site, file)).href, join(out, `${p.key}-html.png`), width);
+    const html = await shot(b, pathToFileURL(join(siteDir(site), file)).href, join(out, `${p.key}-html.png`), width);
     const wp = await shot(b, p.frontPage ? `${DEV_URL}/` : `${DEV_URL}/${p.slug}/`, join(out, `${p.key}-wp.png`), width);
     const d = await diff(b, html.small, wp.small);
     let ed: Awaited<ReturnType<typeof editor>> | undefined;

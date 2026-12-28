@@ -13,7 +13,7 @@ import { Element } from "domhandler";
 import { parseDocument } from "htmlparser2";
 import { findAll } from "domutils";
 import render from "dom-serializer";
-import { SITES } from "../lib/paths.ts";
+import { siteDir } from "../lib/paths.ts";
 import type { Computed } from "./capture.ts";
 
 /** Grey for the editor preview (the image cannot inherit the text colour). */
@@ -123,9 +123,9 @@ export class SvgStore {
  * split its sprite over several <svg>s: every symbol is kept, the first <svg> holds them).
  */
 export function iconSprite(site: string, firstPage: string): string {
-  const src = join(SITES, site, "src", "icons.html");
+  const src = join(siteDir(site), "src", "icons.html");
   if (existsSync(src)) return readFileSync(src, "utf8");
-  const doc = parseDocument(readFileSync(join(SITES, site, firstPage), "utf8"), { decodeEntities: false });
+  const doc = parseDocument(readFileSync(join(siteDir(site), firstPage), "utf8"), { decodeEntities: false });
   const sprites = findAll((e) => e.name === "svg" && e.children.some((s) => s.type === "tag" && (s as Element).name === "symbol"), doc.children);
   if (!sprites.length) return '<svg width="0" height="0" style="position:absolute" aria-hidden="true"></svg>';
   const [first, ...rest] = sprites;

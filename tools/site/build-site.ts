@@ -3,12 +3,13 @@
  * Pages are written into the site folder, so GitHub Pages URLs stay the same.
  */
 import { createHash } from "node:crypto";
-import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { SITES, loadSite } from "../lib/paths.ts";
+import { SITES, loadSite, splitDir } from "../lib/paths.ts";
 import { log } from "../lib/log.ts";
 import { syncBrandAssets } from "./sync-assets.ts";
-import type { SiteContext } from "../lib/types.ts";
+import { inlineSplitter } from "./split-inline.ts";
+import type { SiteConfig, SiteContext } from "../lib/types.ts";
 
 /** {i:name} → inline SVG that uses the icon sprite. */
 export const icon = (html: string) =>
@@ -34,9 +35,10 @@ export function siteContext(site: string, navKeys: string[]): SiteContext {
 
 /** Build all pages of a site, or only the ones named in `only` (by src name). */
 export async function buildSite(site: string, only: string[] = []): Promise<string[]> {
-  syncBrandAssets(site);
   const config = await loadSite(site);
   const ctx = siteContext(site, config.navKeys);
+  if (config.finished) return splitSite(site, config, ctx);
+  syncBrandAssets(site);
   log.step(`HTML · ${config.name}`);
   const built: string[] = [];
   for (const page of config.pages(ctx)) {
@@ -46,5 +48,23 @@ export async function buildSite(site: string, only: string[] = []): Promise<stri
     built.push(page.file);
   }
   log.ok(`${built.length} pages → website/${site}/`);
+  return built;
+}
+
+/** A site whose finished pages are the source: their split copy for the converter. website/<site>/ is only read. */
+function splitSite(site: string, config: SiteConfig, ctx: SiteContext): string[] {
+  log.step(`HTML · ${config.name} (finished pages)`);
+  const dir = splitDir(site);
+  rmSync(dir, { recursive: true, force: true });
+  mkdirSync(dir, { recursive: true });
+  cpSync(join(ctx.dir, "assets"), join(dir, "assets"), { recursive: true });
+  const split = inlineSplitter(dir);
+  const built = config.pages(ctx).map((page) => {
+    writeFileSync(join(dir, page.file), split(config.render(page, ctx), page.src));
+    return page.file;
+  });
+  const styles = join(dir, "assets", "css");
+  if (config.css) for (const f of readdirSync(styles).filter((x) => x.endsWith(".css"))) writeFileSync(join(styles, f), config.css(readFileSync(join(styles, f), "utf8")));
+  log.ok(`${built.length} pages read from website/${site}/ (not changed)`);
   return built;
 }

@@ -1,8 +1,8 @@
 # DualCube
 
-A draft homepage and the brand assets, taken from dualcube.com.
+The DualCube website: 42 finished pages and the brand assets. Open `index.html` in a browser; no build step is needed.
 
-There is no `site.config.ts` yet, so the build tools skip this folder. Open `index.html` in a browser; no build step is needed.
+The pages here are the source themselves. `site.config.ts` (`finished: true`) only prepares them for the WordPress theme: the build reads a copy with the inline CSS, JS and images as files, and never writes to this folder. In the theme every page gets the header and footer of `about-us.html` (the home page and the plugin pages still have earlier ones). `brand.html` is not converted.
 
 ## Pages
 - `index.html`: the homepage (single file, inline CSS), from the owner's template.

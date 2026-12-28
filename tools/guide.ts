@@ -12,7 +12,7 @@ import { existsSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join, relative } from "node:path";
 import postcss from "postcss";
 import { pathToFileURL } from "node:url";
-import { DIST, ROOT, SITES, THEME, THEME_SLUG, buildDir, patternsDir } from "./lib/paths.ts";
+import { DIST, ROOT, siteDir, THEME, THEME_SLUG, buildDir, patternsDir } from "./lib/paths.ts";
 
 interface Page {
   key: string;
@@ -52,7 +52,7 @@ export function writeGuide(site: string): string {
 
   // Classes the site CSS animates (a rule with animation / animation-name), and what the site JS toggles on scroll.
   const animated = new Set<string>();
-  const cssDir = join(SITES, site, "assets", "css");
+  const cssDir = join(siteDir(site), "assets", "css");
   for (const f of existsSync(cssDir) ? readdirSync(cssDir).filter((x) => x.endsWith(".css")) : []) {
     try {
       postcss.parse(readFileSync(join(cssDir, f), "utf8")).walkRules((rule) => {
