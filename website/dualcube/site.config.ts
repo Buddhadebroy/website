@@ -85,15 +85,25 @@ const PRODUCTS: Record<string, string> = {
 /**
  * A page as a product description: the plan picker with its Buy Now button and the price bar are printed by
  * [variation_display] from the product's variations (brands/dualcube/inc/shortcodes.php), the latest release and its date
- * by [api_meta] from the product's meta (the website's own value while the product has none). The price cards' buttons get
- * their plan's cart link from the page's script; without it they go to the picker.
+ * by [api_meta] from the product's meta (the website's own value while the product has none). The price cards' price,
+ * saving and price per site are [plan_price], also from the variations; their buttons get their plan's cart link from the
+ * page's script, without it they go to the picker.
  */
 function productCode(code: string, slug: string): string {
   const picker = /<!-- wp:dualcube\/graphic [^\n]*\/-->\s*<!-- wp:kadence\/advancedbtn [^\n]*-->\n[^\n]*"className":"btn mz-buynow"[^\n]*\n<!-- \/wp:kadence\/advancedbtn -->/;
   const bar = /\s*<!-- wp:dualcube\/graphic [^\n]*\/-->\s*$/;
   const release = /<b>([\d.]+)<\/b>(?=<span>Latest Release<)/;
   if (!picker.test(code) || !bar.test(code) || !release.test(code)) throw new Error(`dualcube: no plan picker, price bar or latest release in the page of ${slug}`);
-  return code
+  let card = 0;
+  const priced = code
+    .replace(/<b>\$\d+<\/b>(<span>\/year<\/span>)(<em>Save \d+%<\/em>)?/g, (_, period: string, save?: string) => {
+      card++;
+      return `<b>[plan_price plan="${card}"]</b>${period}${save ? `<em>[plan_price plan="${card}" show="save"]</em>` : ""}`;
+    });
+  if (card !== 3) throw new Error(`dualcube: ${card} price cards in the page of ${slug}, not 3`);
+  card = 1;
+  return priced
+    .replace(/>\$\d+ per site</g, () => `>[plan_price plan="${++card}" show="per-site"]<`)
     .replace(picker, "<!-- wp:shortcode -->\n[variation_display]\n<!-- /wp:shortcode -->")
     .replace(bar, "\n")
     .replace(release, '<b>[api_meta key="_api_new_version" default="$1"]</b>')

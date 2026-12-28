@@ -2,6 +2,7 @@
 /**
  * DualCube's product shortcodes, in the website's design:
  * - [variation_display]             The plan picker, Buy Now and the price bar at the bottom of the screen.
+ * - [plan_price]                    The price, saving or price per site of one plan, for the price cards.
  * - [variable_product_variations]   Plans and an "Add to Cart" button for any product by ID (service rates).
  * - [api_meta]                      A product meta value.
  *
@@ -20,8 +21,10 @@ function astra_child_dc_price( $price ) {
 
 /**
  * The plans of a product: name, price and link that puts the plan in the cart. A product without variations is one plan.
+ * Plans named by their number of sites ("3 Sites License, Yearly Package") are in the order 1, 3, 10, however they are
+ * sorted in WooCommerce: the picker, the price bar and the price cards take a plan by its place.
  *
- * @return array[] id, name, price, url.
+ * @return array[] id, name, label (short name: "3 Sites"), sites (0: not in the name), amount, price, url.
  */
 function astra_child_dc_plans( $product ) {
 	$plans = array();
@@ -35,12 +38,20 @@ function astra_child_dc_plans( $product ) {
 			$args = array_merge( $args, array( 'variation_id' => $item->get_id() ), array_map( 'rawurlencode', array_filter( $item->get_variation_attributes() ) ) );
 			$name = wc_get_formatted_variation( $item, true, false );
 		}
+		$sites   = preg_match( '/^\s*(\d+)\s*sites?\b/i', $name, $m );
+		$amount  = (float) wc_get_price_to_display( $item );
 		$plans[] = array(
-			'id'    => $item->get_id(),
-			'name'  => $name,
-			'price' => astra_child_dc_price( wc_get_price_to_display( $item ) ),
-			'url'   => add_query_arg( $args, wc_get_cart_url() ),
+			'id'     => $item->get_id(),
+			'name'   => $name,
+			'label'  => $sites ? trim( $m[0] ) : $name,
+			'sites'  => $sites ? (int) $m[1] : 0,
+			'amount' => $amount,
+			'price'  => astra_child_dc_price( $amount ),
+			'url'    => add_query_arg( $args, wc_get_cart_url() ),
 		);
+	}
+	if ( ! in_array( 0, array_column( $plans, 'sites' ), true ) ) {
+		usort( $plans, static fn( $a, $b ) => $a['sites'] <=> $b['sites'] );
 	}
 	return $plans;
 }
@@ -88,7 +99,7 @@ add_shortcode(
 				'<button type="button" role="radio" aria-checked="%1$s" data-cart="%2$s"><span>%3$s</span><b>%4$s</b><small>/%5$s</small><svg class="tk" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 12.5l2.7 2.7L16.5 9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>',
 				0 === $i ? 'true' : 'false',
 				esc_url( $plan['url'] ),
-				esc_html( $plan['name'] ),
+				esc_html( $plan['label'] ),
 				esc_html( $plan['price'] ),
 				esc_html( $atts['period'] )
 			);
@@ -116,7 +127,7 @@ function astra_child_dc_price_bar( $plans, $atts ) {
 	$plan   = '';
 	foreach ( $plans as $i => $p ) {
 		// "3 Site" on the card is "3 sites" in the bar.
-		$name  = preg_match( '/^(\d+)\s+sites?$/i', $p['name'], $m ) ? $m[1] . ( '1' === $m[1] ? ' site' : ' sites' ) : $p['name'];
+		$name  = $p['sites'] ? $p['sites'] . ( 1 === $p['sites'] ? ' site' : ' sites' ) : $p['label'];
 		$plan .= sprintf( '<button type="button" role="radio" aria-checked="%s"><span class="n">%s</span><span class="p">%s<small>/%s</small></span></button>', 0 === $i ? 'true' : 'false', esc_html( $name ), esc_html( $p['price'] ), esc_html( $period ) );
 	}
 	return sprintf(
@@ -130,6 +141,39 @@ function astra_child_dc_price_bar( $plans, $atts ) {
 		esc_html( $atts['button'] )
 	);
 }
+
+/**
+ * [plan_price plan="2" show="price" id=""]
+ *
+ * One value of a plan, as text: plan="1" is the first plan of the picker. show: "price" ($349), "save" (Save 42%, against
+ * the first plan's price per site) or "per-site" ($116 per site). Nothing when there is no saving or no number of sites.
+ */
+add_shortcode(
+	'plan_price',
+	static function ( $atts ) {
+		$atts    = shortcode_atts( array( 'plan' => 1, 'show' => 'price', 'id' => 0 ), $atts, 'plan_price' );
+		$product = astra_child_dc_shortcode_product( $atts['id'] );
+		$plans   = $product ? astra_child_dc_plans( $product ) : array();
+		$plan    = $plans[ (int) $atts['plan'] - 1 ] ?? null;
+		if ( ! $plan ) {
+			return '';
+		}
+		if ( 'price' === $atts['show'] ) {
+			return esc_html( $plan['price'] );
+		}
+		if ( ! $plan['sites'] ) {
+			return '';
+		}
+		if ( 'per-site' === $atts['show'] ) {
+			/* translators: %s: price */
+			return esc_html( sprintf( __( '%s per site', 'astra-child' ), astra_child_dc_price( round( $plan['amount'] / $plan['sites'] ) ) ) );
+		}
+		$full = $plans[0]['sites'] ? $plans[0]['amount'] / $plans[0]['sites'] * $plan['sites'] : 0;
+		$save = $full > 0 ? (int) round( 100 - 100 * $plan['amount'] / $full ) : 0;
+		/* translators: %d: percentage */
+		return $save > 0 ? esc_html( sprintf( __( 'Save %d%%', 'astra-child' ), $save ) ) : '';
+	}
+);
 
 /**
  * [variable_product_variations id="123" button_text="Add to Cart"]

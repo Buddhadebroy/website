@@ -11,13 +11,13 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 
 ## Design
 - White page, near-black type, one blue accent (`--blue`). Colour comes from pictures and real screens, not from coloured
-  blocks. Type: Google Sans Flex, from Google Fonts. Colours and sizes are variables at the top of the CSS file.
-- Hero: a sunlit room. The website of an example pottery shop, "Juniper", stands on a table with its real products around
-  it, and grows in four steps: Launch (web development), Sell (MultiVendorX), Teach (DualCube), Grow (The Grey Parrots).
-  A small card shows what happens in each step. It plays by itself, waits while the pointer is on it, and stops when
-  someone picks a step. The step is `data-scene` on `.stage`. `room.webp` is the empty room with the shadows; the mug, the
-  vase and the branches are layers on top of it (`room-mug`, `room-vase`, `room-stem`), placed with the unit `--m`. `room-light.webp`
-  is the window light on the screen.
+  blocks; the one solid blue card is the last one in the hero. Type: Google Sans Flex, from Google Fonts. Colours and sizes are variables at the top of the CSS file.
+- Hero: the graphic is a growth chart that shows "for the long term". Four cards stand on one line and each is taller than
+  the last: Launch (a website goes live), Sell (an order is split between maker and owner, MultiVendorX), Teach (a class,
+  DualCube) and Grow (visitors, The Grey Parrots). The headline sits in the open space above the shorter cards. The cards
+  grow from the line once; after that only the order changes and the class plays. Card heights are `--h`; sizes use `--u`,
+  which is 1px on a 1440 x 900 screen, so the hero fits one screen. At 1200px and narrower the cards are a row to swipe.
+  The shop, orders and visitor number are an example, not real results.
 - Our brands: three large cards that stack while scrolling. Each shows the brand's real home page, moving slowly.
 - Services: a row of six cards to swipe or move with the arrow buttons.
 - Footer: contact details in large type and the full-width name.
@@ -26,13 +26,13 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 ## Pictures
 - `assets/img/studio/` the ceramics are original 3D renders made for this page (no stock photos), glazed in the logo's blue,
   green and orange. `src/studio/render.c` is the program that draws them (its scenes: hero, vase, mug, bowl, plates, moon,
-  bottle, wheel, room, room-mug, room-vase, room-stem).
+  bottle, wheel).
 - `assets/img/brands/<brand>-site.webp` screenshots of the home pages in `website/<brand>/`. Take them again when those
   pages change.
 
 ## Files
 - `assets/css/techmonastic.css` all styles
-- `assets/js/techmonastic.js` mobile menu, hero steps, services row, reveals, office status (Kolkata time), footer year
+- `assets/js/techmonastic.js` mobile menu, hero counter, services row, reveals, office status (Kolkata time), footer year
 - `assets/img/logo/` the logo from techmonastic.com; `brands/`, `partners/`, `people/` other images
 - `src/header.html`, `src/footer.html` shared parts; `src/pages/home.html` the page body; `src/pages/home.page.json`
   its title and description

@@ -77,18 +77,18 @@ static O*put(int t,const float*pt,int n,float th,float rg,V p,int a,int b,float 
 static void stem(V a,V b,V c,int nl,float ls,int seed,int c1,int c2){O*o=ob+no;memset(o,0,sizeof*o);o->t=STEM;o->k=1;o->s0=a;o->s1=b;o->s2=c;o->nl=nl;o->ls=ls;o->seed=seed;o->a=srgb(c1);o->b=srgb(c2);V m=mul(add(a,c),.5f);o->bc=m;o->br=len(sub(a,c))*.5f+2.1f*ls+.3f;prep(o);no++;}
 #define CLY 0xb08a6a
 int main(int ac,char**av){const char*sc=av[1];int W=atoi(av[2]),H=atoi(av[3]),S=atoi(av[4]);
- L=nrm(v(-.62f,.62f,.62f));sunc=mul(v(1.0f,.93f,.82f),1.95f);skyc=mul(v(.90f,.95f,1.03f),.80f);boxc=v(1.6f,1.6f,1.6f);wallc=floorc=srgb(0xe2dcd2);
+ L=nrm(v(-.62f,.62f,.62f));sunc=mul(v(1.0f,.93f,.82f),1.95f);skyc=mul(v(.90f,.95f,1.03f),.80f);boxc=v(1.6f,1.6f,1.6f);wallc=floorc=srgb(0xeef1f3);
  V eye=v(0,2.6f,15),at=v(0,1.7f,0);float fov=20,ap=.05f,foc=0;int BL=0x2b69a6,GR=0x778246,OR=0xcf6a26,CR=0xe9e1d3;
  #define VS(x,z,c,s) put(LATHE,VASE,N(VASE),.055f,0,v(x,0,z),c,CLY,.42f,.22f,s)
- if(!strcmp(sc,"hero")){at=v(-1.15f,2.2f,0);eye=v(-.7f,2.9f,17);fov=22.5f;gobo=2;gi0=-2;gk1=2;wallc=floorc=srgb(0xe3ddd2);VS(.95f,-.5f,BL,.02f);stem(v(.95f,1.2f,-.5f),v(.9f,4.2f,-.5f),v(-.75f,5.0f,-.2f),12,.34f,2,0x6f7f4a,0x93a06a);stem(v(1.0f,1.2f,-.5f),v(1.1f,4.4f,-.6f),v(2.4f,5.2f,-.7f),11,.34f,5,0x66774a,0x8c9a66);stem(v(.98f,1.2f,-.45f),v(1.0f,4.6f,-.5f),v(.75f,5.9f,-.7f),12,.30f,9,0x74844f,0x9aa66f);
+ if(!strcmp(sc,"hero")){at=v(-1.15f,2.2f,0);eye=v(-.7f,2.9f,17);fov=22.5f;gobo=2;gi0=-2;gk1=2;wallc=floorc=srgb(0xeef1f3);VS(.95f,-.5f,BL,.02f);stem(v(.95f,1.2f,-.5f),v(.9f,4.2f,-.5f),v(-.75f,5.0f,-.2f),12,.34f,2,0x6f7f4a,0x93a06a);stem(v(1.0f,1.2f,-.5f),v(1.1f,4.4f,-.6f),v(2.4f,5.2f,-.7f),11,.34f,5,0x66774a,0x8c9a66);stem(v(.98f,1.2f,-.45f),v(1.0f,4.6f,-.5f),v(.75f,5.9f,-.7f),12,.30f,9,0x74844f,0x9aa66f);
   put(LATHE,BOWL,N(BOWL),.05f,0,v(-1.2f,0,1.45f),GR,CLY,.34f,.25f,.03f);put(MUG,CUP,N(CUP),.05f,0,v(2.65f,0,.75f),OR,CLY,.3f,.22f,.03f);put(LATHE,BOTT,N(BOTT),.05f,0,v(2.75f,0,-1.25f),CR,CLY,.3f,.35f,.05f);}
  else if(!strcmp(sc,"vase")){VS(0,0,BL,.02f);at=v(0,1.75f,0);fov=19;}
- else if(!strcmp(sc,"moon")){put(LATHE,MOON,N(MOON),.055f,0,v(0,0,0),CR,CLY,.45f,.4f,.07f);stem(v(0,1.2f,0),v(0,3.1f,0),v(.9f,3.7f,.1f),9,.26f,3,0x6f7f4a,0x93a06a);at=v(.1f,1.75f,0);fov=19;wallc=floorc=srgb(0xc3d0da);}
+ else if(!strcmp(sc,"moon")){put(LATHE,MOON,N(MOON),.055f,0,v(0,0,0),CR,CLY,.45f,.4f,.07f);stem(v(0,1.2f,0),v(0,3.1f,0),v(.9f,3.7f,.1f),9,.26f,3,0x6f7f4a,0x93a06a);at=v(.1f,1.75f,0);fov=19;wallc=floorc=srgb(0xeef1f3);}
  else if(!strcmp(sc,"mug")){put(MUG,CUP,N(CUP),.05f,0,v(-.25f,0,0),OR,CLY,.3f,.22f,.03f);at=v(0,.85f,0);eye=v(0,2.4f,15);fov=11.5f;}
- else if(!strcmp(sc,"bowl")){put(LATHE,BOWL,N(BOWL),.05f,0,v(0,0,0),GR,CLY,.34f,.25f,.03f);at=v(0,.75f,0);eye=v(0,4.4f,14);fov=14.5f;wallc=floorc=srgb(0xdcdccd);}
- else if(!strcmp(sc,"bottle")){put(LATHE,BOTT,N(BOTT),.05f,0,v(-.45f,0,0),CR,CLY,.3f,.35f,.05f);put(LATHE,CUP,N(CUP),.05f,0,v(1.0f,0,.6f),0x2b3a42,CLY,.3f,.3f,.02f);at=v(.25f,1.45f,0);fov=17;wallc=floorc=srgb(0xd9c7b4);}
- else if(!strcmp(sc,"plates")){int c[4]={BL,CR,GR,CR};for(int i=0;i<4;i++)put(LATHE,PLATE,N(PLATE),.05f,0,v(0,i*.17f,0),c[i],CLY,.02f,.25f,.04f);put(LATHE,BOWL,N(BOWL),.05f,0,v(0,.72f,0),OR,CLY,.3f,.25f,.03f);at=v(0,.95f,0);eye=v(0,3.6f,15);fov=15;wallc=floorc=srgb(0xdfe3e2);}
- else if(!strcmp(sc,"wheel")){gobo=1;WZ=5.5f;wallc=srgb(0x9c8b7b);floorc=srgb(0x7d6c5d);O*o=ob+no;memset(o,0,sizeof*o);o->t=DISC;o->k=1;o->cr=2.35f;o->ch=.22f;o->p=v(0,.55f,0);o->a=srgb(0x4b4f52);o->b=o->a;o->bc=v(0,.6f,0);o->br=2.5f;no++;
+ else if(!strcmp(sc,"bowl")){put(LATHE,BOWL,N(BOWL),.05f,0,v(0,0,0),GR,CLY,.34f,.25f,.03f);at=v(0,.75f,0);eye=v(0,4.4f,14);fov=14.5f;wallc=floorc=srgb(0xeef1f3);}
+ else if(!strcmp(sc,"bottle")){put(LATHE,BOTT,N(BOTT),.05f,0,v(-.45f,0,0),CR,CLY,.3f,.35f,.05f);put(LATHE,CUP,N(CUP),.05f,0,v(1.0f,0,.6f),0x2b3a42,CLY,.3f,.3f,.02f);at=v(.25f,1.45f,0);fov=17;wallc=floorc=srgb(0xeef1f3);}
+ else if(!strcmp(sc,"plates")){int c[4]={BL,CR,GR,CR};for(int i=0;i<4;i++)put(LATHE,PLATE,N(PLATE),.05f,0,v(0,i*.17f,0),c[i],CLY,.02f,.25f,.04f);put(LATHE,BOWL,N(BOWL),.05f,0,v(0,.72f,0),OR,CLY,.3f,.25f,.03f);at=v(0,.95f,0);eye=v(0,3.6f,15);fov=15;wallc=floorc=srgb(0xeef1f3);}
+ else if(!strcmp(sc,"wheel")){gobo=1;WZ=5.5f;wallc=srgb(0xe9f0f6);floorc=srgb(0xe3eaf0);O*o=ob+no;memset(o,0,sizeof*o);o->t=DISC;o->k=1;o->cr=2.35f;o->ch=.22f;o->p=v(0,.55f,0);o->a=srgb(0x8d979e);o->b=o->a;o->bc=v(0,.6f,0);o->br=2.5f;no++;
   put(LATHE,CLAY,N(CLAY),.075f,.012f,v(0,.77f,0),0x9a6a4b,0x9a6a4b,-1,.28f,0);put(LATHE,BOWL,N(BOWL),.05f,0,v(-3.4f,0,-1.4f),CR,CLY,.34f,.25f,.03f);VS(3.6f,-2.2f,BL,.02f);at=v(0,1.75f,0);eye=v(.6f,4.6f,14);fov=22;ap=.10f;}
  int room=!strncmp(sc,"room",4);float x0=0,x1=1,y0=0,y1=1;
  if(room){K=1;gobo=1;gj=.17f;BL=0x245d99;OR=0xc4601f;WZ=3.2f;wallc=floorc=srgb(0xdce6ee);sunc=mul(v(1.0f,.94f,.84f),1.25f);skyc=mul(v(.93f,.97f,1.02f),1.12f);boxc=v(1.5f,1.5f,1.5f);gw=3.1f;gh=3.0f;gu=.4f;gv=.5f;gi0=-4;gi1=3;gk0=-1;gk1=2;

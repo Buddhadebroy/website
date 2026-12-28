@@ -36,12 +36,11 @@ foreach ( $list as $item ) {
 	$product->set_description( $code );
 	$id = $product->save();
 	if ( ! $post ) {
-		preg_match_all( '/<b>\$(\d+)<\/b>/', $code, $prices );
 		foreach ( array( '1 Site', '3 Site', '10 Site' ) as $i => $plan ) {
 			$variation = new WC_Product_Variation();
 			$variation->set_parent_id( $id );
 			$variation->set_attributes( array( 'license' => $plan ) );
-			$variation->set_regular_price( $prices[1][ $i ] ?? '49' );
+			$variation->set_regular_price( $item['prices'][ $i ] ?? '49' );
 			$variation->set_virtual( true );
 			$variation->set_menu_order( $i );
 			$variation->save();

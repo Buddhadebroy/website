@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 10:27 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 10:51 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -108,7 +108,7 @@ These are WooCommerce products, not pages: do not create pages for them. The men
 | `moodle-stripe-payment-pro` | `products/moodle-stripe-payment-pro.html` |
 | `moowoodle-pro` | `products/moowoodle-pro.html` |
 
-`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks: change their prices in the description. `[api_meta key="_api_new_version"]` and `[api_meta key="_api_last_updated" format="date"]` show the latest release and its date from the product (WooCommerce API Manager); `default="…"` is the text shown while the product has none. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.
+`[variation_display]` in the description prints the plan picker, **Buy Now** and the price bar at the bottom of the screen, from the product's variations: change names and prices in WooCommerce. The three price cards further down are normal blocks whose price, saving and price per site are `[plan_price plan="2"]` (add `show="save"` or `show="per-site"`), also from the variations: plan 1, 2 and 3 are the plans in the picker, sorted by their number of sites, so name every variation with it (1 Site, 3 Sites, 10 Sites). `[api_meta key="_api_new_version"]` and `[api_meta key="_api_last_updated" format="date"]` show the latest release and its date from the product (WooCommerce API Manager); `default="…"` is the text shown while the product has none. Every button puts its plan in the cart and opens the checkout. A product whose description has no Kadence blocks keeps WooCommerce's own layout.
 
 ## 8. Forms (VuloForm)
 Every form is a **VuloForm** form: no other form plugin and no form CSS of the website. The form's box and text are Kadence blocks; its fields are one **VuloForm** block. Install and activate the VuloForm plugin, build each form in VuloForm (fields as on the website), then select the VuloForm block → sidebar → choose the form (already chosen where the table shows a form). The form design is the theme's `assets/vuloform/vuloform.css`, section **dualcube** (loaded only when VuloForm is active; it will move into the VuloForm plugin as its form design templates).

@@ -206,13 +206,17 @@ function writeProducts(site: string, products: SiteConfig["theme"]["products"]) 
   mkdirSync(out, { recursive: true });
   const file = join(buildDir(site), "manifest.json");
   const { pages, posts, menu, ...rest } = JSON.parse(readFileSync(file, "utf8")) as { pages: { key: string; slug: string; file: string }[]; posts: unknown; menu: unknown };
+  // Prices on the page: sample plans for a new product in the local WordPress (tools/dev/fixtures/products.php).
+  const prices: Record<string, string[]> = {};
   for (const [key, slug] of Object.entries(products.pages)) {
     const page = join(DIST, site, `${key}.html`);
-    writeFileSync(join(out, `${slug}.html`), products.code(readFileSync(page, "utf8"), slug));
+    const code = readFileSync(page, "utf8");
+    prices[key] = [...code.matchAll(/<b>\$(\d+)<\/b>/g)].map((m) => m[1]);
+    writeFileSync(join(out, `${slug}.html`), products.code(code, slug));
     rmSync(page);
   }
   const isProduct = (p: { key: string }) => p.key in products.pages;
-  const list = pages.filter(isProduct).map((p) => ({ ...p, file: `products/${products.pages[p.key]}.html` }));
+  const list = pages.filter(isProduct).map((p) => ({ ...p, file: `products/${products.pages[p.key]}.html`, prices: prices[p.key] }));
   writeFileSync(file, JSON.stringify({ ...rest, pages: pages.filter((p) => !isProduct(p)), products: list, posts, menu }, null, 2) + "\n");
   log.ok(`${Object.keys(products.pages).length} product descriptions → theme/kadence-code/${site}/products/`);
 }

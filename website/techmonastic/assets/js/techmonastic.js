@@ -1,4 +1,4 @@
-/* TechMonastic: mobile menu, hero scenes, services row, reveals, office status, footer year. */
+/* TechMonastic: mobile menu, hero counter, services row, reveals, office status, footer year. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -25,47 +25,21 @@
     });
   }
 
-  /* ---------- hero: Launch, Sell, Teach, Grow ----------
-     Plays by itself until someone picks a step; waits while the pointer is on it or it is off screen. */
-  var stage = document.querySelector(".stage");
-  if (stage) {
-    var steps = [].slice.call(stage.querySelectorAll("[data-to]")), HOLD = 5500, timer, left = HOLD, since, auto = !still, seen = !canWatch, over = false;
-    var count = stage.querySelector("[data-count]");
-    var show = function (n) {
-      stage.setAttribute("data-scene", n);
-      steps.forEach(function (b) { b.setAttribute("aria-pressed", String(b.getAttribute("data-to") === String(n))); });
-      if (n === 4 && count && !still) {
-        var goal = +count.getAttribute("data-count"), t0 = performance.now() + 1100;
-        (function up(t) {
-          var k = Math.min(Math.max((t - t0) / 1900, 0), 1);
-          count.textContent = Math.round(goal * (1 - Math.pow(1 - k, 3))).toLocaleString("en-US");
-          if (k < 1) requestAnimationFrame(up);
-        })(t0);
-      }
-    };
-    var run = function () {
-      clearTimeout(timer);
-      var go = auto && seen && !over;
-      stage.classList.toggle("playing", auto);
-      stage.classList.toggle("is-off", auto && !go);
-      if (go) { since = Date.now(); timer = setTimeout(next, left); }
-    };
-    var hold = function () { if (since) { left = Math.max(400, left - (Date.now() - since)); since = 0; } };
-    var next = function () { left = HOLD; since = 0; show(+stage.getAttribute("data-scene") % 4 + 1); run(); };
-    steps.forEach(function (b) { b.addEventListener("click", function () { auto = false; run(); show(+b.getAttribute("data-to")); }); });
-    var scene = stage.querySelector(".scene");
-    scene.addEventListener("pointerenter", function (e) { if (e.pointerType === "mouse") { over = true; hold(); run(); } });
-    scene.addEventListener("pointerleave", function () { if (over) { over = false; run(); } });
-    /* the things on the table shift a little with the pointer */
-    if (!still && window.matchMedia("(hover: hover) and (min-width: 1081px)").matches) stage.addEventListener("pointermove", function (e) {
-      scene.style.setProperty("--px", (e.clientX / window.innerWidth * 2 - 1).toFixed(2));
-    }, { passive: true });
-    if (canWatch) new IntersectionObserver(function (es) {
-      var now = es[es.length - 1].isIntersecting;
-      if (now !== seen) { if (!now) hold(); seen = now; run(); }
-    }, { threshold: .25 }).observe(scene);
-    show(1);
-    run();
+  /* ---------- hero: the visitor number counts up once, together with the line ---------- */
+  var count = document.querySelector(".hero [data-count]");
+  if (count && !still && canWatch) {
+    var goal = +count.getAttribute("data-count");
+    count.textContent = "0";
+    new IntersectionObserver(function (es, me) {
+      if (!es[es.length - 1].isIntersecting) return;
+      me.disconnect();
+      var t0 = performance.now() + 700;
+      (function up(t) {
+        var k = Math.min(Math.max((t - t0) / 1900, 0), 1);
+        count.textContent = Math.round(goal * k * k * (3 - 2 * k)).toLocaleString("en-US");
+        if (k < 1) requestAnimationFrame(up);
+      })(t0);
+    }).observe(count.closest(".col"));
   }
 
   /* ---------- services: arrow buttons for the row of cards ---------- */
@@ -95,7 +69,7 @@
     var off = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle("is-off", !e.isIntersecting); });
     });
-    document.querySelectorAll(".shot, .sv-art").forEach(function (el) { off.observe(el); });
+    document.querySelectorAll(".shot, .sv-art, .col").forEach(function (el) { off.observe(el); });
   }
 
   /* ---------- office status in Kolkata time (UTC+5:30, no daylight saving) ---------- */

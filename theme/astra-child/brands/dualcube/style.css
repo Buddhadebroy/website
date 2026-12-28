@@ -178,8 +178,9 @@ footer.site-foot.site-foot > .kt-inside-inner-col { background-image: radial-gra
 
 /* Products and pages with the price bar: Astra's "back to top" button stands above the bar, in the site's orange. */
 #ast-scroll-top { background-color: var(--ast-global-color-1); }
-body.mz-bar-on #ast-scroll-top { bottom: 104px; }
-@media (max-width: 760px) { body.mz-bar-on #ast-scroll-top { bottom: 90px; } }
+/* Above the price bar; the id twice, as the shared button rule (assets/kit/header.css) has two classes. */
+body.mz-bar-on #ast-scroll-top#ast-scroll-top { bottom: 104px; }
+@media (max-width: 760px) { body.mz-bar-on #ast-scroll-top#ast-scroll-top { bottom: 90px; } }
 
 /* Shop, checkout and My Account (assets/woocommerce/woocommerce.css): the website's orange, not Astra's blue. Weak on
    purpose: the small buttons of the account tables keep their own design, Kadence buttons in a product too. */
@@ -205,3 +206,12 @@ body.woocommerce-checkout .wp-block-woocommerce-checkout.wc-block-checkout .wc-b
 
 /* The facts row of a product: the release and date printed by [api_meta] look like the text beside them. */
 .mz-st4 b .value.value { display: inline; margin: 0; font: inherit; color: inherit; }
+
+/* The price cards of a product: no empty badge when a plan saves nothing. In the editor [plan_price] is code, so it is small
+   there, and the lists look as on the page (in the editor a list item is not an <li>). */
+.mz-plan .pp em:empty { display: none; }
+.editor-styles-wrapper .mz-plan .pp b { padding: 6px 8px; border-radius: 8px; background: color-mix(in srgb, var(--kit-color-1) 14%, transparent); font-size: 14px; line-height: 1.4; letter-spacing: 0; }
+.editor-styles-wrapper .mz-plan .pp em { margin-left: 0; }
+.editor-styles-wrapper .mz-plan .kit-li .kt-svg-icon-list-text { font-size: 14.5px; }
+.editor-styles-wrapper .mz-plan.hi .kit-li .kt-svg-icon-list-text { color: color-mix(in srgb, var(--kit-color-5) 19%, var(--ast-global-color-4)); }
+.editor-styles-wrapper .mz-plan .kit-li img.kit-svg { margin-right: 9px; }
