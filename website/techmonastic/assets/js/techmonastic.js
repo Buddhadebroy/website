@@ -41,7 +41,7 @@
   }
 
   /* ---------- light ribbons in the logo's three colours ---------- */
-  var COLOURS = ["62,142,201", "140,158,58", "242,134,32"];
+  var COLOURS = ["62,142,201", "242,134,32", "140,158,58"];
   var LAP = 4.5; /* seconds between two lights on the same ribbon */
 
   function bezier(p, u) {
@@ -127,6 +127,29 @@
   }
   document.querySelectorAll("canvas.flow").forEach(ribbons);
 
+  /* ---------- brands: point at, press or link to a panel to open it ---------- */
+  var panels = [].slice.call(document.querySelectorAll(".bx-p")), stackedBrands = window.matchMedia("(max-width: 1080px)");
+  function openBrand(panel) {
+    panels.forEach(function (p) {
+      p.classList.toggle("is-on", p === panel);
+      p.querySelector(".bx-tab").setAttribute("aria-expanded", String(p === panel || stackedBrands.matches));
+    });
+  }
+  if (panels.length) {
+    var wait, current = function () { return panels.filter(function (p) { return p.classList.contains("is-on"); })[0]; };
+    panels.forEach(function (p) {
+      p.querySelector(".bx-tab").addEventListener("click", function () { openBrand(p); });
+      p.addEventListener("pointerenter", function (e) { clearTimeout(wait); if (e.pointerType === "mouse") wait = setTimeout(function () { openBrand(p); }, 110); });
+      p.addEventListener("pointerleave", function () { clearTimeout(wait); });
+    });
+    document.querySelectorAll('a[href^="#"]').forEach(function (a) {
+      var target = panels.filter(function (p) { return "#" + p.id === a.getAttribute("href"); })[0];
+      if (target) a.addEventListener("click", function () { openBrand(target); });
+    });
+    stackedBrands.addEventListener("change", function () { openBrand(current()); });
+    openBrand(panels.filter(function (p) { return "#" + p.id === location.hash; })[0] || current());
+  }
+
   /* ---------- reveals, and pausing graphics that are off screen ---------- */
   if (canWatch) {
     var io = new IntersectionObserver(function (es) {
@@ -136,7 +159,7 @@
     var off = new IntersectionObserver(function (es) {
       es.forEach(function (e) { e.target.classList.toggle("is-off", !e.isIntersecting); });
     });
-    document.querySelectorAll(".scene, .mini").forEach(function (el) { off.observe(el); });
+    document.querySelectorAll(".bx-art, .mini").forEach(function (el) { off.observe(el); });
   }
 
   /* ---------- office status in Kolkata time (UTC+5:30, no daylight saving) ---------- */

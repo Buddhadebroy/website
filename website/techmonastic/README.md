@@ -15,7 +15,9 @@ Only the home page is redesigned. About, Services, Careers and Contact us link t
 - Idea: one company, three brands. The logo's blue, green and orange become three light ribbons (canvas) that run from the
   TechMonastic logo to each brand's card. When a light arrives, that card does its next step. In the footer the three
   ribbons meet at the logo.
-- Colours: `--blue` is the one accent for buttons and links; the logo's green and orange only mark their brand.
+- Our brands: one flat row of three panels; pointing at, pressing or linking to a panel opens it. On tablets and phones
+  all three are open. Colours follow each brand: MultiVendorX blue, DualCube orange, The Grey Parrots green.
+- Colours: `--blue` is the one accent for buttons and links; the logo's green and orange are only used in pictures.
 - Type: Figtree, from Google Fonts. Colours and sizes are CSS variables at the top of `assets/css/techmonastic.css`.
 - Motion stops for people who ask for reduced motion, and graphics pause when they are off screen.
 
