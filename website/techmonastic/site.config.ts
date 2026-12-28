@@ -58,7 +58,7 @@ export default defineSite({
 <link rel="icon" href="${FAVICON}">
 ${head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Google+Sans+Flex:wght@400..700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/techmonastic.css?v=${ctx.ver("assets/css/techmonastic.css")}">
 ${pageCss}</head>
 <body class="pg-${page.src}">
@@ -74,7 +74,7 @@ ${ctx.read("footer.html")}
   },
 
   // Illustrations that become their own blocks when the theme is built.
-  graphics: [".hero-art", ".brand-art", ".tile-art", ".ftr-name"],
+  graphics: [".hero-art", ".brand-art", ".sv-art"],
 
   theme: {
     prefix: "tm",
