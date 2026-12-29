@@ -1,6 +1,6 @@
 # DualCube: install guide
 
-Built 2026-12-28 14:10 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
+Built 2026-12-28 14:36 UTC. The page code is in this folder (`theme/kadence-code/dualcube/`):
 
 | What | File |
 |---|---|
@@ -177,15 +177,15 @@ When the pages are in: Settings → Reading → *Your homepage displays*: **A st
 | 25 | Page not found | `not-found` | `not-found.html` | 4 | 0 |
 | 26 | Payment gateway integration for Moodle and WordPress | `payment-gateway-integration` | `payment-gateway-integration.html` | 8 | 1 |
 | 27 | Moodle Plugin Development | `plugin-development-for-moodle` | `plugin-development-for-moodle.html` | 8 | 1 |
-| 28 | Privacy policy | `privacy-policy` | `privacy-policy.html` | 25 | 0 |
+| 28 | Privacy policy | `privacy-policy` | `privacy-policy.html` | 3 | 0 |
 | 29 | Refund policy | `refund-policy` | `refund-policy.html` | 8 | 0 |
 | 30 | Request a refund | `refund-request` | `refund-request.html` | 3 | 0 |
 | 31 | Services and engagement rates | `service-rates` | `service-rates.html` | 5 | 0 |
 | 32 | All solutions | `solutions` | `solutions.html` | 7 | 0 |
-| 33 | Support policy | `support-policy` | `support-policy.html` | 10 | 0 |
+| 33 | Support policy | `support-policy` | `support-policy.html` | 3 | 0 |
 | 34 | Support for DualCube products | `support` | `support.html` | 7 | 2 |
 | 35 | LMS Technical Consulting | `technical-consulting` | `technical-consulting.html` | 8 | 1 |
-| 36 | Terms and conditions | `terms-and-condition` | `terms-and-condition.html` | 23 | 0 |
+| 36 | Terms and conditions | `terms-and-condition` | `terms-and-condition.html` | 4 | 0 |
 | 37 | Moodle Theme Development | `theme-development-for-moodle` | `theme-development-for-moodle.html` | 8 | 1 |
 
 ## 10. Sections of every page (for reference)
@@ -562,31 +562,9 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Privacy policy | `pg-sec tp-hero` | – | yes |
-| 2 | Introduction | `pg-sec soft tp-doc-sec` | – | – |
-| 3 | Interpretation and Definitions | `pg-sec tp-doc-sec` | – | – |
-| 4 | Use of Your Personal Data | `pg-sec soft tp-doc-sec` | – | – |
-| 5 | Advertising | `pg-sec tp-doc-sec` | – | – |
-| 6 | Analytics | `pg-sec soft tp-doc-sec` | – | – |
-| 7 | Email Marketing | `pg-sec tp-doc-sec` | – | – |
-| 8 | Displaying content from external platforms | `pg-sec soft tp-doc-sec` | – | – |
-| 9 | Payments | `pg-sec tp-doc-sec` | – | – |
-| 10 | Hosting and backend infrastructure | `pg-sec soft tp-doc-sec` | – | – |
-| 11 | Managing support and contact requests | `pg-sec tp-doc-sec` | – | – |
-| 12 | Registration and authentication | `pg-sec soft tp-doc-sec` | – | – |
-| 13 | Remarketing and behavioral targeting | `pg-sec tp-doc-sec` | – | – |
-| 14 | Social features | `pg-sec soft tp-doc-sec` | – | – |
-| 15 | Tag Management | `pg-sec tp-doc-sec` | – | – |
-| 16 | Traffic optimization and distribution | `pg-sec soft tp-doc-sec` | – | – |
-| 17 | GDPR Policy | `pg-sec tp-doc-sec` | – | – |
-| 18 | Your Rights | `pg-sec soft tp-doc-sec` | – | – |
-| 19 | Exercising Your Data Protection Rights | `pg-sec tp-doc-sec` | – | – |
-| 20 | Minor’s Privacy | `pg-sec soft tp-doc-sec` | – | – |
-| 21 | Dispute Resolution | `pg-sec tp-doc-sec` | – | – |
-| 22 | Links to Other Websites | `pg-sec soft tp-doc-sec` | – | – |
-| 23 | Changes to Privacy Policy | `pg-sec tp-doc-sec` | – | – |
-| 24 | Contact Us | `pg-sec soft tp-doc-sec` | – | – |
-| 25 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
+| 1 | Privacy policy | `po-hero` | – | yes |
+| 2 | Introduction | `po-sec` | – | – |
+| 3 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Refund policy (`refund-policy`)
 
@@ -635,16 +613,9 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Support policy | `pg-sec tp-hero` | – | yes |
-| 2 | Introduction | `pg-sec soft tp-doc-sec` | – | – |
-| 3 | General Information | `pg-sec tp-doc-sec` | – | – |
-| 4 | Support Time | `pg-sec soft tp-doc-sec` | – | – |
-| 5 | Product Documentation and Technical Support | `pg-sec tp-doc-sec` | – | – |
-| 6 | Support Channels | `pg-sec soft tp-doc-sec` | – | – |
-| 7 | Requests Covered by Technical Support | `pg-sec tp-doc-sec` | – | – |
-| 8 | Requests NOT Covered by Technical Support | `pg-sec soft tp-doc-sec` | – | – |
-| 9 | Custom development services | `pg-sec tp-doc-sec` | – | – |
-| 10 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
+| 1 | Support policy | `po-hero` | – | yes |
+| 2 | Introduction | `po-sec` | – | – |
+| 3 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Support for DualCube products (`support`)
 
@@ -675,29 +646,10 @@ In the order they appear. *Graphic* = the graphic block in that section (pick an
 
 | # | Section | Class | Graphics | Animated |
 |---|---|---|---|---|
-| 1 | Terms and Condition | `pg-sec tp-hero` | – | yes |
-| 2 | Introduction | `pg-sec soft tp-doc-sec` | – | – |
-| 3 | Updates/Upgrades | `pg-sec tp-doc-sec` | – | – |
-| 4 | Automatic Payment Terms for Renewal Order | `pg-sec soft tp-doc-sec` | – | – |
-| 5 | License | `pg-sec tp-doc-sec` | – | – |
-| 6 | Expired Parent Plugin Subscription Policy | `pg-sec soft tp-doc-sec` | – | – |
-| 7 | Support | `pg-sec tp-doc-sec` | – | – |
-| 8 | Try before Buying | `pg-sec soft tp-doc-sec` | – | – |
-| 9 | Limitation on Liability | `pg-sec tp-doc-sec` | – | – |
-| 10 | Refund details | `pg-sec soft tp-doc-sec` | – | – |
-| 11 | Custom Coding | `pg-sec tp-doc-sec` | – | – |
-| 12 | Ownership and Liability | `pg-sec soft tp-doc-sec` | – | – |
-| 13 | User Accounts and Product Licenses are not transferable | `pg-sec tp-doc-sec` | – | – |
-| 14 | Price Changes | `pg-sec soft tp-doc-sec` | – | – |
-| 15 | Acceptable Use Policy | `pg-sec tp-doc-sec` | – | – |
-| 16 | Warranty | `pg-sec soft tp-doc-sec` | – | – |
-| 17 | Account Registration | `pg-sec tp-doc-sec` | – | – |
-| 18 | Conditions for account registration | `pg-sec soft tp-doc-sec` | – | – |
-| 19 | Account Termination | `pg-sec tp-doc-sec` | – | – |
-| 20 | Account suspension and deletion | `pg-sec soft tp-doc-sec` | – | – |
-| 21 | API usage terms | `pg-sec tp-doc-sec` | – | – |
-| 22 | Questions educators ask us first. | `pg-sec soft tp-doc-sec` | – | – |
-| 23 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
+| 1 | Terms and Condition | `po-hero` | – | yes |
+| 2 | Introduction | `po-sec` | – | – |
+| 3 | Questions educators ask us first. | `pg-sec soft` | – | yes |
+| 4 | ↺ shared pattern: **Questions? We are here to help.** (edit in Appearance → Patterns) | – | – | – |
 
 ### Moodle Theme Development (`theme-development-for-moodle`)
 
